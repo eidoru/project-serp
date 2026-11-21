@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates countries/Pakistan/fear-of-networking/staging-copy.html (the exact block pasted into the Avada Code Block).
+"""Generates countries/Pakistan/lunch-talks/page-copy.html (the exact block pasted into the Avada Code Block).
 Usage: python3 -I build-page.py <out.html>
 Look: countries/Pakistan/DESIGN.md (navy + orange, Outfit/Nunito Sans, speech-bubble motif, numbered dotted circles).
 Behaviour (container queries, Avada overrides, D11 photo hiding, FAQ JS, footer) comes from countries/Qatar/.../build-page.py."""
@@ -632,8 +632,8 @@ H.append(f'''<section id="lt-customise" class="lt-section lt-bg-cream">
 {band("bulb", "t", "Need Something More Specific?", "This lunch talk can connect into more customised corporate training, with deeper practice, additional topics or a tailored programme for your team.", "Explore Customisation Options", CUSTOM, external=True)}
 </div></section>''')
 
-# 9 LOCATIONS: accurate map (../pakistan-map.json: geoBoundaries + Nominatim)
-MAP = json.load(open(os.path.join(HERE, "..", "pakistan-map.json")))
+# 9 LOCATIONS: accurate map (../map/pakistan-map.json: geoBoundaries + Nominatim)
+MAP = json.load(open(os.path.join(HERE, "..", "map", "pakistan-map.json")))
 LON0, LAT0, K = 60.6, 37.3, 33.0
 CX = math.cos(math.radians(30.5))
 def xy(lon, lat): return ((lon - LON0) * CX * K, (LAT0 - lat) * K)

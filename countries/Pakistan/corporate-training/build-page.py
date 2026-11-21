@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Course page builder for pakistan.knowlesti.com (Corporate Training Courses).
 
-Usage:  python3 -I countries/Pakistan/build-course.py <course-slug> [out.html]
-        (default out: countries/Pakistan/<course-slug>/page-copy.html)
+Usage:  python3 -I countries/Pakistan/corporate-training/build-page.py [out.html]
+        (default out: page-copy.html in this folder)
 
-Reads the three content tiers (AGENTS.md → Three content tiers):
-  fixed       ../../rules/fixed-content.json   (every course page, every domain)
-  per country the constants below (= DOMAIN.md → Per-country content, decisions) + pakistan-map.json
-  per course  <course-slug>/course.json
+Reads three kinds of words (products/corporate-training/COURSE-PAGE.md → Where the words live):
+  fixed       products/corporate-training/fixed-content.json   (every course page, every domain)
+  per country the constants below (= countries/Pakistan/DOMAIN.md, decisions) + countries/Pakistan/map/pakistan-map.json
+  per course  the *Course facts* JSON block at the end of section-map.md (this folder)
 Look: DESIGN.md (this folder). Techniques (hero, map, reviews, FAQ, form, footer) from
-../../../Customized Corporate Training/countries/Pakistan/customized-corporate-training/build-page.py; the look is
+countries/Pakistan/customized-corporate/build-page.py; the look is
 this domain's course templates, not the Customized page. Spelling: UK (decision 4).
 Markup contract: tools/ctc-browser-helpers.js → ctcCheck (ids ctc-*, .ctc-module, [data-session], [data-break],
 .ctc-price, .ctc-review, .ctc-pin, details.ctc-faq, data-standin, data-placeholder, data-img).
@@ -17,14 +17,14 @@ Written 2026-11-20 (first course: 21st-century-skills)."""
 import html, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-SLUG = sys.argv[1]
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, SLUG, "page-copy.html")
-C = json.load(open(os.path.join(HERE, SLUG, "course.json")))
-F = json.load(open(os.path.join(ROOT, "rules", "fixed-content.json")))
-MAP = json.load(open(os.path.join(HERE, "pakistan-map.json")))
+ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "page-copy.html")
+_m = re.search(r"^## Course facts.*?^```json\n(.*?)^```", open(os.path.join(HERE, "section-map.md"), encoding="utf-8").read(), re.S | re.M)
+if not _m:
+    sys.exit("section-map.md has no '## Course facts' JSON block")
+C = json.loads(_m.group(1))
+F = json.load(open(os.path.join(ROOT, "products", "corporate-training", "fixed-content.json")))
+MAP = json.load(open(os.path.join(HERE, "..", "map", "pakistan-map.json")))
 
 # ---------------------------------------------------------------- per country (DOMAIN.md, 2026-11-20)
 COUNTRY = "Pakistan"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates countries/Qatar/fear-of-networking/staging-copy.html (the exact block pasted into the Avada Code Block)."""
+"""Generates countries/Qatar/lunch-talks/page-copy.html (the exact block pasted into the Avada Code Block)."""
 import math, sys
 
 OUT = sys.argv[1]
@@ -665,9 +665,9 @@ H.append(f'''<section id="lt-customise" class="lt-section lt-tint lt-corner-bl">
 {band("gears", "m", "We'll Customise It for Your Team.", "Tell us your goals, audience and scenarios, and we'll shape the session around them.", "Explore Customisation Options", SITE + "/customized-corporate-training-in-qatar/", external=True)}
 </div></section>''')
 
-# 9 LOCATIONS: map drawn from real boundary data (countries/Qatar/qatar-map.json, built by countries/Qatar/make-qatar-map-data.py)
+# 9 LOCATIONS: map drawn from real boundary data (countries/Qatar/map/qatar-map.json, from countries/Qatar/map/map-config.json via shared/tools/make-map-data.py)
 import json as _json, os as _os
-MAPDATA = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "qatar-map.json")))
+MAPDATA = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "map", "qatar-map.json")))
 REG = [("Doha","m",["Doha","West Bay","Msheireb","Al Sadd"]),
        ("Al Rayyan","g",["Al Rayyan","Education City","Aspire Zone","Al Waab"]),
        ("Al Wakrah &amp; Al Daayen","t",["Al Wakrah","Mesaieed","Lusail","Al Kheesa"]),

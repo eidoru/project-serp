@@ -1,0 +1,22 @@
+# Claude Code entry point
+
+Claude Code reads this file automatically at the start of every session. The project's rules are agent-neutral and
+live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-specific notes go here.
+
+@AGENTS.md
+
+## Claude-specific notes
+- **Sessions start at the project root** (this folder). Every path in the files is written from here.
+- **Start a job:** `/lunch-talk <Country>`, `/customized-page <Country>` or `/course-page <Country>` run the skills in
+  `.claude/skills/`, which follow the product's job guide.
+- **Browser:** use the **built-in browser** (the Claude app's browser pane, tools `mcp__Claude_Browser__*`), not Claude
+  in Chrome. "The browser" / "the pane" in the rules means this. If a login appears, the user signs in.
+- **Running page JavaScript:** the built-in browser's `javascript_tool` (`javascript_exec`). The pane blocks pop-ups,
+  so previews and drafts are saved with a fetch POST (`products/lunch-talks/tools/lt-browser-helpers.js` → `ltPreview` /
+  `ltApply`; `products/customized-corporate/tools/ct-browser-helpers.js` → `ctSaveDraft`).
+- **Hidden pane:** if `innerWidth` reads 0, the pane is hidden; set a viewport with `resize_window` before measuring.
+- **Getting content out of the browser** (2026-11-20): copying a long b64 by hand gets corrupted (an 8.9 KB copy went
+  wrong after 4.4 KB). Copy it in **≤1100-character slices**, and check each slice's sha256 against the browser's before
+  appending; then `products/corporate-training/tools/unpack.py` checks the whole sha.
+- **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
+  auto-memory, so other agents and accounts get it too.

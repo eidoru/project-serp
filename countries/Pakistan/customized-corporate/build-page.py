@@ -2,7 +2,7 @@
 """Generates page-copy.html: the exact block pasted into the Avada Code Block of the
 'Customized Corporate Training in Pakistan' draft page.
 Usage: python3 -I build-page.py page-copy.html
-Technique from ../Lunch Talks/countries/Qatar/fear-of-networking/build-page.py; look from countries/Pakistan/DESIGN.md.
+Technique from countries/Qatar/lunch-talks/build-page.py; look from countries/Pakistan/customized-corporate/DESIGN.md.
 Content: rules/customized-checklist.md (the user's checklist, 2026-11-19, supersedes the template copy).
 Spelling: US throughout (customized / program / organization), matching the page title and slug."""
 import json, math, os, sys
@@ -606,7 +606,7 @@ H.append(f'''<section id="ct-topics" class="ct-section">
 </section>''')
 
 # ---------------------------------------------------------------- 9 LOCATIONS (accurate map)
-MAP = json.load(open(os.path.join(HERE, "..", "pakistan-map.json")))
+MAP = json.load(open(os.path.join(HERE, "..", "map", "pakistan-map.json")))
 LON0, LAT0, K = 60.6, 37.3, 33.0
 CX = math.cos(math.radians(30.5))
 def xy(lon, lat): return ((lon - LON0) * CX * K, (LAT0 - lat) * K)
@@ -625,7 +625,8 @@ W = round((77.4 - LON0) * CX * K) + 20
 Hh = round((LAT0 - 23.5) * K) + 10
 LBL = {"Peshawar": "l", "Islamabad": "r", "Lahore": "r", "Faisalabad": "l", "Multan": "r", "Quetta": "r", "Karachi": "r"}
 pins = []
-for name, (lon, lat) in MAP["places"].items():
+for name in LBL:  # the 7 cities on this page (the map file has more)
+    lon, lat = MAP["places"][name]
     x, y = xy(lon, lat)
     side = LBL[name]
     tx, anchor = (x + 13, "start") if side == "r" else (x - 13, "end")
@@ -706,7 +707,7 @@ H.append(f'''<section id="ct-cta" class="ct-section">
 </div>
 </section>''')
 
-# ---------------------------------------------------------------- 13 GLOBAL FOOTER (Nigeria/Qatar common footer, ../Lunch Talks/rules/footer.md)
+# ---------------------------------------------------------------- 13 GLOBAL FOOTER (Nigeria/Qatar common footer, shared/rules/footer.md)
 quick = [("Home", SITE + "/"), ("Corporate Training Courses", COURSES), ("Lunch Talks", SITE + "/lunch-talks-in-pakistan/"),
          ("Customized Training", SITE + "/customized-corporate-training-in-pakistan/"), ("About Us", SITE + "/about-us/"), ("Contact Us", SITE + "/contact-us/")]
 cats = [("Leadership Training", SITE + "/leadership-training-courses-in-pakistan/"),
