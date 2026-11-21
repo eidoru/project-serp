@@ -1,0 +1,6 @@
+# Retro: Pakistan · 21st Century Skills in the Workplace Training Course in Pakistan (2026-11-20 → 2026-11-21)
+
+- **Slow:** 10 review rounds of redesigns after the first build (incl. a waving flag built and removed); round 1 re-sent the whole page in 37 hand-checked slices because the diff tool was too slow for a change that size.
+- **Broke:** nothing visible live. WordPress stripped `url(data:…)` from inline `style=""`; list margins lost to the theme's list reset; the 100% Width template and featured image set in earlier editor tabs never reached the post (found in Stage 7, fixed by the user's second Update 2026-11-21); the editor's stored `ktiTools` was an old 7 KB build without `kti.save` / `kti.wait`.
+- **Learned:** line diffs (`linediff.py`) + `prune-css.py` + `list-margins.py` make tweak rounds cheap; page options and `_thumbnail_id` live only in the editor tab the Update comes from; `kti.check` + `kti.layout` at 5 widths make the live check a few calls.
+- **Next time:** set template + featured image in the Update tab and check REST after (rule: `shared/rules/wordpress-rules.md`); decide the look before building (`shared/ideas.md` #4); check the stored helper's version before use (`shared/ideas.md`, new).

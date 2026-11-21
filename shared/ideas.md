@@ -11,7 +11,7 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 | 1 | Commit the project to git, once per checkpoint, so no work is lost (the missing offline build) | LT Pakistan audit A2 | **done** 2026-11-21: first commit 691afca; `AGENTS.md` rule 14 |
 | 2 | One session per stage group (setup + read mock-ups · build + review · photos + publish) instead of one long session | LT Pakistan audit A1 | **open** (advice for the user; `shared/rules/token-saving.md`) |
 | 3 | Ask the first-page decisions before the section map (checklist, form, footer, testimonials, spelling) | CC Pakistan retro | **done**: `shared/DOMAIN-TEMPLATE.md`, `shared/NEW-COUNTRY.md` N8 |
-| 4 | Decide looks and audit fixes before building; decide the hero up front (a `DESIGN.md` line like "hero: text + photo only") | LT Qatar retro, LT Pakistan audit A4 | **open** (a default for new domains) |
+| 4 | Decide looks and audit fixes before building; decide the hero up front (a `DESIGN.md` line like "hero: text + photo only") | LT Qatar retro, LT Pakistan audit A4, CTC Pakistan retro (10 rounds) | **open** (a default for new domains) |
 | 5 | A direct path from disk to the editor, instead of hand-copied b64 slices (local server fetch first; WordPress Application Password script as fallback) | LT Pakistan retro + audit T1 | **done** 2026-11-21: the local server was blocked again (fetch and iframe), so `shared/tools/wp-page.py` (REST + Application Password) fetches and saves previews; waits for the user to create a password per site |
 | 6 | A shared build module (helpers, Avada overrides, base CSS with the specificity fixes, Forminator CSS, footer, FAQ JS, map projection), so each `build-page.py` holds only its look and words | LT Pakistan audit T2 | **partly done** 2026-11-21: `shared/tools/kti_build.py` (site facts from DOMAIN.md, palette from DESIGN.md, links, icons, map projection). The base CSS stays per page so the live pages don't change; the starter builders (D6) share it |
 | 7 | Scope colour helpers and list spacing as `.x-page .x` from the start (theme reset beats single classes) | LT Pakistan retro | **done** as a rule (`stages.md` Stage 2, `DESIGN.md` build notes); built into the starter builders (`shared/tools/kti_starter.py`, 2026-11-21) |
@@ -37,3 +37,6 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
   the Code Block sha with `page-copy.html`; if it matches, copy only the container around it (gzip, ≤1100-char
   checked slices) and rebuild `live-page.html` on disk. A `kti.backup` option that returns only that "skeleton" would
   make this one call. · open
+- 2026-11-21 (CTC Pakistan retro) · **Stale helper in localStorage**: the Pakistan editor held a 7 KB old `ktiTools`
+  (no `kti.save`, `kti.wait`, `kti.status`), so Stage 7 ran half on hand-written REST calls. Give `kti-browser.js` a
+  `kti.version` (date + sha of the file) and have every job print it first; reinstall when it differs from disk. · open
