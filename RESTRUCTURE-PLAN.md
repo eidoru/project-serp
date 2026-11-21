@@ -8,7 +8,17 @@ What Phase C did differently from the table below:
 - Added `shared/DOMAIN-TEMPLATE.md` (one template). The three product `DOMAIN-TEMPLATE.md` files stay until D2, because the old `new-country.py` still reads them.
 - Pakistan's map holds **11** cities (the 7 + Rawalpindi, Gujranwala, Sialkot, Hyderabad); each page keeps the pins it shows today.
 - Dated history (audit logs, retros, review-round history, old section-map notes) keeps its old paths and step numbers.
-- Still old until Phase D: `shared/tools/new-country.py`, the 3 product `new-country.py` shortcuts, `check-course.py`. Each phase ends with a git commit, so any phase can be undone.
+- Still old until Phase D: `shared/tools/new-country.py`, the 3 product `new-country.py` shortcuts, `check-course.py`.
+
+**Phase D done** (2026-11-21, commits 6063df2 … b35252a). Differences from the table below:
+- D3: the 4 existing builders keep their own CSS (so the live pages don't change); they read site facts from
+  `DOMAIN.md` and their palette line + colour rotation from `DESIGN.md` → *Build values*. The base CSS with the theme
+  fixes lives in `shared/tools/kti_starter.py`, used by the new starters (D6).
+- D4: all checkers are plain Python (no Pillow on this machine); `check-photos.py --convert` needs `cwebp` or Pillow.
+- D5: `shared/tools/kti-browser.js`. Tested read-only on the live pages; the signed-in parts (`kti.save`, `kti.seo`,
+  `kti.media`, `kti.siteCheck`, form export/import) are checked on their first real use, with the user signed in.
+- D7: the local server is blocked from the pane (tested again), so the route is `shared/tools/wp-page.py` (REST +
+  an Application Password the user creates per site, saved in git-ignored `shared/secrets/`). Each phase ends with a git commit, so any phase can be undone.
 Phases A–C only move and edit files. Phase D builds tools. Phase E checks that everything still works.
 The website is only **read** until Phase E, and nothing is saved there without your OK.
 
