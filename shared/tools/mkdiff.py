@@ -5,7 +5,7 @@ Usage:  python3 -I shared/tools/mkdiff.py old.html new.html [--chars] > diff.jso
 Output: {"ops": [[start, end, text], ...] (descending, character offsets), "len": N, "sha": sha256[:16] of new}
 
 Default: a line diff (instant, even on a full redesign). --chars: a character diff (smallest ops; slow on big
-changes, use `timeout 600`). Both formats are the same; apply with ltApply() in the browser helpers.
+changes, use `timeout 600`). Both formats are the same; apply with kti.apply() in the browser helpers.
 Merged 2026-11-21 from Lunch Talks' mkdiff.py (chars) and Corporate Training's linediff.py (lines).
 """
 import difflib, hashlib, json, sys

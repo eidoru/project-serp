@@ -22,7 +22,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
 **Checkpoint:** `new-country.py check` reports no open items, first-page decisions answered.
 
 ## Stage 1 — Read mock-ups
-1. Check the page's REST status (`ctcStatus(<ID>)`). Save its old content as `P/live-page.html` (read-only), commit.
+1. Check the page's REST status (`kti.status(<ID>)`). Save its old content as `P/live-page.html` (read-only), commit.
    Note its course facts (modules, outcomes, audience, duration, course-specific FAQ).
 2. Mock-ups → `P/templates/`. Read every one top to bottom.
 3. `P/section-map.md` (layout in `shared/rules/stages.md`): every mock-up section mapped onto the **28 sections** of
@@ -39,7 +39,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
 ## Stage 2 — Build
 - **Builder:** `P/build-page.py [out]`. It reads the course facts, `fixed-content.json`, the per-country constants
   (from `C/DOMAIN.md`) and `C/map/<country>-map.json`. Start from the closest finished builder (`COURSE-PAGE.md` §3).
-- **Markup contract** (`products/corporate-training/tools/ctc-browser-helpers.js` → `ctcCheck` counts these): wrapper
+- **Markup contract** (`shared/tools/kti-browser.js` → `kti.check` counts these): wrapper
   `.ctc-page`; sections `id="ctc-<name>"` as in the checklist table (`ctcSections`); modules
   `.ctc-module[data-module="<title>"]`; agenda rows `[data-session="<name>"]` and `[data-break]`; prices `.ctc-price`;
   reviews `.ctc-review`; map pins `.ctc-pin`; FAQ `details.ctc-faq`; stand-ins `data-standin`; testimonial placeholders
@@ -50,7 +50,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
 **Checkpoint:** `P/page-copy.html` built and checked.
 
 ## Stage 3 — Put on website (Preview Changes only)
-1. Open the edit URL. `eval(localStorage.ltTools); eval(localStorage.ctcTools); await ctcStatus()`: status, template,
+1. Open the edit URL. `eval(localStorage.ktiTools); await kti.status()`: status, template,
    number of Code Blocks. Make sure no one else has the page open. Save the editor content as `P/live-page.html`, commit.
 2. **Page settings** (Avada page options): 100% Width, title bar Hide, footer widgets/copyright No, Show First Featured
    Image No. They go live with the user's Update; recheck in Stage 7.
@@ -63,7 +63,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
 4. **Paste:** `python3 -I shared/tools/pack.py P/page-copy.html`, sent in **1100-character slices**, each
    with its sha256[:8] checked in the page (`window._up[i]`, also kept in `localStorage.ctcUp`), then joined, gunzipped
    and the full sha checked before pasting. Paste = the Code Block's *Element Options* → visible
-   `CodeMirror.setValue(html)` → Save, then the Preview Changes POST (`ltPaste` + `ltPreview`). Tweaks: diffs
+   `CodeMirror.setValue(html)` → Save, then the Preview Changes POST (`kti.save`). Tweaks: diffs
    (`COURSE-PAGE.md` §4).
 5. The preview still shows the **saved** template: if the old page has a sidebar under Site Width, the page CSS hides
    `#sidebar` and widens `#content` so the preview matches 100% Width.
@@ -85,10 +85,10 @@ course's subject. File names: `course-<country>-<slot>.webp`. The user uploads t
 ## Stage 6 — Final photos + SEO
 As `shared/rules/stages.md`. Keyphrase from the course facts (`seo.keyphrase`). Every review is real (no
 `data-placeholder`), every price comes from `C/DOMAIN.md`. Media Library alt text once per domain (ask first).
-`ltApply` → Preview Changes. **The user clicks Update.**
+`kti.apply` → Preview Changes. **The user clicks Update.**
 
 ## Stage 7 — Live check (after the user clicks Update)
-As `shared/rules/stages.md`, with `await ctcCheck('<live path>?v=<n>')` (logged out) and `ctcStatus`.
+As `shared/rules/stages.md`, with `await kti.check('<live path>?v=<n>')` (logged out) and `kti.status`.
 
 ## Stage 8 — Learn
 As `shared/rules/stages.md`. Fixed words → `fixed-content.json`.

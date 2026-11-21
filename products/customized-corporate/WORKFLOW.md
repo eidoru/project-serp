@@ -43,7 +43,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (old Step 2 "create the page" is
    (a `-2` suffix = it is).
 3. Page settings before the first save: 100% Width, title bar Hide, footer widgets/copyright No, Show First Featured
    Image No (names in `C/DOMAIN.md`).
-4. **Save Draft** once to get a post ID (`ctSaveDraft`; it refuses on a non-draft). Record the post ID, edit URL and
+4. **Save Draft** once to get a post ID (`kti.saveDraft`; it refuses on a non-draft). Record the post ID, edit URL and
    preview URL in `C/DOMAIN.md`. Status must read **Draft**. Never Publish / Schedule / change Visibility.
 
 **Every paste:**
@@ -52,7 +52,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (old Step 2 "create the page" is
   (`wp.data.dispatch('core/block-editor').resetBlocks([wp.blocks.createBlock('core/html',{content})])`).
 - Getting the file into the browser: `python3 -I shared/tools/pack.py P/page-copy.html` → gunzip in the
   page, check the sha (never retype the file).
-- **Draft:** `ctSaveDraft` / `ctApplyDraft` (checked by REST). **Published:** Preview Changes only (`ltApply`), the
+- **Draft:** `kti.saveDraft` / `kti.apply` (checked by REST). **Published:** Preview Changes only (`kti.apply`), the
   user clicks Update. Open the preview (`?page_id=<ID>&preview=true`) in a second tab.
 
 **Checkpoint:** the user reviews the preview.
@@ -70,7 +70,7 @@ As `shared/rules/stages.md`. Keyphrase "customized corporate training in <Countr
 replaced with a real quote, or the section is removed. Save Draft. **The user publishes.**
 
 ## Stage 7 — Live check (after the user publishes)
-As `shared/rules/stages.md`, with `ctCheck('<live path>')` (logged out). From now on the page follows the Lunch Talks
+As `shared/rules/stages.md`, with `kti.check('<live path>')` (logged out). From now on the page follows the Lunch Talks
 rule: Preview Changes only, the user clicks Update.
 
 ## Stage 8 — Learn

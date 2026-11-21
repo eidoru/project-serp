@@ -54,12 +54,16 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 ## Stage 3 · Put on website
 - **Fetch before you paste:** save the page's saved content as `P/live-page.html` and **commit** it before every paste.
 - Make sure no one else has the page open (one editor only), and that the post ID is the one in `C/DOMAIN.md`.
-- Paste and save a **preview** (published page) or a **draft** (new Customized page). Never Update or Publish.
+- Paste and save with **`kti.save` / `kti.apply` / `kti.pasteFull`** (`shared/tools/kti-browser.js`, pass
+  `{expectId: <post ID from DOMAIN.md>}`): a **draft** while the page is a draft, otherwise a **preview**. It refuses on
+  the wrong page or when another editor is open, and reports whether the live page stayed unchanged. Never Update or
+  Publish.
 - `page-copy.html` = exactly what was pasted.
 - Add one row to `P/audit-log.md` (format below).
 
 ## Stage 4 · Review and tweaks
-- Before the user's first review: the layout check at **320 / 375 / 768 / 1440 / 1920** (no sideways scroll, nothing
+- Before the user's first review: the layout check at **320 / 375 / 768 / 1440 / 1920** (set the width, then
+  `kti.layout()` in the preview tab; one call per width) (no sideways scroll, nothing
   cut off, even card rows, same spacing in every section, one H1, no duplicate IDs). Compact JSON numbers, screenshots
   only when the look itself is the question.
 - Compare each section with its mock-up → `P/review-notes.md` (*matches / differs on purpose / needs fix*), every round.
@@ -68,7 +72,8 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 - When the user signs off: `Signed off: <date> (user)` at the top of `review-notes.md`.
 
 ## Stage 5 · Photos (image prompts)
-- **Measure every photo slot** on the preview at 820 / 1024 / 1440 / 1920 px; the ratio and safe areas come from that.
+- **Measure every photo slot** on the preview at 820 / 1024 / 1440 / 1920 px (`kti.slots()` at each width); the ratio and
+  safe areas come from that.
 - `P/image-prompts.md` (one file, `image-prompt-rules.md`): one block per `IMG-xx` slot, in page order. The people,
   dress and places come from the country part of `C/DOMAIN.md` (*Photo style*); the product prompt adds only colours
   and mood. People as medium shots.
@@ -86,12 +91,15 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
   `wordpress-rules.md`): SEO title = H1 (within 600 px), keyphrase, meta description 120–140 chars containing it,
   Facebook/X image = hero, featured image = hero (hidden `_thumbnail_id`), and at the same time Avada **Show First
   Featured Image = No**.
+- Find the uploaded photos' Media IDs by file name with `kti.media('<file name>')` (read-only); set the SEO fields with
+  `kti.seo({title, description, keyphrase, breadcrumbs, imageId})` (it also sets the featured image and Show First Featured
+  Image = No, without saving).
 - Save the preview / draft. **The user clicks Update / Publish.** Media Library alt text: ask first (it saves at once).
 
 ## Stage 7 · Live check (after the user's Update)
-- Straight after the Update: REST says `modified` changed and the saved content = `page-copy.html`; template 100% Width,
+- Straight after the Update: `kti.afterUpdate('<sha of page-copy.html>')`: REST says `modified` changed and the saved content = `page-copy.html`; template 100% Width,
   title bar hidden, featured image = hero, no featured-image slideshow.
-- The live page logged out (cache-buster), with the layout check at 320 / 375 / 768 / 1440 / 1920: no 404 links, all
+- The live page logged out (cache-buster): `kti.check('<live path>?v=<n>')`, with the layout check at 320 / 375 / 768 / 1440 / 1920: no 404 links, all
   images load, 10 FAQs closed with one open at a time, the form shows with its CAPTCHA, no console errors, SEO title /
   meta / social image / breadcrumb match the H1, no "Lorem", "undefined", stand-ins, placeholders, wrong durations or
   wrong contact details. One report.

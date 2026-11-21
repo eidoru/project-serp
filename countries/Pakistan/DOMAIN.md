@@ -16,8 +16,8 @@ A site fact found later goes here once, with its date.
 | wp-admin | https://pakistan.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://pakistan.knowlesti.com/wp-admin/post-new.php?post_type=page |
 | Login | **WPS Hide Login 1.9.20** active: `/wp-admin/` works while signed in; the user signs in if the session ends (rechecked 2026-11-20: already signed in in the built-in browser) |
-| Theme · editor | **Avada 7.17 + Avada Builder 3.17** (was 7.16.4 / 3.16.4 on 2026-11-19), classic back-end builder. Elementor 4.4.1 active but not used. Paste via Avada **Code Block** (`products/lunch-talks/tools/lt-browser-helpers.js`) (rechecked 2026-11-20) |
-| Code Block encoding | **On** (base64; `ltCurrent()` decodes it) (2026-11-20) |
+| Theme · editor | **Avada 7.17 + Avada Builder 3.17** (was 7.16.4 / 3.16.4 on 2026-11-19), classic back-end builder. Elementor 4.4.1 active but not used. Paste via Avada **Code Block** (`shared/tools/kti-browser.js`) (rechecked 2026-11-20) |
+| Code Block encoding | **On** (base64; `kti.current()` decodes it) (2026-11-20) |
 | WordPress | (not recorded yet) |
 | Full-width template name | *100% Width* (`100-width.php`; in the template list beside Site Width, Blank Page, Contact, Elementor Canvas/Full Width, Side Navigation, Theme) (rechecked 2026-11-20) |
 | Page options to set | template 100% Width · title bar Hide (`_fusion[_page_title_bar]`) · footer widgets/copyright No · **Show First Featured Image No** (`_fusion[show_first_featured_image]`) |
@@ -87,7 +87,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 ## Notes for this site
 - **Cloudflare email protection is on** (2026-11-19): `mailto:` links are served as `/cdn-cgi/l/email-protection#…`
-  and decoded by Cloudflare's script. Normal; `ctCheck()` / `ctcCheck()` decode them. Don't "fix" it.
+  and decoded by Cloudflare's script. Normal; `kti.check()` decode them. Don't "fix" it.
 - A plain `curl` of a page gets **HTTP 406** (bot protection, 2026-11-20); the public REST API answers. Check pages in
   the browser.
 - Media REST (`/wp/v2/media`) lists nothing without the `X-WP-Nonce` header (`admin-ajax.php?action=rest-nonce`).
@@ -180,7 +180,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | **Preview only** (2026-11-20): final images + Yoast + featured image in preview `b54d0d8961d3d97e` = `corporate-training/page-copy.html`. Next: **the user clicks Update**, then Stage 7 |
+| Status | **Updated by the user, not checked yet**: on 2026-11-21 the live page shows the new course page (one H1, form 84425, 10 FAQs; seen in a read-only test of the browser helper). Preview `b54d0d8961d3d97e` = `corporate-training/page-copy.html`. Next: **Stage 7 live check** |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Pakistan (the old title has a typo: "21'st Century Skills In The Workplace…"; corrected in the editor, saved with the user's Update) |
 | Course staging page URL | https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ |
 | Course staging post ID | **83811** (old content: 15 Avada containers, 0 Code Blocks, template Site Width, last modified 2025-04-07; backup in commit 691afca) |

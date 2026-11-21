@@ -21,8 +21,8 @@ element selections, and retries caused by the site's HTTP 500s.
 
 ## For Claude
 - Start from an existing `build-page.py` (same domain: change content only; new domain: restyle). Don't write from scratch.
-- Use `products/lunch-talks/tools/`: `pack.py` once for the first paste, then `mkdiff.py` + `ltApply()` (helpers live in the site's
-  `localStorage.ltTools`, so each tweak sends only the diff).
+- Use `shared/tools/`: `pack.py` once for the first paste, then `mkdiff.py` + `kti.apply()` (`kti-browser.js` lives in the
+  site's `localStorage.ktiTools`, so each tweak sends only the diff). Measure with `kti.layout()` and `kti.slots()`.
 - Verify with compact JSON from JavaScript run in the page (Claude: `javascript_exec`) (positions, counts, computed styles); take screenshots only when
   the look itself is the question, and at small scale.
 - Read only the rules needed for the current step; `countries/<Country>/<product>/DESIGN.md` + `DOMAIN.md` replace re-reading templates

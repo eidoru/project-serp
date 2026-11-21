@@ -78,7 +78,7 @@
   (user, 2026-11-18). Don't restore them, don't ask about them, just work on the editor content.
 
 ## Preview Changes also writes some meta to the live post (found on Pakistan, 2026-11-20)
-- The `wp-preview=dopreview` POST (`ltPreview`) saves an autosave revision, and **Yoast and Avada save their meta to the
+- The `wp-preview=dopreview` POST (`kti.preview`) saves an autosave revision, and **Yoast and Avada save their meta to the
   parent post on revision saves**. So the Yoast title/description/social image and the `_fusion[...]` page options set in the
   editor become **live after the next Preview Changes**, before anyone clicks Update. Post content, template and
   `_thumbnail_id` stay unchanged until Update.

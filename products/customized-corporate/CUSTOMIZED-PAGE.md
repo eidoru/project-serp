@@ -21,10 +21,10 @@ Pakistan job (page 84403, the first finished Customized page).
   D11 photo hiding, subgrid cards, accordion), never another domain's look.
 
 ## Guardrails (every stage, every domain)
-- **New page, Draft only.** Save with **Save Draft** (`products/customized-corporate/tools/ct-browser-helpers.js` →
-  `ctSaveDraft`, which refuses on a page that is no longer a draft). **Never Publish, Schedule or change Visibility.**
-- **Once the user has published:** **Preview Changes only** (`products/lunch-talks/tools/lt-browser-helpers.js` →
-  `ltApply` / `ltPreview`), the user clicks Update. Check the status by REST before every save (`ctStatus`).
+- **New page, Draft only.** Save with `kti.save` (`shared/tools/kti-browser.js`): it does
+  **Save Draft** while the page is a draft, and refuses a draft save on a published page. **Never Publish, Schedule or change Visibility.**
+- **Once the user has published:** **Preview Changes only** (`kti.save` switches to it by
+  itself), the user clicks Update. `kti.save` checks the status by REST before every save.
 - Save the page's saved content as `P/live-page.html` and commit before every paste. One editor only.
 - One browser for the whole job. The user signs in, and enters every password, reCAPTCHA key and 2FA code. Deleting
   anything (forms, media) needs the user's OK each time.
@@ -37,7 +37,7 @@ Pakistan job (page 84403, the first finished Customized page).
 ## 1. Work out the job (do this first, in a few tool calls)
 1. Parse the arguments. Country folder = `countries/<Country>/` (spaces → hyphens). With no country given, ask.
 2. Find the state. Check from the **bottom up**: the lowest row that matches wins. If `C/DOMAIN.md` has a post ID, read
-   its REST status first (`ctStatus`).
+   its REST status first (`kti.status`).
 
 | What exists | State | Go to |
 |---|---|---|
@@ -65,13 +65,13 @@ the other files **only at the stage that needs them** (`shared/rules/token-savin
 | 0 Set up country | **`shared/NEW-COUNTRY.md`**, `R/wordpress-rules.md` (Known setup), `R/forminator-form.md`, `rules/form-notes.md` | `python3 -I shared/tools/new-country.py new <Country>` (new country) + `… add-product customized <Country>` (done when `… check` exits 0); the Customized part of `C/DOMAIN.md` (category pages + hub tabs, reviews page, logo); the Customized form; **no page exists yet** check | `DOMAIN.md` complete + the first-page decisions (§3) |
 | 1 Read mock-ups | `rules/customized-checklist.md`, `rules/content-notes.md`, `R/content-rules.md`, `rules/deviations.md`, `R/fidelity.md`, `R/layout-rules.md`; the mock-ups top to bottom | `P/section-map.md` (transcribed copy + *Corrections*, real reviews picked, 10 FAQ answers from KTI's published info, open questions with defaults), `P/DESIGN.md` (first page of the domain) | the user approves `section-map.md` (or the kickoff said "use defaults") |
 | 2 Build | `R/design-rules.md`, `R/footer.md`, `rules/form-notes.md`, `P/DESIGN.md`, the closest `build-page.py` | the Forminator form if the domain has none; `P/build-page.py` → `P/page-copy.html` with stand-ins | built and checked |
-| 3 Put on website | `products/customized-corporate/WORKFLOW.md` → Stage 3, `R/wordpress-rules.md` (Pasting) | the page (first time: title = H1, 100% Width, title bar Hide, footer No, Show First Featured Image No, **Save Draft**, post ID → `C/DOMAIN.md`); pasted, `ctSaveDraft`, preview | the user reviews the preview |
+| 3 Put on website | `products/customized-corporate/WORKFLOW.md` → Stage 3, `R/wordpress-rules.md` (Pasting) | the page (first time: title = H1, 100% Width, title bar Hide, footer No, Show First Featured Image No, **Save Draft**, post ID → `C/DOMAIN.md`); pasted, `kti.saveDraft`, preview | the user reviews the preview |
 | 4 Review / tweaks | `P/review-notes.md` | tweak rounds (§4); `review-notes.md` | layout signed off |
 | 5 Photos | `R/image-prompt-rules.md`, `rules/customized-checklist.md` → Photos | `P/image-prompts.md` (ratios **measured** at 820 / 1024 / 1440 / 1920 px; safe areas; people as medium shots; ChatGPT only generates) | the images are in the Media Library |
-| 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image), `rules/customized-checklist.md` → SEO | final images (alt text), Yoast, `_thumbnail_id`, Media Library alt text (ask first), no `data-placeholder` left, `ctSaveDraft` | **the user publishes** |
-| 7 Live check | `shared/rules/stages.md` → Stage 7 | `ctCheck()` on the live URL (logged out) + the 5-width layout check; the user tests the form | final sign-off |
+| 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image), `rules/customized-checklist.md` → SEO | final images (alt text), Yoast, `_thumbnail_id`, Media Library alt text (ask first), no `data-placeholder` left, `kti.saveDraft` | **the user publishes** |
+| 7 Live check | `shared/rules/stages.md` → Stage 7 | `kti.check()` on the live URL (logged out) + the 5-width layout check; the user tests the form | final sign-off |
 | 8 Learn | `shared/rules/stages.md` → Stage 8 | rules, `retro.md`, `shared/ideas.md`, commit | — |
-| audit | `P/audit-log.md`, git history | read-only: rebuild = `page-copy.html`? REST content sha = `page-copy.html`? `ctCheck()` on preview or live. Append an *Audit check* section + open items to `audit-log.md` | — |
+| audit | `P/audit-log.md`, git history | read-only: rebuild = `page-copy.html`? REST content sha = `page-copy.html`? `kti.check()` on preview or live. Append an *Audit check* section + open items to `audit-log.md` | — |
 
 ## 3. A new country: what changes from Pakistan
 Pakistan is the finished reference build. Reuse its **code and behaviour**, never its **look**.
@@ -106,11 +106,11 @@ python3 -I $P/build-page.py $S/new.html
 python3 -I shared/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
 python3 -I shared/tools/pack.py $S/diff.json      # prints gz-b64 + sha
 ```
-In the editor tab (install the helpers once per site origin, see each file's header):
-- **Draft:** `eval(localStorage.ltTools); eval(localStorage.ctTools); await ctApplyDraft("<gz-b64>")`
-- **Published:** `eval(localStorage.ltTools); await ltApply("<gz-b64>")` (Preview Changes; the user clicks Update)
+In the editor tab (install `shared/tools/kti-browser.js` once per site origin, see its header):
+`eval(localStorage.ktiTools); await kti.apply("<gz-b64>", {expectId: <post ID>})`: Save Draft on a draft page,
+Preview Changes on a published one (the user clicks Update).
 
-Before applying, save the current saved content as `P/live-page.html` (`ltCurrent()` = the editor's Code Block) and
+Before applying, save the current saved content as `P/live-page.html` (`kti.backup('code')`) and
 commit. When the result says `pasted` and `saved` (or `preview`) are true, `mv $S/new.html $P/page-copy.html`. Check with
 compact JSON at the widths the user asked for (quick = one width, full = 320/375/768/1440/1920); screenshots only when
 the look itself is the question. Add one `P/audit-log.md` row with the new sha and **draft saved** / **preview only** /

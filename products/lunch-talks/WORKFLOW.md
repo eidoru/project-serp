@@ -9,7 +9,7 @@ the shared stages 0–8 (it was Steps 0–7: old Step 2 = Stages 2–3, 3 = 4, 4
 - **Page target:** the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk*. Record its URL, post ID and
   edit URL. Also record whether the **Customized** page (§8 links to it) and a **privacy** page exist.
 - **Form:** the Lunch Talk form (`products/lunch-talks/rules/form-notes.md`, export Qatar 90291 or Seychelles 12274).
-- Load `products/lunch-talks/tools/lt-browser-helpers.js` into the editor tab once per site.
+- Load `shared/tools/kti-browser.js` into the site once (`localStorage.ktiTools`).
 
 **Checkpoint:** `new-country.py check` reports no open items, decisions included.
 
@@ -39,8 +39,8 @@ the shared stages 0–8 (it was Steps 0–7: old Step 2 = Stages 2–3, 3 = 4, 4
 1. Open the staging edit URL from `C/DOMAIN.md`. Save the post's current content as `P/live-page.html`, commit.
 2. Page settings: template **100% Width**, title bar **Hide**, footer widgets/copyright **No**, **Show First Featured
    Image No** (`shared/rules/wordpress-rules.md` → Page settings).
-3. First paste: `python3 -I shared/tools/pack.py P/page-copy.html` → `ltPasteFull(<b64>, sha)` (the
-   helpers in `localStorage.ltTools`). Later pastes: diffs with `ltApply` (`LUNCH-TALK.md` §4). Both paste, check the
+3. First paste: `python3 -I shared/tools/pack.py P/page-copy.html` → `kti.pasteFull(<b64>, sha, {expectId})`
+   (`shared/tools/kti-browser.js`). Later pastes: diffs with `kti.apply` (`LUNCH-TALK.md` §4). Both paste, check the
    sha and save the preview in one call. **Never Update.**
 
 **Why a local copy (`page-copy.html`)?** WordPress keeps only **one autosave** per user. If it is overwritten or
@@ -61,7 +61,7 @@ As `shared/rules/stages.md`. File names: `<topic>-lunch-talk-<country>-<section>
 **Checkpoint:** the final images are in the Media Library.
 
 ## Stage 6 — Final photos + SEO
-As `shared/rules/stages.md`. Keyphrase: the talk title + "lunch talk in <Country>". Re-paste with `ltApply`, Preview
+As `shared/rules/stages.md`. Keyphrase: the talk title + "lunch talk in <Country>". Re-paste with `kti.apply`, Preview
 Changes, update `page-copy.html`. **The user clicks Update.**
 
 **Checkpoint:** the user clicks Update.

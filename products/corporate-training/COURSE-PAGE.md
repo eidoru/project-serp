@@ -34,9 +34,9 @@ A course page is long, and most of its text is the same on every site, so it is 
 `P/build-page.py` reads all three and writes `P/page-copy.html`.
 
 ## Guardrails (every stage, every domain)
-- **Preview Changes only** (`ltApply` / `ltPasteFull` / `ltPreview`). **Never click Update or Publish, never change
+- **Preview Changes only** (`kti.save` / `kti.apply` / `kti.pasteFull`). **Never click Update or Publish, never change
   Visibility or the slug.** The user clicks Update (user, 2026-11-20; overrides the checklist's "publish every update
-  right away"). Check the page's REST status first (`ctcStatus`).
+  right away"). Check the page's REST status first (`kti.status`).
 - Save the page's content as `P/live-page.html` and commit before the first paste and before every later overwrite.
   Old page content is deleted only when the user asks.
 - One browser, one editor on the page. The user signs in and enters every password, reCAPTCHA key and 2FA code.
@@ -50,7 +50,7 @@ A course page is long, and most of its text is the same on every site, so it is 
 ## 1. Work out the job (do this first, in a few tool calls)
 1. Parse the arguments. Country folder = `countries/<Country>/` (spaces → hyphens). No country → ask.
 2. Find the state. Check from the **bottom up**: the lowest row that matches wins. If `C/DOMAIN.md` has the post ID, read
-   its REST status first (`ctcStatus(<ID>)`).
+   its REST status first (`kti.status(<ID>)`).
 
 | What exists | State | Go to |
 |---|---|---|
@@ -79,13 +79,13 @@ other files **only at the stage that needs them** (`shared/rules/token-saving.md
 | 0 Set up country | **`shared/NEW-COUNTRY.md`**, `R/wordpress-rules.md` (Known setup), `R/forminator-form.md`, `rules/form-notes.md` | `python3 -I shared/tools/new-country.py new <Country>` (new country) + `… add-product courses <Country>` (done when `… check` exits 0); the Corporate Training Courses part of `C/DOMAIN.md` (prices, top 6 categories, page target); the course form | `DOMAIN.md` complete + the first-page decisions (§3) |
 | 1 Read mock-ups | `rules/course-checklist.md`, `rules/content-notes.md`, `R/content-rules.md`, `rules/deviations.md`, `fixed-content.json`, `R/fidelity.md`, `R/layout-rules.md`; the mock-ups top to bottom | `P/live-page.html`; `P/section-map.md` (28 checklist sections, transcribed copy + *Corrections*, open questions with defaults) with its *Course facts* block; first course of the domain: `P/DESIGN.md`, the fixed-content wording | the user approves `section-map.md` |
 | 2 Build | `R/design-rules.md`, `R/footer.md`, `CC/customized-checklist.md` → Styling rules, `P/DESIGN.md` | `P/build-page.py` → `P/page-copy.html` with stand-ins | built and checked |
-| 3 Put on website | `products/corporate-training/WORKFLOW.md` → Stage 3, `R/wordpress-rules.md` (Pasting, Page settings) | `P/live-page.html` committed; old builder content → one Code Block; `ltPasteFull`; preview | the user reviews the preview |
+| 3 Put on website | `products/corporate-training/WORKFLOW.md` → Stage 3, `R/wordpress-rules.md` (Pasting, Page settings) | `P/live-page.html` committed; old builder content → one Code Block; `kti.pasteFull`; preview | the user reviews the preview |
 | 4 Review / tweaks | `P/review-notes.md` | tweak rounds (§4); `review-notes.md` | layout signed off (`Signed off: <date> (user)`) |
 | 5 Photos (once per domain) | `R/image-prompt-rules.md`, `CC/customized-checklist.md` → Photos, `rules/course-checklist.md` → Images | `P/image-prompts.md` (every slot of the image library, ratios **measured** at 820 / 1024 / 1440 / 1920 px, safe areas, people as medium shots) | the images are in the Media Library |
-| 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image), `rules/course-checklist.md` → SEO | final images (alt text), Yoast, `_thumbnail_id`, Media Library alt text (ask first, once per domain), no `data-placeholder` left, `ltApply` → preview | **the user clicks Update** |
-| 7 Live check | `shared/rules/stages.md` → Stage 7 | `ctcCheck()` on the live URL (logged out, cache-buster) + the 5-width layout check; the user tests the form | final sign-off |
+| 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image), `rules/course-checklist.md` → SEO | final images (alt text), Yoast, `_thumbnail_id`, Media Library alt text (ask first, once per domain), no `data-placeholder` left, `kti.apply` → preview | **the user clicks Update** |
+| 7 Live check | `shared/rules/stages.md` → Stage 7 | `kti.check()` on the live URL (logged out, cache-buster) + the 5-width layout check; the user tests the form | final sign-off |
 | 8 Learn | `shared/rules/stages.md` → Stage 8 | rules, `retro.md`, `shared/ideas.md`, commit | — |
-| audit | `P/audit-log.md`, git history | read-only: rebuild = `page-copy.html`? REST content sha = `page-copy.html`? `ctcCheck()` on preview or live. Append an *Audit check* section + open items to `audit-log.md` | — |
+| audit | `P/audit-log.md`, git history | read-only: rebuild = `page-copy.html`? REST content sha = `page-copy.html`? `kti.check()` on preview or live. Append an *Audit check* section + open items to `audit-log.md` | — |
 
 ## 3. A new domain
 - **Ask the first-page decisions in one message** (the Corporate Training Courses part of `shared/DOMAIN-TEMPLATE.md`),
@@ -107,14 +107,14 @@ python3 -I shared/tools/pack.py $S/diff.json      # prints gz-b64 + sha
 After a redesign, `python3 -I shared/tools/prune-css.py $P/build-page.py $S/new.html` drops CSS
 rules no longer used, then rebuild. Then `python3 -I shared/tools/list-margins.py $P/build-page.py
 $S/new.html` so margins on list classes beat the theme's list reset, and rebuild.
-Send the packed diff in checked 1100-character slices (`CLAUDE.md`). In the editor tab (install the helpers once per site
-origin, see each file's header): `eval(localStorage.ltTools); eval(localStorage.ctcTools); await ltApply("<gz-b64>")`
-(Preview Changes; the user clicks Update).
+Send the packed diff in checked 1100-character slices (`CLAUDE.md`). In the editor tab (install `shared/tools/kti-browser.js` once per site
+origin, see its header): `eval(localStorage.ktiTools); await kti.apply("<gz-b64>", {expectId: <post ID>})` (Preview
+Changes; the user clicks Update).
 
 WordPress strips `url(data:…)` from inline `style=""` attributes (custom properties like `--i:3` survive): put images in
 the page's `<style>` block, never in a `style` attribute (2026-11-20).
 
-Before applying, save the current editor content as `P/live-page.html` (`ctcBackup()` →
+Before applying, save the current editor content as `P/live-page.html` (`kti.backup()` →
 `shared/tools/unpack.py`) and commit. When the result says `pasted` and `preview` are true,
 `mv $S/new.html $P/page-copy.html`. Check with compact JSON at the widths the user asked for (quick = one width, full =
 320/375/768/1440/1920); screenshots only when the look itself is the question. Add one `P/audit-log.md` row with the new

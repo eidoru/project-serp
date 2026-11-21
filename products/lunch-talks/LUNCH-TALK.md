@@ -90,9 +90,9 @@ python3 -I $P/build-page.py $S/new.html
 python3 -I shared/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
 python3 -I shared/tools/pack.py $S/diff.json          # prints gz-b64 + sha
 ```
-In the editor tab: `eval(localStorage.ltTools); await ltApply("<gz-b64>")`. If `ltTools` is missing on this origin,
-install `products/lunch-talks/tools/lt-browser-helpers.js` first (`localStorage.setItem('ltTools', …)`); the first full
-paste of a page uses `ltPasteFull`. Before applying, save the editor content as `P/live-page.html` and commit. When
+In the editor tab: `eval(localStorage.ktiTools); await kti.apply("<gz-b64>", {expectId: <post ID>})`. If `ktiTools` is
+missing on this origin, install `shared/tools/kti-browser.js` first (`localStorage.setItem('ktiTools', …)`); the first
+full paste of a page uses `kti.pasteFull`. Before applying, save the editor content as `P/live-page.html` and commit. When
 `pasted` and `preview` are true, `mv $S/new.html $P/page-copy.html`. Check with compact JSON at the widths the user asked
 for (quick = one width, full = 320/375/768/1440/1920); screenshots only when the look itself is the question. Add one
 `P/audit-log.md` row with the new sha and "preview only" or "live".

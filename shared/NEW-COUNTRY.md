@@ -53,7 +53,8 @@ Open `wp-admin` in the browser. If you see a login page or a 404 (the login URL 
 signs in. Record the access row (date, agent, browser).
 
 ### N4 · Site checks (one list for every product)
-Record each answer in the country part of `DOMAIN.md`. Each one caused rework on Qatar or Pakistan.
+In a wp-admin tab, `eval(localStorage.ktiTools); await kti.siteCheck([<paths to test>])` (read-only) answers most of
+this list in one call. Record each answer in the country part of `DOMAIN.md`. Each one caused rework on Qatar or Pakistan.
 1. Theme and **editor**: Avada Builder (classic) Code Block, or the block editor's Custom HTML block. Versions.
 2. **Header position**: a side header needs container queries. Fonts the theme already loads.
 3. The full-width template name. Page options: title bar, footer widgets/copyright, **Show First Featured Image**.

@@ -3,7 +3,7 @@
 
   python3 -I shared/tools/unpack.py <P>/live-page.html [<expected sha>] < b64.txt     (or the b64 as the 3rd argument)
 
-The browser helpers (ctcBackup(), ltCurrent() packed) give {b64, sha, bytes}: b64 = base64(gzip(raw content)),
+The browser helpers (kti.backup(), kti.current() packed) give {b64, sha, bytes}: b64 = base64(gzip(raw content)),
 sha = sha256[:16] of the raw content. This writes the raw content and checks the sha.
 It replaces `live-page.html` only when git has the old one (commit before every paste, AGENTS.md rule 4); any other
 existing file is never overwritten.

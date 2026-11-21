@@ -11,7 +11,7 @@ Reads three kinds of words (products/corporate-training/COURSE-PAGE.md → Where
 Look: DESIGN.md (this folder). Techniques (hero, map, reviews, FAQ, form, footer) from
 countries/Pakistan/customized-corporate/build-page.py; the look is
 this domain's course templates, not the Customized page. Spelling: UK (decision 4).
-Markup contract: tools/ctc-browser-helpers.js → ctcCheck (ids ctc-*, .ctc-module, [data-session], [data-break],
+Markup contract: shared/tools/kti-browser.js → kti.check (ids ctc-*, .ctc-module, [data-session], [data-break],
 .ctc-price, .ctc-review, .ctc-pin, details.ctc-faq, data-standin, data-placeholder, data-img).
 Written 2026-11-20 (first course: 21st-century-skills)."""
 import html, json, math, os, re, sys
