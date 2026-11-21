@@ -97,7 +97,7 @@ def checks(items, cls="ct-checks"):
 S_MEET = ("2024/06/Leadership-Training-Courses-in-Pakistan.png", 83823, 2000, 1167)
 S_TEAM = ("2024/03/Corporate-Courses-in-Pakistan.png", 82865, 300, 200)
 # final ChatGPT images (uploaded by the user 2026-11-19; alt text from image-prompts.md)
-F_HERO = ("2026/11/customized-corporate-training-pakistan-hero.png", 84423, 1254, 1254)   # v2, readable whiteboard (user upload 2026-11-20; 84417 deleted)
+F_HERO = ("2026/11/customized-corporate-training-pakistan-hero.webp", 84453, 1600, 1600)   # v2 as .webp (user upload 2026-11-21; PNG 84423 and 84417 deleted)
 F_FIT = ("2026/11/customized-corporate-training-pakistan-fit.webp", 84416, 1600, 1600)
 F_CTA = ("2026/11/customized-corporate-training-pakistan-cta.webp", 84415, 2400, 1000)
 A_HERO = "A facilitator leading a customized training workshop for a team of Pakistani professionals in a modern Islamabad office"
