@@ -1,6 +1,6 @@
 // Course page browser helpers: run in the WordPress EDITOR tab (post.php?post=<ID>&action=edit) of a course page.
 // Needs the Lunch Talks helpers first (ltSha, ltWait, ltCurrent, ltPaste, ltPreview, ltApply, ltPasteFull):
-// ../../Lunch Talks/tools/lt-browser-helpers.js. Install both once per site origin (they live in localStorage):
+// products/lunch-talks/tools/lt-browser-helpers.js. Install both once per site origin (they live in localStorage):
 //   localStorage.setItem('ltTools', `<lt-browser-helpers.js>`); localStorage.setItem('ctcTools', `<this whole file>`)
 // Then:  eval(localStorage.ltTools); eval(localStorage.ctcTools); await ctcStatus()
 //
@@ -30,13 +30,13 @@ window.ctcStatus = async (id = ctcPostId()) => {
            sha: html ? await ltSha(html) : null };
 };
 
-// Find course pages by title (Step 1): ctcFind('21st Century Skills')
+// Find course pages by title (Stage 1): ctcFind('21st Century Skills')
 window.ctcFind = async q => (await ctcRest(`pages?search=${encodeURIComponent(q)}&per_page=20&status=publish,draft,private&_fields=id,title,link,status,template`))
   .map(p => ({ id: p.id, title: p.title?.rendered, link: p.link, status: p.status, template: p.template }));
 
 // Backup for tools/unpack.py. what = 'raw': the SAVED post content (shortcodes and all; use it before the first paste)
 // or 'code': the Code Block HTML now in the editor (before each later overwrite, like the other projects' backups).
-// Returns {what, id, bytes, sha, b64}; then: python3 -I tools/unpack.py <P>/backups/<name>.html <sha> <b64>
+// Returns {what, id, bytes, sha, b64}; then: python3 -I products/corporate-training/tools/unpack.py <P>/live-page.html <sha> <b64>
 window.ctcBackup = async (what = 'raw', id = ctcPostId()) => {
   const s = what === 'code' ? ltCurrent() : (await ctcRest(`pages/${id}?context=edit`)).content?.raw;
   if (s == null) throw new Error(`nothing to back up (${what})`);
@@ -46,12 +46,12 @@ window.ctcBackup = async (what = 'raw', id = ctcPostId()) => {
   return { what, id, bytes: new TextEncoder().encode(s).length, sha: await ltSha(s), b64: btoa(bin) };
 };
 
-// The 28 checklist sections (rules/course-checklist.md) + footer, as build-course.py must emit them.
+// The 28 checklist sections (rules/course-checklist.md) + footer, as build-page.py must emit them.
 window.ctcSections = ['hero', 'glance', 'why', 'challenges', 'outcomes', 'apply', 'framework', 'curriculum', 'scenarios',
   'choose', 'audience', 'prereq', 'assess', 'local', 'custom', 'formats', 'learn', 'agenda', 'resources', 'pricing',
   'evidence', 'reviews', 'faq', 'courses', 'locations', 'cta', 'process', 'enquire', 'footer'].map(s => 'ctc-' + s);
 
-// Final sweep (WORKFLOW Step 6, or an audit): fetch a page LOGGED OUT and count what the checklist requires.
+// Final sweep (Stage 7, or an audit): fetch a page LOGGED OUT and count what the checklist requires.
 // url: the live URL with a cache-buster (?v=<n>), or the preview URL (then loggedOut=false: previews need the session).
 window.ctcCheck = async (url, loggedOut = true) => {
   const r = await fetch(url, { credentials: loggedOut ? 'omit' : 'same-origin', cache: 'no-store' });

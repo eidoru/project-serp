@@ -1,0 +1,56 @@
+# Content rules — where the words come from (every product)
+
+Merged 2026-11-21 from the Customized (2026-11-19) and Corporate Training Courses (2026-11-20) content rules.
+Each product's `rules/content-notes.md` says **where its words come from** (staging post, checklist, old page). This
+file holds what is the same everywhere: how to transcribe and correct mock-up copy, and the honesty rules.
+
+## Sources, in order
+1. **The product checklist** decides what each section contains and how many items.
+2. **The product's own source** (its `content-notes.md`): the Lunch Talk staging post, the Customized checklist, the
+   old course page's facts.
+3. **The mock-ups** give the look, and the **wording** wherever the checklist leaves it open (headings, intros,
+   labels, card lines), except for Lunch Talks, where the mock-ups are design only.
+4. **Write new copy only to fill a gap**, in the mock-up's voice, about this page's topic in this country.
+
+**Fixed words vs country words.** Words that are the same on every site of a product live in
+`products/<product>/fixed-content.json` (a country builder may override a part). Words about one country or one page
+are written for it. `section-map.md` marks each section as *fixed* or *country*, so the build knows what is new.
+
+## Transcribe, then correct
+Transcribe each mock-up section's copy into `section-map.md` (eyebrow label, heading, intro, list items, card titles and
+lines, button labels, FAQ questions, footer links). Keep the wording where it is right; don't rewrite good copy. Record
+every fix under *Corrections*:
+
+| Problem in AI-made mock-ups | Fix |
+|---|---|
+| Typos and garbled words ("Be Your People", "cities, and cities", "Quetan", "FAQS · FAQES", "Proghtes") | the obvious intended word; if unclear, a plain phrase that fits the button or heading |
+| Counts that break a rule (8 FAQs, 20 FAQs, 8 modules, a lone button, 3 hero buttons) | the rule's count (10 FAQs, D7; card band, D8; the checklist's counts) |
+| A marketing headline styled bigger than the page title | the page title is the only H1; the headline becomes the subtitle or label |
+| Prices that are implausible or in another currency | the prices in `DOMAIN.md` |
+| Invented proof ("Verified Review", star ratings, "trusted by" badges) | real reviews only (Honesty, below) |
+| Wrong or duplicate map pins, cities in the wrong place | real cities at their true positions (`layout-rules.md` → maps) |
+| Wrong emails, phones, addresses | `contact@knowlesti.sg`; a phone or address only if `DOMAIN.md` has a real one |
+| Old years (© 2024) | the current year |
+| Links to things that don't exist ("Download full course catalogue") | the closest real page (hub, category page, Customized page), or drop it |
+| US/UK spelling mix | one spelling throughout: the domain's first-page decision |
+
+## Honesty (never invent proof or prices)
+- **Testimonials, client names, job titles, companies, star ratings, statistics, awards, certifications and "trusted
+  by" claims must be real.** AI mock-ups make them up (e.g. a quote "attributed" to a real national bank).
+- **Reviews** come from the domain's reviews page (or another KTI domain's), quoted **word for word** (an ellipsis for
+  cuts is fine), attributed exactly as published (course, company, date, and the company's own logo where the product
+  shows logos). No stars unless a rating was published.
+- **No real reviews yet:** keep the layout, attribute generically (role + sector, never a real organisation's name),
+  mark each card `data-placeholder="testimonial"`, and say so in every hand-off. **Never hand a page over for Update or
+  Publish with placeholders**: replace them or remove the section.
+- **Prices** come only from `DOMAIN.md` (the domain's existing pages or the user). Never from a mock-up, never
+  estimated, never converted from another currency without the user's OK.
+- **National goals** are named as the country publishes them (e.g. "Pakistan Vision 2025", "UAE Vision 2031"); check
+  the name and year on an official source at Stage 0 and note it in `DOMAIN.md`.
+- **FAQ answers** come from KTI's published information (the domain's own pages, other KTI pages of the same product,
+  the Lunch Talk and Customized FAQs). Don't promise prices, guarantees, accreditations or response times KTI hasn't
+  published. KTI's standard reply promise: **"within 1 working day"**.
+- **Scenario and example cards** are illustrations of work situations, not case studies: no real company names.
+
+## Placeholders in rules and prompts
+`[Country]` = the domain's country · `[Cities]` = the domain's city list (`DOMAIN.md`).

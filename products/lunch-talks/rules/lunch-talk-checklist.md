@@ -9,7 +9,7 @@ shapes, card styles and colours follow the domain's template images, within `des
 Placeholders: **[Topic]** = the **staging post's topic** (Qatar: "10 Ways to Overcome a Fear of
 Networking"), never the template's · **[Country]** · **[City]**.
 Tags: *topic* = written per talk · *fixed* = same on every talk (only country changes) ·
-*country* = set once per domain (store it in `countries/<Domain>/DOMAIN.md`).
+*country* = set once per domain (store it in `countries/<Country>/DOMAIN.md`).
 
 Every section has a **small label + heading + 1–2 sentence intro** unless noted.
 **Optional** items (keep only if the template shows them): handwritten taglines, bottom bars/banners,
@@ -42,6 +42,6 @@ The Qatar template order is 01–10 the same, then **11 FAQ → 12 CTA → 13 fo
 **the user wants the template order kept: FAQ → CTA → form** (2026-11-18, U8). Template FAQ has 20 questions, so cut to the 10 above.
 
 ## SEO & final checks
-Run these at the end; see `WORKFLOW.md` Step 6. Yoast: SEO title = H1 (no site name, ≤600px) ·
+Run these at the end; see `shared/rules/stages.md` Stage 7. Yoast: SEO title = H1 (no site name, ≤600px) ·
 focus keyphrase · meta description 120–140 chars containing it · Facebook/X image = hero ·
 featured image = hero · all images have alt text.

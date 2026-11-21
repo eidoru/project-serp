@@ -3,7 +3,7 @@
 **Source: the user's checklist, 2026-11-19** (based on the UAE page, ae.knowlesti.com page 89428).
 It **supersedes the template's copy and section contents**; the templates still set the look (`DESIGN.md`).
 Content is required; design is flexible (layout, shapes, card styles and colours follow that country's templates,
-within `../Lunch Talks/rules/design-rules.md`). First applied: Pakistan, 2026-11-19 (page 84403).
+within `shared/rules/design-rules.md`). First applied: Pakistan, 2026-11-19 (page 84403).
 
 - Placeholders: `[Country]` = the domain's country · `[City]` = a main city there.
 - Tags: **Fixed** = same text on every domain (only the country changes) · **Per country** = set per domain
@@ -29,7 +29,7 @@ within `../Lunch Talks/rules/design-rules.md`). First applied: Pakistan, 2026-11
 | 10 | `ct-testimonials` | **What clients say** | Heading + intro · **3 real reviews, word for word** from [Country]'s reviews page, each with quote, course attended, company, date and **company logo** (logo matches the company). No reviews page → another KTI domain's (e.g. knowlesti.sg). Prefer reviews not used on the course template page |
 | 11 | `ct-faq` | **FAQ** | Heading (e.g. "Questions we are asked most") + intro naming [Country] · **exactly 10**, all closed on load, one open at a time; topics: choosing the right course · where training is delivered in [Country] · live online and in-house · response time · several teams or locations at once · what can be customized · industry-specific examples · what affects the quote and lead time · how far ahead to book · certificate · the locations answer names the same cities as the map · answers based on KTI's published FAQ answers, not invented · closed rows all the same height (user, 2026-11-19) · (optional) [Country] image as section background |
 | 12 | `ct-cta` | **Shape the right program for your team** | Heading + intro · [Country] skyline/landmark image **as the background** · button to explore all corporate courses (hub) · 4 benefits: tailored to your goals · practical and relevant learning · support from [Country]-based experts · results that make a difference. **No promise cards over the photo** (user, 2026-11-19: "Remove the ct-promises inside the ct-cta section") |
-| — | `ct-footer` | **Global footer** | Not part of the checklist: the **common KTI footer** used on Nigeria + Qatar (`../Lunch Talks/rules/footer.md`), built in-page and localised (user, 2026-11-19). Theme footer hidden |
+| — | `ct-footer` | **Global footer** | Not part of the checklist: the **common KTI footer** used on Nigeria + Qatar (`shared/rules/footer.md`), built in-page and localised (user, 2026-11-19). Theme footer hidden |
 
 ## Styling rules from the Pakistan review (user, 2026-11-19; carry to every domain)
 - **Blockquotes on tinted cards:** Avada gives every `blockquote` a grey (#f6f6f6) box. Reset it
@@ -46,7 +46,7 @@ within `../Lunch Talks/rules/design-rules.md`). First applied: Pakistan, 2026-11
 - **Theme `ul` padding:** `.ct-page ul{padding:0}` beats a bare class, so list padding/margins need `.ct-page .ct-…` (the enquiry list lost its padding this way).
 - **Section H2 size:** Avada's `.post-content h2` (0,1,1) beats a bare `.ct-h2`; scope it as `.ct-page .ct-h2`.
 
-## Photos (~4, `../Lunch Talks/rules/fidelity.md`)
+## Photos (~4, `shared/rules/fidelity.md`)
 Hero · Fit-to-your-team · CTA skyline background · (optional) one more. Topic tiles, map and footer are SVG/CSS.
 - **Prompt ratios (2026-11-19, Pakistan):** these slots fill their layout (`aspect-ratio:auto`), so their shape changes with
   width. Measure each slot on the preview at 820 / 1024 / 1440 / 1920 px and pick a ratio that crops well across the range
@@ -62,7 +62,7 @@ Hero · Fit-to-your-team · CTA skyline background · (optional) one more. Topic
 
 ## SEO & final checks
 Yoast SEO title = H1 · keyphrase "customized corporate training in [Country]" · meta description 120–140 chars
-with the keyphrase · Facebook/X image = hero · featured image = hero. Then WORKFLOW Step 7.
+with the keyphrase · Facebook/X image = hero · featured image = hero. Then Stage 7.
 
 - **Media Library alt text (user, 2026-11-19, Pakistan):** when the final images are uploaded, also set each item's alt text
   in the Media Library (same text as the page `<img>`, from `image-prompts.md`). Uploads arrive with it empty. It saves at once, so ask first.

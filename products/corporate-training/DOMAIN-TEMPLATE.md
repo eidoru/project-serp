@@ -12,7 +12,7 @@
 | Header position | top / left side header (→ container queries) |
 | Theme fonts loaded | |
 | Forms plugin | Forminator (confirm installed) |
-| Course form ID | (one form for every course page of this domain, `rules/forminator-form.md`) |
+| Course form ID | (one form for every course page of this domain, `products/corporate-training/rules/form-notes.md`) |
 | Contact email | contact@knowlesti.sg |
 | Form "From" | Knowles Training Institute <Country> · it@ssgc.group or clyde@ssgc.group (WP Mail SMTP) |
 | Phone default | <cc> +<dial code> |

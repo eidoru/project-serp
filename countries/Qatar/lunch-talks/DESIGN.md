@@ -3,7 +3,7 @@
 **Qatar-only.** Built from the Qatar templates and the user's choices on 2026-11-18 (first page: Fear of Networking).
 Later Qatar pages reuse this look (one look per site). **Other domains don't copy it**: they take the
 *essence* rules from `rules/design-rules.md` and get their own look from their own templates.
-Reference build: `countries/Qatar/fear-of-networking/build-page.py` (copy it for the next Qatar talk and change only the content).
+Reference build: `countries/Qatar/lunch-talks/build-page.py` (copy it for the next Qatar talk and change only the content).
 
 ## Site setup that shapes the layout
 - **Left vertical side header (~360px).** The page column is ~1035–1095px at a 1440px window, so the layout uses
@@ -11,7 +11,7 @@ Reference build: `countries/Qatar/fear-of-networking/build-page.py` (copy it for
 - Avada needs: template **100% Width**, title bar **Hide**, footer widgets + copyright **No**,
   **Show First Featured Image = No**, and page-scoped CSS that removes `#main` padding, the 1170px row and column spacing.
 - Fonts: the site loads Raleway only → Google Fonts **Source Serif 4** (600/700) + **Inter** (400–700).
-- Form: **Forminator 90291** "Lunch Talks Enquiry in Qatar" (reuse it). Map data: `countries/Qatar/qatar-map.json`.
+- Form: **Forminator 90291** "Lunch Talks Enquiry in Qatar" (reuse it). Map data: `countries/Qatar/map/qatar-map.json`.
 
 ## Look
 | Element | Qatar choice |

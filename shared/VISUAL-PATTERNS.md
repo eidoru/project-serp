@@ -13,9 +13,9 @@ section headings, copy and card counts quoted below only show what the live page
 comes from each project's checklist, the staging post or the template.
 
 **How it fits with the rules.** This is a description of what the finished pages look like, not a new rulebook.
-Where it disagrees with `../Lunch Talks/rules/*.md`, `../Customized Corporate Training/rules/*.md` or a domain's
+Where it disagrees with `shared/rules/*.md`, `products/*/rules/*.md` or a domain's
 `DESIGN.md`, **those win**. Each domain still takes its *own* palette and motifs from its own templates
-(`../Lunch Talks/rules/fidelity.md`): the patterns below are the shared skeleton, never a look to copy.
+(`shared/rules/fidelity.md`): the patterns below are the shared skeleton, never a look to copy.
 
 Reference screenshots (1440px desktop, scaled to 900px wide) are in `reference/visual/`:
 | File | What it shows |

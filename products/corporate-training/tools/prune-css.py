@@ -1,5 +1,5 @@
-"""Drop CSS rules (or selectors) in build-course.py whose .ctc-* classes no longer appear in the built page markup.
-Usage: python3 -I prune.py <build-course.py> <built.html>"""
+"""Drop CSS rules (or selectors) in build-page.py whose .ctc-* classes no longer appear in the built page markup.
+Usage: python3 -I products/corporate-training/tools/prune-css.py <build-page.py> <built.html>"""
 import re, sys
 builder, html = sys.argv[1], open(sys.argv[2]).read()
 body = re.sub(r"<style>.*?</style>", "", html, flags=re.S)

@@ -43,7 +43,7 @@ record the answers here, and reuse them on every later Customized page of this d
 |---|---|---|---|
 | 1 | Content | the user's checklist `rules/customized-checklist.md` + template copy for gaps / template copy only | checklist (2026-11-19) |
 | 2 | Form | the Nigeria form (export Pakistan 84407 or Nigeria 8531) / the template's fields | Nigeria form |
-| 3 | Footer | global KTI footer (`../Lunch Talks/rules/footer.md`) / the template's footer | global footer |
+| 3 | Footer | global KTI footer (`shared/rules/footer.md`) / the template's footer | global footer |
 | 4 | Testimonials | 3 real reviews from this domain's reviews page / another KTI domain's / remove | Pakistan reviews page (Singapore clients) |
 | 5 | Spelling | match the domain: US "customized / program" or UK "customised / programme" | US |
 | 6 | Photos | ~4 (hero, fit, CTA background, optional one) · hidden on phones ≤767px | 3, hidden ≤767px |
@@ -56,7 +56,7 @@ record the answers here, and reuse them on every later Customized page of this d
 | 1–9 | | |
 
 ## Templates on file
-`countries/<Country>/customized-corporate-training/templates/template-1…n.png` (design **and** content).
+`countries/<Country>/customized-corporate/templates/template-1…n.png` (design **and** content).
 
 ## Domain-specific notes
 -

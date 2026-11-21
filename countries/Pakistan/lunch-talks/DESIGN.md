@@ -1,9 +1,9 @@
 # Pakistan design system (pakistan.knowlesti.com) · Lunch Talks
 
-**Lunch Talks only.** From `fear-of-networking/templates/template-1–5.png`, 2026-11-20 (offline stage run).
+**Lunch Talks only.** From `templates/template-1–5.png`, 2026-11-20 (offline stage run).
 The Pakistan **Customized** page has its own look (deep green / amber, serif): don't mix the two.
 Technique (container queries, Avada overrides, D11 photo hiding, accordion JS) comes from Qatar's `build-page.py`; the look does not.
-Reference build: `countries/Pakistan/fear-of-networking/build-page.py` (rebuilt 2026-11-20, pasted on staging 81992).
+Reference build: `countries/Pakistan/lunch-talks/build-page.py` (rebuilt 2026-11-20, pasted on staging 81992).
 
 ## Site setup that shapes the layout
 - **Left side header** → `.lt-page{container:lt / inline-size}`, breakpoints **1000** / 900 / 640px. The page column is **~1095px at a

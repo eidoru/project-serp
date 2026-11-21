@@ -1,10 +1,10 @@
 # Course Enquiry Form (Forminator)
 
 **User, 2026-11-20: course pages use the Nigeria form**, the same fields as the Customized pages
-(`../Customized Corporate Training/rules/forminator-form.md`: Name · Phone · Email · Company · Number of participants ·
+(`products/customized-corporate/rules/form-notes.md`: Name · Phone · Email · Company · Number of participants ·
 Training needs · Consent · reCAPTCHA · "Send My Enquiry"). This **overrides checklist §28**, which asks for the SG
-enquiry-form layout with a "Training topic or course title" field. Behaviour, reCAPTCHA and testing follow
-`../Lunch Talks/rules/forminator-form.md`.
+enquiry-form layout with a "Training topic or course title" field. The method (export → localise → import, styling,
+testing) is in `shared/rules/forminator-form.md`.
 
 ## One form per domain, shared by every course page
 *(default, first-page decision 2; check on the first page)*
@@ -12,7 +12,7 @@ enquiry-form layout with a "Training topic or course title" field. Behaviour, re
   (Pakistan **84407**, Nigeria 8531), change the name and subject, import it, and record its ID in `DOMAIN.md` →
   *Course form ID*. Every course page of the domain embeds that one form.
 - The email shows **which course** the enquiry came from: Nigeria's email body already has *Page* and *Page link* rows.
-  Put Forminator's `{embed_title}` macro in the subject too, then confirm it in the first test enquiry. If the macro
+  Put Forminator's `{embed_title}` macro in the subject too, then the user confirms it in their test enquiry. If the macro
   doesn't fill in, keep the plain subject and rely on the *Page* row.
 - Alternative the user may pick instead: embed the Customized form ID itself (no new form; subject says "Customized").
 
@@ -41,5 +41,5 @@ enquiry. See our privacy policy." with the privacy-policy link.
 
 ## Test values
 As Customized: Name John Doe · Email adrian.gerbise@gmail.com · Phone +63 9602074809 · Company Test Company ·
-Number of participants 5 · Training needs "Testing" · consent ticked. **The user ticks the reCAPTCHA.**
-Test on the domain's first course page; later course pages share the form, so check it renders with its CAPTCHA.
+Number of participants 5 · Training needs "Testing" · consent ticked. **The user sends the test enquiry themself** (2026-11-21).
+The agent only checks that the form renders with its CAPTCHA.

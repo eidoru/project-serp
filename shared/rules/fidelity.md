@@ -55,7 +55,7 @@ simpler equivalent that still feels like the template.
   Flexible timing · Designed around your organisation").
 
 ## How to apply this in the workflow
-- In `section-map.md` (Step 1), give every section 3 short lines: **Keep** (soul) · **Simplify**
+- In `section-map.md` (Stage 1), give every section 3 short lines: **Keep** (soul) · **Simplify**
   (and to what) · **Add** (SOP gaps). The user approves this before any HTML is written.
 - Aim for **about 4 photos per page** (hero, workplace application, delivery, CTA). Only those get
   image prompts. Everything else is CSS/SVG.

@@ -1,8 +1,9 @@
-# Global Footer (all Lunch Talks)
+# Global Footer (every product)
 
-Source: the user's reference image, 2026-11-18 → `rules/reference/global-footer-qatar.png`.
-This footer is used on **every Lunch Talk page, on every domain**. Only the **localised** items
-change per domain (marked 🌐 below; the values go in `countries/<Domain>/DOMAIN.md`).
+Source: the user's reference image, 2026-11-18 → `shared/rules/reference/global-footer-qatar.png`.
+This footer is used on **every Lunch Talk page, on every domain**, and on the Customized and course pages too
+(their checklists and `deviations.md`). Only the **localised** items
+change per domain (marked 🌐 below; the values go in `countries/<Country>/DOMAIN.md`).
 
 ## Layout
 - White background. **4 columns** separated by thin light-grey vertical dividers. Generous padding.

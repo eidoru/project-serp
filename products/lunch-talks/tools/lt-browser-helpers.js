@@ -55,7 +55,7 @@ window.ltApply = async d => {
   return { sha, pasted, preview: preview.ok, tries: preview.tries };
 };
 
-// Full upload (first paste of a page): ltPasteFull(<gz-b64 of staging-copy.html>, '<sha>')
+// Full upload (first paste of a page): ltPasteFull(<gz-b64 of page-copy.html>, '<sha>')
 window.ltPasteFull = async (b64, expectSha) => {
   const s = await ltGunzip(b64);
   const sha = await ltSha(s);

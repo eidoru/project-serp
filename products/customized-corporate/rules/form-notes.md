@@ -3,7 +3,7 @@
 **Reference (user, 2026-11-19): the form on https://nigeria.knowlesti.com/customized-corporate-training-in-nigeria/**
 (Nigeria Forminator form **8531** "Customized Training Enquiry (Nigeria)"). This replaces the template's own form
 fields (first/last name, work email, optional goals), which were used for a few hours on Pakistan and dropped.
-Behaviour, reCAPTCHA and testing follow `../Lunch Talks/rules/forminator-form.md`.
+The method (export → localise → import, styling, testing) is in `shared/rules/forminator-form.md`.
 
 **Kept over the checklist (user, 2026-11-19):** the checklist (§4) asks for the SG enquiry form layout with a
 "Training topic or course title" field. The user decided to **keep the Nigeria form** on every Customized page.
@@ -44,4 +44,4 @@ this enquiry."
 
 ## Test values (Lunch Talks approved set + the Customized extras)
 Name John Doe · Email adrian.gerbise@gmail.com · Phone +63 9602074809 · Company **Test Company** ·
-Number of participants **5** · Training needs "Testing" · consent ticked. **The user ticks the reCAPTCHA.**
+Number of participants **5** · Training needs "Testing" · consent ticked. **The user sends the test enquiry themself** (2026-11-21).

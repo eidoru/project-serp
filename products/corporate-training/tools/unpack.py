@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a ctcBackup() result to disk (the reverse of ../Lunch Talks/tools/pack.py).
+"""Write a ctcBackup() result to disk (the reverse of products/lunch-talks/tools/pack.py).
 
   python3 -I tools/unpack.py <out.html> [<expected sha>] < b64.txt     (or paste the b64 as the 3rd argument)
 

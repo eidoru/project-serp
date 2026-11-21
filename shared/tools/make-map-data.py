@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Accurate §9 map data for ANY country (generalised from countries/Qatar/make-qatar-map-data.py, 2026-11-19).
 
-Usage:  python3 -I tools/make-map-data.py countries/<Domain>/map-config.json [--out FILE] [--cache DIR]
+Usage:  python3 -I shared/tools/make-map-data.py countries/<Country>/map/map-config.json [--out FILE] [--cache DIR]
 
 map-config.json (example: countries/Qatar/map-config.json):
   {

@@ -1,0 +1,111 @@
+# Stages 0–8 — what every stage does, in every product
+
+Written 2026-11-21 from the stage-by-stage review with the user. Each product's `WORKFLOW.md` uses the same stage
+numbers and names and adds only what is special to it. `C` = `countries/<Country>/`, `P` = `C/<product>/`.
+Each stage ends with a **checkpoint**: the agent stops and the user approves. **Commit** at every checkpoint.
+
+| # | Stage | Ends with |
+|---|---|---|
+| 0 | Set up country | `new-country.py check` passes; the user has seen the first-page decisions |
+| 1 | Read mock-ups | the user approves `section-map.md` |
+| 2 | Build | `page-copy.html` built and checked |
+| 3 | Put on website | pasted; the preview (or draft) is saved; the user reviews it |
+| 4 | Review and tweaks | the user signs off the layout |
+| 5 | Photos (image prompts) | the images are in the Media Library |
+| 6 | Final photos + SEO | the user clicks Update / Publish |
+| 7 | Live check | the user's final sign-off |
+| 8 | Learn | rules, retro, ideas written and committed |
+
+## Stage 0 · Set up country
+`shared/NEW-COUNTRY.md`. Two parts:
+- **Country part** (once per country, whatever the product): folders, sign-in, site checks, map, stand-in photos,
+  contact details, sectors, national vision → the country part of `C/DOMAIN.md`. **Recheck** the site facts at the start of
+  every product part: they change (Avada went 7.16 → 7.17 between two jobs).
+- **Product part** (once per country × product): the page to build on, the enquiry form, the first-page decisions →
+  that product's part of `C/DOMAIN.md`.
+- Read the open items in `shared/ideas.md` first.
+
+## Stage 1 · Read mock-ups
+- Mock-ups go in `P/templates/` as `template-1.png`, `template-2.png`… in page order (no spaces).
+- Save the page's current content as `P/live-page.html` (read-only) and commit it, if the page already exists.
+- **`section-map.md`, the same layout in every product:**
+  - top line `Approved: <date> (user)` once the user approves;
+  - one row per **checklist section**, in the page's order: mock-up section(s) feeding it · words and where they come
+    from · **fixed** words (`fixed-content.json`) or **country** words (written for this page) · corrections
+    (`content-rules.md`) · Keep / Simplify / Add (`fidelity.md`) · layout · parts (cards, accordion, form, map…) ·
+    photo slots `IMG-xx` (ratio + one-line description) · icons;
+  - **Open questions**, each with the default the agent will use.
+- First page of this product on the site: write `P/DESIGN.md` (palette sampled from the PNGs, fonts, motifs, one row
+  per section). It holds **the current look only**.
+
+## Stage 2 · Build
+- `P/build-page.py` → `P/page-copy.html` (one `<style>` + markup in the product's scoped wrapper). Start from the
+  closest existing builder: same site → change content only; new site → restyle (never copy another site's look).
+- Stand-in Media Library images in every photo slot (`data-standin`).
+- Check before pasting: one H1, 10 FAQs all closed, the right form ID, only `contact@knowlesti.sg`, no `url(data:…)`
+  inside a `style=""` attribute (WordPress strips it), theme fixes in place (`.x-page .x-…` specificity for lists,
+  blockquote and H2: `design-rules.md`). `grep -i <other country>` in the builder returns nothing.
+
+## Stage 3 · Put on website
+- **Fetch before you paste:** save the page's saved content as `P/live-page.html` and **commit** it before every paste.
+- Make sure no one else has the page open (one editor only), and that the post ID is the one in `C/DOMAIN.md`.
+- Paste and save a **preview** (published page) or a **draft** (new Customized page). Never Update or Publish.
+- `page-copy.html` = exactly what was pasted.
+- Add one row to `P/audit-log.md` (format below).
+
+## Stage 4 · Review and tweaks
+- Before the user's first review: the layout check at **320 / 375 / 768 / 1440 / 1920** (no sideways scroll, nothing
+  cut off, even card rows, same spacing in every section, one H1, no duplicate IDs). Compact JSON numbers, screenshots
+  only when the look itself is the question.
+- Compare each section with its mock-up → `P/review-notes.md` (*matches / differs on purpose / needs fix*), every round.
+- The user sends tweaks as **one numbered list**: one rebuild + one paste per list. Try a design change live in the
+  preview tab before saving it. For a taste question, show **2–3 options side by side**.
+- When the user signs off: `Signed off: <date> (user)` at the top of `review-notes.md`.
+
+## Stage 5 · Photos (image prompts)
+- **Measure every photo slot** on the preview at 820 / 1024 / 1440 / 1920 px; the ratio and safe areas come from that.
+- `P/image-prompts.md` (one file, `image-prompt-rules.md`): one block per `IMG-xx` slot, in page order. The people,
+  dress and places come from the country part of `C/DOMAIN.md` (*Photo style*); the product prompt adds only colours
+  and mood. People as medium shots.
+- ChatGPT only generates. The user saves the files in `P/images/` and uploads them. Final photos are `.webp`, under
+  about 400 KB, no readable text.
+
+## Stage 6 · Final photos + SEO
+- Swap each stand-in for its final photo (same `data-img` slot), alt text from `image-prompts.md`, low-end-device
+  rule D11. No `data-standin` or `data-placeholder` left.
+- **SEO last**, shown to the user before saving (the preview POST already writes Yoast and Avada meta live:
+  `wordpress-rules.md`): SEO title = H1 (within 600 px), keyphrase, meta description 120–140 chars containing it,
+  Facebook/X image = hero, featured image = hero (hidden `_thumbnail_id`), and at the same time Avada **Show First
+  Featured Image = No**.
+- Save the preview / draft. **The user clicks Update / Publish.** Media Library alt text: ask first (it saves at once).
+
+## Stage 7 · Live check (after the user's Update)
+- Straight after the Update: REST says `modified` changed and the saved content = `page-copy.html`; template 100% Width,
+  title bar hidden, featured image = hero, no featured-image slideshow.
+- The live page logged out (cache-buster), with the layout check at 320 / 375 / 768 / 1440 / 1920: no 404 links, all
+  images load, 10 FAQs closed with one open at a time, the form shows with its CAPTCHA, no console errors, SEO title /
+  meta / social image / breadcrumb match the H1, no "Lorem", "undefined", stand-ins, placeholders, wrong durations or
+  wrong contact details. One report.
+- **The user tests the enquiry form** themself. The agent sends no test enquiry.
+- **Sign-off:** set the product's Status in `C/DOMAIN.md` to `Live, checked <date>`, add an audit-log row, commit.
+
+## Stage 8 · Learn
+- New rules go where `AGENTS.md` rule 11 says (shared rules, product rules, `DOMAIN.md`, `DESIGN.md`,
+  `fixed-content.json`, `shared/ideas.md`).
+- `P/retro.md`, always, at most about 6 lines, under 4 headings: **Slow · Broke · Learned · Next time**. A longer
+  session audit only when the user asks (it goes below the short retro, in the same file).
+- Every *Next time* item either becomes a rule now or a row in `shared/ideas.md` with a status.
+- `P/DESIGN.md` still holds only the current look (review-round history belongs in `review-notes.md`).
+- Commit.
+
+## The audit log (`P/audit-log.md`)
+One row per action, **written as you go**, never from memory at the end:
+
+```
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-11-21 | 3 | Pasted (sha 1efc95c88497a89d), Preview Changes | preview only |
+```
+
+*Website* is one of: — (nothing changed) · **preview only** · **draft saved** · **live**. Name the sha of what is in the
+editor. Older logs keep their own layout: they are history.

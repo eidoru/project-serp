@@ -2,7 +2,13 @@
 
 Written 2026-11-21 from the stage-by-stage review (Stages 0–8, all agreed).
 **Done before Phase A (2026-11-21):** Lunch Talks Pakistan's `session-audit.md` folded into its `retro.md` (short retro on top, full audit below).
-**Phase A done** (commit 691afca). **Phase B done** (2026-11-21): files are in their new places, but the text inside still uses the old paths until Phase C. Each phase ends with a git commit, so any phase can be undone.
+**Phase A done** (commit 691afca). **Phase B done** (c9ce162). **Phase C done** (2026-11-21, commits bc56e24 + the next one).
+What Phase C did differently from the table below:
+- Added `shared/rules/stages.md` (what every stage does, every product), so the three `WORKFLOW.md` files only hold what is special to their product.
+- Added `shared/DOMAIN-TEMPLATE.md` (one template). The three product `DOMAIN-TEMPLATE.md` files stay until D2, because the old `new-country.py` still reads them.
+- Pakistan's map holds **11** cities (the 7 + Rawalpindi, Gujranwala, Sialkot, Hyderabad); each page keeps the pins it shows today.
+- Dated history (audit logs, retros, review-round history, old section-map notes) keeps its old paths and step numbers.
+- Still old until Phase D: `shared/tools/new-country.py`, the 3 product `new-country.py` shortcuts, `check-course.py`. Each phase ends with a git commit, so any phase can be undone.
 Phases A–C only move and edit files. Phase D builds tools. Phase E checks that everything still works.
 The website is only **read** until Phase E, and nothing is saved there without your OK.
 

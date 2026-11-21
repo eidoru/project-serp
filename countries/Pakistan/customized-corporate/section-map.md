@@ -9,7 +9,7 @@ Step 1 (Intake), 2026-11-19. Kickoff said to continue to the draft, so this map 
 below and the user reviews it together with the draft preview.
 
 - **Templates (design + content):** `templates/template-1–4.png`
-- **Content basis:** the templates' copy, transcribed and corrected (`../../../rules/content-rules.md`)
+- **Content basis:** the templates' copy, transcribed and corrected (`shared/rules/content-rules.md`)
 - **Facts for FAQ answers:** KTI Pakistan's own pages (About Us; Time Management course page: 1 full day 9–5,
   can be 2 days / half day / 90 / 60 min; ideal group 5–15; trainers "fully qualified to industry standards";
   reply "in less than 1 working day"; offline/online/hybrid).
@@ -45,7 +45,7 @@ below and the user reviews it together with the draft preview.
 ## 3. Enquiry `#ct-enquire` ← Template 1 bottom
 - Eyebrow **ENQUIRE ABOUT OUR PROGRAMS** · H2 "What would you like your team to achieve?" · intro kept
 - Checklist (7, kept): Leadership and management · Communication · Team collaboration · Problem solving and decision making · Sales and customer service · Change and transformation · And more
-- Form: `rules/forminator-form.md` fields. **Forminator isn't installed** → the draft shows a clearly marked
+- Form: `products/customized-corporate/rules/form-notes.md` fields. **Forminator isn't installed** → the draft shows a clearly marked
   form placeholder (`[forminator_form id="TBD"]` slot) until it is (Open question 1)
 - Note under form (kept): "We respect your privacy. Your information will only be used to respond to your enquiry."
 - **Keep:** landmark strip left, beige list panel, white form card · **Simplify:** strip is a CSS-faded photo

@@ -1,102 +1,105 @@
 # Lunch Talk job (any country, any agent)
 
-**Start a job** by telling the agent: `Lunch Talk job: <Country> [talk-slug] [step 0–7 | tweaks | status]`
-(Claude Code: `/lunch-talk <Country>`). Then follow this file.
+**Start a job** by telling the agent: `Lunch Talk job: <Country> [stage 0–8 | tweaks | status]`
+(Claude Code: `/lunch-talk <Country>`). Then follow this file. Paths are from the project root.
+`C` = `countries/<Country>/`, `P` = `C/lunch-talks/`.
 
-The rules live in the project files, not here: `AGENTS.md`, `WORKFLOW.md`, `rules/*.md`,
-`countries/<Domain>/DOMAIN.md` and `DESIGN.md`. This file only works out **where the job is, what to read
-for that step, and where to stop**. If this file and a rules file disagree, the rules file wins:
-say so and fix this file.
+The rules live in the project files, not here: `AGENTS.md`, `products/lunch-talks/WORKFLOW.md`,
+`shared/rules/stages.md`, `shared/rules/*.md`, `products/lunch-talks/rules/*.md`, `C/DOMAIN.md` and `P/DESIGN.md`. This
+file only works out **where the job is, what to read for that stage, and where to stop**. If this file and a rules file
+disagree, the rules file wins: say so and fix this file.
 
-## Guardrails (every step, every domain)
-- Edit **only the staging post**, whose ID is in `countries/<Domain>/DOMAIN.md` (it is different on every domain).
-- **Preview Changes only. Never Update or Publish** unless the user asks, each time. After an Update they asked
-  for, run the WORKFLOW Step 6 live check straight away.
-- Back up the post before overwriting it (`<talk>/backups/backup-<date>.html`). Only one editor open on the post.
-- One browser for the whole job (`AGENTS.md` → What the agent needs). The user signs in, and enters every
-  password, reCAPTCHA key and 2FA code.
-- Content comes from the **staging post**. Templates are **design only** (ignore their topic and text).
+## About Lunch Talks
+- **The page:** each domain's existing, published staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk*.
+  Its post ID is **different on every domain**: always read it from `C/DOMAIN.md`.
+- **The words** come from the staging post; **the mock-ups are design only** (`rules/content-notes.md`).
+- **Checklist:** `products/lunch-talks/rules/lunch-talk-checklist.md` (13 sections, from the SOP). Behaviour:
+  `shared/rules/design-rules.md`.
+- **Reference builds:** `countries/Qatar/lunch-talks/build-page.py` and `countries/Pakistan/lunch-talks/build-page.py`.
+  Reuse their code and behaviour, never their look.
+
+## Guardrails (every stage, every domain)
+- Edit **only the staging post** whose ID is in `C/DOMAIN.md`.
+- **Preview Changes only. Never Update or Publish** unless the user asks, each time. After an Update they asked for, run
+  the Stage 7 live check straight away.
+- Save the post's content as `P/live-page.html` and commit before every paste. Only one editor open on the post.
+- One browser for the whole job (`AGENTS.md` → What the agent needs). The user signs in, and enters every password,
+  reCAPTCHA key and 2FA code.
 - Email is always `contact@knowlesti.sg`. Forms are Forminator, never WPForms. No logo/menu bar.
 - A session the user calls "setup" is read-only on the website.
 - One session per page: when a page is published, suggest a fresh session for the next one.
 
 ## 1. Work out the job (do this first, in a few tool calls)
 1. Parse the arguments. Country folder = `countries/<Country>/`, spaces → hyphens (`Saudi Arabia` →
-   `countries/Saudi-Arabia/`). The talk slug comes from the **staging post's topic**, e.g. `fear-of-networking`.
-   With no country given, ask which one.
+   `countries/Saudi-Arabia/`). With no country given, ask which one.
 2. Find the state:
 
 | What exists | State | Go to |
 |---|---|---|
-| no `countries/<Country>/DOMAIN.md` | new domain | Step 0 |
-| DOMAIN.md, but its *First-page decisions* are blank | domain set up, decisions open | ask them (§3), then Step 1 |
-| DOMAIN.md, no talk folder | new talk on a known domain | Step 1 |
-| talk folder, no `section-map.md`, or no "Approved" line in it | intake | Step 1 |
-| `section-map.md` approved, no `staging-copy.html` | build | Step 2 |
-| `staging-copy.html`, no `image-prompts.md` | review / tweaks | Step 3, then 4 |
-| `image-prompts.md`, `data-standin=` still in `staging-copy.html` | waiting for images | Step 5 when the user says they're uploaded |
-| no `data-standin=` left | SEO / publish / sweep | read the last rows of `audit-log.md` |
+| no `C/DOMAIN.md`, or no Lunch Talks part in it | new domain or new product here | Stage 0 |
+| Lunch Talks part, but its *First-page decisions* are blank | decisions open | ask them (§3), then Stage 1 |
+| no `P/section-map.md`, or no "Approved" line in it | read mock-ups | Stage 1 |
+| `section-map.md` approved, no `P/page-copy.html` | build | Stages 2–3 |
+| `page-copy.html`, no "Signed off" line in `P/review-notes.md` | review / tweaks | Stage 4 |
+| signed off, no `P/image-prompts.md` | photos | Stage 5 |
+| `image-prompts.md`, `data-standin=` still in `page-copy.html` | waiting for images | Stage 6 when the user says they're uploaded |
+| no `data-standin=` left, Status in `C/DOMAIN.md` not "Live, checked" | SEO / Update / live check | read the last rows of `P/audit-log.md` |
 
-3. Read the last rows of `<talk>/audit-log.md` if it exists: they say what is live and what is preview-only.
-4. Tell the user in one line, e.g. *"Malaysia · fear-of-networking: Step 1 (intake). Nothing built yet."*, then go on.
+3. Read the last rows of `P/audit-log.md` if it exists: they say what is live and what is preview-only.
+4. Tell the user in one line, e.g. *"Malaysia · Lunch Talk: Stage 1 (read mock-ups). Nothing built yet."*, then go on.
 
-## 2. Each step: read only this, make this, stop here
-Read the matching section of `WORKFLOW.md` for every step. Read the other files **only at the step that needs them**
-(`rules/token-saving.md`).
+## 2. Each stage: read only this, make this, stop here
+Read the matching stage of `products/lunch-talks/WORKFLOW.md` and `shared/rules/stages.md` every time. Read the other
+files **only at the stage that needs them** (`shared/rules/token-saving.md`). `R` = `shared/rules/`.
 
-| Step | Also read | Make | Stop for |
+| Stage | Also read | Make | Stop for |
 |---|---|---|---|
-| 0 Domain setup | **`../_shared/NEW-COUNTRY.md`** (N1–N8), `DOMAIN-TEMPLATE.md`, `rules/wordpress-rules.md` (Known setup, Forms), `rules/forminator-form.md` | scaffold with `python3 -I tools/new-country.py new <Country>` (done when `… check <Country>` exits 0); `countries/<Country>/DOMAIN.md` with every row filled (header position, builder, fonts, form, URLs, SMTP sender, server stability) and the Lunch Talk Forminator form | DOMAIN.md complete + the first-page decisions (§3) |
-| 1 Intake | `rules/lunch-talk-checklist.md`, `rules/fidelity.md`, `rules/layout-rules.md` (image slots); the templates, top to bottom | backup of the staging post, templates as `templates/template-N.png`, `section-map.md` (13 sections in checklist order, Keep / Simplify / Add, `IMG-xx` slots, open questions) | the user approves `section-map.md` |
-| 2 Build | `rules/design-rules.md`, `rules/layout-rules.md`, `rules/wordpress-rules.md` (Pasting, Saving, Page settings), `rules/footer.md`, `countries/<Country>/DESIGN.md`, the closest `build-page.py` | `build-page.py` → `staging-copy.html`, pasted with `tools/`, stand-in Media Library images, 100% Width + title bar hidden, Preview Changes | the user reviews the preview |
-| 3 Review / tweaks | `<talk>/review-notes.md` | tweak rounds (§4), `review-notes.md` | layout signed off |
-| 4 Image prompts | `rules/image-prompt-rules.md` | `image-prompts.md` (one file, exact slot ratios, set in this country) | images are in the Media Library |
-| 5 Images + SEO | `rules/wordpress-rules.md` (Yoast + featured image) | final images with alt text, Yoast, `_thumbnail_id`, Show First Featured Image = No, Preview Changes | the user clicks Update |
-| 6 Live sweep | WORKFLOW Step 6 | REST + logged-out checks, test enquiry (the user ticks reCAPTCHA) | final sign-off |
-| 7 Learn | — | new rules into the right file, `audit-log.md` row, 3–5 line `retro.md` | — |
+| 0 Set up country | **`shared/NEW-COUNTRY.md`**, `R/wordpress-rules.md` (Known setup), `R/forminator-form.md`, `rules/form-notes.md` | `python3 -I shared/tools/new-country.py new lunch-talks <Country>` (done when `… check` exits 0); the Lunch Talks part of `C/DOMAIN.md`; the Lunch Talk form | `DOMAIN.md` complete + the first-page decisions (§3) |
+| 1 Read mock-ups | `rules/lunch-talk-checklist.md`, `rules/content-notes.md`, `R/fidelity.md`, `R/layout-rules.md` (image slots); the mock-ups, top to bottom | `P/live-page.html`, `P/templates/template-N.png`, `P/section-map.md` | the user approves `section-map.md` |
+| 2 Build | `R/design-rules.md`, `R/layout-rules.md`, `R/footer.md`, `P/DESIGN.md`, the closest `build-page.py` | `P/build-page.py` → `P/page-copy.html` with stand-ins | built and checked |
+| 3 Put on website | `R/wordpress-rules.md` (Pasting, Saving, Page settings) | `P/live-page.html` committed, pasted with the tools, 100% Width + title bar hidden, Preview Changes | the user reviews the preview |
+| 4 Review / tweaks | `P/review-notes.md` | tweak rounds (§4), `review-notes.md` | layout signed off |
+| 5 Photos | `R/image-prompt-rules.md` | `P/image-prompts.md` (one file, measured slot ratios, set in this country) | images are in the Media Library |
+| 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image) | final images with alt text, Yoast, `_thumbnail_id`, Show First Featured Image = No, Preview Changes | the user clicks Update |
+| 7 Live check | `shared/rules/stages.md` → Stage 7 | REST + logged-out checks at 5 widths; the user tests the form | final sign-off |
+| 8 Learn | `shared/rules/stages.md` → Stage 8 | rules, `retro.md`, `shared/ideas.md`, commit | — |
 
-## 3. A new country: what changes from Qatar
-Qatar is the only finished reference build so far. Reuse its **code and behaviour**, never its **look**.
-- **Ask the first-page decisions in one message** (table in `DOMAIN-TEMPLATE.md`), record the answers in the
-  domain's DOMAIN.md, and don't ask them again on later talks of that domain.
-- **`DESIGN.md`:** write a new one from this domain's own templates on its first page (Qatar's is the model for the
-  *format*). Never carry over Qatar's maroon palette, two-tone serif headings or corner triangles, or Seychelles' look.
-- **`build-page.py`:** copy the closest existing one (same domain: change content only). For a new domain change, in
-  this order: the constants (`SITE`, `HUB`, customised page URL, Forminator form ID), the palette (`COL`, `ROT`, the CSS
-  variables), fonts (check what the site already loads), the signature motifs and section layouts from the
-  section map's *Keep* lines, the content lists, the map block, the footer localisation (`rules/footer.md`).
-- **Container queries stay** on every domain: they work with a top header and a side header. Only the breakpoints
-  change with the page column width found in Step 0.
-- **Map (§9):** copy `countries/Qatar/map-config.json` to `countries/<Country>/map-config.json`, set `iso3`, `iso2`,
-  `out`, the ADM1 → region `groups` and the place names (value `null`), then run
-  `python3 -I tools/make-map-data.py countries/<Country>/map-config.json`. It downloads geoBoundaries borders, looks up the
-  places on Nominatim and prints every hit: **check each one** is the town or suburb (the arrow marks the pick),
-  fix any wrong one by hand in the config and re-run. In `build-page.py`, set the projection from the JSON's
-  `bbox` / `mid_lat`, and re-place the labels and any dense-city cluster by hand. Render-check with `rsvg-convert`.
-  Very large or island countries: raise `tolerance_deg` / `min_area` until the SVG path stays small.
-- **Form:** import the Qatar or Seychelles Forminator export (`rules/forminator-form.md`), with the phone default set
-  to this country's ISO-2 code and the subject `New Lunch Talks Enquiry in <Country>`. The user adds the reCAPTCHA keys.
-- **Image prompts:** people, dress and landmarks of this country. ChatGPT project `KTI - <Country>`.
-- **Anything in `rules/` marked "Qatar (…)" or "ask on the next domain"** is a question for the user, not a rule.
+## 3. A new country: what changes
+Reuse the reference builds' **code and behaviour**, never their **look**.
+- **Ask the first-page decisions in one message** (the Lunch Talks part of `shared/DOMAIN-TEMPLATE.md`), record the
+  answers in `C/DOMAIN.md`, and don't ask them again.
+- **`P/DESIGN.md`:** write a new one from this domain's own mock-ups (Qatar's is the model for the *format*). Never carry
+  over Qatar's maroon palette, two-tone serif headings or corner triangles, or Seychelles' look.
+- **`build-page.py`:** copy the closest one. Change, in this order: the constants (`SITE`, `HUB`, Customized page URL,
+  Forminator form ID), the palette (`COL`, `ROT`, the CSS variables), fonts (what the site already loads), the signature
+  motifs and section layouts from the section map's *Keep* lines, the content lists, the map block, the footer
+  localisation (`shared/rules/footer.md`).
+- **Container queries stay** on every domain: they work with a top header and a side header. Only the breakpoints change
+  with the page column width found at Stage 0.
+- **Map (§9):** the map comes from `C/map/` (Stage 0, `shared/NEW-COUNTRY.md` → map). In `build-page.py`, set the
+  projection from the JSON's `bbox` / `mid_lat`, pick the pins this page shows, and place the labels by hand.
+  Render-check with `rsvg-convert`.
+- **Image prompts:** people, dress and places of this country (`C/DOMAIN.md` → *Photo style*). ChatGPT project
+  `KTI - <Country>`.
+- **Anything in the rules marked "Qatar (…)" or "ask on the next domain"** is a question for the user, not a rule.
 
 ## 4. Tweak round (one per batch; the user sends 3+ items at once)
 ```bash
-S=<scratchpad>; T=countries/<Country>/<talk>
-python3 -I $T/build-page.py $S/new.html
-python3 -I tools/mkdiff.py $T/staging-copy.html $S/new.html > $S/diff.json
-python3 tools/pack.py $S/diff.json          # prints gz-b64 + sha
+S=<scratchpad>; P=countries/<Country>/lunch-talks
+python3 -I $P/build-page.py $S/new.html
+python3 -I products/lunch-talks/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
+python3 -I products/lunch-talks/tools/pack.py $S/diff.json          # prints gz-b64 + sha
 ```
 In the editor tab: `eval(localStorage.ltTools); await ltApply("<gz-b64>")`. If `ltTools` is missing on this origin,
-install `tools/lt-browser-helpers.js` first (`localStorage.setItem('ltTools', …)`); the first full paste of a page
-uses `ltPasteFull`. When `pasted` and `preview` are true, `mv $S/new.html $T/staging-copy.html`. Check by running JavaScript in the
-preview tab that returns compact JSON (positions, counts, computed styles) at the widths the user asked for (quick = one width, full = 320/375/768/1440/1920),
-screenshots only when the look itself is the question. Add one `audit-log.md` row with the new sha and
-"preview only" or "live".
+install `products/lunch-talks/tools/lt-browser-helpers.js` first (`localStorage.setItem('ltTools', …)`); the first full
+paste of a page uses `ltPasteFull`. Before applying, save the editor content as `P/live-page.html` and commit. When
+`pasted` and `preview` are true, `mv $S/new.html $P/page-copy.html`. Check with compact JSON at the widths the user asked
+for (quick = one width, full = 320/375/768/1440/1920); screenshots only when the look itself is the question. Add one
+`P/audit-log.md` row with the new sha and "preview only" or "live".
 
 ## 5. When the user gives a new rule or correction
-Write it down straight away with the date. Behaviour or structure for every domain → `rules/*.md`.
-This domain's look → `countries/<Country>/DESIGN.md`. A fact about the site → `DOMAIN.md`. Only routing or
-step order belongs in this file. Never only in an agent's private memory.
+Write it down straight away with the date, where `AGENTS.md` rule 11 says. Only routing or stage order belongs in this
+file.
 
 ## 6. End of every turn
 Say what changed on the website (**preview only** or **live**), the sha of what is in the editor, and the next

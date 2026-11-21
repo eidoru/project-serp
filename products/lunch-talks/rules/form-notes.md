@@ -1,11 +1,14 @@
-# Lunch Talk Enquiry Form (Forminator) — reusable on every domain
+# Lunch Talk enquiry form (Forminator)
+
+The method (export → localise → import, styling, testing) is in `shared/rules/forminator-form.md`. This file holds
+what is special to Lunch Talks.
 
 Sources (2026-11-18):
 - **Live reference to follow (user's choice):** the Seychelles form, Forminator form ID 12274, on
   https://seychelles.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-seychelles/
-  Its form-specific CSS is saved as `rules/reference/seychelles-form.css`.
-- `rules/reference/lunch-talk-form-sample.png`: the SOP sample of how the form looks
-- `rules/reference/lunch-talk-email-sample.png`: how the notification email looks
+  Its form-specific CSS is saved as `shared/rules/reference/seychelles-form.css`.
+- `shared/rules/reference/lunch-talk-form-sample.png`: the SOP sample of how the form looks
+- `shared/rules/reference/lunch-talk-email-sample.png`: how the notification email looks
 - SOP *Step 1: Forms*
 
 Build it once per domain in Forminator, **localised**: country name, phone default country, and
@@ -15,11 +18,9 @@ SOP kickoff line (for build sessions): *"The Forminator plugin has been installe
 Make use of that plugin to recreate this form locally in this domain. Make sure that the form is
 localised to the domain's country, this includes the color palette of the form, etc."*
 
-## Fastest way to build it (confirmed on Qatar, 2026-11-18)
-Forminator → Forms → **Export** on the Seychelles form 12274 (the agent's browser must be signed in to Seychelles
-too) gives the JSON. Localise it (formName/form_name, `phone_international_country`, email colours, subject,
-from-name, from-email) and paste it into the target domain's Forminator → Forms → **Import** (leave "Change all
-recipients…" unticked). Then re-export the new form to verify. Qatar result: form 90291.
+## How to build it
+Export → localise → import (`shared/rules/forminator-form.md`). Qatar result: form 90291; export it (or Seychelles 12274)
+for a new domain.
 
 ## Fields (exactly as on Seychelles, in this order)
 | Row | Label | Forminator field | Required | Settings |
@@ -48,17 +49,6 @@ Seychelles wraps the shortcode in the page's own markup (`.sclt .ct-form`):
 - Beside it: the **"We're here to help"** panel (delivery format · scheduling · customisation) and
   "Get in touch directly" (email + website), per the Lunch Talk checklist §13.
 
-## Styling
-- Copy only the **structure** from Seychelles (fields, rows, behaviour). The **look** comes from the
-  domain's own templates and palette, never from Seychelles' colours.
-- Scope all form CSS under our page wrapper, e.g. `.lt-page .lt-form .forminator-ui …`, following
-  `reference/seychelles-form.css`: reset Forminator's own padding/background, bold 13px labels,
-  coloured required asterisks, 42px inputs/selects with 6px radius, full-width 46px submit button in the
-  brand colour (darker on hover), phone flag picker (`.iti`) with left padding for the dial code,
-  select2 dropdown matched to the inputs, and small error text in the accent colour.
-- Swap the Seychelles colour vars (`--navy`, `--coral`, `--coral2`, `--ink`, `--mut`) for the domain's
-  palette.
-
 ## Email notification (Forminator → Email Notifications → Admin email)
 - **Recipient:** `contact@knowlesti.sg`
 - **Subject:** `New Lunch Talks Enquiry in <Country>`
@@ -76,6 +66,7 @@ Seychelles wraps the shortcode in the page's own markup (`.sclt .ct-form`):
   3. **Page Link:** {page URL} (link)
 
 ## Testing (the user approved these values, 2026-11-18)
+**The user sends the test enquiry themself** (2026-11-21); the agent does not. The values:
 | Field | Value |
 |---|---|
 | Name | John Doe |

@@ -7,7 +7,7 @@ element selections, and retries caused by the site's HTTP 500s.
 ## For the user (biggest savings first)
 1. **One session per page, a fresh one for the next.** A long session re-sends its whole history with every
    message, so late messages cost far more than early ones. After publishing, start a new session.
-2. **Decide the look up front.** Put choices in the kickoff (or `countries/<Domain>/DESIGN.md`): CTA style, button styles,
+2. **Decide the look up front.** Put choices in the kickoff (or `countries/<Country>/<product>/DESIGN.md`): CTA style, button styles,
    padding, photo-hiding widths, "hybrid" yes/no. A reference (a URL or one screenshot: "make it like this")
    beats several rounds of "not quite".
 3. **Batch tweaks:** one numbered list per message (3+ items). Every round has a fixed cost of ~5 tool calls,
@@ -21,11 +21,11 @@ element selections, and retries caused by the site's HTTP 500s.
 
 ## For Claude
 - Start from an existing `build-page.py` (same domain: change content only; new domain: restyle). Don't write from scratch.
-- Use `tools/`: `pack.py` once for the first paste, then `mkdiff.py` + `ltApply()` (helpers live in the site's
+- Use `products/lunch-talks/tools/`: `pack.py` once for the first paste, then `mkdiff.py` + `ltApply()` (helpers live in the site's
   `localStorage.ltTools`, so each tweak sends only the diff).
 - Verify with compact JSON from JavaScript run in the page (Claude: `javascript_exec`) (positions, counts, computed styles); take screenshots only when
   the look itself is the question, and at small scale.
-- Read only the rules needed for the current step; `countries/<Domain>/DESIGN.md` + `DOMAIN.md` replace re-reading templates
-  after Step 1.
-- Check the site setup in Step 0 (WORKFLOW) so it isn't discovered mid-build.
+- Read only the rules needed for the current step; `countries/<Country>/<product>/DESIGN.md` + `DOMAIN.md` replace re-reading templates
+  after Stage 1.
+- Check the site setup at Stage 0 so it isn't discovered mid-build.
 - Ask once when an instruction is ambiguous (e.g. "remove these classes") rather than guessing and redoing.

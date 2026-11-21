@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diff two versions of staging-copy.html for the browser.
+"""Diff two versions of page-copy.html for the browser.
 Usage: python3 -I tools/mkdiff.py old.html new.html > diff.json
 Output: {"ops":[[start,end,text],... (descending)], "len":N, "sha":sha256[:16] of the new file}
 Apply with ltApply() from tools/lt-browser-helpers.js. Use `timeout 600` for big changes."""

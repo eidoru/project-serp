@@ -92,6 +92,6 @@ with the exact file name given. Then upload all 4 to the Qatar Media Library and
 ---
 
 ### After generating
-1. Save the 4 .webp files in `countries/Qatar/fear-of-networking/images/`, then upload them to **Media → Add New** on qatar.knowlesti.com.
+1. Save the 4 .webp files in `countries/Qatar/lunch-talks/images/`, then upload them to **Media → Add New** on qatar.knowlesti.com.
 2. Tell Claude. Claude swaps each stand-in (same `IMG-xx` slot), adds the alt text above, keeps the low-end-device
    rule (images are not loaded on small, low-resolution phones), and re-saves the preview (WORKFLOW Step 5).

@@ -228,7 +228,7 @@ Template stage names (Arrive & Reset… Follow Through) → the checklist's Open
 **Checklist gaps:** the template's lone button → card band (D8).
 - **Keep:** text left / map right · orange pins with white-halo labels · dotted orbit decoration · 5 region cards with landmark icons
 - **Simplify:** the hand-drawn outline → real borders (`../pakistan-map.json`; Rawalpindi, Gujranwala and Hyderabad to be
-  geocoded with `tools/make-map-data.py` in Step 2)
+  geocoded with `shared/tools/make-map-data.py` in Step 2)
 - **Add:** card band
 
 **Layout:** 45 / 55 → stacked (map full width). Region cards 5 → 3 → 2 → 1. Sky section.
@@ -311,7 +311,7 @@ Template stage names (Arrive & Reset… Follow Through) → the checklist's Open
   contact@knowlesti.sg · then the **mini-map card** ("Suitable for onsite, virtual and hybrid delivery across Pakistan")
 
 **Checklist gaps:** template form fields (Organisation, Lunch Talk of Interest, Preferred Format, Location/City, Preferred Date,
-"What would you like participants to improve?") → **not used**: the SOP form only (`rules/forminator-form.md`). The template has no
+"What would you like participants to improve?") → **not used**: the SOP form only (`products/lunch-talks/rules/form-notes.md`). The template has no
 "We're here to help" panel → added.
 - **Keep:** white form card, bold labels with red asterisks, leading icons inside inputs (CSS only, if Forminator's markup allows),
   full-width orange 46px submit · 3 tall tinted promise cards with big solid icon circles · mini-map card · speech-bubble motif

@@ -1,52 +1,46 @@
-# Kickoff Prompt (optimized)
+# Kickoff prompts — Lunch Talks
 
-**Shortest start (2026-11-19):** `/lunch-talk <Country>` in Claude Code (e.g. `/lunch-talk Malaysia`), or with any other
-agent `Lunch Talk job: <Country>` (it follows `LUNCH-TALK.md`). Either one finds the
-step from the files on disk, asks the first-page decisions on a new domain, and reads only what each step needs.
-Use the long form below when you want to give the decisions and notes up front.
+`AGENTS.md`, `products/lunch-talks/LUNCH-TALK.md`, `WORKFLOW.md` and the rules carry the standing rules, so a kickoff
+only needs what changes per job. Start a **new session per page** (`shared/rules/token-saving.md`). Sessions start at
+the project root.
 
-Copy, fill in the `< >` fields, and paste to start a new job. Because `AGENTS.md` (loaded by `CLAUDE.md` for Claude) and the
-`rules/` files carry the standing rules, the prompt only needs what changes per job.
+## 0. Shortest kickoff (any agent)
+```
+Lunch Talk job: <Country>
+```
+Claude Code: `/lunch-talk <Country>`. The agent works out the stage from the files, asks the first-page decisions on a
+new domain, and stops at each checkpoint. Add a stage (`stage 4`, `tweaks`, `status`) to jump straight there.
 
----
-
+## 1. Full kickoff (to give the decisions up front)
 ```
 New Lunch Talk job.
 
-Domain:        <Qatar>                       (folder: countries/<Domain>/)
-Talk:          <the staging post's topic, e.g. 10 Ways to Overcome a Fear of Networking>
-               (talk folder slug: <fear-of-networking>). Content comes from the staging post, templates are design only.
-Templates:     countries/<Domain>/<talk-slug>/templates/  (<5> images: template-1.png … in order)
-Staging post:  use the ID in countries/<Domain>/DOMAIN.md
-Start at:      <Step 1 — Intake>               (see WORKFLOW.md)
+Country:       <Qatar>                       (folder: countries/<Country>/lunch-talks/)
+Mock-ups:      countries/<Country>/lunch-talks/templates/  (<5> images: template-1.png … in order)
+               Words come from the staging post; the mock-ups are design only.
+Staging post:  use the ID in countries/<Country>/DOMAIN.md
+Start at:      <Stage 1 — read mock-ups>
 
 Notes for this job:
 - <anything different from the usual rules, e.g. "skip section 09", "use red CTA buttons">
 
-Decisions (saves design rounds; leave a line out to use countries/<Domain>/DESIGN.md or the default):
-- Look: same as countries/<Domain>/DESIGN.md  |  new domain: follow the templates
+Decisions (leave a line out to use DESIGN.md or the default):
+- Look: same as countries/<Country>/lunch-talks/DESIGN.md  |  new domain: follow the mock-ups
 - "Hybrid" delivery: yes / no
 - Section padding: 24px / 64px
 - Hide photos on smaller screens (hero ≤1279px, big photos ≤1024px): yes / no
 - Supervisor-checklist fixes to apply: all / none / <list>
 - Checks: quick (one width, numbers) / full (5 widths + screenshots)
-- Publish: I click Update / you click Update when I say so
-```
-Start a **new session per page** (see `rules/token-saving.md`).
-
----
-
-## New domain? Use this one first
-
-```
-New domain setup: <Country>.          (or just: /lunch-talk <Country>)
-wp-admin: https://<country>.knowlesti.com/wp-admin/
-Find the "10 Ways To Overcome A Fear Of Networking Lunch Talk" page, record its post ID,
-and fill in countries/<Country>/DOMAIN.md (Step 0 in WORKFLOW.md). Tell me if you need me to log in.
 ```
 
-## Asking for tweaks (token-saving, from the SOP)
-Send changes **in one numbered list (3 or more at a time)**, not one per message:
+## 2. New domain
+```
+Lunch Talk job: <Country> stage 0
+```
+The agent finds the *10 Ways To Overcome A Fear Of Networking Lunch Talk* page, records its post ID and fills in
+`countries/<Country>/DOMAIN.md` (`shared/NEW-COUNTRY.md`). It tells you when you need to log in.
+
+## 3. Tweaks (always one numbered list, 3+ items)
 ```
 Tweaks:
 1. Hero — the two buttons are stacked; put them side by side.
@@ -54,29 +48,15 @@ Tweaks:
 3. FAQ — answer 4 is too long; shorten it to 2 sentences.
 ```
 
-## Swapping a tedious section for SVG-style cards
+## 4. SVG-style cards for a tedious section
 ```
 Apply SVG style <A wave banner | B scene tile | C course card> on the <section / cards>.
 <attach a reference image if it's a new style>
 ```
-Only that section changes. See `rules/svg-style-guide.md`.
+Only that section changes. See `shared/rules/svg-style-guide.md`.
 
-## Giving rules mid-job
-
+## 5. Give a rule mid-job
 ```
-New design rule: <rule>.
+New rule (all products | Lunch Talks | <Country> only): <rule>.
 ```
-Claude adds it to `rules/design-rules.md` (or the correct rules file) and applies it from then on.
-
----
-
-### What changed from the original prompt, and why
-| Original | Optimized | Why |
-|---|---|---|
-| All rules explained in one long message every time | Standing rules live in `AGENTS.md` + `rules/` | The agent loads them every session, and the kickoff stays 6 lines |
-| "Qatar is a subdirectory, post ID 79666" | Per-domain facts in `countries/<Domain>/DOMAIN.md` | Post IDs differ per domain, so one file per domain prevents mix-ups |
-| Templates loose in the domain folder | `countries/<Domain>/<talk-slug>/templates/` | Several talks per domain won't overwrite each other's outputs |
-| "Translate the images to HTML" | Steps 1–7 with a checkpoint after each | You approve the section map *before* any HTML is written, so problems are caught early |
-| "Use placeholders" | Numbered `IMG-xx` IDs shared by HTML and prompts | Every ChatGPT image maps 1:1 to a spot on the page |
-| "Instruct ChatGPT where to place images" | Each prompt has placement + clear-space + exact ratio | Images fit without cropping text or cards |
-| — | Back up before editing, ask before Update | The staging page is public, so a bad save is visible live |
+The agent records it where `AGENTS.md` rule 11 says, with the date.

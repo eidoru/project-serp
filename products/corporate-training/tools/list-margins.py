@@ -7,7 +7,7 @@ whole selector is one class used on a <ul>/<ol> in the built page, this moves on
 a second rule `.ctc-page .class{…}` right after it, so the other declarations keep their low specificity and container
 queries can still override them. Idempotent (skips rules already followed by their `.ctc-page` twin).
 
-Usage: python3 -I tools/list-margins.py countries/<Country>/build-course.py <built.html>"""
+Usage: python3 -I products/corporate-training/tools/list-margins.py countries/<Country>/corporate-training/build-page.py <built.html>"""
 import re, sys
 builder, html = sys.argv[1], open(sys.argv[2]).read()
 body = re.sub(r"<style>.*?</style>", "", html, flags=re.S)

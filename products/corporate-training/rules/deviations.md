@@ -1,18 +1,17 @@
 # Deviations from the Lunch Talks and Customized rules
 
-Read this first. Anything **not** listed here follows `../Lunch Talks/rules/` (and, where noted, `../Customized Corporate
-Training/rules/`) unchanged. Recorded 2026-11-20 from the user's CTC checklist and the user's answers at scaffolding.
+Read this first. Anything **not** listed here follows `shared/rules/` (and, where noted, `products/customized-corporate/rules/`) unchanged. Recorded 2026-11-20 from the user's CTC checklist and the user's answers at scaffolding.
 
 | Topic | Lunch Talks | Customized | **Corporate Training Courses** |
 |---|---|---|---|
 | Pages per domain | one staging post | one page | **one per course; many per domain** (course jobs, one session each) |
 | Content source | the staging post | checklist + template copy | **checklist** (`course-checklist.md`) for what each section holds · **existing course page** for the course's facts · **template copy** for wording the checklist leaves open (`content-rules.md`) |
-| Where text lives | `build-page.py` | `build-page.py` | **three tiers**: `fixed-content.json` (fixed) · `DOMAIN.md` (per country) · `<course>/course.json` (per course); one `build-course.py` per domain |
+| Where text lives | `build-page.py` | `build-page.py` | **three tiers**: `fixed-content.json` (fixed) · `DOMAIN.md` (per country) · the *Course facts* block in `section-map.md` (per course); one `build-page.py` per domain |
 | Page | existing staging post | new page created by the agent | **the course staging page: the domain's live 21st Century Skills course page**, slug `21st-century-skills-in-the-workplace-training-course-in-<country>` on every domain (user, 2026-11-20; Pakistan page 83811). Its post ID → `DOMAIN.md` in Step 0. **Every other course: its own live course page** (user, 2026-11-20), found in its Step 1 |
 | Saving | Preview Changes; the user clicks Update | Save Draft; the user publishes | **Preview Changes only; the user clicks Update** (user, 2026-11-20). The checklist's "Publish every update right away" does **not** apply to the agent |
-| Backup | the staging post before overwriting | nothing on the first build | **the old course page content before the first paste** (`backup-original-<date>.html`) and before every overwrite; delete old content only when asked |
-| First paste | page is one Code Block | new page, one Code Block | the old builder content is replaced by **one Code Block** (WORKFLOW Step 2.5) |
-| Local copy | `staging-copy.html` | `page-copy.html` | `page-copy.html` |
+| Backup | the staging post before overwriting | nothing on the first build | **the old course page content before the first paste** (`live-page.html` + commit) and before every overwrite; delete old content only when asked |
+| First paste | page is one Code Block | new page, one Code Block | the old builder content is replaced by **one Code Block** (WORKFLOW Stage 3, item 3) |
+| Local copy | `page-copy.html` | `page-copy.html` | `page-copy.html` |
 | CSS prefix / wrapper | `.lt-page`, `lt-` | `.ct-page`, `ct-` | **`.ctc-page`, `ctc-`** (section ids `ctc-hero`, `ctc-faq`…) so all three page types can share a site |
 | Checklist | 13 sections (SOP) | 12 sections (user) | **28 sections** (user's *Course Page Template*, 2026-11-20) |
 | Section order | checklist, FAQ → CTA → form | template order | **checklist order** *(default, first-page decision 3; the Pakistan templates differ)* |

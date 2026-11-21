@@ -1,5 +1,5 @@
 // Customized page browser helpers: run in the WordPress EDITOR tab (post.php?post=<ID>&action=edit) of a DRAFT page.
-// Needs the Lunch Talks helpers first (ltSha, ltGunzip, ltCurrent, ltPaste): ../Lunch Talks/tools/lt-browser-helpers.js
+// Needs the Lunch Talks helpers first (ltSha, ltGunzip, ltCurrent, ltPaste): products/lunch-talks/tools/lt-browser-helpers.js
 // Install once per site origin (it survives reloads, because it lives in localStorage):
 //   localStorage.setItem('ctTools', `<this whole file>`)
 // Then:  eval(localStorage.ltTools); eval(localStorage.ctTools); await ctApplyDraft(<diff object or gz-b64>)
@@ -57,7 +57,7 @@ window.ctApplyDraft = async d => {
   return { sha, pasted, saved: saved.ok, savedSha: saved.sha, status: saved.status };
 };
 
-// Final sweep (WORKFLOW Step 7, or an audit): fetch a page LOGGED OUT and count what the rules require.
+// Final sweep (Stage 7, or an audit): fetch a page LOGGED OUT and count what the rules require.
 // url: the live URL, or the preview URL (then pass loggedOut=false, since previews need the session).
 window.ctCheck = async (url, loggedOut = true) => {
   const r = await fetch(url, { credentials: loggedOut ? 'omit' : 'same-origin', cache: 'no-store' });

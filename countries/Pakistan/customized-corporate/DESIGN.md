@@ -2,8 +2,8 @@
 
 **Pakistan-only.** From the Pakistan Customized templates, 2026-11-19 (colours sampled from the PNGs).
 Technique (container queries, Avada overrides, D11 photo hiding, accordion JS) comes from
-`../Lunch Talks/countries/Qatar/fear-of-networking/build-page.py`; **the look does not**.
-Reference build: `countries/Pakistan/customized-corporate-training/build-page.py`.
+`countries/Qatar/lunch-talks/build-page.py`; **the look does not**.
+Reference build: `countries/Pakistan/customized-corporate/build-page.py`.
 
 ## Site setup that shapes the layout
 - **Left side header** → `.ct-page{container:ct / inline-size}` and `@container ct (max-width:1100/900/640px)`.

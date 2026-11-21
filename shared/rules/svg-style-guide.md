@@ -12,7 +12,7 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - A card converted to SVG style has **no photo**, so its `IMG-xx` slot (and stand-in image) and its image prompt are
   removed (renumbering isn't needed; mark the ID as "retired" in `image-prompts.md`).
 
-## The three reference styles (`rules/reference/`)
+## The three reference styles (`shared/rules/reference/`)
 
 ### Style A — Wave banner (`svg-style-a-wave-banner.png`)
 - The card's top ~45% is a **soft gradient banner** in a pale tint of the card colour, with a

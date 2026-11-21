@@ -1,6 +1,7 @@
 # Layout Rules — Translating Templates into HTML
 
-What the page must *contain* is in `lunch-talk-checklist.md`. How it must *behave* is in
+Written for Lunch Talks; holds for every product. What the page must *contain* is in the product's checklist
+(`products/<product>/rules/*-checklist.md`). How it must *behave* is in
 `design-rules.md`. This file covers how to turn a template image into HTML.
 
 ## Fidelity
@@ -49,8 +50,8 @@ What the page must *contain* is in `lunch-talk-checklist.md`. How it must *behav
 - §9 map: an inline SVG from real country borders, with pins at true positions (user, 2026-11-18: "as accurate
   as possible", styled like the template). Method (Qatar):
   - Borders: geoBoundaries gbOpen ADM0 + ADM1 GeoJSON (country outline + municipality borders), simplified with
-    **`tools/make-map-data.py countries/<Domain>/map-config.json`** (any country, 2026-11-19; it downloads the borders and
-    looks up the places) into `countries/<Domain>/<country>-map.json`. This is reusable by every talk on that domain.
+    **`shared/tools/make-map-data.py countries/<Country>/map/map-config.json`** (any country, 2026-11-19; it downloads the borders and
+    looks up the places) into `countries/<Country>/map/<country>-map.json`. This is reusable by every talk on that domain.
     Example config: `countries/Qatar/map-config.json` (it reproduces `qatar-map.json` exactly).
   - Places: OpenStreetMap Nominatim (`countrycodes=<cc>`, generic User-Agent, 1 request/s). Check each hit is
     the town/suburb, not a road or the municipality centroid, and store `[lon, lat]` in the JSON.

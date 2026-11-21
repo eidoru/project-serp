@@ -24,13 +24,13 @@
 
 ## Pasting into the staging post
 - The page is **built directly in the staging post** (no local preview step). A local
-  `staging-copy.html` mirrors exactly what is pasted, as a backup and for tweaks (WORKFLOW Step 2).
+  `page-copy.html` mirrors exactly what is pasted, for tweaks (Stage 3); `live-page.html` is the saved content fetched before each paste.
 - Planned method: in Avada Builder, replace the old content with **one container → one full
   column → one Avada Code Block element** holding our whole `<style>` + markup block.
   Avada can store Code Block content base64-encoded, so always paste through the builder UI, never
   into the raw shortcode text.
 - Pasting a large block: open the Code Block's settings and set its editor value from
-  `staging-copy.html` (e.g. through its CodeMirror instance), rather than typing it.
+  `page-copy.html` (e.g. through its CodeMirror instance), rather than typing it.
 - **Confirmed method (Qatar, 2026-11-18):**
   1. Getting the HTML into the browser: the agent's browser may not reach a local server or `file://`
      (Claude's pane can't). Gzip + base64 the file (~29 KB for 111 KB of HTML), send it in one page-JavaScript call, unpack it with
@@ -73,7 +73,7 @@
   same account. If the post is also open in an editor anywhere else, that editor's autosave (or an Update from
   it) overwrites Claude's preview with the old content. Before building, ask the user to close other editor
   tabs for the post. The user reviews in the agent's browser and clicks Update **from that browser's editor tab**. If the preview
-  shows old content, re-run the preview POST from that editor tab (WORKFLOW Step 2).
+  shows old content, re-run the preview POST from that editor tab (Stage 3).
 - **Ignore existing autosave notices** ("There is an autosave of this post that is more recent…")
   (user, 2026-11-18). Don't restore them, don't ask about them, just work on the editor content.
 
@@ -88,7 +88,7 @@
 
 ## Forms (user + SOP *Step 1: Forms*, 2026-11-18)
 - Use **Forminator**, never WPForms (company default: it's free and its fields need no payment).
-- **Fields, look and email notification: see `rules/forminator-form.md`** (built from the
+- **Fields, look and email notification: see `shared/rules/forminator-form.md` and the product's `rules/form-notes.md`** (built from the
   user's SOP sample form and email, 2026-11-18). Use exactly that field set (the SOP set,
   user's choice). Don't add the template's extra fields (organisation, participants, delivery
   format, session length).
@@ -105,7 +105,7 @@
   Claude never enters keys.**
 - Build once, then reuse the same form design on other domains, localised (country + colours).
 - Testing: use the user-approved test values in `forminator-form.md`. The user ticks the reCAPTCHA.
-- The real Forminator form is built first (WORKFLOW Step 2) and embedded straight away. No mock-up.
+- The real Forminator form is built first (Stage 0) and embedded straight away. No mock-up.
 - Confirm Forminator is installed and active on each new domain (Qatar: yes, v1.58.6).
 
 ## Yoast + featured image without saving live (confirmed 2026-11-18)

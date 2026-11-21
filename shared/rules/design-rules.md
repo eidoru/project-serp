@@ -23,7 +23,7 @@ Rules decide behaviour and must-haves.)
 | D12 | **Global footer** must be the standard KTI footer, localised to the country. | Spec: `footer.md`. **Built inside each Lunch Talk page** (user, 2026-11-18). The site-wide theme footer is changed only with the user's OK. |
 
 ## Added by the user directly (all domains: the *essence* that carries over)
-Domain-specific looks (colours, the CTA treatment, hero layout…) live in `countries/<Domain>/DESIGN.md` (Qatar: `countries/Qatar/DESIGN.md`).
+Domain-specific looks (colours, the CTA treatment, hero layout…) live in `countries/<Country>/<product>/DESIGN.md` (Qatar: `countries/Qatar/DESIGN.md`).
 These rules are behaviour and structure, and apply everywhere unless the user says otherwise for a domain.
 
 | # | Rule | Added |
@@ -45,7 +45,7 @@ These rules are behaviour and structure, and apply everywhere unless the user sa
 | U18 | §8 customisation band → the domain's **Customized corporate training page**, new tab. | 2026-11-18 |
 
 ### Supervisor's "Page Tweaking Checklist" (10 Oct 2026): status
-Audited on Qatar (`countries/Qatar/fear-of-networking/review-notes.md`). **User decisions:** Forminator, not WPForms · in-page
+Audited on Qatar (`countries/Qatar/lunch-talks/review-notes.md`). **User decisions:** Forminator, not WPForms · in-page
 footer stays · Claude doesn't publish unless asked · keep our accurate map (don't copy the Customized page's map) ·
 no green "Need a programme…" band · ignore the generic-hero rule · **photos hidden on phones (≤767px viewport, any pixel density; 2026-11-19, Qatar DESIGN.md)**. **Undecided** (applied, then undone): hide hero
 ≤1279px and big photos ≤1024px, 64px section padding, and the 11 fixes (no text <12px, icon titles on one line,

@@ -4,7 +4,7 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
 *Token-Saving Guide*.
 
 ## Where the prompts go
-- **All prompts for a page go in one file**: `countries/<Domain>/<talk-slug>/image-prompts.md` (saves
+- **All prompts for a page go in one file**: `countries/<Country>/<product>/image-prompts.md` (saves
   tokens; the user copies the whole file into ChatGPT in one go).
 - The user runs them in **ChatGPT → Codex**, project "KTI - <Country>", model **GPT-6.1 Sol**,
   thinking effort **High**. Mention this at the top of the file as a reminder.
@@ -45,4 +45,4 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
   (e.g. §7 "a lunch talk in progress, never an empty room").
 - No text, logos or UI inside generated images. Real text stays in the HTML.
 - Keep one consistent look across the page (same lighting, grade and style).
-- Alt text from this file is reused when the images are swapped in (Step 6).
+- Alt text from this file is reused when the images are swapped in (Stage 6).

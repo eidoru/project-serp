@@ -1,0 +1,28 @@
+# Ideas — "next time" items, with a status
+
+Every *Next time* line of a `retro.md` either becomes a rule straight away or comes here. **Read the open items at the
+start of Stage 0.** When an item is done, set its status and say where it landed.
+Status: **open** · **planned** (with where) · **done** (with where) · **dropped** (with why).
+Started 2026-11-21 from the retros of Qatar Lunch Talks (2026-11-18), Pakistan Customized (2026-11-19), Pakistan Lunch
+Talks (2026-11-20, with its session audit) and the stage-by-stage review.
+
+| # | Idea | From | Status |
+|---|---|---|---|
+| 1 | Commit the project to git, once per checkpoint, so no work is lost (the missing offline build) | LT Pakistan audit A2 | **done** 2026-11-21: first commit 691afca; `AGENTS.md` rule 14 |
+| 2 | One session per stage group (setup + read mock-ups · build + review · photos + publish) instead of one long session | LT Pakistan audit A1 | **open** (advice for the user; `shared/rules/token-saving.md`) |
+| 3 | Ask the first-page decisions before the section map (checklist, form, footer, testimonials, spelling) | CC Pakistan retro | **done**: `shared/DOMAIN-TEMPLATE.md`, `shared/NEW-COUNTRY.md` N8 |
+| 4 | Decide looks and audit fixes before building; decide the hero up front (a `DESIGN.md` line like "hero: text + photo only") | LT Qatar retro, LT Pakistan audit A4 | **open** (a default for new domains) |
+| 5 | A direct path from disk to the editor, instead of hand-copied b64 slices (local server fetch first; WordPress Application Password script as fallback) | LT Pakistan retro + audit T1 | **planned**: `RESTRUCTURE-PLAN.md` D7 |
+| 6 | A shared build module (helpers, Avada overrides, base CSS with the specificity fixes, Forminator CSS, footer, FAQ JS, map projection), so each `build-page.py` holds only its look and words | LT Pakistan audit T2 | **planned**: D3 |
+| 7 | Scope colour helpers and list spacing as `.x-page .x` from the start (theme reset beats single classes) | LT Pakistan retro | **done** as a rule (`stages.md` Stage 2, `DESIGN.md` build notes); built into the starter builder at D6 |
+| 8 | More browser helpers: instant scroll before screenshots, one compact layout-check call, photo-slot sizes | LT Pakistan audit T3 | **planned**: D5 |
+| 9 | A Forminator helper (export / localise / import) | LT Pakistan audit T4 | **planned**: D5; the AJAX names are in `shared/rules/forminator-form.md` |
+| 10 | A check that flags `DOMAIN.md` saying something was built when the files aren't on disk | LT Pakistan audit T5 | **open** (part of `new-country.py check`, D2) |
+| 11 | Measure photo slots at 820–1920 px before writing prompts; frame people as medium shots | LT + CC Pakistan retros | **done**: `shared/rules/stages.md` Stage 5 |
+| 12 | After any Update, check REST `modified` and the Code Block sha, not just the title | LT Pakistan retro | **done**: `shared/rules/stages.md` Stage 7, `wordpress-rules.md` |
+| 13 | Use `shared/tools/make-map-data.py` for every map; no per-country map script | CC Pakistan retro | **done**: `shared/NEW-COUNTRY.md` N7 |
+| 14 | Batch tweaks into one list per round | LT Qatar retro | **done**: `AGENTS.md` rule 12 |
+| 15 | Re-check Pakistan's Gujranwala pin with Nominatim (placed by hand) | map merge, 2026-11-21 | **open** |
+| 16 | Re-running `make-map-data.py` on Pakistan writes `municipalities`, but its builders read `provinces` | map merge, 2026-11-21 | **open** (fix when the map is remade) |
+| 17 | A skill that starts a new country (instead of a starter folder) | stage review | **open** (after the restructure) |
+| 18 | Customized Pakistan hero: a 2 MB PNG with a readable whiteboard (media 84423), against the 1600×1600 `.webp` / no-text rules | Stage 5 review | **open**: the user decides (a live change) |
