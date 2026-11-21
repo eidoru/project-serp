@@ -6,7 +6,7 @@
 Counts every 3rd pixel, groups near-identical colours, and prints the commonest with their share of the page.
 Big shares are backgrounds; small but frequent saturated colours are the accents. Pick the palette from these
 (no guessing by eye), then write it into DESIGN.md. --md prints a table to paste.
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4).
 """
 import colorsys, json, os, sys
 

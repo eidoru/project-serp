@@ -8,7 +8,7 @@ is the background colour, or the background changing colour), and writes `templa
 (which y-range each slice covers). It never changes the mock-ups themselves. Check the cuts in index.md (or look at a slice).
 Too many slices (a cut inside a section) → `--min-height 320`. Too few (busy or textured backgrounds) → `--quiet 0.93`.
 Running it again replaces only the files in sections/. The slices are not kept in git (they can be remade).
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4).
 """
 import argparse, glob, os, re, sys
 

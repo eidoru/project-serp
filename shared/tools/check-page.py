@@ -8,7 +8,7 @@ DOMAIN.md · any email other than contact@knowlesti.sg · `url(data:…)` inside
 · duplicate id="" · WPForms · "Lorem", "undefined", "NaN", "TBD" in the page text · with --final (Stage 6 and after):
 any stand-in photo (data-standin) or placeholder review (data-placeholder) left.
 Warnings: another country's name in the text · stand-ins / placeholders before Stage 6.
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4; the theme fixes it checks for are in shared/rules/design-rules.md).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; the theme fixes it checks for are in shared/rules/design-rules.md).
 """
 import json, os, re, sys
 from collections import Counter

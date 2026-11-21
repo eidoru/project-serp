@@ -8,7 +8,7 @@
   products: lunch-talks · customized-corporate · corporate-training           add --json for one JSON object
 
 Why: the browser pane cannot reach a local server (tested 2026-11-18, -20 and -21), so pages were hand-copied into the
-editor in checked 1100-character slices. This replaces that (RESTRUCTURE-PLAN.md D7).
+editor in checked 1100-character slices. This replaces that (shared/archive/RESTRUCTURE-PLAN.md D7).
 
 Password: a WordPress **Application Password** that the USER creates (wp-admin → Users → Profile → Application
 Passwords) and saves in `shared/secrets/<country>.json` as {"user": "<login>", "app_password": "xxxx xxxx …"}. That

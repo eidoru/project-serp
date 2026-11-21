@@ -1,5 +1,5 @@
 // KTI browser helpers: one file for every product (Lunch Talks, Customized, course pages).
-// Merged 2026-11-21 from lt-, ct- and ctc-browser-helpers.js (RESTRUCTURE-PLAN.md D5). The old names (ltApply,
+// Merged 2026-11-21 from lt-, ct- and ctc-browser-helpers.js (shared/archive/RESTRUCTURE-PLAN.md D5). The old names (ltApply,
 // ctSaveDraft, ctcCheck, …) still work: they are aliases at the end of this file.
 //
 // Install once per site origin (it lives in localStorage, so it survives reloads):

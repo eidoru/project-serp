@@ -8,7 +8,7 @@ Course pages may leave out --keyphrase / --meta: they are read from the *Course 
 Errors (exit 1): SEO title ≠ the page's H1 · title wider than about 600 px (estimated) · a keyphrase word missing from the
 title, the H1 or the meta description (Yoast checks words, not the exact phrase) · meta description not 120–140 characters · --featured ≠ the hero photo
 (IMG-01's data-media) · the hero is still a stand-in.
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4; rules in shared/rules/stages.md → Stage 6).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; rules in shared/rules/stages.md → Stage 6).
 """
 import argparse, html as H, json, os, re, sys
 

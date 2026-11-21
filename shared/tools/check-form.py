@@ -8,7 +8,7 @@ Errors (exit 1): the old country's name, or its code as a quoted value ("yy"), i
 `phone_international_country` ≠ --iso2 · `contact@knowlesti.sg` missing · "Knowles Training Institute <Country>"
 missing · the sender address missing · another email address than those two · the subject missing (with --subject).
 It reads the export's values, not its exact layout, so it works for the Lunch Talk, Customized and course forms.
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4; the checklist is in shared/rules/forminator-form.md).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; the checklist is in shared/rules/forminator-form.md).
 """
 import argparse, json, re, sys
 

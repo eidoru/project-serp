@@ -47,7 +47,8 @@ shared/
 ├── ideas.md              ← "next time" ideas from retros, with a status
 ├── rules/                ← rules for every product (design, layout, WordPress, forms, content, photos, tokens, footer)
 ├── tools/                ← tools for every product (new-country.py, make-map-data.py)
-└── reference/            ← reference screenshots
+├── reference/            ← reference screenshots
+└── archive/              ← finished project documents (the 2026-11-21 restructure plan + Phase E report)
 products/<product>/       ← lunch-talks · customized-corporate · corporate-training
 ├── <job guide>.md        ← how to run a job: find the stage, what to read, where to stop
 ├── WORKFLOW.md           ← Stages 0–8 for this product

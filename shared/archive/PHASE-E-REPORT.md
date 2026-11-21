@@ -1,6 +1,6 @@
 # Phase E report: does everything still work?
 
-Written 2026-11-21 (Phase E of `RESTRUCTURE-PLAN.md`). Nothing was saved on any website.
+Written 2026-11-21 (Phase E of `shared/archive/RESTRUCTURE-PLAN.md`). Nothing was saved on any website.
 
 ## E1 · `new-country.py check` — PASS
 | Country | Exit | Notes |
@@ -105,7 +105,7 @@ Old file types: no `backups/` folder, `course.json`, `course-template.json`, `st
 
 What the search found, and why it is fine:
 - `shared/DOMAIN-TEMPLATE.md` and `mkdiff.py`: these are the **new** names (one template; the merged diff tool).
-- `RESTRUCTURE-PLAN.md`, the `kti-browser.js` alias note, the `make-map-data.py` and `mkdiff.py` "merged from" lines,
+- `shared/archive/RESTRUCTURE-PLAN.md`, the `kti-browser.js` alias note, the `make-map-data.py` and `mkdiff.py` "merged from" lines,
   "was `course.json` until 2026-11-21": dated history.
 - Old section-map notes (Pakistan + Qatar lunch-talks lines 5 and 339/354, course line 4): dated Stage 1 history.
 

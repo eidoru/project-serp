@@ -8,7 +8,7 @@ and checks every file in `images/`:
   errors   (exit 1): a prompted file is missing · wrong pixel size · not .webp · name not lowercase-hyphen
   warnings:          heavier than about 400 KB · a file no prompt asks for
 --convert turns a .png/.jpg into .webp at quality 82 (needs `cwebp` from libwebp, or Pillow). The original stays.
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4).
 """
 import json, os, re, shutil, subprocess, sys
 

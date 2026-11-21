@@ -11,7 +11,7 @@ A builder at countries/<Country>/<product>/build-page.py starts with:
 
 What lives here: reading DOMAIN.md and DESIGN.md, and the small helpers that are the same on every page (links,
 icons, the map projection, the 1×1 placeholder image). Each page's CSS, markup and words stay in its own builder
-(the look is different on every site). Written 2026-11-21 (RESTRUCTURE-PLAN.md D3).
+(the look is different on every site). Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D3).
 """
 import json, math, os, re
 

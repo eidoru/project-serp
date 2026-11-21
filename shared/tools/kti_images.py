@@ -3,7 +3,7 @@
 image_size(path)        → (width, height) for .png, .webp, .jpg/.jpeg
 read_png(path)          → (width, height, channels, rows) with rows = list of bytes (8-bit RGB / RGBA / grey)
 write_png(path, w, h, channels, rows)
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D4).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4).
 """
 import struct, zlib
 

@@ -19,7 +19,7 @@ What Phase C did differently from the table below:
   `kti.media`, `kti.siteCheck`, form export/import) are checked on their first real use, with the user signed in.
 - D7: the local server is blocked from the pane (tested again), so the route is `shared/tools/wp-page.py` (REST +
   an Application Password the user creates per site, saved in git-ignored `shared/secrets/`). Each phase ends with a git commit, so any phase can be undone.
-**Phase E done** (2026-11-21, commits 3a5923b … this one). Full report: `PHASE-E-REPORT.md`. In short:
+**Phase E done** (2026-11-21, commits 3a5923b … this one). Full report: `shared/archive/PHASE-E-REPORT.md`. In short:
 - E1 pass (Pakistan and Qatar). E2 pass, but **through the user's sign-in in the browser**, not `wp-page.py`: the user
   cannot make an Application Password without a 2FA code from a colleague. E3: all 4 Code Blocks = `page-copy.html`.
 - E4 pass, with things to fix later (not fixed here): Qatar Lunch Talk has 2 broken links (`/privacy-policy/` and

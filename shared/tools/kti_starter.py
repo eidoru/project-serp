@@ -11,7 +11,7 @@ its page; this module holds what every page needs, with the known theme fixes bu
   * photos hidden and not downloaded on phones ≤767px (D11, via <picture> + a 1×1 GIF)
   * FAQs: <details name=…> exclusive, all closed on load (D7); smooth same-page scrolling (D6)
   * card hover: a 3px lift with a shadow in the card's colour, smooth on link cards too (D4, D4a)
-Written 2026-11-21 (RESTRUCTURE-PLAN.md D6). The four older builders keep their own CSS (so their pages don't change).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D6). The four older builders keep their own CSS (so their pages don't change).
 """
 import html as _html
 import re
