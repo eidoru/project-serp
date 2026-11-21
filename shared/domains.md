@@ -4,6 +4,10 @@
 pipeline isn't built yet, so every job guide and tool here assumes Avada. On an Elementor domain, stop at Stage 0 and
 tell the user. Don't improvise an Elementor build.
 
+**User, 2026-11-21:** the builder is the only difference between old and new domains. It doesn't affect which site is
+used as a reference (e.g. the Nigeria Customized form, the Pakistan exports): forms, content and other references work
+the same either way.
+
 At Stage 0 (`shared/NEW-COUNTRY.md` N4 item 1), check this list against what wp-admin shows, and record the builder in
 the country's `DOMAIN.md`. If they disagree, ask the user.
 
