@@ -27,7 +27,8 @@ Forminator's AJAX names (2026-11-20): export via `forminator_load_export_form_po
 - **Brand colour** (the product's look on this site, `DESIGN.md`).
 - Recipient **`contact@knowlesti.sg`**.
 
-Then search the JSON for the old country's name and code: nothing may be left. **The user adds the reCAPTCHA keys**
+Then check the JSON with `shared/tools/check-form.py` (old country's name and code, phone code, recipient, from
+name and address): nothing may be left. **The user adds the reCAPTCHA keys**
 (Forminator → Settings → CAPTCHA, v2 Checkbox). Saving a form goes live at once: change a live form only with the
 user's OK.
 

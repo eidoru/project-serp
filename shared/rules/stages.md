@@ -35,8 +35,11 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
     (`content-rules.md`) · Keep / Simplify / Add (`fidelity.md`) · layout · parts (cards, accordion, form, map…) ·
     photo slots `IMG-xx` (ratio + one-line description) · icons;
   - **Open questions**, each with the default the agent will use.
-- First page of this product on the site: write `P/DESIGN.md` (palette sampled from the PNGs, fonts, motifs, one row
-  per section). It holds **the current look only**.
+- Cut the mock-ups into one image per section once: `python3 -I shared/tools/slice-mockups.py P` (index in
+  `P/templates/sections/index.md`); later stages look at a slice, not the whole mock-up.
+- First page of this product on the site: write `P/DESIGN.md` (fonts, motifs, one row per section; the palette from
+  `python3 -I shared/tools/pick-colours.py P/templates/*.png --md`, not by eye, into *Build values*). It holds **the
+  current look only**.
 
 ## Stage 2 · Build
 - `P/build-page.py` → `P/page-copy.html` (one `<style>` + markup in the product's scoped wrapper). Start from the
@@ -44,7 +47,7 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 - Builders use `shared/tools/kti_build.py`: **site facts** (URLs, form ID, hub tabs) come from `C/DOMAIN.md`, the
   **palette and colour rotation** from `P/DESIGN.md` → *Build values*. Change those files, not the builder, then rebuild.
 - Stand-in Media Library images in every photo slot (`data-standin`).
-- Check before pasting: one H1, 10 FAQs all closed, the right form ID, only `contact@knowlesti.sg`, no `url(data:…)`
+- Check before pasting with `python3 -I shared/tools/check-page.py P/page-copy.html` (exit 0): one H1, 10 FAQs all closed, the right form ID, only `contact@knowlesti.sg`, no `url(data:…)`
   inside a `style=""` attribute (WordPress strips it), theme fixes in place (`.x-page .x-…` specificity for lists,
   blockquote and H2: `design-rules.md`). `grep -i <other country>` in the builder returns nothing.
 
@@ -69,13 +72,17 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 - `P/image-prompts.md` (one file, `image-prompt-rules.md`): one block per `IMG-xx` slot, in page order. The people,
   dress and places come from the country part of `C/DOMAIN.md` (*Photo style*); the product prompt adds only colours
   and mood. People as medium shots.
+- When the files come back: `python3 -I shared/tools/check-photos.py P` (names, .webp, exact sizes, weight;
+  `--convert` makes a .webp from a .png/.jpg when `cwebp` or Pillow is installed).
 - ChatGPT only generates. The user saves the files in `P/images/` and uploads them. Final photos are `.webp`, under
   about 400 KB, no readable text.
 
 ## Stage 6 · Final photos + SEO
 - Swap each stand-in for its final photo (same `data-img` slot), alt text from `image-prompts.md`, low-end-device
   rule D11. No `data-standin` or `data-placeholder` left.
-- **SEO last**, shown to the user before saving (the preview POST already writes Yoast and Avada meta live:
+- Before saving: `check-page.py P/page-copy.html --final` (no stand-ins or placeholders left).
+- **SEO last**, checked with `python3 -I shared/tools/check-seo.py P/page-copy.html --title … --keyphrase … --meta …
+  --featured <hero ID>` and shown to the user before saving (the preview POST already writes Yoast and Avada meta live:
   `wordpress-rules.md`): SEO title = H1 (within 600 px), keyphrase, meta description 120–140 chars containing it,
   Facebook/X image = hero, featured image = hero (hidden `_thumbnail_id`), and at the same time Avada **Show First
   Featured Image = No**.

@@ -16,3 +16,6 @@ shared/secrets/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Mock-up slices (remade any time with shared/tools/slice-mockups.py)
+templates/sections/

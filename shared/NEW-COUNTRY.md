@@ -94,7 +94,8 @@ One map per country, for every product: each page's builder picks the pins it sh
 
 ### N6 · Enquiry form
 Export the reference form from the table above, localise it, import it on the target domain
-(`shared/rules/forminator-form.md`: method and localisation checklist). Record the form ID in the product's part of
+(`shared/rules/forminator-form.md`: method and localisation checklist). Before importing, check the localised file:
+`python3 -I shared/tools/check-form.py form.json --country "<Country>" --iso2 xx --sender <SMTP sender> --old <source> --old-iso2 yy`. Record the form ID in the product's part of
 `DOMAIN.md`. The user adds the reCAPTCHA keys if the site has none.
 
 ### N8 · First-page decisions, then check
