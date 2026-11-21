@@ -9,7 +9,7 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 | # | Idea | From | Status |
 |---|---|---|---|
 | 1 | Commit the project to git, once per checkpoint, so no work is lost (the missing offline build) | LT Pakistan audit A2 | **done** 2026-11-21: first commit 691afca; `AGENTS.md` rule 14 |
-| 2 | One session per stage group (setup + read mock-ups · build + review · photos + publish) instead of one long session | LT Pakistan audit A1 | **open** (advice for the user; `shared/rules/token-saving.md`) |
+| 2 | One session per stage group (setup + read mock-ups · build + review · photos + publish) instead of one long session | LT Pakistan audit A1 | **done** 2026-11-21: three sessions per page (Intake · Build + review · Photos + live), `CLAUDE.md` → Sessions in the Claude app |
 | 3 | Ask the first-page decisions before the section map (checklist, form, footer, testimonials, spelling) | CC Pakistan retro | **done**: `shared/DOMAIN-TEMPLATE.md`, `shared/NEW-COUNTRY.md` N8 |
 | 4 | Decide looks and audit fixes before building; decide the hero up front (a `DESIGN.md` line like "hero: text + photo only") | LT Qatar retro, LT Pakistan audit A4, CTC Pakistan retro (10 rounds) | **open** (a default for new domains) |
 | 5 | A direct path from disk to the editor, instead of hand-copied b64 slices (local server fetch first; WordPress Application Password script as fallback) | LT Pakistan retro + audit T1 | **done** 2026-11-21: the local server was blocked again (fetch and iframe), so `shared/tools/wp-page.py` (REST + Application Password) fetches and saves previews; waits for the user to create a password per site |

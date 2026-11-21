@@ -23,5 +23,19 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
 - **Getting content out of the browser** (2026-11-20, the fallback): copying a long b64 by hand gets corrupted (an 8.9 KB copy went
   wrong after 4.4 KB). Copy it in **≤1100-character slices**, and check each slice's sha256 against the browser's before
   appending; then `shared/tools/unpack.py` checks the whole sha.
+- **Sessions in the Claude app** (user, 2026-11-21):
+  - **Three fresh sessions per page**, each ending at a checkpoint and a commit:
+    **1 Intake** (Stage 0 if the country is new, + Stage 1; ends when the section map is approved) ·
+    **2 Build + review** (Stages 2–4; ends at layout sign-off; after ~4 review rounds start a fresh "2b Review") ·
+    **3 Photos + live** (Stages 5–8). The job guide works out the stage from the files, so a new session needs only
+    the job command (plus the user's numbered tweak list, if any).
+  - **Sidebar:** one section per country (create it at Stage 0 with `create_section`, reuse it if it exists); sessions
+    that are not page jobs go in **Project & tools**. Name page sessions `<Product> · <n> <stage>`, e.g.
+    "Lunch Talk · 2 Build + review". At the start of a job session, rename it and file it into its country's section.
+    Leave the user's own sections (e.g. "Lunch Talks") alone.
+  - **Next session:** when the user says "start the next session", use `start_session` with `context: "fresh"` and a
+    short brief (job command, stage, tweak list), then name and file it as above. Never fork or hand off to continue a
+    job: both copy the whole history. Sessions started this way are linked to this one; suggest archiving the old
+    session once the new one runs. The user may also start one themselves with the job command.
 - **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
   auto-memory, so other agents and accounts get it too.

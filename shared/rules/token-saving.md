@@ -5,8 +5,9 @@ rounds (each = rebuild → diff → paste → preview → check), a very long si
 element selections, and retries caused by the site's HTTP 500s.
 
 ## For the user (biggest savings first)
-1. **One session per page, a fresh one for the next.** A long session re-sends its whole history with every
-   message, so late messages cost far more than early ones. After publishing, start a new session.
+1. **Fresh sessions, split at checkpoints** (2026-11-21): three per page (intake · build + review · photos + live),
+   never one long one. A long session re-sends its whole history with every message, so late messages cost far more
+   than early ones. Claude's setup: `CLAUDE.md` → Sessions in the Claude app.
 2. **Decide the look up front.** Put choices in the kickoff (or `countries/<Country>/<product>/DESIGN.md`): CTA style, button styles,
    padding, photo-hiding widths, "hybrid" yes/no. A reference (a URL or one screenshot: "make it like this")
    beats several rounds of "not quite".
