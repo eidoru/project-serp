@@ -161,7 +161,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 | Live URL | https://pakistan.knowlesti.com/customized-corporate-training-in-pakistan/ |
 | Customized form ID | **84407** "Customized Training Enquiry (Pakistan)" = Nigeria form 8531 localised (2026-11-19): phone `pk`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (Pakistan)", from Knowles Training Institute Pakistan · clyde@ssgc.group, button "Send My Enquiry". Form 84405 (template-field version) was **deleted** at the user's request, 2026-11-19 |
 | Final images | hero **84453** (`…-hero.webp`, 1600×1600, v2 with a readable whiteboard; uploaded by the user 2026-11-21, replacing the PNG 84423, which the user deleted, as earlier 84417) · fit **84416** · CTA **84415** · enquiry **84435** (`customized-corporate-training-pakistan-*.webp`) |
-| Featured image · Yoast | featured = hero **84453** (staged with the 2026-11-21 preview; goes live with the user's Update) · SEO title = H1 · keyphrase "customized corporate training in Pakistan" · meta description 137 chars · FB/X image = hero |
+| Featured image · Yoast | featured = hero **84453** (live with the user's Update, 2026-11-21) · SEO title = H1 · keyphrase "customized corporate training in Pakistan" · meta description 137 chars · FB/X image = hero |
 | Hero exception | the hero has readable whiteboard text, against the no-text rule (user, 2026-11-21: kept, this page only; new countries follow `shared/rules/image-prompt-rules.md`). The format part is resolved: the 2 MB PNG was replaced by a 1600×1600 `.webp` (84453), 2026-11-21 |
 
 ## First-page decisions (recorded after the fact, 2026-11-19)
