@@ -15,6 +15,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | wp-admin | https://<country>.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://<country>.knowlesti.com/wp-admin/post-new.php?post_type=page |
 | Login | normal /wp-admin/ or hidden custom login (WPS Hide Login)? |
+| Page builder (`shared/domains.md`) | Avada (old domain) / Elementor (new domain) |
 | Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
 | Code Block encoding | e.g. On (base64) |
 | WordPress | |

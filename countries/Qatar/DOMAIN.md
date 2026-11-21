@@ -13,6 +13,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Site URL | https://qatar.knowlesti.com/ |
 | wp-admin | https://qatar.knowlesti.com/wp-admin/ |
 | Login | Hidden by **WPS Hide Login**: `/wp-admin/` returns 404 when logged out. The user signs in in the built-in browser; the session persists |
+| Page builder (`shared/domains.md`) | **Avada** (old domain; user, 2026-11-21) |
 | Theme · editor | Avada theme, **classic editor + Avada Builder 3.16** (confirmed in the editor 2026-11-18). Elementor 4.4 installed but not used |
 | WordPress | 7.1.4 |
 | Full-width template name | *100% Width* (Avada) |

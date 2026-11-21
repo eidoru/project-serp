@@ -56,6 +56,7 @@ signs in. Record the access row (date, agent, browser).
 In a wp-admin tab, `eval(localStorage.ktiTools); await kti.siteCheck([<paths to test>])` (read-only) answers most of
 this list in one call. Record each answer in the country part of `DOMAIN.md`. Each one caused rework on Qatar or Pakistan.
 1. Theme and **editor**: Avada Builder (classic) Code Block, or the block editor's Custom HTML block. Versions.
+   First check `shared/domains.md`: on an **Elementor** domain, stop and tell the user (no Elementor pipeline yet; user, 2026-11-21).
 2. **Header position**: a side header needs container queries. Fonts the theme already loads.
 3. The full-width template name. Page options: title bar, footer widgets/copyright, **Show First Featured Image**.
 4. Forminator installed (the user installs it if not). WP Mail SMTP sender (`it@` or `clyde@ssgc.group`). reCAPTCHA keys.

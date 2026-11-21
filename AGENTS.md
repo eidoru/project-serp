@@ -43,6 +43,7 @@ AGENTS.md  CLAUDE.md  .claude/skills/       ← entry points (this folder)
 shared/
 ├── NEW-COUNTRY.md        ← Stage 0 for every product
 ├── DOMAIN-TEMPLATE.md    ← becomes countries/<Country>/DOMAIN.md (country part + one part per product)
+├── domains.md            ← every domain and its page builder (old = Avada, new = Elementor)
 ├── VISUAL-PATTERNS.md    ← the family look of the live pages (visual language only, not a strict guide)
 ├── ideas.md              ← "next time" ideas from retros, with a status
 ├── rules/                ← rules for every product (design, layout, WordPress, forms, content, photos, tokens, footer)

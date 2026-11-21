@@ -16,6 +16,7 @@ A site fact found later goes here once, with its date.
 | wp-admin | https://pakistan.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://pakistan.knowlesti.com/wp-admin/post-new.php?post_type=page |
 | Login | **WPS Hide Login 1.9.20** active: `/wp-admin/` works while signed in; the user signs in if the session ends (rechecked 2026-11-20: already signed in in the built-in browser) |
+| Page builder (`shared/domains.md`) | **Avada** (old domain; user, 2026-11-21) |
 | Theme · editor | **Avada 7.17 + Avada Builder 3.17** (was 7.16.4 / 3.16.4 on 2026-11-19), classic back-end builder. Elementor 4.4.1 active but not used. Paste via Avada **Code Block** (`shared/tools/kti-browser.js`) (rechecked 2026-11-20) |
 | Code Block encoding | **On** (base64; `kti.current()` decodes it) (2026-11-20) |
 | WordPress | (not recorded yet) |
