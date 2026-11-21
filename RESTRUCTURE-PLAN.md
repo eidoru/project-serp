@@ -2,7 +2,7 @@
 
 Written 2026-11-21 from the stage-by-stage review (Stages 0–8, all agreed).
 **Done before Phase A (2026-11-21):** Lunch Talks Pakistan's `session-audit.md` folded into its `retro.md` (short retro on top, full audit below).
-**Nothing has moved yet.** Each phase ends with a git commit, so any phase can be undone.
+**Phase A done** (commit 691afca). **Phase B done** (2026-11-21): files are in their new places, but the text inside still uses the old paths until Phase C. Each phase ends with a git commit, so any phase can be undone.
 Phases A–C only move and edit files. Phase D builds tools. Phase E checks that everything still works.
 The website is only **read** until Phase E, and nothing is saved there without your OK.
 
