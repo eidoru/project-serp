@@ -44,5 +44,8 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
 - Image content must match the checklist description for that section
   (e.g. §7 "a lunch talk in progress, never an empty room").
 - No text, logos or UI inside generated images. Real text stays in the HTML.
+- **No exceptions for new countries** (user, 2026-11-21): every final image is a .webp at the size in its prompt block,
+  with no text, and `check-photos.py` passes before it goes on the page. Pakistan Customized's PNG hero with a
+  whiteboard (`countries/Pakistan/DOMAIN.md`) is the only kept exception; never copy it.
 - Keep one consistent look across the page (same lighting, grade and style).
 - Alt text from this file is reused when the images are swapped in (Stage 6).

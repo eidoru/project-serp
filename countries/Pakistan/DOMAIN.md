@@ -161,7 +161,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 | Customized form ID | **84407** "Customized Training Enquiry (Pakistan)" = Nigeria form 8531 localised (2026-11-19): phone `pk`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (Pakistan)", from Knowles Training Institute Pakistan · clyde@ssgc.group, button "Send My Enquiry". Form 84405 (template-field version) was **deleted** at the user's request, 2026-11-19 |
 | Final images | hero **84423** (`…-hero.png`, 1254×1254, v2 with a readable whiteboard, uploaded by the user 2026-11-20; the first hero 84417 was deleted) · fit **84416** · CTA **84415** · enquiry **84435** (`customized-corporate-training-pakistan-*.webp`) |
 | Featured image · Yoast | featured = hero **84423** (saved with the user's Update, 2026-11-20) · SEO title = H1 · keyphrase "customized corporate training in Pakistan" · meta description 137 chars · FB/X image = hero |
-| Open decision | the hero is a 2 MB PNG (1254×1254) with readable text, against the 1600×1600 `.webp` / no-text rules: **the user decides** (a live change) |
+| Hero exception | the hero is a 2 MB PNG (1254×1254) with readable text, against the 1600×1600 `.webp` / no-text rules. **User, 2026-11-21:** kept as it is for now (may revisit). An exception for this page only: new countries follow the rules (`shared/rules/image-prompt-rules.md`) |
 
 ## First-page decisions (recorded after the fact, 2026-11-19)
 1 checklist · 2 Nigeria form (84407) · 3 global footer · 4 Pakistan reviews page (Singapore clients) · 5 **US** spelling ·
