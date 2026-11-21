@@ -180,7 +180,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | **Live, check run 2026-11-21, 3 items open**: REST content sha `b54d0d8961d3d97e` = `corporate-training/page-copy.html` (modified 2026-11-20 16:31). Logged-out check + layout at 320/375/768/1440/1920 all pass. Open: (1) template = Site Width (`default`), not 100% Width (the page CSS hides the Promotion sidebar, so it looks right); (2) **no featured image** (`featured_media` 0; should be hero 84445); (3) the user's test enquiry. Then set `Live, checked <date>` |
+| Status | **Live, checked 2026-11-21** (content sha `b54d0d8961d3d97e` = `corporate-training/page-copy.html`; template 100% Width, featured image 84445, Update 2026-11-21 20:22). Still open: **the user's test enquiry** on the live form (confirm `{embed_title}` in the subject) |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Pakistan (the old title has a typo: "21'st Century Skills In The Workplace…"; corrected in the editor, saved with the user's Update) |
 | Course staging page URL | https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ |
 | Course staging post ID | **83811** (old content: 15 Avada containers, 0 Code Blocks, template Site Width, last modified 2025-04-07; backup in commit 691afca) |

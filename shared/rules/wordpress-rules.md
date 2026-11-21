@@ -120,6 +120,10 @@
   `.post-slideshow` above `.lt-page`, and before every Update check the field reads `no`.
 - **Featured image: never use the "Set featured image" button.** It saves to the live post immediately via AJAX. Set the
   hidden `#_thumbnail_id` input instead; it's saved on Update, and the preview already uses it.
+  **It lives only in that editor tab** (2026-11-21, Pakistan course 83811): the template and `_thumbnail_id` set in
+  Stage 6 were lost because the user's Update came from a reloaded editor (template `default`, `featured_media` 0 live).
+  Set both in the tab the user will click Update in, tell them not to reload it, and after the Update check REST
+  `template` and `featured_media`. `wp.media.featuredImage.set(<id>)` sets the input and draws the box without saving.
 
 ## Email
 - Always **contact@knowlesti.sg** (user, 2026-11-18). Template emails are wrong.
