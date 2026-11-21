@@ -92,7 +92,7 @@ The per-course words and facts for this page (user, 2026-11-21: they live here, 
   "country": "Pakistan",
   "page_id": 83811,
   "sources": {
-    "existing_page": "https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ (backup: backups/backup-original-2026-11-20.html)",
+    "existing_page": "https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ (backup of the original: commit 691afca)",
     "templates": "templates/template-1.png … template-8.png (this course's own templates, Pakistan, 24 sections)",
     "notes": "Modules merge the template's 8 capabilities with the old page's content (tools for productivity, updating the skillset, closing gaps): 10 modules. Spelling UK (decision 4). Old page: 2 days 9am–5pm, group 5–15 (replaced by the fixed 1–25), discounts for more than 2 participants."
   },

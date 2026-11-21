@@ -63,3 +63,26 @@ first `kti.check` call itself got a 500); the home page and contact page were 20
   2026-11-20) says 100% Width was set in the editor, so it was not kept when the page was updated.
 - The page still looks full width (no sideways scroll at any width; the page starts at the same place as the Lunch
   Talk page, after the theme's left header). Fix = the user sets Template → 100% Width in the editor and clicks Update.
+
+## E5 · Old names and old file types — PASS (1 left on purpose)
+Searched every tracked text file (not audit logs, retros, review notes or `page-copy.html`) for: `Lunch Talks/`,
+`Customized Corporate Training/`, `Corporate Training Courses/`, `_shared`, `staging-copy`, `build-course`,
+`course.json`, `course-template`, `DOMAIN-TEMPLATE`, `backups/`, `lt-/ct-/ctc-browser-helpers`, `linediff`,
+`check-course`, `fear-of-networking/`, `21st-century-skills/`, `customized-corporate-training/`, `comfyui`,
+`session-audit`, `make-pakistan/qatar-map-data`, `DOMAIN-<product>`.
+Old file types: no `backups/` folder, `course.json`, `course-template.json`, `staging-copy.html`, `session-audit.md`,
+`_shared/` or per-country `.claude/settings.json` is left in git.
+
+What the search found, and why it is fine:
+- `shared/DOMAIN-TEMPLATE.md` and `mkdiff.py`: these are the **new** names (one template; the merged diff tool).
+- `RESTRUCTURE-PLAN.md`, the `kti-browser.js` alias note, the `make-map-data.py` and `mkdiff.py` "merged from" lines,
+  "was `course.json` until 2026-11-21": dated history.
+- Old section-map notes (Pakistan + Qatar lunch-talks lines 5 and 339/354, course line 4): dated Stage 1 history.
+
+Fixed now (2 places): `products/corporate-training/fixed-content.json` `_about` said `build-course.py` →
+`build-page.py`; the course *Course facts* pointed to `backups/backup-original-2026-11-20.html` → commit 691afca.
+The course builder still makes the same `page-copy.html`, byte for byte.
+
+**Left on purpose:** `countries/Pakistan/corporate-training/build-page.py` line 449, a CSS comment
+`../Lunch Talks/rules/footer.md`. It is inside the pasted page, so changing it now would make `page-copy.html` differ
+from what is on the site. Change it to `shared/rules/footer.md` with the next real rebuild of the course page.

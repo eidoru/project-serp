@@ -1,5 +1,5 @@
 {
-  "_about": "The checklist's FIXED text: the same on every course page of every domain, only [Country] changes. Every domain's build-course.py reads this file (never copies it), so a change here reaches every course page on its next rebuild. Written in UK spelling (the checklist's); a US-spelling domain's builder converts with its own word map. Placeholders: [Country], [Course]. [Cities] (faq_fixed, where and how) = the domain's map cities, filled by the builder.",
+  "_about": "The checklist's FIXED text: the same on every course page of every domain, only [Country] changes. Every domain's build-page.py reads this file (never copies it), so a change here reaches every course page on its next rebuild. Written in UK spelling (the checklist's); a US-spelling domain's builder converts with its own word map. Placeholders: [Country], [Course]. [Cities] (faq_fixed, where and how) = the domain's map cities, filled by the builder.",
   "_status": "Wording written 2026-11-20 on the first course page (Pakistan, 21st Century Skills), mostly from its templates; becomes final when the user approves that page's section map. build-course.py must refuse to build while a TBD is left in a section it uses.",
   "hero": {
     "label": "Corporate training course",
