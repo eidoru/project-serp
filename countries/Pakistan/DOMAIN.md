@@ -180,7 +180,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | **Updated by the user, not checked yet**: on 2026-11-21 the live page shows the new course page (one H1, form 84425, 10 FAQs; seen in a read-only test of the browser helper). Preview `b54d0d8961d3d97e` = `corporate-training/page-copy.html`. Next: **Stage 7 live check** |
+| Status | **Updated by the user, not checked yet**: on 2026-11-21 the live page shows the new course page (one H1, form 84425, 10 FAQs; seen in a read-only test of the browser helper). Preview `b54d0d8961d3d97e` = `corporate-training/page-copy.html`. REST (2026-11-21): modified 2026-11-20 16:31, **template = default, not 100% Width**: check the page options in Stage 7. Next: **Stage 7 live check** |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Pakistan (the old title has a typo: "21'st Century Skills In The Workplace…"; corrected in the editor, saved with the user's Update) |
 | Course staging page URL | https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ |
 | Course staging post ID | **83811** (old content: 15 Avada containers, 0 Code Blocks, template Site Width, last modified 2025-04-07; backup in commit 691afca) |

@@ -53,7 +53,13 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
   blockquote and H2: `design-rules.md`). `grep -i <other country>` in the builder returns nothing.
 
 ## Stage 3 · Put on website
-- **Fetch before you paste:** save the page's saved content as `P/live-page.html` and **commit** it before every paste.
+- **Fetch before you paste:** save the page's saved content as `P/live-page.html` and **commit** it before every paste:
+  `python3 -I shared/tools/wp-page.py fetch <Country> <product>` (needs the site's Application Password, see below).
+- **The route from disk to the page** (2026-11-21): the browser pane cannot reach a local server, so
+  `python3 -I shared/tools/wp-page.py preview <Country> <product> --user-ok` saves `page-copy.html` as a preview
+  (autosave) through the REST API, and checks the live page did not change. Only with the user's OK in chat, each time.
+  It needs `shared/secrets/<country>.json` with an Application Password **the user** created (git-ignored; never in
+  chat). Without it, paste in the editor with `kti.save` (below) and copy files in checked 1100-character slices.
 - Make sure no one else has the page open (one editor only), and that the post ID is the one in `C/DOMAIN.md`.
 - Paste and save with **`kti.save` / `kti.apply` / `kti.pasteFull`** (`shared/tools/kti-browser.js`, pass
   `{expectId: <post ID from DOMAIN.md>}`): a **draft** while the page is a draft, otherwise a **preview**. It refuses on

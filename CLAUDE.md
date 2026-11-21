@@ -15,7 +15,9 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
   so previews and drafts are saved with a fetch POST (`shared/tools/kti-browser.js` → `kti.save`, which picks Save Draft
   or Preview Changes from the page's status).
 - **Hidden pane:** if `innerWidth` reads 0, the pane is hidden; set a viewport with `resize_window` before measuring.
-- **Getting content out of the browser** (2026-11-20): copying a long b64 by hand gets corrupted (an 8.9 KB copy went
+- **Getting content in and out without the browser** (2026-11-21): `shared/tools/wp-page.py` (fetch / preview, with the
+  site's Application Password in `shared/secrets/`). The pane cannot reach a local server (tested three times).
+- **Getting content out of the browser** (2026-11-20, the fallback): copying a long b64 by hand gets corrupted (an 8.9 KB copy went
   wrong after 4.4 KB). Copy it in **≤1100-character slices**, and check each slice's sha256 against the browser's before
   appending; then `shared/tools/unpack.py` checks the whole sha.
 - **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
