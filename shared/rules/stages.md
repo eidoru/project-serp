@@ -54,7 +54,8 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 
 ## Stage 3 · Put on website
 - **Fetch before you paste:** save the page's saved content as `P/live-page.html` and **commit** it before every paste:
-  `python3 -I shared/tools/wp-page.py fetch <Country> <product>` (needs the site's Application Password, see below).
+  `python3 -I shared/tools/wp-page.py fetch <Country> <product>` (needs the site's Application Password, see below; without one, the user signs in in the browser and
+  the page is read there: `CLAUDE.md`, user 2026-11-21).
 - **The route from disk to the page** (2026-11-21): the browser pane cannot reach a local server, so
   `python3 -I shared/tools/wp-page.py preview <Country> <product> --user-ok` saves `page-copy.html` as a preview
   (autosave) through the REST API, and checks the live page did not change. Only with the user's OK in chat, each time.
