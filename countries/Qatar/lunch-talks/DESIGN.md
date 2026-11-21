@@ -38,3 +38,13 @@ Reference build: `countries/Qatar/lunch-talks/build-page.py` (copy it for the ne
   fully transparent Browse button; plain white Browse button with a maroon border.
 - Map: sea and neighbouring-country labels; the Customized page's map copied as-is; inset-box style for Doha.
 - Green "Need a programme built around your team?" band (supervisor checklist).
+
+## Build values (read by `build-page.py`)
+Change a value here, then rebuild. `VARS` is the page wrapper\'s colour line. Colours typed straight into older CSS
+rules (fallbacks such as `var(--c,#D2612E)`) still need changing by hand.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `COL` | `{"m": "#7B1E3A", "b": "#1F4FA3", "g": "#C9962B", "t": "#0F7B6C", "p": "#5B2A86"}` | accent colours: maroon, blue, gold, teal, purple |
+| `ROT` | `["m", "b", "g", "t", "p"]` | icon / card colour rotation |
+| `VARS` | `{"m": "#7B1E3A", "m2": "#5A1229", "n": "#14213D", "g": "#C9962B", "b": "#1F4FA3", "t": "#0F7B6C", "p": "#5B2A86", "ink": "#3D4659", "mut": "#6B7385", "line": "#E3E5EE", "tint": "#F3F4F9"}` | the page wrapper's colour variables (`.lt-page{--…}`), in this order |

@@ -17,6 +17,10 @@ Written 2026-11-20 (first course: 21st-century-skills)."""
 import html, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared", "tools"))
+import kti_build as kb
+S = kb.site(HERE)   # site facts: countries/<Country>/DOMAIN.md
+D = kb.design(HERE)  # DESIGN.md → Build values
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "page-copy.html")
 _m = re.search(r"^## Course facts.*?^```json\n(.*?)^```", open(os.path.join(HERE, "section-map.md"), encoding="utf-8").read(), re.S | re.M)
@@ -28,21 +32,21 @@ MAP = json.load(open(os.path.join(HERE, "..", "map", "pakistan-map.json")))
 
 # ---------------------------------------------------------------- per country (DOMAIN.md, 2026-11-20)
 COUNTRY = "Pakistan"
-SITE = "https://pakistan.knowlesti.com"
+SITE = S.url_site
 UP = SITE + "/wp-content/uploads/"
-HUB = SITE + "/corporate-training-courses-in-pakistan/"
-CUSTOM = SITE + "/customized-corporate-training-in-pakistan/"
-REVIEWS = SITE + "/knowles-training-institute-reviews-pakistan/"
-CONTACT = SITE + "/contact-us/"
-FORM_ID = 84425          # Forminator "Course Enquiry (Pakistan)" (DOMAIN.md → Course form ID)
+HUB = S.url("corporate training courses hub")
+CUSTOM = S.url("customized page")
+REVIEWS = S.url("reviews (real")
+CONTACT = S.url("contact · about")
+FORM_ID = S.number("course form id")
 YEAR = "2026&ndash;2027"  # footer © range, as the Customized Pakistan page (user, 2026-11-20)
 CURRENCY = "SGD"
 PRICES = [("Lunch Talk", "889.97", "per 1-hour session"), ("Half Day", "389.97", "per participant"),
           ("Full Day", "589.97", "per participant"), ("2 Day", "789.97", "per participant")]
 PHONE = "+65 6714 6663"
 CITIES = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Sialkot", "Hyderabad"]
-TAB = {"cs": "#tab-71c77aff1ee6eda6508", "sales": "#tab-2e8a1b482ba5be537cb", "ps": "#tab-00648c0cedb1c9c94d5",
-       "team": "#tab-2a50de5ad2da7f3d9cf", "pd": "#tab-f932085f08a537d2624", "conf": "#tab-973aa04b98330fb13e3"}
+TAB = {"cs": S.tab("Customer Service"), "sales": S.tab("Sales"), "ps": S.tab("Problem Solving & Decision Making"),
+       "team": S.tab("Teamwork and Collaboration"), "pd": S.tab("Personal Development"), "conf": S.tab("Conflict Resolution and Mediation")}
 TOP6 = [("people", "Leadership Training", "Inspire people. Create lasting impact.", SITE + "/leadership-training-courses-in-pakistan/"),
         ("chat", "Communication Skills", "Clearer messages. Stronger relationships.", SITE + "/communication-skills-training-courses-workshops-in-pakistan/"),
         ("headset", "Customer Service", "Serve better. Build loyalty.", HUB + TAB["cs"]),
@@ -160,7 +164,7 @@ FILLED = {
  "facebook": '<path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V21h3.7v-8.9h2.8l.4-3.6H14z"/>',
  "quote": '<path fill="currentColor" d="M3 18.5V13c0-5 2.6-8.2 7-9.5l.9 1.9C8.3 6.5 7 8.4 6.9 11H10v7.5zm11 0V13c0-5 2.6-8.2 7-9.5l.9 1.9c-2.6 1.1-3.9 3-4 5.6H21v7.5z"/>',
 }
-ROT = ["t", "g", "b", "p", "o"]   # icon colour rotation (DESIGN.md)
+ROT = D["ROT"]   # icon colour rotation
 _gd = re.search(r'<path d="([^"]+)"', P["gear"]).group(1)
 FILLED.update({   # solid icons for the framework timeline (user, 2026-11-20)
  "f-search": '<path fill="currentColor" fill-rule="evenodd" d="M10.5 2.5a8 8 0 0 1 6.32 12.9l4.14 4.14a1.4 1.4 0 0 1-1.98 1.98l-4.14-4.14A8 8 0 1 1 10.5 2.5zm0 3.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6z"/>',
@@ -183,9 +187,7 @@ def I(name):
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P.get(name, P["spark"])}</svg>')
 
-def ext(href, text, cls=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<a{c} href="{href}" target="_blank" rel="noopener">{text}</a>'
+ext = kb.ext
 
 def btn(href, text, kind="gold"):
     if href.startswith("#"):
@@ -234,7 +236,7 @@ ART = ('<svg class="ctc-art" viewBox="0 0 320 120" aria-hidden="true" fill="none
 
 # ---------------------------------------------------------------- CSS
 CSS = r"""
-.ctc-page{--dg:#0e4340;--t:#135652;--t2:#0b3d3a;--gold:#ca8e2d;--gold2:#b07722;--n:#07161b;--ink:#3d4a4f;--mut:#66727a;
+.ctc-page{@@VARS@@
  --line:#e3e8e4;--pg:#fafbf8;--sage:#eef3ef;--sand:#f7f4ef;--mint:#e8f2f0;--sky:#e6f1f9;--lilac:#edeaf4;
  --b:#26659a;--p:#603b6b;--o:#d0552b;--hf:'Plus Jakarta Sans',system-ui,'Segoe UI',Arial,sans-serif;--bf:Inter,system-ui,'Segoe UI',Arial,sans-serif;
  container:ctc / inline-size;font-family:var(--bf);color:var(--ink);font-size:16.5px;line-height:1.6;background:var(--pg);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -977,6 +979,7 @@ body:has(.ctc-page) #main>.fusion-row,.fusion-fullwidth:has(.ctc-page),.fusion-f
 @container ctc (max-width:640px){.ctc-enq2__why{padding:22px 18px 20px}}
 @media (prefers-reduced-motion:reduce){.ctc-enq2__contact a,.ctc-enq2__contact a>svg{transition:none}}
 """
+CSS = kb.with_vars(CSS, D["VARS"])   # palette: DESIGN.md → Build values
 
 H = []
 c = C
@@ -1287,8 +1290,7 @@ H.append(f'''<section id="ctc-courses" class="ctc-section ctc-white">
 
 # ---------------------------------------------------------------- 25 LOCATIONS (accurate map)
 LON0, LAT0, K = 60.6, 37.3, 33.0
-CX = math.cos(math.radians(30.5))
-def xy(lon, lat): return ((lon - LON0) * CX * K, (LAT0 - lat) * K)
+xy, CX = kb.projection(LON0, LAT0, K, 30.5)
 def path(rings):
     out = []
     for r in rings:
@@ -1303,8 +1305,7 @@ W = round((77.4 - LON0) * CX * K) + 20
 HH = round((LAT0 - 23.5) * K) + 10
 LBL = {"Peshawar": ("l", 0), "Islamabad": ("r", -7), "Rawalpindi": ("r", 11), "Lahore": ("r", 4), "Sialkot": ("r", 0),
        "Faisalabad": ("l", 0), "Multan": ("r", 0), "Quetta": ("r", 0), "Karachi": ("l", 4), "Hyderabad": ("r", 0)}
-FILLS = {"Punjab": "#8fc1ad", "Sindh": "#a9d0bf", "Khyber Pakhtunkhwa": "#9cc8b6", "Balochistan": "#c4e0d3",
-         "Islamabad Capital Territory": "#5f9f89", "Gilgit-Baltistan": "#b6d8c9", "Azad Kashmir": "#a3ccbb"}   # deep enough to stand out (user, 2026-11-20)
+FILLS = D["FILLS"]   # map province fills
 pins = []
 for name in CITIES:
     lon, lat = MAP["places"][name]

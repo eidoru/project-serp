@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Generates countries/Qatar/lunch-talks/page-copy.html (the exact block pasted into the Avada Code Block)."""
-import math, sys
+import math, os, sys
 
 OUT = sys.argv[1]
-SITE = "https://qatar.knowlesti.com"
-HUB = SITE + "/lunch-talks-in-qatar/"
-GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared", "tools"))
+import kti_build as kb
+S = kb.site(HERE)   # site facts: countries/<Country>/DOMAIN.md
+D = kb.design(HERE)  # colours: DESIGN.md → Build values
+SITE = S.url_site
+HUB = S.url("lunch talks hub")
+GIF = kb.GIF
 UP = SITE + "/wp-content/uploads/"
 
 # ---------------------------------------------------------------- icons (24x24 line icons)
@@ -65,14 +70,10 @@ FILLED = {
  "facebook": '<path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V21h3.7v-8.9h2.8l.4-3.6H14z"/>',
 }
 
-def I(name):
-    if name in FILLED:
-        return f'<svg viewBox="0 0 24 24" aria-hidden="true">{FILLED[name]}</svg>'
-    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
+I = kb.icons(P, FILLED)
 
-COL = {"m": "#7B1E3A", "b": "#1F4FA3", "g": "#C9962B", "t": "#0F7B6C", "p": "#5B2A86"}
-ROT = ["m", "b", "g", "t", "p"]
+COL = D["COL"]
+ROT = D["ROT"]
 
 def ext(href, text, cls=""):
     return f'<a class="{cls}" href="{href}" target="_blank" rel="noopener">{text}</a>'
@@ -100,7 +101,7 @@ def band(icon, c, title, text, btn, href, external=False):
 
 # ---------------------------------------------------------------- CSS
 CSS = r"""
-.lt-page{--m:#7B1E3A;--m2:#5A1229;--n:#14213D;--g:#C9962B;--b:#1F4FA3;--t:#0F7B6C;--p:#5B2A86;--ink:#3D4659;--mut:#6B7385;--line:#E3E5EE;--tint:#F3F4F9;
+.lt-page{@@VARS@@
  container:lt / inline-size;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.6;overflow-x:clip;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 html:has(.lt-page){scroll-behavior:smooth}
 /* this page shows only its own footer (user, 2026-11-18); also hidden via Avada page options */
@@ -519,6 +520,7 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 }
 @media (prefers-reduced-motion:reduce){.lt-page *{transition:none!important;scroll-behavior:auto!important}}
 """
+CSS = kb.with_vars(CSS, D["VARS"])   # palette: DESIGN.md → Build values
 
 # ---------------------------------------------------------------- sections
 H = []
@@ -810,12 +812,12 @@ H.append(f'''<section id="lt-contact" class="lt-section lt-tint lt-corner-bl">
 <li><span class="lt-ic lt-ic--sm c-m">{I("mail")}</span><div><strong>Email us</strong><a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></div></li>
 <li><span class="lt-ic lt-ic--sm c-m">{I("globe")}</span><div><strong>Visit our website</strong>{ext(SITE + "/", "qatar.knowlesti.com")}</div></li></ul></div>
 <div class="lt-form"><div class="lt-form__title"><p class="lt-eyebrow">Enquiry form</p><h3>Tell us about your lunch talk.</h3><p>Complete the form below and we'll be in touch shortly.</p></div>
-[forminator_form id="90291"]
+[forminator_form id="{S.number('lunch talk form id')}"]
 <p class="lt-privacy">We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</p></div>
 </div></div></section>''')
 
 # FOOTER
-CC = SITE + "/corporate-training-courses-in-qatar/"
+CC = S.url("corporate training courses hub").rstrip("/") + "/"
 quick = [("Home", SITE + "/"),("Corporate Training Courses", CC),("Lunch Talks", HUB),("Customized Training", SITE + "/customized-corporate-training-in-qatar/"),
          ("About Us", SITE + "/about-us/"),("Contact Us", SITE + "/contact-us/")]
 cats = [("Leadership Training", SITE + "/leadership-skills-training-courses-workshops-in-Qatar/")] + [(c, CC) for c in

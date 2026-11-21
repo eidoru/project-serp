@@ -121,3 +121,13 @@ Holds for every course page on this domain. The rounds themselves are in `review
 - Two stacked CTA kicker lines ("Invest in people" / "Invest in Pakistan"); the dark teal Get in touch aside with
   centred content (user, 2026-11-20).
 - A Get in touch side panel stretched to the form's height (dark or light): too much whitespace (user, 2026-11-20).
+
+## Build values (read by `build-page.py`)
+Change a value here, then rebuild. `VARS` is the page wrapper\'s colour line. Colours typed straight into older CSS
+rules (fallbacks such as `var(--c,#D2612E)`) still need changing by hand.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `ROT` | `["t", "g", "b", "p", "o"]` | icon colour rotation |
+| `FILLS` | `{"Punjab": "#8fc1ad", "Sindh": "#a9d0bf", "Khyber Pakhtunkhwa": "#9cc8b6", "Balochistan": "#c4e0d3", "Islamabad Capital Territory": "#5f9f89", "Gilgit-Baltistan": "#b6d8c9", "Azad Kashmir": "#a3ccbb"}` | map province fills (deep enough to stand out, user, 2026-11-20) |
+| `VARS` | `{"dg": "#0e4340", "t": "#135652", "t2": "#0b3d3a", "gold": "#ca8e2d", "gold2": "#b07722", "n": "#07161b", "ink": "#3d4a4f", "mut": "#66727a"}` | the page wrapper's colour variables (`.ctc-page{--…}`), in this order |

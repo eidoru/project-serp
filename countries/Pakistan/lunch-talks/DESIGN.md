@@ -47,3 +47,12 @@ Reference build: `countries/Pakistan/lunch-talks/build-page.py` (rebuilt 2026-11
   (use `var(--c,#D2612E)`), or every card falls back to orange (found 2026-11-20).
 - `.lt-page ul,.lt-page ol{margin:0;padding:0}` outranks a plain class: margins/padding on list components (`.lt-facts`, `.lt-steps`,
   `.lt-tl`) must be written as `.lt-page .lt-x{…}` or they silently do nothing (found 2026-11-20).
+
+## Build values (read by `build-page.py`)
+Change a value here, then rebuild. `VARS` is the page wrapper\'s colour line. Colours typed straight into older CSS
+rules (fallbacks such as `var(--c,#D2612E)`) still need changing by hand.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `ROT` | `["o", "t", "b", "a", "p"]` | icon / card colour rotation |
+| `VARS` | `{"n": "#14243A", "ink": "#3B4656", "mut": "#6B7280", "o": "#D2612E", "o2": "#B24E21", "t": "#1E8A72", "b": "#2F6BA8", "a": "#E0A030", "p": "#7B4A80"}` | the page wrapper's colour variables (`.lt-page{--…}`), in this order |

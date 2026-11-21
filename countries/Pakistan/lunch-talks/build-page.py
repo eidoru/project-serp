@@ -7,15 +7,19 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://pakistan.knowlesti.com"
-HUB = SITE + "/lunch-talks-in-pakistan/"
-CUSTOM = SITE + "/customized-corporate-training-in-pakistan/"
-COURSES = SITE + "/corporate-training-courses-in-pakistan/"
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared", "tools"))
+import kti_build as kb
+S = kb.site(HERE)   # site facts: countries/<Country>/DOMAIN.md
+D = kb.design(HERE)  # colours: DESIGN.md → Build values
+SITE = S.url_site
+HUB = S.url("lunch talks hub")
+CUSTOM = S.url("customized page")
+COURSES = S.url("corporate training courses hub")
 UP = SITE + "/wp-content/uploads/"
-FORM_ID = 84427
-GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-TAB = {"cs": "#tab-71c77aff1ee6eda6508", "sales": "#tab-2e8a1b482ba5be537cb", "ps": "#tab-00648c0cedb1c9c94d5",
-       "team": "#tab-2a50de5ad2da7f3d9cf", "pd": "#tab-f932085f08a537d2624", "conf": "#tab-973aa04b98330fb13e3"}
+FORM_ID = S.number("lunch talk form id")
+GIF = kb.GIF
+TAB = {"cs": S.tab("Customer Service"), "sales": S.tab("Sales"), "ps": S.tab("Problem Solving & Decision Making"),
+       "team": S.tab("Teamwork and Collaboration"), "pd": S.tab("Personal Development"), "conf": S.tab("Conflict Resolution and Mediation")}
 
 # ---------------------------------------------------------------- icons (24x24 line icons)
 P = {
@@ -74,18 +78,11 @@ FILLED = {
  "facebook": '<path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V21h3.7v-8.9h2.8l.4-3.6H14z"/>',
 }
 
-def I(name):
-    if name in FILLED:
-        return f'<svg viewBox="0 0 24 24" aria-hidden="true">{FILLED[name]}</svg>'
-    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
+I = kb.icons(P, FILLED)
 
-COL = {"o": "#D2612E", "t": "#1E8A72", "b": "#2F6BA8", "a": "#E0A030", "p": "#7B4A80"}
-ROT = ["o", "t", "b", "a", "p"]
+ROT = D["ROT"]
 
-def ext(href, text, cls=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<a{c} href="{href}" target="_blank" rel="noopener">{text}</a>'
+ext = kb.ext
 
 def deco():
     """Signature motif: two translucent speech bubbles + dotted orbit + two dots (hidden <=900px)."""
@@ -124,7 +121,7 @@ FIN = {k: f"2026/11/fear-of-networking-lunch-talk-pakistan-{k}.webp" for k in ("
 
 # ---------------------------------------------------------------- CSS
 CSS = r"""
-.lt-page{--n:#14243A;--ink:#3B4656;--mut:#6B7280;--o:#D2612E;--o2:#B24E21;--t:#1E8A72;--b:#2F6BA8;--a:#E0A030;--p:#7B4A80;
+.lt-page{@@VARS@@
  --cream:#FBF7F1;--peach:#F8EFE4;--sky:#EEF4F5;--band:#10233F;--line:#E8E1D6;
  container:lt / inline-size;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.6;overflow-x:clip;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;background:#fff}
 html:has(.lt-page){scroll-behavior:smooth}
@@ -514,6 +511,7 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 }
 @media (prefers-reduced-motion:reduce){.lt-page *{transition:none!important;scroll-behavior:auto!important}}
 """
+CSS = kb.with_vars(CSS, D["VARS"])   # palette: DESIGN.md → Build values
 
 # ---------------------------------------------------------------- sections
 H = []
@@ -635,8 +633,7 @@ H.append(f'''<section id="lt-customise" class="lt-section lt-bg-cream">
 # 9 LOCATIONS: accurate map (../map/pakistan-map.json: geoBoundaries + Nominatim)
 MAP = json.load(open(os.path.join(HERE, "..", "map", "pakistan-map.json")))
 LON0, LAT0, K = 60.6, 37.3, 33.0
-CX = math.cos(math.radians(30.5))
-def xy(lon, lat): return ((lon - LON0) * CX * K, (LAT0 - lat) * K)
+xy, CX = kb.projection(LON0, LAT0, K, 30.5)
 def mpath(rings):
     out = []
     for r in rings:

@@ -9,15 +9,19 @@ import json, math, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "page-copy.html"
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://pakistan.knowlesti.com"
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared", "tools"))
+import kti_build as kb
+S = kb.site(HERE)   # site facts: countries/<Country>/DOMAIN.md
+D = kb.design(HERE)  # DESIGN.md → Build values
+SITE = S.url_site
 UP = SITE + "/wp-content/uploads/"
-COURSES = SITE + "/corporate-training-courses-in-pakistan/"
-GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-FORM_ID = 84407       # Forminator "Customized Training Enquiry (Pakistan)": Nigeria form 8531 localised (user, 2026-11-19)
+COURSES = S.url("corporate training courses hub")
+GIF = kb.GIF
+FORM_ID = S.number("customized form id")   # Nigeria form 8531 localised (user, 2026-11-19)
 YEAR = "2026&ndash;2027"   # footer © range (user, 2026-11-20)
 # course hub tabs (Avada tabs open from the URL hash, checked 2026-11-19)
-TAB = {"cs": "#tab-71c77aff1ee6eda6508", "sales": "#tab-2e8a1b482ba5be537cb", "ps": "#tab-00648c0cedb1c9c94d5",
-       "team": "#tab-2a50de5ad2da7f3d9cf", "pd": "#tab-f932085f08a537d2624", "conf": "#tab-973aa04b98330fb13e3"}
+TAB = {"cs": S.tab("Customer Service"), "sales": S.tab("Sales"), "ps": S.tab("Problem Solving & Decision Making"),
+       "team": S.tab("Teamwork and Collaboration"), "pd": S.tab("Personal Development"), "conf": S.tab("Conflict Resolution and Mediation")}
 
 # ---------------------------------------------------------------- icons (24x24 line icons)
 P = {
@@ -67,15 +71,9 @@ FILLED = {
  "quote": '<path fill="currentColor" d="M3 18.5V13c0-5 2.6-8.2 7-9.5l.9 1.9C8.3 6.5 7 8.4 6.9 11H10v7.5zm11 0V13c0-5 2.6-8.2 7-9.5l.9 1.9c-2.6 1.1-3.9 3-4 5.6H21v7.5z"/>',
 }
 
-def I(name):
-    if name in FILLED:
-        return f'<svg viewBox="0 0 24 24" aria-hidden="true">{FILLED[name]}</svg>'
-    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
+I = kb.icons(P, FILLED)
 
-def ext(href, text, cls=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<a{c} href="{href}" target="_blank" rel="noopener">{text}</a>'
+ext = kb.ext
 
 def head(label, h2, intro=None, extra=""):
     s = f'<p class="ct-eyebrow">{label}</p><h2 class="ct-h2">{h2}</h2>'
@@ -110,7 +108,7 @@ A_CTA = "The Faisal Mosque and the Margalla Hills above Islamabad at golden hour
 
 # ---------------------------------------------------------------- CSS
 CSS = r"""
-.ct-page{--gd:#0D4239;--g:#0B6A5B;--g2:#075247;--a:#D9961A;--a2:#BD7F0E;--at:#B97A12;--n:#14243A;--ink:#3E4A57;--mut:#66707B;
+.ct-page{@@VARS@@
  --line:#E4E1D8;--cream:#F7F6F2;--tint:#EFEDE6;--beige:#EDE8DC;--b:#316295;--o:#D34E1E;--p:#844473;
  --gut:max(32px,calc((100cqi - 1200px)/2 + 32px));
  container:ct / inline-size;font-family:'Source Sans 3','Source Sans Pro',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.55;
@@ -495,6 +493,7 @@ body:has(.ct-page) #main>.fusion-row,.fusion-fullwidth:has(.ct-page),.fusion-ful
 }
 @media (prefers-reduced-motion:reduce){.ct-page *{transition:none!important}html:has(.ct-page){scroll-behavior:auto}}
 """
+CSS = kb.with_vars(CSS, D["VARS"])   # palette: DESIGN.md → Build values
 
 H = []
 
@@ -608,8 +607,7 @@ H.append(f'''<section id="ct-topics" class="ct-section">
 # ---------------------------------------------------------------- 9 LOCATIONS (accurate map)
 MAP = json.load(open(os.path.join(HERE, "..", "map", "pakistan-map.json")))
 LON0, LAT0, K = 60.6, 37.3, 33.0
-CX = math.cos(math.radians(30.5))
-def xy(lon, lat): return ((lon - LON0) * CX * K, (LAT0 - lat) * K)
+xy, CX = kb.projection(LON0, LAT0, K, 30.5)
 def path(rings):
     """Relative integer path (1 unit = 1px at full size): small and gzip-friendly."""
     out = []

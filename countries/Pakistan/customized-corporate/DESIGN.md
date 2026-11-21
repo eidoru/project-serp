@@ -31,3 +31,11 @@ Reference build: `countries/Pakistan/customized-corporate/build-page.py`.
 | Closing CTA | skyline photo as the **full background** under a left-to-right deep-green gradient; eyebrow, H2, intro, 4 benefits as amber ticks (2×2), **the hero's two buttons** ("Start Your Enquiry" amber → form, "Browse Corporate Courses" outline → hub; user, 2026-11-19). **No promise cards** (user, 2026-11-19) |
 | Footer | the **global KTI footer** (Nigeria/Qatar), white, 4 columns: logo (`2021/02/Knowles-Training-Institute-Pakistan-logo.png`) + "Training Institute Pakistan" + description + Follow Us · Quick Links · Course Categories · Contact Us; accent green `#0B6A5B`; 4 columns down to a 900px page column |
 | Phones (≤767px) | no photos (D11), single column, button pairs stack |
+
+## Build values (read by `build-page.py`)
+Change a value here, then rebuild. Colours typed straight into older CSS rules (fallbacks such as
+`var(--c,#D2612E)`) still need changing by hand.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"gd": "#0D4239", "g": "#0B6A5B", "g2": "#075247", "a": "#D9961A", "a2": "#BD7F0E", "at": "#B97A12", "n": "#14243A", "ink": "#3E4A57", "mut": "#66707B"}` | the page wrapper's colour variables (`.ct-page{--…}`), in this order |
