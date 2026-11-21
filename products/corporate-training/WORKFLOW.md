@@ -44,7 +44,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
   `.ctc-module[data-module="<title>"]`; agenda rows `[data-session="<name>"]` and `[data-break]`; prices `.ctc-price`;
   reviews `.ctc-review`; map pins `.ctc-pin`; FAQ `details.ctc-faq`; stand-ins `data-standin`; testimonial placeholders
   `data-placeholder`; every photo `data-img="IMG-xx"`.
-- After a redesign: `products/corporate-training/tools/prune-css.py` drops CSS no longer used, and
+- After a redesign: `shared/tools/prune-css.py` drops CSS no longer used, and
   `list-margins.py` makes list-class margins beat the theme's list reset; rebuild after each.
 
 **Checkpoint:** `P/page-copy.html` built and checked.
@@ -60,7 +60,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
    [fusion_builder_row][fusion_builder_column type="1_1" layout="1_1" spacing="0px" padding_*="0px"][fusion_code]<btoa
    placeholder>[/fusion_code][/fusion_builder_column][/fusion_builder_row][/fusion_builder_container]')`. Nothing is
    saved until Preview Changes.
-4. **Paste:** `python3 -I products/lunch-talks/tools/pack.py P/page-copy.html`, sent in **1100-character slices**, each
+4. **Paste:** `python3 -I shared/tools/pack.py P/page-copy.html`, sent in **1100-character slices**, each
    with its sha256[:8] checked in the page (`window._up[i]`, also kept in `localStorage.ctcUp`), then joined, gunzipped
    and the full sha checked before pasting. Paste = the Code Block's *Element Options* → visible
    `CodeMirror.setValue(html)` → Save, then the Preview Changes POST (`ltPaste` + `ltPreview`). Tweaks: diffs

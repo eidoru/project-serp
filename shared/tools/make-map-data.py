@@ -3,7 +3,7 @@
 
 Usage:  python3 -I shared/tools/make-map-data.py countries/<Country>/map/map-config.json [--out FILE] [--cache DIR]
 
-map-config.json (example: countries/Qatar/map-config.json):
+map-config.json (example: countries/Qatar/map/map-config.json):
   {
     "iso3": "QAT",                 # geoBoundaries country code
     "iso2": "qa",                  # Nominatim countrycodes filter

@@ -50,7 +50,7 @@ Rewritten 2026-11-21 to the shared stages 0–8 (old Step 2 "create the page" is
 - Save the page's saved content as `P/live-page.html` (none on the very first paste), commit.
 - **Avada Builder:** one container → one column → one **Code Block**. **Block editor:** one **Custom HTML** block
   (`wp.data.dispatch('core/block-editor').resetBlocks([wp.blocks.createBlock('core/html',{content})])`).
-- Getting the file into the browser: `python3 -I products/lunch-talks/tools/pack.py P/page-copy.html` → gunzip in the
+- Getting the file into the browser: `python3 -I shared/tools/pack.py P/page-copy.html` → gunzip in the
   page, check the sha (never retype the file).
 - **Draft:** `ctSaveDraft` / `ctApplyDraft` (checked by REST). **Published:** Preview Changes only (`ltApply`), the
   user clicks Update. Open the preview (`?page_id=<ID>&preview=true`) in a second tab.

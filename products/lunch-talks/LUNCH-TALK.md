@@ -87,8 +87,8 @@ Reuse the reference builds' **code and behaviour**, never their **look**.
 ```bash
 S=<scratchpad>; P=countries/<Country>/lunch-talks
 python3 -I $P/build-page.py $S/new.html
-python3 -I products/lunch-talks/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
-python3 -I products/lunch-talks/tools/pack.py $S/diff.json          # prints gz-b64 + sha
+python3 -I shared/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
+python3 -I shared/tools/pack.py $S/diff.json          # prints gz-b64 + sha
 ```
 In the editor tab: `eval(localStorage.ltTools); await ltApply("<gz-b64>")`. If `ltTools` is missing on this origin,
 install `products/lunch-talks/tools/lt-browser-helpers.js` first (`localStorage.setItem('ltTools', …)`); the first full

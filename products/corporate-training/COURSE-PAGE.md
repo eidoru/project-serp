@@ -101,11 +101,11 @@ other files **only at the stage that needs them** (`shared/rules/token-saving.md
 ```bash
 S=<scratch dir>; P=countries/<Country>/corporate-training
 python3 -I $P/build-page.py $S/new.html
-python3 -I products/corporate-training/tools/linediff.py $P/page-copy.html $S/new.html > $S/diff.json   # same format as mkdiff.py, instant on big rebuilds
-python3 -I products/lunch-talks/tools/pack.py $S/diff.json      # prints gz-b64 + sha
+python3 -I shared/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
+python3 -I shared/tools/pack.py $S/diff.json      # prints gz-b64 + sha
 ```
-After a redesign, `python3 -I products/corporate-training/tools/prune-css.py $P/build-page.py $S/new.html` drops CSS
-rules no longer used, then rebuild. Then `python3 -I products/corporate-training/tools/list-margins.py $P/build-page.py
+After a redesign, `python3 -I shared/tools/prune-css.py $P/build-page.py $S/new.html` drops CSS
+rules no longer used, then rebuild. Then `python3 -I shared/tools/list-margins.py $P/build-page.py
 $S/new.html` so margins on list classes beat the theme's list reset, and rebuild.
 Send the packed diff in checked 1100-character slices (`CLAUDE.md`). In the editor tab (install the helpers once per site
 origin, see each file's header): `eval(localStorage.ltTools); eval(localStorage.ctcTools); await ltApply("<gz-b64>")`
@@ -115,7 +115,7 @@ WordPress strips `url(data:…)` from inline `style=""` attributes (custom prope
 the page's `<style>` block, never in a `style` attribute (2026-11-20).
 
 Before applying, save the current editor content as `P/live-page.html` (`ctcBackup()` →
-`products/corporate-training/tools/unpack.py`) and commit. When the result says `pasted` and `preview` are true,
+`shared/tools/unpack.py`) and commit. When the result says `pasted` and `preview` are true,
 `mv $S/new.html $P/page-copy.html`. Check with compact JSON at the widths the user asked for (quick = one width, full =
 320/375/768/1440/1920); screenshots only when the look itself is the question. Add one `P/audit-log.md` row with the new
 sha and **preview only** / **live**.

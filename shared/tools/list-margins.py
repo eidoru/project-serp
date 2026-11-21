@@ -7,18 +7,31 @@ whole selector is one class used on a <ul>/<ol> in the built page, this moves on
 a second rule `.ctc-page .class{…}` right after it, so the other declarations keep their low specificity and container
 queries can still override them. Idempotent (skips rules already followed by their `.ctc-page` twin).
 
-Usage: python3 -I products/corporate-training/tools/list-margins.py countries/<Country>/corporate-training/build-page.py <built.html>"""
+Usage: python3 -I shared/tools/list-margins.py countries/<Country>/corporate-training/build-page.py <built.html>"""
 import re, sys
+def page_prefix(html):
+    """The product's class prefix from the page wrapper: lt (Lunch Talks), ct (Customized), ctc (courses)."""
+    m = re.search(r'class="([a-z]+)-page\b', html)
+    if not m:
+        sys.exit("no <div class=\"<prefix>-page\"> wrapper found in the built page")
+    return m.group(1)
+def css_block(s):
+    """The builder's CSS string: CSS = r\"\"\" … \"\"\" followed by H = [] (the course builder's layout; the starter builders use it too)."""
+    try:
+        return s.index('CSS = r"""') + len('CSS = r"""'), s.index('\n"""\n\nH = []')
+    except ValueError:
+        sys.exit("this builder has no CSS = r\"\"\"…\"\"\" block followed by H = []: the tool can't edit it")
 builder, html = sys.argv[1], open(sys.argv[2]).read()
+X = page_prefix(html)
 body = re.sub(r"<style>.*?</style>", "", html, flags=re.S)
 lists = set()
 for cl in re.findall(r'<(?:ul|ol)\b[^>]*\bclass="([^"]+)"', body):
-    lists.update(c for c in cl.split() if c.startswith("ctc-"))
+    lists.update(c for c in cl.split() if c.startswith(X + "-"))
 s = open(builder).read()
-a = s.index('CSS = r"""') + len('CSS = r"""'); b = s.index('\n"""\n\nH = []')
+a, b = css_block(s)
 out, n = [], 0
 for line in s[a:b].split("\n"):
-    m = re.match(r"^(\s*)\.(ctc-[\w-]+)\{(.*)\}\s*$", line)
+    m = re.match(r"^(\s*)\.(" + X + r"-[\w-]+)\{(.*)\}\s*$", line)
     if m and m.group(2) in lists and re.search(r"(^|;)\s*(margin|padding)", m.group(3)):
         ind, cls, decl = m.groups()
         parts = [d for d in decl.split(";") if d.strip()]
@@ -26,7 +39,7 @@ for line in s[a:b].split("\n"):
         rest = [d for d in parts if d not in mp]
         if rest:
             out.append(f"{ind}.{cls}{{{';'.join(rest)}}}")
-        out.append(f"{ind}.ctc-page .{cls}{{{';'.join(mp)}}}")
+        out.append(f"{ind}.{X}-page .{cls}{{{';'.join(mp)}}}")
         n += 1
         continue
     out.append(line)

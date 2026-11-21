@@ -17,6 +17,6 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
 - **Hidden pane:** if `innerWidth` reads 0, the pane is hidden; set a viewport with `resize_window` before measuring.
 - **Getting content out of the browser** (2026-11-20): copying a long b64 by hand gets corrupted (an 8.9 KB copy went
   wrong after 4.4 KB). Copy it in **≤1100-character slices**, and check each slice's sha256 against the browser's before
-  appending; then `products/corporate-training/tools/unpack.py` checks the whole sha.
+  appending; then `shared/tools/unpack.py` checks the whole sha.
 - **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
   auto-memory, so other agents and accounts get it too.

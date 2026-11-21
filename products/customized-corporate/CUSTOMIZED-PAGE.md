@@ -103,8 +103,8 @@ Pakistan is the finished reference build. Reuse its **code and behaviour**, neve
 ```bash
 S=<scratch dir>; P=countries/<Country>/customized-corporate
 python3 -I $P/build-page.py $S/new.html
-python3 -I products/lunch-talks/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
-python3 -I products/lunch-talks/tools/pack.py $S/diff.json      # prints gz-b64 + sha
+python3 -I shared/tools/mkdiff.py $P/page-copy.html $S/new.html > $S/diff.json
+python3 -I shared/tools/pack.py $S/diff.json      # prints gz-b64 + sha
 ```
 In the editor tab (install the helpers once per site origin, see each file's header):
 - **Draft:** `eval(localStorage.ltTools); eval(localStorage.ctTools); await ctApplyDraft("<gz-b64>")`

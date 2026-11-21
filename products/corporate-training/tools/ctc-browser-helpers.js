@@ -36,7 +36,7 @@ window.ctcFind = async q => (await ctcRest(`pages?search=${encodeURIComponent(q)
 
 // Backup for tools/unpack.py. what = 'raw': the SAVED post content (shortcodes and all; use it before the first paste)
 // or 'code': the Code Block HTML now in the editor (before each later overwrite, like the other projects' backups).
-// Returns {what, id, bytes, sha, b64}; then: python3 -I products/corporate-training/tools/unpack.py <P>/live-page.html <sha> <b64>
+// Returns {what, id, bytes, sha, b64}; then: python3 -I shared/tools/unpack.py <P>/live-page.html <sha> <b64>
 window.ctcBackup = async (what = 'raw', id = ctcPostId()) => {
   const s = what === 'code' ? ltCurrent() : (await ctcRest(`pages/${id}?context=edit`)).content?.raw;
   if (s == null) throw new Error(`nothing to back up (${what})`);

@@ -39,7 +39,7 @@ the shared stages 0–8 (it was Steps 0–7: old Step 2 = Stages 2–3, 3 = 4, 4
 1. Open the staging edit URL from `C/DOMAIN.md`. Save the post's current content as `P/live-page.html`, commit.
 2. Page settings: template **100% Width**, title bar **Hide**, footer widgets/copyright **No**, **Show First Featured
    Image No** (`shared/rules/wordpress-rules.md` → Page settings).
-3. First paste: `python3 -I products/lunch-talks/tools/pack.py P/page-copy.html` → `ltPasteFull(<b64>, sha)` (the
+3. First paste: `python3 -I shared/tools/pack.py P/page-copy.html` → `ltPasteFull(<b64>, sha)` (the
    helpers in `localStorage.ltTools`). Later pastes: diffs with `ltApply` (`LUNCH-TALK.md` §4). Both paste, check the
    sha and save the preview in one call. **Never Update.**
 

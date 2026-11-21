@@ -109,7 +109,7 @@ Holds for every course page on this domain. The rounds themselves are in `review
   plus cluster, dashed arc, faded jaali lattice) on why, outcomes, curriculum, choose, prereq, formats, pricing, faq,
   locations, process, agenda; 60 % on phones.
 - **Lists:** every margin/padding on a `ul`/`ol` class is written as `.ctc-page .ctc-x` (the theme reset beats single
-  classes; `products/corporate-training/tools/list-margins.py` does it).
+  classes; `shared/tools/list-margins.py` does it).
 
 ## Tried and rejected (don't re-propose)
 - Stars, "Verified Review" badges, avatar placeholders on reviews (invented proof).
