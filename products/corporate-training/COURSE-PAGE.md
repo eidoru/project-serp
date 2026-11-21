@@ -91,7 +91,7 @@ other files **only at the stage that needs them** (`shared/rules/token-saving.md
 - **Ask the first-page decisions in one message** (the Corporate Training Courses part of `shared/DOMAIN-TEMPLATE.md`),
   record them in `C/DOMAIN.md`.
 - Write `P/DESIGN.md` from this domain's own mock-ups. Start `build-page.py` from
-  `countries/Pakistan/corporate-training/build-page.py`. Reuse code and behaviour, never another domain's look;
+  `products/corporate-training/tools/starter-build.py`; take techniques from `countries/Pakistan/corporate-training/build-page.py`. Reuse code and behaviour, never another domain's look;
   afterwards `grep -i <other country>` in the builder must return nothing.
 - **Map:** from `C/map/` (Stage 0). The builder lists the pins this page shows (`CITIES`).
 - **Anything in the rules marked "(default, check on the first page)" or "ask on the next domain"** is a question for

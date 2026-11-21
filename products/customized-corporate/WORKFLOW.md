@@ -30,8 +30,9 @@ Rewritten 2026-11-21 to the shared stages 0–8 (old Step 2 "create the page" is
 **Checkpoint:** the user approves `section-map.md` (or the kickoff said "use defaults").
 
 ## Stage 2 — Build
-- **Fast path:** same site → copy its `build-page.py`, change the content. New site → start from
-  `countries/Pakistan/customized-corporate/build-page.py` and restyle (`CUSTOMIZED-PAGE.md` §3).
+- **New site:** copy `products/customized-corporate/tools/starter-build.py` to `P/build-page.py` (theme fixes built in, reads
+  `C/DOMAIN.md` and `P/DESIGN.md` → *Build values*), then add the page's layouts, taking the technique from
+  `countries/Pakistan/customized-corporate/build-page.py`. **Same site:** change only the words of its builder.
 - `id="ct-…"` sections in the `.ct-page` wrapper. Build the Forminator form first if the domain has none.
 
 **Checkpoint:** `P/page-copy.html` built and checked.

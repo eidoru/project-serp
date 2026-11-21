@@ -27,9 +27,9 @@ the shared stages 0–8 (it was Steps 0–7: old Step 2 = Stages 2–3, 3 = 4, 4
 **Checkpoint:** the user approves `section-map.md` and answers the open questions.
 
 ## Stage 2 — Build
-- **Fast path:** same site → copy its `build-page.py` and change the content. New site → copy the closest one
-  (`countries/Qatar/lunch-talks/build-page.py` or `countries/Pakistan/lunch-talks/build-page.py`) and restyle it
-  (`LUNCH-TALK.md` §3).
+- **New site:** copy `products/lunch-talks/tools/starter-build.py` to `P/build-page.py` (theme fixes built in, reads
+  `C/DOMAIN.md` and `P/DESIGN.md` → *Build values*), then add the page's layouts, taking the technique from
+  `countries/Pakistan/lunch-talks/build-page.py`. **Same site:** change only the words of its builder.
 - Each section is a `<section id="lt-…">` in the `.lt-page` wrapper. The form section embeds
   `[forminator_form id="<ID>"]`; the global footer (`shared/rules/footer.md`) goes last.
 

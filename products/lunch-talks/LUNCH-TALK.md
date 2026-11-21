@@ -70,7 +70,7 @@ Reuse the reference builds' **code and behaviour**, never their **look**.
   answers in `C/DOMAIN.md`, and don't ask them again.
 - **`P/DESIGN.md`:** write a new one from this domain's own mock-ups (Qatar's is the model for the *format*). Never carry
   over Qatar's maroon palette, two-tone serif headings or corner triangles, or Seychelles' look.
-- **`build-page.py`:** copy the closest one. Change, in this order: the constants (`SITE`, `HUB`, Customized page URL,
+- **`build-page.py`:** start from `products/lunch-talks/tools/starter-build.py`; take techniques from the closest finished builder. Change, in this order: the constants (`SITE`, `HUB`, Customized page URL,
   Forminator form ID), the palette (`COL`, `ROT`, the CSS variables), fonts (what the site already loads), the signature
   motifs and section layouts from the section map's *Keep* lines, the content lists, the map block, the footer
   localisation (`shared/rules/footer.md`).

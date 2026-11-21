@@ -37,8 +37,11 @@ Rewritten 2026-11-21 to the shared stages 0–8 (it was Steps 0–7: old Step 2 
 **Checkpoint:** the user approves `section-map.md`, course facts included (or the kickoff said "use defaults").
 
 ## Stage 2 — Build
+- **New site:** copy `products/corporate-training/tools/starter-build.py` to `P/build-page.py` (theme fixes built in, reads
+  `C/DOMAIN.md` and `P/DESIGN.md` → *Build values*), then add the page's layouts, taking the technique from
+  `countries/Pakistan/corporate-training/build-page.py`. **Same site:** change only the words of its builder.
 - **Builder:** `P/build-page.py [out]`. It reads the course facts, `fixed-content.json`, the per-country constants
-  (from `C/DOMAIN.md`) and `C/map/<country>-map.json`. Start from the closest finished builder (`COURSE-PAGE.md` §3).
+  (from `C/DOMAIN.md`) and `C/map/<country>-map.json`.
 - **Markup contract** (`shared/tools/kti-browser.js` → `kti.check` counts these): wrapper
   `.ctc-page`; sections `id="ctc-<name>"` as in the checklist table (`ctcSections`); modules
   `.ctc-module[data-module="<title>"]`; agenda rows `[data-session="<name>"]` and `[data-break]`; prices `.ctc-price`;

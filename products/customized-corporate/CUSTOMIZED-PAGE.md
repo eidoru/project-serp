@@ -80,7 +80,8 @@ Pakistan is the finished reference build. Reuse its **code and behaviour**, neve
   asking first avoids that rebuild.
 - **`P/DESIGN.md`:** write a new one from this domain's own mock-ups (Pakistan's is the model for the *format*: palette,
   icon rotation, headings, motifs, one row per section). Sample colours from the PNGs.
-- **`build-page.py`:** copy `countries/Pakistan/customized-corporate/build-page.py`. Change, in this order:
+- **`build-page.py`:** start from `products/customized-corporate/tools/starter-build.py`, and take the techniques from
+  `countries/Pakistan/customized-corporate/build-page.py`. Change, in this order:
   1. constants: `SITE`, `COURSES`, `FORM_ID`, `YEAR`, `TAB` (hub tab hashes), stand-ins `S_*`, final images `F_*`, alt `A_*`;
   2. the palette (`.ct-page{--gd…}` CSS variables), fonts (what the site already loads), container-query breakpoints
      (from the page column width at Stage 0);

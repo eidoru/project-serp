@@ -201,8 +201,11 @@ def cmd_add(a):
     for sub in ("templates", "images"):
         o.mkdir(p / sub)
     o.write(p / "DESIGN.md", f"# {country} design system ({cfolder(country).lower()}.knowlesti.com) · {prod['title']}\n\n"
-            "*Stub: written at Stage 1 from this site's own mock-ups (palette sampled from the PNGs, fonts, motifs, one row "
-            "per section). The current look only.*\n")
+            "*Stub: written at Stage 1 from this site's own mock-ups (fonts, motifs, one row per section). The current look "
+            "only.*\n\n## Build values (read by `build-page.py`)\nFill from `python3 -I shared/tools/pick-colours.py "
+            "templates/*.png --md`, then rebuild.\n\n| Name | Value (JSON) | What it is |\n|---|---|---|\n"
+            "| `VARS` | `{\"n\": \"#1F2933\", \"ink\": \"#3E4C59\", \"a\": \"#52606D\", \"b\": \"#7B8794\"}` | the page wrapper's colour variables (placeholder greys) |\n"
+            "| `ROT` | `[\"a\", \"b\"]` | icon / card colour rotation |\n")
     if a.templates:
         src = Path(a.templates)
         pngs = sorted([f for f in src.iterdir() if f.suffix.lower() == ".png"], key=natural) if src.is_dir() else []

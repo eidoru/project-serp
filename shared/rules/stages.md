@@ -42,8 +42,9 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
   current look only**.
 
 ## Stage 2 · Build
-- `P/build-page.py` → `P/page-copy.html` (one `<style>` + markup in the product's scoped wrapper). Start from the
-  closest existing builder: same site → change content only; new site → restyle (never copy another site's look).
+- `P/build-page.py` → `P/page-copy.html` (one `<style>` + markup in the product's scoped wrapper). Same site → change
+  the words of its builder only; new site → start from `products/<product>/tools/starter-build.py` and take
+  techniques (never the look) from the closest finished builder.
 - Builders use `shared/tools/kti_build.py`: **site facts** (URLs, form ID, hub tabs) come from `C/DOMAIN.md`, the
   **palette and colour rotation** from `P/DESIGN.md` → *Build values*. Change those files, not the builder, then rebuild.
 - Stand-in Media Library images in every photo slot (`data-standin`).
