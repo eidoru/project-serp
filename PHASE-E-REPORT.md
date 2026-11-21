@@ -16,6 +16,36 @@ Public status of the 4 pages (`wp-page.py status`, no password):
 | Pakistan corporate-training | 83811 | publish | 2026-11-20 16:31 | *(empty = default)* ← known issue, see E4 |
 | Qatar lunch-talks | 79666 | publish | 2026-11-19 11:04 | 100-width.php |
 
+## E2 · Saved pages copied to disk — PASS (through the user's sign-in, not a password file)
+The user cannot make an Application Password without a 2FA code from someone else in the company, so `wp-page.py
+fetch` was not used. Instead (2026-11-21, user's choice): the user signed in to wp-admin in the built-in browser
+(Pakistan and Qatar); the agent only **read** each page (REST `GET pages/<ID>?context=edit`, nonce from
+`admin-ajax.php?action=rest-nonce`). Nothing was saved.
+How the 4 files got to disk without copying 120–260 KB by hand: the browser gave the sha of the Code Block; it matched
+`page-copy.html`, so only the rest of the page (the Avada container around the Code Block, 0.7–7 KB) was copied, in
+sha-checked slices (gzip for Qatar), and the file was put back together on disk. Each file's whole sha matches the
+browser's.
+
+| Page | ID | Saved content | sha (16) | Last change |
+|---|---|---|---|---|
+| PK lunch-talks | 81992 | 169,296 chars | 5cc24f4811ae43b8 | 2026-11-20 14:43 |
+| PK customized-corporate | 84403 | 118,947 chars | 32f4258b59ee8530 | 2026-11-20 15:50 |
+| PK corporate-training | 83811 | 262,895 chars | a098c297ccbd4ef9 | 2026-11-20 16:31 |
+| QA lunch-talks | 79666 | 197,321 chars | 8f974fa8decc05da | 2026-11-19 11:04 |
+
+The Qatar site gave random HTTP 500s and bad REST nonces; reading worked after retries.
+
+## E3 · `page-copy.html` vs the Code Block in `live-page.html` — PASS, no differences
+| Page | Code Blocks | Code Block = `page-copy.html` | Rest of the page |
+|---|---|---|---|
+| PK lunch-talks | 1 | same, byte for byte (sha 1efc95c88497a89d) | 1 Avada container, row, column |
+| PK customized-corporate | 1 | same (c9f98d857d11cfce) | 1 container, row, column |
+| PK corporate-training | 1 | same (b54d0d8961d3d97e) | 1 container, row, column |
+| QA lunch-talks | 1 | same (164a4ca193f33b2b) | 1 container, row, column |
+
+So every page on the site is exactly what was last built and pasted. (The course page's template problem is a page
+setting, not content: see E4.)
+
 ## E4 · Live check, read-only — PASS, with 2 broken links on Qatar
 Run 2026-11-21 in the built-in browser, logged out, with `kti.check` and `kti.layout` from `shared/tools/kti-browser.js`
 (only its read-only part was loaded; the site is not signed in). Nothing was saved.

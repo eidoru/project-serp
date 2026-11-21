@@ -32,3 +32,8 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-21 (Phase E4) · **Loading `kti-browser.js` on a second site** without pasting it again: `window.name`
   survives the move between `*.knowlesti.com` sites in the same tab (`window.name = localStorage.ktiTools` → go to the
   other site → `localStorage.setItem('ktiTools', window.name)`). · open
+- 2026-11-21 (Phase E2) · **Copying a saved page to disk through the user's sign-in** when there is no Application
+  Password (the user needs a 2FA code from a colleague to make one): read the page with REST + the `rest-nonce`, compare
+  the Code Block sha with `page-copy.html`; if it matches, copy only the container around it (gzip, ≤1100-char
+  checked slices) and rebuild `live-page.html` on disk. A `kti.backup` option that returns only that "skeleton" would
+  make this one call. · open
