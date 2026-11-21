@@ -39,7 +39,7 @@ so their shape changes with screen width. Each ratio below is the one that crops
 - **File name:** customized-corporate-training-pakistan-hero-v2.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces:** Media ID 84417 (customized-corporate-training-pakistan-hero.webp, deleted)
-- **Result (2026-11-20):** generated and uploaded by the user as Media ID **84423**, `customized-corporate-training-pakistan-hero.png`, 1254×1254 PNG (not the 1600 px .webp asked for). Board text came out spelled correctly. On the page with no zoom, `object-position: 100% 30%`.
+- **Result (2026-11-20):** generated and uploaded by the user as Media ID **84423**, `customized-corporate-training-pakistan-hero.png`, 1254×1254 PNG (not the 1600 px .webp asked for). Board text came out spelled correctly. On the page with no zoom, `object-position: 100% 30%`. **2026-11-21:** replaced by the same picture as a 1600×1600 `.webp`, Media **84453** (`customized-corporate-training-pakistan-hero.webp`, 254 KB); 84423 deleted by the user. Same crop.
 - **Alt text:** A facilitator leading a customized training workshop for a team of Pakistani professionals in a modern Islamabad office
 - **Placement:** Hero, right side of the page, filling the hero from top to bottom. The crop changes with screen size:
   slightly tall on laptops (about 0.87:1), square-ish at 1440 px, and wider (4:3) on large screens, so up to 13% may be
