@@ -47,7 +47,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | National goal or vision | (not recorded yet) |
 | Key sectors | (not recorded yet) |
 | Photo style (people, dress, places) | *To write at the next Stage 5, from `lunch-talks/image-prompts.md`* |
-| Stand-in images | (see the Lunch Talks build: the Media IDs in `lunch-talks/build-page.py` before the final images) |
+| Stand-in images | **90157** qatar-office-banner.webp · **90224** qatar-21st-century-skills-hero-doha-corniche-west-bay.webp · **87855** meeting-4784909_1280.jpg · **90160** doha-waterfront-hero.webp (used by the Lunch Talk, 2026-11-18; `lunch-talks/section-map.md`) |
 
 ---
 

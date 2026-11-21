@@ -54,7 +54,7 @@ files **only at the stage that needs them** (`shared/rules/token-saving.md`). `R
 
 | Stage | Also read | Make | Stop for |
 |---|---|---|---|
-| 0 Set up country | **`shared/NEW-COUNTRY.md`**, `R/wordpress-rules.md` (Known setup), `R/forminator-form.md`, `rules/form-notes.md` | `python3 -I shared/tools/new-country.py new lunch-talks <Country>` (done when `… check` exits 0); the Lunch Talks part of `C/DOMAIN.md`; the Lunch Talk form | `DOMAIN.md` complete + the first-page decisions (§3) |
+| 0 Set up country | **`shared/NEW-COUNTRY.md`**, `R/wordpress-rules.md` (Known setup), `R/forminator-form.md`, `rules/form-notes.md` | `python3 -I shared/tools/new-country.py new <Country>` (new country) + `… add-product lunch-talks <Country>` (done when `… check` exits 0); the Lunch Talks part of `C/DOMAIN.md`; the Lunch Talk form | `DOMAIN.md` complete + the first-page decisions (§3) |
 | 1 Read mock-ups | `rules/lunch-talk-checklist.md`, `rules/content-notes.md`, `R/fidelity.md`, `R/layout-rules.md` (image slots); the mock-ups, top to bottom | `P/live-page.html`, `P/templates/template-N.png`, `P/section-map.md` | the user approves `section-map.md` |
 | 2 Build | `R/design-rules.md`, `R/layout-rules.md`, `R/footer.md`, `P/DESIGN.md`, the closest `build-page.py` | `P/build-page.py` → `P/page-copy.html` with stand-ins | built and checked |
 | 3 Put on website | `R/wordpress-rules.md` (Pasting, Saving, Page settings) | `P/live-page.html` committed, pasted with the tools, 100% Width + title bar hidden, Preview Changes | the user reviews the preview |

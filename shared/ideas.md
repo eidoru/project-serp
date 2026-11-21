@@ -17,7 +17,7 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 | 7 | Scope colour helpers and list spacing as `.x-page .x` from the start (theme reset beats single classes) | LT Pakistan retro | **done** as a rule (`stages.md` Stage 2, `DESIGN.md` build notes); built into the starter builder at D6 |
 | 8 | More browser helpers: instant scroll before screenshots, one compact layout-check call, photo-slot sizes | LT Pakistan audit T3 | **planned**: D5 |
 | 9 | A Forminator helper (export / localise / import) | LT Pakistan audit T4 | **planned**: D5; the AJAX names are in `shared/rules/forminator-form.md` |
-| 10 | A check that flags `DOMAIN.md` saying something was built when the files aren't on disk | LT Pakistan audit T5 | **open** (part of `new-country.py check`, D2) |
+| 10 | A check that flags `DOMAIN.md` saying something was built when the files aren't on disk | LT Pakistan audit T5 | **done** 2026-11-21: `new-country.py check` warns when `DOMAIN.md` says live/preview but `page-copy.html` (or `build-page.py`) is missing |
 | 11 | Measure photo slots at 820–1920 px before writing prompts; frame people as medium shots | LT + CC Pakistan retros | **done**: `shared/rules/stages.md` Stage 5 |
 | 12 | After any Update, check REST `modified` and the Code Block sha, not just the title | LT Pakistan retro | **done**: `shared/rules/stages.md` Stage 7, `wordpress-rules.md` |
 | 13 | Use `shared/tools/make-map-data.py` for every map; no per-country map script | CC Pakistan retro | **done**: `shared/NEW-COUNTRY.md` N7 |

@@ -14,10 +14,6 @@ Adding a second product to a country skips the country part, but **rechecks the 
 Before starting, read the open items in `shared/ideas.md`.
 
 ## The script
-> **Being rewritten** (Phase D2 of `RESTRUCTURE-PLAN.md`). The commands below are the new ones. Until the rewrite
-> lands, `shared/tools/new-country.py` still uses the old folder names: make the folders and copy
-> `shared/DOMAIN-TEMPLATE.md` by hand, and check the list below by eye.
-
 ```bash
 python3 -I shared/tools/new-country.py new "<Country>" [--subdomain ae] [--iso2 ae --iso3 ARE] [--json]
 python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses> "<Country>" [--templates <folder>] [--json]
