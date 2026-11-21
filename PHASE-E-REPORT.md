@@ -116,3 +116,15 @@ The course builder still makes the same `page-copy.html`, byte for byte.
 **Left on purpose:** `countries/Pakistan/corporate-training/build-page.py` line 449, a CSS comment
 `../Lunch Talks/rules/footer.md`. It is inside the pasted page, so changing it now would make `page-copy.html` differ
 from what is on the site. Change it to `shared/rules/footer.md` with the next real rebuild of the course page.
+
+## E6 · Each skill finds the right stage — PASS
+The user started one session per skill at the project root (2026-11-21) and confirmed all 3 named the expected stage:
+`/lunch-talk Pakistan` → finished (live, checked) · `/customized-page Pakistan` → live (Stage 7 / finished) ·
+`/course-page Pakistan` → Stage 7 (live check).
+
+## Left for later (not part of Phase E)
+1. Qatar Lunch Talk: 2 broken links (`/privacy-policy/`, Leadership hub). Also fix `countries/Qatar/DOMAIN.md` row 36/80.
+2. Pakistan course page 83811: Template → 100% Width (the user clicks Update), then its Stage 7 + Stage 8 (no `retro.md` yet).
+3. Course builder CSS comment `../Lunch Talks/rules/footer.md` → `shared/rules/footer.md` at the next rebuild.
+4. `countries/Pakistan/customized-corporate/` has no `review-notes.md` (every product folder should have one).
+5. Ideas added to `shared/ideas.md`: `kti.layout` cropped-photo false alarm, `window.name` trick, skeleton-only copy.

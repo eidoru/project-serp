@@ -19,6 +19,13 @@ What Phase C did differently from the table below:
   `kti.media`, `kti.siteCheck`, form export/import) are checked on their first real use, with the user signed in.
 - D7: the local server is blocked from the pane (tested again), so the route is `shared/tools/wp-page.py` (REST +
   an Application Password the user creates per site, saved in git-ignored `shared/secrets/`). Each phase ends with a git commit, so any phase can be undone.
+**Phase E done** (2026-11-21, commits 3a5923b … this one). Full report: `PHASE-E-REPORT.md`. In short:
+- E1 pass (Pakistan and Qatar). E2 pass, but **through the user's sign-in in the browser**, not `wp-page.py`: the user
+  cannot make an Application Password without a 2FA code from a colleague. E3: all 4 Code Blocks = `page-copy.html`.
+- E4 pass, with things to fix later (not fixed here): Qatar Lunch Talk has 2 broken links (`/privacy-policy/` and
+  `/leadership-skills-training-courses-workshops-in-Qatar/` both 404); Pakistan course page 83811 uses the default
+  template, not 100% Width (the user sets it and clicks Update, at its Stage 7); `kti.layout` false alarm on cropped photos.
+- E5 pass: 2 leftovers fixed; 1 CSS comment in the course builder waits for its next rebuild. E6 pass (user, all 3 skills).
 Phases A–C only move and edit files. Phase D builds tools. Phase E checks that everything still works.
 The website is only **read** until Phase E, and nothing is saved there without your OK.
 
@@ -123,6 +130,8 @@ Each tool gets its own commit and a test. Order follows what depends on what.
 | E4 | Run the live check + 5-width layout check on the 4 pages (read-only), one report. |
 | E5 | Search for old names and old file types again: none left. |
 | E6 | You start one test session at the root with each skill (`/lunch-talk Pakistan`, and so on) and check that it finds the right stage. |
+
+**All of Phase E is done (2026-11-21).**
 
 ## Not in this move (later)
 - A skill that starts a new country.
