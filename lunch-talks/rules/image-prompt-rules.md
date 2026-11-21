@@ -1,0 +1,48 @@
+# Image Prompt Rules — Instructions for ChatGPT
+
+Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Guide*,
+*Token-Saving Guide*.
+
+## Where the prompts go
+- **All prompts for a page go in one file**: `countries/<Domain>/<talk-slug>/image-prompts.md` (saves
+  tokens; the user copies the whole file into ChatGPT in one go).
+- The user runs them in **ChatGPT → Codex**, project "KTI - <Country>", model **GPT-6.1 Sol**,
+  thinking effort **High**. Mention this at the top of the file as a reminder.
+- **ChatGPT only generates** (user, 2026-11-19). The file tells it to generate each image as .webp with the given name
+  and size, nothing else: no "upload to the Media Library", no "tell Claude", no "after generating" steps, no page or
+  wp-admin URLs. The user downloads, saves (`images/`) and uploads the images, then tells Claude.
+
+## File structure
+1. **Style header** (applies to every image): photographic style, lighting, colour grade,
+   "set in [Country]", no text/logos, **output .webp**.
+2. One block per image slot, in the same order and with the same `IMG-xx` IDs as on the staging page:
+
+```markdown
+### IMG-01 — Hero
+- **File name:** fear-of-networking-lunch-talk-qatar-hero.webp
+- **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
+- **Alt text:** Colleagues in a Doha office listening to each other during a team meeting
+- **Placement:** Hero, right side, full-bleed to the top-right edge. Left 35% must stay calm
+  (headline text overlaps). Keep faces in the centre-right so nothing key is cropped on mobile.
+- **Prompt:** Photorealistic photo of four colleagues in a bright modern office in Doha, Qatar…
+  [scene, people, wardrobe, setting, lighting, mood, camera]
+- **Avoid:** text, logos, watermarks, distorted hands, extra fingers.
+```
+
+## Rules
+- **Expect about 4 photos per page**: hero, workplace application, delivery, CTA (`fidelity.md`).
+  Decorative scenery and collages from templates are not prompted.
+- File-name pattern (as on Seychelles): `<topic-slug>-<country>-<section>.webp`, e.g.
+  `fear-of-networking-lunch-talk-seychelles-hero.webp`.
+- Every block has **file name, dimensions, ratio, .webp, alt text, placement, prompt**.
+- Dimensions/ratio must match the slot's `aspect-ratio` on the staging page exactly (the stand-in
+  Media Library image is cropped to that slot, and the final image must fill it the same way).
+- Each block names the slot's current stand-in (media ID) so the user knows which image it replaces.
+- **Placement** says where the image sits *and* what overlaps it, so ChatGPT leaves clear space.
+- Every photo is **set in the domain's country**: local people, offices, landmarks (e.g. Qatar:
+  Gulf and Western business attire, Doha/West Bay skyline, as in the templates).
+- Image content must match the checklist description for that section
+  (e.g. §7 "a lunch talk in progress, never an empty room").
+- No text, logos or UI inside generated images. Real text stays in the HTML.
+- Keep one consistent look across the page (same lighting, grade and style).
+- Alt text from this file is reused when the images are swapped in (Step 6).

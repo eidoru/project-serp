@@ -1,0 +1,34 @@
+/* Lunch talk form: Forminator (make_form.py), laid out like the NG lunch talk form: Name | Email,
+   Phone (country picker, Seychelles +248 by default) | Team Size (1-9 / 10-25 / 26-50 / Others), Message, Consent.
+   Forminator shows "Team size (please specify)" only for Others. The generic input, select, textarea and submit rules above style its fields; these
+   rules fit its own markup (rows, labels, phone flag, counter, errors). */
+.sclt .ct-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
+.sclt .ct-form .forminator-ui .forminator-row{margin:0 -6px 12px!important}
+.sclt .ct-form .forminator-ui .forminator-col{padding:0 6px!important}
+.sclt .ct-form .forminator-ui .forminator-row-last{margin-bottom:0!important}
+.sclt .ct-form .forminator-ui .forminator-label{display:block!important;font-size:13px!important;font-weight:700!important;color:var(--navy)!important;margin:0 0 5px!important;line-height:1.3!important;font-family:inherit!important}
+.sclt .ct-form .forminator-ui .forminator-required{color:var(--coral)!important}
+.sclt .ct-form .forminator-ui .iti{display:block!important;width:100%!important}
+.sclt .ct-form .forminator-ui .iti input[type=text],.sclt .ct-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
+.sclt .ct-form .forminator-ui .forminator-description{margin-top:4px!important;font-size:12.5px!important;color:var(--mut)!important}
+.sclt .ct-form .forminator-ui .forminator-error-message{margin-top:4px!important;padding:0!important;background:none!important;font-size:12.5px!important;color:var(--coral2)!important}
+.sclt .ct-form .forminator-ui .forminator-has_error .forminator-input,.sclt .ct-form .forminator-ui .forminator-has_error textarea,.sclt .ct-form .forminator-ui .forminator-has_error select{border-color:var(--coral)!important}
+.sclt .ct-form .forminator-ui .forminator-response-message{margin:0 0 12px!important;border-radius:8px!important;font-size:14px!important}
+.sclt .ct-form .forminator-ui .forminator-button-submit,.sclt .ct-form .forminator-ui .forminator-button-submit:hover,.sclt .ct-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:46px!important;margin:4px 0 0!important;background:var(--coral)!important;color:#fff!important;border:0!important;border-radius:8px!important;padding:0 16px!important;font-size:15.5px!important;font-weight:700!important;font-family:inherit!important;box-shadow:none!important;cursor:pointer}
+.sclt .ct-form .forminator-ui .forminator-button-submit:hover{background:var(--coral2)!important}
+.sclt .ct-form .forminator-ui .forminator-field-textarea .forminator-description{text-align:right}
+.sclt .ct-form .forminator-module-edit-link{display:none!important}
+.sclt .ct-form .forminator-ui .select2-container{width:100%!important}
+.sclt .ct-form .forminator-ui .select2-selection{height:42px!important;border:1px solid #d3e0e4!important;border-radius:6px!important;background:#fff!important;display:flex!important;align-items:center}
+.sclt .ct-form .forminator-ui .select2-selection__rendered{padding:0 12px!important;font-size:14.5px!important;color:var(--ink)!important;line-height:40px!important}
+.sclt .ct-form .forminator-ui .forminator-checkbox__label,.sclt .ct-form .forminator-ui .forminator-checkbox__label p{font-size:14px!important;color:var(--ink)!important;line-height:1.45!important;margin:0!important}
+.sclt .ct-form .forminator-ui .forminator-checkbox__label{margin:0 0 0 10px!important}
+/* reCAPTCHA's box is a fixed 304px: its frame stays that wide, and it's scaled so it fits on phones (checklist build rule, 2026-11-04) */
+.sclt .ct-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
+.sclt .ct-form .forminator-g-recaptcha{transform:scale(.88);transform-origin:0 0;margin-bottom:-9px}
+.sclt .ct-form .forminator-g-recaptcha{transform:scale(.8);margin-bottom:-16px}
+.sclt .ct-form .forminator-ui .forminator-field-textarea .forminator-description{display:none!important}
+.sclt .ct-form>form>.forminator-row:has(textarea:not(.g-recaptcha-response)){flex:1 1 auto;display:flex}
+.sclt .ct-form .forminator-col:has(textarea:not(.g-recaptcha-response)){flex:1 1 100%;display:flex;max-width:100%}
+.sclt .ct-form .forminator-field:has(textarea:not(.g-recaptcha-response)){flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.sclt .ct-form .forminator-field textarea{flex:1 1 auto;height:auto!important;resize:none}

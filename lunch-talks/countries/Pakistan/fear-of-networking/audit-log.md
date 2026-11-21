@@ -1,0 +1,21 @@
+# Audit log · Pakistan · fear-of-networking
+
+Staging post **81992** · https://pakistan.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-pakistan/
+
+| Date | Step | What | Website | sha |
+|---|---|---|---|---|
+| 2026-11-20 | 0 | Rechecked all copied site facts (REST, live page, WP Mail SMTP). Staging post ID found. `new-country.py check Pakistan` → exit 0. The offline run's `build-page.py` / `staging-copy.html` were not on disk, so the job restarts at Step 1 | read-only | — |
+| 2026-11-20 | 0 · N6 | Imported Lunch Talk form **84427** (from Qatar 90291, localised to Pakistan; re-export verified) | **live** (new form; not on any page yet) | import JSON 2806082… |
+| 2026-11-20 | 1 | Backup of the staging post content → `backups/backup-2026-11-20.html` (11 412 bytes, matches REST `content.raw`) | read-only | e578f6b… |
+| 2026-11-20 | 1 | User confirmed the 10 first-page decisions ("Keep all 10") → DOMAIN.md. Top-6 talk URLs checked (all 200). `section-map.md` written, waiting for approval + 3 open questions | read-only | — |
+| 2026-11-20 | 1 | Section map approved ("Approve, use defaults"): framework reordered, fees dropped, template hero label | — | — |
+| 2026-11-20 | 2 | Map: Rawalpindi, Gujranwala, Hyderabad geocoded (Nominatim) into `../pakistan-map.json`. New `build-page.py`. Editor: old 3 text blocks → 1 Code Block, page options set (100% Width, title bar No, featured image No, footer No). First full paste + Preview Changes | **preview only** | d25f8531c49ec2cc |
+| 2026-11-20 | 2 | Tweak: first breakpoint 1100 → 1000 (column is 1095px at 1440), centred 3 + 2 rows, dark-band card text colour. Checked 320/375/768/1440/1920: no sideways scroll, no overflow, even rows, photos hidden ≤767px, FAQs closed | **preview only** | 286b8edc178c74c0 |
+| 2026-11-20 | 3 | Tweak round 1 (4 items): hero pills removed + padding, about "also known as" side card, agenda timeline + duration panel, contact promises row + full-height help panel. Plus colour-rotation fix (helpers scoped `.lt-page .c-x`, `.lt-ic`/`.lt-num` inherit). Checked 1440/768/375 | **preview only** | 41aa4d92509bf2d6 |
+| 2026-11-20 | 3 | Tweak round 2: hero badges removed, facts strip 44px above/below; list-reset specificity fix (facts, framework grid, agenda timeline). Checked 1440/768/375 | **preview only** | 5d3565c738d8abc8 |
+| 2026-11-20 | 3 | **Layout signed off** by the user | **preview only** | 5d3565c738d8abc8 |
+| 2026-11-20 | 4 | `image-prompts.md` written: 4 slots, sizes from the measured slots (hero 4:3, workplace 3:2, delivery 16:10, CTA 16:9) with safe areas for the flexible crops | — | 5d3565c738d8abc8 |
+| 2026-11-20 | 5 | Final images 84432/84433/84431/84430 swapped in (alt + focal points), 0 stand-ins. Yoast title/keyphrase/meta/breadcrumb/social image, `_thumbnail_id` 84432, Show First Featured Image no. Preview checked: images 200, no slideshow, no title bar, 1 H1 | **preview only** (Yoast + page options save on Update) | 1efc95c88497a89d |
+| 2026-11-20 | 6 | Live check after the user's Update: **post content not saved** (REST modified still 2025-05-05, no Code Block, template default, live page = old content). Yoast/Avada meta are live (written by the preview POSTs). Editor still holds sha 1efc95c88497a89d; heartbeat reconnected; asked the user to click Update again in the in-app editor tab | live: old content + new SEO meta | 1efc95c88497a89d |
+| 2026-11-20 | 6 | **Update clicked by Claude at the user's request** ("Click Update for me"): "Page updated". REST: modified 2026-11-20 14:43, 1 Code Block sha 1efc95c88497a89d, template 100% Width, featured 84432, Show First Featured Image no, title bar/footer no. Logged-out HTML 200 (1st try): 1 H1, 4 final images, 0 stand-ins, form, 10 FAQs closed, no slideshow, no title bar, no dup IDs, Yoast title/meta/OG = hero. 320/375/768/1440/1920: no sideways scroll or overflow; phones: no photos downloaded; emails decode (Cloudflare) to contact@knowlesti.sg; 16 internal links OK (only the admin-only Forminator edit link 404s, hidden). Test enquiry still to do | **live** | 1efc95c88497a89d |
+| 2026-11-20 | 7 | Rules added (wordpress-rules: preview writes meta live; DESIGN.md build notes), retro.md written. Test enquiry: the user tests it themself | **live** | 1efc95c88497a89d |

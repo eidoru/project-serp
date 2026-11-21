@@ -1,0 +1,99 @@
+{
+  "iso3": "QAT",
+  "iso2": "qa",
+  "out": "qatar-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {
+    "Doha": "Doha",
+    "Al Rayyan": "Al Rayyan",
+    "Al Wakra": "Al Wakrah & Al Daayen",
+    "Al Daayen": "Al Wakrah & Al Daayen",
+    "Al Khor and Al Thakhira": "Al Khor & Al Shamal",
+    "Al Shamal": "Al Khor & Al Shamal",
+    "Umm Slal": "Umm Salal & Al Shahaniya",
+    "Al Sheehaniya": "Umm Salal & Al Shahaniya"
+  },
+  "places": {
+    "Doha": [
+      51.5264,
+      25.2856
+    ],
+    "West Bay": [
+      51.533,
+      25.3229
+    ],
+    "Msheireb": [
+      51.5256,
+      25.2828
+    ],
+    "Al Sadd": [
+      51.5019,
+      25.2782
+    ],
+    "Al Rayyan": [
+      51.4346,
+      25.2966
+    ],
+    "Education City": [
+      51.4362,
+      25.3175
+    ],
+    "Aspire Zone": [
+      51.4453,
+      25.2644
+    ],
+    "Al Waab": [
+      51.4704,
+      25.2591
+    ],
+    "Al Wakrah": [
+      51.6013,
+      25.1567
+    ],
+    "Mesaieed": [
+      51.5494,
+      24.9954
+    ],
+    "Lusail": [
+      51.5197,
+      25.4229
+    ],
+    "Al Kheesa": [
+      51.4768,
+      25.4206
+    ],
+    "Al Khor": [
+      51.5031,
+      25.6837
+    ],
+    "Ras Laffan": [
+      51.5332,
+      25.8977
+    ],
+    "Madinat ash Shamal": [
+      51.2157,
+      26.1183
+    ],
+    "Al Ruwais": [
+      51.2047,
+      26.1295
+    ],
+    "Umm Salal Mohammed": [
+      51.4068,
+      25.4136
+    ],
+    "Al Shahaniya": [
+      51.2271,
+      25.3717
+    ],
+    "Dukhan": [
+      50.7876,
+      25.4189
+    ],
+    "Umm Bab": [
+      50.8011,
+      25.2092
+    ]
+  }
+}

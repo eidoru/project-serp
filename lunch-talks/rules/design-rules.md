@@ -1,0 +1,54 @@
+# Design Rules (all pages)
+
+Source: **Team Claude SOP** → tab *Step 2: Page Checklist → Design Rules (All Pages)*
+(https://docs.google.com/document/d/1RIN_QgO4bSVYdOU2YMimmK69DHTc0Q9fjqzuZxkLYuc, read 2026-11-18).
+These apply to every section unless the domain's own template says otherwise.
+**Where a rule conflicts with a template image, the rule wins.** (Templates decide layout and look.
+Rules decide behaviour and must-haves.)
+
+| # | Rule | How to apply |
+|---|---|---|
+| D1 | **No section numbers.** No big "01, 02…" markers on sections. Numbers inside a section's own list (steps, habits, FAQs) are fine. | Templates show "01 —— LUNCH TALK". Keep only the small label (eyebrow) and drop the number. |
+| D2 | **Section spacing: 24px** top and bottom of every section (or the domain's own section padding). | `.lt-section{padding:24px 0}` as the default. |
+| D3 | **Boxes/cards contrast with their section background.** No pale card on a same-colour pale section. | Check each card against its section background in review. |
+| D4a | **Hover must animate smoothly on every card, including cards that are links.** A general `.lt-page a{transition:…}` rule silently overrides `.lt-hover`'s transition, so the lift jumps. Scope it as `.lt-page .lt-hover{transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s …}` (user, 2026-11-18). | |
+| D4 | **Card hover:** a quiet lift with a shadow, about 3px, nothing else changes. Cards with an icon get a shadow in the **icon's colour**. | `transform:translateY(-3px)` + `box-shadow` using a `--lt-icon-color` var per card. |
+| D5 | **Links and cards that go to other pages open in a new tab.** | `target="_blank" rel="noopener"`. Same-page anchors do not. |
+| D6 | **Same-page buttons scroll smoothly in every browser.** | CSS `scroll-behavior:smooth` plus a tiny JS `scrollIntoView({behavior:'smooth'})` fallback. |
+| D7 | **FAQs: exactly 10**, all closed on load, **one open at a time**. | Templates show 20 → cut to the 10 in the Lunch Talk checklist. `<details name="lt-faq">` (exclusive) + JS fallback. |
+| D8 | **Buttons outside the Hero and closing CTA sit in a card band**, never alone. Card band = full-width card with icon + short heading + one line + button(s), matching its section. The form's submit button is exempt. | e.g. Template 3 §09 "Ask About Delivery in Your Location" needs a card band. |
+| D9 | **At least one section between the closing CTA and the enquiry form** (CTA ≥ 2 sections from the form). | The Qatar template has FAQ → CTA → form, which breaks this. Use the SOP order: CTA → FAQ → form. |
+| D10 | **Hero spans full width**, and the hero photo shows without key parts cut off. | Full-width page template. Set `object-position` so faces stay in frame. |
+| D11 | **Photos hidden and not downloaded on low-end, low-resolution devices.** More capable phones still show them. | Use `<picture>` with a media-query `<source>` whose `srcset` is a 1×1 transparent GIF data URI (as on the Seychelles hero: `<source media="(max-width:1279px)" srcset="data:image/gif;base64,…">`), or a CSS `background-image` only inside a capability media query. Never `display:none` on a plain `<img>`, because it still downloads. Hero `fetchpriority="high"`, others `loading="lazy"`. |
+| D12 | **Global footer** must be the standard KTI footer, localised to the country. | Spec: `footer.md`. **Built inside each Lunch Talk page** (user, 2026-11-18). The site-wide theme footer is changed only with the user's OK. |
+
+## Added by the user directly (all domains: the *essence* that carries over)
+Domain-specific looks (colours, the CTA treatment, hero layout…) live in `countries/<Domain>/DESIGN.md` (Qatar: `countries/Qatar/DESIGN.md`).
+These rules are behaviour and structure, and apply everywhere unless the user says otherwise for a domain.
+
+| # | Rule | Added |
+|---|---|---|
+| U1 | Never build the logo / menu top bar from templates. | 2026-11-18 |
+| U2 | Pages span full width (page template *100% Width*, or the domain's equivalent). | 2026-11-18 |
+| U3 | **Every section spans the entire content width**, edge to edge: neutralise the theme's content padding, row max-width and builder column spacing with page-scoped CSS (`body:has(.lt-page)…`), so the preview matches before Update. | 2026-11-18 |
+| U6 | Maps: accurate (real boundary data + geocoded places), and **no sea or neighbouring-country labels**. | 2026-11-18 |
+| U8 | Section order: … Related → **FAQ → closing CTA → Get in touch** (user override of D9). Confirm on the first page of a new domain. | 2026-11-18 |
+| U9 | Get in touch: only the small "GET IN TOUCH" label above the info panel + form (no heading, intro, rule or promise strip). Confirm on the first page of a new domain. | 2026-11-18 |
+| U10 | **Button pairs (hero, CTA) sit side by side in one row**; size the text column so they fit. They stack only on phones. | 2026-11-18 |
+| U11 | Both "Browse" buttons say **"Browse Lunch Talk Topics"** and open the lunch-talks hub in a new tab. | 2026-11-18 |
+| U12 | Hero: no extra space under its content on wide screens (no min-height growth). | 2026-11-18 |
+| U13 | A photo beside a card grid is **exactly as tall as the grid** at every desktop width. | 2026-11-18 |
+| U14 | Cards with a control under the title (e.g. sliders): give every title the same 2-line box so the controls line up. | 2026-11-18 |
+| U15 | Fill whitespace beside large visuals with copy, not air. | 2026-11-18 |
+| U16 | Photos over/behind text: **no colour overlays or hazes**; keep text readable with a soft text-shadow instead, and keep the photo recognisable (light blur at most). | 2026-11-18 |
+| U17 | Hover lifts must be **smooth on every card, including link cards** (see D4a). | 2026-11-18 |
+| U18 | §8 customisation band → the domain's **Customized corporate training page**, new tab. | 2026-11-18 |
+
+### Supervisor's "Page Tweaking Checklist" (10 Oct 2026): status
+Audited on Qatar (`countries/Qatar/fear-of-networking/review-notes.md`). **User decisions:** Forminator, not WPForms · in-page
+footer stays · Claude doesn't publish unless asked · keep our accurate map (don't copy the Customized page's map) ·
+no green "Need a programme…" band · ignore the generic-hero rule · **photos hidden on phones (≤767px viewport, any pixel density; 2026-11-19, Qatar DESIGN.md)**. **Undecided** (applied, then undone): hide hero
+≤1279px and big photos ≤1024px, 64px section padding, and the 11 fixes (no text <12px, icon titles on one line,
+complete card rows, buttons in one row at 320px, reCAPTCHA 88%/80%, 32px subtitle→content, reduced-motion = no lift,
+mask fade instead of overlay, page title = H1, Media alt text). **Open:** "hybrid" (SOP requires it, the checklist bans it).
+Ask the user before applying any undecided item on the next page.

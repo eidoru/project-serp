@@ -1,0 +1,1024 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>.ctc-page{--dg:#0e4340;--t:#135652;--t2:#0b3d3a;--gold:#ca8e2d;--gold2:#b07722;--n:#07161b;--ink:#3d4a4f;--mut:#66727a;
+ --line:#e3e8e4;--pg:#fafbf8;--sage:#eef3ef;--sand:#f7f4ef;--mint:#e8f2f0;--sky:#e6f1f9;--lilac:#edeaf4;
+ --b:#26659a;--p:#603b6b;--o:#d0552b;--hf:'Plus Jakarta Sans',system-ui,'Segoe UI',Arial,sans-serif;--bf:Inter,system-ui,'Segoe UI',Arial,sans-serif;
+ container:ctc / inline-size;font-family:var(--bf);color:var(--ink);font-size:16.5px;line-height:1.6;background:var(--pg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html:has(.ctc-page){scroll-behavior:smooth}
+body:has(.ctc-page) .fusion-footer{display:none!important}
+body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-page-title-bar{display:none!important}
+body:has(.ctc-page) #main{padding:0!important}
+/* the page had the 'Promotion' sidebar under Site Width: hide it so the preview matches the 100% Width template */
+body:has(.ctc-page) #sidebar{display:none!important}
+body:has(.ctc-page) #content{width:100%!important;max-width:none!important;float:none!important;margin:0!important}
+body:has(.ctc-page) #main>.fusion-row,.fusion-fullwidth:has(.ctc-page),.fusion-fullwidth:has(.ctc-page) .fusion-builder-row{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+.fusion-layout-column:has(.ctc-page),.fusion-layout-column:has(.ctc-page)>.fusion-column-wrapper{margin:0!important;padding:0!important;width:100%!important}
+.ctc-page *,.ctc-page *::before,.ctc-page *::after{box-sizing:border-box}
+.ctc-page h1,.ctc-page h2,.ctc-page h3,.ctc-page h4{font-family:var(--hf)!important;color:var(--n);margin:0;padding:0;letter-spacing:-.015em;line-height:1.2;text-transform:none;font-weight:700}
+.ctc-page p{margin:0 0 12px}
+.ctc-page p:last-child{margin-bottom:0}
+.ctc-page ul,.ctc-page ol{margin:0;padding:0;list-style:none}
+.ctc-page li{margin:0}
+.ctc-page a{text-decoration:none;color:var(--t)}
+.ctc-page svg{display:block}
+.ctc-page img{max-width:100%;border:0}
+.ctc-page figure{margin:0}
+.ctc-page blockquote{background:transparent!important;border:0!important;margin:0!important;padding:0!important;box-shadow:none!important;quotes:none;font-size:inherit}
+.ctc-page blockquote::before,.ctc-page blockquote::after{content:none!important}
+/* layout */
+.ctc-section{position:relative;padding:64px 0}
+.ctc-sage{background:var(--sage)}
+.ctc-white{background:#fff}
+.ctc-dark{background:var(--dg);color:#d9e6e3}
+.ctc-wrap{max-width:1200px;margin:0 auto;padding:0 32px;position:relative}
+.ctc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:32px}
+.ctc-head__main{max-width:760px}
+.ctc-eyebrow{display:flex;align-items:center;gap:14px;font-size:11.5px!important;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin:0 0 14px!important}
+.ctc-eyebrow::before{content:"";width:32px;height:1.5px;background:currentColor;opacity:.6}
+.ctc-page .ctc-h2{font-size:clamp(28px,3.4cqi,42px)!important;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.ctc-intro{font-size:17px;color:var(--ink);max-width:68ch}
+.ctc-tagline{font-family:Caveat,'Segoe Script',cursive;font-size:30px;line-height:1.05;color:rgba(7,22,27,.72);transform:rotate(-6deg);margin:6px 8px 0 0!important;max-width:240px;text-align:center;flex:none;position:relative;padding-bottom:10px}
+.ctc-tagline::after{content:"";position:absolute;left:30%;right:15%;bottom:0;height:2px;background:var(--gold);border-radius:2px;transform:rotate(-4deg)}
+.ctc-dark .ctc-tagline{color:rgba(255,255,255,.8)}
+.ctc-dark h2,.ctc-dark h3{color:#fff}
+.ctc-dark .ctc-eyebrow,.ctc-dark .ctc-intro{color:#cfe0dc}
+/* cards and icons */
+.ctc-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 1px 2px rgba(7,22,27,.04),0 8px 22px -18px rgba(7,22,27,.25)}
+.ctc-white .ctc-card{background:var(--pg)}
+.ctc-card h3{font-size:17.5px;margin-bottom:6px}
+.ctc-card p{font-size:15px;color:var(--mut);line-height:1.5}
+.ctc-ic{display:block;width:38px;height:38px;color:var(--ic,var(--t));margin-bottom:14px}
+.ctc-ic svg{width:100%;height:100%}
+.c-t{--ic:#135652;--icbg:#e8f2f0}.c-g{--ic:#ca8e2d;--icbg:#f7f0e2}.c-b{--ic:#26659a;--icbg:#e6f1f9}.c-p{--ic:#603b6b;--icbg:#edeaf4}.c-o{--ic:#d0552b;--icbg:#fbebe4}
+.ctc-page .ctc-hover{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1)}
+.ctc-page .ctc-hover:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px var(--ic,rgba(7,22,27,.35))}
+@media (prefers-reduced-motion:reduce){.ctc-page .ctc-hover:hover{transform:none}}
+.ctc-grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* buttons and card bands */
+.ctc-btns{display:flex;flex-wrap:wrap;gap:14px}
+.ctc-page .ctc-btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 18px;border-radius:8px;font-family:var(--bf);font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.ctc-btn svg{width:18px;height:18px}
+.ctc-page .ctc-btn--gold{background:var(--gold);color:#fff;border:1.5px solid var(--gold)}
+.ctc-page .ctc-btn--gold:hover{background:var(--gold2);border-color:var(--gold2);color:#fff}
+.ctc-page .ctc-btn--line{background:#fff;color:var(--n);border:1.5px solid var(--t)}
+.ctc-page .ctc-btn--line:hover{background:var(--mint)}
+.ctc-band{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px;padding:22px 26px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.ctc-white .ctc-band{background:var(--sage)}
+.ctc-band__ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--t);display:grid;place-items:center}
+.ctc-band__ic svg{width:26px;height:26px}
+.ctc-band__txt{flex:1 1 280px;min-width:0}
+.ctc-band__txt h3{font-size:19px;margin-bottom:4px}
+.ctc-band__txt p{font-size:15px;color:var(--mut)}
+.ctc-band__btns{display:flex;gap:12px;flex-wrap:wrap}
+.ctc-band--dark{background:var(--dg)!important;border-color:var(--dg)}
+.ctc-band--dark h3{color:#fff}.ctc-band--dark p{color:#cfe0dc}.ctc-band--dark .ctc-band__ic{background:rgba(255,255,255,.1);color:var(--gold)}
+.ctc-img{position:relative;overflow:hidden;border-radius:14px;background:var(--sage)}
+.ctc-img img{display:block}
+/* 1 hero */
+.ctc-hero{background:var(--pg);padding:0}
+.ctc-hero__grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:520px}
+.ctc-hero__txt{padding:56px 20px 40px max(32px,calc((100cqi - 1200px)/2 + 32px));display:flex;flex-direction:column;justify-content:center}
+.ctc-page .ctc-hero h1{font-size:clamp(32px,3.6cqi,46px)!important;font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:14px}
+.ctc-hero__sub{font-family:var(--hf);font-size:clamp(19px,1.8cqi,23px);font-weight:700;color:var(--t);line-height:1.3;margin-bottom:14px!important}
+.ctc-hero__desc{font-size:17px;margin-bottom:26px!important;max-width:60ch}
+.ctc-hero__photo{position:relative}
+.ctc-hero__photo .ctc-img{position:absolute;inset:0;border-radius:0 0 0 28px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+.ctc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);background:#fff}
+.ctc-facts li{display:flex;gap:12px;align-items:center;padding:18px 20px;border-right:1px solid var(--line)}
+.ctc-facts li:last-child{border-right:0}
+.ctc-facts .ctc-ic{width:30px;height:30px;margin:0;flex:none}
+.ctc-facts b{display:block;font-family:var(--hf);color:var(--n);font-size:15.5px;line-height:1.25}
+.ctc-facts small{display:block;font-size:13.5px;color:var(--mut)}
+/* 2 glance */
+.ctc-answer{font-size:17.5px;color:var(--n);margin-bottom:22px!important}
+/* 3 why */
+/* 4 challenges flow */
+/* 5 outcomes, generic icon-left cards */
+.ctc-row{display:flex;gap:14px;align-items:flex-start}
+.ctc-row .ctc-ic{flex:none;margin:0}
+/* 6 apply */
+.ctc-apply__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:center;margin-bottom:28px}
+.ctc-apply__top .ctc-head{margin-bottom:0}
+/* 7 framework */
+.ctc-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;counter-reset:st}
+.ctc-step{position:relative;background:#fff;border-radius:12px;padding:22px 18px;text-align:center}
+.ctc-step:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:18px;transform:translateY(-50%);background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ca8e2d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.ctc-step .ctc-ic{margin:0 auto 12px}
+.ctc-step h3{font-size:17px;margin-bottom:6px}
+.ctc-step p{font-size:14.5px;color:var(--mut);line-height:1.45}
+.ctc-dark .ctc-step h3{color:var(--n)}
+/* 8 curriculum */
+.ctc-module{display:flex;flex-direction:column;gap:10px;padding:20px}
+.ctc-module__n{font-family:var(--hf);font-weight:800;font-size:14px;color:var(--ic);display:flex;align-items:center;gap:10px}
+.ctc-module__n::after{content:"";width:20px;height:1.5px;background:currentColor}
+.ctc-module .ctc-ic{width:32px;height:32px;margin:0}
+.ctc-module h3{font-size:16.5px!important;margin:0!important;line-height:1.3}
+/* 9 scenarios, 10 choose, 13, 14, 16, 19, 21: photo beside a grid (U13: photo = grid height) */
+/* 11 audience */
+/* 12 prereq strip */
+.ctc-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pg);border:1px solid var(--line);border-radius:12px}
+.ctc-strip>div{display:flex;gap:14px;padding:24px;border-right:1px solid var(--line)}
+.ctc-strip>div:last-child{border-right:0}
+.ctc-strip .ctc-ic{flex:none;margin:0}
+.ctc-strip h3{font-size:17px;margin-bottom:4px}
+.ctc-strip p{font-size:15px;color:var(--mut)}
+/* 13 assess numbered steps */
+/* 15 custom */
+.ctc-opt{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
+.ctc-opt .ctc-ic{flex:none;margin:0;width:30px;height:30px}
+.ctc-opt h3{font-size:16.5px;margin-bottom:4px}
+/* 17 learn */
+.ctc-learn .ctc-step{background:#fff;border:1px solid var(--line)}
+/* 18 agenda */
+/* 20 pricing */
+.ctc-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ctc-price{border-radius:14px;padding:24px 22px;background:var(--bg);border:1px solid rgba(7,22,27,.06);display:flex;flex-direction:column}
+.ctc-price .ctc-ic{width:52px;height:52px;border-radius:12px;background:var(--ic);color:#fff;padding:12px}
+.ctc-price h3{font-size:22px;margin-bottom:8px}
+.ctc-price p{font-size:15px;color:var(--ink);flex:1}
+.ctc-price.c-t{--bg:#e8f2f0}.ctc-price.c-g{--bg:#f7f1e6}.ctc-price.c-b{--bg:#e6f1f9}.ctc-price.c-p{--bg:#edeaf4}
+/* 22 reviews */
+.ctc-reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ctc-review{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:14px;padding:24px}
+.ctc-review__top{display:flex;justify-content:space-between;align-items:center;height:60px}
+.ctc-review__top img{max-height:56px;max-width:140px;width:auto;height:auto;object-fit:contain}
+.ctc-review__top svg{width:30px;height:30px;color:var(--gold);opacity:.6}
+.ctc-review blockquote{font-size:16px;color:var(--n);line-height:1.55}
+.ctc-review cite{font-style:normal;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut)}
+.ctc-review cite strong{display:block;color:var(--n);font-size:15px}
+.ctc-review cite span{display:block}
+/* 23 faq */
+.ctc-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;align-items:start}
+.ctc-faqcol{display:grid;gap:12px}
+.ctc-faq{background:#fff;border:1px solid var(--line);border-radius:10px}
+.ctc-faq summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 18px;cursor:pointer;font-family:var(--hf);font-weight:700;color:var(--n);font-size:16px;line-height:1.35}
+.ctc-faq summary::-webkit-details-marker{display:none}
+.ctc-faq summary b{flex:none;color:var(--gold);font-weight:800;min-width:24px}
+.ctc-faq summary span{flex:1}
+.ctc-faq summary svg{flex:none;width:20px;height:20px;color:var(--t);transition:transform .25s}
+.ctc-faq[open] summary svg{transform:rotate(45deg)}
+.ctc-faq__a{padding:0 18px 16px 54px;font-size:15.5px;color:var(--ink)}
+/* 24 courses */
+/* 25 locations */
+.ctc-map svg{width:100%;height:auto}
+.ctc-map text{font-family:var(--bf);font-size:13px;font-weight:600;fill:#07161b;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+/* 26 cta */
+/* 27 process */
+.ctc-proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.ctc-proc .ctc-card{text-align:center;position:relative;padding-top:34px}
+.ctc-proc .ctc-ic{margin:0 auto 12px}
+.ctc-proc__n{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:var(--icbg);color:var(--ic);display:grid;place-items:center;font-family:var(--hf);font-weight:800;font-size:14px;border:3px solid #fff}
+/* 28 enquire */
+.ctc-formcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px}
+.ctc-formhead{margin-bottom:18px}
+.ctc-formlabel{display:flex;align-items:center;gap:12px;font-size:12px!important;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--n);margin:0 0 10px!important}
+.ctc-formlabel::before{content:"";width:28px;height:2px;background:var(--gold)}
+.ctc-formhead h3{font-size:23px;margin-bottom:4px}
+.ctc-formhead p{font-size:15px;color:var(--mut);margin:0!important}
+.ctc-privacy{font-size:13.5px;color:var(--mut);margin-top:14px!important}
+/* Forminator (technique from the Customized Pakistan page) */
+.ctc-page .ctc-form{container:ctcf / inline-size}
+.ctc-page .ctc-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
+.ctc-page .ctc-form .forminator-ui .forminator-row{margin:0 -7px 14px!important}
+.ctc-page .ctc-form .forminator-ui .forminator-col{padding:0 7px!important}
+.ctc-page .ctc-form .forminator-ui .forminator-label{display:block!important;font-size:14px!important;font-weight:600!important;color:var(--n)!important;margin:0 0 6px!important;font-family:var(--bf)!important}
+.ctc-page .ctc-form .forminator-ui .forminator-required{color:var(--o)!important}
+.ctc-page .ctc-form .forminator-ui input.forminator-input,.ctc-page .ctc-form .forminator-ui textarea.forminator-textarea{width:100%!important;height:46px!important;border:1px solid #d3dbd6!important;border-radius:8px!important;background:#fff!important;padding:0 14px!important;font-size:15.5px!important;color:var(--n)!important;font-family:var(--bf)!important;box-shadow:none!important}
+.ctc-page .ctc-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:110px!important;padding:12px 14px!important}
+.ctc-page .ctc-form .forminator-ui input.forminator-input:focus,.ctc-page .ctc-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--t)!important;box-shadow:0 0 0 3px rgba(19,86,82,.15)!important;outline:0!important}
+.ctc-page .ctc-form .forminator-ui .iti{display:block!important;width:100%!important}
+.ctc-page .ctc-form .forminator-ui .iti input[type=text],.ctc-page .ctc-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
+.ctc-page .ctc-form .forminator-ui .forminator-checkbox-box{border-color:var(--t)!important}
+.ctc-page .ctc-form .forminator-ui .forminator-button-submit{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:220px;height:52px!important;padding:0 28px!important;background:var(--gold)!important;color:#fff!important;border:0!important;border-radius:8px!important;font-size:17px!important;font-weight:600!important;font-family:var(--bf)!important}
+.ctc-page .ctc-form .forminator-ui .forminator-button-submit:hover{background:var(--gold2)!important}
+.ctc-page .ctc-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:10px}
+.ctc-page .ctc-form .forminator-module-edit-link{display:none!important}
+.ctc-page .ctc-form .forminator-ui .forminator-description:has(>span[data-limit]:only-child),.ctc-page .ctc-form .forminator-ui .forminator-description>span[data-limit]{display:none!important}   /* no character counter (user, 2026-11-20) */
+.ctc-page .ctc-form .forminator-ui.forminator-custom-form{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+.ctc-page .ctc-form .forminator-ui.forminator-custom-form>*{grid-column:1/-1;order:9}
+.ctc-page .ctc-form .forminator-ui.forminator-custom-form>.forminator-row{margin:0 0 14px!important;gap:14px}
+.ctc-page .ctc-form .forminator-ui.forminator-custom-form>.forminator-row>.forminator-col{padding:0!important}
+.ctc-page .ctc-form .forminator-ui.forminator-custom-form>.forminator-row-last{margin-bottom:0!important}
+.ctc-page .ctc-form .forminator-ui .forminator-row:has(#name-1),.ctc-page .ctc-form .forminator-ui .forminator-row:has(#email-1),.ctc-page .ctc-form .forminator-ui .forminator-row:has(#number-1){display:contents!important}
+.ctc-page .ctc-form .forminator-ui .forminator-response-message{order:0}
+.ctc-page .ctc-form .forminator-ui #name-1,.ctc-page .ctc-form .forminator-ui #email-1,.ctc-page .ctc-form .forminator-ui #phone-1,.ctc-page .ctc-form .forminator-ui #number-1,.ctc-page .ctc-form .forminator-ui #text-1{grid-column:auto;min-width:0;padding:0!important;margin:0 0 14px!important}
+.ctc-page .ctc-form .forminator-ui #name-1{order:1}
+.ctc-page .ctc-form .forminator-ui #email-1{order:2}
+.ctc-page .ctc-form .forminator-ui #phone-1{order:3}
+.ctc-page .ctc-form .forminator-ui #number-1{order:4}
+.ctc-page .ctc-form .forminator-ui #text-1{order:5;grid-column:1/-1}
+@container ctcf (max-width:329px){.ctc-page .ctc-form .forminator-ui.forminator-custom-form{grid-template-columns:minmax(0,1fr)}}
+.ctc-page .ctc-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
+/* footer (global KTI footer, ../Lunch Talks/rules/footer.md) */
+.ctc-footer{background:var(--dg);color:#cfe0dc;padding:56px 0 0}
+.ctc-fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.1fr 1.2fr}
+.ctc-fcol{padding:0 28px;border-left:1px solid rgba(255,255,255,.14)}
+.ctc-fcol:first-child{padding-left:0;border-left:0}
+.ctc-fcol h3{color:#fff!important;font-size:18px;margin-bottom:16px!important}
+.ctc-fcol p{font-size:14.5px;line-height:1.6}
+.ctc-fcol li{padding:4px 0;font-size:14.5px}
+.ctc-page .ctc-fcol a{color:#cfe0dc}
+.ctc-page .ctc-fcol a:hover{color:#fff}
+.ctc-flogo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ctc-flogo img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.ctc-flogo b{display:block;font-family:var(--hf);font-size:22px;letter-spacing:.06em;color:#fff;line-height:1}
+.ctc-flogo span span{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:5px}
+.ctc-follow{font-size:15px!important;margin:18px 0 10px!important}
+.ctc-social{display:flex;gap:10px}
+.ctc-page .ctc-social a{width:38px;height:38px;border-radius:8px;background:var(--gold);color:#fff;display:grid;place-items:center}
+.ctc-social svg{width:18px;height:18px}
+.ctc-fcontact li{display:flex;gap:10px;align-items:flex-start}
+.ctc-fcontact li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--gold)}
+.ctc-page .ctc-more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:var(--gold)!important}
+.ctc-more svg{width:16px;height:16px}
+.ctc-fbar{margin-top:44px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;text-align:center}
+/* responsive (container queries: the page sits beside a left side header) */
+@container ctc (max-width:1000px){
+ .ctc-hero__grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+ .ctc-hero .ctc-btns{gap:10px}
+ .ctc-page .ctc-hero .ctc-btn{padding:0 14px;font-size:14px}
+ .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ctc-steps,.ctc-proc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}
+ .ctc-step:nth-child(3)::after{display:none}
+ .ctc-prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctc-fgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+ .ctc-fcol:nth-child(3){padding-left:0;border-left:0}
+}
+@container ctc (max-width:900px){
+ .ctc-section{padding:52px 0}
+ .ctc-head{flex-direction:column;gap:6px}
+ .ctc-tagline{align-self:flex-end;font-size:26px}
+ .ctc-hero__grid{grid-template-columns:1fr}
+ .ctc-hero__photo{min-height:340px;order:-1}
+ .ctc-hero__photo .ctc-img{-webkit-mask-image:none;mask-image:none;border-radius:0}
+ .ctc-hero__txt{padding:36px 32px}
+ .ctc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctc-facts li:nth-child(2){border-right:0}
+ .ctc-facts li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctc-apply__top{grid-template-columns:1fr}
+ .ctc-strip{grid-template-columns:1fr}
+ .ctc-strip>div{border-right:0;border-bottom:1px solid var(--line)}
+ .ctc-strip>div:last-child{border-bottom:0}
+ .ctc-reviews{grid-template-columns:1fr}
+ .ctc-review{grid-row:auto;grid-template-rows:auto}
+ .ctc-faqs{grid-template-columns:1fr}
+ .ctc-band{flex-wrap:wrap}
+ .ctc-band__btns{width:100%}
+}
+@container ctc (max-width:640px){
+ .ctc-section{padding:44px 0}
+ .ctc-wrap{padding:0 20px}
+ .ctc-hero__txt{padding:32px 20px}
+ .ctc-facts,.g2,.g3,.g4,.g5,.ctc-prices,.ctc-fgrid{grid-template-columns:1fr}
+ .ctc-facts li{border-right:0!important;border-bottom:1px solid var(--line)}
+ .ctc-steps,.ctc-proc{grid-template-columns:1fr;gap:26px}
+ .ctc-step::after{display:none}
+ .ctc-btns .ctc-btn,.ctc-band__btns .ctc-btn{width:100%;justify-content:center}
+ .ctc-page .ctc-btn{white-space:normal;height:auto;min-height:50px;padding:12px 16px;text-align:center}
+ .ctc-tagline{display:none}
+ .ctc-fcol{padding:0;border-left:0}
+ .ctc-formcard{padding:22px}
+}
+@container ctc (max-width:420px){.ctc-page .ctc-form .forminator-g-recaptcha{transform:scale(.84);transform-origin:0 0;width:256px!important;height:66px!important;overflow:visible!important}}
+/* photos hidden on phones (decision 6, D11): <picture> sources a 1x1 GIF, the boxes collapse */
+@media (max-width:767px){.ctc-lowhide,.ctc-hero__photo,.ctc-cta__photo,.ctc-split>.ctc-img,.ctc-apply__top>.ctc-img{display:none!important}}
+/* ===== review round 1 (user, 2026-11-20) ===== */
+/* 1–3 hero: no floating card / side words; facts strip full width */
+.ctc-facts--full{border-bottom:1px solid var(--line)}
+.ctc-facts--full li{padding:22px 32px}
+.ctc-facts--full li:first-child{padding-left:max(32px,calc((100cqi - 1200px)/2 + 32px))}
+/* 4 glance */
+.ctc-glance2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.ctc-glance2 .ctc-head{margin-bottom:18px}
+.ctc-glance2__facts{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 24px;box-shadow:0 10px 30px -22px rgba(7,22,27,.4)}
+.ctc-frow{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
+.ctc-frow:first-child{border-top:0}
+.ctc-frow .ctc-ic{flex:none;margin:0;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--icbg)}
+.ctc-frow h3{font-size:12px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--ic)!important;margin-bottom:4px!important}
+.ctc-frow p{color:var(--n);font-size:15.5px;line-height:1.45}
+/* 5 real impact */
+.ctc-flow2{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr) 46px minmax(0,1fr);column-gap:10px;align-items:stretch}
+.ctc-flow2__arrow{position:relative;z-index:2;align-self:center;justify-self:center;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px var(--sage)}
+.ctc-flow2__arrow svg{width:22px;height:22px}
+.ctc-fcard{border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 14px 34px -26px rgba(7,22,27,.45)}
+.ctc-fcard__head{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--hb)}
+.ctc-fcard__head>span{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--hc);color:#fff}
+.ctc-fcard__head>span svg{width:20px;height:20px}
+.ctc-fcard__head small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--hc)}
+.ctc-fcard__head h3{font-size:18px}
+.ctc-fcard__head div{flex:1}
+.ctc-fcard__head em{font-style:normal;font-family:var(--hf);font-weight:800;font-size:30px;color:var(--hc);opacity:.35}
+.ctc-fcard ol{padding:8px 20px 14px}
+.ctc-fcard li{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;align-items:center;padding:11px 0;border-top:1px dashed var(--line);font-size:15.5px;color:var(--n);line-height:1.4}
+.ctc-fcard li:first-child{border-top:0}
+.ctc-fcard li b{font-family:var(--hf);font-size:13px;color:var(--hc)}
+.ctc-fcard li svg{width:18px;height:18px;color:var(--hc)}
+.ctc-fcard--before{--hb:#fbebe4;--hc:#d0552b}
+.ctc-fcard--after{--hb:#f7f0e2;--hc:#b07722}
+.ctc-fcard--skills{--hb:rgba(255,255,255,.06);--hc:var(--gold);background:var(--dg);border-color:var(--dg);transform:translateY(-10px);box-shadow:0 24px 44px -24px rgba(14,67,64,.7)}
+.ctc-fcard--skills h3,.ctc-fcard--skills li{color:#fff!important}
+.ctc-fcard--skills li{border-top-color:rgba(255,255,255,.14)}
+.ctc-fcard--skills .ctc-fcard__head>span{color:var(--dg)}
+/* 6 framework path */
+.ctc-path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;position:relative;text-align:center}
+.ctc-page .ctc-path{margin-top:8px}
+.ctc-path::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:2px;background:repeating-linear-gradient(90deg,rgba(202,142,45,.85) 0 10px,transparent 10px 18px)}
+.ctc-path li{position:relative}
+.ctc-path__node{position:relative;display:grid;place-items:center;width:88px;height:88px;margin:0 auto 18px;border-radius:50%;background:#0a3532;border:2px solid var(--gold);color:var(--gold);box-shadow:0 0 0 8px var(--dg)}
+.ctc-path__node svg{width:36px;height:36px}
+.ctc-path__node b{position:absolute;top:-6px;right:-6px;min-width:32px;height:32px;border-radius:16px;background:var(--gold);color:var(--dg);font-family:var(--hf);font-size:12.5px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.ctc-path h3{color:#fff!important;font-size:19px;margin-bottom:8px}
+.ctc-path p{color:#cfe0dc;font-size:14.5px;line-height:1.5;max-width:220px;margin:0 auto}
+.ctc-path__axis{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#cfe0dc}
+.ctc-path__axis i{flex:1;height:2px;background:linear-gradient(90deg,rgba(202,142,45,.2),var(--gold))}
+/* 7 two-column cards share rows */
+.ctc-sub>.ctc-card{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start}
+.ctc-sub>.ctc-card .ctc-ic{margin-bottom:14px}
+/* 9 scenarios: case-file rows + tall photo */
+.ctc-cases{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.ctc-cases__list{display:grid;gap:14px}
+.ctc-case{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--ic);border-radius:12px;padding:18px 20px}
+.ctc-case__city small{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.ctc-case__city b{display:flex;align-items:center;gap:6px;font-family:var(--hf);font-size:18px;color:var(--ic)}
+.ctc-case__city svg{width:18px;height:18px}
+.ctc-case__body h3{font-size:17px;margin-bottom:4px}
+.ctc-case__body p{font-size:14.5px;color:var(--mut);line-height:1.45}
+.ctc-case__skill{justify-self:end;text-align:center;font-size:12.5px;font-weight:600;color:var(--ic);background:var(--icbg);border-radius:10px;padding:8px 12px;line-height:1.35}
+.ctc-cases__photo{height:100%;min-height:320px;border-radius:18px}
+/* 10 why choose: arch photo + editorial numbered list */
+.ctc-edit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:44px;align-items:stretch}
+.ctc-edit__photo{height:100%;min-height:420px;border-radius:999px 999px 18px 18px}
+.ctc-edit .ctc-head{margin-bottom:22px}
+.ctc-edit__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
+.ctc-edit__list li{display:flex;gap:16px;padding:18px 0;border-top:2px solid var(--line)}
+.ctc-edit__n{flex:none;font-family:var(--hf);font-weight:800;font-size:30px;line-height:1;color:var(--gold);min-width:44px}
+.ctc-edit__list h3{font-size:17px;margin-bottom:4px}
+.ctc-edit__list p{font-size:15px;color:var(--mut);line-height:1.5}
+/* 11 audience */
+.ctc-aud2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:30px;align-items:start}
+.ctc-aud2__media .ctc-img{border-radius:18px}
+.ctc-range{position:relative;z-index:1;margin:-70px 20px 0;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 20px 40px -22px rgba(7,22,27,.5)}
+.ctc-range__top{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.ctc-range__top>span{flex:none;width:42px;height:42px;border-radius:50%;background:var(--dg);color:#fff;display:grid;place-items:center}
+.ctc-range__top>span svg{width:20px;height:20px}
+.ctc-range__top b{display:block;font-family:var(--hf);color:var(--n);font-size:17px}
+.ctc-range__top small{display:block;font-size:13px;color:var(--mut)}
+.ctc-range__bar{position:relative;height:10px;border-radius:5px;background:var(--mint)}
+.ctc-range__bar i{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--t),var(--gold))}
+.ctc-range__bar::before,.ctc-range__bar::after{content:"";position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--t);z-index:1}
+.ctc-range__bar::before{left:-4px}.ctc-range__bar::after{right:-4px;border-color:var(--gold)}
+.ctc-range__ends{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
+.ctc-range__ends b{font-family:var(--hf);font-size:24px;color:var(--n);margin-right:6px}
+.ctc-aud2__lists{display:grid;gap:22px}
+.ctc-roles h3,.ctc-goals h3{font-size:17px;margin-bottom:14px!important}
+.ctc-roles ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ctc-roles li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600;color:var(--n);font-size:15px;line-height:1.35}
+.ctc-roles li:last-child:nth-child(odd){grid-column:1/-1}
+.ctc-roles .ctc-ic{flex:none;margin:0;width:40px;height:40px;padding:9px;border-radius:10px;background:var(--icbg)}
+.ctc-goals{background:var(--dg);border-radius:14px;padding:22px 24px}
+.ctc-goals h3{color:#fff!important}
+.ctc-goals li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15.5px;color:#e3eeeb;line-height:1.4}
+.ctc-goals li svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--gold)}
+/* 13 assessment: intro + photo, then a horizontal stepper */
+.ctc-assess2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:40px}
+.ctc-assess2 .ctc-head{margin-bottom:0}
+.ctc-assess2 .ctc-img{border-radius:18px}
+.ctc-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.ctc-stepper::before{content:"";position:absolute;left:12%;right:12%;top:22px;height:2px;background:var(--gold);opacity:.5}
+.ctc-stepper li{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:16px;justify-items:center;position:relative}
+.ctc-stepper__dot{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--hf);font-weight:800;color:var(--gold);box-shadow:0 0 0 6px var(--sage)}
+.ctc-stepper__card{width:100%;background:#fff;border:1px solid var(--line);border-top:4px solid var(--ic);border-radius:12px;padding:20px}
+.ctc-stepper__card h3{font-size:17px;margin-bottom:6px}
+.ctc-stepper__card p{font-size:14.5px;color:var(--mut);line-height:1.5}
+/* 14 adapting: photo bleeds to the section's right edge */
+.ctc-bleed{overflow:hidden}
+.ctc-bleed__photo{position:absolute;top:0;bottom:0;right:0;width:40%}
+.ctc-bleed__photo .ctc-img{height:100%;border-radius:200px 0 0 0}
+.ctc-bleed__txt{width:56%}
+/* 16 formats: photo in the centre, two cards each side */
+.ctc-flank{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.ctc-flank__col{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+.ctc-flank__photo{height:100%;min-height:440px;border-radius:200px 200px 18px 18px}
+.ctc-fmt{border-top:4px solid var(--ic);display:flex;flex-direction:column;justify-content:center}
+/* 19 resources: framed photo + kit panel */
+.ctc-kit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:44px;align-items:stretch}
+.ctc-kit__photo{height:100%;min-height:380px;border-radius:18px;box-shadow:18px 18px 0 0 #e9dcc0;margin:0 18px 18px 0}
+.ctc-kit__panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ctc-kit__head{display:flex;gap:14px;align-items:center;padding:18px 24px;background:var(--dg);color:#cfe0dc}
+.ctc-kit__head>span{flex:none;width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--gold);display:grid;place-items:center}
+.ctc-kit__head>span svg{width:22px;height:22px}
+.ctc-kit__head b{display:block;font-family:var(--hf);color:#fff;font-size:17px}
+.ctc-kit__head small{font-size:13px}
+.ctc-kit__panel ul{padding:6px 24px 10px}
+.ctc-kit__panel li{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ctc-kit__panel li:first-child{border-top:0}
+.ctc-kit__panel .ctc-ic{margin:0;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--icbg)}
+.ctc-kit__panel h3{font-size:16.5px;margin-bottom:2px}
+.ctc-kit__panel p{font-size:14.5px;color:var(--mut)}
+.ctc-kit__tick{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--t);display:grid;place-items:center}
+.ctc-kit__tick svg{width:14px;height:14px}
+/* 21 evidence: wide banner + proof bar */
+.ctc-banner .ctc-img{border-radius:18px}
+.ctc-proof{position:relative;z-index:1;margin:-80px 28px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:16px;box-shadow:0 24px 48px -26px rgba(7,22,27,.5)}
+.ctc-proof>div{padding:24px 22px;border-left:1px solid var(--line)}
+.ctc-proof>div:first-child{border-left:0}
+.ctc-proof .ctc-ic{width:36px;height:36px;margin-bottom:12px}
+.ctc-proof h3{font-size:17px;margin-bottom:6px}
+.ctc-proof p{font-size:14.5px;color:var(--mut);line-height:1.5}
+/* 24 related courses: equal cards (subgrid rows) */
+.ctc-courses2>.ctc-course2{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);color:inherit!important}
+.ctc-course2__art{position:relative;display:grid;place-items:center;height:150px;background:var(--icbg);overflow:hidden}
+.ctc-course2__art::before,.ctc-course2__art::after{content:"";position:absolute;border-radius:50%;border:2px solid var(--ic);opacity:.15}
+.ctc-course2__art::before{width:220px;height:220px;right:-70px;top:-90px}
+.ctc-course2__art::after{width:140px;height:140px;left:-50px;bottom:-70px}
+.ctc-course2__art>span{position:relative;width:76px;height:76px;border-radius:22px;background:#fff;color:var(--ic);display:grid;place-items:center;box-shadow:0 12px 26px -16px var(--ic)}
+.ctc-course2__art>span svg{width:40px;height:40px}
+.ctc-course2 h3{font-size:19px;padding:20px 22px 6px;color:var(--n)}
+.ctc-course2 p{font-size:15px;color:var(--mut);padding:0 22px 18px;margin:0!important}
+.ctc-course2__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.ctc-course2__foot>span{display:flex;align-items:center;gap:8px}
+.ctc-course2__foot>span svg{width:16px;height:16px;color:var(--ic)}
+.ctc-course2__foot>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--ic);color:#fff;flex:none}
+/* 18 agenda: day timelines */
+/* 26 CTA: full-bleed photo, solid card, points strip */
+/* round-1 responsive */
+@container ctc (max-width:1000px){
+ .ctc-path{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ .ctc-path__node{width:72px;height:72px}.ctc-path__node svg{width:30px;height:30px}
+ .ctc-path::before{top:36px}
+ .ctc-case{grid-template-columns:130px minmax(0,1fr)}
+ .ctc-case__skill{grid-column:2;justify-self:start}
+ .ctc-edit__list{grid-template-columns:1fr}
+ .ctc-proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctc-proof>div:nth-child(3){border-left:0}
+ .ctc-proof>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@container ctc (max-width:900px){
+ .ctc-facts--full li,.ctc-facts--full li:first-child{padding:18px 32px}
+ .ctc-glance2,.ctc-aud2,.ctc-assess2,.ctc-kit{grid-template-columns:1fr}
+ .ctc-flow2{grid-template-columns:1fr;row-gap:18px}
+ .ctc-flow2__arrow{transform:rotate(90deg)}
+ .ctc-fcard--skills{transform:none}
+ .ctc-path{grid-template-columns:1fr;text-align:left;gap:22px}
+ .ctc-path::before{left:43px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(202,142,45,.85) 0 10px,transparent 10px 18px)}
+ .ctc-path li{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:20px;align-items:center}
+ .ctc-path__node{grid-row:span 2;margin:0;width:88px;height:88px}
+ .ctc-path h3{margin:0 0 4px!important;align-self:end}
+ .ctc-path p{margin:0;max-width:none;align-self:start}
+ .ctc-cases{grid-template-columns:1fr}
+ .ctc-cases__photo{min-height:0;aspect-ratio:16/9;height:auto;order:-1}
+ .ctc-edit{grid-template-columns:1fr}
+ .ctc-edit__photo{min-height:0;aspect-ratio:16/10;height:auto;border-radius:200px 200px 18px 18px}
+ .ctc-stepper{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+ .ctc-stepper::before{display:none}
+ .ctc-bleed__photo{position:relative;width:auto;height:auto;margin:-52px 0 32px}
+ .ctc-bleed__photo .ctc-img{aspect-ratio:16/9;height:auto;border-radius:0 0 0 120px}
+ .ctc-bleed__txt{width:100%}
+ .ctc-flank{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctc-flank__photo{grid-column:1/-1;grid-row:1;min-height:0;aspect-ratio:16/9;height:auto;border-radius:18px}
+ .ctc-kit__photo{min-height:0;aspect-ratio:16/9;height:auto}
+ .ctc-proof{margin:-50px 16px 0}
+}
+@container ctc (max-width:640px){
+ .ctc-facts--full li,.ctc-facts--full li:first-child{padding:16px 20px}
+ .ctc-glance2__facts{padding:4px 18px}
+ .ctc-case{grid-template-columns:1fr;gap:10px}
+ .ctc-case__skill{grid-column:auto}
+ .ctc-roles ul,.ctc-stepper,.ctc-flank,.ctc-flank__col,.ctc-proof{grid-template-columns:1fr}
+ .ctc-flank__col{grid-template-rows:auto}
+ .ctc-proof>div{border-left:0!important;border-top:1px solid var(--line)}
+ .ctc-proof>div:first-child{border-top:0}
+}
+/* phones: the photos are hidden (decision 6), so overlapping cards no longer overlap */
+@media (max-width:767px){
+ .ctc-range,.ctc-proof{margin-top:0}
+ .ctc-bleed__photo{display:none!important}
+ .ctc-kit__photo{margin:0}
+}
+/* ===== review round 2 (user, 2026-11-20) ===== */
+/* 1 facts strip: four equal parts */
+.ctc-facts--full li,.ctc-facts--full li:first-child{padding:22px 20px;justify-content:center}
+/* 2 real impact: equal, top-aligned cards with a shared header row */
+.ctc-flow2{grid-template-rows:auto 1fr;row-gap:0}
+.ctc-fcard{display:grid;grid-template-rows:subgrid;grid-row:span 2;transform:none!important}
+.ctc-flow2__arrow{grid-row:1/span 2}
+.ctc-flow2>:nth-child(1){grid-column:1}.ctc-flow2>:nth-child(2){grid-column:2}.ctc-flow2>:nth-child(3){grid-column:3}.ctc-flow2>:nth-child(4){grid-column:4}.ctc-flow2>:nth-child(5){grid-column:5}
+.ctc-fcard ol{display:flex;flex-direction:column}
+.ctc-fcard li{flex:1}
+/* 3 framework nodes on white */
+.ctc-path__node{background:#fff;color:var(--dg)}
+/* 4 prices emphasised */
+.ctc-prices>.ctc-price{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+.ctc-price__top{display:flex;align-items:center;gap:12px}
+.ctc-price__top .ctc-ic{margin:0;flex:none;width:46px;height:46px;padding:11px}
+.ctc-price__top h3{margin:0!important;font-size:20px}
+.ctc-price__box{margin:18px 0 16px;padding:18px 18px 16px;background:#fff;border-radius:14px;box-shadow:0 14px 30px -22px var(--ic);border:1px solid rgba(7,22,27,.06)}
+.ctc-price__box small{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;color:#fff;background:var(--ic);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.ctc-price__box b{display:block;font-family:var(--hf);font-weight:800;font-size:clamp(34px,3.2cqi,44px);line-height:1;color:var(--ic);letter-spacing:-.02em}
+.ctc-price__box span{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+/* 6 locations */
+.ctc-map text{font-size:13.5px;font-weight:700}
+/* 7 CTA: centred on teal, panoramic horizon photo */
+.ctc-page .ctc-btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.ctc-page .ctc-btn--ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+@container ctc (max-width:900px){
+ .ctc-flow2{grid-template-rows:none;row-gap:18px}
+ .ctc-fcard,.ctc-flow2__arrow{grid-row:auto}
+ .ctc-flow2>*{grid-column:auto!important}
+ .ctc-fcard{grid-template-rows:auto auto}
+ .ctc-prices>.ctc-price{grid-row:span 3}
+}
+@container ctc (max-width:640px){
+ .ctc-facts--full li,.ctc-facts--full li:first-child{justify-content:flex-start;padding:16px 20px}
+ .ctc-prices>.ctc-price{grid-row:auto;grid-template-rows:auto}
+}
+@media (max-width:767px){.ctc-cta3__horizon{display:none!important}.ctc-cta3__pts{margin-bottom:44px}}
+/* ===== review round 3 (user, 2026-11-20) ===== */
+/* framework: solid, multicolour icons on white nodes */
+.ctc-path__node{background:#fff!important;color:var(--ic)!important;border-color:var(--ic)!important}
+.ctc-path__node svg{width:38px;height:38px}
+/* agenda redo */
+.ctc-agbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sage);border-radius:14px}
+.ctc-page .ctc-agbar{margin-bottom:28px}
+.ctc-agbar li{display:flex;align-items:center;gap:14px;padding:18px 22px;border-left:1px solid rgba(7,22,27,.08)}
+.ctc-agbar li:first-child{border-left:0}
+.ctc-agbar .ctc-ic{margin:0;flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:#fff}
+.ctc-agbar b{display:block;font-family:var(--hf);font-weight:800;font-size:20px;color:var(--n);line-height:1.1}
+.ctc-agbar small{display:block;font-size:13.5px;color:var(--mut)}
+.ctc-days2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.ctc-dayx{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 20px 44px -34px rgba(7,22,27,.45)}
+.ctc-dayx__head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;background:var(--dg)}
+.ctc-dayx--2 .ctc-dayx__head{background:#1d4f6b}
+.ctc-dayx__n{display:block;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ctc-dayx__head h3{color:#fff!important;font-size:21px}
+.ctc-dayx__time{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#e3eeeb;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ctc-dayx__time svg{width:15px;height:15px}
+.ctc-page .ctc-dayx__list{padding:6px 0}
+.ctc-arow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:center;padding:14px 24px;border-top:1px solid var(--line)}
+.ctc-arow:first-child{border-top:0}
+.ctc-arow time{font-family:var(--hf);font-weight:700;font-size:15px;color:var(--n);line-height:1.2;font-variant-numeric:tabular-nums}
+.ctc-arow time span{display:block;font-family:var(--bf);font-weight:500;font-size:13px;color:var(--mut)}
+.ctc-arow b{font-weight:600;font-size:15.5px;color:var(--ink);line-height:1.35}
+.ctc-arow--mod{box-shadow:inset 3px 0 0 var(--t)}
+.ctc-dayx--2 .ctc-arow--mod{box-shadow:inset 3px 0 0 #1d4f6b}
+.ctc-arow--mod small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.ctc-arow--mod b{font-family:var(--hf);font-weight:700;color:var(--n);font-size:16px}
+.ctc-arow--break{padding:9px 24px;background:var(--sand)}
+.ctc-arow--break time{font-family:var(--bf);font-weight:500;font-size:12.5px;color:var(--mut)}
+.ctc-arow--break div{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.ctc-arow--break svg{width:16px;height:16px;color:var(--gold)}
+.ctc-venue2{display:flex;align-items:center;gap:12px;margin:22px 0 0!important;padding:14px 18px;border-radius:12px;background:var(--sage);font-size:15.5px;color:var(--n)}
+.ctc-venue2 svg{flex:none;width:22px;height:22px;color:var(--t)}
+/* locations: map on the section */
+.ctc-loc3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.ctc-loc3 .ctc-head{margin-bottom:22px}
+.ctc-modes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ctc-page .ctc-modes3{margin-bottom:22px}
+.ctc-modes3 li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.ctc-modes3 .ctc-ic,.ctc-regions3 .ctc-ic{flex:none;margin:0;width:40px;height:40px;padding:9px;border-radius:10px;background:var(--icbg)}
+.ctc-modes3 b{display:block;font-family:var(--hf);color:var(--n);font-size:15px;line-height:1.25}
+.ctc-modes3 small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.ctc-regions3{display:grid;gap:10px}
+.ctc-regions3 li{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.ctc-regions3 h3{font-size:15.5px;margin:0 0 6px!important}
+.ctc-regions3 p{display:flex;flex-wrap:wrap;gap:6px;margin:0!important}
+.ctc-regions3 p span{font-size:12.5px;font-weight:600;color:var(--ic);background:var(--icbg);border-radius:99px;padding:3px 10px}
+.ctc-loc3__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:6px}
+.ctc-loc3__chips span{padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.ctc-loc3__chips b{font-family:var(--hf);color:var(--t);font-size:15px;margin-right:2px}
+.ctc-loc3__map .ctc-map svg{filter:drop-shadow(0 18px 24px rgba(14,67,64,.14))}
+.ctc-loc3__legend{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0!important;font-size:13.5px;color:var(--mut)}
+.ctc-loc3__legend i{width:12px;height:12px;border-radius:50%;background:var(--t);box-shadow:0 0 0 4px rgba(19,86,82,.16)}
+/* CTA: polished round-1 layout */
+@container ctc (max-width:1000px){
+ .ctc-agbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctc-agbar li:nth-child(3){border-left:0}
+ .ctc-agbar li:nth-child(n+3){border-top:1px solid rgba(7,22,27,.08)}
+ .ctc-modes3{grid-template-columns:1fr}
+}
+@container ctc (max-width:900px){
+ .ctc-days2,.ctc-loc3{grid-template-columns:1fr}
+}
+@container ctc (max-width:640px){
+ .ctc-agbar{grid-template-columns:1fr}
+ .ctc-agbar li{border-left:0!important}
+ .ctc-agbar li+li{border-top:1px solid rgba(7,22,27,.08)}
+ .ctc-arow{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 16px}
+ .ctc-arow--break{padding:8px 16px}
+ .ctc-dayx__head{flex-wrap:wrap;padding:18px}
+}
+@media (max-width:767px){.ctc-cta4__bg{display:none!important}}
+/* ===== review round 4 (user, 2026-11-20) ===== */
+/* agenda: space under the summary bar; both days share their rows (subgrid) */
+.ctc-days2--sync{grid-template-rows:auto repeat(var(--n),auto);row-gap:0}
+.ctc-days2--sync>.ctc-dayx{display:grid;grid-template-rows:subgrid;grid-row:span calc(var(--n) + 1)}
+.ctc-days2--sync .ctc-dayx__list{display:grid;grid-template-rows:subgrid;grid-row:span var(--n)}
+/* depth: accent word, gold eyebrow rule, geometric ornament on sage sections */
+.ctc-page .ctc-acc{font-style:normal;color:var(--t)}
+.ctc-dark .ctc-acc{color:var(--gold)}
+.ctc-eyebrow::before{background:var(--gold);opacity:1}
+/* motion: content fades up into view (added by the page script only) */
+/* CTA after the Nigeria course page (user, 2026-11-20) */
+.ctc-cta5{position:relative;overflow:hidden;background:linear-gradient(100deg,#0a3532,#0e4340 50%,#135652);padding:96px 0}
+.ctc-cta5__bg{position:absolute;inset:0}
+.ctc-cta5__bg .ctc-img{height:100%;border-radius:0}
+.ctc-cta5__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,53,50,.95) 0,rgba(10,53,50,.88) 40%,rgba(10,53,50,.45) 75%,rgba(10,53,50,.28) 100%)}
+.ctc-cta5__inner{position:relative;max-width:640px;color:#dcebe8}
+.ctc-cta5__kick{display:flex;align-items:center;gap:16px;margin:0 0 18px!important;font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#a8dcc8;line-height:1.7}
+.ctc-cta5__kick::before{content:"";flex:none;width:56px;height:1.5px;background:var(--gold)}
+.ctc-cta5__kick span{display:block}
+.ctc-cta5__kick{flex-wrap:wrap}
+.ctc-cta5 h2{color:#fff!important;font-size:clamp(30px,3.4cqi,44px)!important;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:14px!important}
+.ctc-cta5__lead{font-size:18px;line-height:1.6;color:#dcebe8;margin-bottom:26px!important}
+.ctc-page .ctc-cta5__pts{display:grid;gap:12px;margin-top:28px}
+.ctc-cta5__pts li{display:flex;gap:12px;align-items:flex-start}
+.ctc-cta5__pts li>span{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--gold)}
+.ctc-cta5__pts li>span svg{width:19px;height:19px}
+.ctc-cta5__pts b{display:block;font-family:var(--hf);color:#fff;font-size:15.5px;line-height:1.3}
+.ctc-cta5__pts small{display:block;font-size:14px;line-height:1.5;color:#cfe0dc}
+@container ctc (max-width:900px){
+ .ctc-days2--sync{grid-template-rows:none}
+ .ctc-days2--sync>.ctc-dayx,.ctc-days2--sync .ctc-dayx__list{display:block;grid-row:auto}
+ .ctc-cta5{padding:72px 0}
+}
+@container ctc (max-width:640px){
+ .ctc-cta5{padding:52px 0}
+ .ctc-cta5__kick::before{width:36px}
+}
+@media (max-width:767px){.ctc-cta5__bg{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ctc-anim .ctc-rv{opacity:1;transform:none;transition:none}}
+/* ===== review round 5 (user, 2026-11-20): background rotation + decorations ===== */
+.ctc-section{--sec:#fff}
+.ctc-sage{--sec:#eef3ef}
+.ctc-bg-sand{background:#f8f3e9;--sec:#f8f3e9}
+.ctc-bg-mint{background:#e7f2ee;--sec:#e7f2ee}
+.ctc-bg-sky{background:#ecf2f7;--sec:#ecf2f7}
+.ctc-flow2__arrow{box-shadow:0 0 0 6px var(--sec)}
+.ctc-stepper__dot{box-shadow:0 0 0 6px var(--sec)}
+.ctc-white .ctc-faq,.ctc-white .ctc-regions3 li,.ctc-white .ctc-modes3 li{background:var(--pg)}
+.ctc-deco-star{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23135652' stroke-opacity='.13' stroke-width='1.3'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='36'/%3E%3Ccircle cx='100' cy='100' r='82'/%3E%3Cpath d='M100 18v164M18 100h164'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:380px;background-position:right -120px top -70px}
+.ctc-deco-star:nth-of-type(odd){background-position:left -130px bottom -90px}
+.ctc-deco-mtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 120' fill='none' stroke='%23135652' stroke-opacity='.16' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M0 118l60-42 34 20 52-58 44 38 40-30 60 50 30-18 48 36 40-30 46 26 66-52 V118'/%3E%3Cpath d='M0 118l40-22 30 12 44-30 36 22' stroke-opacity='.10'/%3E%3Cpath d='M300 118l38-24 26 14 40-28 34 20 42-26 40 44' stroke-opacity='.10'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:min(620px,70%) auto;background-position:right -10px bottom -2px}
+.ctc-deco-dots{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='200'%3E%3Cdefs%3E%3Cpattern id='p' width='18' height='18' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='3' cy='3' r='1.6' fill='%23135652' fill-opacity='.22'/%3E%3C/pattern%3E%3CradialGradient id='g' cx='0' cy='0' r='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='280' height='200' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='280' height='200' fill='url(%23p)' mask='url(%23m)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 0 top 0;background-size:280px 200px}
+.ctc-deco-dots:nth-of-type(odd){background-position:right 0 bottom 0}
+.ctc-deco-glow{background-image:radial-gradient(560px 380px at 100% 0%,rgba(202,142,45,.13),transparent 70%),radial-gradient(520px 360px at 0% 100%,rgba(19,86,82,.10),transparent 70%)}
+/* map: stands out from its section */
+.ctc-loc3__map .ctc-map svg{filter:drop-shadow(0 22px 28px rgba(14,67,64,.22))}
+/* ===== round 8 (user, 2026-11-20) ===== */
+/* hero facts: solid icons on tinted tiles */
+.ctc-facts--full .ctc-ic{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--icbg);color:var(--ic);margin:0;flex:none}
+/* second decoration layer (DESIGN.md → round 8) */
+.ctc-d2{overflow:clip}
+.ctc-d2::before{content:"";position:absolute;z-index:0;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain}
+.ctc-d2>.ctc-wrap{z-index:1}
+.ctc-d2-ring::before{width:300px;height:300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none'%3E%3Ccircle cx='150' cy='150' r='140' stroke='%23ca8e2d' stroke-opacity='.4' stroke-width='1.6'/%3E%3Ccircle cx='150' cy='150' r='112' stroke='%23135652' stroke-opacity='.22' stroke-width='1.4' stroke-dasharray='3 7'/%3E%3Ccircle cx='150' cy='150' r='84' stroke='%23ca8e2d' stroke-opacity='.22' stroke-width='1.2'/%3E%3Ccircle cx='150' cy='10' r='5' fill='%23ca8e2d' fill-opacity='.55'/%3E%3Ccircle cx='262' cy='150' r='4' fill='%23135652' fill-opacity='.35'/%3E%3C/svg%3E")}
+.ctc-d2-wave::before{width:420px;height:110px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 110' fill='none' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 22 C 52 2, 88 42, 140 22 S 228 2, 280 22 S 368 42, 420 22' stroke='%23135652' stroke-opacity='.18'/%3E%3Cpath d='M0 42 C 52 22, 88 62, 140 42 S 228 22, 280 42 S 368 62, 420 42' stroke='%23ca8e2d' stroke-opacity='.45'/%3E%3Cpath d='M0 62 C 52 42, 88 82, 140 62 S 228 42, 280 62 S 368 82, 420 62' stroke='%23135652' stroke-opacity='.18'/%3E%3Cpath d='M0 82 C 52 62, 88 102, 140 82 S 228 62, 280 82 S 368 102, 420 82' stroke='%23135652' stroke-opacity='.18'/%3E%3C/svg%3E")}
+.ctc-d2-plus::before{width:200px;height:150px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150' fill='none' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 20h10M20 15v10' stroke='%23135652' stroke-opacity='.25'/%3E%3Cpath d='M65 20h10M70 15v10' stroke='%23ca8e2d' stroke-opacity='.5'/%3E%3Cpath d='M115 20h10M120 15v10' stroke='%23135652' stroke-opacity='.18'/%3E%3Cpath d='M40 60h10M45 55v10' stroke='%23135652' stroke-opacity='.3'/%3E%3Cpath d='M90 60h10M95 55v10' stroke='%23135652' stroke-opacity='.18'/%3E%3Cpath d='M140 60h10M145 55v10' stroke='%23ca8e2d' stroke-opacity='.4'/%3E%3Cpath d='M15 100h10M20 95v10' stroke='%23ca8e2d' stroke-opacity='.35'/%3E%3Cpath d='M65 100h10M70 95v10' stroke='%23135652' stroke-opacity='.22'/%3E%3Cpath d='M115 100h10M120 95v10' stroke='%23135652' stroke-opacity='.3'/%3E%3Cpath d='M165 100h10M170 95v10' stroke='%23135652' stroke-opacity='.15'/%3E%3Cpath d='M40 135h10M45 130v10' stroke='%23135652' stroke-opacity='.18'/%3E%3Cpath d='M90 135h10M95 130v10' stroke='%23ca8e2d' stroke-opacity='.3'/%3E%3C/svg%3E")}
+.ctc-d2-arc::before{width:320px;height:320px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' fill='none'%3E%3Ccircle cx='320' cy='320' r='230' fill='%23135652' fill-opacity='.05'/%3E%3Ccircle cx='320' cy='320' r='270' stroke='%23ca8e2d' stroke-opacity='.45' stroke-width='1.6' stroke-dasharray='2 9' stroke-linecap='round'/%3E%3Ccircle cx='320' cy='320' r='190' stroke='%23135652' stroke-opacity='.16' stroke-width='1.4'/%3E%3C/svg%3E")}
+.ctc-d2-jaali::before{width:260px;height:180px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Cdefs%3E%3Cpattern id='j' width='40' height='40' patternUnits='userSpaceOnUse' patternTransform='translate(0 -5)'%3E%3Cpath d='M20 2l5.4 7.6 9.2-1.6-1.6 9.2L40.6 20 33 25.4l1.6 9.2-9.2-1.6L20 40.6 14.6 33l-9.2 1.6 1.6-9.2L-.6 20 7 14.6 5.4 5.4l9.2 1.6z' fill='none' stroke='%23135652' stroke-opacity='.45' stroke-width='1.25'/%3E%3Ccircle cx='20' cy='21' r='2.2' fill='%23ca8e2d' fill-opacity='.6'/%3E%3C/pattern%3E%3CradialGradient id='g' cx='0' cy='0' r='1'%3E%3Cstop offset='.25' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='260' height='180' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='260' height='180' fill='url(%23j)' mask='url(%23m)'/%3E%3C/svg%3E")}
+.ctc-d2--tr::before{top:-70px;right:-70px}
+.ctc-d2--tl::before{top:-40px;left:-40px}
+.ctc-d2--br::before{bottom:-60px;right:-60px}
+.ctc-d2--bl::before{bottom:-30px;left:-30px}
+.ctc-d2-wave.ctc-d2--tr::before{top:28px;right:0}.ctc-d2-wave.ctc-d2--br::before{bottom:28px;right:0}.ctc-d2-wave.ctc-d2--bl::before{bottom:28px;left:0}
+.ctc-d2-plus.ctc-d2--tl::before{top:36px;left:24px}.ctc-d2-plus.ctc-d2--br::before{bottom:28px;right:24px}
+.ctc-d2-jaali.ctc-d2--tl::before{top:0;left:0}
+.ctc-d2-arc.ctc-d2--br::before{bottom:0;right:0}
+@container ctc (max-width:640px){.ctc-d2::before{transform:scale(.6);opacity:.8}.ctc-d2--tr::before,.ctc-d2--br::before{transform-origin:right}.ctc-d2--tl::before,.ctc-d2--bl::before{transform-origin:left}}
+/* skills in practice: framed photo with a count chip, colour-block tiles */
+.ctc-apply__photo{position:relative;padding:0 18px 18px 0}
+.ctc-apply__photo::before{content:"";position:absolute;inset:18px 0 0 18px;border-radius:20px;background:linear-gradient(135deg,rgba(202,142,45,.55),rgba(19,86,82,.4))}
+.ctc-apply__photo::after{content:"";position:absolute;left:-24px;top:-24px;width:112px;height:112px;background:radial-gradient(circle,rgba(19,86,82,.38) 1.6px,transparent 1.9px) 0 0/14px 14px}
+.ctc-apply__photo .ctc-img{position:relative;z-index:1;border-radius:20px;box-shadow:0 26px 44px -26px rgba(7,22,27,.5)}
+.ctc-page .ctc-apply__chip{position:absolute;z-index:2;left:-20px;bottom:40px;display:flex;align-items:center;gap:10px;margin:0;padding:10px 18px 10px 10px;background:#fff;border-radius:14px;box-shadow:0 16px 32px -14px rgba(7,22,27,.4);font-size:14px;line-height:1.2;color:var(--ink)}
+.ctc-apply__chip span{width:36px;height:36px;padding:7px;border-radius:10px;background:var(--gold);color:#fff;flex:none}
+.ctc-apply__chip svg{width:100%;height:100%;display:block}
+.ctc-apply__chip b{font-family:var(--hf);font-size:22px;font-weight:800;color:var(--n)}
+.ctc-areas2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;list-style:none}
+.ctc-page .ctc-areas2{margin:8px 0 0;padding:0}
+.ctc-areas2>li{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(7,22,27,.04),0 10px 24px -18px rgba(7,22,27,.3)}
+.ctc-page .ctc-areas2>li{margin:0;padding:22px 22px 26px}
+.ctc-areas2>li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ic);transform:scaleX(.22);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ctc-areas2>li:hover::after{transform:scaleX(1)}
+.ctc-areas2__ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--ic);color:#fff;box-shadow:0 12px 20px -12px var(--ic)}
+.ctc-areas2__ic svg{width:25px;height:25px}
+.ctc-page .ctc-areas2 h3{margin:0;font-size:17px;line-height:1.3;padding-right:34px}
+.ctc-areas2__n{position:absolute;top:14px;right:18px;font-family:var(--hf);font-weight:800;font-size:34px;line-height:1;color:var(--ic);opacity:.14}
+@container ctc (max-width:900px){.ctc-areas2{grid-template-columns:repeat(2,minmax(0,1fr))}.ctc-apply__photo{max-width:620px}}
+@container ctc (max-width:560px){.ctc-areas2{grid-template-columns:1fr;gap:12px}.ctc-areas2>li{flex-direction:row;align-items:center;gap:14px}.ctc-page .ctc-areas2>li{padding:14px 16px 16px}
+ .ctc-areas2__ic{width:44px;height:44px;flex:none}.ctc-areas2__n{top:50%;transform:translateY(-50%);font-size:26px}}
+@media (prefers-reduced-motion:reduce){.ctc-areas2>li::after{transition:none}}
+/* ===== round 9 (user, 2026-11-20): Get in touch aside, light card ===== */
+/* ===== round 10 (user, 2026-11-20): Get in touch in two columns, nothing stretched ===== */
+.ctc-enq2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"head form" "why form" "contact form" "sign form";grid-template-rows:auto auto auto 1fr;column-gap:48px;row-gap:22px;align-items:start}
+.ctc-enq2>.ctc-head{grid-area:head;margin:0}
+.ctc-enq2>.ctc-formcard{grid-area:form}
+.ctc-enq2__why{grid-area:why;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px 24px;box-shadow:0 1px 2px rgba(7,22,27,.04),0 14px 30px -22px rgba(7,22,27,.35)}
+.ctc-enq2__why::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--t))}
+.ctc-page .ctc-enq2__why>p{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.ctc-page .ctc-enq2__why h3{margin:0 0 20px;font-size:19px;line-height:1.3}
+.ctc-enq2__list{display:grid;gap:18px;list-style:none}
+.ctc-page .ctc-enq2__list{margin:0;padding:0}
+.ctc-enq2__list li{position:relative;display:flex;gap:14px;align-items:flex-start}
+.ctc-page .ctc-enq2__list li{margin:0;padding:0}
+.ctc-enq2__list li:not(:last-child)::before{content:"";position:absolute;left:19px;top:46px;bottom:-14px;border-left:2px dashed #a9c4b9}
+.ctc-enq2__list li>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ic);color:#fff;box-shadow:0 8px 16px -8px var(--ic)}
+.ctc-enq2__list li>span svg{width:19px;height:19px}
+.ctc-enq2__list b{display:block;font-family:var(--hf);font-size:15.5px;color:var(--n);line-height:1.3;margin:1px 0 2px}
+.ctc-enq2__list small{display:block;font-size:14px;line-height:1.45;color:var(--mut)}
+.ctc-enq2__contact{grid-area:contact;display:grid;gap:10px}
+.ctc-enq2__contact a{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--n)!important;text-decoration:none!important;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.ctc-enq2__contact a:hover{transform:translateY(-2px);border-color:var(--ic);box-shadow:0 14px 24px -16px var(--ic)}
+.ctc-enq2__contact a>span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ic);color:#fff}
+.ctc-enq2__contact a>span svg{width:20px;height:20px}
+.ctc-enq2__contact div{flex:1;min-width:0}
+.ctc-enq2__contact small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ic)}
+.ctc-enq2__contact b{display:block;font-family:var(--hf);font-size:16px;overflow-wrap:anywhere}
+.ctc-enq2__contact a>svg{flex:none;width:18px;height:18px;color:var(--ic);transition:transform .3s}
+.ctc-enq2__contact a:hover>svg{transform:translateX(3px)}
+.ctc-page .ctc-enq2__sign{grid-area:sign;max-width:none;margin:10px 0 0 6px!important;text-align:left;transform:rotate(-4deg);transform-origin:left}
+@container ctc (max-width:900px){.ctc-enq2{grid-template-columns:1fr;grid-template-areas:"head" "form" "why" "contact";grid-template-rows:auto}.ctc-enq2__sign{display:none}}
+@container ctc (max-width:640px){.ctc-enq2__why{padding:22px 18px 20px}}
+@media (prefers-reduced-motion:reduce){.ctc-enq2__contact a,.ctc-enq2__contact a>svg{transition:none}}</style>
+<div class="ctc-page">
+<section id="ctc-hero" class="ctc-hero">
+<div class="ctc-hero__grid">
+ <div class="ctc-hero__txt">
+  <p class="ctc-eyebrow">Corporate training course</p>
+  <h1>21st Century Skills in the Workplace Training Course in Pakistan</h1>
+  <p class="ctc-hero__sub">Build a workforce ready for what comes next</p>
+  <p class="ctc-hero__desc">Practical workplace capability building in communication, collaboration, critical thinking, adaptability, digital fluency and responsible AI awareness, for stronger people, teams and organisations across Pakistan.</p>
+  <div class="ctc-btns"><a class="ctc-btn ctc-btn--gold" href="#ctc-enquire">Enquire about this course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ctc-btn ctc-btn--line" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/" target="_blank" rel="noopener">Explore corporate training courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ </div>
+ <div class="ctc-hero__photo"><figure class="ctc-img ctc-lowhide " data-img="IMG-01"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-hero.webp" alt="Pakistani professionals taking part in a corporate training workshop led by a facilitator in a modern Islamabad office" data-media="84445" width="1600" height="1600" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:60% 40%"></picture></figure></div>
+</div>
+<ul class="ctc-facts ctc-facts--full"><li class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 1.8a1.1 1.1 0 0 1 1.1 1.1V4h7.8V2.9a1.1 1.1 0 1 1 2.2 0V4h.9A3 3 0 0 1 22 7v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h.9V2.9A1.1 1.1 0 0 1 7 1.8z"/><rect x="2" y="8.6" width="20" height="1.1" fill="#fff"/><g fill="#fff"><circle cx="7" cy="13" r="1.35"/><circle cx="12" cy="13" r="1.35"/><circle cx="17" cy="13" r="1.35"/><circle cx="7" cy="17.4" r="1.35"/><circle cx="12" cy="17.4" r="1.35"/></g></svg></span><span><b>2 days</b><small>In-person or virtual</small></span></li><li class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="16.4" cy="7.4" r="3.1" opacity=".5"/><path opacity=".5" d="M11.6 13.9c1.2-.9 2.9-1.4 4.8-1.4 3.4 0 6.1 2.3 6.1 6.1V20h-6.3c-.3-2.6-1.9-4.8-4.6-6.1z"/><circle cx="8.6" cy="7.6" r="3.9"/><path d="M1.5 20.2c0-4.3 3.2-7.4 7.1-7.4s7.1 3.1 7.1 7.4v.8H1.5z"/></g></svg></span><span><b>1–25 participants</b><small>Per group</small></span></li><li class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="12.00,1.40 15.33,3.96 19.50,4.50 20.04,8.67 22.60,12.00 20.04,15.33 19.50,19.50 15.33,20.04 12.00,22.60 8.67,20.04 4.50,19.50 3.96,15.33 1.40,12.00 3.96,8.67 4.50,4.50 8.67,3.96"/><path d="M7.9 12.3l2.8 2.8 5.5-5.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Practical results</b><small>Skills applied back at work</small></span></li><li class="c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1.6a7.9 7.9 0 0 1 7.9 7.9c0 5.7-6.5 11.8-7.2 12.4a1 1 0 0 1-1.4 0c-.7-.6-7.2-6.7-7.2-12.4A7.9 7.9 0 0 1 12 1.6zm0 4.7a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg></span><span><b>Delivered across Pakistan</b><small>At your premises, a venue or online</small></span></li></ul>
+</section>
+<section id="ctc-glance" class="ctc-section ctc-sage ctc-deco-star">
+<div class="ctc-wrap">
+ <div class="ctc-glance2">
+  <div><div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Course at a glance</p><h2 class="ctc-h2">Course at a Glance</h2><p class="ctc-intro">A practical two-day course that equips employees and teams with the core skills today's workplace asks for.</p></div><p class="ctc-tagline" aria-hidden="true">Invest in People, Invest in Pakistan</p></div><p class="ctc-answer">The course helps people think clearly, communicate and collaborate across functions, adapt to change and use digital tools and AI with confidence. Participants practise each skill on real workplace situations and leave with a plan to apply it.</p></div>
+  <div class="ctc-glance2__facts"><div class="ctc-frow c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><h3>Focus</h3><p>Communication, collaboration, critical thinking, adaptability, digital fluency and AI awareness</p></div></div><div class="ctc-frow c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><div><h3>Designed for</h3><p>Employees, teams and professionals at every level, from graduates to managers</p></div></div><div class="ctc-frow c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><div><h3>Outcomes</h3><p>Better decisions, clearer teamwork and confident use of new tools at work</p></div></div></div>
+ </div>
+ <div class="ctc-band"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></span><div class="ctc-band__txt"><h3>Explore the course</h3><p>See the ten modules, the two-day timetable, or ask us about your team.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--line" href="#ctc-curriculum">See curriculum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ctc-btn ctc-btn--line" href="#ctc-agenda">See agenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ctc-btn ctc-btn--gold" href="#ctc-enquire">Request training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-why" class="ctc-section ctc-why ctc-white ctc-deco-dots ctc-d2 ctc-d2-ring ctc-d2--tr">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Why it matters in Pakistan</p><h2 class="ctc-h2">Future-ready skills for the modern <em class="ctc-acc">Pakistani</em> workplace</h2><p class="ctc-intro">Pakistan's growth depends on people who can think, connect and adapt as work changes. This course builds those skills in teams across the country's offices, factories and service centres.</p></div></div>
+<div class="ctc-grid g4"><div class="ctc-card ctc-hover c-t "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><h3>Supporting Uraan Pakistan</h3><p>Builds the people skills behind the national plan's export and E-Pakistan goals.</p></div><div class="ctc-card ctc-hover c-g "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><h3>A digital economy</h3><p>Helps teams keep pace as IT services, banking and trade move online.</p></div><div class="ctc-card ctc-hover c-b "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><h3>A young, growing workforce</h3><p>Gives new and early-career staff the habits that turn potential into performance.</p></div><div class="ctc-card ctc-hover c-p "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span><h3>Competing beyond borders</h3><p>Prepares exporters and service teams to work with clients and partners worldwide.</p></div></div>
+</div>
+</section>
+<section id="ctc-challenges" class="ctc-section ctc-bg-sand ctc-deco-glow">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Real impact</p><h2 class="ctc-h2">From workplace friction to stronger capability</h2><p class="ctc-intro">Turn common workplace challenges into real progress. Here is how this course helps.</p></div></div>
+<div class="ctc-flow2"><div class="ctc-fcard ctc-fcard--before"><div class="ctc-fcard__head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><small>Before</small><h3>Common challenges</h3></div><em>5</em></div><ol><li><b>01</b><span>Reactive decisions made under pressure</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><b>02</b><span>Miscommunication between teams and levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><b>03</b><span>Siloed departments that rarely work together</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><b>04</b><span>Resistance when processes or systems change</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li><li><b>05</b><span>Uncertainty about new technology and AI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></li></ol></div><span class="ctc-flow2__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ctc-fcard ctc-fcard--skills"><div class="ctc-fcard__head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><div><small>The bridge</small><h3>Skills you build</h3></div><em>6</em></div><ol><li><b>01</b><span>Critical thinking</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></li><li><b>02</b><span>Clear communication</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></li><li><b>03</b><span>Collaboration and influence</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></li><li><b>04</b><span>Adaptability</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></li><li><b>05</b><span>Digital fluency and AI awareness</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></li><li><b>06</b><span>Creative problem solving</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></li></ol></div><span class="ctc-flow2__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ctc-fcard ctc-fcard--after"><div class="ctc-fcard__head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><small>After</small><h3>Business outcomes</h3></div><em>5</em></div><ol><li><b>01</b><span>Structured, well-reasoned judgement</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li><li><b>02</b><span>Clearer exchange and fewer misunderstandings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li><li><b>03</b><span>Cross-functional teamwork</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li><li><b>04</b><span>Faster, calmer adoption of change</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li><li><b>05</b><span>Confident, responsible use of digital tools</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li></ol></div></div>
+</div>
+</section>
+<section id="ctc-outcomes" class="ctc-section ctc-white ctc-deco-mtn ctc-d2 ctc-d2-plus ctc-d2--tl">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Learning outcomes</p><h2 class="ctc-h2">What participants will be better able to do</h2><p class="ctc-intro">By the end of this course, participants will be better able to:</p></div></div>
+<div class="ctc-grid g3"><div class="ctc-card ctc-hover ctc-row c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span><div><h3>Think critically</h3><p>Analyse workplace challenges and weigh options before deciding.</p></div></div><div class="ctc-card ctc-hover ctc-row c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h3>Communicate with clarity</h3><p>Share ideas, listen actively and handle difficult conversations.</p></div></div><div class="ctc-card ctc-hover ctc-row c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><div><h3>Collaborate across functions</h3><p>Build trust and shared outcomes with colleagues in other teams.</p></div></div><div class="ctc-card ctc-hover ctc-row c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><h3>Solve problems creatively</h3><p>Turn challenges into practical, workable solutions.</p></div></div><div class="ctc-card ctc-hover ctc-row c-o"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></span><div><h3>Adapt to change</h3><p>Stay resilient and keep learning as work and tools change.</p></div></div><div class="ctc-card ctc-hover ctc-row c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><div><h3>Work smarter with technology</h3><p>Use digital tools and AI confidently and responsibly.</p></div></div></div>
+</div>
+</section>
+<section id="ctc-apply" class="ctc-section ctc-bg-mint ctc-deco-star">
+<div class="ctc-wrap">
+<div class="ctc-apply__top"><div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Skills in practice</p><h2 class="ctc-h2">Where these skills show up at work</h2><p class="ctc-intro">Practical skills for real workplace situations, helping people work smarter, communicate better and create greater impact every day.</p></div></div><div class="ctc-apply__photo ctc-lowhide"><figure class="ctc-img ctc-lowhide " data-img="IMG-02" style="aspect-ratio:16/9"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-apply.webp" alt="A team leader guiding a discussion with colleagues around a meeting table in a Lahore office" data-media="84438" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center"></picture></figure><p class="ctc-apply__chip"><span><svg viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="12.00,1.40 15.33,3.96 19.50,4.50 20.04,8.67 22.60,12.00 20.04,15.33 19.50,19.50 15.33,20.04 12.00,22.60 8.67,20.04 4.50,19.50 3.96,15.33 1.40,12.00 3.96,8.67 4.50,4.50 8.67,3.96"/><path d="M7.9 12.3l2.8 2.8 5.5-5.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>8</b> everyday work settings</p></div></div>
+<ul class="ctc-areas2"><li class="ctc-hover c-t"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><h3>Meetings</h3><span class="ctc-areas2__n" aria-hidden="true">01</span></li><li class="ctc-hover c-g"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><h3>Projects</h3><span class="ctc-areas2__n" aria-hidden="true">02</span></li><li class="ctc-hover c-b"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Customer interactions</h3><span class="ctc-areas2__n" aria-hidden="true">03</span></li><li class="ctc-hover c-p"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.8L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.8L20 16"/><path d="M20 21v-5h-5"/></svg></span><h3>Change initiatives</h3><span class="ctc-areas2__n" aria-hidden="true">04</span></li><li class="ctc-hover c-o"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><h3>Hybrid and digital work</h3><span class="ctc-areas2__n" aria-hidden="true">05</span></li><li class="ctc-hover c-t"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><h3>Cross-functional teams</h3><span class="ctc-areas2__n" aria-hidden="true">06</span></li><li class="ctc-hover c-g"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>Innovation work</h3><span class="ctc-areas2__n" aria-hidden="true">07</span></li><li class="ctc-hover c-b"><span class="ctc-areas2__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Everyday decisions</h3><span class="ctc-areas2__n" aria-hidden="true">08</span></li></ul>
+</div>
+</section>
+<section id="ctc-framework" class="ctc-section ctc-dark ctc-fw">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">KTI Future-Ready Skills Framework</p><h2 class="ctc-h2">Two days, one progressive learning journey</h2><p class="ctc-intro">A structured, hands-on journey that builds from awareness to action, so people leave with the skills, mindset and confidence to thrive in what comes next.</p></div><p class="ctc-tagline" aria-hidden="true">People · Skills · Progress</p></div>
+<ol class="ctc-path"><li><span class="ctc-path__node c-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.5 2.5a8 8 0 0 1 6.32 12.9l4.14 4.14a1.4 1.4 0 0 1-1.98 1.98l-4.14-4.14A8 8 0 1 1 10.5 2.5zm0 3.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6z"/></svg><b>01</b></span><h3>Diagnose</h3><p>Understand people, context and the challenges in front of you.</p></li><li><span class="ctc-path__node c-g"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.5 1.2 1.3 1.2 2.2V18h6v-1.2c0-.9.5-1.7 1.2-2.2A7 7 0 0 0 12 2z"/><rect x="9" y="19.2" width="6" height="1.6" rx=".8"/><rect x="10" y="21.6" width="4" height="1.4" rx=".7"/></g><path d="M9.6 9.8a2.6 2.6 0 0 1 2.2-2.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>02</b></span><h3>Think</h3><p>Build perspective, question assumptions and explore possibilities.</p></li><li><span class="ctc-path__node c-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9.5L5 21.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 8.5h10M7 12h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><b>03</b></span><h3>Connect</h3><p>Express ideas with clarity and build shared purpose across teams.</p></li><li><span class="ctc-path__node c-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg><b>04</b></span><h3>Adapt</h3><p>Stay agile and use technology and AI to work smarter.</p></li><li><span class="ctc-path__node c-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="#fff"/><circle cx="12" cy="12" r="4.4" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg><b>05</b></span><h3>Apply</h3><p>Take action with confidence and turn learning into impact.</p></li></ol>
+<div class="ctc-path__axis" aria-hidden="true"><span>Foundation</span><i></i><span>Result</span></div>
+</div>
+</section>
+<section id="ctc-curriculum" class="ctc-section ctc-white ctc-deco-dots ctc-d2 ctc-d2-wave ctc-d2--br">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Course modules</p><h2 class="ctc-h2">Ten capabilities for a changing workplace</h2><p class="ctc-intro">A practical two-day curriculum that builds the mindsets and skills people need to contribute, collaborate and create value in today's workplace.</p></div></div>
+<ol class="ctc-grid g5"><li class="ctc-card ctc-hover ctc-module c-t" data-module="The Future-Ready Workplace"><span class="ctc-module__n">01</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><h3>The Future-Ready Workplace</h3></li><li class="ctc-card ctc-hover ctc-module c-g" data-module="Critical Thinking and Better Decisions"><span class="ctc-module__n">02</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>Critical Thinking and Better Decisions</h3></li><li class="ctc-card ctc-hover ctc-module c-b" data-module="Communication That Creates Clarity"><span class="ctc-module__n">03</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Communication That Creates Clarity</h3></li><li class="ctc-card ctc-hover ctc-module c-p" data-module="Collaboration and Influence"><span class="ctc-module__n">04</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.4 2.4-6 5.5-6s5.5 2.6 5.5 6M1.5 18c0-2.6 1.5-4.4 3.5-4.4M22.5 18c0-2.6-1.5-4.4-3.5-4.4"/></svg></span><h3>Collaboration and Influence</h3></li><li class="ctc-card ctc-hover ctc-module c-o" data-module="Creative Problem Solving"><span class="ctc-module__n">05</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><h3>Creative Problem Solving</h3></li><li class="ctc-card ctc-hover ctc-module c-t" data-module="Adaptability and Learning Agility"><span class="ctc-module__n">06</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Adaptability and Learning Agility</h3></li><li class="ctc-card ctc-hover ctc-module c-g" data-module="Digital Fluency and Productivity Tools"><span class="ctc-module__n">07</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><h3>Digital Fluency and Productivity Tools</h3></li><li class="ctc-card ctc-hover ctc-module c-b" data-module="Responsible AI Awareness"><span class="ctc-module__n">08</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><h3>Responsible AI Awareness</h3></li><li class="ctc-card ctc-hover ctc-module c-p" data-module="Updating Your Skillset"><span class="ctc-module__n">09</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.8L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.8L20 16"/><path d="M20 21v-5h-5"/></svg></span><h3>Updating Your Skillset</h3></li><li class="ctc-card ctc-hover ctc-module c-o" data-module="Workplace Application and Action Planning"><span class="ctc-module__n">10</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Workplace Application and Action Planning</h3></li></ol>
+<div class="ctc-band"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div class="ctc-band__txt"><h3>Want to see how the two days run?</h3><p>The agenda follows these modules session by session, with fixed breaks on both days.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--gold" href="#ctc-agenda">View detailed agenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-scenarios" class="ctc-section ctc-bg-sand ctc-deco-glow">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Real workplace scenarios</p><h2 class="ctc-h2">Learn through situations that feel familiar</h2><p class="ctc-intro">Participants practise on situations drawn from everyday work in Pakistan, so the skills transfer straight back to the job.</p></div></div>
+<div class="ctc-cases">
+ <ol class="ctc-cases__list"><li class="ctc-case ctc-hover c-t"><div class="ctc-case__city"><small>Scenario 01</small><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Karachi</b></div><div class="ctc-case__body"><h3>A new system goes live</h3><p>A sales team must switch to a new customer system in the middle of a busy quarter.</p></div><span class="ctc-case__skill">Digital fluency and adaptability</span></li><li class="ctc-case ctc-hover c-g"><div class="ctc-case__city"><small>Scenario 02</small><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lahore</b></div><div class="ctc-case__body"><h3>Two teams, one deadline</h3><p>Production and sales disagree on an export delivery date and the client is waiting.</p></div><span class="ctc-case__skill">Collaboration and influence</span></li><li class="ctc-case ctc-hover c-b"><div class="ctc-case__city"><small>Scenario 03</small><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Islamabad</b></div><div class="ctc-case__body"><h3>The brief changes overnight</h3><p>A project team learns its scope has changed and has to replan without losing momentum.</p></div><span class="ctc-case__skill">Critical thinking and better decisions</span></li><li class="ctc-case ctc-hover c-p"><div class="ctc-case__city"><small>Scenario 04</small><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Faisalabad</b></div><div class="ctc-case__body"><h3>A complaint escalates</h3><p>A frustrated customer reaches a manager, who has to calm the situation and fix the cause.</p></div><span class="ctc-case__skill">Communication and problem solving</span></li></ol>
+ <figure class="ctc-img ctc-lowhide ctc-cases__photo" data-img="IMG-03"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-scenarios.webp" alt="A diverse Pakistani team working through a business problem together at a whiteboard" data-media="84448" width="1200" height="1600" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:25% 55%"></picture></figure>
+</div>
+</div>
+</section>
+<section id="ctc-choose" class="ctc-section ctc-white ctc-deco-mtn ctc-d2 ctc-d2-jaali ctc-d2--tl">
+<div class="ctc-wrap">
+<div class="ctc-edit">
+ <figure class="ctc-img ctc-lowhide ctc-edit__photo" data-img="IMG-04"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-choose.webp" alt="Minar-e-Pakistan rising above the green lawns of Greater Iqbal Park in Lahore at golden hour" data-media="84441" width="1200" height="1800" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></picture></figure>
+ <div>
+  <div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Why organisations choose us</p><h2 class="ctc-h2">Built for <em class="ctc-acc">Pakistan</em> organisations, backed by results</h2><p class="ctc-intro">A trusted training partner helping organisations build stronger people and more capable teams. We tailor every course to your people, your context and your goals, so learning is relevant and immediately applicable.</p></div></div>
+  <ol class="ctc-edit__list"><li><span class="ctc-edit__n">01</span><div><h3>Pakistan relevance</h3><p>Examples, case studies and scenarios drawn from Pakistan's workplaces and sectors.</p></div></li><li><span class="ctc-edit__n">02</span><div><h3>Practical and actionable</h3><p>Real-world tools, discussion and practice, not just theory.</p></div></li><li><span class="ctc-edit__n">03</span><div><h3>Measurable impact</h3><p>Clear objectives at the start and a personal action plan at the end.</p></div></li><li><span class="ctc-edit__n">04</span><div><h3>Trusted by leading organisations</h3><p>Organisations across sectors bring Knowles into their learning plans.</p></div></li><li><span class="ctc-edit__n">05</span><div><h3>Flexible and scalable</h3><p>1 to 25 participants, onsite, virtual or at a venue, for one team or many.</p></div></li><li><span class="ctc-edit__n">06</span><div><h3>A long-term partner</h3><p>From planning to delivery and follow-up, we make it simple for your team.</p></div></li></ol>
+ </div>
+</div>
+</div>
+</section>
+<section id="ctc-audience" class="ctc-section ctc-bg-sky ctc-deco-star">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Audience and teams</p><h2 class="ctc-h2">Is this the right course for your team?</h2><p class="ctc-intro">A practical learning experience for individuals and teams from all functions and career levels across Pakistan.</p></div><p class="ctc-tagline" aria-hidden="true">Different Roles, A Shared Future</p></div>
+<div class="ctc-aud2">
+ <div class="ctc-aud2__media"><figure class="ctc-img ctc-lowhide " data-img="IMG-05" style="aspect-ratio:4/3"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-audience.webp" alt="A Pakistani team leader with colleagues at different career stages talking in an open-plan office" data-media="84440" width="1600" height="1200" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center"></picture></figure>
+  <div class="ctc-range"><div class="ctc-range__top"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><div><b>Class size</b><small>Per group, in every format</small></div></div>
+   <div class="ctc-range__bar" aria-hidden="true"><i></i></div>
+   <div class="ctc-range__ends"><span><b>1</b>minimum</span><span><b>25</b>maximum</span></div></div>
+ </div>
+ <div class="ctc-aud2__lists">
+  <div class="ctc-roles"><h3>Ideal for</h3><ul><li class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12.5h18"/></svg></span><span>Managers and supervisors</span></li><li class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/></svg></span><span>Professionals and specialists</span></li><li class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><span>Emerging leaders</span></li><li class="c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4-3-7-8-7 0 4 3 7 8 7zM12 12c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></span><span>Graduate and early-career talent</span></li><li class="c-o"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span>Project, operational and cross-functional teams</span></li></ul></div>
+  <div class="ctc-goals"><h3>You may also consider this course if you want to:</h3><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Improve how your team communicates and shares ideas</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Work better across functions and departments</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Build critical thinking and sound judgement</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Grow confidence with digital tools and new systems</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Prepare your people for AI-enabled work</span></li></ul></div>
+ </div>
+</div>
+<div class="ctc-band"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></span><div class="ctc-band__txt"><h3>Not sure this is the right course?</h3><p>Tell us about your team and we'll recommend the right course or combination.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--gold" href="#ctc-enquire">Get help choosing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ctc-btn ctc-btn--line" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/" target="_blank" rel="noopener">Explore corporate courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-prereq" class="ctc-section ctc-white ctc-deco-dots ctc-d2 ctc-d2-plus ctc-d2--br">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Getting started</p><h2 class="ctc-h2">Open to diverse learners</h2><p class="ctc-intro">This course is accessible and practical, with no formal prerequisites. Just bring your experience, an open mind and a willingness to learn and apply new skills.</p></div></div>
+<div class="ctc-strip"><div class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><div><h3>Prerequisites</h3><p>None required.</p></div></div><div class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><div><h3>Experience level</h3><p>All levels, from early career to senior leaders.</p></div></div><div class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><div><h3>Team participation</h3><p>Minimum 1, maximum 25 participants per session.</p></div></div></div>
+</div>
+</section>
+<section id="ctc-assess" class="ctc-section ctc-sage ctc-deco-glow">
+<div class="ctc-wrap">
+<div class="ctc-assess2"><div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Assessment and learning diagnostic</p><h2 class="ctc-h2">Understand starting points. Maximise results.</h2><p class="ctc-intro">A short diagnostic before the course shows where your people are starting from, so the sessions focus on what matters most.</p></div></div><figure class="ctc-img ctc-lowhide " data-img="IMG-06" style="aspect-ratio:16/9"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-assess.webp" alt="A facilitator reviewing progress with a small team of Pakistani professionals in a training room" data-media="84439" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%"></picture></figure></div>
+<ol class="ctc-stepper"><li class="c-t"><span class="ctc-stepper__dot">1</span><div class="ctc-stepper__card ctc-hover"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><h3>Pre-course self-assessment</h3><p>Participants rate their current skills and confidence before the course.</p></div></li><li class="c-g"><span class="ctc-stepper__dot">2</span><div class="ctc-stepper__card ctc-hover"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span><h3>Identify development areas</h3><p>We highlight the strengths to build on and the gaps to close for your team.</p></div></li><li class="c-b"><span class="ctc-stepper__dot">3</span><div class="ctc-stepper__card ctc-hover"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Tailored learning experience</h3><p>Examples, activities and emphasis are adjusted to those priorities.</p></div></li><li class="c-p"><span class="ctc-stepper__dot">4</span><div class="ctc-stepper__card ctc-hover"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><h3>Measure progress</h3><p>Participants revisit their goals and leave with an action plan to track progress.</p></div></li></ol>
+</div>
+</section>
+<section id="ctc-local" class="ctc-section ctc-bleed ctc-white">
+<div class="ctc-bleed__photo"><figure class="ctc-img ctc-lowhide " data-img="IMG-07"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-local.webp" alt="Two Pakistani business professionals talking on an office terrace above Karachi's business district" data-media="84446" width="1200" height="1600" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></picture></figure></div>
+<div class="ctc-wrap"><div class="ctc-bleed__txt">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Adapting the programme for Pakistan organisations</p><h2 class="ctc-h2">Local relevance. Global best practice.</h2><p class="ctc-intro">We adapt every course to how organisations in Pakistan work: their sectors, their culture and the country's priorities.</p></div></div>
+<div class="ctc-grid g2 ctc-sub"><div class="ctc-card ctc-hover c-t "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg></span><h3>Pakistan's business context</h3><p>Examples from IT and digital services, textiles and export manufacturing, banking, energy and agriculture.</p></div><div class="ctc-card ctc-hover c-g "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l4-5 4 2"/><path d="M22 11l-4-5-6 2-3.5 3.5a1.5 1.5 0 0 0 2.1 2.1L13 11.5l5.5 5.5"/><path d="M6 6l-4 5 6.5 6.5a1.5 1.5 0 0 0 2.1-2.1"/><path d="M10.6 15.4l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1M14.1 14.7l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1"/></svg></span><h3>Cultural alignment</h3><p>Respectful, relationship-based ways of working, in teams that mix generations and backgrounds.</p></div><div class="ctc-card ctc-hover c-b "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><h3>Local case studies</h3><p>Situations set in Karachi, Lahore, Islamabad and other cities your people recognise.</p></div><div class="ctc-card ctc-hover c-p "><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><h3>Supporting national priorities</h3><p>Skills that serve Uraan Pakistan's goals for exports, E-Pakistan and a more productive workforce.</p></div></div>
+</div></div>
+</section>
+<section id="ctc-custom" class="ctc-section ctc-bg-sand ctc-deco-star">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Flexible by design</p><h2 class="ctc-h2">A course shaped around your goals</h2><p class="ctc-intro">We customise the content to fit your world: your examples, your scenarios and your priorities.</p></div></div>
+<div class="ctc-grid g3"><div class="ctc-card ctc-hover ctc-opt c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><h3>Focus areas</h3><p>Spend more time on the skills that matter most to your team.</p></div></div><div class="ctc-card ctc-hover ctc-opt c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg></span><div><h3>Industry relevance</h3><p>Examples and case studies relevant to your sector.</p></div></div><div class="ctc-card ctc-hover ctc-opt c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><div><h3>Team-specific outcomes</h3><p>Activities built around your team's real challenges and goals.</p></div></div><div class="ctc-card ctc-hover ctc-opt c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M10.5 8l3.5 2-3.5 2z"/></svg></span><div><h3>Delivery and format</h3><p>Onsite, virtual or at an arranged venue, with the duration you need.</p></div></div><div class="ctc-card ctc-hover ctc-opt c-o"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg></span><div><h3>Blended learning options</h3><p>Combine live sessions with pre-work and follow-up activities.</p></div></div><div class="ctc-card ctc-hover ctc-opt c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l4-5 4 2"/><path d="M22 11l-4-5-6 2-3.5 3.5a1.5 1.5 0 0 0 2.1 2.1L13 11.5l5.5 5.5"/><path d="M6 6l-4 5 6.5 6.5a1.5 1.5 0 0 0 2.1-2.1"/><path d="M10.6 15.4l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1M14.1 14.7l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1"/></svg></span><div><h3>Ongoing support</h3><p>Follow-up support to keep the learning going after the course.</p></div></div></div>
+<div class="ctc-band ctc-band--dark"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div class="ctc-band__txt"><h3>Let's design the right solution for you</h3><p>Need more than a few adjustments? We build fully customised programmes around your organisation.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--gold" href="https://pakistan.knowlesti.com/customized-corporate-training-in-pakistan/" target="_blank" rel="noopener">Explore customised training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-formats" class="ctc-section ctc-white ctc-deco-dots ctc-d2 ctc-d2-arc ctc-d2--br">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Training formats</p><h2 class="ctc-h2">Flexible formats for your organisation</h2><p class="ctc-intro">Flexible delivery to suit your goals, schedule and team size, always led by an experienced facilitator.</p></div></div>
+<div class="ctc-flank">
+ <div class="ctc-flank__col"><div class="ctc-card ctc-fmt ctc-hover c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg></span><h3>In-person at your premises</h3><p>We come to your workplace anywhere in Pakistan.</p></div><div class="ctc-card ctc-fmt ctc-hover c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M10.5 8l3.5 2-3.5 2z"/></svg></span><h3>Virtual training</h3><p>Live, interactive and engaging online sessions.</p></div></div>
+ <figure class="ctc-img ctc-lowhide ctc-flank__photo" data-img="IMG-08"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-formats.webp" alt="A facilitator delivering an in-house training session to a team at a client's office in Lahore" data-media="84444" width="1280" height="1600" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:40% 40%"></picture></figure>
+ <div class="ctc-flank__col"><div class="ctc-card ctc-fmt ctc-hover c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>Public scheduled sessions</h3><p>Join an open session with participants from other organisations.</p></div><div class="ctc-card ctc-fmt ctc-hover c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.4 2.4-6 5.5-6s5.5 2.6 5.5 6M1.5 18c0-2.6 1.5-4.4 3.5-4.4M22.5 18c0-2.6-1.5-4.4-3.5-4.4"/></svg></span><h3>Facilitator matching</h3><p>The right facilitator for your subject, audience, sector and objectives.</p></div></div>
+</div>
+</div>
+</section>
+<section id="ctc-learn" class="ctc-section ctc-learn ctc-bg-mint ctc-deco-mtn">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Learning experience</p><h2 class="ctc-h2">A hands-on and engaging learning experience</h2><p class="ctc-intro">An interactive, practical experience designed for real workplaces. Participants engage, practise and apply new skills through varied learning methods.</p></div></div>
+<ol class="ctc-steps"><li class="ctc-step c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Engage</h3><p>Discover new perspectives through guided discussion.</p></li><li class="ctc-step c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Practise</h3><p>Build skills through exercises, role plays and group tasks.</p></li><li class="ctc-step c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Apply</h3><p>Use the skills on real work scenarios and case examples.</p></li><li class="ctc-step c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>Reflect</h3><p>Capture insights and decide what to do differently.</p></li><li class="ctc-step c-o"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4-3-7-8-7 0 4 3 7 8 7zM12 12c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></span><h3>Sustain</h3><p>Keep growing with an action plan, resources and follow-up.</p></li></ol>
+</div>
+</section>
+<section id="ctc-agenda" class="ctc-section ctc-white ctc-deco-glow ctc-d2 ctc-d2-wave ctc-d2--bl">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Course agenda</p><h2 class="ctc-h2">A practical journey from insight to impact</h2><p class="ctc-intro">A practical, hands-on journey from new ideas to real workplace impact, with the same break times on both days.</p></div><p class="ctc-tagline" aria-hidden="true">Two Days, Real Skills</p></div>
+<ul class="ctc-agbar"><li class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><b>2</b><small>days</small></div></li><li class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg></span><div><b>10</b><small>modules</small></div></li><li class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>09:00&ndash;17:00</b><small>each day</small></div></li><li class="c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v2M11 3v2"/></svg></span><div><b>3</b><small>breaks, same times</small></div></li></ul>
+<div class="ctc-days2 ctc-days2--sync" style="--n:10"><div class="ctc-dayx ctc-dayx--1"><div class="ctc-dayx__head"><div><span class="ctc-dayx__n">Day 1</span><h3>Think and Connect</h3></div><span class="ctc-dayx__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00&ndash;17:00</span></div><ol class="ctc-dayx__list"><li class="ctc-arow" data-session="Welcome and course overview"><time>09:00<span>09:15</span></time><div><b>Welcome and course overview</b></div></li><li class="ctc-arow ctc-arow--mod" data-session="The Future-Ready Workplace" data-module="1"><time>09:15<span>10:30</span></time><div><small>Module 01</small><b>The Future-Ready Workplace</b></div></li><li class="ctc-arow ctc-arow--break" data-break="Morning break"><time>10:30<span>10:45</span></time><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v2M11 3v2"/></svg><span>Morning break</span></div></li><li class="ctc-arow ctc-arow--mod" data-session="Critical Thinking and Better Decisions" data-module="2"><time>10:45<span>12:15</span></time><div><small>Module 02</small><b>Critical Thinking and Better Decisions</b></div></li><li class="ctc-arow ctc-arow--break" data-break="Lunch break"><time>12:15<span>13:15</span></time><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M5 3v7"/><path d="M17 21V3c-2 1-3 3.5-3 6v4h3"/></svg><span>Lunch break</span></div></li><li class="ctc-arow ctc-arow--mod" data-session="Communication That Creates Clarity" data-module="3"><time>13:15<span>14:45</span></time><div><small>Module 03</small><b>Communication That Creates Clarity</b></div></li><li class="ctc-arow ctc-arow--break" data-break="Afternoon break"><time>14:45<span>15:00</span></time><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v2M11 3v2"/></svg><span>Afternoon break</span></div></li><li class="ctc-arow ctc-arow--mod" data-session="Collaboration and Influence" data-module="4"><time>15:00<span>16:00</span></time><div><small>Module 04</small><b>Collaboration and Influence</b></div></li><li class="ctc-arow ctc-arow--mod" data-session="Creative Problem Solving" data-module="5"><time>16:00<span>16:45</span></time><div><small>Module 05</small><b>Creative Problem Solving</b></div></li><li class="ctc-arow" data-session="Wrap-up and reflections"><time>16:45<span>17:00</span></time><div><b>Wrap-up and reflections</b></div></li></ol></div><div class="ctc-dayx ctc-dayx--2"><div class="ctc-dayx__head"><div><span class="ctc-dayx__n">Day 2</span><h3>Adapt and Apply</h3></div><span class="ctc-dayx__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00&ndash;17:00</span></div><ol class="ctc-dayx__list"><li class="ctc-arow" data-session="Day 1 recap"><time>09:00<span>09:15</span></time><div><b>Day 1 recap</b></div></li><li class="ctc-arow ctc-arow--mod" data-session="Adaptability and Learning Agility" data-module="6"><time>09:15<span>10:30</span></time><div><small>Module 06</small><b>Adaptability and Learning Agility</b></div></li><li class="ctc-arow ctc-arow--break" data-break="Morning break"><time>10:30<span>10:45</span></time><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v2M11 3v2"/></svg><span>Morning break</span></div></li><li class="ctc-arow ctc-arow--mod" data-session="Digital Fluency and Productivity Tools" data-module="7"><time>10:45<span>12:15</span></time><div><small>Module 07</small><b>Digital Fluency and Productivity Tools</b></div></li><li class="ctc-arow ctc-arow--break" data-break="Lunch break"><time>12:15<span>13:15</span></time><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M5 3v7"/><path d="M17 21V3c-2 1-3 3.5-3 6v4h3"/></svg><span>Lunch break</span></div></li><li class="ctc-arow ctc-arow--mod" data-session="Responsible AI Awareness" data-module="8"><time>13:15<span>14:45</span></time><div><small>Module 08</small><b>Responsible AI Awareness</b></div></li><li class="ctc-arow ctc-arow--break" data-break="Afternoon break"><time>14:45<span>15:00</span></time><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v2M11 3v2"/></svg><span>Afternoon break</span></div></li><li class="ctc-arow ctc-arow--mod" data-session="Updating Your Skillset" data-module="9"><time>15:00<span>16:00</span></time><div><small>Module 09</small><b>Updating Your Skillset</b></div></li><li class="ctc-arow ctc-arow--mod" data-session="Workplace Application and Action Planning" data-module="10"><time>16:00<span>16:45</span></time><div><small>Module 10</small><b>Workplace Application and Action Planning</b></div></li><li class="ctc-arow" data-session="Next steps and close"><time>16:45<span>17:00</span></time><div><b>Next steps and close</b></div></li></ol></div></div>
+<p class="ctc-venue2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>1–25 participants. Delivered at your premises or a venue of your choice in Pakistan.</span></p>
+</div>
+</section>
+<section id="ctc-resources" class="ctc-section ctc-bg-sand ctc-deco-star">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Continued learning</p><h2 class="ctc-h2">Practical tools for continued growth</h2><p class="ctc-intro">Practical tools and takeaways that help participants apply their new skills long after the course ends.</p></div></div>
+<div class="ctc-kit">
+ <figure class="ctc-img ctc-lowhide ctc-kit__photo" data-img="IMG-09"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-resources.webp" alt="A Pakistani participant using her course workbook to plan how she will apply new skills at work" data-media="84447" width="1280" height="1600" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center"></picture></figure>
+ <div class="ctc-kit__panel">
+  <div class="ctc-kit__head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg></span><div><b>Every participant receives</b><small>5 resources to keep after the course</small></div></div>
+  <ul><li class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></span><div><h3>Learner guide</h3><p>Key concepts, frameworks and quick reference.</p></div><span class="ctc-kit__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></li><li class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><div><h3>Course workbook</h3><p>Activities, reflections and exercises.</p></div><span class="ctc-kit__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></li><li class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><div><h3>Digital resources</h3><p>Useful links, templates and further reading.</p></div><span class="ctc-kit__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></li><li class="c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><div><h3>Course handouts</h3><p>Summaries and reference materials to keep.</p></div><span class="ctc-kit__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></li><li class="c-o"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/></svg></span><div><h3>Certificate of completion</h3><p>Recognising each participant's completion of the course.</p></div><span class="ctc-kit__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></li></ul>
+ </div>
+</div>
+<div class="ctc-band"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4-3-7-8-7 0 4 3 7 8 7zM12 12c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg></span><div class="ctc-band__txt"><h3>Put learning into action</h3><p>Every participant leaves with a personal action plan to use back at work.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--gold" href="#ctc-enquire">Plan your team's course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-pricing" class="ctc-section ctc-white ctc-deco-dots ctc-d2 ctc-d2-ring ctc-d2--br">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Formats and pricing</p><h2 class="ctc-h2">High-value training for a stronger workforce</h2><p class="ctc-intro">Flexible options to suit your goals, schedule and team size, all delivered by experienced facilitators.</p></div><p class="ctc-tagline" aria-hidden="true">Invest in People</p></div>
+<div class="ctc-prices"><div class="ctc-price ctc-hover c-t"><div class="ctc-price__top"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Lunch Talk</h3></div><div class="ctc-price__box"><small>SGD</small><b>889.97</b><span>per 1-hour session</span></div><p>A focused, high-impact session to spark new ideas and conversations.</p></div><div class="ctc-price ctc-hover c-g"><div class="ctc-price__top"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Half Day</h3></div><div class="ctc-price__box"><small>SGD</small><b>389.97</b><span>per participant</span></div><p>A deeper dive into key topics with practical exercises and discussion.</p></div><div class="ctc-price ctc-hover c-b"><div class="ctc-price__top"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12.5h18"/></svg></span><h3>Full Day</h3></div><div class="ctc-price__box"><small>SGD</small><b>589.97</b><span>per participant</span></div><p>A comprehensive learning experience with hands-on application.</p></div><div class="ctc-price ctc-hover c-p"><div class="ctc-price__top"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>2 Day</h3></div><div class="ctc-price__box"><small>SGD</small><b>789.97</b><span>per participant</span></div><p>An immersive experience for deeper skill building and team alignment.</p></div></div>
+<div class="ctc-band"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span><div class="ctc-band__txt"><h3>Group discounts available up to 40%</h3><p>Discounts for more than 2 participants · group discounts up to 40% · minimum 1, maximum 25 participants.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--gold" href="#ctc-enquire">Ask about team pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-evidence" class="ctc-section ctc-sage ctc-deco-mtn">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Corporate evidence</p><h2 class="ctc-h2">Trusted by organisations across <em class="ctc-acc">Pakistan</em></h2><p class="ctc-intro">Knowles Training Institute delivers practical corporate training for organisations in Pakistan and across the region.</p></div></div>
+<div class="ctc-banner"><figure class="ctc-img ctc-lowhide " data-img="IMG-10" style="aspect-ratio:21/8"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-evidence.webp" alt="The Karachi skyline at dusk, with the business district lit against the evening sky" data-media="84443" width="2100" height="800" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></picture></figure>
+ <div class="ctc-proof"><div class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/></svg></span><h3>Proven track record</h3><p>Experienced facilitators and a broad course portfolio delivered for organisations across sectors.</p></div><div class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Practical and relevant</h3><p>Real-world tools, examples and practice that fit how your teams work.</p></div><div class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><h3>Measurable impact</h3><p>Clear objectives, a pre-course diagnostic and action plans to show progress.</p></div><div class="c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l4-5 4 2"/><path d="M22 11l-4-5-6 2-3.5 3.5a1.5 1.5 0 0 0 2.1 2.1L13 11.5l5.5 5.5"/><path d="M6 6l-4 5 6.5 6.5a1.5 1.5 0 0 0 2.1-2.1"/><path d="M10.6 15.4l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1M14.1 14.7l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1"/></svg></span><h3>A long-term partner</h3><p>Support from the first conversation to follow-up after the course.</p></div></div>
+</div>
+</div>
+</section>
+<section id="ctc-reviews" class="ctc-section ctc-bg-sky ctc-deco-glow">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">In their own words</p><h2 class="ctc-h2">What participants tell us</h2><p class="ctc-intro">Post-course feedback published word for word on our <a href="https://pakistan.knowlesti.com/knowles-training-institute-reviews-pakistan/" target="_blank" rel="noopener">Pakistan reviews page</a>.</p></div></div>
+<div class="ctc-reviews"><figure class="ctc-card ctc-review ctc-hover c-g"><div class="ctc-review__top"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2023/05/Friesland.png" alt="FrieslandCampina Development Centre AMEA Pte Ltd logo" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18.5V13c0-5 2.6-8.2 7-9.5l.9 1.9C8.3 6.5 7 8.4 6.9 11H10v7.5zm11 0V13c0-5 2.6-8.2 7-9.5l.9 1.9c-2.6 1.1-3.9 3-4 5.6H21v7.5z"/></svg></div><blockquote>“The Trainer has been an excellent Coach who brought life to his training …”</blockquote><cite><strong>FrieslandCampina Development Centre AMEA Pte Ltd</strong><span>Critical Thinking Course</span><span>January 05, 2021</span></cite></figure><figure class="ctc-card ctc-review ctc-hover c-g"><div class="ctc-review__top"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2023/05/Mitsubishi-elevator.png" alt="Mitsubishi Elevator logo" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18.5V13c0-5 2.6-8.2 7-9.5l.9 1.9C8.3 6.5 7 8.4 6.9 11H10v7.5zm11 0V13c0-5 2.6-8.2 7-9.5l.9 1.9c-2.6 1.1-3.9 3-4 5.6H21v7.5z"/></svg></div><blockquote>“Trainer is very informative and makes the class interesting”</blockquote><cite><strong>Mitsubishi Elevator</strong><span>Business Etiquette Course</span><span>August 4, 2021</span></cite></figure><figure class="ctc-card ctc-review ctc-hover c-g"><div class="ctc-review__top"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2023/05/sota-200x104-1.png" alt="School of the Arts Singapore logo" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18.5V13c0-5 2.6-8.2 7-9.5l.9 1.9C8.3 6.5 7 8.4 6.9 11H10v7.5zm11 0V13c0-5 2.6-8.2 7-9.5l.9 1.9c-2.6 1.1-3.9 3-4 5.6H21v7.5z"/></svg></div><blockquote>“sharing of work experiences by the trainer and role play”</blockquote><cite><strong>School of the Arts Singapore</strong><span>Being an Effective Middle Manager</span><span>July 07, 2021</span></cite></figure></div>
+</div>
+</section>
+<section id="ctc-faq" class="ctc-section ctc-white ctc-deco-dots ctc-d2 ctc-d2-jaali ctc-d2--tl">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">FAQs</p><h2 class="ctc-h2">Questions HR and L&amp;D teams ask before booking</h2><p class="ctc-intro">Practical answers about the 21st Century Skills in the Workplace course: what it covers, who it suits and how to get started.</p></div><p class="ctc-tagline" aria-hidden="true">Real Questions, Practical Answers</p></div>
+<div class="ctc-faqs"><div class="ctc-faqcol"><details class="ctc-faq" name="ctc-faq"><summary><b>1.</b><span>What is the 21st Century Skills in the Workplace course about?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>It is a practical two-day course that builds the core skills today's workplace needs: critical thinking, communication, collaboration, creative problem solving, adaptability, digital fluency and responsible AI awareness.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>2.</b><span>Who is the course for?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Employees, teams and leaders across all functions and industries, from early-career professionals to managers. It suits whole teams as well as individuals who want to update their skills.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>3.</b><span>What will participants be able to do after the course?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Analyse problems before deciding, communicate with clarity, work better across functions, adapt to change, and use digital tools and AI confidently and responsibly. Each participant leaves with a personal action plan.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>4.</b><span>Where and how is the course delivered in Pakistan?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>At your office, at a venue arranged for you, or live online. We deliver across Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot and Hyderabad.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>5.</b><span>Can the content be customised for our organisation?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Yes. We adapt the examples, scenarios, focus areas and duration to your sector, your team and your goals.</p></div></details></div><div class="ctc-faqcol"><details class="ctc-faq" name="ctc-faq"><summary><b>6.</b><span>How long is the course?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Two full days, 09:00 to 17:00. We can also run it as a Lunch Talk, a half day or a full day.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>7.</b><span>How many participants can attend?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>From 1 to 25 participants per session. Larger groups can be split into several sessions.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>8.</b><span>Will participants receive a certificate?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Yes. Each participant receives a certificate of completion.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>9.</b><span>Do you offer group discounts?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Yes. Discounts apply for more than 2 participants, and group discounts go up to 40%.</p></div></details><details class="ctc-faq" name="ctc-faq"><summary><b>10.</b><span>How do we get started?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ctc-faq__a"><p>Send us your enquiry with the form on this page. We reply within 1 working day to discuss your needs.</p></div></details></div></div>
+</div>
+</section>
+<section id="ctc-courses" class="ctc-section ctc-bg-sand ctc-deco-star">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Related courses</p><h2 class="ctc-h2">Continue building future-ready capability</h2><p class="ctc-intro">Explore other popular corporate training courses in Pakistan.</p></div></div>
+<div class="ctc-grid g3 ctc-courses2"><a class="ctc-course2 ctc-hover c-t" href="https://pakistan.knowlesti.com/leadership-training-courses-in-pakistan/" target="_blank" rel="noopener"><span class="ctc-course2__art" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.4 2.4-6 5.5-6s5.5 2.6 5.5 6M1.5 18c0-2.6 1.5-4.4 3.5-4.4M22.5 18c0-2.6-1.5-4.4-3.5-4.4"/></svg></span></span><h3>Leadership Training</h3><p>Inspire people. Create lasting impact.</p><span class="ctc-course2__foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>2 days · All levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ctc-course2 ctc-hover c-g" href="https://pakistan.knowlesti.com/communication-skills-training-courses-workshops-in-pakistan/" target="_blank" rel="noopener"><span class="ctc-course2__art" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span></span><h3>Communication Skills</h3><p>Clearer messages. Stronger relationships.</p><span class="ctc-course2__foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>2 days · All levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ctc-course2 ctc-hover c-b" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-71c77aff1ee6eda6508" target="_blank" rel="noopener"><span class="ctc-course2__art" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></span></span><h3>Customer Service</h3><p>Serve better. Build loyalty.</p><span class="ctc-course2__foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>2 days · All levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ctc-course2 ctc-hover c-p" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-2e8a1b482ba5be537cb" target="_blank" rel="noopener"><span class="ctc-course2__art" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l4-5 4 2"/><path d="M22 11l-4-5-6 2-3.5 3.5a1.5 1.5 0 0 0 2.1 2.1L13 11.5l5.5 5.5"/><path d="M6 6l-4 5 6.5 6.5a1.5 1.5 0 0 0 2.1-2.1"/><path d="M10.6 15.4l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1M14.1 14.7l1.4 1.4a1.5 1.5 0 0 0 2.1-2.1"/></svg></span></span><h3>Sales Skills</h3><p>Build trust. Win business.</p><span class="ctc-course2__foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>2 days · All levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ctc-course2 ctc-hover c-o" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-00648c0cedb1c9c94d5" target="_blank" rel="noopener"><span class="ctc-course2__art" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span></span><h3>Problem Solving &amp; Decision Making</h3><p>Better questions. Brighter solutions.</p><span class="ctc-course2__foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>2 days · All levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ctc-course2 ctc-hover c-t" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-2a50de5ad2da7f3d9cf" target="_blank" rel="noopener"><span class="ctc-course2__art" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.4c2.2.6 3.5 2.6 3.5 5.6"/></svg></span></span><h3>Teamwork and Collaboration</h3><p>Work better together. Go further.</p><span class="ctc-course2__foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>2 days · All levels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="ctc-band"><span class="ctc-band__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3 15.4-3.8 1z"/></svg></span><div class="ctc-band__txt"><h3>Looking for something else?</h3><p>Browse every corporate training course we deliver in Pakistan.</p></div><div class="ctc-band__btns"><a class="ctc-btn ctc-btn--gold" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/" target="_blank" rel="noopener">Browse all courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div>
+</section>
+<section id="ctc-locations" class="ctc-section ctc-white ctc-deco-mtn ctc-d2 ctc-d2-ring ctc-d2--tl">
+<div class="ctc-wrap">
+<div class="ctc-loc3">
+ <div>
+  <div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Our locations</p><h2 class="ctc-h2">Corporate training wherever your team is based</h2><p class="ctc-intro">We deliver across Pakistan: onsite at your premises, live online, or at a venue we arrange, so it is easy to build skills wherever your people work.</p></div></div>
+  <ul class="ctc-modes3"><li class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg></span><div><b>Onsite</b><small>At your premises</small></div></li><li class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M10.5 8l3.5 2-3.5 2z"/></svg></span><div><b>Live online</b><small>Interactive virtual class</small></div></li><li class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Arranged venue</b><small>In a city of your choice</small></div></li></ul>
+  <ol class="ctc-regions3"><li class="c-t"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg></span><div><h3>Karachi &amp; Sindh</h3><p><span>Karachi</span><span>Hyderabad</span></p></div></li><li class="c-g"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div><h3>Lahore &amp; Central Punjab</h3><p><span>Lahore</span><span>Faisalabad</span><span>Sialkot</span></p></div></li><li class="c-b"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h3>Islamabad &amp; Rawalpindi</h3><p><span>Islamabad</span><span>Rawalpindi</span></p></div></li><li class="c-p"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><div><h3>South Punjab</h3><p><span>Multan</span></p></div></li><li class="c-o"><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span><div><h3>Khyber Pakhtunkhwa, Balochistan &amp; beyond</h3><p><span>Peshawar</span><span>Quetta</span><span>All other locations</span></p></div></li></ol>
+ </div>
+ <div class="ctc-loc3__map">
+  <div class="ctc-loc3__chips"><span><b>10</b> cities</span><span><b>5</b> regions</span><span><b>3</b> ways to deliver</span></div>
+  <div class="ctc-map"><svg viewBox="0 0 498 465" role="img" aria-label="Map of Pakistan showing Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Hyderabad"><path d="M401,8l-1,-1l-4,2l0,2l-3,-1l0,1l-3,2l-2,0l-2,0l-2,2l-2,1l-2,-1l-3,-3l-1,2l-4,-1l-4,1l-2,-1l-5,1l-4,-1l-3,2l-3,-1l-2,1l-6,0l-5,2l-7,1l-2,1l1,2l-3,1l-1,1l-4,2l0,1l-3,0l0,3l0,1l-5,-3l-1,3l-1,1l0,1l-1,0l-3,3l-5,4l-2,3l4,2l2,0l0,2l3,3l0,2l1,1l-1,3l3,2l0,2l1,2l-3,5l4,3l-4,4l1,2l-2,1l0,1l-4,2l-2,1l0,2l-2,2l-3,2l-1,1l1,1l-3,3l0,3l3,1l0,2l2,0l-2,4l0,2l-1,2l0,2l-6,3l-11,1l-8,-1l-6,-3l-2,1l-2,3l2,1l2,6l4,0l0,2l2,1l-1,4l4,3l1,3l-5,4l-3,0l-1,2l-4,2l-3,-1l-2,1l-4,0l-2,2l0,5l1,0l-2,1l-2,2l1,2l1,2l-2,3l-3,1l-1,3l1,4l0,6l1,7l-3,3l-3,5l-3,2l-1,-1l-2,2l-3,-1l-2,-5l-2,0l-2,-2l-4,3l4,0l-1,1l-3,-1l-5,0l0,-2l-3,-1l-3,5l-2,2l-4,0l-4,4l-4,0l2,4l4,0l0,2l-14,4l-4,-1l-2,1l-1,-1l1,-2l-1,0l-2,0l-4,1l-1,2l-2,0l-1,4l-3,4l-5,1l-4,12l1,2l2,1l-1,1l1,1l-1,6l-3,6l4,3l-3,4l-34,10l-15,-2l-10,4l-1,1l0,2l-1,0l-15,-3l-32,3l-45,-15l8,10l6,5l-1,4l3,2l-1,2l2,1l1,2l-1,1l2,1l3,6l7,8l14,5l3,2l3,4l5,-1l-1,8l2,9l1,10l-2,4l1,1l-1,2l4,1l8,-2l2,2l2,3l-3,1l0,8l-1,0l0,7l-4,0l-8,-1l-5,3l-5,0l0,1l-4,1l1,2l-2,0l1,4l-2,0l0,2l-3,0l-2,-2l-2,2l-2,0l-2,10l0,2l2,1l-2,1l1,1l-1,2l-1,1l-2,-1l-2,4l-1,15l3,1l-1,-1l2,1l0,-1l1,0l0,-1l-2,6l4,0l0,-2l1,-1l5,1l0,-3l2,-1l4,1l1,2l-2,0l3,1l-1,-1l1,-2l5,-3l13,2l4,-2l10,2l-1,-4l1,1l1,-1l4,-2l11,2l1,-1l-1,1l0,-1l-1,0l1,-1l-2,1l2,-1l0,-1l-1,1l-3,-1l3,-2l1,0l2,-1l3,2l-2,2l-2,0l1,1l-1,0l0,1l4,1l5,2l5,-1l1,2l-1,1l0,1l3,-1l-1,-1l0,-1l3,-3l13,1l2,-3l5,0l5,1l5,-2l14,-2l6,3l0,-1l-1,-1l1,-1l-4,0l1,-1l-2,-1l-7,3l3,-4l5,-2l0,1l2,1l1,0l1,1l1,0l0,3l1,1l0,1l-1,0l0,1l6,6l-2,8l0,2l1,-2l-2,3l0,1l6,-2l3,3l-1,-2l-2,-1l3,0l0,2l2,0l-1,-1l0,2l0,-1l2,2l1,0l0,-2l0,1l5,-1l1,2l1,-1l0,-1l7,2l-2,0l0,2l-2,0l2,4l-2,1l-1,-1l-1,0l3,2l-1,2l1,0l-1,0l2,1l1,2l2,0l-2,1l-1,2l0,-1l0,2l-1,1l1,0l0,2l-2,0l4,1l-1,1l-2,0l1,1l-1,1l2,-2l2,1l1,-1l1,1l2,-1l-2,-1l2,1l-1,-2l1,-1l2,0l1,-1l0,2l2,-1l-1,0l0,-2l1,0l1,1l-1,1l0,-1l0,1l0,1l2,1l0,-2l1,1l0,1l2,-1l3,-3l1,2l-1,0l0,1l-1,1l2,-2l-1,2l1,1l1,-2l1,1l0,-1l2,0l-1,-1l2,2l4,-3l-1,-4l2,0l0,-2l2,0l1,0l0,2l1,-2l0,2l5,0l2,2l2,-1l3,1l4,-1l8,0l5,4l7,0l3,-4l4,-1l-1,-1l2,0l-1,-1l1,1l0,-1l2,1l0,-2l3,0l0,-1l3,1l-1,-1l1,0l2,-1l2,0l-3,2l-1,3l0,2l2,1l4,0l2,-1l0,-2l2,-1l2,0l3,-1l0,-2l-3,-1l-1,-4l4,-3l-5,-8l-1,-7l-7,-8l0,-10l-8,1l-3,-2l-5,-7l0,-5l2,-5l0,-10l-3,-2l-5,1l-11,-6l0,-2l0,-6l3,-6l12,-13l3,-8l7,-6l4,-1l2,1l2,2l1,4l1,2l4,2l9,-5l6,-1l8,0l6,-3l1,-5l8,-9l3,-9l2,-3l16,-9l10,-18l3,-12l12,-4l4,-5l0,-2l-2,-3l2,-2l0,-1l-1,0l1,0l1,-2l2,0l1,-3l5,-4l-1,-2l2,0l0,-2l2,0l-1,-1l2,-1l0,-1l4,-2l0,-2l4,-1l0,-1l-3,-1l0,2l-1,0l-1,-1l1,-8l1,-2l2,0l-1,-2l-1,-1l1,-2l-3,-1l0,-3l-2,-1l3,-1l0,-2l1,-2l6,-3l2,-3l3,1l4,-2l1,1l1,-2l1,1l2,-2l0,-2l2,-1l0,-1l-1,-1l0,-1l-1,-1l-3,-2l-2,0l-1,-2l-2,0l-1,1l-3,-1l-5,0l-2,-4l2,-2l-1,-2l1,-4l-2,1l1,1l-1,1l-5,-1l-1,-4l-3,0l1,-3l-1,-1l-4,-2l-2,-3l-3,-1l1,-2l2,0l2,-3l0,-3l-2,-4l-2,0l-2,-2l0,-3l3,-3l4,-2l1,-3l-1,-2l-2,-1l-6,1l-1,-1l2,-5l0,-2l-2,-3l-1,1l-3,0l0,-2l4,-3l0,-2l2,-1l-1,-1l1,-2l5,-1l5,-4l2,0l6,1l3,3l9,2l7,0l0,1l4,2l10,1l8,-5l3,1l9,-5l3,1l3,0l2,-3l0,-3l4,-1l3,1l1,-3l3,-1l-2,-2l1,-2l-3,-1l0,-2l1,-1l-1,-1l0,-1l-1,-1l-3,0l-1,-4l-2,0l0,-1l1,-1l-1,-2l1,-1l-3,-3l-2,-1l-1,-1l1,-1l-1,-2l-1,-1l-1,2l-1,0l-1,1l-2,-1l0,2l-5,0l-1,-1l0,-2l-1,-4l-4,-1l-1,-3l3,-1l-1,-2l2,0l-3,-3l2,-3l-3,-5l0,-1l-2,-2l-6,-4l-3,0l0,2l-3,0l-1,-2l0,-3l-1,-1l1,-2l-5,0l-3,-2l-6,2l1,1l-1,0l-2,-4l-3,1l-1,-1z" fill="#c4e0d3" stroke="#0e4340" stroke-width="2" stroke-linejoin="round"/><path d="M173,409l9,-3l1,-4l3,-4l2,-7l3,-3l4,-6l0,-10l-6,-12l-2,-8l2,-11l-1,-9l1,-2l0,-4l5,-9l1,-5l11,-1l1,-1l3,-1l9,-8l4,-2l1,-3l1,-1l25,-2l-1,-3l2,-2l2,-4l2,-1l-2,-3l0,-2l6,-8l2,-4l-3,-1l-1,-3l-2,-2l1,-6l1,-2l3,-1l4,-6l1,-4l1,-1l0,-4l2,-3l-3,-2l4,-9l0,-4l3,-2l2,-3l0,-7l0,-12l-1,0l-3,1l-1,2l-1,-3l-2,-1l1,-5l-1,-3l1,-3l-2,-1l-1,-3l-1,0l1,-3l-1,0l-4,0l-1,2l-3,2l-5,1l-1,-2l-2,0l-7,8l-4,2l-3,-1l-6,-7l-2,1l-2,2l-3,0l-4,-3l-2,3l-3,3l-4,1l-3,3l-6,0l2,4l5,0l0,3l-9,3l-10,0l-2,-1l0,-2l-5,1l-4,3l-1,3l-3,4l-5,1l-1,3l-3,10l2,4l0,6l-3,6l3,4l0,1l-4,3l-31,9l-10,-1l-10,1l-9,4l-14,-2l-32,3l-46,-15l2,4l10,11l2,7l3,3l4,10l5,5l5,4l14,4l5,5l5,0l-1,10l2,5l0,7l0,4l-1,3l0,3l5,2l6,-2l3,2l1,2l-2,2l-1,7l-2,8l-9,-1l-5,3l-6,0l-5,3l-3,8l-1,0l-1,-2l-2,-1l-6,4l-3,11l1,2l1,0l0,2l-4,1l-2,15l0,2l3,0l2,2l-2,4l4,0l1,-2l5,-1l0,-2l3,-2l3,3l1,3l2,-1l0,-1l0,-3l4,-1l7,1l6,0l1,1l5,-2l2,1l7,1l1,-3l4,-2l5,0l2,1l7,0l9,4l4,-1l1,1l0,2l2,0l1,-1l-2,-1l1,-2l3,-1l12,1l1,-2l2,-1l6,1l0,1l3,0l6,-2l3,0l8,-2l7,2l0,-1l-4,-2l-6,1l1,-3l4,-1l8,4l0,5l4,3l0,3l-2,6z" fill="#c4e0d3" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M173,409l0,1l1,1l3,0l4,2l2,-1l4,3l0,6l3,5l2,11l3,5l5,3l5,2l2,-4l1,2l3,3l1,-4l3,1l5,-3l1,-2l2,1l9,0l0,-11l2,0l1,2l2,-2l2,2l2,-2l4,1l2,-1l7,1l2,-1l4,4l8,0l2,-1l1,-3l11,-4l2,0l0,4l1,2l6,0l3,-4l4,-1l1,-2l-3,0l0,-4l0,-2l1,-2l0,-1l-4,-8l-1,-7l-6,-8l-1,-10l-1,-1l-10,1l0,-2l-5,-6l-1,-4l3,-4l0,-5l0,-7l-3,-2l-3,1l-4,0l-9,-6l0,-8l2,-5l12,-14l4,-9l-7,-7l-2,-11l-8,-3l-4,3l-24,1l-1,1l-1,3l-4,2l-9,8l-3,1l-1,1l-11,1l-1,5l-5,9l0,4l-1,2l1,9l-2,11l2,8l6,12l0,10l-4,6l-3,3l-2,7l-3,4l-1,4l-9,3z" fill="#a9d0bf" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M424,89l4,0l2,1l5,0l4,-4l8,0l1,-2l4,-1l1,-2l7,-1l1,-2l5,-4l8,-1l2,-2l3,-1l3,-3l5,-3l2,-4l-1,-1l-5,1l-5,1l-2,-2l-4,-1l-2,-3l-3,0l-10,-6l0,-3l-2,-1l-4,3l-5,-1l-3,-4l-5,-1l0,-2l2,-4l-1,-3l1,-3l-5,-8l-4,-4l-3,0l-4,1l-2,-6l-5,-1l-3,-2l-4,0l-3,2l-4,-2l-3,0l-13,3l-1,2l-3,1l-4,-2l-4,0l-2,1l0,1l4,2l1,2l-1,1l-8,0l-2,-1l-4,0l-7,1l-1,3l-2,3l-3,2l-2,3l-7,4l-1,1l0,10l0,1l4,2l3,-2l5,1l4,0l0,3l3,4l6,2l6,1l3,2l-1,4l0,3l1,1l4,1l9,5l9,-2l2,2l1,5l3,1l4,3l11,1l7,4z" fill="#b6d8c9" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M384,73l-1,1l0,5l-3,3l-6,2l-3,3l0,4l-6,0l-1,7l2,6l1,7l1,2l0,8l1,3l-1,5l2,8l-1,2l6,3l2,-1l3,3l11,5l-1,-7l-5,-1l-5,-6l1,-2l4,-2l1,-3l-1,-4l-5,-3l1,-4l2,-2l4,-1l2,-4l-1,-1l-9,0l-1,-2l3,-4l-1,-3l-4,-1l-1,-1l1,-4l4,-6l5,-1l5,-3l20,5l14,0l-7,-4l-11,-1l-4,-3l-3,-1l-1,-5l-2,-2l-6,2l-3,0l-3,-2z" fill="#a3ccbb" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M274,206l5,-2l1,-3l2,-2l5,1l2,1l3,-5l0,-8l4,-6l2,-9l2,-2l1,-4l3,-3l0,-4l-2,-1l0,-2l-2,0l-1,-3l0,-7l3,-3l7,-1l-1,-2l0,-5l4,0l2,4l2,0l1,-2l-2,-4l1,-3l4,-2l3,-2l0,-4l2,-4l2,-1l4,-1l0,-4l6,-4l2,0l3,2l0,2l2,-1l1,-1l2,1l2,6l8,-3l1,-2l2,0l3,-4l3,-2l0,-3l-2,-6l1,-7l6,0l0,-4l3,-3l6,-2l3,-3l1,-6l-4,-2l-2,-1l-4,-1l-1,-1l0,-3l1,-4l-3,-2l-6,-1l-6,-2l-3,-4l0,-3l-4,0l-5,-1l-3,2l-4,-3l0,-10l8,-5l2,-3l3,-2l2,-3l1,-2l7,-2l4,0l2,1l7,0l2,-1l-1,-2l-4,-2l0,-1l-31,1l-11,3l-2,3l-10,7l-5,-1l-1,4l-9,6l-3,4l8,6l2,5l-1,3l2,1l1,2l1,3l-3,4l2,3l-4,8l-4,2l-3,4l-3,3l-1,5l-3,0l1,4l4,3l-1,7l-2,3l-6,3l-13,0l-11,-4l-3,2l0,3l1,4l2,1l4,1l1,3l0,4l3,3l1,3l-2,2l-8,6l-4,0l-5,-1l-3,1l-2,3l1,2l4,0l0,5l-3,0l-1,2l0,5l-7,5l0,11l2,5l2,3l5,-1l3,-2l1,-2l3,0l2,0l-1,3l1,0l1,3l2,1l-1,3l1,3l-1,5l2,1l1,3l1,-2l3,-1l1,0l0,12z" fill="#9cc8b6" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M250,293l2,-1l3,-1l6,3l2,11l7,7l5,-5l5,-1l4,3l0,3l3,4l5,1l9,-5l13,-1l5,-3l2,-7l7,-8l2,-8l3,-4l16,-8l9,-17l4,-13l11,-4l5,-4l0,-5l-2,-2l1,-2l5,-4l1,-2l5,-1l1,-3l8,-10l4,-1l-1,-2l-4,1l-1,-2l1,-2l0,-4l2,-3l-1,-6l-2,-3l1,-3l4,-4l3,-1l4,-4l2,1l7,-1l4,-5l1,-2l-6,-4l-2,0l-1,-3l-3,2l-3,-1l-5,0l-2,-4l1,-1l-1,-3l1,-3l-4,2l-3,-1l-2,0l-11,-5l-3,-3l-2,1l-5,-2l-1,-2l1,-2l-2,-7l1,-5l-1,-3l0,-8l-1,-2l-1,-4l-3,2l-3,4l-2,0l-1,2l4,4l-2,1l0,3l-3,3l-2,-1l1,-2l-2,-2l-5,2l-1,-1l0,-3l2,-1l-1,-1l-1,-5l-2,-1l-1,1l-2,1l0,-2l-2,-2l-3,0l-5,3l-1,1l0,4l-4,1l-2,1l-2,4l-1,4l-2,2l-4,2l-1,3l2,4l-1,2l-2,0l-2,-4l-4,0l0,5l1,2l-7,1l-3,3l0,7l1,3l2,0l0,2l2,1l0,4l-3,3l-1,4l-2,2l-2,9l-4,6l0,8l-2,1l0,4l-8,-2l-2,2l-1,3l-4,1l-1,3l0,5l-2,3l-3,2l0,4l-4,9l3,2l0,1l-2,2l0,4l-1,1l-1,4l-4,6l-3,1l-1,2l-1,7l2,1l1,3l2,0l1,1l-2,6l-6,6l0,2l2,3l-2,1l-2,4l-2,2l1,3z" fill="#8fc1ad" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M349,118l-2,1l0,3l1,1l5,-2l2,2l-1,2l2,1l2,-2l1,-4l2,0l-1,-2l-3,-3l-8,3z" fill="#5f9f89" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><g class="ctc-pin" data-city="Karachi"><circle cx="182.6" cy="410.7" r="12" fill="#0e4340" opacity=".2"/><circle cx="182.6" cy="410.7" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="171.6" y="419.2" text-anchor="end">Karachi</text></g><g class="ctc-pin" data-city="Lahore"><circle cx="389.9" cy="189.2" r="12" fill="#0e4340" opacity=".2"/><circle cx="389.9" cy="189.2" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="400.9" y="197.7" text-anchor="start">Lahore</text></g><g class="ctc-pin" data-city="Islamabad"><circle cx="354.4" cy="119.0" r="12" fill="#0e4340" opacity=".2"/><circle cx="354.4" cy="119.0" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="365.4" y="116.5" text-anchor="start">Islamabad</text></g><g class="ctc-pin" data-city="Rawalpindi"><circle cx="354.1" cy="122.4" r="12" fill="#0e4340" opacity=".2"/><circle cx="354.1" cy="122.4" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="365.1" y="137.9" text-anchor="start">Rawalpindi</text></g><g class="ctc-pin" data-city="Faisalabad"><circle cx="354.8" cy="194.1" r="12" fill="#0e4340" opacity=".2"/><circle cx="354.8" cy="194.1" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="343.8" y="198.6" text-anchor="end">Faisalabad</text></g><g class="ctc-pin" data-city="Multan"><circle cx="309.1" cy="234.4" r="12" fill="#0e4340" opacity=".2"/><circle cx="309.1" cy="234.4" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="320.1" y="238.9" text-anchor="start">Multan</text></g><g class="ctc-pin" data-city="Peshawar"><circle cx="312.2" cy="108.5" r="12" fill="#0e4340" opacity=".2"/><circle cx="312.2" cy="108.5" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="301.2" y="113.0" text-anchor="end">Peshawar</text></g><g class="ctc-pin" data-city="Quetta"><circle cx="182.0" cy="234.6" r="12" fill="#0e4340" opacity=".2"/><circle cx="182.0" cy="234.6" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="193.0" y="239.1" text-anchor="start">Quetta</text></g><g class="ctc-pin" data-city="Sialkot"><circle cx="396.4" cy="158.6" r="12" fill="#0e4340" opacity=".2"/><circle cx="396.4" cy="158.6" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="407.4" y="163.1" text-anchor="start">Sialkot</text></g><g class="ctc-pin" data-city="Hyderabad"><circle cx="220.7" cy="392.5" r="12" fill="#0e4340" opacity=".2"/><circle cx="220.7" cy="392.5" r="5.6" fill="#0e4340" stroke="#fff" stroke-width="2.2"/><text x="231.7" y="397.0" text-anchor="start">Hyderabad</text></g></svg></div>
+  <p class="ctc-loc3__legend"><i></i>Training city · onsite, live online or at an arranged venue</p>
+ </div>
+</div>
+</div>
+</section>
+<section id="ctc-cta" class="ctc-cta5">
+<div class="ctc-cta5__bg"><figure class="ctc-img ctc-lowhide " data-img="IMG-11"><picture><source media="(max-width:767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2026/11/course-pakistan-cta.webp" alt="The Badshahi Mosque in Lahore at golden hour" data-media="84442" width="2400" height="1200" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:85% 40%"></picture></figure></div>
+<div class="ctc-wrap">
+ <div class="ctc-cta5__inner">
+  <p class="ctc-cta5__kick"><span>Invest in Pakistan</span></p>
+  <h2>Build a more future-ready team in Pakistan</h2>
+  <p class="ctc-cta5__lead">Partner with us to equip your people with the practical skills, mindset and confidence to thrive in what comes next.</p>
+  <div class="ctc-btns"><a class="ctc-btn ctc-btn--gold" href="#ctc-enquire">Enquire about this course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ctc-btn ctc-btn--ghost" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/" target="_blank" rel="noopener">View all courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <ul class="ctc-cta5__pts"><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.4 2.4-6 5.5-6s5.5 2.6 5.5 6M1.5 18c0-2.6 1.5-4.4 3.5-4.4M22.5 18c0-2.6-1.5-4.4-3.5-4.4"/></svg></span><div><b>Develop your people</b><small>Give your people the thinking, communication and digital skills modern work demands.</small></div></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><div><b>Drive better results</b><small>Turn new skills into measurable improvements in how work gets done.</small></div></li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div><b>A stronger Pakistan</b><small>Capable people and teams that help the country compete and grow.</small></div></li></ul>
+ </div>
+</div>
+</section>
+<section id="ctc-process" class="ctc-section ctc-white ctc-deco-glow ctc-d2 ctc-d2-wave ctc-d2--tr">
+<div class="ctc-wrap">
+<div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">How it works</p><h2 class="ctc-h2">A simple process, from conversation to impact</h2><p class="ctc-intro">From your first message to lasting results, every step is planned with you.</p></div><p class="ctc-tagline" aria-hidden="true">From Need to Real Impact</p></div>
+<ol class="ctc-proc"><li class="ctc-card ctc-hover c-t"><span class="ctc-proc__n">01</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Get in touch</h3><p>Share your goals, team size and key challenges.</p></li><li class="ctc-card ctc-hover c-g"><span class="ctc-proc__n">02</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h4"/></svg></span><h3>Discuss and plan</h3><p>We design a tailored approach, format and agenda.</p></li><li class="ctc-card ctc-hover c-b"><span class="ctc-proc__n">03</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3>Confirm and prepare</h3><p>Review and finalise the content, logistics and timelines.</p></li><li class="ctc-card ctc-hover c-p"><span class="ctc-proc__n">04</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.4 2.4-6 5.5-6s5.5 2.6 5.5 6M1.5 18c0-2.6 1.5-4.4 3.5-4.4M22.5 18c0-2.6-1.5-4.4-3.5-4.4"/></svg></span><h3>Deliver the training</h3><p>Engaging, practical sessions for real workplace impact.</p></li><li class="ctc-card ctc-hover c-o"><span class="ctc-proc__n">05</span><span class="ctc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="15.5" y="4" width="3" height="14"/></svg></span><h3>Follow up for lasting impact</h3><p>Support, resources and follow-up to sustain progress.</p></li></ol>
+</div>
+</section>
+<section id="ctc-enquire" class="ctc-section ctc-sage ctc-deco-star">
+<div class="ctc-wrap">
+<div class="ctc-enq2">
+ <div class="ctc-head"><div class="ctc-head__main"><p class="ctc-eyebrow">Get in touch</p><h2 class="ctc-h2">Let's discuss your training needs</h2><p class="ctc-intro">Share a few details and our training team will get back to you with a tailored recommendation. It's quick, and there's no obligation.</p></div></div>
+ <div class="ctc-enq2__why">
+  <p>Why work with us</p><h3>A trusted training partner for Pakistan's organisations</h3>
+  <ol class="ctc-enq2__list"><li class="c-t"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Fast response</b><small>We reply within 1 working day.</small></div></li><li class="c-g"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><div><b>No obligation</b><small>Get expert advice and a tailored recommendation, with no commitment.</small></div></li><li class="c-b"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.4 2.4-6 5.5-6s5.5 2.6 5.5 6M1.5 18c0-2.6 1.5-4.4 3.5-4.4M22.5 18c0-2.6-1.5-4.4-3.5-4.4"/></svg></span><div><b>Tailored recommendation</b><small>We suggest the best approach for your team's goals and context.</small></div></li></ol>
+ </div>
+ <div class="ctc-enq2__contact">
+  <a class="c-t" href="mailto:contact@knowlesti.sg"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email us</small><b>contact@knowlesti.sg</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="c-g" href="tel:+6567146663"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg></span><div><small>Call us</small><b>+65 6714 6663</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div>
+ <p class="ctc-tagline ctc-enq2__sign" aria-hidden="true">Let's Build Stronger Teams Together</p>
+ <div class="ctc-formcard">
+  <div class="ctc-formhead"><p class="ctc-formlabel">Enquiry form</p><h3>Tell us your training requirements.</h3><p>We reply within one working day.</p></div>
+  <div class="ctc-form">[forminator_form id="84425"]</div>
+  <p class="ctc-privacy">We use your details only to respond to this enquiry. See our <a href="https://pakistan.knowlesti.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+ </div>
+</div>
+</div>
+</section>
+<footer id="ctc-footer" class="ctc-footer"><div class="ctc-wrap"><div class="ctc-fgrid">
+<div class="ctc-fcol"><a class="ctc-flogo" href="https://pakistan.knowlesti.com/" target="_blank" rel="noopener" aria-label="Knowles Training Institute Pakistan home"><img src="https://pakistan.knowlesti.com/wp-content/uploads/2021/02/Knowles-Training-Institute-Pakistan-logo.png" alt="" width="54" height="54" loading="lazy" decoding="async"><span><b>KNOWLES</b><span>Training Institute Pakistan</span></span></a>
+<p>Empowering organisations in Pakistan with world-class corporate training solutions that build skills, drive performance and support business growth.</p>
+<h3 class="ctc-follow">Follow Us</h3><div class="ctc-social"><a href="https://www.linkedin.com/company/knowles-training-institute/" target="_blank" rel="noopener" aria-label="Knowles Training Institute on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a><a href="https://www.facebook.com/KnowlesTrainingInstitute" target="_blank" rel="noopener" aria-label="Knowles Training Institute on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V21h3.7v-8.9h2.8l.4-3.6H14z"/></svg></a></div></div>
+<div class="ctc-fcol"><h3>Quick Links</h3><ul><li><a href="https://pakistan.knowlesti.com/" target="_blank" rel="noopener">Home</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/" target="_blank" rel="noopener">Corporate Training Courses</a></li><li><a href="https://pakistan.knowlesti.com/lunch-talks-in-pakistan/" target="_blank" rel="noopener">Lunch Talks</a></li><li><a href="https://pakistan.knowlesti.com/customized-corporate-training-in-pakistan/" target="_blank" rel="noopener">Customised Training</a></li><li><a href="https://pakistan.knowlesti.com/about-us/" target="_blank" rel="noopener">About Us</a></li><li><a href="https://pakistan.knowlesti.com/contact-us/" target="_blank" rel="noopener">Contact Us</a></li></ul></div>
+<div class="ctc-fcol"><h3>Course Categories</h3><ul><li><a href="https://pakistan.knowlesti.com/leadership-training-courses-in-pakistan/" target="_blank" rel="noopener">Leadership Training</a></li><li><a href="https://pakistan.knowlesti.com/communication-skills-training-courses-workshops-in-pakistan/" target="_blank" rel="noopener">Communication Skills</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-71c77aff1ee6eda6508" target="_blank" rel="noopener">Customer Service</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-2e8a1b482ba5be537cb" target="_blank" rel="noopener">Sales Skills</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-00648c0cedb1c9c94d5" target="_blank" rel="noopener">Problem Solving</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-2a50de5ad2da7f3d9cf" target="_blank" rel="noopener">Teamwork and Collaboration</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-f932085f08a537d2624" target="_blank" rel="noopener">Personal Development</a></li><li><a href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/#tab-973aa04b98330fb13e3" target="_blank" rel="noopener">Conflict Resolution</a></li></ul><a class="ctc-more" href="https://pakistan.knowlesti.com/corporate-training-courses-in-pakistan/" target="_blank" rel="noopener">View All Categories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="ctc-fcol ctc-fcontact"><h3>Contact Us</h3><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><a href="https://pakistan.knowlesti.com/" target="_blank" rel="noopener">pakistan.knowlesti.com</a></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Training delivered across Pakistan, onsite or online</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply in less than 1 working day</span></li></ul>
+<a class="ctc-more" href="https://pakistan.knowlesti.com/contact-us/" target="_blank" rel="noopener">Send an Enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div class="ctc-fbar">© 2026&ndash;2027 Knowles Training Institute Pakistan. All rights reserved.</div>
+</div></footer>
+</div>
+<script>
+(function(){var root=document.querySelector('.ctc-page');if(!root)return;
+root.addEventListener('click',function(e){var a=e.target.closest('a[href^="#ctc-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(history.replaceState)history.replaceState(null,'',a.getAttribute('href'));});
+var faqs=root.querySelectorAll('details.ctc-faq');faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d&&o.open)o.open=false;});});});
+if('IntersectionObserver' in window&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+root.classList.add('ctc-anim');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+root.querySelectorAll('.ctc-head,.ctc-card,.ctc-areas2>li,.ctc-apply__photo,.ctc-fcard,.ctc-price,.ctc-course2,.ctc-case,.ctc-path>li,.ctc-stepper>li,.ctc-steps>li,.ctc-edit__list>li,.ctc-dayx,.ctc-agbar,.ctc-faq,.ctc-regions3>li,.ctc-modes3>li,.ctc-img,.ctc-band,.ctc-kit__panel,.ctc-proof,.ctc-map,.ctc-cta5__inner,.ctc-flow2__arrow').forEach(function(el){
+ if(el.closest('#ctc-hero')||el.closest('.ctc-cta5__bg'))return;
+ var i=Array.prototype.indexOf.call(el.parentElement.children,el);el.style.setProperty('--rd',Math.min(i,6)*70+'ms');el.classList.add('ctc-rv');
+ el.addEventListener('transitionend',function h(ev){if(ev.target!==el||ev.propertyName!=='opacity')return;el.classList.remove('ctc-rv','is-in');el.style.removeProperty('--rd');el.removeEventListener('transitionend',h);});
+ io.observe(el);});
+}
+})();
+</script>

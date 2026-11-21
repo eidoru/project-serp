@@ -1,0 +1,65 @@
+# Global Footer (all Lunch Talks)
+
+Source: the user's reference image, 2026-11-18 → `rules/reference/global-footer-qatar.png`.
+This footer is used on **every Lunch Talk page, on every domain**. Only the **localised** items
+change per domain (marked 🌐 below; the values go in `countries/<Domain>/DOMAIN.md`).
+
+## Layout
+- White background. **4 columns** separated by thin light-grey vertical dividers. Generous padding.
+- Column headings: dark navy, bold sans-serif, around 18px. Link and body text: grey, regular, around 15px,
+  with comfortable line spacing.
+- Accent colour (icons, social buttons, "→" links): the domain's brand colour (Qatar: maroon).
+- Mobile: columns stack (1 column at phone width, 2×2 at tablet), and the dividers become horizontal.
+
+## Column 1 — Brand
+- Logo: Knowles globe mark + **KNOWLES** (navy, bold) + **TRAINING INSTITUTE 🌐QATAR**
+  (small caps, letter-spaced, accent colour).
+- Text: "Empowering organisations in 🌐Qatar with world-class corporate training solutions that
+  build skills, drive performance and support business growth."
+- **Follow Us** (heading) + 2 social buttons: **LinkedIn**, **Facebook**, as white glyphs on
+  accent-colour rounded squares. 🌐 Each domain's social URLs.
+
+## Column 2 — Quick Links
+Home · Corporate Training Courses · Lunch Talks · Customized Training · About Us · Contact Us
+(🌐 all link to pages on the current domain)
+
+## Column 3 — Course Categories
+Leadership Training · Communication Skills · Customer Service · Soft Skills · Problem Solving ·
+Teamwork and Collaboration · Personal Development · Conflict Resolution
++ **View All Categories →** (bold, accent colour). 🌐 Category URLs are on the current domain.
+
+## Column 4 — Contact Us (each line has an accent-colour icon on the left)
+- ✉ `contact@knowlesti.sg` (same on every domain, `mailto:` link)
+- 🌐 globe icon → **domain link**: `qatar.knowlesti.com` on Qatar, and each domain's own host elsewhere
+- 📍 "Training delivered across 🌐Qatar, onsite or online"
+- 🕒 "We reply in less than 1 working day"
+- **Send an Enquiry →** (bold, accent colour)
+
+## Localisation checklist per domain
+Country name (3 places: logo line, description, "delivered across") · domain link text + URL ·
+all Quick Link / Category / "View All" URLs · LinkedIn + Facebook URLs · "Send an Enquiry" target ·
+accent colour.
+
+## Behaviour
+- Links to other pages open in a new tab (design rule D5). "Send an Enquiry" opens in the same tab if it
+  jumps to the form on the same page.
+- Icons are inline SVG. No images except the logo (use the site's existing logo file if one is in the
+  Media Library. Otherwise it's a placeholder until the user provides one).
+
+## Placement (user, 2026-11-18)
+- **Build it inside each Lunch Talk page's HTML**, as the last block after the enquiry form section.
+  Don't touch the site-wide Avada footer.
+- **Hide the theme footer on every Lunch Talk page** (user, 2026-11-18: "I only want the new footer to be seen").
+  This is a standing instruction, so don't ask again. Do it two ways:
+  1. Avada page options → Footer: **Display Widgets Areas = No**, **Display Copyright Area = No**. These are saved
+     when the user clicks Update.
+  2. One CSS line in the page block, so the preview matches too:
+     `body:has(.lt-page) .fusion-footer{display:none!important}`.
+  The theme's copyright bar (legal links) goes with it. The in-page footer is the only footer on the page.
+
+- Note: on Seychelles the footer is a site-wide footer widget (not in the page), titled "Popular
+  Courses" with a copyright bar. **For our builds, follow this file** (in-page, "Course Categories").
+
+## "Send an Enquiry →" target
+- Goes to the domain's **Contact page** (`https://<domain>/contact/`), as on the Seychelles reference
+  page (inferred from Seychelles, 2026-11-18). Like other page links, it opens in a new tab (D5).

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# WordPress Application Password (Stage 3 fallback, Phase D7) — never commit
+shared/secrets/
+*.secret
+.env
+
+# Editor and system junk
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

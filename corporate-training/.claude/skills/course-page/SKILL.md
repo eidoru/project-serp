@@ -1,0 +1,14 @@
+---
+name: course-page
+description: Build, continue, tweak or audit a Knowles Training Institute corporate training course page ("<Course> Training Course in <Country>", e.g. 21st Century Skills in the Workplace) on any country's WordPress site, from template images to the rebuilt existing course page with ChatGPT image prompts. Covers new-domain setup (Step 0), intake with section map and course.json, building on the existing course page (Preview Changes only), review tweaks, the domain's image prompts, final images + SEO, the live sweep after the user clicks Update, and read-only audits. Use when the user types /course-page, asks for a course page or CTC (e.g. "course page for Leadership in Malaysia"), wants to set up a new country for course pages, continue, check on or audit a course job, or sends a batch of tweaks or images for one.
+argument-hint: <Country> <course-slug> [step 0–7 | tweaks | status | audit]
+---
+
+# /course-page
+
+Arguments: `$ARGUMENTS` (country, course slug, optional step).
+
+Read **`COURSE-PAGE.md`** in the project root and follow it, using these arguments. It is the agent-neutral job
+guide that every agent shares, so all instructions live there. Don't copy them into this file.
+
+Claude-specific: "the browser" is the built-in browser pane (see `CLAUDE.md`).

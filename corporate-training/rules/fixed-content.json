@@ -1,0 +1,383 @@
+{
+  "_about": "The checklist's FIXED text: the same on every course page of every domain, only [Country] changes. Every domain's build-course.py reads this file (never copies it), so a change here reaches every course page on its next rebuild. Written in UK spelling (the checklist's); a US-spelling domain's builder converts with its own word map. Placeholders: [Country], [Course]. [Cities] (faq_fixed, where and how) = the domain's map cities, filled by the builder.",
+  "_status": "Wording written 2026-11-20 on the first course page (Pakistan, 21st Century Skills), mostly from its templates; becomes final when the user approves that page's section map. build-course.py must refuse to build while a TBD is left in a section it uses.",
+  "hero": {
+    "label": "Corporate training course",
+    "buttons": {
+      "enquire": "Enquire about this course",
+      "hub": "Explore corporate training courses"
+    },
+    "facts": [
+      {
+        "title": "2 days",
+        "line": "In-person or virtual"
+      },
+      {
+        "title": "1–25 participants",
+        "line": "Per group"
+      },
+      {
+        "title": "Practical results",
+        "line": "Skills applied back at work"
+      },
+      {
+        "title": "Delivered across [Country]",
+        "line": "At your premises, a venue or online"
+      }
+    ]
+  },
+  "glance": {
+    "label": "Course at a glance",
+    "heading": "Course at a Glance",
+    "fact_names": [
+      "Focus",
+      "Designed for",
+      "Outcomes"
+    ]
+  },
+  "curriculum_band": {
+    "heading": "Want to see how the two days run?",
+    "line": "The agenda follows these modules session by session, with fixed breaks on both days.",
+    "button": "View detailed agenda"
+  },
+  "choose": {
+    "heading": "Built for [Country] organisations, backed by results",
+    "intro": [
+      "A trusted training partner helping organisations build stronger people and more capable teams. We tailor every course to your people, your context and your goals, so learning is relevant and immediately applicable."
+    ],
+    "reasons": [
+      {
+        "title": "[Country] relevance",
+        "line": "Examples, case studies and scenarios drawn from [Country]'s workplaces and sectors."
+      },
+      {
+        "title": "Practical and actionable",
+        "line": "Real-world tools, discussion and practice, not just theory."
+      },
+      {
+        "title": "Measurable impact",
+        "line": "Clear objectives at the start and a personal action plan at the end."
+      },
+      {
+        "title": "Trusted by leading organisations",
+        "line": "Organisations across sectors bring Knowles into their learning plans."
+      },
+      {
+        "title": "Flexible and scalable",
+        "line": "1 to 25 participants, onsite, virtual or at a venue, for one team or many."
+      },
+      {
+        "title": "A long-term partner",
+        "line": "From planning to delivery and follow-up, we make it simple for your team."
+      }
+    ]
+  },
+  "audience": {
+    "heading": "Is this the right course for your team?",
+    "intro": "A practical learning experience for individuals and teams from all functions and career levels across [Country].",
+    "ideal_for": [
+      "Managers and supervisors",
+      "Professionals and specialists",
+      "Emerging leaders",
+      "Graduate and early-career talent",
+      "Project, operational and cross-functional teams"
+    ],
+    "consider_label": "You may also consider this course if you want to",
+    "band": {
+      "heading": "Not sure this is the right course?",
+      "line": "Tell us about your team and we'll recommend the right course or combination.",
+      "help": "Get help choosing",
+      "hub": "Explore corporate courses"
+    }
+  },
+  "prereq": {
+    "heading": "Open to diverse learners",
+    "intro": "This course is accessible and practical, with no formal prerequisites. Just bring your experience, an open mind and a willingness to learn and apply new skills.",
+    "points": [
+      {
+        "title": "Prerequisites",
+        "line": "None required."
+      },
+      {
+        "title": "Experience level",
+        "line": "All levels, from early career to senior leaders."
+      },
+      {
+        "title": "Team participation",
+        "line": "Minimum 1, maximum 25 participants per session."
+      }
+    ]
+  },
+  "assess": {
+    "heading": "Understand starting points. Maximise results.",
+    "intro": "A short diagnostic before the course shows where your people are starting from, so the sessions focus on what matters most.",
+    "steps": [
+      {
+        "title": "Pre-course self-assessment",
+        "line": "Participants rate their current skills and confidence before the course."
+      },
+      {
+        "title": "Identify development areas",
+        "line": "We highlight the strengths to build on and the gaps to close for your team."
+      },
+      {
+        "title": "Tailored learning experience",
+        "line": "Examples, activities and emphasis are adjusted to those priorities."
+      },
+      {
+        "title": "Measure progress",
+        "line": "Participants revisit their goals and leave with an action plan to track progress."
+      }
+    ]
+  },
+  "custom": {
+    "heading": "A course shaped around your goals",
+    "intro": "We customise the content to fit your world: your examples, your scenarios and your priorities.",
+    "options": [
+      {
+        "title": "Focus areas",
+        "line": "Spend more time on the skills that matter most to your team."
+      },
+      {
+        "title": "Industry relevance",
+        "line": "Examples and case studies relevant to your sector."
+      },
+      {
+        "title": "Team-specific outcomes",
+        "line": "Activities built around your team's real challenges and goals."
+      },
+      {
+        "title": "Delivery and format",
+        "line": "Onsite, virtual or at an arranged venue, with the duration you need."
+      },
+      {
+        "title": "Blended learning options",
+        "line": "Combine live sessions with pre-work and follow-up activities."
+      },
+      {
+        "title": "Ongoing support",
+        "line": "Follow-up support to keep the learning going after the course."
+      }
+    ],
+    "banner": {
+      "heading": "Let's design the right solution for you",
+      "button": "Explore customised training"
+    }
+  },
+  "formats": {
+    "heading": "Flexible formats for your organisation",
+    "intro": "Flexible delivery to suit your goals, schedule and team size, always led by an experienced facilitator.",
+    "formats": [
+      {
+        "title": "In-person at your premises",
+        "line": "We come to your workplace anywhere in [Country]."
+      },
+      {
+        "title": "Virtual training",
+        "line": "Live, interactive and engaging online sessions."
+      },
+      {
+        "title": "Public scheduled sessions",
+        "line": "Join an open session with participants from other organisations."
+      },
+      {
+        "title": "Facilitator matching",
+        "line": "The right facilitator for your subject, audience, sector and objectives."
+      }
+    ]
+  },
+  "learn": {
+    "heading": "A hands-on and engaging learning experience",
+    "intro": "An interactive, practical experience designed for real workplaces. Participants engage, practise and apply new skills through varied learning methods.",
+    "steps": [
+      {
+        "title": "Engage",
+        "line": "Discover new perspectives through guided discussion."
+      },
+      {
+        "title": "Practise",
+        "line": "Build skills through exercises, role plays and group tasks."
+      },
+      {
+        "title": "Apply",
+        "line": "Use the skills on real work scenarios and case examples."
+      },
+      {
+        "title": "Reflect",
+        "line": "Capture insights and decide what to do differently."
+      },
+      {
+        "title": "Sustain",
+        "line": "Keep growing with an action plan, resources and follow-up."
+      }
+    ]
+  },
+  "agenda": {
+    "heading": "A practical journey from insight to impact",
+    "intro": "A practical, hands-on journey from new ideas to real workplace impact, with the same break times on both days.",
+    "day_start": "09:00",
+    "day_end": "17:00",
+    "breaks": [
+      {
+        "name": "Morning break",
+        "start": "10:30",
+        "end": "10:45"
+      },
+      {
+        "name": "Lunch break",
+        "start": "12:15",
+        "end": "13:15"
+      },
+      {
+        "name": "Afternoon break",
+        "start": "14:45",
+        "end": "15:00"
+      }
+    ],
+    "_breaks_note": "First-page decision 7 (Pakistan, user, 2026-11-20): the UAE times above, not the Pakistan templates' 10:30–10:45 · 13:00–14:00 · 15:15–15:30. They hold for every course page.",
+    "group_and_venue": "1–25 participants. Delivered at your premises or a venue of your choice in [Country]."
+  },
+  "resources": {
+    "heading": "Practical tools for continued growth",
+    "intro": "Practical tools and takeaways that help participants apply their new skills long after the course ends.",
+    "items": [
+      {
+        "title": "Learner guide",
+        "line": "Key concepts, frameworks and quick reference."
+      },
+      {
+        "title": "Course workbook",
+        "line": "Activities, reflections and exercises."
+      },
+      {
+        "title": "Digital resources",
+        "line": "Useful links, templates and further reading."
+      },
+      {
+        "title": "Course handouts",
+        "line": "Summaries and reference materials to keep."
+      },
+      {
+        "title": "Certificate of completion",
+        "line": "Recognising each participant's completion of the course."
+      }
+    ]
+  },
+  "pricing": {
+    "heading": "High-value training for a stronger workforce",
+    "intro": "Flexible options to suit your goals, schedule and team size, all delivered by experienced facilitators.",
+    "formats": [
+      "Lunch Talk (1 hour)",
+      "Half Day",
+      "Full Day",
+      "2 Day"
+    ],
+    "_prices_note": "The prices and currency are per country: DOMAIN.md → Per-country content. The one-line description of each format is fixed (lines).",
+    "lines": [
+      "A focused, high-impact session to spark new ideas and conversations.",
+      "A deeper dive into key topics with practical exercises and discussion.",
+      "A comprehensive learning experience with hands-on application.",
+      "An immersive experience for deeper skill building and team alignment."
+    ],
+    "discounts": "Discounts for more than 2 participants · group discounts up to 40% · minimum 1, maximum 25 participants."
+  },
+  "evidence": {
+    "points": [
+      {
+        "title": "Proven track record",
+        "line": "Experienced facilitators and a broad course portfolio delivered for organisations across sectors."
+      },
+      {
+        "title": "Practical and relevant",
+        "line": "Real-world tools, examples and practice that fit how your teams work."
+      },
+      {
+        "title": "Measurable impact",
+        "line": "Clear objectives, a pre-course diagnostic and action plans to show progress."
+      },
+      {
+        "title": "A long-term partner",
+        "line": "Support from the first conversation to follow-up after the course."
+      }
+    ]
+  },
+  "faq_fixed": [
+    {
+      "topic": "where and how it is delivered",
+      "q": "Where and how is the course delivered in [Country]?",
+      "a": "At your office, at a venue arranged for you, or live online. We deliver across [Country], including [Cities]."
+    },
+    {
+      "topic": "customisation",
+      "q": "Can the content be customised for our organisation?",
+      "a": "Yes. We adapt the examples, scenarios, focus areas and duration to your sector, your team and your goals."
+    },
+    {
+      "topic": "duration",
+      "q": "How long is the course?",
+      "a": "Two full days, 09:00 to 17:00. We can also run it as a Lunch Talk, a half day or a full day."
+    },
+    {
+      "topic": "number of participants",
+      "q": "How many participants can attend?",
+      "a": "From 1 to 25 participants per session. Larger groups can be split into several sessions."
+    },
+    {
+      "topic": "certificate",
+      "q": "Will participants receive a certificate?",
+      "a": "Yes. Each participant receives a certificate of completion."
+    },
+    {
+      "topic": "group discounts",
+      "q": "Do you offer group discounts?",
+      "a": "Yes. Discounts apply for more than 2 participants, and group discounts go up to 40%."
+    },
+    {
+      "topic": "how to get started",
+      "q": "How do we get started?",
+      "a": "Send us your enquiry with the form on this page. We reply within 1 working day to discuss your needs."
+    }
+  ],
+  "courses": {
+    "heading": "Continue building future-ready capability",
+    "intro": "Explore other popular corporate training courses in [Country].",
+    "button": "Browse all courses"
+  },
+  "cta": {
+    "button": "View all courses",
+    "points_fixed": {
+      "2": "Drive better results"
+    },
+    "point2_line": "Turn new skills into measurable improvements in how work gets done."
+  },
+  "process": {
+    "heading": "A simple process, from conversation to impact",
+    "intro": "From your first message to lasting results, every step is planned with you.",
+    "steps": [
+      {
+        "title": "Get in touch",
+        "line": "Share your goals, team size and key challenges."
+      },
+      {
+        "title": "Discuss and plan",
+        "line": "We design a tailored approach, format and agenda."
+      },
+      {
+        "title": "Confirm and prepare",
+        "line": "Review and finalise the content, logistics and timelines."
+      },
+      {
+        "title": "Deliver the training",
+        "line": "Engaging, practical sessions for real workplace impact."
+      },
+      {
+        "title": "Follow up for lasting impact",
+        "line": "Support, resources and follow-up to sustain progress."
+      }
+    ]
+  },
+  "enquire": {
+    "heading": "Let's discuss your training needs",
+    "intro": "Share a few details and our training team will get back to you with a tailored recommendation. It's quick, and there's no obligation."
+  }
+}
