@@ -26,3 +26,9 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 | 16 | Re-running `make-map-data.py` on Pakistan writes `municipalities`, but its builders read `provinces` | map merge, 2026-11-21 | **open** (fix when the map is remade) |
 | 17 | A skill that starts a new country (instead of a starter folder) | stage review | **open** (after the restructure) |
 | 18 | Customized Pakistan hero: a 2 MB PNG with a readable whiteboard (media 84423), against the 1600×1600 `.webp` / no-text rules | Stage 5 review | **open**: the user decides (a live change) |
+
+- 2026-11-21 (Phase E4) · **`kti.layout` false alarm**: it lists a cropped `object-fit: cover` photo inside an
+  `overflow: hidden` frame as "too wide". Skip elements whose clipping parent stays inside the screen. · open
+- 2026-11-21 (Phase E4) · **Loading `kti-browser.js` on a second site** without pasting it again: `window.name`
+  survives the move between `*.knowlesti.com` sites in the same tab (`window.name = localStorage.ktiTools` → go to the
+  other site → `localStorage.setItem('ktiTools', window.name)`). · open

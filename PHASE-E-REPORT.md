@@ -15,3 +15,51 @@ Public status of the 4 pages (`wp-page.py status`, no password):
 | Pakistan customized-corporate | 84403 | publish | 2026-11-20 15:50 | 100-width.php |
 | Pakistan corporate-training | 83811 | publish | 2026-11-20 16:31 | *(empty = default)* ← known issue, see E4 |
 | Qatar lunch-talks | 79666 | publish | 2026-11-19 11:04 | 100-width.php |
+
+## E4 · Live check, read-only — PASS, with 2 broken links on Qatar
+Run 2026-11-21 in the built-in browser, logged out, with `kti.check` and `kti.layout` from `shared/tools/kti-browser.js`
+(only its read-only part was loaded; the site is not signed in). Nothing was saved.
+
+### `kti.check` (one call per page)
+| Check | PK lunch-talks 81992 | PK customized 84403 | PK course 83811 | QA lunch-talks 79666 |
+|---|---|---|---|---|
+| HTTP | 200 | 200 | 200 | 200 (after retries, see below) |
+| H1 | 1 | 1 | 1 | 1 |
+| FAQs / open | 10 / 0 | 10 / 0 | 10 / 0 | 10 / 0 |
+| Form ID (= DOMAIN.md) | 84427 ✓ | 84407 ✓ | 84425 ✓ | 90291 ✓ |
+| reCAPTCHA · WPForms · slideshow | 1 · 0 · 0 | 1 · 0 · 0 | 1 · 0 · 0 | 1 · 0 · 0 |
+| Stand-ins / placeholders left | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Duplicate IDs · bad words | none | none | none | none |
+| Emails | contact@knowlesti.sg (+ form hint name@company.com) | same | same | same |
+| Meta description (chars) | 134 | 137 | 131 | 136 |
+| og:image | hero .webp | hero **.png** (the 2 MB hero, open item) | hero .webp | hero .webp |
+| Broken links / images | none (15 links, 5 images) | none (11, 8) | none (10, 15) | **2 broken** (14 links, 5 images) |
+| Course only | — | — | 29/29 sections, 10 modules all in the agenda, 14 sessions, 6 breaks, 4 prices, 3 reviews, 10 pins | — |
+
+**Qatar broken links** (checked 5 times each with curl; the site answers 404, or 500 when its error page fails):
+- `/privacy-policy/` (footer link; `countries/Qatar/DOMAIN.md` still says the privacy page exists: no longer true)
+- `/leadership-skills-training-courses-workshops-in-Qatar/` (also with a small `q`)
+Not fixed (Phase E only lists). The Qatar site also gave random HTTP 500s on good pages during the check (the
+first `kti.check` call itself got a 500); the home page and contact page were 200 every time.
+
+### `kti.layout` at 5 widths
+| Page | 320 | 375 | 768 | 1440 | 1920 |
+|---|---|---|---|---|---|
+| PK lunch-talks | ok | ok | ok | ok | ok |
+| PK customized | ok | ok | ok* | ok | ok |
+| PK course | ok | ok | ok | ok | ok |
+| QA lunch-talks | ok | ok | ok* | ok* | ok* |
+
+"ok" = no sideways scroll, nothing too wide, 1 H1, no FAQ open, no uneven card rows, no broken images, no slideshow.
+- \* `tooWide: ["img"]` is a **false alarm**: a photo with `object-fit: cover` inside a frame with `overflow: hidden`
+  (PK `#ct-fit` photo at 768; QA CTA photo at 768+). It is cropped as designed; no sideways scroll. `kti.layout` does
+  not yet skip images clipped by a parent (idea added to `shared/ideas.md`).
+- `photosShown` is 0 at 320/375 on every page: the photos there are hidden on phones by design (`*-lowhide`), not missing.
+- `tinyText` (text under 12 px): PK lunch-talks 7, customized 1, course 53 (eyebrows at 11.5 px and small notes at
+  11 px), QA 2. Same as built; listed only.
+
+### Known issue: Pakistan course page 83811 uses the default template
+- REST `template` is empty and the live `<body>` has `page-template-default`, not `100-width`. The audit log (row 7,
+  2026-11-20) says 100% Width was set in the editor, so it was not kept when the page was updated.
+- The page still looks full width (no sideways scroll at any width; the page starts at the same place as the Lunch
+  Talk page, after the theme's left header). Fix = the user sets Template → 100% Width in the editor and clicks Update.
