@@ -19,6 +19,8 @@ Every photo: set in [Country] (local people, offices, landmarks), has alt text, 
 ## Section order
 > **User override (2026-11-18):** §11 closing CTA and §12 FAQ swap, giving **… §10 Related → FAQ → CTA → §13 Get in touch**.
 > §13 keeps only its small label (no heading, intro or 3 promises). See design-rules U8/U9. The table below is the SOP original.
+> **Pakistan (user, 2026-11-23):** CTA moved back **before** the FAQ: **… §10 Related → CTA → FAQ → §13 Get in touch** (the SOP
+> order). Qatar keeps FAQ → CTA. Ask on the next domain which order to use.
 
 | # | Section | Must contain |
 |---|---|---|

@@ -36,8 +36,15 @@ Teamwork and Collaboration · Personal Development · Conflict Resolution
 - 🕒 "We reply in less than 1 working day"
 - **Send an Enquiry →** (bold, accent colour)
 
+## Bottom row — copyright bar (user, 2026-11-23: "don't forget to add the copyright at the bottom of the global footer")
+- Under the 4 columns, full width, a thin light-grey line above it, centred grey text (~14px):
+  **© <year> Knowles Training Institute 🌐<Country>. All rights reserved.**
+- Year: the current year (`shared/rules/content-rules.md`), or the range the user set for that domain (Pakistan:
+  `2026–2027`, user 2026-11-20). Every product, every domain. Pages built before 2026-11-23 may lack it (Qatar Lunch Talk):
+  add it at their next tweak round.
+
 ## Localisation checklist per domain
-Country name (3 places: logo line, description, "delivered across") · domain link text + URL ·
+Country name (4 places: logo line, description, "delivered across", © line) · domain link text + URL ·
 all Quick Link / Category / "View All" URLs · LinkedIn + Facebook URLs · "Send an Enquiry" target ·
 accent colour.
 

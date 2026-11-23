@@ -19,3 +19,12 @@ Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing). Preview onl
 | + | Found while fixing #2 | same reset had cancelled the framework grid's top padding and the agenda timeline's margins; restored (22px; 8px / 32px) | fixed |
 
 **Layout signed off by the user, 2026-11-20** (sha 5d3565c738d8abc8, preview only). Next: Step 4 image prompts.
+
+## Round 3 · after live (user, 2026-11-23)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Workplace: resize the image so it lines up with the lt-band | photo no longer bleeds to the page edge: left edge = heading and band edge (354px at 1440), corners rounded 16px, still the cards' height (470px at 1440). ≤900px unchanged (full width, 4:3) | needs your check |
+| 2 | Move the CTA before the FAQ | order now … Related → CTA → FAQ → Get in touch | needs your check |
+| 3 | Copyright at the bottom of the global footer | "© 2026–2027 Knowles Training Institute Pakistan. All rights reserved." centred under the 4 columns, thin line above | needs your check |
+
+Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing, 1 H1, FAQs closed). **Preview only** (sha f426a717bc4a33d8): the live page still shows 1efc95c88497a89d until the user clicks Update.

@@ -26,12 +26,13 @@ Reference build: `countries/Pakistan/lunch-talks/build-page.py` (rebuilt 2026-11
 | Framework | 10 white cards, 5×2, number circle top-left, dot + dotted line on top, line icon in the card colour |
 | About | definition left + **"Also commonly known as" card right** (white card, rainbow top bar, 5 rows with tinted "#" badges and dotted dividers) instead of chips (user, 2026-11-20) |
 | Agenda | **must not look like the framework cards** (user, 2026-11-20): a card-less **timeline** (solid colour icon circles on a 5-colour gradient track, "STAGE n" label; vertical ≤900px) + **one white duration panel** split into 5 columns with big coloured minutes, 60 highlighted (tint + orange top bar + "Most popular"); rows ≤900px |
+| Workplace | photo left, **in line with the heading and the card band below** (left edge at the content edge, all corners rounded 16px; it no longer bleeds to the page edge: user, 2026-11-23), 6 tinted situation cards right in 2 columns, card band under both |
 | Locations | text + card band left, accurate map right (pale green land, white province lines, orange pins, white-halo labels, no neighbour/sea labels); 5 region cards below with landmark icons |
 | Related | 6 cards with a tinted header (icon circle, title, short underline, big faint icon) and a "View Lunch Talk →" body |
 | FAQ | 10, two columns, colour number circles, chevron, tinted answer box |
-| CTA | text left, photo right with soft fade; the hero's two buttons |
+| CTA | text left, photo right with soft fade; the hero's two buttons. **Comes before the FAQ** (Related → CTA → FAQ → Get in touch; user, 2026-11-23) |
 | Get in touch | 3 promise cards in a row, then form card left + **one full-height help panel** right (stretches to the form: help list, email + website, map with 3 labelled pins filling the rest), so there is no whitespace beside the form (user, 2026-11-20) |
-| Footer | global KTI footer (rules/footer.md), accent orange |
+| Footer | global KTI footer (rules/footer.md), accent orange; **© bar** at the bottom: "© 2026–2027 Knowles Training Institute Pakistan. All rights reserved." (`YEAR`; user, 2026-11-23) |
 | Phones (≤767px) | no photos (D11 `<source>` + hidden), single column, button pairs stack |
 | Dark band cards | light tinted cards on the navy band need `.lt-dark .lt-card{color:var(--ink)}`, or their lists inherit the band's pale text |
 
@@ -41,6 +42,8 @@ Reference build: `countries/Pakistan/lunch-talks/build-page.py` (rebuilt 2026-11
 - "Also known as" as wrapped pastel chips: replaced by the side card, 2026-11-20.
 - Agenda as numbered cards on a dotted line: too close to the framework, 2026-11-20.
 - Contact with stacked promise cards beside the form: left whitespace below the form, 2026-11-20.
+- Workplace photo bleeding off the left page edge: out of line with the band below, 2026-11-23.
+- FAQ before the CTA: the user moved the CTA first, 2026-11-23.
 
 ## Build note
 - Colour helpers must be `.lt-page .c-x{--c:…}`, and child components (`.lt-ic`, `.lt-num`) must not set their own `--c`
