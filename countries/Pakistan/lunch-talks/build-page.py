@@ -9,6 +9,8 @@ OUT = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared", "tools"))
 import kti_build as kb
+
+YEAR = "2026&ndash;2027"  # footer © range, as the other Pakistan pages (user, 2026-11-20 / 2026-11-23)
 S = kb.site(HERE)   # site facts: countries/<Country>/DOMAIN.md
 D = kb.design(HERE)  # colours: DESIGN.md → Build values
 SITE = S.url_site
@@ -274,8 +276,8 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 
 /* 6 WORKPLACE */
 .lt-wp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.lt-wp__photo{position:relative;min-height:380px;margin-left:calc(-1 * max(24px,(100cqi - 1200px)/2 + 24px))}
-.lt-wp__photo .lt-img{position:absolute;inset:0;height:100%;aspect-ratio:auto!important;border-radius:0 16px 16px 0}
+.lt-wp__photo{position:relative;min-height:380px}  /* left edge in line with the band below (user, 2026-11-23) */
+.lt-wp__photo .lt-img{position:absolute;inset:0;height:100%;aspect-ratio:auto!important;border-radius:16px}
 .lt-wp__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:center}
 .lt-sit{display:flex;gap:14px;align-items:flex-start;padding:18px}
 .lt-sit h3{font-size:17px;margin-bottom:4px;line-height:1.25}
@@ -436,6 +438,7 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 .lt-fcol .lt-more{color:var(--o);font-weight:800}
 .lt-fcontact li{display:flex;gap:12px;align-items:flex-start}
 .lt-fcontact svg{width:20px;height:20px;color:var(--o);flex:none;margin-top:3px}
+.lt-fbar{margin-top:20px;padding:18px 0 4px;border-top:1px solid var(--line);font-size:14px;color:#5D6475;text-align:center}
 
 /* RESPONSIVE (container queries: left side header) */
 /* page column is ~1095px at a 1440px window (left side header): keep 5 across down to 1000px */
@@ -690,7 +693,15 @@ H.append(f'''<section id="lt-related" class="lt-section">
 {band("compass", "o", "Not Sure Which Topic Is Right for Your Team?", "Browse every lunch talk we deliver in Pakistan and find the right fit.", "Browse Lunch Talk Topics", HUB, external=True)}
 </div></section>''')
 
-# 11 FAQ (decision 3: FAQ before the CTA; answers = KTI's published answers, localised)
+# 11 CTA (moved before the FAQ: user, 2026-11-23)
+H.append(f'''<section id="lt-cta" class="lt-section lt-cta">
+<div class="lt-cta__grid"><div class="lt-cta__text">
+{head("Next step", "Make Networking Feel More Natural, Not More Forced", "Give your people in Pakistan practical ways to start conversations, make meaningful connections and approach professional networking with greater confidence.", "p")}
+<div class="lt-btns"><a class="lt-btn lt-btn--solid" href="#lt-contact">Request This Lunch Talk {I("arrow")}</a>{ext(HUB, "Browse Lunch Talk Topics", "lt-btn lt-btn--outline")}</div>
+</div><div class="lt-cta__photo">{img("IMG-04", "3/2", FIN["cta"], 84430, 1600, 900, pos="75% 25%", alt="Two Pakistani colleagues greeting each other warmly at a business lunch reception")}</div></div>
+</section>''')
+
+# 12 FAQ (user 2026-11-23: CTA → FAQ, was decision 3 FAQ → CTA; answers = KTI's published answers, localised)
 faqs = [("What is the 10 Ways to Overcome a Fear of Networking Lunch Talk?", "A practical, interactive lunch talk of 30 to 120 minutes that helps teams in Pakistan build networking confidence, start conversations more naturally and create stronger professional relationships."),
         ("What will participants learn?", "The 10 ways: understanding networking anxiety, managing anxiety in the moment, building confidence, setting clear networking goals, mastering small talk, using confident body language, navigating cultural etiquette in Pakistan, developing authentic connections, following up effectively and keeping networking growing as a habit."),
         ("Who is this lunch talk suitable for?", "All employees, at any level or department, including early-career professionals, sales and client-facing teams, managers and emerging leaders, project and cross-functional teams, and anyone attending conferences and events. No networking experience is needed, and the low-pressure approach suits quieter participants too."),
@@ -707,14 +718,6 @@ H.append(f'''<section id="lt-faq" class="lt-section lt-bg-peach">
 {head("FAQ", "Questions Pakistan Organisations Ask Before Booking", None, "t")}
 <div class="lt-faqs"><div class="lt-faqcol">{"".join(faq(i + 1, q, a) for i, (q, a) in enumerate(faqs[:5]))}</div><div class="lt-faqcol">{"".join(faq(i + 6, q, a) for i, (q, a) in enumerate(faqs[5:]))}</div></div>
 </div></section>''')
-
-# 12 CTA
-H.append(f'''<section id="lt-cta" class="lt-section lt-cta">
-<div class="lt-cta__grid"><div class="lt-cta__text">
-{head("Next step", "Make Networking Feel More Natural, Not More Forced", "Give your people in Pakistan practical ways to start conversations, make meaningful connections and approach professional networking with greater confidence.", "p")}
-<div class="lt-btns"><a class="lt-btn lt-btn--solid" href="#lt-contact">Request This Lunch Talk {I("arrow")}</a>{ext(HUB, "Browse Lunch Talk Topics", "lt-btn lt-btn--outline")}</div>
-</div><div class="lt-cta__photo">{img("IMG-04", "3/2", FIN["cta"], 84430, 1600, 900, pos="75% 25%", alt="Two Pakistani colleagues greeting each other warmly at a business lunch reception")}</div></div>
-</section>''')
 
 # 13 CONTACT (decision 4: full heading + intro + 3 promises)
 prom = [("lightning", "t", "Fast Response", "We reply within one business day."),
@@ -764,7 +767,8 @@ H.append(f'''<footer id="lt-footer" class="lt-footer"><div class="lt-wrap"><div 
 <li>{I("pin")}<span>Training delivered across Pakistan, onsite or online</span></li>
 <li>{I("clock")}<span>We reply in less than 1 working day</span></li>
 <li>{ext(SITE + "/contact-us/", "Send an Enquiry &rarr;", "lt-more")}</li></ul></div>
-</div></div></footer>''')
+</div>
+<div class="lt-fbar">© {YEAR} Knowles Training Institute Pakistan. All rights reserved.</div></div></footer>''')
 
 JS = r"""<script>
 (function(){var root=document.querySelector('.lt-page');if(!root)return;
