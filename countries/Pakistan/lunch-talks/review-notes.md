@@ -28,3 +28,4 @@ Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing). Preview onl
 | 3 | Copyright at the bottom of the global footer | "© 2026–2027 Knowles Training Institute Pakistan. All rights reserved." centred under the 4 columns, thin line above | needs your check |
 
 Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing, 1 H1, FAQs closed). **Preview only** (sha f426a717bc4a33d8): the live page still shows 1efc95c88497a89d until the user clicks Update.
+**Live, 2026-11-23:** the user clicked Update; live check passed (sha f426a717bc4a33d8).
