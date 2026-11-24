@@ -1,6 +1,6 @@
 # Review notes · New Zealand · Lunch Talk (Fear of Networking)
 
-Preview only. Editor and `page-copy.html`: sha `a12e2436d3ec1d23` (2026-11-24, after round 3).
+Preview only. Editor and `page-copy.html`: sha `cd34c884869a7dc3` (2026-11-24, after round 4).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
@@ -18,7 +18,7 @@ Preview only. Editor and `page-copy.html`: sha `a12e2436d3ec1d23` (2026-11-24, a
 | 11 CTA | navy band, wave-cut photo, 2 buttons, feature row | before the FAQ |
 | 12 FAQ | 2 columns, tinted number circles | 10 questions, all closed |
 | 13 Contact | form card, promise cards, direct-contact card | SOP form fields; no city photo; help list added |
-| Footer | navy with a wave top | KTI global footer content + © 2026 |
+| Footer | navy with a wave top | KTI global footer content + © 2026–2027 |
 
 ## Layout check (preview, signed in, 320 / 375 / 768 / 1440 / 1920)
 - No sideways scroll, 1 H1, 10 FAQs closed (one open at a time, tested), no uneven card rows, 24px padding everywhere, no text
@@ -67,5 +67,13 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 | 2 | Agenda: the curved line goes behind a hovered card | earlier cards now stack above later ones, so the line stays on top; it also ignores the mouse. Tested by hovering cards 1 and 2 | needs your check |
 | 3 | Locations: alternative to the region cards (whitespace) | one white panel of 5 region rows beside the map (572 = 572px at 1440); the three ways to deliver became a strip below; the handwritten label came out | needs your check |
 | 4 | Top 6: cards too high | 197px → 121px at 1440 / 1920 / 768 / 375 (164px at 320); arrow beside the title, two texts shortened | needs your check |
+
+Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.
+
+## Round 4 (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | CTA: the photo cuts off instead of following the wavy top | the photo now reaches up into the wave and is masked with the same curve; the buttons stay clickable. Stacked below the wave on tablets, hidden on phones, as before | needs your check |
+| 2 | Global footer: © 2026–2027, and make it a global rule | page changed; the rule was already in `shared/rules/footer.md` (other session, same day), its template line now says it too; `check-page.py` fails any page without it | needs your check |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.

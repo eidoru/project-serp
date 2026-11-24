@@ -36,7 +36,7 @@
 | Locations | text + one white panel of 5 regions (pin in the map's colour, towns on one line) left, map right; white strip of 3 ways to deliver below; no region cards (user, 2026-11-24) |
 | Related | 3×2 low cards (about 120 px), all the same height: tinted icon side, title with a small round arrow, 2-line text |
 | FAQ | 2 columns, tinted number circles |
-| CTA | navy band, wave-cut photo right, 2 buttons; 3 feature items in their own row below the photo |
+| CTA | navy band, wave-cut photo right, 2 buttons; 3 feature items in their own row below the photo; the photo's top follows the band's wavy edge (user, 2026-11-24) |
 | Get in touch | white form card left; "here to help" + direct contact cards right |
 
 ## Build values (read by `build-page.py`)

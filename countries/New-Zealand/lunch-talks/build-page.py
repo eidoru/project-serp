@@ -12,7 +12,7 @@ import kti_build as kb
 import kti_starter as ks
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "page-copy.html")
-YEAR = "2026"
+YEAR = "2026&ndash;2027"   # shared/rules/footer.md (user, 2026-11-24)
 S = kb.site(HERE)
 D = kb.design(HERE)
 SITE, HUB, CUSTOM, COURSES = S.url_site, S.url("lunch talks hub"), S.url("customized page"), S.url("corporate training courses hub")
@@ -95,9 +95,10 @@ def edge(k):
     p = f'<path d="{CUT[k][1]}" vector-effect="non-scaling-stroke"/>'
     return f'<svg class="lt-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">{p}</svg><svg class="lt-edge lt-edge--2" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">{p}</svg>'
 
+WAVE_TOP = "M0 24V9C180 -6 330 22 560 17S940 -7 1200 12V24Z"     # the dark bands' wavy top; the CTA photo is masked with the same wave
 def divider():
     """The navy wave that a dark band sends up into the section above it."""
-    return '<svg class="lt-divider" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V9C180 -6 330 22 560 17S940 -7 1200 12V24Z"/></svg>'
+    return '<svg class="lt-divider" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="' + WAVE_TOP + '"/></svg>'
 
 def hand(*lines, cls=""):
     return f'<p class="lt-hand {cls}" aria-hidden="true">' + "<br>".join(lines) + "</p>"
@@ -360,7 +361,9 @@ CSS = r"""
 
 /* 11 CTA */
 .lt-cta__top{position:relative;margin-top:calc(-1*var(--pad));padding-top:var(--pad);margin-bottom:26px}
-.lt-ph--cta{right:0;top:0;bottom:0;width:50%}
+.lt-cta .lt-divider{z-index:0}
+.lt-cta__wave{position:absolute;left:0;right:0;top:-22px;bottom:-14px;z-index:0;pointer-events:none;-webkit-mask:@@TOPW@@ 0 0/100% 22px no-repeat,linear-gradient(#000,#000) 0 21px/100% calc(100% - 21px) no-repeat;mask:@@TOPW@@ 0 0/100% 22px no-repeat,linear-gradient(#000,#000) 0 21px/100% calc(100% - 21px) no-repeat}
+.lt-ph--cta{right:0;top:0;bottom:14px;width:50%}
 .lt-cta__text{width:54%;padding:0 0 10px;min-height:330px}
 .lt-cta .lt-intro{margin:0 0 20px!important;max-width:540px}
 .lt-cta .lt-h2{max-width:520px}
@@ -495,6 +498,7 @@ CSS = r"""
 .lt-wp,.lt-loc,.lt-ct,.lt-about__top{grid-template-columns:minmax(0,1fr);gap:20px}
 .lt-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-modes{grid-template-columns:minmax(0,1fr)}
+.lt-cta__wave{position:relative;top:0;bottom:auto;-webkit-mask:none;mask:none}
 .lt-ph--cta{width:calc(100% - 56px);margin:0 28px}
 .lt-cta__text{padding-top:20px}
 .lt-faq summary{min-height:58px}
@@ -559,10 +563,11 @@ def scope(css):
 
 JOIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M2 5C40 -4 66 24 118 16' stroke='%233FA9A0' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E\")"
 V = dict(D["VARS"]); V["c0"] = V.pop("c")          # --c is the card colour in this CSS, so coral is --c0
-MARKS = {"WAVED": waves("#2E8C93", "#3F7FB0", 6, .6), "WAVEW": waves("#FFFFFF", "#FFFFFF", 4, .8), "WAVE": waves("#7FC4BE", "#8CBBE3"),
+TOPW = f"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='{WAVE_TOP}'/%3E%3C/svg%3E\")"
+MARKS = {"TOPW": TOPW, "WAVED": waves("#2E8C93", "#3F7FB0", 6, .6), "WAVEW": waves("#FFFFFF", "#FFFFFF", 4, .8), "WAVE": waves("#7FC4BE", "#8CBBE3"),
          "JOIN": JOIN}
 # the motifs go in as custom properties, once each (url(data:) stays inside <style>)
-CSS = re.sub(r"@@(WAVED|WAVEW|WAVE|JOIN)@@", lambda m: f"var(--m-{m.group(1).lower()})", scope(CSS))
+CSS = re.sub(r"@@(WAVED|WAVEW|WAVE|JOIN|TOPW)@@", lambda m: f"var(--m-{m.group(1).lower()})", scope(CSS))
 RAW = kb.with_vars(RAW, V).replace("--lab:", "".join(f"--m-{k.lower()}:{v};" for k, v in MARKS.items()) + "--lab:", 1)
 CSS = RAW.strip() + "\n" + CSS
 
@@ -779,7 +784,7 @@ feats = [("gear", "g", "Practical", "Simple techniques people can use in real co
          ("calendar", "b", "Flexible", "Delivered onsite, virtually or in a hybrid format."),
          ("users", "a", "Tailored", "Customised to your people, goals and workplace.")]
 H.append(f'''<section id="lt-cta" class="lt-section lt-dark lt-cta">{divider()}
-<div class="lt-cta__top">{photo("IMG-04", "cta", "70% 35%")}
+<div class="lt-cta__top"><div class="lt-cta__wave">{photo("IMG-04", "cta", "70% 35%")}</div>
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Help Your Team Walk Into Any Room with Confidence", "Give people in your New Zealand organisation practical ways to start conversations, make a good first impression and build connections that last.")}
 {BTNS}</div></div></div>

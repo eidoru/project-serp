@@ -3,7 +3,7 @@
 
   python3 -I shared/tools/check-page.py countries/<Country>/<product>/page-copy.html [--final] [--json]
 
-Errors (exit 1): no `<prefix>-page` wrapper · not exactly one H1 · not 10 FAQs, or one open · the form ID differs from
+Errors (exit 1): no © line with 2026–2027 (shared/rules/footer.md; user, 2026-11-24) · no `<prefix>-page` wrapper · not exactly one H1 · not 10 FAQs, or one open · the form ID differs from
 DOMAIN.md · any email other than contact@knowlesti.sg · `url(data:…)` inside a style="" attribute (WordPress strips it)
 · duplicate id="" · WPForms · "Lorem", "undefined", "NaN", "TBD" in the page text · with --final (Stage 6 and after):
 any stand-in photo (data-standin) or placeholder review (data-placeholder) left.
@@ -18,6 +18,7 @@ import kti_build as kb
 
 FORM_ROW = {"lunch-talks": "lunch talk form id", "customized-corporate": "customized form id",
             "corporate-training": "course form id"}
+COPYRIGHT = "2026–2027"     # every page, product and domain (user, 2026-11-24); change it here and in shared/rules/footer.md
 OTHER = ["Nigeria", "Seychelles", "Qatar", "Pakistan", "Malaysia", "Mongolia", "Croatia", "Austria", "Botswana",
          "Tanzania", "UAE", "United Arab Emirates", "Saudi Arabia", "Philippines", "Kenya", "Ghana"]
 
@@ -58,6 +59,12 @@ def main():
         warnings.append(f"form id not checked against DOMAIN.md ({e})")
     if re.search(r"\[wpforms\b", body, re.I):
         errors.append("a WPForms shortcode (use Forminator)")
+
+    plain = text.replace("&ndash;", "–").replace("&#8211;", "–").replace("&copy;", "©")
+    years = re.findall(r"©\s*(\d{4}(?:\s*[–-]\s*\d{4})?)", plain)
+    info["copyright"] = years
+    if not years or any(re.sub(r"\s", "", y).replace("-", "–") != COPYRIGHT for y in years):
+        errors.append(f"footer copyright {years or 'missing'}: must be © {COPYRIGHT} (shared/rules/footer.md)")
 
     emails = sorted(set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}", body)))
     bad = [e for e in emails if e.lower() != "contact@knowlesti.sg"]
