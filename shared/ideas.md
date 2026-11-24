@@ -61,3 +61,6 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
   deflate: 33 KB → 25 KB gzip, 31 slices; a slice that fails its sha is re-sent in four quarters. · open
 - 2026-11-24 (NZ courses, Stage 4) · `kti.layout()` does not see text running over a photo (CTA heading at 768px passed). Add a check of headings against absolutely placed photos,
   and force lazy images to load before counting broken ones. · open
+- 2026-11-24 (NZ courses, Stage 5) · **Measure slots at 920 and 1200 px too** on side-header sites: the narrowest shape (0.59:1) is at 920, between the four widths. Make
+  `kti.slots()` take a list of widths and include `.ctc-course__p`-style photos without `data-img`. · open
+- 2026-11-24 (NZ courses, Stage 5) · **Preview URL without opening the editor**: REST `pages/<ID>/autosaves?context=edit` gives `preview_link` (with its nonce). Add `kti.previewLink(id)`. · open
