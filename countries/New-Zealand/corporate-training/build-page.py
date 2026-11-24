@@ -214,7 +214,6 @@ def I(name):
 # decorative mountain shapes (CSS backgrounds, from the draft)
 def uri(svg): return 'url("data:image/svg+xml,' + svg.replace("%", "%25").replace("#", "%23").replace("<", "%3C").replace(">", "%3E").replace('"', "'") + '")'
 PEAKS = uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 76" preserveAspectRatio="xMaxYMax slice"><path d="M150 76 216 44 250 56 306 22 336 40 372 10 410 36 432 24 460 44V76Z" fill="#7fb0c0" opacity=".32"/><path d="M372 10l10 11-7-2-5 6-5-5-6 4zM306 22l9 10-6-2-4 5-4-4-6 3z" fill="#fff" opacity=".4"/><path d="M90 76 190 60 270 66 340 46 420 58 460 50V76Z" fill="#0c3a4b" opacity=".6"/></svg>')
-RANGE = uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 222" preserveAspectRatio="none"><path d="M0 104 75 86 150 66 220 86 290 100 360 73 430 40 515 70 600 96 695 83 790 62 875 87 960 100 1055 73 1150 34 1250 74 1350 98 1455 77 1560 58 1660 77 1760 96 1860 67 1960 24 2004 48 2048 56V222H0Z" fill="#dbe8f2"/><path d="M430 40l26 30-13-5-9 13-9-11-11 9-9-8-13 6zM1150 34l26 30-13-5-9 13-9-11-11 9-9-8-13 6zM1960 24l26 30-13-5-9 13-9-11-11 9-9-8-13 6z" fill="#fff" opacity=".85"/><path d="M0 132 100 126 200 112 310 121 420 136 530 125 640 104 760 116 880 138 1000 126 1120 110 1250 123 1380 138 1510 126 1640 106 1750 122 1860 134 1954 126 2048 110V222H0Z" fill="#c9dde9"/><path d="M0 160 160 150 320 142 490 150 660 158 830 145 1000 138 1180 145 1360 158 1540 146 1720 140 1884 147 2048 156V222H0Z" fill="#bcd4e4"/><path d="M0 222V188C240 150 470 214 760 196S1240 150 1500 188 1880 208 2048 170V222Z" fill="#fff"/></svg>')
 
 # ---------------------------------------------------------------- CSS (this page's own look; the base CSS is in kti_starter)
 CSS = r"""
@@ -717,7 +716,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-s-learn{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-s-prereq{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-s-reviews{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
-.ctc-page .ctc-s-locations{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-mt--flip::after{transform:scaleX(-1)}
 .ctc-page .ctc-mt>.ctc-wrap{padding-bottom:14px}
 .ctc-page .ctc-s-outcomes>.ctc-wrap{padding-bottom:0}
@@ -728,9 +726,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 }
 @container ctc (min-width:900px){.ctc-page .ctc-foot .ctc-hand{margin-right:-30px}.ctc-page .ctc-aside{padding-bottom:20px}.ctc-page .ctc-aside .ctc-hand{display:block;position:static;align-self:flex-end;color:#fff;margin:30px 4px 6px 0}}
 @media (max-width:1023px){.ctc-page .ctc-hand{display:none}.ctc-page .ctc-foot .ctc-hand{display:block}}
-@container ctc (max-width:899px){.ctc-page .ctc-mt .ctc-hand{display:none}}
-.ctc-page .ctc-steps::before{content:"";position:absolute;left:calc(50% - 50cqw);width:100cqw;top:-34px;height:clamp(150px,10cqw,160px);z-index:-1;pointer-events:none;background:@@RANGE@@ no-repeat center/100% 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
-@container ctc (max-width:639px){.ctc-page .ctc-steps::before{display:none}}
+@container ctc (max-width:899px){.ctc-page .ctc-s-locations .ctc-hand{display:none}}
 /* ---- phones */
 .ctc-page .ctc-lowhide{display:block}
 @media (max-width:767px){.ctc-page .ctc-lowhide{display:none!important}}
@@ -759,7 +755,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 
 H = []
 BTNS = btn("#ctc-enquire", BUTTONS["enquire"]) + btn(HUB, BUTTONS["hub"], "line")
-CSS = (ks.base_css(X, D["VARS"], ROT, ("Inter", "Plus Jakarta Sans")) + CSS).replace("@@UP@@", UP).replace("@@PEAKS@@", PEAKS).replace("@@RANGE@@", RANGE)
+CSS = (ks.base_css(X, D["VARS"], ROT, ("Inter", "Plus Jakarta Sans")) + CSS).replace("@@UP@@", UP).replace("@@PEAKS@@", PEAKS)
 
 # ---------------------------------------------------------------- 1 hero
 h = F["hero"]
@@ -956,7 +952,7 @@ for key, name, col, side in PLACES:
                 f'<circle cx="{x:.0f}" cy="{y - 16:.0f}" r="3" fill="#fff"/><text x="{tx:.0f}" y="{y - 10:.0f}" text-anchor="{anc}">{name}</text></g>')
 svg = (f'<svg viewBox="0 0 530 640" role="img" aria-label="Map of {COUNTRY} showing {", ".join(CITIES)}">'
        f'<path d="{path(MAP["country"])}" fill="#b5d0de"/>' + "".join(pins) + "</svg>")
-sec("locations", "ctc-pale ctc-mt", f'''<div class="ctc-split ctc-loc"><div>{head("Nationwide delivery", LOCATIONS["heading"], LOCATIONS["intro"], "Onsite, at a venue or live online")}
+sec("locations", "ctc-pale", f'''<div class="ctc-split ctc-loc"><div>{head("Nationwide delivery", LOCATIONS["heading"], LOCATIONS["intro"], "Onsite, at a venue or live online")}
 <ul class="ctc-regs">{"".join(f'<li class="c-{k}">{ic(n)}<div><h3>{ttl}</h3><p>{"".join(f"<span>{x}</span>" for x in l)}</p></div></li>' for n, k, ttl, l in REGIONS)}</ul></div>
 <div class="ctc-map">{svg}</div></div>''', hand(["A more capable", "New Zealand"], "right:max(3%,calc((100cqw - 1180px)/2 - 44px));top:40px"))
 
