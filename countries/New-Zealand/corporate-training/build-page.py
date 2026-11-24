@@ -308,11 +308,11 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-fact div span{display:block;font-size:13px;line-height:1.4;color:var(--mut);margin-top:3px}
 /* ---- 2 glance */
 .ctc-page .ctc-answer{font-size:16px;line-height:1.6;color:var(--ink);margin:0;padding-left:25px;max-width:560px}
-.ctc-page .ctc-note--go{margin:22px 0 0;padding-left:25px}
+.ctc-page .ctc-note--go{margin:14px 0 0;padding-left:25px}
 .ctc-page .ctc-note--go::before{background:#c9913a}
-.ctc-page .ctc-s-glance .ctc-top{margin-bottom:16px}
-.ctc-page .ctc-mapw{container:ctcm/inline-size;min-width:0}
-.ctc-page .ctc-mm{position:relative;max-width:640px;margin:0 auto}
+.ctc-page .ctc-s-glance .ctc-top{margin-bottom:12px}
+.ctc-page .ctc-mapw{container:ctcm/inline-size;min-width:0;width:100%;max-width:640px;margin:0 auto}
+.ctc-page .ctc-mm{position:relative}
 .ctc-page .ctc-mm>svg{display:none}
 .ctc-page .ctc-hub{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:176px;height:176px;margin:0 auto 20px;border-radius:50%;background:var(--n);color:#fff;box-shadow:0 0 0 7px rgba(10,60,73,.08);padding:12px}
 .ctc-page .ctc-hub svg{width:42px;height:26px;margin-bottom:6px}
@@ -322,7 +322,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-node{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--c);border-radius:3px;padding:9px 12px;min-height:56px;font:600 14px/1.25 var(--bf);color:var(--n)}
 .ctc-page .ctc-node i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
 .ctc-page .ctc-node svg{width:58%;height:58%}
-.ctc-page .ctc-gfacts{margin-top:28px}
+.ctc-page .ctc-gfacts{margin-top:20px}
 /* ---- 3 why */
 .ctc-page .ctc-s-why .ctc-split{align-items:stretch}
 .ctc-page .ctc-panel{background:#fff;border:1px solid #e2eae8;border-radius:6px;padding:8px 22px;box-shadow:0 8px 24px rgba(10,60,73,.05)}
@@ -493,13 +493,13 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 @media (max-width:767px){.ctc-page .ctc-course{padding:16px;min-height:0}.ctc-page .ctc-course .ctc-ic{margin-left:0}}
 /* ---- 25 locations */
 .ctc-page .ctc-regs{background:#fff;border:1px solid #e0e8e6;border-radius:6px;padding:4px 20px;box-shadow:0 8px 24px rgba(10,60,73,.05)}
-.ctc-page .ctc-regs li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #e6ecec}
+.ctc-page .ctc-regs li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #e6ecec}
 .ctc-page .ctc-regs li:last-child{border-bottom:0}
-.ctc-page .ctc-regs .ctc-ic{width:48px;height:48px}
+.ctc-page .ctc-regs .ctc-ic{width:44px;height:44px}
 .ctc-page .ctc-regs h3{font-size:15.5px!important}
-.ctc-page .ctc-regs p{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0}
-.ctc-page .ctc-regs p span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 11%,#fff);font-size:13.5px;line-height:1.35;color:var(--n)}
-.ctc-page .ctc-map{max-width:520px;margin:0 auto;width:100%}
+.ctc-page .ctc-regs p{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0}
+.ctc-page .ctc-regs p span{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 11%,#fff);font-size:13px;line-height:1.35;color:var(--n)}
+.ctc-page .ctc-map{max-width:440px;margin:0 auto;width:100%}
 .ctc-page .ctc-map svg{height:auto}
 .ctc-page .ctc-map text{font:600 15px Inter,sans-serif;fill:#173a46;paint-order:stroke;stroke:#f3f6f3;stroke-width:4px;stroke-linejoin:round}
 /* ---- 26 cta */
@@ -646,7 +646,9 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-hero__copy{padding:60px 22px 60px max(44px,calc((100cqw - 1180px)/2))}
 .ctc-page .ctc-hero .ctc-btns,.ctc-page .ctc-cta .ctc-btns{flex-wrap:nowrap}
 .ctc-page .ctc-hero__photo .ctc-img{aspect-ratio:auto}
-.ctc-page .ctc-s-glance .ctc-split{grid-template-columns:43fr 57fr;gap:32px;align-items:center}
+.ctc-page .ctc-s-glance .ctc-split{grid-template-columns:46fr 54fr;gap:28px;align-items:center}
+.ctc-page .ctc-s-glance .ctc-h2{font-size:clamp(26px,2.9cqw,34px)!important}
+.ctc-page .ctc-s-glance .ctc-mapw{max-width:570px}
 .ctc-page .ctc-s-why .ctc-split{grid-template-columns:46fr 54fr;gap:28px}
 .ctc-page .ctc-split--l{grid-template-columns:34fr 66fr}
 .ctc-page .ctc-split--r{grid-template-columns:66fr 34fr}
@@ -665,7 +667,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-cta__copy{max-width:calc(51cqw - max(44px,(100cqw - 1180px)/2) - 18px)}
 .ctc-page .ctc-trust{padding:24px max(44px,calc((100cqw - 1180px)/2))}
 .ctc-page .ctc-enq{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
-.ctc-page .ctc-loc{grid-template-columns:minmax(0,1fr) 42%;gap:20px;align-items:center}
+.ctc-page .ctc-loc{grid-template-columns:minmax(0,1fr) 38%;gap:20px;align-items:center}
+.ctc-page .ctc-loc .ctc-top{margin-bottom:20px}
 .ctc-page .ctc-fgrid{grid-template-columns:1.35fr 1fr 1.1fr 1.25fr;gap:0}
 .ctc-page .ctc-fgcol{padding:0 26px;border-left:1px solid #e3e9e8}
 .ctc-page .ctc-fgcol:first-child{padding-left:0;border-left:0}
@@ -707,15 +710,16 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-hero__copy{background:#12495c url(@@UP@@2026/11/knowles-21st-century-skills-training-new-zealand-hero.webp) no-repeat 0 62%/200% auto}
 .ctc-page .ctc-hero__copy::after{display:none}
 .ctc-page .ctc-aside::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;z-index:0;pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-dark-lake-snowy-peaks-stand-in.webp) no-repeat 50% 100%/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
-.ctc-page .ctc-mt::after{height:clamp(120px,14.7cqw,220px);background:var(--mt) no-repeat center bottom/100% auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+.ctc-page .ctc-mt::after{aspect-ratio:2048/302;background:var(--mt) no-repeat center bottom/100% auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
 .ctc-page .ctc-s-glance{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-s-outcomes{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
-.ctc-page .ctc-s-learn{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-3-stand-in.webp)}
-.ctc-page .ctc-s-prereq{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-4-stand-in.webp)}
-.ctc-page .ctc-s-resources{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-5-stand-in.webp)}
+.ctc-page .ctc-s-learn{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
+.ctc-page .ctc-s-prereq{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
+.ctc-page .ctc-s-resources{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-s-locations{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-mt--flip::after{transform:scaleX(-1)}
-.ctc-page .ctc-mt>.ctc-wrap{padding-bottom:110px}
+.ctc-page .ctc-mt>.ctc-wrap{padding-bottom:14px}
+.ctc-page .ctc-s-outcomes>.ctc-wrap{padding-bottom:110px}
 .ctc-page .ctc-s-why::after{content:"";position:absolute;left:0;bottom:0;width:clamp(420px,46%,760px);aspect-ratio:1116/486;pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-misty-mountains-forest-stand-in.webp) no-repeat left bottom/100% auto;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);mask-composite:intersect}
 .ctc-page .ctc-s-curriculum::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,14cqw,240px);pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-lake-mountains-forest-dark-stand-in.webp) no-repeat center bottom/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
 .ctc-page .ctc-s-choose>.ctc-wrap{padding-bottom:30px}
@@ -840,7 +844,7 @@ sec("audience", "ctc-white", f'''{head("Who should attend", au["heading"], R(au[
 
 # ---------------------------------------------------------------- 12 prereq
 pr = F["prereq"]
-sec("prereq", "ctc-sky ctc-mt", f'''{head("Prerequisites and experience level", pr["heading"], pr["intro"], "Accessible and practical")}
+sec("prereq", "ctc-sky ctc-mt ctc-mt--flip", f'''{head("Prerequisites and experience level", pr["heading"], pr["intro"], "Accessible and practical")}
 <div class="ctc-pre">{"".join(f'<div class="c-{k}">{ic(i)}<div><h3>{x["title"]}</h3><p>{x["line"]}</p></div></div>' for x, i, k in zip(pr["points"], ["cap", "chart", "users"], ["g", "bl", "go"]))}</div>
 <div class="ctc-mint">{I("book")}<p><strong>This is a broad workplace capability course,</strong> not specialist technical training. It helps individuals and teams build the human, digital and thinking skills needed to thrive in today's and tomorrow's workplaces.</p></div>''')
 
@@ -891,7 +895,7 @@ sec("agenda", "ctc-sky", f'''{head("Two-day course agenda", ag["heading"], R(ag[
 
 # ---------------------------------------------------------------- 19 resources
 re_ = F["resources"]
-sec("resources", "ctc-pale ctc-mt", f'''{head("Participant resources", re_["heading"], re_["intro"], "Practical resources for real-world application")}
+sec("resources", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("Participant resources", re_["heading"], re_["intro"], "Practical resources for real-world application")}
 <div class="ctc-split ctc-split--r">{photo("IMG-09")}<div class="ctc-res">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(re_["items"], ["book", "clipboard", "laptop", "doc", "cert"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 20 pricing
@@ -955,7 +959,7 @@ svg = (f'<svg viewBox="0 0 530 640" role="img" aria-label="Map of {COUNTRY} show
        f'<path d="{path(MAP["country"])}" fill="#b5d0de"/>' + "".join(pins) + "</svg>")
 sec("locations", "ctc-pale ctc-mt", f'''<div class="ctc-split ctc-loc"><div>{head("Nationwide delivery", LOCATIONS["heading"], LOCATIONS["intro"], "Onsite, at a venue or live online")}
 <ul class="ctc-regs">{"".join(f'<li class="c-{k}">{ic(n)}<div><h3>{ttl}</h3><p>{"".join(f"<span>{x}</span>" for x in l)}</p></div></li>' for n, k, ttl, l in REGIONS)}</ul></div>
-<div class="ctc-map">{svg}</div></div>''', hand(["A more capable", "New Zealand"], "right:max(4%,calc((100cqw - 1180px)/2 - 20px));top:56px"))
+<div class="ctc-map">{svg}</div></div>''', hand(["A more capable", "New Zealand"], "right:max(3%,calc((100cqw - 1180px)/2 - 44px));top:40px"))
 
 # ---------------------------------------------------------------- 26 cta
 ct = c["cta"]

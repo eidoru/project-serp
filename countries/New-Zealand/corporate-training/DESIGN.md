@@ -32,7 +32,7 @@ Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1�
 
 | Section backgrounds | rotate white · pale `#f3f6f3` · sky `#eaf2f5` · dark; no two neighbours alike; cards are white on pale/sky and tinted (6% of their colour) on white |
 | Section padding | 64px (48px when the page is ≤767px wide), as the draft |
-| Mountain bands | from 1024px up only: 86995 in §2, 86997 in §5 (mirrored) and §25, 87003 in §17, 87009 in §12, 87015 in §19; 86996 in §3; 87002 in §8; 87019 in §10 and §28; pale bands multiply and fade in at the top |
+| Mountain bands | from 1024px up only, behind the cards, never cropped (aspect 2048:302): 86995 in §2, §12 and §19 (both mirrored), 86997 in §5 (mirrored), §17 and §25; 86996 in §3; 87002 in §8; 87019 in §10 and §28; pale bands multiply and fade in at the top. Not used: 87003, 87009, 87015 (cut off in the file) |
 | Fern | drawn in the builder (`fern()`), in the hero callout and the §8 foot |
 | Enquiry | white form card + solid deep-teal panel of the same height: When you enquire, Helpful to include, white contact tiles, lake band |
 | Regions (§25) | one white list, places as chips in the region's colour; pins take the same colour |

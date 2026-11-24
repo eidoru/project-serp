@@ -1,6 +1,6 @@
 # Review notes: New Zealand · 21st Century Skills in the Workplace (page 85460)
 
-Not signed off yet. Preview `ab6a057a5137337b` (autosave 85462, 2026-11-24 11:42), live page unchanged.
+Not signed off yet. Preview `e5223d4c94075b2f` (autosave 85462, 2026-11-24 11:51), live page unchanged.
 
 ## Checks (2026-11-24, on the preview at 320 / 375 / 768 / 1440 / 1920 px)
 | Width | Page | Side scroll | Cut off | Uneven card rows | Section padding | Photos shown |
@@ -75,12 +75,23 @@ Checked again at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no te
 
 Checked again at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no text over a photo, no label over a card or map name.
 
+## Round 3 (user, 2026-11-24)
+| Section | Height at 1920 | Backdrop |
+|---|---|---|
+| §2 glance | 783 → 608 (1440: 906 → 664) | band 1, behind the cards; heading and map slightly smaller |
+| §12 prerequisites | 592 → 496 | was band 4 (its file is cut off at the top) → band 1, mirrored |
+| §17 learn | 651 → 555 | was band 3 (cut off) → band 2 |
+| §19 resources | 622 → 526 | was band 5 (cut off) → band 1, mirrored |
+| §25 locations | 902 → 692 | band 2, behind the list; tighter rows, smaller map |
+
+Each band now has its image's own shape (2048×302), so nothing is cropped at any width. Checked again at all five widths.
+
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.
 2. Fixed line "Trusted by leading organisations" and intro "A trusted training partner" stay (section map, Q3).
-3. Images (round 1): every image made for the draft is used (87041, 87004, 87036, 87023–87028, bands 86995 · 86997 · 87003 · 87009 ·
-   87015, 86996, 87002, 87019) except 86988, the low-resolution copy of 87041. The draft has none for IMG-02, 05, 06, 07, 08, 10
+3. Images (round 1): every image made for the draft is used (87041, 87004, 87036, 87023–87028, bands 86995 · 86997, 86996, 87002,
+   87019) except 86988 (low-resolution copy of 87041) and bands 87003 · 87009 · 87015 (cut off at the top in the file; round 3). The draft has none for IMG-02, 05, 06, 07, 08, 10
    and the Sales card: those keep other Media Library photos.
 4. Avada page options and the 100% Width template are **not set yet**: a preview would put the options on the live old page at once.
    The page CSS hides the title bar, sidebar and theme footer, so the preview already looks right. Set them at Stage 6,
