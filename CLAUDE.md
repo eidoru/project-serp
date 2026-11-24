@@ -35,7 +35,11 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
     Leave the user's own sections (e.g. "Lunch Talks") alone.
   - **Next session:** when the user says "start the next session", use `start_session` with `context: "fresh"` and a
     short brief (job command, stage, tweak list), then name and file it as above. Never fork or hand off to continue a
-    job: both copy the whole history. Sessions started this way are linked to this one; suggest archiving the old
-    session once the new one runs. The user may also start one themselves with the job command.
+    job: both copy the whole history. A session started this way is **nested** under this one, and each of its turns
+    can wake this session and re-send its whole history: **call `detach_session` on it straight after starting it**
+    (user, 2026-11-24), then check it is in its country's section (`move_sessions`). Then suggest archiving the old
+    session. The user may also start one themselves with the job command (never nested).
+  - **Brief for a build session** (2026-11-24): don't list the full mock-ups as inputs. It works from `section-map.md`,
+    `DESIGN.md` and the slices in `templates/sections/`, and opens a full mock-up only when a slice isn't enough.
 - **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
   auto-memory, so other agents and accounts get it too.
