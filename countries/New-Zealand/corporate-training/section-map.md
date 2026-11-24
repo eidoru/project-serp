@@ -1,6 +1,6 @@
 # Section map — 21st Century Skills in the Workplace Training Course in New Zealand
 
-**Waiting for approval** (written 2026-11-24, Stage 1).
+Approved: 2026-11-24 (user, with the 8 open-question defaults)
 Page **85460** (live). Backup of the old content: `live-page.html` (sha `46765f2ecf7e72c2`, 70,478 bytes).
 Starting point (user, 2026-11-24): draft page **86989**, its look, code and words, brought up to the checklist. 86989 and
 its form 87035 stay untouched. Fixed words: `products/corporate-training/fixed-content.json`. Look: `DESIGN.md`.
