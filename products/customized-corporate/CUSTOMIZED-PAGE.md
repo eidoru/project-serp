@@ -61,6 +61,14 @@ Pakistan job (page 84403, the first finished Customized page).
    ask for it. Run **one** tweak round (§4), log it in `review-notes.md` + one audit row, commit, and stop. The next
    list goes in a fresh tweak session. Quick follow-ups on what this round just changed ("a bit more") stay here.
    Record a sign-off if the user gives one, but never start Stage 5 in a tweak session. (Claude: naming in `CLAUDE.md`.)
+   **Learn before you commit** (user, 2026-11-24): sort each item of the list, and write each lasting one down with the date
+   where `AGENTS.md` rule 11 says:
+   - **one-off** (this page's words or a fix of your own mistake) → `review-notes.md` only;
+   - **this product's look on this site** (sizes, spacing, colours, a section's layout) → update `P/DESIGN.md`;
+   - **would come up again on the next page or country** (the user said "always" / "never", or it corrects what a rule
+     or the builder does by default) → the product's `rules/` or `shared/rules/`, and the builder default if there is one;
+   - **unsure** → ask the user in one line, e.g. "Rule for every Lunch Talk, or just this site?".
+   End by listing what you wrote and where, so the user can say "no, one-off".
 
 ## 2. Each stage: read only this, make this, stop here
 Read the matching stage of `products/customized-corporate/WORKFLOW.md` and `shared/rules/stages.md` every time. Read
