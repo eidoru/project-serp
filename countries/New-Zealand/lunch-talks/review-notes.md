@@ -1,5 +1,7 @@
 # Review notes · New Zealand · Lunch Talk (Fear of Networking)
 
+Signed off: 2026-11-24 (user), after round 4, sha `cd34c884869a7dc3`
+
 Preview only. Editor and `page-copy.html`: sha `cd34c884869a7dc3` (2026-11-24, after round 4).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
@@ -37,14 +39,14 @@ Preview only. Editor and `page-copy.html`: sha `cd34c884869a7dc3` (2026-11-24, a
 ## Round 1 (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | Remove the palm leaf on headers | the silver fern is gone from every section header; headings now line up with the cards | needs your check |
-| 2 | Perhaps more margin between sections | 24px → 48px top and bottom (36px on phones) | needs your check |
-| 3 | Hero: facts strip instead of `lt-chips` | full-width white strip, 5 facts with colour icons and dividers (3 + 2 on tablets, a list on phones) | needs your check |
-| 4 | About: a more creative `lt-known` | 5 tilted networking name badges ("HELLO, I'm also called …") in handwriting; 2 per row on phones | needs your check |
-| 5 | Framework: `lt-take` as wide as the grid | 1039 = 1039px at 1440, 1144 = 1144px at 1920 | needs your check |
-| 6 | Workplace: label left, off the image | moved to the section's left edge and the photo's lower curve opened a little; 0 of 441 test points on the photo at 1440 and 1920 | needs your check |
-| 7 | Delivery: `lt-strip` as wide as the grid | 1039 = 1039px, 1144 = 1144px | needs your check |
-| 8 | Customise: remove "Tailored Relevant Real change" | removed | needs your check |
+| 1 | Remove the palm leaf on headers | the silver fern is gone from every section header; headings now line up with the cards | signed off |
+| 2 | Perhaps more margin between sections | 24px → 48px top and bottom (36px on phones) | signed off |
+| 3 | Hero: facts strip instead of `lt-chips` | full-width white strip, 5 facts with colour icons and dividers (3 + 2 on tablets, a list on phones) | signed off |
+| 4 | About: a more creative `lt-known` | 5 tilted networking name badges ("HELLO, I'm also called …") in handwriting; 2 per row on phones | signed off |
+| 5 | Framework: `lt-take` as wide as the grid | 1039 = 1039px at 1440, 1144 = 1144px at 1920 | signed off |
+| 6 | Workplace: label left, off the image | moved to the section's left edge and the photo's lower curve opened a little; 0 of 441 test points on the photo at 1440 and 1920 | signed off |
+| 7 | Delivery: `lt-strip` as wide as the grid | 1039 = 1039px, 1144 = 1144px | signed off |
+| 8 | Customise: remove "Tailored Relevant Real change" | removed | signed off |
 | + | Found while checking | the hero's handwritten label also touched its photo: label moved right, curve opened (0 of 294 points) | fixed |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed, form card = side cards (847px). Live page unchanged.
@@ -52,28 +54,28 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 ## Round 2 (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | Hero: facts strip closer to the buttons, may overlap the image | 24px under the buttons (was 50px); the strip covers the photo's lower edge; handwritten label smaller and clear of the photo (0 of 294 points) | needs your check |
-| 2 | About: replace the name badges with something that fits the theme | white "Commonly known as" card beside the intro, 5 rows with colour icons (option A); B tinted tiles and C wave line shown as alternatives | needs your check |
-| 3 | Workplace: standard image frame like the cards | 16px corners, thin border, same shadow; as tall as the card grid (465 = 465px at 1440, 402 = 402px at 1920); its handwritten label went with the old shape | needs your check |
-| 4 | CTA: "Tailored" overlaps the image | photo ends above the feature row (26px gap at 1440 and 1920) | needs your check |
-| 5 | Top 6: equal card sizes | all 6 cards 197px at 1440 / 1920 / 768 / 375 (242px at 320); the framework and workplace grids also have equal rows now | needs your check |
+| 1 | Hero: facts strip closer to the buttons, may overlap the image | 24px under the buttons (was 50px); the strip covers the photo's lower edge; handwritten label smaller and clear of the photo (0 of 294 points) | signed off |
+| 2 | About: replace the name badges with something that fits the theme | white "Commonly known as" card beside the intro, 5 rows with colour icons (option A); B tinted tiles and C wave line shown as alternatives | signed off |
+| 3 | Workplace: standard image frame like the cards | 16px corners, thin border, same shadow; as tall as the card grid (465 = 465px at 1440, 402 = 402px at 1920); its handwritten label went with the old shape | signed off |
+| 4 | CTA: "Tailored" overlaps the image | photo ends above the feature row (26px gap at 1440 and 1920) | signed off |
+| 5 | Top 6: equal card sizes | all 6 cards 197px at 1440 / 1920 / 768 / 375 (242px at 320); the framework and workplace grids also have equal rows now | signed off |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.
 
 ## Round 3 (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | About: no icon on the "Commonly known as" label | removed (the 5 row icons stay) | needs your check |
-| 2 | Agenda: the curved line goes behind a hovered card | earlier cards now stack above later ones, so the line stays on top; it also ignores the mouse. Tested by hovering cards 1 and 2 | needs your check |
-| 3 | Locations: alternative to the region cards (whitespace) | one white panel of 5 region rows beside the map (572 = 572px at 1440); the three ways to deliver became a strip below; the handwritten label came out | needs your check |
-| 4 | Top 6: cards too high | 197px → 121px at 1440 / 1920 / 768 / 375 (164px at 320); arrow beside the title, two texts shortened | needs your check |
+| 1 | About: no icon on the "Commonly known as" label | removed (the 5 row icons stay) | signed off |
+| 2 | Agenda: the curved line goes behind a hovered card | earlier cards now stack above later ones, so the line stays on top; it also ignores the mouse. Tested by hovering cards 1 and 2 | signed off |
+| 3 | Locations: alternative to the region cards (whitespace) | one white panel of 5 region rows beside the map (572 = 572px at 1440); the three ways to deliver became a strip below; the handwritten label came out | signed off |
+| 4 | Top 6: cards too high | 197px → 121px at 1440 / 1920 / 768 / 375 (164px at 320); arrow beside the title, two texts shortened | signed off |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.
 
 ## Round 4 (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | CTA: the photo cuts off instead of following the wavy top | the photo now reaches up into the wave and is masked with the same curve; the buttons stay clickable. Stacked below the wave on tablets, hidden on phones, as before | needs your check |
-| 2 | Global footer: © 2026–2027, and make it a global rule | page changed; the rule was already in `shared/rules/footer.md` (other session, same day), its template line now says it too; `check-page.py` fails any page without it | needs your check |
+| 1 | CTA: the photo cuts off instead of following the wavy top | the photo now reaches up into the wave and is masked with the same curve; the buttons stay clickable. Stacked below the wave on tablets, hidden on phones, as before | signed off |
+| 2 | Global footer: © 2026–2027, and make it a global rule | page changed; the rule was already in `shared/rules/footer.md` (other session, same day), its template line now says it too; `check-page.py` fails any page without it | signed off |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.
