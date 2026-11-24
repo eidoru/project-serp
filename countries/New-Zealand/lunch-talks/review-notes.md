@@ -85,3 +85,12 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 | # | Request | Done | Status |
 |---|---|---|---|
 | 1 | Global footer: the line above the © bar should span the whole width | bar moved out of the footer's inner wrap: 1095 = 1095px at 1440, 1575 = 1575px at 1920, 753 / 375 / 320 at the smaller widths; text still centred; now a rule in `shared/rules/footer.md` | live (Update 13:42), checked |
+
+## Tweak round after go-live 2 (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Hero: remove `lt-pills`, move the buttons and facts strip up, even over the photo | pills gone; buttons 99px higher at 1440 (80 at 1920, 117 at 1024); the photo is now anchored to the whole hero, so it keeps its size (526px tall at 1440, 557 at 1920) and the facts strip lies over its lower part. The handwritten "Real people / Real conversations" label came out: there was no free spot left that doesn't touch the photo | preview, waiting for Update |
+| 2 | Locations: remove `lt-band` | removed ("Ask About Delivery in Your Location"); the 3 other bands on the page stay | preview, waiting for Update |
+
+Checked 320 / 375 / 768 / 920 / 1024 / 1440 / 1920: no sideways scroll, even rows, 1 H1, no broken images, 4 photos from 768px up. Live page unchanged.
+

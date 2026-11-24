@@ -225,20 +225,16 @@ CSS = r"""
 /* 1 HERO */
 .lt-hero{background:linear-gradient(180deg,#fff 0%,#E9F6F9 100%);overflow:hidden}
 .lt-hero__top{position:relative;margin-top:calc(-1*var(--pad));padding-top:var(--pad)}
-.lt-ph--hero{right:0;top:0;bottom:-34px;width:49.5%}
+.lt-hero__top{position:static}
+.lt-ph--hero{right:0;top:0;bottom:calc(var(--pad) + 20px);width:49.5%}
 .lt-hero__text{width:60%}
 .lt-hero h1{font-size:clamp(32px,4.1cqi,52px)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.08!important;margin:0 0 16px!important;max-width:min(80%,46cqi);text-wrap:balance}
 .lt-hero__desc{font-size:18px;line-height:1.55;max-width:min(74%,520px);margin:0 0 20px!important}
-.lt-page .lt-pills{display:flex;flex-wrap:wrap;gap:12px;max-width:96%;margin:0 0 24px}
-.lt-pills li{flex:1 1 150px;display:flex;align-items:center;gap:10px;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 24%,#fff);border-radius:26px;padding:9px 14px 9px 9px;font-size:14px;line-height:1.3;font-weight:600;color:var(--n)}
-.lt-pills .lt-ic{width:36px;height:36px}
-.lt-pills .lt-ic svg{width:20px;height:20px}
 .lt-page .lt-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -24px rgba(10,40,57,.5);padding:18px 8px;margin:24px 0 0}
 .lt-facts li{display:flex;align-items:center;gap:11px;padding:4px 10px 4px 13px;border-left:1px solid var(--line);font-family:var(--hf);font-weight:700;font-size:15px;line-height:1.3;color:var(--n)}
 .lt-facts li:first-child{border-left:0}
 .lt-facts .lt-ic{width:40px;height:40px}
 .lt-facts .lt-ic svg{width:21px;height:21px}
-.lt-hero__hand{position:absolute!important;right:4px;bottom:-6px;z-index:2;font-size:22px!important}
 
 /* 2 ABOUT */
 .lt-about__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.86fr);gap:16px}
@@ -489,9 +485,9 @@ CSS = r"""
 }
 @container lt (max-width:860px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-hero__hand{display:none}
+.lt-head .lt-hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:10px 0 16px}
-.lt-hero h1,.lt-hero__desc,.lt-page .lt-pills{max-width:none}
+.lt-hero h1,.lt-hero__desc{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;aspect-ratio:16/9}
 .lt-ph--hero,.lt-ph--cta,.lt-ph--del{margin:0;height:auto}
 .lt-ph--hero .lt-img,.lt-ph--cta .lt-img,.lt-ph--del .lt-img{clip-path:none;border-radius:20px 20px 90px 20px;overflow:hidden}
@@ -525,7 +521,6 @@ CSS = r"""
 .lt-wrap{padding:0 18px}
 .lt-g3,.lt-g5,.lt-flow,.lt-steps,.lt-about__grid,.lt-wp__cards{grid-template-columns:minmax(0,1fr)}
 .lt-g5>*,.lt-g5>:nth-child(4),.lt-flow>*,.lt-flow>:nth-child(4),.lt-steps>*,.lt-steps>:nth-child(4){grid-column:auto}
-.lt-pills li{flex:1 1 100%}
 .lt-page .lt-facts{grid-template-columns:minmax(0,1fr);row-gap:0;padding:6px 16px}
 .lt-facts>*,.lt-facts>:nth-child(4){grid-column:auto}
 .lt-facts li{border-left:0;border-top:1px solid var(--line);padding:11px 0}
@@ -579,8 +574,6 @@ CSS = RAW.strip() + "\n" + CSS
 H = [DEFS]
 
 # 1 HERO
-pills = [("chat", "g", "Start conversations with ease"), ("shield", "b", "Build confidence in any room"),
-         ("handshake", "a", "Turn introductions into connections")]
 facts = [("clock", "g", "30–120 Minutes"), ("laptop", "b", "Onsite / Virtual / Hybrid"), ("users", "a", "All Employee Levels"),
          ("gear", "c", "Customisable"), ("pin", "p", "Delivered Across New Zealand")]
 H.append(f'''<section id="lt-hero" class="lt-section lt-hero lt-wvb">
@@ -588,10 +581,9 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-hero lt-wvb">
 <p class="lt-eyebrow">Lunch Talk · Networking Confidence</p>
 <h1>10 Ways to Overcome a Fear of Networking Lunch Talk in New Zealand</h1>
 <p class="lt-hero__desc">A practical corporate lunch talk that helps teams in New Zealand swap networking nerves for confident, genuine conversations.</p>
-<ul class="lt-pills">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in pills)}</ul>
 {BTNS}
 </div></div>
-{photo("IMG-01", "hero", "60% 40%", hero=True)}{hand("Real people", "Real conversations", cls="lt-hero__hand")}</div>
+{photo("IMG-01", "hero", "60% 40%", hero=True)}</div>
 <div class="lt-wrap"><ul class="lt-facts">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in facts)}</ul></div>
 </section>''')
 
@@ -766,7 +758,6 @@ H.append(f'''<section id="lt-locations" class="lt-section lt-locs">
 <ul class="lt-card lt-regions">{"".join(f'<li class="c-{ROT[i]}">{ic("pin")}<span><b>{t}</b><span>{", ".join(SHOW.get(n, n) for n in cs)}</span></span></li>' for i, (t, cs) in enumerate(REG))}</ul></div>
 {nzmap()}</div>
 <div class="lt-strip">{"".join(f'<span>{I(n)}{t}</span>' for n, t in how)}</div>
-{band("pin", "b", "Ask About Delivery in Your Location", "Anywhere in New Zealand, onsite or online. Tell us where your team is based.", "Ask About Your Location", "#lt-contact")}
 </div></section>''')
 
 # 10 RELATED (decision 5; pages checked 2026-11-24, DOMAIN.md)

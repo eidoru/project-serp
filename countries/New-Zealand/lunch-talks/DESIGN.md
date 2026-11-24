@@ -15,7 +15,7 @@
 | Icon rotation | green → blue → amber → coral → purple: **solid colour circles with white line icons** |
 | Card tints | green `#E6F7F2` · blue `#EAF5FD` · amber `#FFF6E0` · coral `#FEEFEB` · purple `#F1EEFD` (deepened a little from the mock-ups so cards stand out, D3) |
 | Headings | heavy (800), tightly tracked sans, one colour · small letter-spaced UPPERCASE green label above · 1–2 line intro |
-| Signature motifs | (1) **thin flowing wave lines** (green/blue, 1–2 px SVG) at section edges and corners · (2) **handwritten Caveat tagline** at a slight angle, in a few sections only, never touching a photo |
+| Signature motifs | (1) **thin flowing wave lines** (green/blue, 1–2 px SVG) at section edges and corners · (2) **handwritten Caveat tagline** at a slight angle, in a few sections only, never touching a photo (none in the hero since 2026-11-24) |
 | Photo shape | a large **curved, wave-cut edge** (hero, delivery, CTA); Workplace uses the standard card frame: 16 px corners, thin border, soft shadow (user, 2026-11-24) |
 | Buttons | solid deep green with "→" + white with a thin green outline; pill-ish 12 px radius |
 | Section spacing | 48px top and bottom, 36px on phones (user, 2026-11-24; was 24px) |
@@ -25,7 +25,7 @@
 ## Sections
 | Section | Layout from the mock-up |
 |---|---|
-| Hero | text left, wave-cut photo right to the edge; 3 tinted benefit pills; 2 buttons; full-width white strip of 5 facts, 24 px under the buttons and over the lower edge of the photo (user, 2026-11-24) |
+| Hero | text left, wave-cut photo right to the edge; 2 buttons straight under the intro (no benefit pills, no handwritten label); full-width white strip of 5 facts, 24 px under the buttons, laid over the photo's lower part (the photo is anchored to the whole hero and ends 20 px above the strip's bottom) (user, 2026-11-24) |
 | About | intro left + white "Commonly known as" card right (plain title, 5 rows with colour icons); 3 white cards with check lists + a narrow 4th "New Zealand workplace context" card |
 | Framework | navy band, 10 white cards 5×2, number chip + icon circle |
 | Formats | 5 tinted flow cards joined by a curved line; 5 tinted duration cards |
@@ -33,7 +33,7 @@
 | Workplace | card-framed photo left, as tall as the 2×3 white cards right; no tagline |
 | Delivery | 3 tinted cards with a small line illustration; wave-cut photo top right; white strip of 3 facts as wide as the cards |
 | Customise | 5 white cards, icon left-aligned on top; pale green band, no tagline |
-| Locations | text + one white panel of 5 regions (pin in the map's colour, towns on one line) left, map right; white strip of 3 ways to deliver below; no region cards (user, 2026-11-24) |
+| Locations | text + one white panel of 5 regions (pin in the map's colour, towns on one line) left, map right; white strip of 3 ways to deliver below; no region cards and no closing band (user, 2026-11-24) |
 | Related | 3×2 low cards (about 120 px), all the same height: tinted icon side, title with a small round arrow, 2-line text |
 | FAQ | 2 columns, tinted number circles |
 | CTA | navy band, wave-cut photo right, 2 buttons; 3 feature items in their own row below the photo; the photo's top follows the band's wavy edge (user, 2026-11-24) |
