@@ -150,10 +150,10 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | Stage 6: final photos in, preview on 83730 (sha b305676bf5623f6a, 2026-11-24), live page unchanged; SEO (title = full H1, user) and page options set in the open editor tab, not saved; the user clicks Update there |
+| Status | Live, checked 2026-11-24 (sha b305676bf5623f6a, the user's Update 12:48); form test by the user and final sign-off open |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
-| Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
+| Staging post ID | **83730** (a *page*; publish, template 100% Width, featured image 87051, modified 2026-11-24; before our Update: template default, last modified 2024-05-14) |
 | Staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=83730&action=edit |
 | Lunch Talk form ID | **87048** "Lunch Talks Enquiry in New Zealand" (imported 2026-11-24 from Qatar 90291, localised: `nz`, subject *New Lunch Talks Enquiry in New Zealand*, From *Knowles Training Institute New Zealand · clyde@ssgc.group*, to contact@knowlesti.sg, email in green/navy; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
 | Final images | hero **87051** · workplace **87052** · delivery **87050** · CTA **87049** (`2026/11/fear-of-networking-lunch-talk-new-zealand-<section>.webp`, 2026-11-24) |

@@ -2,7 +2,7 @@
 
 Signed off: 2026-11-24 (user), after round 4, sha `cd34c884869a7dc3`
 
-Preview only. Editor and `page-copy.html`: sha `cd34c884869a7dc3` (2026-11-24, after round 4).
+Live 2026-11-24: sha `b305676bf5623f6a` (signed-off layout + final photos).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
@@ -30,10 +30,9 @@ Preview only. Editor and `page-copy.html`: sha `cd34c884869a7dc3` (2026-11-24, a
 - The page's own text has no "Israel" (the word is only in the form's phone-country list).
 
 ## For the user
-- IMG-02's stand-in (a walker at a lake) doesn't match the topic; the Stage 5 photo replaces it.
-- **Page options not set yet, on purpose:** a preview save writes Avada page options to the live page at once, so title bar Hide,
-  footer No and Show First Featured Image No would change the old live page. CSS hides the title bar and theme footer in our page
-  meanwhile. Set them, and the 100% Width template, in Stage 6 in the tab the user clicks Update in.
+- Live since 2026-11-24 (sha `b305676bf5623f6a`); final photos in, page options and SEO set with the Update.
+- SEO title = full H1 (user), 634 px: Google may cut the end.
+- Between about 875 and 920 px the workplace photo is narrow and trims the backs of both heads.
 - Not tested: the form (the user sends the test enquiry).
 
 ## Round 1 (user, 2026-11-24)
