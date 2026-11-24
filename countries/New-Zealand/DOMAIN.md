@@ -105,7 +105,7 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | Stage 5: image prompts written (14 images), **waiting for the photos**; layout signed off (user, 2026-11-24); preview of 85460 = sha 079d6f4cf964cfd9, live page unchanged |
+| Status | Stage 6: final photos in, preview of 85460 = sha 7d70484ee5201f24, live page unchanged; SEO, template and options next, then the user's Update |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in New Zealand (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in New Zealand) |
 | Course staging page URL | https://newzealand.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-new-zealand/ |
 | Course staging post ID | **85460** (publish, template Site Width (default), no featured image, last modified 2025-04-07, REST 2026-11-24) |
@@ -114,7 +114,7 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 | Currency | **SGD** (as page 85460 shows; user confirmed 2026-11-24) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 85460, user confirmed 2026-11-24; the mock-up/draft prices in `$ + GST` are **not** used) |
 | Top 6 course categories | Leadership `/leadership-training-courses-in-new-zealand/` · Corporate Communication `/corporate-communication-training-courses-in-new-zealand/` · Customer Service `/customer-service-training-courses-in-new-zealand/` · Sales `/sales-training-courses-in-new-zealand/` · Personal Development `/personal-development-training-courses-in-new-zealand/` · Interpersonal Skills `/interpersonal-skills-training-courses-in-new-zealand/` (all 200; default accepted by the user 2026-11-24) |
-| Image library | **Waiting for 14 photos** (`corporate-training/image-prompts.md`: IMG-02, 04–10 and CARD-01…06; IDs go here). **Final already** (user, 2026-11-24, the images made for draft 86989, whiteboard words included): IMG-01 = 87041 · IMG-03 = 87004 · IMG-11 = 87036; bands 86995, 86996, 86997, 87002 and the §28 lake 87019. IMG-12/13 not used. CARD-01…06 = the six §24 course cards (Leadership · Corporate Communication · Customer Service · Sales · Personal Development · Interpersonal Skills), outside the checklist's numbers |
+| Image library | Final, 2026-11-24 (alt text in `corporate-training/image-prompts.md` and the builder): IMG-01 = **87041** · 02 = **87053** · 03 = **87004** · 04 = **87062** · 05 = **87055** · 06 = **87054** · 07 = **87065** · 08 = **87064** · 09 = **87066** · 10 = **87063** · 11 = **87036** · course cards CARD-01 Leadership **87059** · 02 Corporate Communication **87056** · 03 Customer Service **87057** · 04 Sales **87061** · 05 Personal Development **87060** · 06 Interpersonal Skills **87058**. 87041, 87004 and 87036 are the images made for draft 86989, final with their whiteboard words (user, 2026-11-24); bands 86995, 86996, 86997, 87002 and the §28 lake 87019 final too. IMG-12/13 not used |
 
 ## First-page decisions (ask once, in one message, on the domain's first course page)
 | # | Decision | Options (default first) | Notes |
