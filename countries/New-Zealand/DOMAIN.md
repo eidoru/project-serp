@@ -156,7 +156,7 @@ Training Courses*), 24 numbered sections.
 | Staging post ID | **83730** (a *page*; publish, template 100% Width, featured image 87051, modified 2026-11-24; before our Update: template default, last modified 2024-05-14) |
 | Staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=83730&action=edit |
 | Lunch Talk form ID | **87048** "Lunch Talks Enquiry in New Zealand" (imported 2026-11-24 from Qatar 90291, localised: `nz`, subject *New Lunch Talks Enquiry in New Zealand*, From *Knowles Training Institute New Zealand · clyde@ssgc.group*, to contact@knowlesti.sg, email in green/navy; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
-| Final images | hero **87079** · workplace **87078** · delivery **87080** · CTA **87081** (`2026/11/fear-of-networking-lunch-talk-new-zealand-<section>.webp`, second set, uploaded 2026-11-24; alt text not set yet). First set 87049–87052 deleted (user) |
+| Final images | hero **87079** · workplace **87078** · delivery **87080** · CTA **87081** (`2026/11/fear-of-networking-lunch-talk-new-zealand-<section>.webp`, second set, uploaded 2026-11-24; alt text set 2026-11-24). First set 87049–87052 deleted (user) |
 | Brand accent colour | deep green `#0A5A51` (buttons) on navy `#0A2839` (Lunch Talk mock-ups); full palette in `lunch-talks/DESIGN.md` |
 
 ## First-page decisions (ask once, in one message, before the section map is approved)
