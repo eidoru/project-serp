@@ -145,3 +145,5 @@ list from the mock-up (those are names of one topic, not talks).
 5. **§10:** the six above, or six closer to networking (Building Rapport, Making a Great First Impression, Body Language Basics,
    Active Listening, Assertiveness, Communication Strategies)? *Default: the six above.*
 6. **Phone number** +65 6714 6663 shown in Get in touch, as the mock-up? *Default: yes* (the only number on the site).
+7. **Fonts:** Plus Jakarta Sans + Inter + Caveat (as the live Customised page 86852 and the course draft 86989), or Hanken Grotesk
+   + Caveat (closest to the mock-ups, the draft in `DESIGN.md`)? *Default: Plus Jakarta Sans + Inter + Caveat*, one look per site.

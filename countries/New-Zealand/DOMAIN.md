@@ -182,6 +182,12 @@ Training Courses*), 24 numbered sections.
 Talks*). Topic shown: Active Listening (design only). The staging topic is the fear of networking.
 
 ## Notes for Lunch Talks (2026-11-24, read-only checks)
+- **No Lunch Talk draft to work from** (looked up read-only 2026-11-24, at the user's request): the site's only drafts are
+  86989 (course page), 85367 "Leadership Training Courses format" (2024) and 81023 "Courses Calendar" (2022); nothing
+  private, pending, scheduled or in the trash, and no drafts among posts. No Lunch Talk page is in the new style (no Code
+  Block or Forminator form). Autosave 84540 on 83730 is the old text, from 2024. No lunch talk item in the Avada library.
+- **What can be reused as a site look:** the two newest builds, 86852 (live) and draft 86989, both use **Plus Jakarta Sans +
+  Inter + Caveat**.
 - **No Lunch Talk form yet.** Forminator holds 86974 "Customized Corporate Training in New Zealand" and 87035
   "Corporate Training Course Enquiry in New Zealand", both published, neither ours.
 - **Related talks checked (publish, 200):** Active Listening 83746 · Assertiveness 83783 · Body Language Basics 83841 ·
