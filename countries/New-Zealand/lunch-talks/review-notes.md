@@ -107,3 +107,13 @@ Faults the agent saw in the first set (the user did not list any):
 - **CTA:** man in green looks past the man he greets; foreground table and plant; nearly the same scene as the hero. Handshakes in 3 of the 4 photos.
 
 **87049–87052 deleted from the Media Library (user, 2026-11-24)**: the live page shows broken photos until Stage 6 and the Update. When the new images are in (a fresh session, Stage 6): swap `PHOTOS` + focal points in `build-page.py`, set the Media Library alt text, and move the featured image and the Facebook / X image off 87051. New file names end in `-2` so the old uploads stay untouched until the user decides. All 4 alt texts changed with the new scenes. `images/` is empty (the user cleared it); the first set is still in the Media Library (87049–87052) and in git.
+
+## Stage 6, second photo set (2026-11-24)
+| Slot | Media ID | Focal point | Seen in its slot at 820 / 880 / 920 / 1024 / 1440 / 1920 |
+|---|---|---|---|
+| Hero | 87079 | 60% 12% | face and hand clear at every width; the man's hands are partly under the facts strip at 880 / 920 |
+| Workplace | 87078 | 40% 40% | face and both hands in frame; the two colleagues drop out of the narrow crop at 880 / 920 |
+| Delivery | 87080 | 62% 12% | face and hands above the cards; the badge is hidden by them |
+| CTA | 87081 | 62% 8% | face and both hands in frame, top of the head not cut |
+
+Preview only (b797966288e93a7c); waiting for the user's Update.

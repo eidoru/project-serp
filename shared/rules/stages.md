@@ -108,6 +108,8 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
   A draft page: Save Draft as usual. **The user clicks Update / Publish.**
 - **SEO title wider than 600 px:** ask the user; the H1 is never shortened for it. NZ Lunch Talk (2026-11-24): keep the full
   H1 (634 px); `check-seo.py` then reports that one error on purpose.
+- **Photos uploaded again under the same file names:** add `?v=2` to their URLs in the builder, because browsers keep the old file
+  for about 186 days (NZ Lunch Talk, 2026-11-24). A new file name avoids it.
 - Media Library alt text: ask first (it saves at once). Use the alt text from `image-prompts.md`.
 
 ## Stage 7 · Live check (after the user's Update)
