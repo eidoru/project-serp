@@ -441,7 +441,7 @@ CSS = r"""
 .lt-fcol .lt-more{color:#7FD6B5;font-weight:700}
 .lt-fcon li{display:flex;gap:12px;align-items:flex-start}
 .lt-fcon svg{width:20px;height:20px;color:#7FD6B5;flex:none;margin-top:2px}
-.lt-fbar{margin-top:18px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#C9DAE2;text-align:center}
+.lt-fbar{margin-top:18px;padding:16px 28px 0;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#C9DAE2;text-align:center}
 
 /* Forminator (form 87048) */
 .lt-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
@@ -853,7 +853,7 @@ H.append(f'''<footer id="lt-footer" class="lt-footer">{divider()}<div class="lt-
 <li>{I("pin")}<span>Training delivered across New Zealand, onsite or online</span></li>
 <li>{I("clock")}<span>We reply in less than 1 working day</span></li>
 <li>{ext(SITE + "/contact-us/", "Send an Enquiry &rarr;", "lt-more")}</li></ul></div>
-</div><div class="lt-fbar">© {YEAR} Knowles Training Institute New Zealand. All rights reserved.</div></div></footer>''')
+</div></div><div class="lt-fbar">© {YEAR} Knowles Training Institute New Zealand. All rights reserved.</div></footer>''')
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">\n')

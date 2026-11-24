@@ -3,7 +3,7 @@
 Signed off: 2026-11-24 (user), after round 4, sha `cd34c884869a7dc3`
 
 Live 2026-11-24: sha `b305676bf5623f6a` (signed-off layout + final photos).
-Final sign-off: 2026-11-24 (user). Open: the user tests the enquiry form later.
+Final sign-off: 2026-11-24 (user). Form tested by the user (emails arrived).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
@@ -34,7 +34,7 @@ Final sign-off: 2026-11-24 (user). Open: the user tests the enquiry form later.
 - Live since 2026-11-24 (sha `b305676bf5623f6a`); final photos in, page options and SEO set with the Update.
 - SEO title = full H1 (user), 634 px: Google may cut the end.
 - Between about 875 and 920 px the workplace photo is narrow and trims the backs of both heads.
-- Not tested: the form (the user tests it later, 2026-11-24).
+- Form tested by the user: the enquiry emails arrived (2026-11-24).
 - Media Library alt text added to 87049–87052 (user OK, 2026-11-24).
 
 ## Round 1 (user, 2026-11-24)
@@ -80,3 +80,8 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 | 2 | Global footer: © 2026–2027, and make it a global rule | page changed; the rule was already in `shared/rules/footer.md` (other session, same day), its template line now says it too; `check-page.py` fails any page without it | signed off |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.
+
+## Tweak after go-live (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Global footer: the line above the © bar should span the whole width | bar moved out of the footer's inner wrap: 1095 = 1095px at 1440, 1575 = 1575px at 1920, 753 / 375 / 320 at the smaller widths; text still centred; now a rule in `shared/rules/footer.md` | preview, waiting for Update |

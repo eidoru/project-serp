@@ -27,3 +27,5 @@
 | 22 | 2026-11-24 | 7 | Media Library alt text set on 87049 · 87050 · 87051 · 87052 from `image-prompts.md` (user OK; were empty) | **live** (media only) |
 | 23 | 2026-11-24 | 8 | `retro.md` written; Stage 6 rules in `shared/rules/stages.md` (published page: SEO + options in the Update tab with no extra preview save; SEO title over 600 px → ask); 3 rows in `shared/ideas.md` | — |
 | 24 | 2026-11-24 | 7 | **Final sign-off** (user). Open: the user tests the enquiry form later | — |
+| 25 | 2026-11-24 | 7 | The user tested the enquiry form: emails arrived | — |
+| 26 | 2026-11-24 | 4 | Tweak (user): footer © bar line full width. `live-page.html` rebuilt on disk from the saved content's container + `page-copy.html` (sha 2be3d32a85d6aded = REST raw) and committed; 2 edits in the editor, `kti.save` (sha dae4ad1ec784d785), Preview Changes; checked at 320 / 375 / 768 / 1440 / 1920; live page unchanged (b305676bf5623f6a) | preview only |
