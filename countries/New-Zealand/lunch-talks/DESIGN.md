@@ -15,23 +15,24 @@
 | Icon rotation | green → blue → amber → coral → purple: **solid colour circles with white line icons** |
 | Card tints | green `#E6F7F2` · blue `#EAF5FD` · amber `#FFF6E0` · coral `#FEEFEB` · purple `#F1EEFD` (deepened a little from the mock-ups so cards stand out, D3) |
 | Headings | heavy (800), tightly tracked sans, one colour · small letter-spaced UPPERCASE green label above · 1–2 line intro |
-| Signature motifs | (1) **thin flowing wave lines** (green/blue, 1–2 px SVG) at section edges and corners · (2) **silver fern** line icon beside the section label · (3) **handwritten Caveat tagline** at a slight angle, in a few sections only |
+| Signature motifs | (1) **thin flowing wave lines** (green/blue, 1–2 px SVG) at section edges and corners · (2) **handwritten Caveat tagline** at a slight angle, in a few sections only, never touching a photo · (3) **networking name badges** (About) for "commonly known as" |
 | Photo shape | a large **curved, wave-cut edge** (hero, workplace, delivery, CTA); no straight-edged photos in those slots |
 | Buttons | solid deep green with "→" + white with a thin green outline; pill-ish 12 px radius |
+| Section spacing | 48px top and bottom, 36px on phones (user, 2026-11-24; was 24px) |
 | Dark bands | Framework and closing CTA on navy `#0A2839` with faint wave lines (CSS/SVG; no scenery photo) |
-| Dropped | logo/menu bar (U1), section numbers "7." "8." "9." (D1), landscape photo backgrounds, the template's own footer |
+| Dropped | logo/menu bar (U1), section numbers "7." "8." "9." (D1), landscape photo backgrounds, the template's own footer, the silver fern beside section labels (user, 2026-11-24) |
 
 ## Sections
 | Section | Layout from the mock-up |
 |---|---|
-| Hero | text left, wave-cut photo right to the edge; 3 tinted benefit pills; row of outlined fact chips; 2 buttons |
-| About | chips row; 3 white cards with check lists + a narrow 4th "New Zealand workplace context" card |
+| Hero | text left, wave-cut photo right to the edge; 3 tinted benefit pills; 2 buttons; full-width white strip of 5 facts (user, 2026-11-24) |
+| About | 5 name badges; 3 white cards with check lists + a narrow 4th "New Zealand workplace context" card |
 | Framework | navy band, 10 white cards 5×2, number chip + icon circle |
 | Formats | 5 tinted flow cards joined by a curved line; 5 tinted duration cards |
 | Audience | 5 white cards, centred icon on top |
 | Workplace | wave-cut photo left, 2×3 white cards right |
-| Delivery | 3 tinted cards with a small line illustration; wave-cut photo top right; white strip of 3 facts |
-| Customise | 5 white cards, icon left-aligned on top; pale green band |
+| Delivery | 3 tinted cards with a small line illustration; wave-cut photo top right; white strip of 3 facts as wide as the cards |
+| Customise | 5 white cards, icon left-aligned on top; pale green band, no tagline |
 | Locations | text left, map right with coloured pins; 5 white region cards |
 | Related | 3×2 cards with icon circle and round arrow button |
 | FAQ | 2 columns, tinted number circles |

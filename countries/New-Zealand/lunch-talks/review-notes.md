@@ -1,8 +1,8 @@
 # Review notes · New Zealand · Lunch Talk (Fear of Networking)
 
-Preview only. Editor and `page-copy.html`: sha `5f3c5b80dffe51b2` (2026-11-24).
+Preview only. Editor and `page-copy.html`: sha `26be9fe1f441175b` (2026-11-24, after round 1).
 
-## Mock-up vs page (before the user's first review, 2026-11-24)
+## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
 |---|---|---|
 | 1 Hero | wave-cut photo to the right edge, tinted pills, fact chips, wave lines, handwritten tagline | talk title is the H1; one tagline; 5 facts |
@@ -33,3 +33,18 @@ Preview only. Editor and `page-copy.html`: sha `5f3c5b80dffe51b2` (2026-11-24).
   footer No and Show First Featured Image No would change the old live page. CSS hides the title bar and theme footer in our page
   meanwhile. Set them, and the 100% Width template, in Stage 6 in the tab the user clicks Update in.
 - Not tested: the form (the user sends the test enquiry).
+
+## Round 1 (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Remove the palm leaf on headers | the silver fern is gone from every section header; headings now line up with the cards | needs your check |
+| 2 | Perhaps more margin between sections | 24px → 48px top and bottom (36px on phones) | needs your check |
+| 3 | Hero: facts strip instead of `lt-chips` | full-width white strip, 5 facts with colour icons and dividers (3 + 2 on tablets, a list on phones) | needs your check |
+| 4 | About: a more creative `lt-known` | 5 tilted networking name badges ("HELLO, I'm also called …") in handwriting; 2 per row on phones | needs your check |
+| 5 | Framework: `lt-take` as wide as the grid | 1039 = 1039px at 1440, 1144 = 1144px at 1920 | needs your check |
+| 6 | Workplace: label left, off the image | moved to the section's left edge and the photo's lower curve opened a little; 0 of 441 test points on the photo at 1440 and 1920 | needs your check |
+| 7 | Delivery: `lt-strip` as wide as the grid | 1039 = 1039px, 1144 = 1144px | needs your check |
+| 8 | Customise: remove "Tailored Relevant Real change" | removed | needs your check |
+| + | Found while checking | the hero's handwritten label also touched its photo: label moved right, curve opened (0 of 294 points) | fixed |
+
+Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed, form card = side cards (847px). Live page unchanged.

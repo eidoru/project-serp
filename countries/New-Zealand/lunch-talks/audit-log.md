@@ -12,3 +12,4 @@
 | 8 | 2026-11-24 | 3 | `kti-browser.js` installed on this origin (sha c1de3fef0ae653d5) | — (browser storage only) |
 | 9 | 2026-11-24 | 3 | Editor 83730: old content cleared, 1 container (100% interior width, padding 0) + 1 Code Block; pasted (sha 22e22caff36314e3), Preview Changes | preview only |
 | 10 | 2026-11-24 | 3 | Form textarea taller on desktop, 2 labels to 12px: `kti.apply` (sha 5f3c5b80dffe51b2), Preview Changes; checked at 5 widths; live page unchanged (modified 2024-05-14) | preview only |
+| 11 | 2026-11-24 | 4 | Review round 1 (user, 8 tweaks + 1 found): saved content checked unchanged (237c05383c7872db), `kti.apply` (sha 26be9fe1f441175b), Preview Changes; checked at 5 widths; live page unchanged | preview only |
