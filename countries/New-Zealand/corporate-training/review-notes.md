@@ -120,8 +120,10 @@ Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken i
 | 2 | §5: remove "Stronger people Brighter New Zealand", shorter, the cards first | line removed; 604 → 518 at 1920, 661 → 576 at 1440; bigger icons and titles; band at 60% behind the cards |
 | 3 | §20: no Enquire now buttons on the cards | removed from all four (section 700 → 640 at 1920); "Request a quote" in the discounts band stays |
 
-Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images, no small text. Still next to each other: §7's drawn
-hills and §8's lake photo; §25's band and §26's CTA photo (left as they are: not asked).
+Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images, no small text.
+
+**Follow-up (user: "Yes, both pairs"):** §7's drawn hills (next to §8's lake photo) and §25's mountain band (next to §26's photo) removed.
+Background images are now in §1 · 3 · 5 · 8 · 10 · 12 · 17 · 22 · 26 · 28: none next to each other. Checked again at all five widths.
 
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
