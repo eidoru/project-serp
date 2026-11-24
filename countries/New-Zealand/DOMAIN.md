@@ -14,23 +14,23 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site URL | https://newzealand.knowlesti.com/ |
 | wp-admin | https://newzealand.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://newzealand.knowlesti.com/wp-admin/post-new.php?post_type=page |
-| Login | **Looks hidden** (`/wp-admin/` is 404 signed out; WPS Hide Login to be confirmed once signed in) (2026-11-24). The user signs in |
+| Login | **WPS Hide Login 1.9.20** active: `/wp-admin/` is 404 signed out; the user signs in (2026-11-24) |
 | Page builder (`shared/domains.md`) | **Avada** (old domain; the page shows theme Avada 7.17, 2026-11-24) |
-| Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
+| Theme · editor | **Avada 7.17 + Avada Builder 3.17** (Avada Core 5.17), classic back-end builder; no Elementor among the active plugins (2026-11-24) |
 | Code Block encoding | e.g. On (base64) |
-| WordPress | |
+| WordPress | 7.1.5 (2026-11-24) |
 | Full-width template name | e.g. *100% Width* |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
 | Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-24) |
 | Theme fonts loaded | none from Google Fonts on the home page; the Customised page 86852 loads its own (Plus Jakarta Sans, Inter, Caveat). Load the page's own Google Fonts (2026-11-24) |
-| Forms plugin | Forminator (confirm installed; the user installs it if not) |
+| Forms plugin | **Forminator 1.58.6** active; WPForms Lite 2.0.5.1 active too, not used by us (2026-11-24) |
 | reCAPTCHA | v2 Checkbox keys set by the user? |
-| Other plugins | |
+| Other plugins | Yoast SEO 28.9 · WP Mail SMTP 4.10.4 · Wordfence 9.1.1 · Site Kit 1.192.0 · Joinchat 6.4.4 · Tawk.to 0.9.3 (2026-11-24) |
 | Contact email | contact@knowlesti.sg |
-| Form "From" | Knowles Training Institute New Zealand · it@ssgc.group or clyde@ssgc.group (= the WP Mail SMTP sender) |
+| Form "From" | **Knowles Training Institute New Zealand · clyde@ssgc.group** (WP Mail SMTP, 2026-11-24) |
 | Phone default | New Zealand `nz` +64 |
-| Server stable? | Yes: every public page and REST request answered 200 or a true 404 on 2026-11-24 |
-| Access confirmed on | <date> — by <agent> in its browser |
+| Server stable? | Yes: every page and REST request answered normally on 2026-11-24, signed in and out |
+| Access confirmed on | 2026-11-24 — Claude (Opus 5.5), the Claude app's built-in browser, signed in by the user (account 6, administrator) |
 
 ## URLs
 | Page | URL (post ID, status) |
@@ -88,11 +88,14 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 ## Notes for this site
 - A plain `curl` gets **HTTP 406** (bot protection); read pages in the browser (2026-11-24). Cloudflare email protection
   is on, as on Pakistan.
-- **Earlier work on the course page, outside this project (found 2026-11-24):** on 2026-11-05, 11:32–15:46, account 6
-  uploaded 17 images that show the scenes of the NZ course mock-ups: 86988 hero stand-in · 86995–87019 mountain bands ·
-  87004 learning-by-doing · 87023–87028 six related-course cards · 87036 get-started · 87041 hero 2560×1270. The public
-  page 85460 is unchanged since 2025-04-07, so a draft, autosave or copy may exist in wp-admin. **Look for it before any
-  paste** (drafts, the 85460 autosave, Forminator forms) and ask the user which version wins.
+- **Earlier work on the course page, outside this project (looked up read-only 2026-11-24):** a separate **draft page
+  86989** "21st Century Skills in the Workplace Training Course in New Zealand" (slug `course-template-21st-century-skills-draft`,
+  100% Width, account 6, last saved 2026-11-05 15:52, 30+ revisions) and **Forminator form 87035** "Corporate Training
+  Course Enquiry in New Zealand" (0 submissions), plus 17 images uploaded that day (86988–87041).
+  The draft is a near copy of the mock-ups: 24 sections, 8 modules, 20 FAQs, mock-up form fields, prices in `$ + GST`
+  (679.97 · 289.97 · 439.97 · 589.97). It is Avada containers with 26 text elements + 1 Code Block, not the 28-section
+  checklist page. Page 85460 itself has **no** newer autosave or revision, so a preview there overwrites none of this work.
+  Leave 86989 and 87035 alone unless the user says otherwise.
 
 ---
 
