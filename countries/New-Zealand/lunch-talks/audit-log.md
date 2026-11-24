@@ -17,3 +17,4 @@
 | 13 | 2026-11-24 | 4 | Review round 3 (user, 4 tweaks): saved content checked unchanged (237c05383c7872db), `kti.apply` (sha a12e2436d3ec1d23), Preview Changes; checked at 5 widths + real hover on the agenda cards; live page unchanged | preview only |
 | 14 | 2026-11-24 | 4 | Review round 4 (user, 2 tweaks): saved content checked unchanged (237c05383c7872db), `kti.apply` (sha cd34c884869a7dc3), Preview Changes; checked at 5 widths; © rule enforced in `check-page.py`; live page unchanged | preview only |
 | 15 | 2026-11-24 | 4 | Layout signed off (user), sha cd34c884869a7dc3. Next: Stage 5, image prompts | — |
+| 16 | 2026-11-24 | 5 | 4 photo slots measured on the signed-in preview at 820 / 1024 / 1440 / 1920 (sizes, wave cut, covering cards); `image-prompts.md` written, *Photo style* filled in `DOMAIN.md`. Next: the user generates and uploads the 4 photos | — (read only) |

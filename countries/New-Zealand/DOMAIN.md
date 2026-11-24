@@ -82,7 +82,7 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore; home, About, hubs). No office location or business hours on the Contact Us page (2026-11-24) |
 | National goal or vision | **Going for Growth**, the Government's economic growth plan, launched February 2025 (5 pillars: Developing Talent · Competitive Business Settings · Promoting Global Trade and Investment · Innovation, Technology and Science · Infrastructure for Growth). Source https://www.mbie.govt.nz/about/news/going-for-growth-unlocking-new-zealands-potential. User confirmed 2026-11-24 |
 | Key sectors | food and primary industries · technology · construction and infrastructure · tourism and hospitality · health care (user confirmed 2026-11-24) |
-| Photo style (people, dress, places) | (written once at the first Stage 5; product prompts add only colours and mood) |
+| Photo style (people, dress, places) | (2026-11-24, first Stage 5) **People:** a natural mix of New Zealand professionals of different ages (Pākehā, Māori, Pacific and Asian New Zealanders), none singled out, medium shots. **Dress:** relaxed smart-business (blazers, open-neck shirts, fine knitwear, few ties); no traditional dress, tattoos or carvings as decoration. **Places:** bright modern offices and venues in Auckland, Wellington and Christchurch, pale timber, native greenery (flax, ferns), harbour water with green hills or snowy ranges through the window; clear soft daylight |
 | Stand-in images | **86893** `2026/10/knowles-team-training-discussion-new-zealand.webp` (1536×1024) · **86868** `…/knowles-corporate-team-training-new-zealand-hero.webp` (1536×1024) · **86872** `…/knowles-corporate-training-new-zealand-hero-wide.webp` (1536×1024) · **86903** `…/knowles-leadership-training-new-zealand.webp` (800×1000) (2026-11-24) |
 
 ## Notes for this site
@@ -150,7 +150,7 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | Layout signed off (user, 2026-11-24), preview on 83730 (sha cd34c884869a7dc3), live page unchanged; next Stage 5 (image prompts) |
+| Status | Layout signed off (user, 2026-11-24), preview on 83730 (sha cd34c884869a7dc3), live page unchanged; Stage 5: image prompts written, waiting for the 4 photos |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
 | Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
