@@ -14,7 +14,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site URL | https://newzealand.knowlesti.com/ |
 | wp-admin | https://newzealand.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://newzealand.knowlesti.com/wp-admin/post-new.php?post_type=page |
-| Login | **Hidden** (WPS Hide Login): `/wp-admin/` is 404 signed out (2026-11-24). The user signs in |
+| Login | **Looks hidden** (`/wp-admin/` is 404 signed out; WPS Hide Login to be confirmed once signed in) (2026-11-24). The user signs in |
 | Page builder (`shared/domains.md`) | **Avada** (old domain; the page shows theme Avada 7.17, 2026-11-24) |
 | Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
 | Code Block encoding | e.g. On (base64) |
@@ -78,7 +78,7 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 | Field | Value |
 |---|---|
 | Cities | Map pool of 15: Whangarei · Auckland · Hamilton · Tauranga · Rotorua · Gisborne · New Plymouth · Napier · Palmerston North · Wellington · Nelson · Christchurch · Queenstown · Dunedin · Invercargill (all named on the old course page 85460). The live Customised page shows 10: Auckland, Hamilton, Tauranga, Rotorua, Napier / Ahuriri, Palmerston North, Wellington, Christchurch, Queenstown, Dunedin |
-| Map | `map/new-zealand-map.json` from `map/map-config.json` (2026-11-24; geoBoundaries NZ Stats 2017 + Nominatim, every hit checked). `clip` leaves out the Chatham Islands (antimeridian); their region has no rings |
+| Map | `map/new-zealand-map.json` from `map/map-config.json` (2026-11-24; geoBoundaries NZ Stats 2017 + Nominatim, hits reviewed; Hamilton, Nelson and Invercargill are council-boundary centres, close to the city). `clip` leaves out the Chatham Islands (antimeridian); their region has no rings |
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore; home, About, hubs). No office location or business hours on the Contact Us page (2026-11-24) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
