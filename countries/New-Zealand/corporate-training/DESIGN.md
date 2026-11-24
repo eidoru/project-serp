@@ -2,7 +2,7 @@
 
 Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1…8.png`) and the earlier draft page 86989
 (user, 2026-11-24: work from the draft's look, code and words). Colours read from the draft's CSS and checked against
-`pick-colours.py`. Section map approved 2026-11-24; built 2026-11-24, layout not signed off yet. The current look only.
+`pick-colours.py`. Section map approved 2026-11-24; built 2026-11-24, layout signed off 2026-11-24 (user). The current look only.
 
 ## Build values (read by `build-page.py`)
 | Name | Value (JSON) | What it is |

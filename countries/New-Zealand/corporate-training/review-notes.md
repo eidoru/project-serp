@@ -1,6 +1,8 @@
+Signed off: 2026-11-24 (user, "Sign off layout", after review round 5; preview `079d6f4cf964cfd9`)
+
 # Review notes: New Zealand · 21st Century Skills in the Workplace (page 85460)
 
-Not signed off yet. Preview `079d6f4cf964cfd9` (autosave 85462, 2026-11-24 12:06), live page unchanged.
+Preview `079d6f4cf964cfd9` (autosave 85462, 2026-11-24 12:06), live page unchanged.
 
 ## Checks (2026-11-24, on the preview at 320 / 375 / 768 / 1440 / 1920 px)
 | Width | Page | Side scroll | Cut off | Uneven card rows | Section padding | Photos shown |
