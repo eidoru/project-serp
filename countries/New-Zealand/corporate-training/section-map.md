@@ -110,7 +110,7 @@ Keep it valid JSON; change it here, then rebuild.
   },
   "why": {
     "heading": "Skills for a stronger New Zealand workforce",
-    "intro": "Work in New Zealand is changing with new technology and new expectations. This course helps teams across the country build the capability to keep up and move forward.",
+    "intro": "Work in New Zealand is changing with new technology and new expectations. This course helps teams across the country build the capability to keep up and move forward.\nThe Government's Going for Growth plan names developing talent as one of its five pillars, and that begins at work. Organisations need people who think clearly, communicate well, work across teams, and use digital and AI tools with sound judgement. Over two practical days, participants practise these skills on real work situations and leave with an action plan.",
     "points": [
       {
         "icon": "flag",

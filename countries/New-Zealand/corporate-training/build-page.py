@@ -367,7 +367,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 /* ---- 10 choose */
 .ctc-page .ctc-s-choose{background:#083c51 linear-gradient(180deg,#0b4158,#083c51)}
 .ctc-page .ctc-s-choose .ctc-card,.ctc-page .ctc-s-choose .ctc-module{border-color:transparent;align-items:center;gap:18px}
-.ctc-page .ctc-choose__bg{position:absolute!important;left:0;right:0;bottom:0;height:clamp(120px,11.5cqw,190px);opacity:.5;border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.ctc-page .ctc-choose__bg{position:absolute!important;left:0;right:0;bottom:0;height:clamp(120px,11.5cqw,190px);opacity:.42;border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
 .ctc-page .ctc-tagl{padding-left:18px;border-left:1px solid rgba(255,255,255,.7);margin:0;font-size:15px;line-height:1.35;color:#fff;text-shadow:0 1px 6px rgba(4,30,42,.85)}
 .ctc-page .ctc-tagl b{display:block;font:500 12px/1.4 var(--bf);letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
 .ctc-page .ctc-s-choose .ctc-hand{text-shadow:0 1px 6px rgba(4,30,42,.85)}
@@ -500,7 +500,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-cta__main{position:relative;overflow:hidden}
 .ctc-page .ctc-cta__bg{position:absolute!important;right:0;top:0;bottom:0;width:49%;border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
 .ctc-page [data-img="IMG-03"] img{transform:scale(1.4);transform-origin:50% 30%}
-.ctc-page .ctc-cta .ctc-wrap{padding-top:64px;padding-bottom:36px}
+.ctc-page .ctc-cta .ctc-wrap{padding-top:var(--pad);padding-bottom:var(--pad)}
 .ctc-page .ctc-cta .ctc-head{flex:none}
 .ctc-page .ctc-cta .ctc-h2{color:#fff!important;font-size:clamp(28px,3.5cqw,46px)!important}
 .ctc-page .ctc-cta .ctc-eyebrow{color:#d4e3e8}
@@ -633,7 +633,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 }
 @container ctc (min-width:900px){
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
-.ctc-page .ctc-hero__copy{padding:60px 22px 60px max(44px,calc((100cqw - 1180px)/2))}
+.ctc-page .ctc-hero__copy{padding:64px 22px 64px max(44px,calc((100cqw - 1180px)/2))}
 .ctc-page .ctc-hero .ctc-btns,.ctc-page .ctc-cta .ctc-btns{flex-wrap:nowrap}
 .ctc-page .ctc-hero__photo .ctc-img{aspect-ratio:auto}
 .ctc-page .ctc-s-glance .ctc-split{grid-template-columns:46fr 54fr;gap:28px;align-items:center}
@@ -708,7 +708,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 }
 /* ---- 10 choose: the cards lead */
 @container ctc (min-width:768px){
-.ctc-page .ctc-section.ctc-s-choose{padding-bottom:30px}
 .ctc-page .ctc-s-choose .ctc-card{box-shadow:0 10px 28px rgba(3,24,34,.35)}
 .ctc-page .ctc-s-choose .ctc-ic{width:60px;height:60px}
 .ctc-page .ctc-s-choose .ctc-card h3{font-size:17px!important}
@@ -724,9 +723,9 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-s-prereq{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-s-reviews{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-mt--flip::after{transform:scaleX(-1)}
-.ctc-page .ctc-mt>.ctc-wrap{padding-bottom:14px}
-.ctc-page .ctc-s-outcomes>.ctc-wrap{padding-bottom:0}
-.ctc-page .ctc-s-outcomes::after{opacity:.6}
+.ctc-page .ctc-mt::after{opacity:.6}
+.ctc-page .ctc-s-why::after{opacity:.42}
+.ctc-page .ctc-s-curriculum::after{opacity:.7}
 .ctc-page .ctc-s-why::after{content:"";position:absolute;left:0;bottom:0;width:clamp(420px,46%,760px);aspect-ratio:1116/486;pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-misty-mountains-forest-stand-in.webp) no-repeat left bottom/100% auto;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);mask-composite:intersect}
 .ctc-page .ctc-s-curriculum::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,14cqw,240px);pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-lake-mountains-forest-dark-stand-in.webp) no-repeat center bottom/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
 }
@@ -745,7 +744,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-answer,.ctc-page .ctc-note--go{padding-left:19px;margin-left:0}
 .ctc-page .ctc-note--go{margin-top:18px}
 .ctc-page .ctc-dark .ctc-top .ctc-note::before{background:#fff}
-.ctc-page .ctc-cta .ctc-wrap{padding-top:48px}
+.ctc-page .ctc-cta .ctc-wrap{padding-top:48px;padding-bottom:48px}
 .ctc-page .ctc-trust{padding-left:20px;padding-right:20px}
 .ctc-page .ctc-fcard{padding:20px 16px}
 .ctc-page .ctc-aside{padding:24px 18px}
@@ -788,7 +787,7 @@ sec("glance", "ctc-white", f'''<div class="ctc-split"><div>{head(F["glance"]["la
 # ---------------------------------------------------------------- 3 why
 w = c["why"]
 WIC = {"flag": "flag", "laptop": "laptop", "users": "users", "layers": "network"}
-sec("why", "ctc-pale", f'''<div class="ctc-split"><div>{head("Why it matters in " + COUNTRY, E(w["heading"]), E(w["intro"]))}</div>
+sec("why", "ctc-pale", f'''<div class="ctc-split"><div>{head("Why it matters in " + COUNTRY, E(w["heading"]), '</p><p class="ctc-intro">'.join(E(t) for t in w["intro"].split("\n")))}</div>
 <ul class="ctc-panel">{"".join(f'<li class="{rot(i)}{" is-goal" if p["national_goal"] else ""}">{ic(WIC[p["icon"]])}<div><h3>{E(p["title"])}</h3><p>{E(p["line"])}</p></div></li>' for i, p in enumerate(w["points"]))}</ul></div>''')
 
 # ---------------------------------------------------------------- 4 challenges → skills → outcomes
