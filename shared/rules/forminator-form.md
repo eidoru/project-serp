@@ -15,7 +15,7 @@ Build it once per domain by **export → localise → import** (fastest; confirm
 
 Forminator's AJAX names (2026-11-20): export via `forminator_load_export_form_popup` (nonce
 `forminatorData.formExportNonce`; the JSON is inside the popup's `.val(JSON.stringify(…))` script); import via
-`forminator_save_import_form_popup` (nonce from the Import button's `data-nonce`, field `importable`). Keep big JSON in
+`forminator_save_import_form_popup` (**not** with the Import button's `data-nonce`: that one only opens the popup and the save is refused, New Zealand 2026-11-24. Click Import, fill `textarea[name=importable]`, leave `#change-recipients` unticked, press the popup's own Import button; field `importable`). Keep big JSON in
 `window._x` so it survives between calls.
 
 ## Localisation checklist

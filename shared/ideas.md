@@ -41,3 +41,6 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-21 (CTC Pakistan retro) · **Stale helper in localStorage**: the Pakistan editor held a 7 KB old `ktiTools`
   (no `kti.save`, `kti.wait`, `kti.status`), so Stage 7 ran half on hand-written REST calls. Give `kti-browser.js` a
   `kti.version` (date + sha of the file) and have every job print it first; reinstall when it differs from disk. · open
+- 2026-11-24 (NZ courses, Stage 0) · **`kti.formImport` uses the wrong nonce** (the Import button's, which only opens the popup;
+  "you are not allowed to do that action"). Make it open the popup, fill it and press its Import button. · open
+- 2026-11-24 (NZ courses, Stage 0) · Two sessions on one country edit the same `DOMAIN.md`: commit only your own part. · open
