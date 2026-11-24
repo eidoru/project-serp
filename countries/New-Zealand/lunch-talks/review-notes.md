@@ -94,3 +94,15 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 
 Checked 320 / 375 / 768 / 920 / 1024 / 1440 / 1920: no sideways scroll, even rows, 1 H1, no broken images, 4 photos from 768px up. Live page unchanged.
 
+## Tweaks 1 (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Regenerate `image-prompts.md`: the ChatGPT photos have issues | All 4 prompts rewritten; slots measured again on the live page at 820 / 880 / 920 / 1024 / 1440 / 1920 (the hero changed after the first set) | prompts ready; waiting for 4 new images |
+
+Faults the agent saw in the first set (the user did not list any):
+- **Hero:** two look-alike women, eye-lines that miss each other, window posts that stop in mid-air and open sky above a wall, a smeared empty table over the bottom quarter.
+- **Workplace:** unclear fingers under the handshake, a sharp crowd behind the pair, an event instead of a workplace (checklist §6).
+- **Delivery:** trainer looks at nobody, six people squeezed on one side, two shake hands while he talks, everybody laughs, empty table over the bottom third, blue-suit man's face outside the safe area.
+- **CTA:** man in green looks past the man he greets; foreground table and plant; nearly the same scene as the hero. Handshakes in 3 of the 4 photos.
+
+When the new images are in (a fresh session, Stage 6): swap `PHOTOS` + focal points in `build-page.py`, set the Media Library alt text, and move the featured image and the Facebook / X image off 87051. New file names end in `-2` so the old uploads stay untouched until the user decides. Delivery no longer shows a screen with remote colleagues (a source of faults); the alt text changes with it.
