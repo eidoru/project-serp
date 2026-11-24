@@ -155,7 +155,7 @@ Training Courses*), 24 numbered sections.
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
 | Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
 | Staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=83730&action=edit |
-| Lunch Talk form ID | (reuse it on every talk of this domain) |
+| Lunch Talk form ID | **87048** "Lunch Talks Enquiry in New Zealand" (imported 2026-11-24 from Qatar 90291, localised: `nz`, subject *New Lunch Talks Enquiry in New Zealand*, From *Knowles Training Institute New Zealand · clyde@ssgc.group*, to contact@knowlesti.sg, email in green/navy; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
 | Final images | |
 | Brand accent colour | deep green `#0A5A51` (buttons) on navy `#0A2839` (Lunch Talk mock-ups); full palette in `lunch-talks/DESIGN.md` |
 
@@ -197,8 +197,7 @@ Talks*). Topic shown: Active Listening (design only). The staging topic is the f
   Block or Forminator form). Autosave 84540 on 83730 is the old text, from 2024. No lunch talk item in the Avada library.
 - **What can be reused as a site look:** the two newest builds, 86852 (live) and draft 86989, both use **Plus Jakarta Sans +
   Inter + Caveat**.
-- **No Lunch Talk form yet.** Forminator holds 86974 "Customized Corporate Training in New Zealand" and 87035
-  "Corporate Training Course Enquiry in New Zealand", both published, neither ours.
+- **Forminator forms on the site:** 87048 ours; 86974 Customized, 87035 and 87047 are the course product's (2026-11-24).
 - **Related talks checked (publish, 200):** Active Listening 83746 · Assertiveness 83783 · Body Language Basics 83841 ·
   Building Rapport 83851 · Building Resilience 83871 · Change Management 83886 · Communication Strategies 83902 · Conflict
   Resolution 83907 · Creative Problem-Solving 83928 · Critical Thinking 83933 · Customer Service 83944 · Making A Great
