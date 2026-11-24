@@ -57,5 +57,6 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
 - **Never keep a mock-up crop as a final photo** (user, 2026-11-24, New Zealand courses: 753×831 and 968×730 crops looked soft after Update).
   A final photo is at least twice as wide as its slot on a 1440 px screen; for a smaller one, write a prompt, even when the user calls it final: say its size first.
 - **No self-check steps** (user, 2026-11-24): never tell ChatGPT to inspect, recheck or redo its images. The user checks them.
-- Replacement photos get a new file name (`-2`), so WordPress and caches don't mix them up with the old upload (2026-11-24).
+- Replacement photos may keep the old file name once the old upload is deleted (user, 2026-11-24, New Zealand Lunch Talk:
+  same URLs, and Cloudflare served the new files straight away). Check the served sha against `images/` after the upload.
 - Measure the slots again when the layout changed after the first prompts, and at 880 / 920 px too (2026-11-24).
