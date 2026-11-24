@@ -2,10 +2,8 @@
 
 **Where to run:** ChatGPT → Codex · project **"KTI - New Zealand"** · model **GPT-6.1 Sol** · thinking effort **High**.
 
-**Your only task now: generate the 2 images marked NEW** (IMG-03 and IMG-11), each as a **.webp** with the exact file
-name and pixel size given. The other 14 blocks are already generated (2026-11-24) and stay in this file for the record
-and for the look to match: do not generate them again. Do not upload, save or publish anything anywhere; the user
-downloads, saves and uploads the images.
+**Result (2026-11-24):** all 16 generated and uploaded by the user as Media IDs 87053–87066, 87069 and 87070 (exact sizes, no
+text). Nothing is left to generate.
 
 This is the **one image library for every course page on newzealand.knowlesti.com**, so the photos show training and
 work in general, never one course's topic. Slots were measured on the 21st Century Skills preview (page 85460) on
@@ -17,8 +15,7 @@ ratio below is the one that crops well across that whole range, and each **safe 
 86996, 86997, 87002 and the lake 87019 behind the enquiry panel are final as they are. IMG-12 and IMG-13 (optional) are
 not used. The six course-card photos are outside the checklist's numbers, so they are **CARD-01 … CARD-06** in card order.
 
-**NEW (user, 2026-11-24):** IMG-03 (87004, 753×831) and IMG-11 (87036, 968×730) are small crops of a mock-up and look
-soft on the page, so both get a new photo. No whiteboards in them.
+**IMG-03 and IMG-11 were added on the same day** (user): the draft's 87004 and 87036 were small mock-up crops and looked soft.
 
 ---
 
@@ -59,7 +56,7 @@ soft on the page, so both get a new photo. No whiteboards in them.
   faces sit together in the middle of the frame.
 - **Avoid:** text, logos, screens facing the camera, whiteboards, faces in the outer fifth on either side.
 
-### IMG-03: Workplace scenarios (NEW)
+### IMG-03: Workplace scenarios
 - **File name:** course-new-zealand-scenarios.webp
 - **Dimensions:** 1400×1400 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces:** Media ID 87004 (a woman in a black blazer presenting to two colleagues)
@@ -184,7 +181,7 @@ soft on the page, so both get a new photo. No whiteboards in them.
   carries no number, lettering or logo; no passengers can be recognised.
 - **Avoid:** text, numbers or logos on the cable car, signs, flags, crowds, haze, the car off-centre or cut off.
 
-### IMG-11: Closing call to action (NEW)
+### IMG-11: Closing call to action
 - **File name:** course-new-zealand-cta.webp
 - **Dimensions:** 1920×1280 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** Media ID 87036 (a trainer talking with colleagues in an office overlooking Auckland)

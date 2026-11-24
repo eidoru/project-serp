@@ -101,8 +101,8 @@ in §27 and §17. Checked at all five widths.
 ## Round 6 (user, 2026-11-24, after the Update)
 | # | Asked | Done |
 |---|---|---|
-| 1 | §9 scenarios photo is low quality | new prompt IMG-03; waiting for the image |
-| 2 | §26 "Take the next step" photo is low quality | new prompt IMG-11; waiting for the image; the crop loses its 142% zoom at the swap |
+| 1 | §9 scenarios photo is low quality | new photo 87070 (1400×1400), shown 1.4× so the group fills the slot |
+| 2 | §26 "Take the next step" photo is low quality | new photo 87069 (1920×1280), without the old 142% zoom |
 
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
