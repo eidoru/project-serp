@@ -1,6 +1,6 @@
 # Review notes · New Zealand · Lunch Talk (Fear of Networking)
 
-Preview only. Editor and `page-copy.html`: sha `80a1f1e021d117d3` (2026-11-24, after round 2).
+Preview only. Editor and `page-copy.html`: sha `a12e2436d3ec1d23` (2026-11-24, after round 3).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
@@ -57,5 +57,15 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 | 3 | Workplace: standard image frame like the cards | 16px corners, thin border, same shadow; as tall as the card grid (465 = 465px at 1440, 402 = 402px at 1920); its handwritten label went with the old shape | needs your check |
 | 4 | CTA: "Tailored" overlaps the image | photo ends above the feature row (26px gap at 1440 and 1920) | needs your check |
 | 5 | Top 6: equal card sizes | all 6 cards 197px at 1440 / 1920 / 768 / 375 (242px at 320); the framework and workplace grids also have equal rows now | needs your check |
+
+Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.
+
+## Round 3 (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | About: no icon on the "Commonly known as" label | removed (the 5 row icons stay) | needs your check |
+| 2 | Agenda: the curved line goes behind a hovered card | earlier cards now stack above later ones, so the line stays on top; it also ignores the mouse. Tested by hovering cards 1 and 2 | needs your check |
+| 3 | Locations: alternative to the region cards (whitespace) | one white panel of 5 region rows beside the map (572 = 572px at 1440); the three ways to deliver became a strip below; the handwritten label came out | needs your check |
+| 4 | Top 6: cards too high | 197px → 121px at 1440 / 1920 / 768 / 375 (164px at 320); arrow beside the title, two texts shortened | needs your check |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.

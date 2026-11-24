@@ -240,7 +240,7 @@ CSS = r"""
 .lt-about__top{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:24px}
 .lt-about__top .lt-head{margin:0}
 .lt-known{padding:18px 20px 10px}
-.lt-known .lt-ctop{margin-bottom:8px}
+.lt-known h3{margin:0 0 10px}
 .lt-known li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.3;color:var(--n)}
 .lt-known li .lt-ic{width:30px;height:30px}
 .lt-known li .lt-ic svg{width:17px;height:17px}
@@ -273,10 +273,14 @@ CSS = r"""
 
 /* 4 AGENDA */
 .lt-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
-.lt-flow li{text-align:center;padding:16px 14px 18px}
+.lt-flow li{text-align:center;padding:16px 14px 18px;z-index:1}
+.lt-flow li:nth-child(1){z-index:5}
+.lt-flow li:nth-child(2){z-index:4}
+.lt-flow li:nth-child(3){z-index:3}
+.lt-flow li:nth-child(4){z-index:2}
 .lt-flow .lt-num{position:absolute;left:12px;top:12px}
 .lt-flow .lt-ic{width:58px;height:58px;margin:0 auto 10px}
-.lt-flow li:not(:last-child)::after{content:"";position:absolute;left:calc(50% + 40px);top:43px;width:calc(100% - 64px);height:22px;background:@@JOIN@@ no-repeat center/100% 100%;z-index:2}
+.lt-flow li:not(:last-child)::after{content:"";position:absolute;left:calc(50% + 40px);top:43px;width:calc(100% - 64px);height:22px;background:@@JOIN@@ no-repeat center/100% 100%;z-index:2;pointer-events:none}
 .lt-flow h3{font-size:18px;margin-bottom:4px}
 .lt-flow p{font-size:14.5px;line-height:1.45}
 .lt-sub{font-size:12.5px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lab);margin:24px 0 12px!important}
@@ -328,26 +332,30 @@ CSS = r"""
 .lt-locs{background:linear-gradient(180deg,#D8EDF6 0%,#E7F5F3 100%)}
 .lt-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .lt-loc .lt-head{margin-bottom:18px}
-.lt-how li{display:flex;gap:13px;align-items:center;margin:0 0 12px;font-weight:600;color:var(--n)}
-.lt-loc .lt-hand{display:inline-block;margin:14px 0 0 18px!important}
 .lt-map{width:100%;height:auto;max-width:500px;margin:0 auto;overflow:visible}
 .lt-map text{font-family:'Inter',Arial,sans-serif;font-size:18.5px;font-weight:700;fill:#0B1030;paint-order:stroke;stroke:#F3FAFC;stroke-width:5px;stroke-linejoin:round}
 .lt-map .pn{fill:var(--c);stroke:#fff;stroke-width:1.6}
-.lt-region{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 11px;padding:16px 15px;align-content:start}
-.lt-regions{margin-top:20px}
-.lt-region>svg{width:26px;height:26px;color:var(--c);fill:color-mix(in srgb,var(--c) 22%,#fff)}
-.lt-region h3{font-size:16px;line-height:1.25;margin:1px 0 4px}
-.lt-region p{grid-column:2;font-size:14.5px;line-height:1.55}
+.lt-regions{padding:6px 20px}
+.lt-regions li{display:flex;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lt-regions li:first-child{border-top:0}
+.lt-regions .lt-ic{width:40px;height:40px}
+.lt-regions .lt-ic svg{width:21px;height:21px}
+.lt-regions b{display:block;font-family:var(--hf);font-size:16px;line-height:1.25;color:var(--n);letter-spacing:-.01em}
+.lt-regions span span{display:block;font-size:14.5px;line-height:1.4}
+.lt-locs .lt-strip{margin-top:22px}
 
 /* 10 RELATED */
 .lt-rels,.lt-steps{grid-auto-rows:1fr}
-.lt-rel{display:grid;grid-template-columns:92px minmax(0,1fr);padding:0;overflow:hidden;color:inherit}
+.lt-rel{display:grid;grid-template-columns:76px minmax(0,1fr);padding:0;overflow:hidden;color:inherit}
 .lt-rel__side{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#fff),color-mix(in srgb,var(--c) 34%,#fff));display:flex;align-items:center;justify-content:center;position:relative}
-.lt-rel__side::after{content:"";position:absolute;inset:auto 0 0 0;height:46px;background:@@WAVEW@@ no-repeat center/160% 100%}
-.lt-rel__body{padding:18px 18px 16px;display:flex;flex-direction:column}
-.lt-rel__body p{margin-bottom:10px}
-.lt-rel__go{align-self:flex-end;margin-top:auto;width:34px;height:34px;border-radius:50%;background:#CDEEE4;color:var(--k);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
-.lt-rel__go svg{width:18px;height:18px}
+.lt-rel__side::after{content:"";position:absolute;inset:auto 0 0 0;height:30px;background:@@WAVEW@@ no-repeat center/160% 100%}
+.lt-rel__side .lt-ic{width:50px;height:50px}
+.lt-rel__side .lt-ic svg{width:26px;height:26px}
+.lt-rel__body{padding:15px 14px 15px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-content:center;align-items:center}
+.lt-rel h3{margin:0;line-height:1.2}
+.lt-rel p{grid-column:1/-1;font-size:14.5px;line-height:1.45}
+.lt-rel__go{width:30px;height:30px;border-radius:50%;background:#CDEEE4;color:var(--k);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.lt-rel__go svg{width:16px;height:16px}
 .lt-rel:hover .lt-rel__go{background:var(--k);color:#fff}
 
 /* 11 CTA */
@@ -474,7 +482,7 @@ CSS = r"""
 }
 @container lt (max-width:860px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-hero__hand,.lt-loc .lt-hand{display:none}
+.lt-head .lt-hand,.lt-hero__hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:10px 0 16px}
 .lt-hero h1,.lt-hero__desc,.lt-page .lt-pills{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;aspect-ratio:16/9}
@@ -494,6 +502,7 @@ CSS = r"""
 .lt-feats li{border-left:0;padding:0}
 .lt-faqs{grid-template-columns:minmax(0,1fr)}
 .lt-map{max-width:460px}
+.lt-strip span{border-left:0;padding:0 16px}
 .lt-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-fcol:nth-child(3){border-left:0;padding-left:0}
 .lt-fcol:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16);padding-top:20px;margin-top:8px}
@@ -518,7 +527,7 @@ CSS = r"""
 .lt-btn{white-space:normal;text-align:center;padding:12px 20px}
 .lt-band{flex-direction:column;align-items:flex-start}
 .lt-band .lt-btn{width:100%}
-.lt-regions{grid-template-columns:minmax(0,1fr)}
+.lt-regions{padding:4px 16px}
 .lt-strip{flex-direction:column;align-items:flex-start;padding:14px 8px}
 .lt-strip span{border-left:0;padding:0 14px}
 .lt-take{border-radius:18px;padding:14px 16px;align-items:flex-start}
@@ -588,7 +597,7 @@ HILLS = ('<svg viewBox="0 0 260 104" preserveAspectRatio="xMidYMax slice" aria-h
 H.append(f'''<section id="lt-about" class="lt-section lt-t2 lt-wv">
 <div class="lt-wrap">
 <div class="lt-about__top">{head("What is this lunch talk about?", "Confident Networking Starts Before You Walk In", "Fear of networking is the nervousness many professionals feel before meeting new people, introducing themselves and keeping a conversation going. In New Zealand's close-knit business communities, where one conversation often leads to the next opportunity, overcoming it is a practical workplace skill.")}
-<aside class="lt-card lt-hover lt-known c-g"><div class="lt-ctop">{ic("chat", "lt-ic--sm")}<h3>Commonly known as</h3></div><ul>{"".join(f'<li class="c-{ROT[i]}">{ic(n)}{t}</li>' for i, (n, t) in enumerate(known))}</ul></aside></div>
+<aside class="lt-card lt-hover lt-known c-g"><h3>Commonly known as</h3><ul>{"".join(f'<li class="c-{ROT[i]}">{ic(n)}{t}</li>' for i, (n, t) in enumerate(known))}</ul></aside></div>
 <div class="lt-about__grid">{"".join(f'<div class="lt-card lt-hover c-{c}"><div class="lt-ctop">{ic(i)}<h3>{t}</h3></div><ul class="lt-ticks">{"".join(f"<li>{I('check')}<span>{x}</span></li>" for x in pts)}</ul></div>' for i, c, t, pts in about)}
 <div class="lt-card lt-hover lt-ctx c-b">{HILLS}<div><h3>A New Zealand workplace context</h3><p>In many New Zealand industries people know each other, and a good first conversation is remembered. This lunch talk helps your team introduce themselves in a natural, down-to-earth way.</p></div></div></div>
 </div></section>''')
@@ -741,19 +750,19 @@ def nzmap():
             f'<path d="{mpath(MAP["country"], 1.1)}" fill="#B9DCCB" stroke="#6FAE98" stroke-width="1.6" stroke-linejoin="round"/>'
             f'<path d="{mpath([r for m in MAP["municipalities"] for r in m["rings"] if len(r) > 12], 1.6)}" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" opacity=".85"/>'
             + "".join(pins) + "</svg>")
-how = [("building", "g", "Onsite at your workplace"), ("pin", "b", "At a venue we arrange in your city"), ("laptop", "p", "Live online, anywhere in New Zealand")]
+how = [("building", "Onsite at your workplace"), ("pin", "At a venue we arrange in your city"), ("laptop", "Live online, anywhere in New Zealand")]
 H.append(f'''<section id="lt-locations" class="lt-section lt-locs">
 <div class="lt-wrap">
 <div class="lt-loc"><div>{head("Locations", "Lunch Talks Across New Zealand", "From Whangārei to Invercargill, we bring this lunch talk to organisations in the main centres and the regions, so teams in different places can share the same practical session.")}
-<ul class="lt-how">{"".join(f'<li>{ic(n, f"lt-ic--sm c-{c}")}{t}</li>' for n, c, t in how)}</ul>{hand("Real people. Real places.", "Better conversations.")}</div>
+<ul class="lt-card lt-regions">{"".join(f'<li class="c-{ROT[i]}">{ic("pin")}<span><b>{t}</b><span>{", ".join(SHOW.get(n, n) for n in cs)}</span></span></li>' for i, (t, cs) in enumerate(REG))}</ul></div>
 {nzmap()}</div>
-<div class="lt-grid lt-g5 lt-regions">{"".join(f'<div class="lt-card lt-hover lt-region c-{ROT[i]}">{I("pin")}<h3>{t}</h3><p>{"<br>".join(SHOW.get(n, n) for n in cs)}</p></div>' for i, (t, cs) in enumerate(REG))}</div>
+<div class="lt-strip">{"".join(f'<span>{I(n)}{t}</span>' for n, t in how)}</div>
 {band("pin", "b", "Ask About Delivery in Your Location", "Anywhere in New Zealand, onsite or online. Tell us where your team is based.", "Ask About Your Location", "#lt-contact")}
 </div></section>''')
 
 # 10 RELATED (decision 5; pages checked 2026-11-24, DOMAIN.md)
-rel = [("chat", "g", "Communication Strategies", "Speak clearly, listen well and build stronger working relationships.", "communication-strategies"),
-       ("users", "b", "Teamwork and Team Building", "Create trust, collaboration and a culture where everyone contributes.", "teamwork-and-team-building"),
+rel = [("chat", "g", "Communication Strategies", "Speak clearly, listen well and work better together.", "communication-strategies"),
+       ("users", "b", "Teamwork and Team Building", "Build trust and a culture where everyone contributes.", "teamwork-and-team-building"),
        ("star", "a", "Social Intelligence", "Read people and situations, and respond thoughtfully.", "social-intelligence"),
        ("mount", "c", "Change Management", "Stay open, resilient and positive through change.", "change-management"),
        ("bulb", "p", "Creative Problem-Solving", "Approach challenges with curiosity and fresh ideas.", "creative-problem-solving"),
@@ -761,7 +770,7 @@ rel = [("chat", "g", "Communication Strategies", "Speak clearly, listen well and
 H.append(f'''<section id="lt-related" class="lt-section lt-t1 lt-wv">
 <div class="lt-wrap">
 {head("Top 6 lunch talks for New Zealand", "Keep the Conversation Going", "Six practical lunch talks that build on networking confidence, for teams across New Zealand.")}
-<div class="lt-grid lt-g3 lt-rels">{"".join(f'<a class="lt-card lt-hover lt-rel c-{c}" href="{SITE}/{u}-lunch-talk-in-new-zealand/" target="_blank" rel="noopener"><span class="lt-rel__side">{ic(n, "lt-ic--lg")}</span><div class="lt-rel__body"><h3>{t}</h3><p>{d}</p><span class="lt-rel__go">{I("arrow")}</span></div></a>' for n, c, t, d, u in rel)}</div>
+<div class="lt-grid lt-g3 lt-rels">{"".join(f'<a class="lt-card lt-hover lt-rel c-{c}" href="{SITE}/{u}-lunch-talk-in-new-zealand/" target="_blank" rel="noopener"><span class="lt-rel__side">{ic(n)}</span><div class="lt-rel__body"><h3>{t}</h3><span class="lt-rel__go">{I("arrow")}</span><p>{d}</p></div></a>' for n, c, t, d, u in rel)}</div>
 {band("bulb", "a", "Not Sure Which Topic Is Right for Your Team?", "Browse every lunch talk we deliver in New Zealand and find the right fit.", "View All Lunch Talk Topics", HUB, external=True)}
 </div></section>''')
 

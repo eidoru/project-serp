@@ -26,15 +26,15 @@
 | Section | Layout from the mock-up |
 |---|---|
 | Hero | text left, wave-cut photo right to the edge; 3 tinted benefit pills; 2 buttons; full-width white strip of 5 facts, 24 px under the buttons and over the lower edge of the photo (user, 2026-11-24) |
-| About | intro left + white "Commonly known as" card right (5 rows, colour icons); 3 white cards with check lists + a narrow 4th "New Zealand workplace context" card |
+| About | intro left + white "Commonly known as" card right (plain title, 5 rows with colour icons); 3 white cards with check lists + a narrow 4th "New Zealand workplace context" card |
 | Framework | navy band, 10 white cards 5×2, number chip + icon circle |
 | Formats | 5 tinted flow cards joined by a curved line; 5 tinted duration cards |
 | Audience | 5 white cards, centred icon on top |
 | Workplace | card-framed photo left, as tall as the 2×3 white cards right; no tagline |
 | Delivery | 3 tinted cards with a small line illustration; wave-cut photo top right; white strip of 3 facts as wide as the cards |
 | Customise | 5 white cards, icon left-aligned on top; pale green band, no tagline |
-| Locations | text left, map right with coloured pins; 5 white region cards |
-| Related | 3×2 cards, all the same height, with icon circle and round arrow button |
+| Locations | text + one white panel of 5 regions (pin in the map's colour, towns on one line) left, map right; white strip of 3 ways to deliver below; no region cards (user, 2026-11-24) |
+| Related | 3×2 low cards (about 120 px), all the same height: tinted icon side, title with a small round arrow, 2-line text |
 | FAQ | 2 columns, tinted number circles |
 | CTA | navy band, wave-cut photo right, 2 buttons; 3 feature items in their own row below the photo |
 | Get in touch | white form card left; "here to help" + direct contact cards right |
