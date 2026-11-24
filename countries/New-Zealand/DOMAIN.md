@@ -80,8 +80,8 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 | Cities | Map pool of 15: Whangarei · Auckland · Hamilton · Tauranga · Rotorua · Gisborne · New Plymouth · Napier · Palmerston North · Wellington · Nelson · Christchurch · Queenstown · Dunedin · Invercargill (all named on the old course page 85460). The live Customised page shows 10: Auckland, Hamilton, Tauranga, Rotorua, Napier / Ahuriri, Palmerston North, Wellington, Christchurch, Queenstown, Dunedin |
 | Map | `map/new-zealand-map.json` from `map/map-config.json` (2026-11-24; geoBoundaries NZ Stats 2017 + Nominatim, hits reviewed; Hamilton, Nelson and Invercargill are council-boundary centres, close to the city). `clip` leaves out the Chatham Islands (antimeridian); their region has no rings |
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore; home, About, hubs). No office location or business hours on the Contact Us page (2026-11-24) |
-| National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
-| Key sectors | (3–5) |
+| National goal or vision | **Going for Growth**, the Government's economic growth plan, launched February 2025 (5 pillars: Developing Talent · Competitive Business Settings · Promoting Global Trade and Investment · Innovation, Technology and Science · Infrastructure for Growth). Source https://www.mbie.govt.nz/about/news/going-for-growth-unlocking-new-zealands-potential. User confirmed 2026-11-24 |
+| Key sectors | food and primary industries · technology · construction and infrastructure · tourism and hospitality · health care (user confirmed 2026-11-24) |
 | Photo style (people, dress, places) | (written once at the first Stage 5; product prompts add only colours and mood) |
 | Stand-in images | **86893** `2026/10/knowles-team-training-discussion-new-zealand.webp` (1536×1024) · **86868** `…/knowles-corporate-team-training-new-zealand-hero.webp` (1536×1024) · **86872** `…/knowles-corporate-training-new-zealand-hero-wide.webp` (1536×1024) · **86903** `…/knowles-leadership-training-new-zealand.webp` (800×1000) (2026-11-24) |
 
@@ -95,7 +95,8 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
   The draft is a near copy of the mock-ups: 24 sections, 8 modules, 20 FAQs, mock-up form fields, prices in `$ + GST`
   (679.97 · 289.97 · 439.97 · 589.97). It is Avada containers with 26 text elements + 1 Code Block, not the 28-section
   checklist page. Page 85460 itself has **no** newer autosave or revision, so a preview there overwrites none of this work.
-  Leave 86989 and 87035 alone unless the user says otherwise.
+  **User, 2026-11-24:** work from the draft (look, code, words), rebuilt on 85460 to the checklist; 86989 and 87035 stay
+  untouched.
 
 ---
 
@@ -110,9 +111,9 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 | Course staging post ID | **85460** (publish, template Site Width (default), no featured image, last modified 2025-04-07, REST 2026-11-24) |
 | Course staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=85460&action=edit |
 | Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
-| Currency | **SGD** (as page 85460 shows; user to confirm, decision 8) |
-| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 85460, 2026-11-24; user to confirm, decision 8) |
-| Top 6 course categories | Leadership `/leadership-training-courses-in-new-zealand/` · Corporate Communication `/corporate-communication-training-courses-in-new-zealand/` · Customer Service `/customer-service-training-courses-in-new-zealand/` · Sales `/sales-training-courses-in-new-zealand/` · Personal Development `/personal-development-training-courses-in-new-zealand/` · Interpersonal Skills `/interpersonal-skills-training-courses-in-new-zealand/` (all 200; user to confirm) |
+| Currency | **SGD** (as page 85460 shows; user confirmed 2026-11-24) |
+| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 85460, user confirmed 2026-11-24; the mock-up/draft prices in `$ + GST` are **not** used) |
+| Top 6 course categories | Leadership `/leadership-training-courses-in-new-zealand/` · Corporate Communication `/corporate-communication-training-courses-in-new-zealand/` · Customer Service `/customer-service-training-courses-in-new-zealand/` · Sales `/sales-training-courses-in-new-zealand/` · Personal Development `/personal-development-training-courses-in-new-zealand/` · Interpersonal Skills `/interpersonal-skills-training-courses-in-new-zealand/` (all 200; default accepted by the user 2026-11-24) |
 | Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 5/6 (`products/corporate-training/rules/course-checklist.md` → Images) |
 
 ## First-page decisions (ask once, in one message, on the domain's first course page)
@@ -130,7 +131,15 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 
 | # | This domain's answer | Date |
 |---|---|---|
-| 1–9 | | |
+| 1 | Look: this domain's course mock-ups, **through the earlier draft 86989**: its look, code and words, brought up to the 28-section checklist and rebuilt on 85460; 86989 stays untouched | 2026-11-24 (user) |
+| 2 | Form: a new course copy of the Customised form **86974** (Nigeria fields), own subject; 87035 stays as it is | 2026-11-24 (user) |
+| 3 | Section order: checklist order 1–28 | 2026-11-24 (user: defaults) |
+| 4 | Spelling: UK ("customised / programme / organisation") | 2026-11-24 (user: defaults) |
+| 5 | Footer: global KTI footer in-page, theme footer hidden | 2026-11-24 (user: defaults) |
+| 6 | Photos: full library (11 + 2 optional), landmark slots may share 2–3 images, hidden on phones ≤767px | 2026-11-24 (user: defaults) |
+| 7 | Agenda break times: 10:30–10:45 · 12:15–13:15 · 14:45–15:00 | 2026-11-24 (user: defaults) |
+| 8 | Prices: SGD 889.97 · 389.97 · 589.97 · 789.97 (the live page's) | 2026-11-24 (user) |
+| 9 | Check level before hand-off: full (5 widths) | 2026-11-24 (user: defaults) |
 
 ## Mock-ups on file
 `corporate-training/templates/template-1…8.png` (copied 2026-11-24 from the user's Downloads → *Individual Corporate
