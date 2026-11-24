@@ -8,6 +8,8 @@ element selections, and retries caused by the site's HTTP 500s.
 1. **Fresh sessions, split at checkpoints** (2026-11-21): three per page (intake · build + review · photos + live),
    never one long one. A long session re-sends its whole history with every message, so late messages cost far more
    than early ones. Claude's setup: `CLAUDE.md` → Sessions in the Claude app.
+   **Tweaks (2026-11-24):** each numbered list gets its own fresh session, started with the job command + `tweaks`
+   (e.g. `/lunch-talk Malaysia tweaks` + the list). The session names itself "Lunch Talk · Tweaks <n>".
 2. **Decide the look up front.** Put choices in the kickoff (or `countries/<Country>/<product>/DESIGN.md`): CTA style, button styles,
    padding, photo-hiding widths, "hybrid" yes/no. A reference (a URL or one screenshot: "make it like this")
    beats several rounds of "not quite".

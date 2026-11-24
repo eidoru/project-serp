@@ -55,6 +55,12 @@ Pakistan job (page 84403, the first finished Customized page).
 
 3. Read the last rows of `P/audit-log.md` if it exists: they say what is saved, what is live, and the open items.
 4. Tell the user in one line, e.g. *"Malaysia · Customized: Stage 1 (read mock-ups). Nothing built yet."*, then go on.
+5. **`tweaks` argument: a tweak session** (user, 2026-11-24). One session = one numbered tweak list, during Stage 4 or
+   after the page is live. Check the page exists (`P/page-copy.html`), then skip the stage table and read only
+   `P/DESIGN.md`, the last round in `P/review-notes.md` and the last rows of `P/audit-log.md`. No list in the message →
+   ask for it. Run **one** tweak round (§4), log it in `review-notes.md` + one audit row, commit, and stop. The next
+   list goes in a fresh tweak session. Quick follow-ups on what this round just changed ("a bit more") stay here.
+   Record a sign-off if the user gives one, but never start Stage 5 in a tweak session. (Claude: naming in `CLAUDE.md`.)
 
 ## 2. Each stage: read only this, make this, stop here
 Read the matching stage of `products/customized-corporate/WORKFLOW.md` and `shared/rules/stages.md` every time. Read

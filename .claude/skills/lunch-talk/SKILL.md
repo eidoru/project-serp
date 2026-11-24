@@ -11,4 +11,5 @@ Arguments: `$ARGUMENTS` (country, optional stage).
 Read **`products/lunch-talks/LUNCH-TALK.md`** and follow it, using these arguments. It is the agent-neutral job
 guide that every agent shares, so all instructions live there. Don't copy them into this file.
 
-Claude-specific: "the browser" is the built-in browser pane (see `CLAUDE.md`).
+Claude-specific: "the browser" is the built-in browser pane (see `CLAUDE.md`). With `tweaks` in the arguments, this is
+a tweak session: before anything else, name and file it as `CLAUDE.md` → *Tweak sessions* says.

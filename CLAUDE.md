@@ -26,13 +26,21 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
 - **Sessions in the Claude app** (user, 2026-11-21):
   - **Three fresh sessions per page**, each ending at a checkpoint and a commit:
     **1 Intake** (Stage 0 if the country is new, + Stage 1; ends when the section map is approved) ·
-    **2 Build + review** (Stages 2–4; ends at layout sign-off; after ~4 review rounds start a fresh "2b Review") ·
+    **2 Build + review** (Stages 2–4; ends after the first build is pasted and reviewed; every later tweak list gets its own tweak session) ·
     **3 Photos + live** (Stages 5–8). The job guide works out the stage from the files, so a new session needs only
     the job command (plus the user's numbered tweak list, if any).
   - **Sidebar:** one section per country (create it at Stage 0 with `create_section`, reuse it if it exists); sessions
     that are not page jobs go in **Project & tools**. Name page sessions `<Product> · <n> <stage>`, e.g.
     "Lunch Talk · 2 Build + review". At the start of a job session, rename it and file it into its country's section.
     Leave the user's own sections (e.g. "Lunch Talks") alone.
+  - **Tweak sessions** (user, 2026-11-24): `/<job> <Country> tweaks` + a numbered list. One list per session (job
+    guide §1 step 5). **Name it yourself first**, so the user never renames by hand: `list_sessions`
+    (`include_archived: true`, `limit: 200`), take the sessions in the country's section whose title is
+    `<Product> · Tweaks <n>`, and `set_session_title("self", "<Product> · Tweaks <highest n + 1>")` (none yet →
+    `Tweaks 1`), e.g. "Lunch Talk · Tweaks 3". Then `move_sessions(["self"])` into the country's section (create it if
+    it is missing). If the session list can't be read, use the next number after the last `Tweaks <n>` row in
+    `P/audit-log.md`, or 1, and say so. Each tweak round's audit row starts with `Tweaks <n>:` so the fallback works. At the
+    end, suggest archiving the session.
   - **Next session:** when the user says "start the next session", use `start_session` with `context: "fresh"` and a
     short brief (job command, stage, tweak list), then name and file it as above. Never fork or hand off to continue a
     job: both copy the whole history. A session started this way is **nested** under this one, and each of its turns
