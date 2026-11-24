@@ -458,8 +458,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-price__p{margin:auto 0 0!important;padding-top:14px;color:var(--mut)!important}
 .ctc-page .ctc-price__p b{display:block;font:800 clamp(24px,2.5cqw,30px)/1.1 var(--hf);letter-spacing:-.02em;color:var(--n)}
 .ctc-page .ctc-price__p span{font-size:13.5px}
-.ctc-page .ctc-price .ctc-btn{width:100%;margin-top:14px;background:var(--c)}
-.ctc-page .ctc-price .ctc-btn:hover{filter:brightness(.92)}
 /* ---- 22 reviews */
 .ctc-page .ctc-revs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .ctc-page .ctc-review{display:grid;grid-template-rows:auto 1fr auto;gap:0;margin:0;padding:20px}
@@ -703,13 +701,18 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-node{position:absolute;left:calc(var(--x)/495*100%);top:calc(var(--y)/295*100%);width:calc(var(--w)/495*100%);height:calc(58/295*100%);min-height:0;justify-content:center;padding:0 6px;gap:clamp(7px,1.8cqw,12px);font-size:clamp(12px,2.55cqw,16px)}
 .ctc-page .ctc-node i{width:clamp(28px,6.6cqw,42px);height:clamp(28px,6.6cqw,42px)}
 }
+/* ---- 5 outcomes: the cards lead */
+@container ctc (min-width:768px){
+.ctc-page .ctc-s-outcomes .ctc-card{padding:18px 20px;align-items:center;gap:16px}
+.ctc-page .ctc-s-outcomes .ctc-ic{width:60px;height:60px}
+.ctc-page .ctc-s-outcomes .ctc-card h3{font-size:17px!important}
+}
 /* ---- decoration on wide screens only (not downloaded on phones) */
 @media (min-width:1024px){
 .ctc-page .ctc-hero__copy{background:#12495c url(@@UP@@2026/11/knowles-21st-century-skills-training-new-zealand-hero.webp) no-repeat 0 62%/200% auto}
 .ctc-page .ctc-hero__copy::after{display:none}
 .ctc-page .ctc-aside::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;z-index:0;pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-dark-lake-snowy-peaks-stand-in.webp) no-repeat 50% 100%/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
 .ctc-page .ctc-mt::after{aspect-ratio:2048/302;background:var(--mt) no-repeat center bottom/100% auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
-.ctc-page .ctc-s-glance{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-s-outcomes{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-s-learn{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-s-prereq{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
@@ -717,7 +720,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-s-locations{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-mt--flip::after{transform:scaleX(-1)}
 .ctc-page .ctc-mt>.ctc-wrap{padding-bottom:14px}
-.ctc-page .ctc-s-outcomes>.ctc-wrap{padding-bottom:110px}
+.ctc-page .ctc-s-outcomes>.ctc-wrap{padding-bottom:0}
+.ctc-page .ctc-s-outcomes::after{opacity:.6}
 .ctc-page .ctc-s-why::after{content:"";position:absolute;left:0;bottom:0;width:clamp(420px,46%,760px);aspect-ratio:1116/486;pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-misty-mountains-forest-stand-in.webp) no-repeat left bottom/100% auto;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);mask-composite:intersect}
 .ctc-page .ctc-s-curriculum::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,14cqw,240px);pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-lake-mountains-forest-dark-stand-in.webp) no-repeat center bottom/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
 .ctc-page .ctc-s-choose>.ctc-wrap{padding-bottom:30px}
@@ -776,7 +780,7 @@ nodes = [("bulb", "Critical<br>Thinking", "#2f7d61", 64, 0, 140), ("chat", "Comm
 mind = (f'<div class="ctc-mapw"><div class="ctc-mm">{I("lines")}<div class="ctc-hub">{I("peaks")}<b>Future Ready People</b><span>Skills for a Stronger<br>New Zealand</span></div>'
         '<div class="ctc-nodes">' + "".join(f'<div class="ctc-node ctc-hover" style="--c:{k};--x:{x};--y:{y};--w:{w}"><i>{I(i)}</i>{t}</div>' for i, t, k, x, y, w in nodes) + "</div></div></div>")
 gf = [("target", g["facts"]["focus"]), ("users", g["facts"]["designed_for"]), ("chart", g["facts"]["outcomes"])]
-sec("glance", "ctc-white ctc-mt", f'''<div class="ctc-split"><div>{head(F["glance"]["label"], E(g["heading"]), E(g["intro"]))}<p class="ctc-answer">{E(g["answer"])}</p><p class="ctc-note ctc-note--go">Relevant skills. Real workplace impact.</p></div>{mind}</div>
+sec("glance", "ctc-white", f'''<div class="ctc-split"><div>{head(F["glance"]["label"], E(g["heading"]), E(g["intro"]))}<p class="ctc-answer">{E(g["answer"])}</p><p class="ctc-note ctc-note--go">Relevant skills. Real workplace impact.</p></div>{mind}</div>
 <div class="ctc-grid2 ctc-g3 ctc-gfacts">{"".join(card(i, n, E(t), k) for k, ((i, t), n) in enumerate(zip(gf, F["glance"]["fact_names"])))}</div>''')
 
 # ---------------------------------------------------------------- 3 why
@@ -797,8 +801,7 @@ sec("challenges", "ctc-white", f'''{head("Real-world impact", E(ch["heading"]), 
 o = c["outcomes"]
 IC = {"search": "search", "chat": "chat", "users": "users", "arrows": "compass", "laptop": "laptop", "bulb": "bulb"}
 sec("outcomes", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("Learning outcomes", E(o["heading"]), E(o["intro"]), "Practical skills. Real workplace impact.")}
-<div class="ctc-grid2 ctc-g3">{"".join(card(IC[x["icon"]], E(x["title"]), E(x["line"]), i) for i, x in enumerate(o["items"]))}</div>''',
-    hand(["Stronger people", "Brighter New Zealand"], "right:4%;bottom:74px;color:var(--n)"))
+<div class="ctc-grid2 ctc-g3">{"".join(card(IC[x["icon"]], E(x["title"]), E(x["line"]), i) for i, x in enumerate(o["items"]))}</div>''')
 
 # ---------------------------------------------------------------- 6 apply
 a = c["apply"]
@@ -900,7 +903,7 @@ sec("resources", "ctc-pale", f'''{head("Participant resources", re_["heading"], 
 p = F["pricing"]
 units = ["per session", "per participant", "per participant", "per participant"]
 sec("pricing", "ctc-sky", f'''{head("Pricing and investment", p["heading"], p["intro"], "Flexible options for your team")}
-<div class="ctc-prices">{"".join(f'<div class="ctc-card ctc-hover ctc-price c-{k}"><div class="ctc-price__t">{ic(i)}<h3>{n}</h3></div><p class="ctc-price__l">{l}</p><p class="ctc-price__p"><b>SGD {v}</b><span>{u}</span></p>{btn("#ctc-enquire", "Enquire now")}</div>' for n, l, v, u, i, k in zip(p["formats"], p["lines"], PRICES, units, ["users", "board", "clock", "cal"], ["g", "bl", "or", "pu"]))}</div>
+<div class="ctc-prices">{"".join(f'<div class="ctc-card ctc-hover ctc-price c-{k}"><div class="ctc-price__t">{ic(i)}<h3>{n}</h3></div><p class="ctc-price__l">{l}</p><p class="ctc-price__p"><b>SGD {v}</b><span>{u}</span></p></div>' for n, l, v, u, i, k in zip(p["formats"], p["lines"], PRICES, units, ["users", "board", "clock", "cal"], ["g", "bl", "or", "pu"]))}</div>
 {band("percent", "Team discounts", p["discounts"], btn("#ctc-enquire", "Request a quote", "out"))}''')
 
 # ---------------------------------------------------------------- 21 evidence
