@@ -108,11 +108,15 @@ def head(label, h2, intro=None, extra=""):
     if intro: s += f'<p class="lt-intro">{intro}</p>'
     return f'<div class="lt-head"><div>{s}</div>{extra}</div>'
 
-PHOTOS = {  # stand-ins from the Media Library (DOMAIN.md); final photos at Stage 6: (path, Media ID, w, h, alt)
- "IMG-01": ("2026/10/knowles-corporate-team-training-new-zealand-hero.webp", 86868, 1536, 1024, ""),
- "IMG-02": ("2026/10/knowles-leadership-training-new-zealand.webp", 86903, 800, 1000, ""),
- "IMG-03": ("2026/10/knowles-team-training-discussion-new-zealand.webp", 86893, 1536, 1024, ""),
- "IMG-04": ("2026/10/knowles-corporate-training-new-zealand-hero-wide.webp", 86872, 1536, 1024, ""),
+PHOTOS = {  # final photos (Media Library, 2026-11-24): (path, Media ID, w, h, alt from image-prompts.md)
+ "IMG-01": ("2026/11/fear-of-networking-lunch-talk-new-zealand-hero.webp", 87051, 1600, 1200,
+            "New Zealand professionals chatting confidently at a bright networking lunch overlooking the harbour"),
+ "IMG-02": ("2026/11/fear-of-networking-lunch-talk-new-zealand-workplace.webp", 87052, 1500, 1200,
+            "Two professionals introducing themselves at an industry event in Wellington"),
+ "IMG-03": ("2026/11/fear-of-networking-lunch-talk-new-zealand-delivery.webp", 87050, 1536, 1024,
+            "A trainer leading a networking lunch talk for a team in a New Zealand meeting room, with remote colleagues on screen"),
+ "IMG-04": ("2026/11/fear-of-networking-lunch-talk-new-zealand-cta.webp", 87049, 1536, 1024,
+            "Colleagues greeting each other with a relaxed smile over coffee in a New Zealand office"),
 }
 def photo(slot, cut, pos="center", hero=False):
     src, mid, w, h, alt = PHOTOS[slot]
@@ -666,7 +670,7 @@ sits = [("calendar", "g", f"Industry Events {A} Conferences", "Start conversatio
 H.append(f'''<section id="lt-workplace" class="lt-section lt-t2 lt-wv">
 <div class="lt-wrap">
 {head("Workplace application", "Put Networking Confidence Into Everyday Work", "Practical techniques people can use straight away in New Zealand workplaces.")}
-<div class="lt-wp"><div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 25%")}</div>
+<div class="lt-wp"><div class="lt-wp__photo">{photo("IMG-02", "wp", "55% 10%")}</div>
 <div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div></div>
 {band("bulb", "g", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
 </div></section>''')
@@ -685,7 +689,7 @@ modes = [("users", "g", "on", "Onsite", "In your workplace", "We come to you, so
          ("screen", "b", "vi", "Virtual", "Live online", "The same interactive session, delivered live to teams anywhere in New Zealand.", ["No travel or room booking", "Breakout practice and discussion"]),
          ("network", "a", "hy", "Hybrid", "The best of both", "Onsite and online participants join one shared session, wherever they are based.", ["One experience for the whole team", "Flexible for every location"])]
 H.append(f'''<section id="lt-delivery" class="lt-section lt-w lt-del">
-{photo("IMG-03", "del", "50% 35%")}
+{photo("IMG-03", "del", "78% 35%")}
 <div class="lt-wrap">
 {head("Delivery options", "Three Ways to Bring the Conversation to Your Team", "Choose the format that works best for your people and your workplace. Each one is practical, interactive and tailored to your context.")}
 <div class="lt-grid lt-g3 lt-modes">{"".join(f'<div class="lt-card lt-tint lt-hover lt-mode c-{c}"><div class="lt-ctop">{ic(n)}<h3>{t}<small>{s}</small></h3></div><p>{d}</p><ul class="lt-ticks">{"".join(f"<li>{I('check')}<span>{b}</span></li>" for b in bs)}</ul>{art(k)}</div>' for n, c, k, t, s, d, bs in modes)}</div>
@@ -784,7 +788,7 @@ feats = [("gear", "g", "Practical", "Simple techniques people can use in real co
          ("calendar", "b", "Flexible", "Delivered onsite, virtually or in a hybrid format."),
          ("users", "a", "Tailored", "Customised to your people, goals and workplace.")]
 H.append(f'''<section id="lt-cta" class="lt-section lt-dark lt-cta">{divider()}
-<div class="lt-cta__top"><div class="lt-cta__wave">{photo("IMG-04", "cta", "70% 35%")}</div>
+<div class="lt-cta__top"><div class="lt-cta__wave">{photo("IMG-04", "cta", "64% 15%")}</div>
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Help Your Team Walk Into Any Room with Confidence", "Give people in your New Zealand organisation practical ways to start conversations, make a good first impression and build connections that last.")}
 {BTNS}</div></div></div>

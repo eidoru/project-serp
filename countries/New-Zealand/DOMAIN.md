@@ -150,13 +150,13 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | Layout signed off (user, 2026-11-24), preview on 83730 (sha cd34c884869a7dc3), live page unchanged; Stage 5: image prompts written, waiting for the 4 photos |
+| Status | Stage 6: final photos in, preview on 83730 (sha b305676bf5623f6a, 2026-11-24), live page unchanged; SEO and page options wait for the user's OK |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
 | Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
 | Staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=83730&action=edit |
 | Lunch Talk form ID | **87048** "Lunch Talks Enquiry in New Zealand" (imported 2026-11-24 from Qatar 90291, localised: `nz`, subject *New Lunch Talks Enquiry in New Zealand*, From *Knowles Training Institute New Zealand · clyde@ssgc.group*, to contact@knowlesti.sg, email in green/navy; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
-| Final images | |
+| Final images | hero **87051** · workplace **87052** · delivery **87050** · CTA **87049** (`2026/11/fear-of-networking-lunch-talk-new-zealand-<section>.webp`, 2026-11-24) |
 | Brand accent colour | deep green `#0A5A51` (buttons) on navy `#0A2839` (Lunch Talk mock-ups); full palette in `lunch-talks/DESIGN.md` |
 
 ## First-page decisions (ask once, in one message, before the section map is approved)
