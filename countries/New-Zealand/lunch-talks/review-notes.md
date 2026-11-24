@@ -2,7 +2,7 @@
 
 Signed off: 2026-11-24 (user), after round 4, sha `cd34c884869a7dc3`
 
-Live 2026-11-24: sha `b305676bf5623f6a` (signed-off layout + final photos).
+Live 2026-11-24: sha `dae4ad1ec784d785` (signed-off layout + final photos + footer divider tweak).
 Final sign-off: 2026-11-24 (user). Form tested by the user (emails arrived).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
@@ -84,4 +84,4 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 ## Tweak after go-live (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | Global footer: the line above the © bar should span the whole width | bar moved out of the footer's inner wrap: 1095 = 1095px at 1440, 1575 = 1575px at 1920, 753 / 375 / 320 at the smaller widths; text still centred; now a rule in `shared/rules/footer.md` | preview, waiting for Update |
+| 1 | Global footer: the line above the © bar should span the whole width | bar moved out of the footer's inner wrap: 1095 = 1095px at 1440, 1575 = 1575px at 1920, 753 / 375 / 320 at the smaller widths; text still centred; now a rule in `shared/rules/footer.md` | live (Update 13:42), checked |

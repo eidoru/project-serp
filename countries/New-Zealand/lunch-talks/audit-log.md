@@ -29,3 +29,4 @@
 | 24 | 2026-11-24 | 7 | **Final sign-off** (user). Open: the user tests the enquiry form later | — |
 | 25 | 2026-11-24 | 7 | The user tested the enquiry form: emails arrived | — |
 | 26 | 2026-11-24 | 4 | Tweak (user): footer © bar line full width. `live-page.html` rebuilt on disk from the saved content's container + `page-copy.html` (sha 2be3d32a85d6aded = REST raw) and committed; 2 edits in the editor, `kti.save` (sha dae4ad1ec784d785), Preview Changes; checked at 320 / 375 / 768 / 1440 / 1920; live page unchanged (b305676bf5623f6a) | preview only |
+| 27 | 2026-11-24 | 7 | **The user clicked Update** (modified 13:42:54). REST: Code Block sha dae4ad1ec784d785 = `page-copy.html`, template 100% Width, featured 87051, options unchanged. Signed out: 200, 1 H1, 10 FAQs closed, form 87048 + reCAPTCHA, links and images all 200, SEO unchanged; © bar line = footer width at 320 / 375 / 768 / 1440 / 1920, no sideways scroll | **live** |

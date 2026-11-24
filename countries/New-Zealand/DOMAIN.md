@@ -150,7 +150,7 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | Live, checked 2026-11-24 · final sign-off (user, 2026-11-24) · live sha b305676bf5623f6a; enquiry form tested by the user (emails arrived, 2026-11-24). Tweak (footer divider full width) saved as a preview, sha dae4ad1ec784d785: waiting for the user's Update |
+| Status | Live, checked 2026-11-24 · final sign-off (user) · live sha dae4ad1ec784d785 (footer divider tweak, Update 13:42) · enquiry form tested by the user (emails arrived) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
 | Staging post ID | **83730** (a *page*; publish, template 100% Width, featured image 87051, modified 2026-11-24; before our Update: template default, last modified 2024-05-14) |
