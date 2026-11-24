@@ -367,7 +367,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 /* ---- 10 choose */
 .ctc-page .ctc-s-choose{background:#083c51 linear-gradient(180deg,#0b4158,#083c51)}
 .ctc-page .ctc-s-choose .ctc-card,.ctc-page .ctc-s-choose .ctc-module{border-color:transparent;align-items:center;gap:18px}
-.ctc-page .ctc-choose__bg{position:absolute!important;left:0;right:0;bottom:0;height:clamp(170px,17cqw,340px);border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.ctc-page .ctc-choose__bg{position:absolute!important;left:0;right:0;bottom:0;height:clamp(120px,11.5cqw,190px);opacity:.5;border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
 .ctc-page .ctc-tagl{padding-left:18px;border-left:1px solid rgba(255,255,255,.7);margin:0;font-size:15px;line-height:1.35;color:#fff;text-shadow:0 1px 6px rgba(4,30,42,.85)}
 .ctc-page .ctc-tagl b{display:block;font:500 12px/1.4 var(--bf);letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
 .ctc-page .ctc-s-choose .ctc-hand{text-shadow:0 1px 6px rgba(4,30,42,.85)}
@@ -706,6 +706,13 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-s-outcomes .ctc-ic{width:60px;height:60px}
 .ctc-page .ctc-s-outcomes .ctc-card h3{font-size:17px!important}
 }
+/* ---- 10 choose: the cards lead */
+@container ctc (min-width:768px){
+.ctc-page .ctc-section.ctc-s-choose{padding-bottom:30px}
+.ctc-page .ctc-s-choose .ctc-card{box-shadow:0 10px 28px rgba(3,24,34,.35)}
+.ctc-page .ctc-s-choose .ctc-ic{width:60px;height:60px}
+.ctc-page .ctc-s-choose .ctc-card h3{font-size:17px!important}
+}
 /* ---- decoration on wide screens only (not downloaded on phones) */
 @media (min-width:1024px){
 .ctc-page .ctc-hero__copy{background:#12495c url(@@UP@@2026/11/knowles-21st-century-skills-training-new-zealand-hero.webp) no-repeat 0 62%/200% auto}
@@ -722,7 +729,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-s-outcomes::after{opacity:.6}
 .ctc-page .ctc-s-why::after{content:"";position:absolute;left:0;bottom:0;width:clamp(420px,46%,760px);aspect-ratio:1116/486;pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-misty-mountains-forest-stand-in.webp) no-repeat left bottom/100% auto;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(0deg,#000 62%,transparent);mask-composite:intersect}
 .ctc-page .ctc-s-curriculum::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,14cqw,240px);pointer-events:none;background:url(@@UP@@2026/11/knowles-new-zealand-lake-mountains-forest-dark-stand-in.webp) no-repeat center bottom/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
-.ctc-page .ctc-s-choose>.ctc-wrap{padding-bottom:30px}
 }
 @container ctc (min-width:900px){.ctc-page .ctc-foot .ctc-hand{margin-right:-30px}.ctc-page .ctc-aside{padding-bottom:20px}.ctc-page .ctc-aside .ctc-hand{display:block;position:static;align-self:flex-end;color:#fff;margin:30px 4px 6px 0}}
 @media (max-width:1023px){.ctc-page .ctc-hand{display:none}.ctc-page .ctc-foot .ctc-hand{display:block}}
@@ -828,8 +834,8 @@ sec("scenarios", "ctc-pale", f'''{head("Real workplace scenarios", E(sc["heading
 cho = F["choose"]
 sec("choose", "ctc-dark", f'''{head("Why choose this course", R(cho["heading"]), R(cho["intro"][0]), "Practical. Relevant. People-focused.")}
 <div class="ctc-grid2 ctc-g3">{"".join(card(i, R(x["title"]), R(x["line"]), k) for k, (x, i) in enumerate(zip(cho["reasons"], ["pin", "wrench", "chart", "star", "users", "handshake"])))}</div>
-<div class="ctc-foot" style="margin-top:44px"><p class="ctc-tagl"><b>{E(c["hero"]["subtitle"])}</b>A more capable New Zealand</p></div>''',
-    photo("IMG-04", "ctc-choose__bg", pos="50% 100%"))
+<div class="ctc-foot"><p class="ctc-tagl"><b>{E(c["hero"]["subtitle"])}</b>A more capable New Zealand</p></div>''',
+    photo("IMG-04", "ctc-choose__bg", pos="50% 72%"))
 
 # ---------------------------------------------------------------- 11 audience
 au = F["audience"]
