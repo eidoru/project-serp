@@ -150,7 +150,7 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | Not started (Stage 1 section map drafted, 2026-11-24) |
+| Status | Not started on the website (Stage 1 section map approved, 2026-11-24) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
 | Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
@@ -175,7 +175,16 @@ Training Courses*), 24 numbered sections.
 
 | # | This domain's answer | Date |
 |---|---|---|
-| 1–10 | | |
+| 1 | own templates → `lunch-talks/DESIGN.md` (fonts as the site's newest pages: Plus Jakarta Sans + Inter + Caveat) | 2026-11-24 (user: "Approve, use defaults") |
+| 2 | hybrid: yes | 2026-11-24 (user: "Approve, use defaults") |
+| 3 | … Related → **CTA → FAQ** → Get in touch (as Pakistan, 2026-11-23) | 2026-11-24 (user: "Approve, use defaults") |
+| 4 | full heading + intro + 3 promises | 2026-11-24 (user: "Approve, use defaults") |
+| 5 | Top 6 from the hub, matched to the mock-up's six | 2026-11-24 (user: "Approve, use defaults") |
+| 6 | all photos hidden ≤767px | 2026-11-24 (user: "Approve, use defaults") |
+| 7 | 24px | 2026-11-24 (user: "Approve, use defaults") |
+| 8 | none | 2026-11-24 (user: "Approve, use defaults") |
+| 9 | clyde@ssgc.group (= the WP Mail SMTP sender) | 2026-11-24 (user: "Approve, use defaults") |
+| 10 | both exist → link to both | 2026-11-24 (user: "Approve, use defaults") |
 
 ## Mock-ups on file
 `lunch-talks/templates/template-1…5.png` (copied 2026-11-24 from the user's Downloads → *Lunch Talks / Individual Lunch

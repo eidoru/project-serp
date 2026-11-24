@@ -4,8 +4,8 @@
 
 ## Site setup that shapes the layout
 - **Left side header**, Avada 7.17 → container queries (`.lt-page{container:lt / inline-size}`), no viewport `@media`.
-- Fonts: the theme loads no Google Fonts → **Hanken Grotesk** (400–800, headings and body: one family, as in the mock-ups)
-  + **Caveat** (handwritten accents).
+- Fonts: the theme loads no Google Fonts → **Plus Jakarta Sans** (700/800, headings) + **Inter** (400–700, body) + **Caveat**
+  (handwritten accents), as the site's newest pages 86852 and 86989 (user, 2026-11-24).
 
 ## Look
 | Element | New Zealand choice |

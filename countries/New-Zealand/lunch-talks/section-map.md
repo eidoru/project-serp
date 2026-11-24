@@ -1,6 +1,6 @@
 # Section map: 10 Ways to Overcome a Fear of Networking Lunch Talk in New Zealand
 
-Approved: *(waiting for the user)*
+Approved: 2026-11-24 (user: "Approve, use defaults"; all 7 open questions use their default)
 
 Stage 1, 2026-11-24. Staging page **83730**, saved content backed up as `live-page.html` (11,021 bytes, sha
 `237c05383c7872db`). Look: `DESIGN.md`. Mock-ups: `templates/` (Active Listening, **design only**), slices in
