@@ -125,6 +125,19 @@ Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken i
 **Follow-up (user: "Yes, both pairs"):** §7's drawn hills (next to §8's lake photo) and §25's mountain band (next to §26's photo) removed.
 Background images are now in §1 · 3 · 5 · 8 · 10 · 12 · 17 · 22 · 26 · 28: none next to each other. Checked again at all five widths.
 
+## Round 9 = Tweaks 1, second list (user, 2026-11-24, after live)
+| # | Asked | Done |
+|---|---|---|
+| 1 | §10 "Why choose this course": shorter, backdrop too distracting, cards in focus | 724 → 640 at 1920, 778 → 695 at 1440; photo at half strength and lower; bigger icons and titles, stronger card shadow; no words removed |
+| 2 | Delete the images left unused in the Media Library | searched the whole site (32 posts, 691 pages incl. drafts, 12 portfolio items, trash, theme header / footer); the list is with the user to confirm. Nothing deleted yet |
+
+§10 checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images.
+
+**Unused images (Round 9, item 2).** A, used nowhere: 87056–87061 (§24 course-card photos; copies in `images/`), 86988 (early hero
+stand-in). B, used only by the old draft 86989: 87004, 87036 (replaced photos), 87003, 87009, 87015 (bands), 87023–87028 (course-card
+stand-ins); deleting those would break that draft's images, which the user asked to leave untouched (`DOMAIN.md`).
+**Kept:** 86872, 86884, 86893 (live on Customised page 86852); 86868, 86903, 86906 (Customised product's images, not made for this page).
+
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.

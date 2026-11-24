@@ -37,6 +37,7 @@ Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1�
 | Steps | §13 vertical stepper (icon circles on a line, number badges); §17 and §27 a ribbon of interlocking colour arrows from 900px, the stepper below. No small loose arrows (user, 2026-11-24) |
 | Enquiry | white form card + solid deep-teal panel of the same height: When you enquire, Helpful to include, white contact tiles, lake band |
 | Outcomes (§5) | the cards lead: 60px icons, 17px titles, normal section padding, the faint band only behind and just under the cards; no handwritten line (user, 2026-11-24) |
+| Choose (§10) | the cards lead: 60px icons, 17px titles, stronger card shadow; the Aoraki photo (87062) at 50% strength and 11.5cqw high, behind the foot of the cards; 30px bottom padding, tagline right under the cards (user, 2026-11-24) |
 | Pricing (§20) | no button on the price cards; "Request a quote" only in the team-discounts band (user, 2026-11-24) |
 | Regions (§25) | one white list, places as chips in the region's colour; pins take the same colour |
 | Hero and CTA | same two buttons, one row from 768 up; hero panel shows 87041's mountains; CTA strip full width |
