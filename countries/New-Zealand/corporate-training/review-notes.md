@@ -138,6 +138,14 @@ stand-in). B, used only by the old draft 86989: 87004, 87036 (replaced photos), 
 stand-ins); deleting those would break that draft's images, which the user asked to leave untouched (`DOMAIN.md`).
 **Kept:** 86872, 86884, 86893 (live on Customised page 86852); 86868, 86903, 86906 (Customised product's images, not made for this page).
 
+## Round 10 = Tweaks 1, third list (user, 2026-11-24, after live)
+| # | Asked | Done |
+|---|---|---|
+| 1 | Same padding in all sections, as documented; less on wide ones with background images; backgrounds not in focus | `DESIGN.md`: 64px, 48px on phones. §12, §17, §22 bottom 78 → 64; §10 bottom 30 → 64 (640 → 674 at 1920); hero panel 60 → 64; CTA panel bottom 36 → 64. Measured 64/64 (48/48 at 768 and below) in all 28. Backdrops: pale bands 60%, §3 42%, §8 70%, §10 42% |
+| 2 | §3: more text in the intro to fill the whitespace | a second intro paragraph (58 words; facts from `DOMAIN.md` and the course facts); it ends 32–34px above the foot of the panel at 1440 and 1920. Wording for the user to approve |
+
+Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images, no small text.
+
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.
