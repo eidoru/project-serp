@@ -1,6 +1,6 @@
 # Review notes · New Zealand · Lunch Talk (Fear of Networking)
 
-Preview only. Editor and `page-copy.html`: sha `26be9fe1f441175b` (2026-11-24, after round 1).
+Preview only. Editor and `page-copy.html`: sha `80a1f1e021d117d3` (2026-11-24, after round 2).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
@@ -48,3 +48,14 @@ Preview only. Editor and `page-copy.html`: sha `26be9fe1f441175b` (2026-11-24, a
 | + | Found while checking | the hero's handwritten label also touched its photo: label moved right, curve opened (0 of 294 points) | fixed |
 
 Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed, form card = side cards (847px). Live page unchanged.
+
+## Round 2 (user, 2026-11-24)
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Hero: facts strip closer to the buttons, may overlap the image | 24px under the buttons (was 50px); the strip covers the photo's lower edge; handwritten label smaller and clear of the photo (0 of 294 points) | needs your check |
+| 2 | About: replace the name badges with something that fits the theme | white "Commonly known as" card beside the intro, 5 rows with colour icons (option A); B tinted tiles and C wave line shown as alternatives | needs your check |
+| 3 | Workplace: standard image frame like the cards | 16px corners, thin border, same shadow; as tall as the card grid (465 = 465px at 1440, 402 = 402px at 1920); its handwritten label went with the old shape | needs your check |
+| 4 | CTA: "Tailored" overlaps the image | photo ends above the feature row (26px gap at 1440 and 1920) | needs your check |
+| 5 | Top 6: equal card sizes | all 6 cards 197px at 1440 / 1920 / 768 / 375 (242px at 320); the framework and workplace grids also have equal rows now | needs your check |
+
+Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs closed. Live page unchanged.

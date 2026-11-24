@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates countries/New-Zealand/lunch-talks/page-copy.html (the exact block pasted into the Avada Code Block).
 Usage: python3 -I countries/New-Zealand/lunch-talks/build-page.py [out.html]
-Look: DESIGN.md (airy aqua, navy bands, wave lines, name badges, wave-cut photos). Words: section-map.md (approved 2026-11-24).
+Look: DESIGN.md (airy aqua, navy bands, wave lines, wave-cut photos). Words: section-map.md (approved 2026-11-24).
 Container queries: the site has a left side header. Every selector below is prefixed with `.lt-page` by scope(), so the
 theme's list, heading and blockquote rules never win."""
 import json, math, os, re, sys
@@ -85,7 +85,6 @@ def waves(c1, c2, n=5, op=.55):
 # wave-cut photo shapes (objectBoundingBox units): (closed clip path, the open edge drawn as thin lines)
 CUT = {
  "hero": ("M.03 0C-.03 .2 .03 .38 .13 .53C.25 .72 .3 .985 .48 .998C.62 1 .7 .72 1 .68L1 0Z", "M.03 0C-.03 .2 .03 .38 .13 .53C.25 .72 .3 .985 .48 .998C.62 1 .7 .72 1 .68"),
- "wp": ("M0 .03C.25 -.02 .6 0 .78 .04C.95 .08 1 .22 1 .4C1 .66 .86 1 .62 1C.38 1 .27 .68 0 .61Z", "M0 .03C.25 -.02 .6 0 .78 .04C.95 .08 1 .22 1 .4C1 .66 .86 1 .62 1C.38 1 .27 .68 0 .61"),
  "del": ("M0 0C.02 .3 .1 .5 .22 .66C.34 .82 .44 .98 .58 1C.74 1.01 .84 .8 1 .74L1 0Z", "M0 0C.02 .3 .1 .5 .22 .66C.34 .82 .44 .98 .58 1C.74 1.01 .84 .8 1 .74"),
  "cta": ("M.04 0C-.02 .14 0 .34 .1 .5C.22 .68 .34 .97 .54 .99C.74 1 .82 .78 1 .74L1 0Z", "M.04 0C-.02 .14 0 .34 .1 .5C.22 .68 .34 .97 .54 .99C.74 1 .82 .78 1 .74"),
 }
@@ -120,7 +119,7 @@ def photo(slot, cut, pos="center", hero=False):
     load = 'fetchpriority="high"' if hero else 'loading="lazy"'
     return (f'<div class="lt-ph lt-ph--{cut} lt-lowhide"><figure class="lt-img" data-img="{slot}"><picture>'
             f'<source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" {tag} width="{w}" height="{h}" {load} '
-            f'decoding="async" style="object-position:{pos}"></picture></figure>{edge(cut)}</div>')
+            f'decoding="async" style="object-position:{pos}"></picture></figure>{edge(cut) if cut in CUT else ""}</div>')
 
 def ic(name, cls=""):
     return f'<span class="lt-ic {cls}">{I(name)}</span>'
@@ -212,42 +211,39 @@ CSS = r"""
 .lt-img{position:absolute;inset:0;background:linear-gradient(135deg,#CFE9EC,#E6F3F6)}
 .lt-img picture{display:block;width:100%;height:100%}
 .lt-img img{display:block;width:100%;height:100%;object-fit:cover}
-.lt-ph--hero .lt-img{clip-path:url(#lt-cp-hero)}.lt-ph--wp .lt-img{clip-path:url(#lt-cp-wp)}.lt-ph--del .lt-img{clip-path:url(#lt-cp-del)}.lt-ph--cta .lt-img{clip-path:url(#lt-cp-cta)}
+.lt-ph--hero .lt-img{clip-path:url(#lt-cp-hero)}.lt-ph--del .lt-img{clip-path:url(#lt-cp-del)}.lt-ph--cta .lt-img{clip-path:url(#lt-cp-cta)}
 .lt-edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lt-edge path{fill:none;stroke:#7FC4BE;stroke-width:2.5}
 .lt-edge--2{transform:translate(-9px,8px)}
-.lt-ph--wp .lt-edge--2{transform:translate(8px,8px)}
 .lt-edge--2 path{stroke:#8CBBE3;stroke-width:1.2}
 
 /* 1 HERO */
 .lt-hero{background:linear-gradient(180deg,#fff 0%,#E9F6F9 100%);overflow:hidden}
 .lt-hero__top{position:relative;margin-top:calc(-1*var(--pad));padding-top:var(--pad)}
-.lt-ph--hero{right:0;top:0;bottom:0;width:49.5%}
-.lt-hero__text{width:60%;padding:0 0 34px}
+.lt-ph--hero{right:0;top:0;bottom:-34px;width:49.5%}
+.lt-hero__text{width:60%}
 .lt-hero h1{font-size:clamp(32px,4.1cqi,52px)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.08!important;margin:0 0 16px!important;max-width:min(80%,46cqi);text-wrap:balance}
 .lt-hero__desc{font-size:18px;line-height:1.55;max-width:min(74%,520px);margin:0 0 20px!important}
 .lt-page .lt-pills{display:flex;flex-wrap:wrap;gap:12px;max-width:96%;margin:0 0 24px}
 .lt-pills li{flex:1 1 150px;display:flex;align-items:center;gap:10px;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 24%,#fff);border-radius:26px;padding:9px 14px 9px 9px;font-size:14px;line-height:1.3;font-weight:600;color:var(--n)}
 .lt-pills .lt-ic{width:36px;height:36px}
 .lt-pills .lt-ic svg{width:20px;height:20px}
-.lt-page .lt-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -24px rgba(10,40,57,.5);padding:18px 8px;margin:16px 0 0}
+.lt-page .lt-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -24px rgba(10,40,57,.5);padding:18px 8px;margin:24px 0 0}
 .lt-facts li{display:flex;align-items:center;gap:11px;padding:4px 10px 4px 13px;border-left:1px solid var(--line);font-family:var(--hf);font-weight:700;font-size:15px;line-height:1.3;color:var(--n)}
 .lt-facts li:first-child{border-left:0}
 .lt-facts .lt-ic{width:40px;height:40px}
 .lt-facts .lt-ic svg{width:21px;height:21px}
-.lt-hero__hand{position:absolute!important;right:4px;bottom:0;z-index:2;font-size:25px!important}
+.lt-hero__hand{position:absolute!important;right:4px;bottom:-6px;z-index:2;font-size:22px!important}
 
 /* 2 ABOUT */
 .lt-about__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.86fr);gap:16px}
-.lt-known__t{font-size:12.5px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lab);margin:0 0 20px!important}
-.lt-page .lt-known{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0 0 34px;padding:0 4px}
-.lt-badge{background:#fff;border-radius:14px;box-shadow:0 14px 26px -16px rgba(10,40,57,.5);border:1px solid color-mix(in srgb,var(--c) 34%,#fff);display:flex;flex-direction:column;position:relative;rotate:-1.6deg;text-align:center}
-.lt-badge:nth-child(even){rotate:1.5deg;translate:0 7px}
-.lt-badge::before{content:"";position:absolute;left:50%;top:-9px;width:34px;height:16px;margin-left:-17px;border-radius:5px;background:linear-gradient(180deg,#C9D6DC,#93A7B1);box-shadow:0 2px 3px rgba(10,40,57,.25);z-index:1}
-.lt-badge b{display:block;background:var(--c);color:#fff;border-radius:13px 13px 0 0;padding:14px 8px 7px;font-family:var(--hf);font-weight:800;font-size:17px;letter-spacing:.14em;line-height:1.1}
-.lt-badge.c-a b,.lt-badge.c-c b{color:var(--n)}
-.lt-badge small{display:block;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:0;margin-top:3px}
-.lt-badge span{flex:1;display:flex;align-items:center;justify-content:center;min-height:80px;padding:10px 12px;font-family:'Caveat','Segoe Script',cursive;font-weight:600;font-size:26px;line-height:1.02;color:var(--n);border-bottom:7px solid var(--c);border-radius:0 0 13px 13px;text-wrap:balance}
+.lt-about__top{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:24px}
+.lt-about__top .lt-head{margin:0}
+.lt-known{padding:18px 20px 10px}
+.lt-known .lt-ctop{margin-bottom:8px}
+.lt-known li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.3;color:var(--n)}
+.lt-known li .lt-ic{width:30px;height:30px}
+.lt-known li .lt-ic svg{width:17px;height:17px}
 .lt-ctop{display:flex;align-items:center;gap:13px;margin-bottom:14px}
 .lt-ctop h3{margin:0}
 .lt-ctx{padding:0;overflow:hidden;display:flex;flex-direction:column}
@@ -300,11 +296,11 @@ CSS = r"""
 .lt-aud h3{font-size:17px;line-height:1.25}
 
 /* 6 WORKPLACE */
-.lt-wp{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:30px;position:relative}
+.lt-wp{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:16px}
 .lt-wp__photo{position:relative}
-.lt-ph--wp{top:0;bottom:0;right:0;left:min(-28px,calc((1200px - 100cqi)/2 - 28px))}
-.lt-wp__photo .lt-hand{position:absolute!important;left:calc(min(-28px,(1200px - 100cqi)/2 - 28px) + 12px);bottom:0;z-index:2;margin:0!important}
-.lt-wp__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lt-ph--wp{inset:0}
+.lt-ph--wp .lt-img{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 26px -18px rgba(10,40,57,.4)}
+.lt-wp__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
 .lt-sit{display:flex;gap:13px;align-items:flex-start;padding:17px 16px}
 .lt-sit h3{font-size:16.5px;line-height:1.25;margin-bottom:4px}
 .lt-sit p{font-size:14.5px;line-height:1.45}
@@ -344,6 +340,7 @@ CSS = r"""
 .lt-region p{grid-column:2;font-size:14.5px;line-height:1.55}
 
 /* 10 RELATED */
+.lt-rels,.lt-steps{grid-auto-rows:1fr}
 .lt-rel{display:grid;grid-template-columns:92px minmax(0,1fr);padding:0;overflow:hidden;color:inherit}
 .lt-rel__side{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#fff),color-mix(in srgb,var(--c) 34%,#fff));display:flex;align-items:center;justify-content:center;position:relative}
 .lt-rel__side::after{content:"";position:absolute;inset:auto 0 0 0;height:46px;background:@@WAVEW@@ no-repeat center/160% 100%}
@@ -354,9 +351,9 @@ CSS = r"""
 .lt-rel:hover .lt-rel__go{background:var(--k);color:#fff}
 
 /* 11 CTA */
-.lt-cta__layer{position:absolute;inset:0;overflow:hidden}
-.lt-ph--cta{right:0;top:0;width:50%;height:calc(100% - 96px)}
-.lt-cta__text{width:54%;padding:0 0 28px;min-height:330px}
+.lt-cta__top{position:relative;margin-top:calc(-1*var(--pad));padding-top:var(--pad);margin-bottom:26px}
+.lt-ph--cta{right:0;top:0;bottom:0;width:50%}
+.lt-cta__text{width:54%;padding:0 0 10px;min-height:330px}
 .lt-cta .lt-intro{margin:0 0 20px!important;max-width:540px}
 .lt-cta .lt-h2{max-width:520px}
 .lt-cta .lt-head{margin:0}
@@ -465,9 +462,9 @@ CSS = r"""
 /* RESPONSIVE (container queries: left side header; the column is ~1095px at a 1440px window) */
 @container lt (max-width:980px){
 .lt-g5,.lt-flow{grid-template-columns:repeat(6,minmax(0,1fr))}
-.lt-page .lt-known,.lt-page .lt-facts{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
-.lt-g5>*,.lt-flow>*,.lt-known>*,.lt-facts>*{grid-column:span 2}
-.lt-g5>:nth-child(4),.lt-flow>:nth-child(4),.lt-known>:nth-child(4),.lt-facts>:nth-child(4){grid-column:2/span 2}
+.lt-page .lt-facts{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
+.lt-g5>*,.lt-flow>*,.lt-facts>*{grid-column:span 2}
+.lt-g5>:nth-child(4),.lt-flow>:nth-child(4),.lt-facts>:nth-child(4){grid-column:2/span 2}
 .lt-facts li:nth-child(4){border-left:0}
 .lt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-steps>*,.lt-steps>:nth-child(4){grid-column:auto}
@@ -477,20 +474,20 @@ CSS = r"""
 }
 @container lt (max-width:860px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-hero__hand,.lt-loc .lt-hand,.lt-wp__photo .lt-hand{display:none}
+.lt-head .lt-hand,.lt-hero__hand,.lt-loc .lt-hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:10px 0 16px}
 .lt-hero h1,.lt-hero__desc,.lt-page .lt-pills{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;aspect-ratio:16/9}
 .lt-ph--hero,.lt-ph--cta,.lt-ph--del{margin:0;height:auto}
-.lt-ph--hero .lt-img,.lt-ph--cta .lt-img,.lt-ph--del .lt-img,.lt-ph--wp .lt-img{clip-path:none;border-radius:20px 20px 90px 20px;overflow:hidden}
+.lt-ph--hero .lt-img,.lt-ph--cta .lt-img,.lt-ph--del .lt-img{clip-path:none;border-radius:20px 20px 90px 20px;overflow:hidden}
 .lt-ph--hero,.lt-ph--del{width:calc(100% - 56px);margin:0 28px}
 .lt-edge{display:none}
 .lt-del .lt-head{max-width:none;min-height:0}
 .lt-ph--del{margin:0 28px 20px}
-.lt-wp,.lt-loc,.lt-ct{grid-template-columns:minmax(0,1fr);gap:20px}
+.lt-wp,.lt-loc,.lt-ct,.lt-about__top{grid-template-columns:minmax(0,1fr);gap:20px}
 .lt-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-modes{grid-template-columns:minmax(0,1fr)}
-.lt-cta__layer{position:relative;inset:auto;padding:0 28px}
+.lt-ph--cta{width:calc(100% - 56px);margin:0 28px}
 .lt-cta__text{padding-top:20px}
 .lt-faq summary{min-height:58px}
 .lt-feats{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -507,7 +504,7 @@ CSS = r"""
 }
 @container lt (max-width:600px){
 .lt-section{padding:36px 0}
-.lt-hero__top{margin-top:-36px;padding-top:36px}
+.lt-hero__top,.lt-cta__top{margin-top:-36px;padding-top:36px}
 .lt-wrap{padding:0 18px}
 .lt-g3,.lt-g5,.lt-flow,.lt-steps,.lt-about__grid,.lt-wp__cards{grid-template-columns:minmax(0,1fr)}
 .lt-g5>*,.lt-g5>:nth-child(4),.lt-flow>*,.lt-flow>:nth-child(4),.lt-steps>*,.lt-steps>:nth-child(4){grid-column:auto}
@@ -516,9 +513,6 @@ CSS = r"""
 .lt-facts>*,.lt-facts>:nth-child(4){grid-column:auto}
 .lt-facts li{border-left:0;border-top:1px solid var(--line);padding:11px 0}
 .lt-facts li:first-child{border-top:0}
-.lt-page .lt-known{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-.lt-known>*,.lt-known>:nth-child(4){grid-column:auto}
-.lt-known>:nth-child(5){grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
 .lt-btns{flex-wrap:wrap}
 .lt-btns .lt-btn{flex:1 1 100%}
 .lt-btn{white-space:normal;text-align:center;padding:12px 20px}
@@ -584,7 +578,8 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-hero lt-wvb">
 </section>''')
 
 # 2 ABOUT
-known = ["Networking Confidence", "Overcoming Networking Nerves", "Confident Business Networking", "Professional Networking Skills", "Networking Without Pressure"]
+known = [("shield", "Networking Confidence"), ("wave", "Overcoming Networking Nerves"), ("brief", "Confident Business Networking"),
+         ("network", "Professional Networking Skills"), ("sun", "Networking Without Pressure")]
 about = [("leaf", "g", "Why it matters", ["Relationships and opportunities begin with a conversation", "Opens doors to clients, partners and mentors", "Strengthens your professional reputation", "Makes events and business lunches worth the time"]),
          ("warn", "c", "Problems it helps address", ["Nerves before events and introductions", "Not knowing how to start or join a conversation", "Awkward silences and closed body language", "Contacts that go cold after the first meeting"]),
          ("bulb", "p", "Participants will learn to", ["Approach networking with a positive mindset", "Introduce themselves with a clear elevator pitch", "Break the ice and show open body language", "Follow up and keep connections going"])]
@@ -592,9 +587,8 @@ HILLS = ('<svg viewBox="0 0 260 104" preserveAspectRatio="xMidYMax slice" aria-h
          '<path d="M0 84c50-18 90-6 130 0s90 6 130-10v30H0z" fill="#6FB3A8"/><path d="M0 96c60-10 110 4 170 0s60-4 90-6v14H0z" fill="#3E97A8"/><path d="M14 98c34 4 60-6 96 0m40-2c30 4 60-4 92 0" fill="none" stroke="#fff" stroke-width="1.3" opacity=".7"/></svg>')
 H.append(f'''<section id="lt-about" class="lt-section lt-t2 lt-wv">
 <div class="lt-wrap">
-{head("What is this lunch talk about?", "Confident Networking Starts Before You Walk In", "Fear of networking is the nervousness many professionals feel before meeting new people, introducing themselves and keeping a conversation going. In New Zealand's close-knit business communities, where one conversation often leads to the next opportunity, overcoming it is a practical workplace skill.")}
-<p class="lt-known__t">Commonly known as</p>
-<ul class="lt-known">{"".join(f'<li class="lt-badge lt-hover c-{ROT[i]}"><b>HELLO<small>I\'m also called</small></b><span>{t}</span></li>' for i, t in enumerate(known))}</ul>
+<div class="lt-about__top">{head("What is this lunch talk about?", "Confident Networking Starts Before You Walk In", "Fear of networking is the nervousness many professionals feel before meeting new people, introducing themselves and keeping a conversation going. In New Zealand's close-knit business communities, where one conversation often leads to the next opportunity, overcoming it is a practical workplace skill.")}
+<aside class="lt-card lt-hover lt-known c-g"><div class="lt-ctop">{ic("chat", "lt-ic--sm")}<h3>Commonly known as</h3></div><ul>{"".join(f'<li class="c-{ROT[i]}">{ic(n)}{t}</li>' for i, (n, t) in enumerate(known))}</ul></aside></div>
 <div class="lt-about__grid">{"".join(f'<div class="lt-card lt-hover c-{c}"><div class="lt-ctop">{ic(i)}<h3>{t}</h3></div><ul class="lt-ticks">{"".join(f"<li>{I('check')}<span>{x}</span></li>" for x in pts)}</ul></div>' for i, c, t, pts in about)}
 <div class="lt-card lt-hover lt-ctx c-b">{HILLS}<div><h3>A New Zealand workplace context</h3><p>In many New Zealand industries people know each other, and a good first conversation is remembered. This lunch talk helps your team introduce themselves in a natural, down-to-earth way.</p></div></div></div>
 </div></section>''')
@@ -658,7 +652,7 @@ sits = [("calendar", "g", f"Industry Events {A} Conferences", "Start conversatio
 H.append(f'''<section id="lt-workplace" class="lt-section lt-t2 lt-wv">
 <div class="lt-wrap">
 {head("Workplace application", "Put Networking Confidence Into Everyday Work", "Practical techniques people can use straight away in New Zealand workplaces.")}
-<div class="lt-wp"><div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 25%")}{hand("Real skills", "Real situations", "Real results", cls="lt-lowhide")}</div>
+<div class="lt-wp"><div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 25%")}</div>
 <div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div></div>
 {band("bulb", "g", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
 </div></section>''')
@@ -767,7 +761,7 @@ rel = [("chat", "g", "Communication Strategies", "Speak clearly, listen well and
 H.append(f'''<section id="lt-related" class="lt-section lt-t1 lt-wv">
 <div class="lt-wrap">
 {head("Top 6 lunch talks for New Zealand", "Keep the Conversation Going", "Six practical lunch talks that build on networking confidence, for teams across New Zealand.")}
-<div class="lt-grid lt-g3">{"".join(f'<a class="lt-card lt-hover lt-rel c-{c}" href="{SITE}/{u}-lunch-talk-in-new-zealand/" target="_blank" rel="noopener"><span class="lt-rel__side">{ic(n, "lt-ic--lg")}</span><div class="lt-rel__body"><h3>{t}</h3><p>{d}</p><span class="lt-rel__go">{I("arrow")}</span></div></a>' for n, c, t, d, u in rel)}</div>
+<div class="lt-grid lt-g3 lt-rels">{"".join(f'<a class="lt-card lt-hover lt-rel c-{c}" href="{SITE}/{u}-lunch-talk-in-new-zealand/" target="_blank" rel="noopener"><span class="lt-rel__side">{ic(n, "lt-ic--lg")}</span><div class="lt-rel__body"><h3>{t}</h3><p>{d}</p><span class="lt-rel__go">{I("arrow")}</span></div></a>' for n, c, t, d, u in rel)}</div>
 {band("bulb", "a", "Not Sure Which Topic Is Right for Your Team?", "Browse every lunch talk we deliver in New Zealand and find the right fit.", "View All Lunch Talk Topics", HUB, external=True)}
 </div></section>''')
 
@@ -776,11 +770,11 @@ feats = [("gear", "g", "Practical", "Simple techniques people can use in real co
          ("calendar", "b", "Flexible", "Delivered onsite, virtually or in a hybrid format."),
          ("users", "a", "Tailored", "Customised to your people, goals and workplace.")]
 H.append(f'''<section id="lt-cta" class="lt-section lt-dark lt-cta">{divider()}
-<div class="lt-cta__layer">{photo("IMG-04", "cta", "70% 35%")}</div>
+<div class="lt-cta__top">{photo("IMG-04", "cta", "70% 35%")}
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Help Your Team Walk Into Any Room with Confidence", "Give people in your New Zealand organisation practical ways to start conversations, make a good first impression and build connections that last.")}
-{BTNS}</div>
-<ul class="lt-feats">{"".join(f'<li class="c-{c}">{ic(n)}<span><b>{t}</b>{d}</span></li>' for n, c, t, d in feats)}</ul>
+{BTNS}</div></div></div>
+<div class="lt-wrap"><ul class="lt-feats">{"".join(f'<li class="c-{c}">{ic(n)}<span><b>{t}</b>{d}</span></li>' for n, c, t, d in feats)}</ul>
 </div></section>''')
 
 # 12 FAQ (KTI's published Lunch Talk answers, localised)
