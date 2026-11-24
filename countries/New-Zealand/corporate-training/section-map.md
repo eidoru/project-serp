@@ -44,14 +44,18 @@ T = mock-up file and section · d = container of draft 86989 · Words = where th
 | 26 | CTA | T8 §23 · d24 | course + country | 2 buttons → 1 fixed; "Trusted by organisations across New Zealand" → the 3 checklist points | Keep teal band + photo right | IMG-11 |
 | 27 | Process | T8 §22 · d23 | fixed | 5 fixed steps | Keep numbered cards + arrows | — |
 | 28 | Get in touch | T8 §24 · d25 | fixed + country | mock-up form → **Forminator 87047**; "1 business day" → within 1 working day; panel: email, +65 6714 6663, no office or hours | Keep form card + side panel | — |
-| — | Footer | T8 · d26 | fixed | mock-up footer → global KTI footer, © 2026 | — | — |
+| — | Footer | T8 · d26 | fixed | mock-up footer → global KTI footer, © 2026–2027 (user, 2026-11-24) | — | — |
+
+**Changed in review round 1 (user, 2026-11-24):** §1 and §26 buttons = the Customised pages' labels (Start Your Enquiry · Browse
+Corporate Courses), §26 has the same two · §24 cards have the draft's photos · the draft's images everywhere it has one (all five
+pale bands) · §25 region cards → one list · §28 side panel redesigned · §2 Focus and Outcomes shortened.
 
 ## Corrections
 - 24 sections → 28 · 8 modules → 10 · 20 FAQs → 10 · 8 outcomes → 6 · 8 glance facts → 3.
 - Prices in `$ + GST` → SGD (decision 8). Invented reviews, names, stars, "Verified feedback" → real reviews.
 - Claims with no published source dropped: "Trusted by organisations across New Zealand" (CTA), "as effective as
   in-person", "Local presence", "proven process".
-- "NO PowerPoint slides provided" dropped. Section numbers dropped (D1). © 2024 → © 2026. "Site by Studio" dropped.
+- "NO PowerPoint slides provided" dropped. Section numbers dropped (D1). © 2024 → © 2026–2027. "Site by Studio" dropped.
 - Old title "21'st Century…" → "21st Century…" (Q2). Text baked into photos is never reused.
 
 ## Images
@@ -99,9 +103,9 @@ Keep it valid JSON; change it here, then rebuild.
     "intro": "A practical two-day course that equips teams with the human, digital and thinking skills today's workplace asks for.",
     "answer": "The course develops practical workplace capabilities such as critical thinking, communication, collaboration, adaptability, digital fluency, AI awareness, creativity and ethical judgement. Participants practise them on real work situations and leave with an action plan.",
     "facts": {
-      "focus": "Critical thinking, communication, collaboration, adaptability, digital fluency, AI awareness, creativity and ethical judgement",
+      "focus": "Critical thinking, communication, teamwork and digital skills",
       "designed_for": "People at all levels and across all areas of the organisation",
-      "outcomes": "Clearer decisions, stronger teamwork and more thoughtful use of digital and AI tools"
+      "outcomes": "Clearer decisions, stronger teamwork, thoughtful use of AI"
     }
   },
   "why": {

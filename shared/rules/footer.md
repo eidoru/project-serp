@@ -39,8 +39,7 @@ Teamwork and Collaboration · Personal Development · Conflict Resolution
 ## Bottom row — copyright bar (user, 2026-11-23: "don't forget to add the copyright at the bottom of the global footer")
 - Under the 4 columns, full width, a thin light-grey line above it, centred grey text (~14px):
   **© <year> Knowles Training Institute 🌐<Country>. All rights reserved.**
-- Year: the current year (`shared/rules/content-rules.md`), or the range the user set for that domain (Pakistan:
-  `2026–2027`, user 2026-11-20). Every product, every domain. Pages built before 2026-11-23 may lack it (Qatar Lunch Talk):
+- Year: **`2026–2027` on every page, every product, every domain** (user, 2026-11-24; first on Pakistan, 2026-11-20). Pages built before 2026-11-23 may lack it (Qatar Lunch Talk):
   add it at their next tweak round.
 
 ## Localisation checklist per domain

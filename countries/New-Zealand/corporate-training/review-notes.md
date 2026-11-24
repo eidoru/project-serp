@@ -1,6 +1,6 @@
 # Review notes: New Zealand · 21st Century Skills in the Workplace (page 85460)
 
-Not signed off yet. Preview `ea0b262f109e5030` (autosave 85462, 2026-11-24 10:51), live page unchanged.
+Not signed off yet. Preview `d0833a190e05683a` (autosave 85462, 2026-11-24 11:20), live page unchanged.
 
 ## Checks (2026-11-24, on the preview at 320 / 375 / 768 / 1440 / 1920 px)
 | Width | Page | Side scroll | Cut off | Uneven card rows | Section padding | Photos shown |
@@ -40,19 +40,37 @@ messages. Links: 21 answer 200; the 22nd is Forminator's admin-only edit link, h
 | 21 | Evidence | added: photo + 4 proof cards |
 | 22 | Reviews (T6) | on purpose: 3 real reviews with logos, no stars or portraits |
 | 23 | FAQ (T7) | matches: 2 columns, coloured numbers; 10 not 20, all closed |
-| 24 | Courses (T7) | on purpose: icon cards, no photos |
+| 24 | Courses (T7) | matches: photo + icon cards (round 1) |
 | 25 | Locations (T7) | matches: region cards + map; real borders and positions, 14 pins |
-| 26 | CTA (T8) | matches: teal panel, photo right, strip; 1 button |
+| 26 | CTA (T8) | matches: teal panel, photo right, strip; the hero's 2 buttons (round 1) |
 | 27 | Process (T8) | matches: numbered cards + arrows |
 | 28 | Enquire (T8) | on purpose: side panel in solid deep teal, centred (user's rule of 2026-11-19), not white; form 87047 |
-| — | Footer | on purpose: global KTI footer, © 2026 |
+| — | Footer | on purpose: global KTI footer, © 2026–2027 |
+
+## Round 1 (user, 2026-11-24)
+| # | Asked | Done |
+|---|---|---|
+| 1 | use the draft's images | hero photo and panel 87041 (sharp, with the mountains behind the text), all five pale bands (§2, 5, 12, 17, 19, 25), photo course cards, dark lake in §28 |
+| 2 | hero labels like other pages | Start Your Enquiry · Browse Corporate Courses (Customised pages). This page only: `fixed-content.json` still has the long labels that Pakistan's course page shows |
+| 3 | glance icons | icon + text centred in each box and scaled with the map (left gap = right gap in all 8) |
+| 4 | Focus card | Focus shortened, Outcomes too: 2 lines each, cards 104px at 1440 |
+| 5 | "Stronger people…" right | right edge, darker ink |
+| 6 | framework mountains | full page width (1575 of 1575 at 1920) |
+| 7 | "A more capable…" right | 30px into the margin, from 900px up |
+| 8 | region cards | one list: icon, name, places as chips; pins take the region's colour |
+| 9 | CTA | same two buttons as the hero, one row down to 768; strip full width |
+| 10 | enquiry panel | When you enquire · Helpful to include · contact tiles · lake band; same height as the form (784 / 784) |
+| 11 | © | 2026–2027, now the rule in `shared/rules/footer.md` |
+
+Checked again at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no text over a photo (new check), button pairs in one row from 768.
 
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.
 2. Fixed line "Trusted by leading organisations" and intro "A trusted training partner" stay (section map, Q3).
-3. IMG-04's stand-in is **87019** (dark lake and peaks, as the draft), not 86884: 86884's bright blue water did not fit
-   the dark band. Mountain bands as CSS: 86995 (4 sections), 86996, 87002 (Q5: settled at Stage 5).
+3. Images (round 1): every image made for the draft is used (87041, 87004, 87036, 87023–87028, bands 86995 · 86997 · 87003 · 87009 ·
+   87015, 86996, 87002, 87019) except 86988, the low-resolution copy of 87041. The draft has none for IMG-02, 05, 06, 07, 08, 10
+   and the Sales card: those keep other Media Library photos.
 4. Avada page options and the 100% Width template are **not set yet**: a preview would put the options on the live old page at once.
    The page CSS hides the title bar, sidebar and theme footer, so the preview already looks right. Set them at Stage 6,
    in the tab where you click Update.

@@ -32,9 +32,11 @@ Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1�
 
 | Section backgrounds | rotate white · pale `#f3f6f3` · sky `#eaf2f5` · dark; no two neighbours alike; cards are white on pale/sky and tinted (6% of their colour) on white |
 | Section padding | 64px (48px when the page is ≤767px wide), as the draft |
-| Mountain bands | from 1024px up only; pale band 86995 in §2, §5 (mirrored), §19, §25 (mirrored); 86996 in §3; 87002 in §8; `mix-blend-mode:multiply` so the white top disappears |
+| Mountain bands | from 1024px up only: 86995 in §2, 86997 in §5 (mirrored) and §25, 87003 in §17, 87009 in §12, 87015 in §19; 86996 in §3; 87002 in §8; 87019 in §10 and §28; pale bands multiply and fade in at the top |
 | Fern | drawn in the builder (`fern()`), in the hero callout and the §8 foot |
-| Enquiry | white form card + solid deep-teal panel, content centred |
+| Enquiry | white form card + solid deep-teal panel of the same height: When you enquire, Helpful to include, white contact tiles, lake band |
+| Regions (§25) | one white list, places as chips in the region's colour; pins take the same colour |
+| Hero and CTA | same two buttons, one row from 768 up; hero panel shows 87041's mountains; CTA strip full width |
 
 ## Sections (checklist order) → mock-up source
 See `section-map.md`; each row there names the mock-up section and the draft container it starts from.

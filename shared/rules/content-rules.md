@@ -30,7 +30,7 @@ every fix under *Corrections*:
 | Invented proof ("Verified Review", star ratings, "trusted by" badges) | real reviews only (Honesty, below) |
 | Wrong or duplicate map pins, cities in the wrong place | real cities at their true positions (`layout-rules.md` → maps) |
 | Wrong emails, phones, addresses | `contact@knowlesti.sg`; a phone or address only if `DOMAIN.md` has a real one |
-| Old years (© 2024) | the current year |
+| Old years (© 2024) | the current year; the footer © line: `2026–2027` (`footer.md`, user 2026-11-24) |
 | Links to things that don't exist ("Download full course catalogue") | the closest real page (hub, category page, Customized page), or drop it |
 | US/UK spelling mix | one spelling throughout: the domain's first-page decision |
 
