@@ -38,6 +38,7 @@ Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1�
 | Enquiry | white form card + solid deep-teal panel of the same height: When you enquire, Helpful to include, white contact tiles, lake band |
 | Regions (§25) | one white list, places as chips in the region's colour; pins take the same colour |
 | Hero and CTA | same two buttons, one row from 768 up; hero panel shows 87041's mountains; CTA strip full width |
+| Photos | the domain library (`DOMAIN.md` → Image library); object-position set per photo in `build-page.py` so no face is cut from 768 to 1920; §9's photo (87070) is framed wide, so it is shown at 1.4× (`transform:scale`); the CTA photo fills its half with no zoom |
 
 ## Sections (checklist order) → mock-up source
 See `section-map.md`; each row there names the mock-up section and the draft container it starts from.

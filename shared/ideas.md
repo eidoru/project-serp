@@ -73,4 +73,7 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
   visible area per slot, merged across widths, as a safe area in % of the image. · open
 - 2026-11-24 (NZ Lunch Talk, Stage 6) · Confirms the NZ courses idea above: the workplace photo is narrowest (0.56:1) at 880 px, between the
   four Stage 5 widths. Measure 880 / 920 too on side-header sites. · open
-
+- 2026-11-24 (NZ courses, Stage 7) · **`kti.rest` on a front-end tab** has no `wpApiSettings`, so REST calls there need a nonce from `admin-ajax.php?action=rest-nonce`: make `kti.rest` fetch it when missing. · open
+- 2026-11-24 (NZ courses, Stage 7) · **`kti.layout().tooWide`** lists photos that overflow inside a clipping (`overflow:hidden`) parent; skip those. **`kti.check`** could count drawn reCAPTCHA iframes, since the console shows a harmless CORS error for Forminator's second script. · open
+- 2026-11-24 (NZ courses, Stage 8) · **`shared/tools/livecopy.py`**: rebuild `live-page.html` from `page-copy.html` + the Code Block wrapper and check the REST raw sha, instead of copying 250 KB out of the browser (done by hand twice on NZ courses). · open
+- 2026-11-24 (NZ courses) · CTA buttons on the NZ course page wrap to two lines at about 900–960 px (container 640–900): left as signed off; check the 640–900 container step on the next course page. · open

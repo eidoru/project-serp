@@ -105,7 +105,7 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | **Live** since the user's Update, 2026-11-24 12:54 (sha 7d70484ee5201f24, 100% Width, featured 87041; live check passed). New IMG-03 and IMG-11 in the preview (sha aadaa8381bf3b91e): **waiting for the user's Update**; then live check, the user's form test, sign-off |
+| Status | **Live, checked 2026-11-24** (Update 13:17, sha aadaa8381bf3b91e; 100% Width, featured 87041, SEO set). Open: the user tests the enquiry form (later, user 2026-11-24) |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in New Zealand (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in New Zealand) |
 | Course staging page URL | https://newzealand.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-new-zealand/ |
 | Course staging post ID | **85460** (publish, template Site Width (default), no featured image, last modified 2025-04-07, REST 2026-11-24) |
