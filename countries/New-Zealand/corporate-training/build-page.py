@@ -70,30 +70,30 @@ LOCATIONS = {"heading": "Training across New Zealand",
 BUTTONS = {"enquire": "Start Your Enquiry", "hub": "Browse Corporate Courses"}   # as the Customised pages (user, 2026-11-24); hero and CTA
 EVIDENCE = {"heading": "Experience your organisation can build on",      # section map, Q3
             "intro": "What stands behind the course when you bring it to your people in New Zealand."}
-# draft photos for the course cards (86989; Sales has none there: 86906 from the Customised page)
-TOP6_PHOTO = {"Leadership": ("2026/11/knowles-leadership-skills-course-stand-in.webp", 87028, 435, 354),
-              "Corporate Communication": ("2026/11/knowles-communication-skills-course-stand-in.webp", 87026, 414, 354),
-              "Customer Service": ("2026/11/knowles-critical-thinking-course-stand-in.webp", 87024, 378, 354),
-              "Sales": ("2026/10/knowles-sales-training-new-zealand.webp", 86906, 800, 1000),
-              "Personal Development": ("2026/11/knowles-problem-solving-course-stand-in.webp", 87027, 378, 354),
-              "Interpersonal Skills": ("2026/11/knowles-emotional-intelligence-course-stand-in.webp", 87025, 435, 354)}
+# course-card photos CARD-01…06 (image-prompts.md), in card order
+TOP6_PHOTO = {"Leadership": ("2026/11/course-new-zealand-card-leadership.webp", 87059, 600, 600, "A senior manager listening with a confident smile"),
+              "Corporate Communication": ("2026/11/course-new-zealand-card-communication.webp", 87056, 600, 600, "A professional explaining an idea with an open hand gesture"),
+              "Customer Service": ("2026/11/course-new-zealand-card-customer-service.webp", 87057, 600, 600, "A customer service professional with a headset smiling during a call"),
+              "Sales": ("2026/11/course-new-zealand-card-sales.webp", 87061, 600, 600, "A sales professional greeting a client with a friendly smile"),
+              "Personal Development": ("2026/11/course-new-zealand-card-personal-development.webp", 87060, 600, 600, "A young professional looking up from a notebook in thought"),
+              "Interpersonal Skills": ("2026/11/course-new-zealand-card-interpersonal.webp", 87058, 600, 600, "A professional laughing warmly during a conversation")}
 TOP6_LOOK = {"Leadership": ("manager", "Inspire people and drive change."), "Corporate Communication": ("chat", "Connect, influence and be heard."),
              "Customer Service": ("star", "Serve better and build loyalty."), "Sales": ("handshake", "Build trust and win business."),
              "Personal Development": ("sprout", "Grow confidence and everyday effectiveness."),
              "Interpersonal Skills": ("users", "Build stronger relationships at work.")}
 
 # photos: slot → (path under uploads, Media ID, width, height, alt). alt "" = a stand-in until Stage 6 (section map → Images)
-PHOTOS = {"IMG-01": ("2026/11/knowles-21st-century-skills-training-new-zealand-hero.webp", 87041, 2560, 1270, ""),
-          "IMG-02": ("2026/10/knowles-team-training-discussion-new-zealand.webp", 86893, 1536, 1024, ""),
-          "IMG-03": ("2026/11/knowles-21st-century-skills-learning-by-doing-stand-in.webp", 87004, 753, 831, ""),
-          "IMG-04": ("2026/11/knowles-new-zealand-dark-lake-snowy-peaks-stand-in.webp", 87019, 2048, 292, ""),
-          "IMG-05": ("2026/10/knowles-corporate-team-training-new-zealand-hero.webp", 86868, 1536, 1024, ""),
-          "IMG-06": ("2026/10/knowles-leadership-training-new-zealand.webp", 86903, 800, 1000, ""),
-          "IMG-07": ("2026/10/knowles-corporate-training-new-zealand-hero-wide.webp", 86872, 1536, 1024, ""),
-          "IMG-08": ("2026/10/knowles-team-training-discussion-new-zealand.webp", 86893, 1536, 1024, ""),
-          "IMG-09": ("2026/11/knowles-ai-prompt-engineering-course-stand-in.webp", 87023, 414, 354, ""),
-          "IMG-10": ("2026/10/knowles-new-zealand-lake-mountains-background.webp", 86884, 1536, 1024, ""),
-          "IMG-11": ("2026/11/knowles-21st-century-skills-get-started-stand-in.webp", 87036, 968, 730, "")}
+PHOTOS = {"IMG-01": ("2026/11/knowles-21st-century-skills-training-new-zealand-hero.webp", 87041, 2560, 1270, "Facilitator presenting to a small team in an Auckland office overlooking the Sky Tower and harbour"),
+          "IMG-02": ("2026/11/course-new-zealand-apply.webp", 87053, 1600, 1200, "A team leader in Wellington guiding a discussion with three colleagues at a meeting table"),
+          "IMG-03": ("2026/11/knowles-21st-century-skills-learning-by-doing-stand-in.webp", 87004, 753, 831, "Trainer talking with a small team beside a whiteboard reading Real people, Real skills, Real impact"),
+          "IMG-04": ("2026/11/course-new-zealand-choose.webp", 87062, 2400, 600, "Aoraki / Mount Cook above the still water of Lake Pukaki at dusk"),
+          "IMG-05": ("2026/11/course-new-zealand-audience.webp", 87055, 1600, 1200, "A team leader in an Auckland office talking with colleagues at different career stages"),
+          "IMG-06": ("2026/11/course-new-zealand-assess.webp", 87054, 1400, 1400, "A facilitator in Christchurch reviewing progress with two members of a small team"),
+          "IMG-07": ("2026/11/course-new-zealand-local.webp", 87065, 1400, 1400, "New Zealand professionals in conversation on a riverside terrace in central Christchurch"),
+          "IMG-08": ("2026/11/course-new-zealand-formats.webp", 87064, 1400, 1400, "A facilitator delivering an in-house training session to a team at a client's office in Auckland"),
+          "IMG-09": ("2026/11/course-new-zealand-resources.webp", 87066, 1500, 1200, "A participant using a course workbook to plan how to apply new skills at work"),
+          "IMG-10": ("2026/11/course-new-zealand-evidence.webp", 87063, 1500, 1200, "The red Wellington Cable Car above the city and harbour"),
+          "IMG-11": ("2026/11/knowles-21st-century-skills-get-started-stand-in.webp", 87036, 968, 730, "Trainer talking with colleagues at a meeting table in an office overlooking Auckland")}
 
 # ---------------------------------------------------------------- helpers
 E = ks.esc
@@ -813,7 +813,7 @@ sec("outcomes", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("Learning outcomes", E
 a = c["apply"]
 AIC = {"users": "users", "doc": "clipboard", "chat": "chatline", "refresh": "refresh", "monitor": "chip", "chart": "chart", "bulb": "bulb", "network": "network"}
 sec("apply", "ctc-sky", f'''{head("Workplace application", E(a["heading"]), E(a["intro"]), "Everyday situations, practical skills")}
-<div class="ctc-split ctc-split--l">{photo("IMG-02")}<ul class="ctc-areas">{"".join(f'<li class="ctc-card ctc-hover {rot(i)}">{ic(AIC[x["icon"]])}<b>{E(x["label"])}</b></li>' for i, x in enumerate(a["areas"]))}</ul></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-02", pos="60% 10%")}<ul class="ctc-areas">{"".join(f'<li class="ctc-card ctc-hover {rot(i)}">{ic(AIC[x["icon"]])}<b>{E(x["label"])}</b></li>' for i, x in enumerate(a["areas"]))}</ul></div>''')
 
 # ---------------------------------------------------------------- 7 framework
 fw = c["framework"]
@@ -844,7 +844,7 @@ sec("choose", "ctc-dark", f'''{head("Why choose this course", R(cho["heading"]),
 # ---------------------------------------------------------------- 11 audience
 au = F["audience"]
 sec("audience", "ctc-white", f'''{head("Who should attend", au["heading"], R(au["intro"]), "Different roles. A stronger organisation.")}
-<div class="ctc-aud">{photo("IMG-05")}<div class="ctc-box ctc-box--a"><h3>Ideal for</h3><ul>{"".join(f'<li class="{rot(i)}">{ic(n)}{E(t)}</li>' for i, (t, n) in enumerate(zip(au["ideal_for"], ["manager", "person", "star", "cap", "users"])))}</ul></div>
+<div class="ctc-aud">{photo("IMG-05", pos="10% 8%")}<div class="ctc-box ctc-box--a"><h3>Ideal for</h3><ul>{"".join(f'<li class="{rot(i)}">{ic(n)}{E(t)}</li>' for i, (t, n) in enumerate(zip(au["ideal_for"], ["manager", "person", "star", "cap", "users"])))}</ul></div>
 <div class="ctc-box ctc-box--b"><h3>{au["consider_label"]}</h3><ul>{"".join(f'<li class="c-g">{ic("tick")}{E(t)}</li>' for t in c["audience"]["goals"])}</ul></div></div>
 <div class="ctc-cls">{I("users")}<span>Minimum 1 participant</span><span>Maximum 25 participants</span><p>Run this course for your team, department or across your organisation.</p></div>
 {band("question", au["band"]["heading"], au["band"]["line"], btn("#ctc-enquire", au["band"]["help"]) + btn(HUB, au["band"]["hub"], "out"))}''')
@@ -858,11 +858,11 @@ sec("prereq", "ctc-sky ctc-mt ctc-mt--flip", f'''{head("Prerequisites and experi
 # ---------------------------------------------------------------- 13 assess
 s_ = F["assess"]
 sec("assess", "ctc-white", f'''{head("Assessment and learning diagnostic", s_["heading"], s_["intro"])}
-<div class="ctc-split ctc-split--l">{photo("IMG-06", pos="50% 25%")}<ol class="ctc-flowc ctc-flowc--4">{steps(s_["steps"], ["clipboard", "search", "sliders", "chart"])}</ol></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-06", pos="8% 25%")}<ol class="ctc-flowc ctc-flowc--4">{steps(s_["steps"], ["clipboard", "search", "sliders", "chart"])}</ol></div>''')
 
 # ---------------------------------------------------------------- 14 local
 sec("local", "ctc-pale", f'''{head("Adapting the programme for New Zealand", LOCAL["heading"], LOCAL["intro"])}
-<div class="ctc-split ctc-split--r">{photo("IMG-07", pos="70% 30%")}<ul class="ctc-panel">{"".join(f'<li class="{rot(i)}">{ic(n)}<div><h3>{t}</h3><p>{l}</p></div></li>' for i, (n, t, l) in enumerate(LOCAL["points"]))}</ul></div>''')
+<div class="ctc-split ctc-split--r">{photo("IMG-07", pos="0% 25%")}<ul class="ctc-panel">{"".join(f'<li class="{rot(i)}">{ic(n)}<div><h3>{t}</h3><p>{l}</p></div></li>' for i, (n, t, l) in enumerate(LOCAL["points"]))}</ul></div>''')
 
 # ---------------------------------------------------------------- 15 custom
 cs = F["custom"]
@@ -873,7 +873,7 @@ sec("custom", "ctc-white", f'''{head("Course customisation", cs["heading"], cs["
 # ---------------------------------------------------------------- 16 formats
 fm = F["formats"]
 sec("formats", "ctc-pale", f'''{head("Choose your training format", fm["heading"], fm["intro"])}
-<div class="ctc-split ctc-split--r">{photo("IMG-08", pos="40% 40%")}<div class="ctc-fmts">{"".join(f'<div class="ctc-fmt ctc-fmt--{i} ctc-hover c-{k}">{ic(n)}<div><h3>{x["title"]}</h3><p>{R(x["line"])}</p></div></div>' for i, (x, n, k) in enumerate(zip(fm["formats"], ["building", "laptop", "cal", "users"], ["g", "bl", "go", "pu"])))}</div></div>''')
+<div class="ctc-split ctc-split--r">{photo("IMG-08", pos="50% 15%")}<div class="ctc-fmts">{"".join(f'<div class="ctc-fmt ctc-fmt--{i} ctc-hover c-{k}">{ic(n)}<div><h3>{x["title"]}</h3><p>{R(x["line"])}</p></div></div>' for i, (x, n, k) in enumerate(zip(fm["formats"], ["building", "laptop", "cal", "users"], ["g", "bl", "go", "pu"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 17 learn
 le = F["learn"]
@@ -903,7 +903,7 @@ sec("agenda", "ctc-sky", f'''{head("Two-day course agenda", ag["heading"], R(ag[
 # ---------------------------------------------------------------- 19 resources
 re_ = F["resources"]
 sec("resources", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("Participant resources", re_["heading"], re_["intro"], "Practical resources for real-world application")}
-<div class="ctc-split ctc-split--r">{photo("IMG-09")}<div class="ctc-res">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(re_["items"], ["book", "clipboard", "laptop", "doc", "cert"])))}</div></div>''')
+<div class="ctc-split ctc-split--r">{photo("IMG-09", pos="45% 5%")}<div class="ctc-res">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(re_["items"], ["book", "clipboard", "laptop", "doc", "cert"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 20 pricing
 p = F["pricing"]
@@ -914,7 +914,7 @@ sec("pricing", "ctc-sky", f'''{head("Pricing and investment", p["heading"], p["i
 
 # ---------------------------------------------------------------- 21 evidence
 sec("evidence", "ctc-white", f'''{head("Our track record", EVIDENCE["heading"], EVIDENCE["intro"])}
-<div class="ctc-split ctc-split--l">{photo("IMG-10", pos="50% 60%")}<div class="ctc-grid2 ctc-g2">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(F["evidence"]["points"], ["star", "wrench", "chart", "handshake"])))}</div></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-10", pos="45% 60%")}<div class="ctc-grid2 ctc-g2">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(F["evidence"]["points"], ["star", "wrench", "chart", "handshake"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 22 reviews (real, word for word)
 def review(r, k):
@@ -935,8 +935,8 @@ sec("faq", "ctc-sky", f'''{head("Frequently asked questions", E(c["faq"]["headin
 co = F["courses"]
 def course(i, name, u):
     icon, line = TOP6_LOOK[name]
-    src, mid, w_, h_ = TOP6_PHOTO[name]
-    pic = (f'<span class="ctc-course__p ctc-lowhide"><picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" alt="" data-standin="{mid}" width="{w_}" height="{h_}" loading="lazy" decoding="async"></picture></span>')
+    src, mid, w_, h_, alt_ = TOP6_PHOTO[name]
+    pic = (f'<span class="ctc-course__p ctc-lowhide"><picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" alt="{E(alt_)}" data-media="{mid}" width="{w_}" height="{h_}" loading="lazy" decoding="async"></picture></span>')
     return (f'<a class="ctc-card ctc-hover ctc-course {rot(i)}" href="{SITE}{u}" target="_blank" rel="noopener">{pic}{ic(icon)}<div><h3>{name}</h3><p>{line}</p></div></a>')
 sec("courses", "ctc-white", f'''{head("Top 6 corporate training courses", co["heading"], R(co["intro"]))}
 <div class="ctc-courses">{"".join(course(i, n.strip(), u) for i, (n, u) in enumerate(TOP6))}</div>
