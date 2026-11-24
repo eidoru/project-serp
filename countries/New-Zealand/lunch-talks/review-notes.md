@@ -3,6 +3,7 @@
 Signed off: 2026-11-24 (user), after round 4, sha `cd34c884869a7dc3`
 
 Live 2026-11-24: sha `b305676bf5623f6a` (signed-off layout + final photos).
+Final sign-off: 2026-11-24 (user). Open: the user tests the enquiry form later.
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
 | § | Matches the mock-up | Differs on purpose |
@@ -33,7 +34,8 @@ Live 2026-11-24: sha `b305676bf5623f6a` (signed-off layout + final photos).
 - Live since 2026-11-24 (sha `b305676bf5623f6a`); final photos in, page options and SEO set with the Update.
 - SEO title = full H1 (user), 634 px: Google may cut the end.
 - Between about 875 and 920 px the workplace photo is narrow and trims the backs of both heads.
-- Not tested: the form (the user sends the test enquiry).
+- Not tested: the form (the user tests it later, 2026-11-24).
+- Media Library alt text added to 87049–87052 (user OK, 2026-11-24).
 
 ## Round 1 (user, 2026-11-24)
 | # | Request | Done | Status |

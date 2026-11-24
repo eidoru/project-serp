@@ -102,7 +102,13 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 - Find the uploaded photos' Media IDs by file name with `kti.media('<file name>')` (read-only); set the SEO fields with
   `kti.seo({title, description, keyphrase, breadcrumbs, imageId})` (it also sets the featured image and Show First Featured
   Image = No, without saving).
-- Save the preview / draft. **The user clicks Update / Publish.** Media Library alt text: ask first (it saves at once).
+- **A published page** (user, 2026-11-24, NZ Lunch Talk): save the preview with the final photos first and check it. Then set
+  the SEO fields and page options (template, title bar, footer, featured image) in the editor tab the user will click Update
+  in, with **no further preview save**, so nothing goes live before the Update. The user clicks Update there, then Stage 7.
+  A draft page: Save Draft as usual. **The user clicks Update / Publish.**
+- **SEO title wider than 600 px:** ask the user; the H1 is never shortened for it. NZ Lunch Talk (2026-11-24): keep the full
+  H1 (634 px); `check-seo.py` then reports that one error on purpose.
+- Media Library alt text: ask first (it saves at once). Use the alt text from `image-prompts.md`.
 
 ## Stage 7 · Live check (after the user's Update)
 - Straight after the Update: `kti.afterUpdate('<sha of page-copy.html>')`: REST says `modified` changed and the saved content = `page-copy.html`; template 100% Width,

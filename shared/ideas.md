@@ -64,3 +64,13 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-24 (NZ courses, Stage 5) · **Measure slots at 920 and 1200 px too** on side-header sites: the narrowest shape (0.59:1) is at 920, between the four widths. Make
   `kti.slots()` take a list of widths and include `.ctc-course__p`-style photos without `data-img`. · open
 - 2026-11-24 (NZ courses, Stage 5) · **Preview URL without opening the editor**: REST `pages/<ID>/autosaves?context=edit` gives `preview_link` (with its nonce). Add `kti.previewLink(id)`. · open
+- 2026-11-24 (NZ Lunch Talk, Stage 6) · **Rebuild a fresh editor from the autosave**: when the editor loads the old saved content but
+  the autosave holds the signed-off page (sha = `page-copy.html`), read it with REST `pages/<ID>/autosaves?context=edit`, change it in
+  the page (here the 4 `<img>` tags) and check the new sha against the build: no file transfer at all. A `kti.fromAutosave(id, sha)`
+  helper would make it one call. · open
+- 2026-11-24 (NZ Lunch Talk, Stage 5) · **`kti.slots()` only gives the box**: wave-cut photos (clip-path) and cards laid over a photo
+  needed a hand-written `elementsFromPoint` grid to find what is really visible. Add `kti.slotVisible(widths)` that returns the
+  visible area per slot, merged across widths, as a safe area in % of the image. · open
+- 2026-11-24 (NZ Lunch Talk, Stage 6) · Confirms the NZ courses idea above: the workplace photo is narrowest (0.56:1) at 880 px, between the
+  four Stage 5 widths. Measure 880 / 920 too on side-header sites. · open
+
