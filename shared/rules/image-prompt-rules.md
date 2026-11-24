@@ -49,3 +49,5 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
   whiteboard (`countries/Pakistan/DOMAIN.md`) is the only kept exception; never copy it.
 - Keep one consistent look across the page (same lighting, grade and style).
 - Alt text from this file is reused when the images are swapped in (Stage 6).
+- **Never keep a mock-up crop as a final photo** (user, 2026-11-24, New Zealand courses: 753×831 and 968×730 crops looked soft after Update).
+  A final photo is at least twice as wide as its slot on a 1440 px screen; for a smaller one, write a prompt, even when the user calls it final: say its size first.

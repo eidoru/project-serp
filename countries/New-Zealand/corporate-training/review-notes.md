@@ -98,6 +98,12 @@ rows even, no clipped text at 320 / 375 / 768 / 1440 / 1920.
 The ribbon's last arrow was narrower than its card at the bottom: it now ends flat, the card's full width (0px difference at 1440 and 1920),
 in §27 and §17. Checked at all five widths.
 
+## Round 6 (user, 2026-11-24, after the Update)
+| # | Asked | Done |
+|---|---|---|
+| 1 | §9 scenarios photo is low quality | new prompt IMG-03; waiting for the image |
+| 2 | §26 "Take the next step" photo is low quality | new prompt IMG-11; waiting for the image; the crop loses its 142% zoom at the swap |
+
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.

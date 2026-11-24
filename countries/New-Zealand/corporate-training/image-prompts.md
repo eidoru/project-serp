@@ -2,8 +2,10 @@
 
 **Where to run:** ChatGPT → Codex · project **"KTI - New Zealand"** · model **GPT-6.1 Sol** · thinking effort **High**.
 
-**Your only task: generate the 14 images**, in order, one per block, each as a **.webp** with the exact file name and
-pixel size given. Do not upload, save or publish anything anywhere; the user downloads, saves and uploads the images.
+**Your only task now: generate the 2 images marked NEW** (IMG-03 and IMG-11), each as a **.webp** with the exact file
+name and pixel size given. The other 14 blocks are already generated (2026-11-24) and stay in this file for the record
+and for the look to match: do not generate them again. Do not upload, save or publish anything anywhere; the user
+downloads, saves and uploads the images.
 
 This is the **one image library for every course page on newzealand.knowlesti.com**, so the photos show training and
 work in general, never one course's topic. Slots were measured on the 21st Century Skills preview (page 85460) on
@@ -11,16 +13,18 @@ work in general, never one course's topic. Slots were measured on the 21st Centu
 ratio below is the one that crops well across that whole range, and each **safe area** is the part that stays visible
 (and uncovered) at every width. Percentages run from the left edge (across) and the top edge (down).
 
-**Not prompted (user, 2026-11-24):** IMG-01 hero (Media ID 87041), IMG-03 scenarios (87004) and IMG-11 call to action
-(87036) are final as they are, whiteboard words included; the mountain bands 86995, 86996, 86997, 87002 and the lake
-87019 behind the enquiry panel are final too. IMG-12 and IMG-13 (optional) are not used. The six course-card photos
-are outside the checklist's numbers, so they are **CARD-01 … CARD-06** in card order.
+**Not prompted (user, 2026-11-24):** IMG-01 hero (Media ID 87041, whiteboard words included), the mountain bands 86995,
+86996, 86997, 87002 and the lake 87019 behind the enquiry panel are final as they are. IMG-12 and IMG-13 (optional) are
+not used. The six course-card photos are outside the checklist's numbers, so they are **CARD-01 … CARD-06** in card order.
+
+**NEW (user, 2026-11-24):** IMG-03 (87004, 753×831) and IMG-11 (87036, 968×730) are small crops of a mock-up and look
+soft on the page, so both get a new photo. No whiteboards in them.
 
 ---
 
 ## Style (applies to every image)
 - Photorealistic editorial corporate photography, as if shot on a full-frame camera with a 35–50mm lens, natural depth
-  of field. One consistent look across all 14 images.
+  of field. One consistent look across the whole library.
 - **Set in New Zealand**: bright, modern offices and venues in Auckland, Wellington and Christchurch. Pale timber, big
   windows, native greenery (flax, ferns) and, where a window shows, blue harbour water with green hills or snowy ranges.
 - People: a natural mix of New Zealand professionals of different ages (Pākehā, Māori, Pacific and Asian New
@@ -54,6 +58,23 @@ are outside the checklist's numbers, so they are **CARD-01 … CARD-06** in card
   listening with a pen in hand, an older man in a grey blazer nodding. Notebooks and coffee cups on the table. All four
   faces sit together in the middle of the frame.
 - **Avoid:** text, logos, screens facing the camera, whiteboards, faces in the outer fifth on either side.
+
+### IMG-03: Workplace scenarios (NEW)
+- **File name:** course-new-zealand-scenarios.webp
+- **Dimensions:** 1400×1400 px · **Ratio:** 1:1 · **Format:** .webp
+- **Replaces:** Media ID 87004 (a woman in a black blazer presenting to two colleagues)
+- **Alt text:** Colleagues in a Hamilton office working through a business problem together
+- **Placement:** "Real workplace scenarios" section, right of four scenario cards and as tall as them. Tall and narrow on
+  laptops (0.59–0.79:1), square at 1920 px, a 16:9 band on tablets. Nothing overlaps it. **Safe area: 22–78% across,
+  13–67% down.** Hidden on phones.
+- **Prompt:** Photorealistic, sharp medium shot in a bright, leafy Hamilton office project space with pale timber and tall
+  windows onto green trees. A diverse team of three works through a business problem together, standing close around a
+  high table. In the centre, a woman in her 30s with shoulder-length dark hair, in a black blazer over a cream top, leads
+  with an open hand and a lively, encouraging expression. On her left, half turned to her, a man in his 50s with grey hair
+  and glasses in a navy knit points at a few plain coloured cards laid out on the table (blank on both sides). On her right,
+  a woman in her 20s in a deep-green shirt leans in, thinking, a pen in her hand. The three heads are close together, at
+  nearly the same height, at about 25–40% down, hands and cards at about 60–65% down, plain tabletop below.
+- **Avoid:** text or marks on the cards, whiteboards, flipcharts, screens, logos, anyone in the outer fifth, blur or soft focus on the faces.
 
 ### IMG-04: Why choose this course (landmark)
 - **File name:** course-new-zealand-choose.webp
@@ -162,6 +183,24 @@ are outside the checklist's numbers, so they are **CARD-01 … CARD-06** in card
   it under a clear sky. Crisp morning light, fresh greens and deep blues with the red car as the one strong accent. The car
   carries no number, lettering or logo; no passengers can be recognised.
 - **Avoid:** text, numbers or logos on the cable car, signs, flags, crowds, haze, the car off-centre or cut off.
+
+### IMG-11: Closing call to action (NEW)
+- **File name:** course-new-zealand-cta.webp
+- **Dimensions:** 1920×1280 px · **Ratio:** 3:2 · **Format:** .webp
+- **Replaces:** Media ID 87036 (a trainer talking with colleagues in an office overlooking Auckland)
+- **Alt text:** A facilitator talking with two colleagues in an office overlooking the Auckland skyline
+- **Placement:** "Take the next step" band, its right half, edge to edge to the right and bottom. The **left 16% of the shown
+  photo fades into a deep-teal panel** (`#0F3E50`) with the heading and buttons. The crop changes: about 1:1 on tablets and
+  small laptops, 1.35:1 at 1440 px, 1.8:1 at 1920 px, 2.5:1 on very wide screens (top and bottom are cut off). **Safe area:
+  34–84% across, 10–66% down.** Keep the left third calm. Hidden on phones.
+- **Prompt:** Photorealistic, sharp medium shot in a modern Auckland office. In the right half of the frame three people stand
+  in an easy, optimistic conversation by a tall window: a facilitator, a woman in her 40s with short brown hair in a
+  deep-teal blazer over a white top, speaks with a warm smile and an open hand; facing her are a man in his 30s in a
+  pale-blue open-neck shirt and a woman in her 20s in a warm orange knit, both smiling. Their heads are close together, at
+  about 22–38% down, between 40% and 80% across. Behind them, through the glass and slightly out of focus, the Auckland
+  skyline with the Sky Tower and blue harbour water. The left third of the frame is only window, sky, water and a soft
+  blue-green shadow, with no people and nothing bright. Jackets and a pale timber table edge below 66%.
+- **Avoid:** text, signage on the buildings, whiteboards, screens, people or furniture in the left third, heads near the top edge, anyone looking at the camera.
 
 ---
 
