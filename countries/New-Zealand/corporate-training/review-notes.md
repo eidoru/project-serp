@@ -104,6 +104,15 @@ in §27 and §17. Checked at all five widths.
 | 1 | §9 scenarios photo is low quality | new photo 87070 (1400×1400), shown 1.4× so the group fills the slot |
 | 2 | §26 "Take the next step" photo is low quality | new photo 87069 (1920×1280), without the old 142% zoom |
 
+## Round 7 (user, 2026-11-24, after the live sign-off)
+| # | Asked | Done |
+|---|---|---|
+| 1 | §19 resources: move the background image to §22 "In their own words" | mountain band 86995 (mirrored) now behind the review cards; §19 plain pale |
+| 2 | §22: remove the course titles and dates under the reviews | logo + company name only |
+| 3 | §24: SVG icons instead of photos in the course cards | photos removed; 60px icon circle in the card colour (52px on phones) |
+
+Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images.
+
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.
