@@ -10,6 +10,7 @@ map-config.json (example: countries/Qatar/map/map-config.json):
     "out": "qatar-map.json",       # written next to the config unless --out is given
     "tolerance_deg": 0.0012,       # optional Douglas-Peucker tolerance (default: country extent / 1600)
     "min_area": 2e-5,              # optional: drop islets smaller than this (deg^2; default: extent^2 * 5e-6)
+    "clip": [166, -48, 179.5, -34],  # optional [W, S, E, N]: drop outlying islands outside this box (NZ: Chathams)
     "groups": {"Al Wakra": "Al Wakrah & Al Daayen"},   # optional: ADM1 shapeName -> region card name
     "places": {"Doha": [51.5264, 25.2856], "Lusail": null}   # [lon, lat]; null = look it up
   }
@@ -66,8 +67,12 @@ def dp(pts, tol):
 def area(r):
     return abs(sum(r[i][0]*r[i+1][1]-r[i+1][0]*r[i][1] for i in range(len(r)-1)))/2
 
+CLIP = None   # [W, S, E, N] from the config: rings not fully inside are left out
 def outers(geom):
-    return [p[0] for p in (geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]])]
+    rs = [p[0] for p in (geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]])]
+    if not CLIP: return rs
+    w, s, e, n = CLIP
+    return [r for r in rs if all(w <= x <= e and s <= y <= n for x, y in r)]
 
 def rings(geom, tol, min_area):
     out = []
@@ -78,6 +83,7 @@ def rings(geom, tol, min_area):
     return out
 
 def main():
+    global CLIP
     args = sys.argv[1:]
     if not args: sys.exit(__doc__)
     cfg_path = args[0]; base = os.path.dirname(os.path.abspath(cfg_path))
@@ -86,6 +92,7 @@ def main():
     cache = opt.get("--cache", os.path.join(base, "map-src"))
     out = opt.get("--out", os.path.join(base, cfg["out"]))
 
+    CLIP = cfg.get("clip")
     adm0 = boundary(cfg["iso3"], "ADM0", cache); adm1 = boundary(cfg["iso3"], "ADM1", cache)
     pts = [pt for f in adm0["features"] for o in outers(f["geometry"]) for pt in o]
     bbox = [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)]
