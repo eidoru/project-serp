@@ -2,7 +2,7 @@
 
 Signed off: 2026-11-24 (user), after round 4, sha `cd34c884869a7dc3`
 
-Live 2026-11-24: sha `dae4ad1ec784d785` (signed-off layout + final photos + footer divider tweak).
+Live 2026-11-24: sha `95d446a90f7a9366` (signed-off layout + final photos + 2 tweak rounds after go-live).
 Final sign-off: 2026-11-24 (user). Form tested by the user (emails arrived).
 
 ## Mock-up vs page (before the user's first review, 2026-11-24; round 1 below changes §1, 2, 3, 6, 7, 8)
@@ -89,8 +89,8 @@ Checked 320 / 375 / 768 / 1440 / 1920: no sideways scroll, even rows, 1 H1, FAQs
 ## Tweak round after go-live 2 (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | Hero: remove `lt-pills`, move the buttons and facts strip up, even over the photo | pills gone; buttons 99px higher at 1440 (80 at 1920, 117 at 1024); the photo is now anchored to the whole hero, so it keeps its size (526px tall at 1440, 557 at 1920) and the facts strip lies over its lower part. The handwritten "Real people / Real conversations" label came out: there was no free spot left that doesn't touch the photo | preview, waiting for Update |
-| 2 | Locations: remove `lt-band` | removed ("Ask About Delivery in Your Location"); the 3 other bands on the page stay | preview, waiting for Update |
+| 1 | Hero: remove `lt-pills`, move the buttons and facts strip up, even over the photo | pills gone; buttons 99px higher at 1440 (80 at 1920, 117 at 1024); the photo is now anchored to the whole hero, so it keeps its size (526px tall at 1440, 557 at 1920) and the facts strip lies over its lower part. The handwritten "Real people / Real conversations" label came out: there was no free spot left that doesn't touch the photo | live (Update 14:18), checked |
+| 2 | Locations: remove `lt-band` | removed ("Ask About Delivery in Your Location"); the 3 other bands on the page stay | live (Update 14:18), checked |
 
 Checked 320 / 375 / 768 / 920 / 1024 / 1440 / 1920: no sideways scroll, even rows, 1 H1, no broken images, 4 photos from 768px up. Live page unchanged.
 
