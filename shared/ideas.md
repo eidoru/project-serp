@@ -55,3 +55,9 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-24 (NZ Lunch Talk, Stage 3) · **First paste needs the editor's Text mode**: in Visual mode the builder writes to TinyMCE and
   `#content` stays old (`kti.paste` returned false). `switchEditors.go('content','html')` first. `kti.pasteFull` could do this, and build the
   one-container layout (`clearBuilderLayout(false)` + `createBuilderLayout(…)`). · open
+- 2026-11-24 (NZ courses, Stage 3) · **`kti.paste` when the editor is in Visual mode**: the new content stays in TinyMCE and `#content` keeps the old
+  text, so `kti.save` stops with "the paste did not land" (safe: nothing saved). Make it switch to Text mode first. · open
+- 2026-11-24 (NZ courses, Stage 3) · **Smaller first paste**: text already in the page (here the draft's SVG icons) sent as numbered marks and filled in there, plus 7-Zip
+  deflate: 33 KB → 25 KB gzip, 31 slices; a slice that fails its sha is re-sent in four quarters. · open
+- 2026-11-24 (NZ courses, Stage 4) · `kti.layout()` does not see text running over a photo (CTA heading at 768px passed). Add a check of headings against absolutely placed photos,
+  and force lazy images to load before counting broken ones. · open

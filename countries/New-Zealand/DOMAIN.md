@@ -16,8 +16,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | New page URL (create) | https://newzealand.knowlesti.com/wp-admin/post-new.php?post_type=page |
 | Login | **WPS Hide Login 1.9.20** active: `/wp-admin/` is 404 signed out; the user signs in (2026-11-24) |
 | Page builder (`shared/domains.md`) | **Avada** (old domain; the page shows theme Avada 7.17, 2026-11-24) |
-| Theme · editor | **Avada 7.17 + Avada Builder 3.17** (Avada Core 5.17), classic back-end builder; no Elementor among the active plugins (2026-11-24) |
-| Code Block encoding | e.g. On (base64) |
+| Theme · editor | **Avada 7.17 + Avada Builder 3.17** (Avada Core 5.17), classic back-end builder; no Elementor among the active plugins (2026-11-24). The text editor opens in **Visual** mode: switch to Text first (`switchEditors.go('content','html')`, then `FusionPageBuilderApp.builderToShortcodes()`), or `kti.save` refuses the paste (2026-11-24) |
+| Code Block encoding | **On** (base64; checked in the saved preview of 85460, 2026-11-24) |
 | WordPress | 7.1.5 (2026-11-24) |
 | Full-width template name | e.g. *100% Width* |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
@@ -105,7 +105,7 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | Stage 2: section map approved (user, 2026-11-24); nothing pasted yet |
+| Status | Stage 4: preview of 85460 saved (sha ea0b262f109e5030, 2026-11-24), live page unchanged; waiting for the user's layout review |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in New Zealand (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in New Zealand) |
 | Course staging page URL | https://newzealand.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-new-zealand/ |
 | Course staging post ID | **85460** (publish, template Site Width (default), no featured image, last modified 2025-04-07, REST 2026-11-24) |

@@ -372,7 +372,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-form .forminator-ui #number-1{order:4}
 .ctc-page .ctc-form .forminator-ui #text-1{order:5;grid-column:1/-1}
 @container ctcf (max-width:399px){.ctc-page .ctc-form .forminator-ui.forminator-custom-form{grid-template-columns:minmax(0,1fr)}}
-@container ctcf (max-width:303px){.ctc-page .ctc-form .forminator-g-recaptcha{transform:scale(.84);transform-origin:0 0;width:256px!important;height:66px!important;overflow:visible!important}}
+@container ctcf (max-width:303px){.ctc-page .ctc-form .forminator-g-recaptcha{transform:scale(.8);transform-origin:0 0;width:244px!important;height:63px!important;overflow:visible!important}}
 /* ---- footer */
 .ctc-page .ctc-footer{background:#fff;border-top:1px solid #e3e9e8;padding-top:40px}
 .ctc-page .ctc-fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
@@ -419,6 +419,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-step .ctc-arr{display:block;position:absolute;left:calc(100% + 7px);top:clamp(32px,4.2cqw,44px);width:26px;height:26px;transform:translate(-50%,-50%);color:#2f7096}
 .ctc-page .ctc-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@container ctc (min-width:640px){.ctc-page .ctc-cta__copy{max-width:calc(51cqw - 30px)}}
+@container ctc (max-width:639px){.ctc-page .ctc-cta__bg{display:none}}
 @container ctc (min-width:760px){
 .ctc-page .ctc-flow{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);gap:6px}
 .ctc-page .ctc-flow__arr svg{transform:none}
@@ -442,7 +444,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
 .ctc-page .ctc-hero__copy{padding:60px 22px 60px max(44px,calc((100cqw - 1180px)/2))}
 .ctc-page .ctc-hero .ctc-btns{flex-wrap:nowrap}
-.ctc-page .ctc-hero .ctc-btn{padding:10px 12px;font-size:14px!important;flex:0 1 auto}
+.ctc-page .ctc-hero .ctc-btns{gap:8px}
+.ctc-page .ctc-hero .ctc-btn{padding:10px 10px;gap:8px;font-size:13.5px!important;flex:0 1 auto}
 .ctc-page .ctc-hero__photo .ctc-img{aspect-ratio:auto}
 .ctc-page .ctc-s-glance .ctc-split{grid-template-columns:43fr 57fr;gap:32px;align-items:center}
 .ctc-page .ctc-s-why .ctc-split{grid-template-columns:46fr 54fr;gap:28px}
@@ -476,6 +479,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-res>*{grid-column:span 2}
 .ctc-page .ctc-res>:nth-child(n+4),.ctc-page .ctc-res>:last-child{grid-column:span 3}
 }
+@container ctc (min-width:1240px){.ctc-page .ctc-hero .ctc-btn{padding:10px 20px;font-size:15px!important}}
 @container ctcm (min-width:400px){.ctc-page .ctc-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container ctcm (min-width:455px){
 .ctc-page .ctc-mm{aspect-ratio:495/295}

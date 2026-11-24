@@ -2,7 +2,7 @@
 
 Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1…8.png`) and the earlier draft page 86989
 (user, 2026-11-24: work from the draft's look, code and words). Colours read from the draft's CSS and checked against
-`pick-colours.py`. Draft until the user approves the section map. The current look only.
+`pick-colours.py`. Section map approved 2026-11-24; built 2026-11-24, layout not signed off yet. The current look only.
 
 ## Build values (read by `build-page.py`)
 | Name | Value (JSON) | What it is |
@@ -29,6 +29,12 @@ Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1�
 | Agenda | two timetables, teal header bars, zebra rows, module icon circles, grey break rows with cup / cutlery |
 | Pricing | four white cards, one colour each (green · blue · orange · purple), price large, button in the card colour |
 | Map | flat pale blue land, coloured pins at true positions, region cards beside it |
+
+| Section backgrounds | rotate white · pale `#f3f6f3` · sky `#eaf2f5` · dark; no two neighbours alike; cards are white on pale/sky and tinted (6% of their colour) on white |
+| Section padding | 64px (48px when the page is ≤767px wide), as the draft |
+| Mountain bands | from 1024px up only; pale band 86995 in §2, §5 (mirrored), §19, §25 (mirrored); 86996 in §3; 87002 in §8; `mix-blend-mode:multiply` so the white top disappears |
+| Fern | drawn in the builder (`fern()`), in the hero callout and the §8 foot |
+| Enquiry | white form card + solid deep-teal panel, content centred |
 
 ## Sections (checklist order) → mock-up source
 See `section-map.md`; each row there names the mock-up section and the draft container it starts from.
