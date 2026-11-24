@@ -70,13 +70,6 @@ LOCATIONS = {"heading": "Training across New Zealand",
 BUTTONS = {"enquire": "Start Your Enquiry", "hub": "Browse Corporate Courses"}   # as the Customised pages (user, 2026-11-24); hero and CTA
 EVIDENCE = {"heading": "Experience your organisation can build on",      # section map, Q3
             "intro": "What stands behind the course when you bring it to your people in New Zealand."}
-# course-card photos CARD-01…06 (image-prompts.md), in card order
-TOP6_PHOTO = {"Leadership": ("2026/11/course-new-zealand-card-leadership.webp", 87059, 600, 600, "A senior manager listening with a confident smile"),
-              "Corporate Communication": ("2026/11/course-new-zealand-card-communication.webp", 87056, 600, 600, "A professional explaining an idea with an open hand gesture"),
-              "Customer Service": ("2026/11/course-new-zealand-card-customer-service.webp", 87057, 600, 600, "A customer service professional with a headset smiling during a call"),
-              "Sales": ("2026/11/course-new-zealand-card-sales.webp", 87061, 600, 600, "A sales professional greeting a client with a friendly smile"),
-              "Personal Development": ("2026/11/course-new-zealand-card-personal-development.webp", 87060, 600, 600, "A young professional looking up from a notebook in thought"),
-              "Interpersonal Skills": ("2026/11/course-new-zealand-card-interpersonal.webp", 87058, 600, 600, "A professional laughing warmly during a conversation")}
 TOP6_LOOK = {"Leadership": ("manager", "Inspire people and drive change."), "Corporate Communication": ("chat", "Connect, influence and be heard."),
              "Customer Service": ("star", "Serve better and build loyalty."), "Sales": ("handshake", "Build trust and win business."),
              "Personal Development": ("sprout", "Grow confidence and everyday effectiveness."),
@@ -475,8 +468,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-review figcaption{display:flex;align-items:center;gap:16px;padding-top:14px;border-top:1px solid #e3e9e8}
 .ctc-page .ctc-review figcaption img{flex:none;width:92px;height:52px;object-fit:contain;border-radius:0}
 .ctc-page .ctc-review cite{font-style:normal;font-size:13.5px;line-height:1.35;color:var(--mut)}
-.ctc-page .ctc-review cite b{display:block;font:700 14.5px/1.28 var(--bf);color:var(--n);margin-bottom:3px}
-.ctc-page .ctc-review cite span{display:block}
+.ctc-page .ctc-review cite b{display:block;font:700 14.5px/1.28 var(--bf);color:var(--n)}
 /* ---- 23 faq */
 .ctc-page .ctc-faqs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 12px}
 .ctc-page .ctc-faqcol{display:grid;gap:8px;align-content:start;min-width:0}
@@ -490,12 +482,11 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-faq__a p{font-size:15px;line-height:1.5;color:var(--ink)}
 /* ---- 24 courses */
 .ctc-page .ctc-courses{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.ctc-page .ctc-course{align-items:center;gap:14px;padding:0 14px 0 0;min-height:128px;overflow:hidden;color:var(--ink)}
-.ctc-page .ctc-course__p{position:relative;flex:0 0 36%;align-self:stretch}
-.ctc-page .ctc-course__p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.ctc-page .ctc-course .ctc-ic{position:relative;width:52px;height:52px;margin-left:-40px;box-shadow:0 0 0 3px #fff}
-.ctc-page .ctc-course>div{flex:1;min-width:0;padding:14px 0}
-@media (max-width:767px){.ctc-page .ctc-course{padding:16px;min-height:0}.ctc-page .ctc-course .ctc-ic{margin-left:0}}
+.ctc-page .ctc-course{align-items:center;gap:18px;padding:20px 22px;min-height:128px;color:var(--ink)}
+.ctc-page .ctc-course .ctc-ic{flex:none;width:60px;height:60px}
+.ctc-page .ctc-course .ctc-ic svg{width:28px;height:28px}
+.ctc-page .ctc-course>div{flex:1;min-width:0}
+@media (max-width:767px){.ctc-page .ctc-course{padding:16px;min-height:0;gap:14px}.ctc-page .ctc-course .ctc-ic{width:52px;height:52px}}
 /* ---- 25 locations */
 .ctc-page .ctc-regs{background:#fff;border:1px solid #e0e8e6;border-radius:6px;padding:4px 20px;box-shadow:0 8px 24px rgba(10,60,73,.05)}
 .ctc-page .ctc-regs li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #e6ecec}
@@ -722,7 +713,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-s-outcomes{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-s-learn{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-s-prereq{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
-.ctc-page .ctc-s-resources{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
+.ctc-page .ctc-s-reviews{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-1-stand-in.webp)}
 .ctc-page .ctc-s-locations{--mt:url(@@UP@@2026/11/knowles-new-zealand-pale-mountains-band-2-stand-in.webp)}
 .ctc-page .ctc-mt--flip::after{transform:scaleX(-1)}
 .ctc-page .ctc-mt>.ctc-wrap{padding-bottom:14px}
@@ -902,7 +893,7 @@ sec("agenda", "ctc-sky", f'''{head("Two-day course agenda", ag["heading"], R(ag[
 
 # ---------------------------------------------------------------- 19 resources
 re_ = F["resources"]
-sec("resources", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("Participant resources", re_["heading"], re_["intro"], "Practical resources for real-world application")}
+sec("resources", "ctc-pale", f'''{head("Participant resources", re_["heading"], re_["intro"], "Practical resources for real-world application")}
 <div class="ctc-split ctc-split--r">{photo("IMG-09", pos="45% 5%")}<div class="ctc-res">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(re_["items"], ["book", "clipboard", "laptop", "doc", "cert"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 20 pricing
@@ -920,8 +911,8 @@ sec("evidence", "ctc-white", f'''{head("Our track record", EVIDENCE["heading"], 
 def review(r, k):
     if not r.get("logo"): raise SystemExit("review without a logo")
     return (f'<figure class="ctc-card ctc-hover ctc-review c-{k}"><span>{I("quote")}</span><blockquote>“{E(r["quote"])}”</blockquote>'
-            f'<figcaption><img src="{UP}{r["logo"]}" alt="{E(r["company"])} logo" loading="lazy" decoding="async"><cite><b>{E(r["company"])}</b><span>{E(r["course"])}</span><span>{E(r["date"])}</span></cite></figcaption></figure>')
-sec("reviews", "ctc-pale", f'''{head("In their own words", "What participants tell us", "Feedback from organisations that have trained with Knowles, word for word. Read more on our " + kb.ext(REVIEWS, "reviews page") + ".")}
+            f'<figcaption><img src="{UP}{r["logo"]}" alt="{E(r["company"])} logo" loading="lazy" decoding="async"><cite><b>{E(r["company"])}</b></cite></figcaption></figure>')
+sec("reviews", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("In their own words", "What participants tell us", "Feedback from organisations that have trained with Knowles, word for word. Read more on our " + kb.ext(REVIEWS, "reviews page") + ".")}
 <div class="ctc-revs">{"".join(review(r, k) for r, k in zip(c["reviews"]["items"], ["bl", "tl", "go"]))}</div>''')
 
 # ---------------------------------------------------------------- 23 faq (3 course + 7 fixed)
@@ -935,9 +926,7 @@ sec("faq", "ctc-sky", f'''{head("Frequently asked questions", E(c["faq"]["headin
 co = F["courses"]
 def course(i, name, u):
     icon, line = TOP6_LOOK[name]
-    src, mid, w_, h_, alt_ = TOP6_PHOTO[name]
-    pic = (f'<span class="ctc-course__p ctc-lowhide"><picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" alt="{E(alt_)}" data-media="{mid}" width="{w_}" height="{h_}" loading="lazy" decoding="async"></picture></span>')
-    return (f'<a class="ctc-card ctc-hover ctc-course {rot(i)}" href="{SITE}{u}" target="_blank" rel="noopener">{pic}{ic(icon)}<div><h3>{name}</h3><p>{line}</p></div></a>')
+    return (f'<a class="ctc-card ctc-hover ctc-course {rot(i)}" href="{SITE}{u}" target="_blank" rel="noopener">{ic(icon)}<div><h3>{name}</h3><p>{line}</p></div></a>')
 sec("courses", "ctc-white", f'''{head("Top 6 corporate training courses", co["heading"], R(co["intro"]))}
 <div class="ctc-courses">{"".join(course(i, n.strip(), u) for i, (n, u) in enumerate(TOP6))}</div>
 {band("book", "Looking for something else?", f"Browse every corporate training course we deliver in {COUNTRY}.", btn(HUB, co["button"]))}''')
