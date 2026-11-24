@@ -7,3 +7,8 @@
 | 3 | 2026-11-24 | 1 | Looked for Lunch Talk drafts at the user's request (pages, posts, private, pending, scheduled, trash, autosaves, Avada library): none | — |
 | 4 | 2026-11-24 | 1 | Section map + 10 first-page decisions approved (user: "Approve, use defaults") | — |
 | 5 | 2026-11-24 | 0 | Lunch Talk form imported: Forminator **87048** (from Qatar 90291, read-only export), re-export identical to the localised file (sha 4c492389d1c018ae). The first try used the list page's nonce and was refused; the Import dialog worked | **live** (new form, not on any page yet) |
+| 6 | 2026-11-24 | 2 | `build-page.py` + `page-copy.html` built (stand-ins 86868 · 86903 · 86893 · 86872), `check-page.py` exit 0, looked at in local Firefox at 375 / 768 / 1095 / 1575 | — |
+| 7 | 2026-11-24 | 3 | Saved content of 83730 read again: identical to the committed `live-page.html` (sha 237c05383c7872db, modified 2024-05-14) | — |
+| 8 | 2026-11-24 | 3 | `kti-browser.js` installed on this origin (sha c1de3fef0ae653d5) | — (browser storage only) |
+| 9 | 2026-11-24 | 3 | Editor 83730: old content cleared, 1 container (100% interior width, padding 0) + 1 Code Block; pasted (sha 22e22caff36314e3), Preview Changes | preview only |
+| 10 | 2026-11-24 | 3 | Form textarea taller on desktop, 2 labels to 12px: `kti.apply` (sha 5f3c5b80dffe51b2), Preview Changes; checked at 5 widths; live page unchanged (modified 2024-05-14) | preview only |

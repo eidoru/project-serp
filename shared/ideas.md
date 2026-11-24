@@ -47,3 +47,11 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-24 (NZ courses, Stage 1) · **Copying slices out of the browser without retyping** (Claude Code): print the slices with their
   sha256[:8] in one `javascript_tool` call, then read them back from this session's own log
   (`~/.claude/projects/<project>/<session id>.jsonl`) with a script, check every sha and feed `unpack.py`. 8 slices, no errors. · open
+- 2026-11-24 (NZ Lunch Talk, Stage 3) · **Disk → page in one step** (Claude Code; no retyping): a temporary `.claude/launch.json` entry
+  (`python3 -I -m http.server` on 127.0.0.1) opened with `preview_start` **does** load in the pane (only fetch and iframe are blocked).
+  That page holds the gz-b64url payload and sets `location.href` to `<site>/wp-admin/profile.php#kti=<payload>` (a fragment is not sent
+  to the server); there, gunzip, check the sha and put it in `localStorage` (`ktiTools`, the page or a diff), then `kti.save` /
+  `kti.apply` in the editor tab. 47 KB in 2 calls. Stop the server and remove the `launch.json` entry afterwards. · open (make it a tool)
+- 2026-11-24 (NZ Lunch Talk, Stage 3) · **First paste needs the editor's Text mode**: in Visual mode the builder writes to TinyMCE and
+  `#content` stays old (`kti.paste` returned false). `switchEditors.go('content','html')` first. `kti.pasteFull` could do this, and build the
+  one-container layout (`clearBuilderLayout(false)` + `createBuilderLayout(…)`). · open

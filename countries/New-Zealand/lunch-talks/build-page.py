@@ -307,7 +307,7 @@ CSS = r"""
 .lt-dur h3{font-size:16px;margin-bottom:4px}
 .lt-dur p{font-size:14px;line-height:1.45}
 .lt-dur--pop{border:2px solid var(--a);box-shadow:0 16px 30px -18px rgba(190,130,20,.8)}
-.lt-pop{position:absolute;right:12px;top:-12px;background:var(--k);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:20px;padding:4px 11px;line-height:1.3}
+.lt-pop{position:absolute;right:12px;top:-12px;background:var(--k);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;border-radius:20px;padding:4px 11px;line-height:1.3}
 
 /* 5 AUDIENCE */
 .lt-aud{text-align:center;padding:20px 16px}
@@ -436,7 +436,7 @@ CSS = r"""
 .lt-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .lt-logo img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
 .lt-logo b{display:block;font-family:var(--hf);font-size:22px;letter-spacing:.04em;color:#fff;line-height:1}
-.lt-logo span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7FD6B5;font-weight:700;margin-top:5px;line-height:1.4}
+.lt-logo span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FD6B5;font-weight:700;margin-top:5px;line-height:1.4}
 .lt-fcol h3.lt-fol{margin:16px 0 10px}
 .lt-social{display:flex;gap:10px}
 .lt-social a{width:40px;height:40px;border-radius:10px;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center}
@@ -446,6 +446,35 @@ CSS = r"""
 .lt-fcon li{display:flex;gap:12px;align-items:flex-start}
 .lt-fcon svg{width:20px;height:20px;color:#7FD6B5;flex:none;margin-top:2px}
 .lt-fbar{margin-top:18px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#C9DAE2;text-align:center}
+
+/* Forminator (form 87048) */
+.lt-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
+.lt-form .forminator-ui .forminator-row{margin:0 -8px 15px!important}
+.lt-form .forminator-ui .forminator-col{padding:0 8px!important}
+.lt-form .forminator-ui .forminator-row-last{margin-bottom:0!important}
+.lt-form .forminator-ui .forminator-label{display:block!important;font-size:14px!important;font-weight:600!important;color:var(--n)!important;margin:0 0 6px!important;line-height:1.3!important;font-family:'Inter',sans-serif!important}
+.lt-form .forminator-ui .forminator-required{color:#C8372D!important}
+.lt-form .forminator-ui input.forminator-input,.lt-form .forminator-ui textarea.forminator-textarea{width:100%!important;height:48px!important;border:1px solid #C3D3DB!important;border-radius:10px!important;background:#fff!important;padding:0 14px!important;font-size:15px!important;color:var(--n)!important;font-family:'Inter',sans-serif!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s}
+.lt-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:270px!important;padding:12px 14px!important;resize:vertical}
+.lt-form .forminator-ui input.forminator-input:focus,.lt-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--k)!important;box-shadow:0 0 0 3px rgba(10,90,81,.16)!important;outline:0!important}
+.lt-form .forminator-ui .iti{display:block!important;width:100%!important}
+.lt-form .forminator-ui .iti input[type=text],.lt-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
+.lt-form .forminator-ui .forminator-description{margin-top:4px!important;font-size:12.5px!important;color:var(--mut)!important}
+.lt-form .forminator-ui .forminator-field-textarea .forminator-description{display:none!important}
+.lt-form .forminator-ui .forminator-error-message{margin-top:4px!important;padding:0!important;background:none!important;font-size:12.5px!important;color:#C8372D!important}
+.lt-form .forminator-ui .forminator-has_error .forminator-input,.lt-form .forminator-ui .forminator-has_error textarea,.lt-form .forminator-ui .forminator-has_error .select2-selection{border-color:#C8372D!important}
+.lt-form .forminator-ui .forminator-response-message{margin:0 0 14px!important;border-radius:10px!important;font-size:14px!important}
+.lt-form .forminator-ui .select2-container{width:100%!important}
+.lt-form .forminator-ui .select2-selection{height:48px!important;border:1px solid #C3D3DB!important;border-radius:10px!important;background:#fff!important;display:flex!important;align-items:center}
+.lt-form .forminator-ui .select2-selection__rendered{padding:0 14px!important;font-size:15px!important;color:var(--n)!important;line-height:46px!important}
+.lt-form .forminator-ui .forminator-checkbox__label,.lt-form .forminator-ui .forminator-checkbox__label p{font-size:14px!important;color:var(--ink)!important;line-height:1.45!important;margin:0!important}
+.lt-form .forminator-ui .forminator-checkbox__label{margin:0 0 0 10px!important}
+.lt-form .forminator-ui .forminator-checkbox-box{border-color:var(--k)!important}
+.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;margin:6px 0 0!important;background:linear-gradient(95deg,#0A5A51,#0E6E5F)!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important;font-family:'Plus Jakarta Sans',sans-serif!important;box-shadow:0 14px 24px -14px rgba(6,60,67,.9)!important;cursor:pointer;transition:background .2s}
+.lt-form .forminator-ui .forminator-button-submit:hover{background:#063C43!important}
+.lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
+.lt-form .forminator-module-edit-link{display:none!important}
+.lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
 
 @media (max-width:767px){.lt-lowhide,.lt-wp__photo{display:none!important}}
 
@@ -522,36 +551,11 @@ CSS = r"""
 @container lt (max-width:420px){
 .lt-form .forminator-g-recaptcha{transform:scale(.84);transform-origin:0 0;width:256px!important;height:66px!important;overflow:visible!important}
 }
+@container lt (max-width:860px){
+.lt-form .forminator-ui textarea.forminator-textarea{min-height:140px!important}
+}
 @media (prefers-reduced-motion:reduce){.lt-page *{transition:none!important;scroll-behavior:auto!important}}
 
-/* Forminator (form 87048) */
-.lt-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
-.lt-form .forminator-ui .forminator-row{margin:0 -8px 15px!important}
-.lt-form .forminator-ui .forminator-col{padding:0 8px!important}
-.lt-form .forminator-ui .forminator-row-last{margin-bottom:0!important}
-.lt-form .forminator-ui .forminator-label{display:block!important;font-size:14px!important;font-weight:600!important;color:var(--n)!important;margin:0 0 6px!important;line-height:1.3!important;font-family:'Inter',sans-serif!important}
-.lt-form .forminator-ui .forminator-required{color:#C8372D!important}
-.lt-form .forminator-ui input.forminator-input,.lt-form .forminator-ui textarea.forminator-textarea{width:100%!important;height:48px!important;border:1px solid #C3D3DB!important;border-radius:10px!important;background:#fff!important;padding:0 14px!important;font-size:15px!important;color:var(--n)!important;font-family:'Inter',sans-serif!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s}
-.lt-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:140px!important;padding:12px 14px!important;resize:vertical}
-.lt-form .forminator-ui input.forminator-input:focus,.lt-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--k)!important;box-shadow:0 0 0 3px rgba(10,90,81,.16)!important;outline:0!important}
-.lt-form .forminator-ui .iti{display:block!important;width:100%!important}
-.lt-form .forminator-ui .iti input[type=text],.lt-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
-.lt-form .forminator-ui .forminator-description{margin-top:4px!important;font-size:12.5px!important;color:var(--mut)!important}
-.lt-form .forminator-ui .forminator-field-textarea .forminator-description{display:none!important}
-.lt-form .forminator-ui .forminator-error-message{margin-top:4px!important;padding:0!important;background:none!important;font-size:12.5px!important;color:#C8372D!important}
-.lt-form .forminator-ui .forminator-has_error .forminator-input,.lt-form .forminator-ui .forminator-has_error textarea,.lt-form .forminator-ui .forminator-has_error .select2-selection{border-color:#C8372D!important}
-.lt-form .forminator-ui .forminator-response-message{margin:0 0 14px!important;border-radius:10px!important;font-size:14px!important}
-.lt-form .forminator-ui .select2-container{width:100%!important}
-.lt-form .forminator-ui .select2-selection{height:48px!important;border:1px solid #C3D3DB!important;border-radius:10px!important;background:#fff!important;display:flex!important;align-items:center}
-.lt-form .forminator-ui .select2-selection__rendered{padding:0 14px!important;font-size:15px!important;color:var(--n)!important;line-height:46px!important}
-.lt-form .forminator-ui .forminator-checkbox__label,.lt-form .forminator-ui .forminator-checkbox__label p{font-size:14px!important;color:var(--ink)!important;line-height:1.45!important;margin:0!important}
-.lt-form .forminator-ui .forminator-checkbox__label{margin:0 0 0 10px!important}
-.lt-form .forminator-ui .forminator-checkbox-box{border-color:var(--k)!important}
-.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;margin:6px 0 0!important;background:linear-gradient(95deg,#0A5A51,#0E6E5F)!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important;font-family:'Plus Jakarta Sans',sans-serif!important;box-shadow:0 14px 24px -14px rgba(6,60,67,.9)!important;cursor:pointer;transition:background .2s}
-.lt-form .forminator-ui .forminator-button-submit:hover{background:#063C43!important}
-.lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
-.lt-form .forminator-module-edit-link{display:none!important}
-.lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
 """
 
 def scope(css):
