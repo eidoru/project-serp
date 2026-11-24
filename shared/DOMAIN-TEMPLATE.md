@@ -59,7 +59,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Contact details | (Contact Us page: office location · phone · business hours + time zone; never invented) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
-| Photo style (people, dress, places) | (written once at the first Stage 5; product prompts add only colours and mood) |
+| Photo style (people, dress, places) | (written once at the first Stage 5; each scene comes from the mock-up's own photo) |
 | Stand-in images | (3–4 Media Library IDs with people in them) |
 
 ## Notes for this site

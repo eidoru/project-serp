@@ -30,6 +30,11 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
 ```
 
 ## Rules
+- **Start from the mock-up's own photo** (user, 2026-11-24, New Zealand Lunch Talk, for every page and product): crop and
+  study the photo the mock-up shows in that slot, and describe it as it is: who is in it, how they are framed, the
+  camera angle, the expressions, the clothes, the setting, the light. Change only what the rules require: the country
+  (`C/DOMAIN.md` → *Photo style*), no text, handwriting, badges or screen content, and the slot's size and safe area. Don't
+  invent a new scene. A slot whose mock-up shows no photo gets a scene in the same look as the page's other photos.
 - **Expect about 4 photos per page**: hero, workplace application, delivery, CTA (`fidelity.md`).
   Decorative scenery and collages from templates are not prompted.
 - File-name pattern (as on Seychelles): `<topic-slug>-<country>-<section>.webp`, e.g.

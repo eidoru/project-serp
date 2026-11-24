@@ -110,7 +110,8 @@ Pakistan is the finished reference build. Reuse its **code and behaviour**, neve
   place the labels by hand. The location count line uses the country's own regions. Render-check with `rsvg-convert`.
 - **Form:** export Pakistan **84407** (or Nigeria 8531), localise it (`shared/rules/forminator-form.md`), import. The user
   adds the reCAPTCHA keys.
-- **Image prompts:** people, dress and places of this country (`C/DOMAIN.md` → *Photo style*). ChatGPT project
+- **Image prompts:** the mock-up's own photo for each slot, with this country's people, dress and places
+  (`C/DOMAIN.md` → *Photo style*). ChatGPT project
   `KTI - <Country>`.
 - **Anything in the rules marked "Pakistan (…)" or "ask on the next domain"** is a question for the user, not a rule.
 

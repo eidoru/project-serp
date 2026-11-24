@@ -82,9 +82,9 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 ## Stage 5 · Photos (image prompts)
 - **Measure every photo slot** on the preview at 820 / 1024 / 1440 / 1920 px (`kti.slots()` at each width); the ratio and
   safe areas come from that.
-- `P/image-prompts.md` (one file, `image-prompt-rules.md`): one block per `IMG-xx` slot, in page order. The people,
-  dress and places come from the country part of `C/DOMAIN.md` (*Photo style*); the product prompt adds only colours
-  and mood. People as medium shots.
+- `P/image-prompts.md` (one file, `image-prompt-rules.md`): one block per `IMG-xx` slot, in page order. Each scene
+  is the **mock-up's own photo** for that slot, described as it is (`image-prompt-rules.md`, user 2026-11-24); the country
+  part of `C/DOMAIN.md` (*Photo style*) sets only the people, dress and places.
 - When the files come back: `python3 -I shared/tools/check-photos.py P` (names, .webp, exact sizes, weight;
   `--convert` makes a .webp from a .png/.jpg when `cwebp` or Pillow is installed).
 - ChatGPT only generates. The user saves the files in `P/images/` and uploads them. Final photos are `.webp`, under

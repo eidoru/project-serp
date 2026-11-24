@@ -93,7 +93,8 @@ Reuse the reference builds' **code and behaviour**, never their **look**.
 - **Map (§9):** the map comes from `C/map/` (Stage 0, `shared/NEW-COUNTRY.md` → map). In `build-page.py`, set the
   projection from the JSON's `bbox` / `mid_lat`, pick the pins this page shows, and place the labels by hand.
   Render-check with `rsvg-convert`.
-- **Image prompts:** people, dress and places of this country (`C/DOMAIN.md` → *Photo style*). ChatGPT project
+- **Image prompts:** the mock-up's own photo for each slot, with this country's people, dress and places
+  (`C/DOMAIN.md` → *Photo style*). ChatGPT project
   `KTI - <Country>`.
 - **Anything in the rules marked "Qatar (…)" or "ask on the next domain"** is a question for the user, not a rule.
 
