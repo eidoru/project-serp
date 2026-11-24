@@ -116,4 +116,4 @@ Faults the agent saw in the first set (the user did not list any):
 | Delivery | 87080 | 62% 12% | face and hands above the cards; the badge is hidden by them |
 | CTA | 87081 | 62% 8% | face and both hands in frame, top of the head not cut |
 
-Preview only (b797966288e93a7c); waiting for the user's Update.
+Live (b797966288e93a7c, Update 16:45 on 2026-11-24), checked; waiting for the user's sign-off on the photos.

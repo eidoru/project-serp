@@ -150,10 +150,10 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | **Live, Stage 6 open** (2026-11-24): second photo set uploaded under the first set's file names (87078–87081), so the photos show; alt text and focal points are in the preview (sha b797966288e93a7c), featured and social image 87079 set in the editor tab; waiting for the user's Update. Before that: Live, checked 2026-11-24 · final sign-off (user) · live sha 95d446a90f7a9366 (tweak round 2: hero pills and Locations band out, Update 14:18) · enquiry form tested by the user (emails arrived) |
+| Status | **Live, checked 2026-11-24** (second photo set 87078–87081, sha b797966288e93a7c, Update 16:45; photo sign-off pending). Before that: Live, checked 2026-11-24 · final sign-off (user) · live sha 95d446a90f7a9366 (tweak round 2: hero pills and Locations band out, Update 14:18) · enquiry form tested by the user (emails arrived) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
-| Staging post ID | **83730** (a *page*; publish, template 100% Width, featured image 87051, modified 2026-11-24; before our Update: template default, last modified 2024-05-14) |
+| Staging post ID | **83730** (a *page*; publish, template 100% Width, featured image 87079, modified 2026-11-24; before our Update: template default, last modified 2024-05-14) |
 | Staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=83730&action=edit |
 | Lunch Talk form ID | **87048** "Lunch Talks Enquiry in New Zealand" (imported 2026-11-24 from Qatar 90291, localised: `nz`, subject *New Lunch Talks Enquiry in New Zealand*, From *Knowles Training Institute New Zealand · clyde@ssgc.group*, to contact@knowlesti.sg, email in green/navy; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
 | Final images | hero **87079** · workplace **87078** · delivery **87080** · CTA **87081** (`2026/11/fear-of-networking-lunch-talk-new-zealand-<section>.webp`, second set, uploaded 2026-11-24; alt text set 2026-11-24). First set 87049–87052 deleted (user) |
