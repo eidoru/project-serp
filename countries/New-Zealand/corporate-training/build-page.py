@@ -121,9 +121,9 @@ def photo(slot, cls="", hero=False, pos="center"):
     s = ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
     return s.replace(f'class="{X}-img {X}-lowhide"', f'class="{X}-img {X}-lowhide {cls}"') if cls else s
 def steps(items, icons_):
-    return "".join(f'<li class="ctc-card ctc-hover ctc-fc {rot(i)}"><div class="ctc-fc__t"><small>{i + 1:02d}</small>{ic(icons_[i])}</div>'
-                   f'<h3>{x["title"]}</h3><p>{R(x["line"])}</p>' + (f'<span class="ctc-arr">{I("arrow")}</span>' if i < len(items) - 1 else "") + '</li>'
-                   for i, x in enumerate(items))
+    """One step list, two shapes (CSS): a vertical stepper, and from 900px (ctc-flowc--5) a ribbon of interlocking arrows."""
+    return "".join(f'<li class="ctc-fs {rot(i)}"><span class="ctc-fs__i">{I(icons_[i])}<b>{i + 1:02d}</b></span>'
+                   f'<div class="ctc-card ctc-fs__b"><h3>{x["title"]}</h3><p>{R(x["line"])}</p></div></li>' for i, x in enumerate(items))
 def sec(sid, cls, body, after=""):
     H.append(f'<section id="{X}-{sid}" class="{X}-section {X}-s-{sid} {cls}"><div class="{X}-wrap">\n{body}\n</div>{after}</section>')
 
@@ -403,14 +403,19 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-mint>svg{flex:none;width:32px;height:32px;color:var(--g)}
 .ctc-page .ctc-mint p{font-size:14.5px;line-height:1.45;color:var(--n);margin:0}
 /* ---- 13, 17, 27 step cards */
-.ctc-page .ctc-flowc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.ctc-page .ctc-fc{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:16px 16px 18px}
-.ctc-page .ctc-fc__t{position:relative;display:flex;justify-content:center}
-.ctc-page .ctc-fc__t small{position:absolute;left:0;top:2px;font:300 24px/1 var(--bf);color:#2c5a68}
-.ctc-page .ctc-fc__t .ctc-ic{width:62px;height:62px}
-.ctc-page .ctc-fc h3{text-align:center;font-size:17px!important;margin-top:12px}
-.ctc-page .ctc-fc p{text-align:center;margin-top:8px}
-.ctc-page .ctc-fc .ctc-arr{position:absolute;right:-20px;top:50%;width:18px;height:18px;color:#2f7096;transform:translateY(-50%)}
+.ctc-page .ctc-flowc{display:grid;grid-template-columns:minmax(0,1fr)}
+.ctc-page .ctc-fs{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:18px;padding-bottom:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ctc-page .ctc-fs:last-child{padding-bottom:0}
+.ctc-page .ctc-fs:hover{transform:translateY(-3px)}
+.ctc-page .ctc-fs::before{content:"";position:absolute;left:31px;top:50%;height:100%;width:2px;background:#bcd0d4}
+.ctc-page .ctc-fs:last-child::before{display:none}
+.ctc-page .ctc-fs__i{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;box-shadow:0 0 0 5px #fff}
+.ctc-page .ctc-fs__i svg{width:30px;height:30px}
+.ctc-page .ctc-fs__i b{position:absolute;right:-5px;bottom:-3px;min-width:27px;padding:4px 5px;border-radius:999px;background:#fff;border:2px solid var(--c);color:var(--n);font:700 12px/1.1 var(--bf);text-align:center}
+.ctc-page .ctc-fs__b{display:block;transition:box-shadow .35s cubic-bezier(.2,.7,.2,1)}
+.ctc-page .ctc-fs:hover .ctc-fs__b{box-shadow:0 16px 30px -14px color-mix(in srgb,var(--c) 60%,transparent)}
+.ctc-page .ctc-fs__b h3{font-size:17px!important}
+.ctc-page .ctc-fs__b p{margin-top:4px}
 /* ---- 15 custom */
 .ctc-page .ctc-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:#f4f2ea;border-radius:6px;padding:14px}
 .ctc-page .ctc-opts li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #ebe8dd;border-radius:4px;padding:12px 16px}
@@ -600,7 +605,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-fbar{margin-top:32px;padding:16px 20px;border-top:1px solid #e3e9e8;text-align:center;font-size:14px;line-height:1.4;color:var(--mut)}
 /* ---- wider pages */
 @container ctc (min-width:480px){
-.ctc-page .ctc-g2,.ctc-page .ctc-g3,.ctc-page .ctc-flowc--4,.ctc-page .ctc-mods,.ctc-page .ctc-courses,.ctc-page .ctc-fmts,.ctc-page .ctc-prices,.ctc-page .ctc-res{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctc-page .ctc-g2,.ctc-page .ctc-g3,.ctc-page .ctc-mods,.ctc-page .ctc-courses,.ctc-page .ctc-fmts,.ctc-page .ctc-prices,.ctc-page .ctc-res{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ctc-page .ctc-res>:last-child{grid-column:1/-1}
 }
 @container ctc (min-width:640px){
@@ -612,9 +617,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-pre{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctc-page .ctc-pre>div{border-bottom:0;border-right:1px solid #e0e8e7}
 .ctc-page .ctc-pre>div:last-child{border-right:0}
-.ctc-page .ctc-flowc--5{grid-template-columns:repeat(6,minmax(0,1fr))}
-.ctc-page .ctc-flowc--5>*{grid-column:span 2}
-.ctc-page .ctc-flowc--5>:nth-child(n+4){grid-column:span 3}
 .ctc-page .ctc-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .ctc-page .ctc-step{flex-direction:column;align-items:center;text-align:center;gap:14px}
 .ctc-page .ctc-step .ctc-ic{width:clamp(64px,8.4cqw,88px);height:clamp(64px,8.4cqw,88px);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(10,60,73,.14)}
@@ -658,11 +660,16 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-mods>:last-child,.ctc-page .ctc-mods:has(>:nth-child(10):last-child)>:last-child{grid-column:auto}
 .ctc-page .ctc-module{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
 .ctc-page .ctc-prices{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ctc-page .ctc-flowc--5{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 22px}
-.ctc-page .ctc-flowc--5>*,.ctc-page .ctc-flowc--5>:nth-child(n+4){grid-column:auto}
-.ctc-page .ctc-flowc--5 .ctc-arr{display:block}
-.ctc-page .ctc-flowc--4{gap:12px 22px}
-.ctc-page .ctc-flowc--4>:nth-child(odd) .ctc-arr{display:block}
+.ctc-page .ctc-flowc--5{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:10px}
+.ctc-page .ctc-flowc--5 .ctc-fs{display:flex;flex-direction:column;align-items:stretch;padding:0}
+.ctc-page .ctc-flowc--5 .ctc-fs::before{display:none}
+.ctc-page .ctc-flowc--5 .ctc-fs__i{flex:none;width:calc(100% + 18px);height:66px;margin-right:-18px;padding-left:14px;border-radius:0;gap:12px;flex-direction:row-reverse;background:color-mix(in srgb,var(--c) 90%,#06222b);box-shadow:none;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+.ctc-page .ctc-flowc--5 .ctc-fs:first-child .ctc-fs__i{padding-left:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-top-left-radius:6px}
+.ctc-page .ctc-flowc--5 .ctc-fs:last-child .ctc-fs__i{width:100%;margin-right:0}
+.ctc-page .ctc-flowc--5 .ctc-fs__i svg{width:32px;height:32px}
+.ctc-page .ctc-flowc--5 .ctc-fs__i b{position:static;min-width:0;padding:0;border:0;background:none;color:#fff;font:700 22px/1 var(--hf)}
+.ctc-page .ctc-flowc--5 .ctc-fs__b{flex:1;border-top:0;border-radius:0 0 4px 4px;padding:18px 16px 20px;text-align:center}
+.ctc-page .ctc-flowc--5 .ctc-fs__b p{margin-top:8px}
 .ctc-page .ctc-days{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ctc-page .ctc-cta__copy{max-width:calc(51cqw - max(44px,(100cqw - 1180px)/2) - 18px)}
 .ctc-page .ctc-trust{padding:24px max(44px,calc((100cqw - 1180px)/2))}

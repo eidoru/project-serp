@@ -1,6 +1,6 @@
 # Review notes: New Zealand · 21st Century Skills in the Workplace (page 85460)
 
-Not signed off yet. Preview `e5223d4c94075b2f` (autosave 85462, 2026-11-24 11:51), live page unchanged.
+Not signed off yet. Preview `d79e9615b64b806d` (autosave 85462, 2026-11-24 11:59), live page unchanged.
 
 ## Checks (2026-11-24, on the preview at 320 / 375 / 768 / 1440 / 1920 px)
 | Width | Page | Side scroll | Cut off | Uneven card rows | Section padding | Photos shown |
@@ -33,7 +33,7 @@ messages. Links: 21 answer 200; the 22nd is Forminator's admin-only edit link, h
 | 12 | Prerequisites (T4) | matches: divided white strip, mint note |
 | 13–14 | Assessment · Local | added, in the step-card and white-panel styles |
 | 15–16 | Customisation · Formats (T5) | matches: rows on a sand panel, tinted panels; chevrons dropped (they are not links) |
-| 17 | Learn (T3) | matches: step cards + arrows, 5 not 6 |
+| 17 | Learn (T3) | 5 not 6; ribbon of arrows (round 4) |
 | 18 | Agenda (T5) | matches: two timetables, teal bars, zebra rows |
 | 19 | Resources (T5) | matches: icon cards, mountain band; 5 + photo |
 | 20 | Pricing (T6) | matches: 4 coloured cards + discount bar. On purpose: SGD prices, tick-lists dropped (not in the checklist) |
@@ -43,7 +43,7 @@ messages. Links: 21 answer 200; the 22nd is Forminator's admin-only edit link, h
 | 24 | Courses (T7) | matches: photo + icon cards (round 1) |
 | 25 | Locations (T7) | matches: region cards + map; real borders and positions, 14 pins |
 | 26 | CTA (T8) | matches: teal panel, photo right, strip; the hero's 2 buttons (round 1) |
-| 27 | Process (T8) | matches: numbered cards + arrows |
+| 27 | Process (T8) | numbered ribbon (round 4) |
 | 28 | Enquire (T8) | on purpose: side panel in solid deep teal, centred (user's rule of 2026-11-19), not white; form 87047 |
 | — | Footer | on purpose: global KTI footer, © 2026–2027 |
 
@@ -85,6 +85,12 @@ Checked again at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no te
 | §25 locations | 902 → 692 | band 2, behind the list; tighter rows, smaller map |
 
 Each band now has its image's own shape (2048×302), so nothing is cropped at any width. Checked again at all five widths.
+
+## Round 4 (user, 2026-11-24)
+Small arrows between cramped cards → no separate arrows. **§13:** vertical stepper beside the photo (numbered icon circles on a
+line, one card per step). **§17:** ribbon of five interlocking colour arrows with number and icon, the text card under each; below
+900px both are the vertical stepper. **§27** shares the component, so it has the ribbon too. Photo = steps height (377 / 377),
+rows even, no clipped text at 320 / 375 / 768 / 1440 / 1920.
 
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
