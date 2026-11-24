@@ -1,11 +1,45 @@
-# New Zealand design system (new-zealand.knowlesti.com) · Lunch Talks
+# New Zealand design system (newzealand.knowlesti.com) · Lunch Talks
 
-*Stub: written at Stage 1 from this site's own mock-ups (fonts, motifs, one row per section). The current look only.*
+**New Zealand only.** Draft from this site's own 5 Lunch Talk mock-ups (2026-11-24). The current look only.
+
+## Site setup that shapes the layout
+- **Left side header**, Avada 7.17 → container queries (`.lt-page{container:lt / inline-size}`), no viewport `@media`.
+- Fonts: the theme loads no Google Fonts → **Hanken Grotesk** (400–800, headings and body: one family, as in the mock-ups)
+  + **Caveat** (handwritten accents).
+
+## Look
+| Element | New Zealand choice |
+|---|---|
+| Mood | Airy and coastal: near-white aqua sections, generous white cards, one or two deep navy bands |
+| Palette | navy-black headings `#0B1030` · body `#2B4156` · deep green `#0A5A51` (buttons) · green `#1D8963` · blue `#3894DE` · amber `#F4AE3E` · coral `#F56E5D` · purple `#9067DB` · dark band `#0A2839` · section aqua `#F0FAFC` |
+| Icon rotation | green → blue → amber → coral → purple: **solid colour circles with white line icons** |
+| Card tints | green `#E6F7F2` · blue `#EAF5FD` · amber `#FFF6E0` · coral `#FEEFEB` · purple `#F1EEFD` (deepened a little from the mock-ups so cards stand out, D3) |
+| Headings | heavy (800), tightly tracked sans, one colour · small letter-spaced UPPERCASE green label above · 1–2 line intro |
+| Signature motifs | (1) **thin flowing wave lines** (green/blue, 1–2 px SVG) at section edges and corners · (2) **silver fern** line icon beside the section label · (3) **handwritten Caveat tagline** at a slight angle, in a few sections only |
+| Photo shape | a large **curved, wave-cut edge** (hero, workplace, delivery, CTA); no straight-edged photos in those slots |
+| Buttons | solid deep green with "→" + white with a thin green outline; pill-ish 12 px radius |
+| Dark bands | Framework and closing CTA on navy `#0A2839` with faint wave lines (CSS/SVG; no scenery photo) |
+| Dropped | logo/menu bar (U1), section numbers "7." "8." "9." (D1), landscape photo backgrounds, the template's own footer |
+
+## Sections
+| Section | Layout from the mock-up |
+|---|---|
+| Hero | text left, wave-cut photo right to the edge; 3 tinted benefit pills; row of outlined fact chips; 2 buttons |
+| About | chips row; 3 white cards with check lists + a narrow 4th "New Zealand workplace context" card |
+| Framework | navy band, 10 white cards 5×2, number chip + icon circle |
+| Formats | 5 tinted flow cards joined by a curved line; 5 tinted duration cards |
+| Audience | 5 white cards, centred icon on top |
+| Workplace | wave-cut photo left, 2×3 white cards right |
+| Delivery | 3 tinted cards with a small line illustration; wave-cut photo top right; white strip of 3 facts |
+| Customise | 5 white cards, icon left-aligned on top; pale green band |
+| Locations | text left, map right with coloured pins; 5 white region cards |
+| Related | 3×2 cards with icon circle and round arrow button |
+| FAQ | 2 columns, tinted number circles |
+| CTA | navy band, wave-cut photo right, 2 buttons, 3 feature items |
+| Get in touch | white form card left; "here to help" + direct contact cards right |
 
 ## Build values (read by `build-page.py`)
-Fill from `python3 -I shared/tools/pick-colours.py templates/*.png --md`, then rebuild.
-
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"n": "#1F2933", "ink": "#3E4C59", "a": "#52606D", "b": "#7B8794"}` | the page wrapper's colour variables (placeholder greys) |
-| `ROT` | `["a", "b"]` | icon / card colour rotation |
+| `VARS` | `{"n": "#0B1030", "ink": "#2B4156", "mut": "#5B6B7C", "k": "#0A5A51", "k2": "#063C43", "g": "#1D8963", "b": "#3894DE", "a": "#F4AE3E", "c": "#F56E5D", "p": "#9067DB", "d": "#0A2839", "tint": "#F0FAFC"}` | the page wrapper's colour variables |
+| `ROT` | `["g", "b", "a", "c", "p"]` | icon / card colour rotation |

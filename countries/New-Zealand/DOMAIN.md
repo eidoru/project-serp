@@ -24,7 +24,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-24) |
 | Theme fonts loaded | none from Google Fonts on the home page; the Customised page 86852 loads its own (Plus Jakarta Sans, Inter, Caveat). Load the page's own Google Fonts (2026-11-24) |
 | Forms plugin | **Forminator 1.58.6** active; WPForms Lite 2.0.5.1 active too, not used by us (2026-11-24) |
-| reCAPTCHA | v2 Checkbox keys set by the user? |
+| reCAPTCHA | v2 Checkbox site key and secret are both filled in Forminator (2026-11-24; values not read) |
 | Other plugins | Yoast SEO 28.9 · WP Mail SMTP 4.10.4 · Wordfence 9.1.1 · Site Kit 1.192.0 · Joinchat 6.4.4 · Tawk.to 0.9.3 (2026-11-24) |
 | Contact email | contact@knowlesti.sg |
 | Form "From" | **Knowles Training Institute New Zealand · clyde@ssgc.group** (WP Mail SMTP, 2026-11-24) |
@@ -135,3 +135,51 @@ Management `/time-management-training-course-in-new-zealand/` · Team Building `
 ## Mock-ups on file
 `corporate-training/templates/template-1…8.png` (copied 2026-11-24 from the user's Downloads → *Individual Corporate
 Training Courses*), 24 numbered sections.
+
+---
+
+# Lunch Talks
+| Field | Value |
+|---|---|
+| Status | Not started (Stage 1 section map drafted, 2026-11-24) |
+| Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
+| Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
+| Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
+| Staging edit URL | https://newzealand.knowlesti.com/wp-admin/post.php?post=83730&action=edit |
+| Lunch Talk form ID | (reuse it on every talk of this domain) |
+| Final images | |
+| Brand accent colour | deep green `#0A5A51` (buttons) on navy `#0A2839` (Lunch Talk mock-ups); full palette in `lunch-talks/DESIGN.md` |
+
+## First-page decisions (ask once, in one message, before the section map is approved)
+| # | Decision | Options | Qatar's answer (for reference only) |
+|---|---|---|---|
+| 1 | Look | follow this domain's templates (default) · a reference URL/screenshot for any band | own templates |
+| 2 | "Hybrid" delivery | yes (SOP) / no (supervisor checklist) | yes |
+| 3 | Section order (U8) | … Related → FAQ → CTA → Get in touch / SOP: CTA → FAQ → form | FAQ → CTA → Get in touch |
+| 4 | Get in touch (U9) | label only / full heading + intro + 3 promises | label only |
+| 5 | §10 cards | Top 6 from the hub ("Top 6 Lunch Talks for New Zealand") / 6 topic-related talks | Top 6 from the hub |
+| 6 | Photos on phones | all hidden ≤767px / D11 low-end only / hero ≤1279px + big photos ≤1024px | all hidden ≤767px |
+| 7 | Section padding | 24px (SOP D2) / 64px | 24px |
+| 8 | Supervisor-checklist fixes (design-rules) | all / none / list | none (undone) |
+| 9 | Form "From" address | it@ssgc.group / clyde@ssgc.group (= the WP Mail SMTP sender) | clyde@ssgc.group |
+| 10 | Missing pages (customised training, privacy) | link to … / leave out the link | both exist |
+
+| # | This domain's answer | Date |
+|---|---|---|
+| 1–10 | | |
+
+## Mock-ups on file
+`lunch-talks/templates/template-1…5.png` (copied 2026-11-24 from the user's Downloads → *Lunch Talks / Individual Lunch
+Talks*). Topic shown: Active Listening (design only). The staging topic is the fear of networking.
+
+## Notes for Lunch Talks (2026-11-24, read-only checks)
+- **No Lunch Talk form yet.** Forminator holds 86974 "Customized Corporate Training in New Zealand" and 87035
+  "Corporate Training Course Enquiry in New Zealand", both published, neither ours.
+- **Related talks checked (publish, 200):** Active Listening 83746 · Assertiveness 83783 · Body Language Basics 83841 ·
+  Building Rapport 83851 · Building Resilience 83871 · Change Management 83886 · Communication Strategies 83902 · Conflict
+  Resolution 83907 · Creative Problem-Solving 83928 · Critical Thinking 83933 · Customer Service 83944 · Making A Great
+  First Impression 84010 · Social Intelligence 84070 · Teamwork And Team Building 84084 · Time Management 84095 ·
+  Empathy Skills 84120. Slugs `/<name>-lunch-talk-in-new-zealand/`.
+- **Site problems to report, not ours to fix:** on the hub, *Creative Problem-Solving* links to the Crisis Management
+  talk. *Overcoming the Fear of Networking* exists twice (84035, 84518) and competes with this page.
+- Old fees on the page: ~~$1299.97~~ USD 679.97.
