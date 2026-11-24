@@ -32,10 +32,12 @@ Written 2026-11-24 (Stage 1) from this course's mock-ups (`templates/template-1�
 
 | Section backgrounds | rotate white · pale `#f3f6f3` · sky `#eaf2f5` · dark; no two neighbours alike; cards are white on pale/sky and tinted (6% of their colour) on white |
 | Section padding | 64px (48px when the page is ≤767px wide), as the draft |
-| Mountain bands | from 1024px up only, behind the cards, never cropped (aspect 2048:302): 86995 in §2, §12 and §22 reviews (both mirrored; moved from §19, user 2026-11-24), 86997 in §5 (mirrored), §17 and §25; 86996 in §3; 87002 in §8; 87019 in §10 and §28; pale bands multiply and fade in at the top. Not used: 87003, 87009, 87015 (cut off in the file) |
+| Mountain bands | from 1024px up only, behind the cards, never cropped (aspect 2048:302): 86995 in §12 and §22 reviews (both mirrored; moved from §19, user 2026-11-24; **not in §2**, next to §3: user 2026-11-24), 86997 in §5 (mirrored, 60% strength), §17 and §25; 86996 in §3; 87002 in §8; 87019 in §10 and §28; pale bands multiply and fade in at the top. Not used: 87003, 87009, 87015 (cut off in the file) |
 | Fern | drawn in the builder (`fern()`), in the hero callout and the §8 foot |
 | Steps | §13 vertical stepper (icon circles on a line, number badges); §17 and §27 a ribbon of interlocking colour arrows from 900px, the stepper below. No small loose arrows (user, 2026-11-24) |
 | Enquiry | white form card + solid deep-teal panel of the same height: When you enquire, Helpful to include, white contact tiles, lake band |
+| Outcomes (§5) | the cards lead: 60px icons, 17px titles, normal section padding, the faint band only behind and just under the cards; no handwritten line (user, 2026-11-24) |
+| Pricing (§20) | no button on the price cards; "Request a quote" only in the team-discounts band (user, 2026-11-24) |
 | Regions (§25) | one white list, places as chips in the region's colour; pins take the same colour |
 | Hero and CTA | same two buttons, one row from 768 up; hero panel shows 87041's mountains; CTA strip full width |
 | Course cards (§24) | icon cards: a 60px coloured icon circle, name and line, no photo (user, 2026-11-24) |

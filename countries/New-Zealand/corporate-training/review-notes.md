@@ -113,6 +113,16 @@ in §27 and §17. Checked at all five widths.
 
 Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images.
 
+## Round 8 = Tweaks 1 (user, 2026-11-24)
+| # | Asked | Done |
+|---|---|---|
+| 1 | §2 and §3 both have a background image | §2's mountain band removed (plain white); §3 keeps its mountains, so no two image sections touch from the hero to §5 |
+| 2 | §5: remove "Stronger people Brighter New Zealand", shorter, the cards first | line removed; 604 → 518 at 1920, 661 → 576 at 1440; bigger icons and titles; band at 60% behind the cards |
+| 3 | §20: no Enquire now buttons on the cards | removed from all four (section 700 → 640 at 1920); "Request a quote" in the discounts band stays |
+
+Checked at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no broken images, no small text. Still next to each other: §7's drawn
+hills and §8's lake photo; §25's band and §26's CTA photo (left as they are: not asked).
+
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
    the six course taglines, the short notes beside headings.

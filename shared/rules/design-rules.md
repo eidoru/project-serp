@@ -43,6 +43,7 @@ These rules are behaviour and structure, and apply everywhere unless the user sa
 | U16 | Photos over/behind text: **no colour overlays or hazes**; keep text readable with a soft text-shadow instead, and keep the photo recognisable (light blur at most). | 2026-11-18 |
 | U17 | Hover lifts must be **smooth on every card, including link cards** (see D4a). | 2026-11-18 |
 | U18 | §8 customisation band → the domain's **Customized corporate training page**, new tab. | 2026-11-18 |
+| U19 | **No two consecutive sections with a background image.** Alternate, or leave plain sections between them. In a card section the cards lead: the image only shows faintly behind them, never as extra empty height. (New Zealand course page) | 2026-11-24 |
 
 ### Supervisor's "Page Tweaking Checklist" (10 Oct 2026): status
 Audited on Qatar (`countries/Qatar/lunch-talks/review-notes.md`). **User decisions:** Forminator, not WPForms · in-page
