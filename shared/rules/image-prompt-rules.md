@@ -51,12 +51,6 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
 - Alt text from this file is reused when the images are swapped in (Stage 6).
 - **Never keep a mock-up crop as a final photo** (user, 2026-11-24, New Zealand courses: 753×831 and 968×730 crops looked soft after Update).
   A final photo is at least twice as wide as its slot on a 1440 px screen; for a smaller one, write a prompt, even when the user calls it final: say its size first.
-- **Faults to write out of every prompt** (agent, 2026-11-24, New Zealand Lunch Talk; the user had the first set redone):
-  - Name each person (age, hair, clothes, where the face is in %). Only "a mix of people" gives look-alikes.
-  - Say who speaks and who looks at whom, or eye-lines miss and everybody laughs.
-  - At most one handshake per page. Two or three people in focus, at most five for a session photo.
-  - When the bottom of a slot is covered, let bodies **run off the bottom edge**. "Only table below X%" gives a smeared empty table.
-  - One generation per image: no canvas extension, stretching or pasted people (ChatGPT did this to hit the crop).
-  - Each image of a page gets its own place and view, so the hero and CTA don't look the same.
-  - Replacement photos get a new file name (`-2`), so WordPress and caches don't mix them up with the old upload.
-  - Measure again when the layout changed after the first prompts, and at 880 / 920 px too (the narrowest crop).
+- **No self-check steps** (user, 2026-11-24): never tell ChatGPT to inspect, recheck or redo its images. The user checks them.
+- Replacement photos get a new file name (`-2`), so WordPress and caches don't mix them up with the old upload (2026-11-24).
+- Measure the slots again when the layout changed after the first prompts, and at 880 / 920 px too (2026-11-24).

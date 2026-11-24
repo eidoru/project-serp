@@ -1,40 +1,20 @@
-# Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in New Zealand (second set)
+# Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in New Zealand
 
 **Where to run:** ChatGPT → Codex · project **"KTI - New Zealand"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. Generate the 4 images in order, one per block, each as a **.webp** file with the
-exact file name and pixel size given. These replace an earlier set: start fresh, don't edit or reuse the earlier images.
+exact file name and pixel size given.
 
 ---
 
-## How to make each image
-1. **One image, one generation.** Compose for the final ratio from the start. You may crop and resize the whole picture
-   evenly. Never extend the canvas, fill in borders, stretch, paste people in, or blur part of it afterwards.
-2. **Look at the result at full size before you save it**, and check each point:
-   - every hand has five natural fingers, and you can tell whose hand it is;
-   - eye-lines meet: each listener looks at the face of the person speaking, not past or above it;
-   - all faces, hair and ages are clearly different; nobody looks like a twin of somebody else;
-   - the room is possible: walls meet a ceiling, window frames run from floor to ceiling, furniture stands on the floor;
-   - people further back are smaller, on the same floor, and lit by the same window;
-   - every face and hand is inside the block's safe area.
-   If one point fails, generate that image again from scratch instead of repairing it.
-3. **Safe area** is given as % of the full image: across = from the left edge, down = from the top edge.
-
 ## Style (applies to every image)
-- Real editorial corporate photography, as if taken at a real event: full-frame camera, 50mm lens, eye level, f/2.8.
-  Natural skin with pores and lines, real fabric creases, ordinary people rather than models. Nothing glossy or HDR.
-- **Set in New Zealand**: bright, modern offices and venues in Auckland, Wellington and Christchurch. Pale timber, big
-  windows, native greenery (flax, ferns) and, only where a block says so, a view through the window.
-- People: a natural mix of New Zealand professionals of different ages (Pākehā, Māori, Pacific and Asian New
-  Zealanders), with no group singled out. Relaxed smart-business dress, few ties. Everyday workwear only: no
-  traditional or ceremonial dress, tattoos or carvings used as decoration.
-- **Medium shots.** The people are large in the frame, and their bodies **run off the bottom edge** of the picture.
-  Nothing stands in front of them: no foreground table, chair, plant or empty floor.
-- **Only the people named in the block.** Blurred background people appear only where a block asks for them.
-- **No handshakes and no touching hands** in any image. Hands are relaxed and simple.
-- Expressions vary: one person talks, the others listen with a small, warm smile. Not everybody laughs.
-- Light: soft daylight from one side, the same in all 4 images. Colour: fresh and airy, clean whites and pale aqua with
-  deep navy and deep green, plus one small amber or coral accent in clothing. Natural saturation.
-- **No text, letters, numbers, logos, watermarks, signs, badges, lanyards, screens or brand names** anywhere.
+- Photorealistic, candid corporate photography, **set in New Zealand**. Shot **over the shoulder** with an 85mm lens at
+  f/2: one person sharp in the middle, the people nearest the camera large, cropped by the frame and blurred.
+- Soft daylight from big windows, gentle shadows. Fresh, natural colours: deep green, navy, pale blue, warm skin tones.
+- New Zealand professionals in relaxed smart-business clothes: knitwear, open collars, dark blazers.
+- Real skin texture, natural hair, quiet and genuine expressions. Nobody looks at the camera.
+- IMG-01, IMG-03 and IMG-04 show the **same woman**: early thirties, long wavy dark-brown hair with a centre parting,
+  light olive skin, small gold hoop earrings, dark green ribbed-knit jumper.
+- The full rectangle is photo: no curves, frames or borders. No text, handwriting, logos, watermarks or brand names.
 - **Output: .webp**, at the exact pixel size of each block, under about 400 KB.
 
 ---
@@ -43,82 +23,67 @@ exact file name and pixel size given. These replace an earlier set: start fresh,
 - **File name:** fear-of-networking-lunch-talk-new-zealand-hero-2.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** Media ID 87051 (fear-of-networking-lunch-talk-new-zealand-hero.webp)
-- **Alt text:** Two New Zealand professionals in relaxed conversation at a networking lunch overlooking Auckland harbour
-- **Placement:** Hero, top right, running to the right edge of the page. A **wave-shaped cut** takes away the left side
-  and narrows the bottom, and a white strip of facts covers the **bottom quarter**. On small laptops the left and right
-  **20%** are cut off too. **Safe area for faces and hands: 36–78% across, 12–62% down.** Outside it, only clothing and
-  soft background.
-- **Prompt:** Medium shot, waist up, of two people talking at a business networking lunch in a bright Auckland waterfront venue.
-  On the left, her face at about 45% across: a woman in her late forties with a short silver-blonde bob, wearing a deep
-  green blazer over a plain cream top, is speaking, with one open hand at chest height. On the right, his face at about
-  67% across: a man in his early thirties with short straight black hair and a light beard, wearing a navy open-neck
-  shirt, listens to her with a small genuine smile, holding a plain white cup at chest height in one hand. They stand
-  close together, half turned to each other, eyes meeting at the same height. The tops of their heads are about 14% down
-  and their bodies run off the bottom edge. Behind them, one plain wall of floor-to-ceiling windows meets a white ceiling
-  at the top of the frame, with blue harbour and low green hills softly out of focus. Far behind on the right, two
-  blurred guests chat beside a pale timber counter with a light lunch. The left third is only soft window and water.
-- **Avoid:** a third person near the front, a foreground table or chairs, sky above a wall, window posts that stop in mid-air, people looking at the camera or past each other, look-alike faces, distorted hands, text, logos.
+- **Alt text:** A New Zealand professional listening warmly to two colleagues over coffee, with a harbour view behind
+- **Placement:** Hero, top right of the page. A wave shape cuts off the left edge and the lower corners, and a white strip
+  covers the bottom quarter. Keep the woman's face and hand, and the man's hands, inside 36–78% across and 12–62% down.
+- **Prompt:** Over-the-shoulder photo of three colleagues talking at a table by a large window. In the middle, sharp, the woman
+  in the dark green jumper leans forward with one elbow on the table and her chin resting on her loosely closed hand.
+  She listens to the man on the left with a soft, closed-mouth smile and attentive eyes. Her face is at about 57%
+  across and 36% down. At the left edge, close to the camera and blurred, a man seen from behind and in profile: short
+  curly dark hair, thin-framed glasses, navy blazer, both hands open in front of him as he explains something. At the
+  right edge, blurred, part of a second woman in profile with dark hair tied back and a dark blazer. On the table at the
+  bottom, two plain coffee cups, one black and one grey, and a closed laptop. Behind her: a leafy plant in a pale pot on
+  the left, a dark window frame, and through the glass a blue harbour with white houses on green hills, softly blurred.
+- **Avoid:** text, handwriting, logos, people looking at the camera, extra people, distorted hands.
 
 ### IMG-02: Workplace application
 - **File name:** fear-of-networking-lunch-talk-new-zealand-workplace-2.webp
 - **Dimensions:** 1500×1200 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces:** Media ID 87052 (fear-of-networking-lunch-talk-new-zealand-workplace.webp)
-- **Alt text:** Two New Zealand colleagues getting to know each other in a Wellington office breakout area
-- **Placement:** Workplace section, left column, in a plain card frame with small rounded corners; nothing overlaps it.
-  The crop changes a lot: on small laptops only the **middle 45%** of the width is left, on tablets the **top and bottom
-  15%** are cut off. **Safe area for both faces and all hands: 30–70% across, 17–80% down.**
-- **Prompt:** Medium shot, waist up, in the breakout area of a modern Wellington office. Two colleagues who have just met stand
-  side by side at a pale timber counter that runs along the wall behind them, close together and turned towards each
-  other, their shoulders almost touching the middle of the frame. On the left, her face at about 41% across: a woman in
-  her mid twenties with long dark-brown hair worn loose, wearing a plain navy knit, has just introduced herself and is
-  speaking, one relaxed hand at waist height. On the right, his face at about 59% across: a man in his fifties with
-  short grey hair and a trimmed grey beard, wearing a pale blue shirt with the sleeves rolled once under an open
-  charcoal blazer, leans in slightly and smiles, holding a coral-coloured mug in one hand. Their eyes meet. Faces are
-  between 20% and 45% down, and their bodies run off the bottom edge. Behind them, softly out of focus: a pale timber
-  wall, one large window with daylight, and a potted flax. Nobody else is in the picture.
-- **Avoid:** other people, a handshake, lanyards or badges, a busy or sharp background, a gap between the two people, people facing the camera, distorted hands, text, logos.
+- **Alt text:** A professional speaking openly with two colleagues in a Wellington office overlooking the harbour
+- **Placement:** Workplace section, left column, in a plain card with rounded corners. On small screens only the middle 45% of
+  the width shows, and on tablets the top and bottom 15% are cut off. Keep the man's face and hands inside 30–70% across
+  and 17–80% down.
+- **Prompt:** Over-the-shoulder photo of a small conversation at an office table in Wellington. In the middle, sharp, a man in
+  his late thirties with short wavy black hair, a trimmed beard and warm brown skin, wearing a navy crew-neck jumper
+  over a white collared shirt, is speaking. He looks at the woman opposite him with a sincere, engaged expression, both
+  hands open above the table in a natural gesture. His face is at about 46% across and 32% down, his hands at about 45–65%
+  across and 68% down. At the right edge, close to the camera and blurred, a woman seen from behind: long straight brown
+  hair, dark blazer. At the left edge, blurred, a slice of a man in profile with short dark hair and glasses. On the table, a
+  closed notebook and a black coffee cup. Behind him: tall green plants on the left, large windows with dark frames, and
+  a bright blue harbour with white houses below green and blue hills, softly blurred.
+- **Avoid:** text, handwriting, logos, people looking at the camera, extra people, distorted hands.
 
 ### IMG-03: Delivery (lunch talk in progress)
 - **File name:** fear-of-networking-lunch-talk-new-zealand-delivery-2.webp
 - **Dimensions:** 1536×1024 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** Media ID 87050 (fear-of-networking-lunch-talk-new-zealand-delivery.webp)
-- **Alt text:** A trainer leading a networking lunch talk with a small team in a New Zealand meeting room
-- **Placement:** Delivery section, top right, running to the right edge of the page. A **wave-shaped cut** takes away the
-  left side, and the **bottom quarter sits behind the cards below it**. Small laptops cut off the left and right **16%**;
-  wide screens and tablets cut off the top **10%**. **Safe area for every face: 30–80% across, 12–50% down; for hands:
-  36–80% across, down to 66%.**
-- **Prompt:** Medium-wide shot of a small corporate lunch talk in an Auckland office meeting room, camera at seated eye level.
-  A facilitator stands on the left of the group, her face at about 38% across and 20% down: a woman in her early forties
-  with shoulder-length curly black hair and glasses, wearing a navy blazer over a white top. She has paused to listen,
-  hands loosely open at waist height, and looks with a warm smile at one seated participant. Exactly four participants
-  sit in a close group to her right, between 48% and 80% across, at two sides of a small round timber table, all turned
-  towards the conversation. The nearest to her, a man in his late twenties with short reddish hair in a dark green shirt,
-  is answering with one open hand and looking at her. The other three watch him or her: a woman in her sixties with
-  short white hair in a pale grey cardigan, a broad-shouldered man in his forties with a shaved head in a light blue
-  shirt, and a young woman with straight black hair tied back in an amber top. Their heads are between 28% and 46% down,
-  at matching size for where they sit. The table is just a narrow edge at the bottom of the frame with two plates of
-  sandwiches and water glasses. Behind them: a plain pale timber wall, a white ceiling line and one window on the far
-  left with soft green trees.
-- **Avoid:** a screen or whiteboard, people sitting in one straight row, a large empty table, everybody laughing, people looking at the camera or at nothing, empty chairs, a church or landmark in the window, look-alike faces, distorted hands, text, logos.
+- **Alt text:** A trainer leading a lunch talk for a team in a New Zealand meeting room
+- **Placement:** Delivery section, top right of the page. A wave shape cuts off the left edge and lower corners, cards cover
+  the bottom quarter, and small screens cut off 16% on the left and right. Keep the trainer's face and hands inside
+  36–80% across and 12–66% down.
+- **Prompt:** Over-the-shoulder photo of a lunch talk in progress in a bright meeting room, seen from the audience's seats. In the
+  middle, sharp, the woman in the dark green jumper stands as the trainer, seen from the hips up. She wears a navy
+  lanyard with a plain blank badge. Turned slightly to the right, she speaks to the group with a warm, lively smile, both hands in
+  front of her in an explaining gesture. Her face is at about 54% across and 24% down. In front of her, close to the
+  camera and blurred, the backs of two listeners' heads: on the left a man with short grey hair, on the right a woman
+  with dark hair in a low ponytail and a navy blazer. A water glass stands on the table near the bottom. Behind her: a plain
+  light-grey wall, a leafy green plant on the left, and at the right edge a blurred slice of a pale blue, empty screen.
+- **Avoid:** text, handwriting, screen content, logos, people looking at the camera, an empty room, distorted hands.
 
 ### IMG-04: Closing call to action
 - **File name:** fear-of-networking-lunch-talk-new-zealand-cta-2.webp
 - **Dimensions:** 1536×1024 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** Media ID 87049 (fear-of-networking-lunch-talk-new-zealand-cta.webp)
-- **Alt text:** A professional walking confidently into a New Zealand office lounge and being welcomed by two colleagues
-- **Placement:** Closing band on deep navy, top right, running to the right edge of the page. The **top edge follows a
-  gentle wave**, a **wave-shaped cut** takes away the left side, and the bottom narrows to a point. Small laptops cut off
-  the left and right **16%**, wide screens and tablets cut off the top **10%** and bottom **15%**. **Safe area for faces
-  and hands: 30–82% across, 14–64% down.** Keep clear space above the heads and calm background on the left.
-- **Prompt:** Medium shot, waist up, in a bright Christchurch office lounge in the late morning. A woman has just walked in
-  confidently, and two colleagues turn to welcome her. On the left, her face at about 40% across: a woman in her mid
-  thirties with a straight chin-length black bob, wearing a plain amber jacket over a white top, smiles and is saying
-  hello, one hand raised a little in greeting at chest height. Facing her, his face at about 60% across: a tall man in
-  his late fifties with a full dark moustache and short dark greying hair, wearing a dark green open-neck shirt, smiles
-  at her, arms relaxed at his sides. Beside him, her face at about 75% across: a woman in her twenties with wavy
-  light-brown hair to the shoulders, wearing a navy blazer, looks at the new arrival with a friendly smile, holding a plain
-  white cup in both hands. All three stand close together with eyes at similar heights, about 20–40% down, and their
-  bodies run off the bottom edge. Behind them, softly out of focus: pale timber wall panels, a white ceiling, tall ferns and one
-  window with distant snowy ranges. The left quarter is open, calm room and daylight. The feeling: walking into any room
-  feels easy.
-- **Avoid:** a handshake, a foreground table, sofa or plant, a harbour or sea view (the hero has it), other people, people looking at the camera or past each other, heads touching the top edge, distorted hands, text, logos.
+- **Alt text:** A professional talking with a relaxed smile to two colleagues in a New Zealand office
+- **Placement:** Closing band on deep navy, top right of the page. A wave shape cuts off the left edge and the bottom, small
+  screens cut off 16% on the left and right, and wide screens cut off the top 10% and bottom 15%. Keep the woman's face
+  and hands inside 30–82% across and 14–64% down.
+- **Prompt:** Over-the-shoulder photo of three colleagues in conversation in a green, plant-filled office. In the middle, sharp, the
+  woman in the dark green jumper leans slightly forward and speaks with a bright, relaxed smile, looking at the man on
+  the left, both hands open in front of her, palms up. Her face is at about 57% across and 33% down, her hands at about
+  45–75% across and 58% down. At the left edge, close to the camera and blurred, a man seen from behind and in profile: short
+  dark wavy hair, glasses, light shirt collar and navy blazer. At the right edge, blurred, part of a woman in profile with
+  black hair and a small earring. Behind her: lush green plants and tall office windows with cool blue daylight, strongly
+  blurred, no view. Warm and confident, a natural moment in the middle of a conversation.
+- **Avoid:** text, handwriting, logos, people looking at the camera, extra people, distorted hands.

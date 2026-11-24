@@ -97,7 +97,8 @@ Checked 320 / 375 / 768 / 920 / 1024 / 1440 / 1920: no sideways scroll, even row
 ## Tweaks 1 (user, 2026-11-24)
 | # | Request | Done | Status |
 |---|---|---|---|
-| 1 | Regenerate `image-prompts.md`: the ChatGPT photos have issues | All 4 prompts rewritten; slots measured again on the live page at 820 / 880 / 920 / 1024 / 1440 / 1920 (the hero changed after the first set) | prompts ready; waiting for 4 new images |
+| 1 | Regenerate `image-prompts.md`: the ChatGPT photos have issues | All 4 prompts rewritten; slots measured again on the live page at 820 / 880 / 920 / 1024 / 1440 / 1920 (the hero changed after the first set) | replaced by item 2 (user: the new images were unsatisfactory) |
+| 2 | Wipe `image-prompts.md`, go back to the mock-ups and prompt the photos the live page uses (4 slots); no self-check steps, the user checks | Written from scratch from the mock-up photos: hero ← template-1, workplace ← template-2, delivery ← template-3, CTA ← template-4 (over-the-shoulder conversations; the same woman in hero, delivery and CTA, as in the mock-ups). Only the sizes, safe areas and `-2` names carried over | prompts ready; waiting for 4 new images |
 
 Faults the agent saw in the first set (the user did not list any):
 - **Hero:** two look-alike women, eye-lines that miss each other, window posts that stop in mid-air and open sky above a wall, a smeared empty table over the bottom quarter.
@@ -105,4 +106,4 @@ Faults the agent saw in the first set (the user did not list any):
 - **Delivery:** trainer looks at nobody, six people squeezed on one side, two shake hands while he talks, everybody laughs, empty table over the bottom third, blue-suit man's face outside the safe area.
 - **CTA:** man in green looks past the man he greets; foreground table and plant; nearly the same scene as the hero. Handshakes in 3 of the 4 photos.
 
-When the new images are in (a fresh session, Stage 6): swap `PHOTOS` + focal points in `build-page.py`, set the Media Library alt text, and move the featured image and the Facebook / X image off 87051. New file names end in `-2` so the old uploads stay untouched until the user decides. Delivery no longer shows a screen with remote colleagues (a source of faults); the alt text changes with it.
+When the new images are in (a fresh session, Stage 6): swap `PHOTOS` + focal points in `build-page.py`, set the Media Library alt text, and move the featured image and the Facebook / X image off 87051. New file names end in `-2` so the old uploads stay untouched until the user decides. All 4 alt texts changed with the new scenes. `images/` is empty (the user cleared it); the first set is still in the Media Library (87049–87052) and in git.

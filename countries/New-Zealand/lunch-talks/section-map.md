@@ -23,10 +23,10 @@ an old WPForms form. *Fixed* = same on every site; *country* = written for this 
 
 | Slot | Section | Photo ratio (measured 2026-11-24, Stage 5: `image-prompts.md`) | Scene (staging topic, New Zealand) |
 |---|---|---|---|
-| IMG-01 | 1 Hero | 4:3 (slot 0.87–1.78), wave-cut left and bottom | a professional mid-conversation at a bright networking lunch, harbour and hills through the window |
-| IMG-02 | 6 Workplace | 5:4 (slot 0.82–1.78), plain card frame, 16px corners (round 2) | two people introducing themselves at an industry event, others in soft focus |
-| IMG-03 | 7 Delivery | 3:2 (slot 1.15–1.80), wave-cut, bottom quarter behind the cards | a facilitator with a seated team in a meeting room (never empty) |
-| IMG-04 | 12 CTA | 3:2 (slot 1.26–1.94), wave-cut left edge, top follows the band's wave | colleagues greeting each other, relaxed, coffee in hand |
+| IMG-01 | 1 Hero | 4:3 (slot 0.87–1.78), wave-cut left and bottom | as template-1: a woman listening to two colleagues over coffee, harbour behind (user, 2026-11-24) |
+| IMG-02 | 6 Workplace | 5:4 (slot 0.82–1.78), plain card frame, 16px corners (round 2) | as template-2: a man speaking with two colleagues at an office table, harbour behind (user, 2026-11-24) |
+| IMG-03 | 7 Delivery | 3:2 (slot 1.15–1.80), wave-cut, bottom quarter behind the cards | as template-3: a trainer speaking, seen from the listeners' seats (user, 2026-11-24) |
+| IMG-04 | 12 CTA | 3:2 (slot 1.26–1.94), wave-cut left edge, top follows the band's wave | as template-4: a woman speaking with two colleagues, plants behind (user, 2026-11-24) |
 
 Stand-ins (`../DOMAIN.md`): IMG-01 86868 · IMG-02 86903 · IMG-03 86893 · IMG-04 86872.
 
