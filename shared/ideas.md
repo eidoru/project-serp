@@ -44,3 +44,6 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-24 (NZ courses, Stage 0) · **`kti.formImport` uses the wrong nonce** (the Import button's, which only opens the popup;
   "you are not allowed to do that action"). Make it open the popup, fill it and press its Import button. · open
 - 2026-11-24 (NZ courses, Stage 0) · Two sessions on one country edit the same `DOMAIN.md`: commit only your own part. · open
+- 2026-11-24 (NZ courses, Stage 1) · **Copying slices out of the browser without retyping** (Claude Code): print the slices with their
+  sha256[:8] in one `javascript_tool` call, then read them back from this session's own log
+  (`~/.claude/projects/<project>/<session id>.jsonl`) with a script, check every sha and feed `unpack.py`. 8 slices, no errors. · open
