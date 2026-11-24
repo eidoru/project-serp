@@ -49,5 +49,7 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
     session. The user may also start one themselves with the job command (never nested).
   - **Brief for a build session** (2026-11-24): don't list the full mock-ups as inputs. It works from `section-map.md`,
     `DESIGN.md` and the slices in `templates/sections/`, and opens a full mock-up only when a slice isn't enough.
+- **Git** (user, 2026-11-24): a local repository only, with no remote. Commit, never push. A "push" request means
+  commit locally.
 - **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
   auto-memory, so other agents and accounts get it too.
