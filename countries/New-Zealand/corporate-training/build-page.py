@@ -631,8 +631,9 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-mods,.ctc-page .ctc-courses,.ctc-page .ctc-revs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctc-page .ctc-mods>:last-child{grid-column:2}
 .ctc-page .ctc-mods:has(>:nth-child(10):last-child)>:last-child{grid-column:2}
-.ctc-page .ctc-trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ctc-page .ctc-trust>div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.4)}
+.ctc-page .ctc-trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ctc-page .ctc-trust>div{gap:12px}
+.ctc-page .ctc-trust>div+div{padding-left:16px;border-left:1px solid rgba(255,255,255,.4)}
 .ctc-page .ctc-aud{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ctc-page .ctc-aud .ctc-img{grid-column:1/-1;aspect-ratio:5/2}
 .ctc-page .ctc-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -641,10 +642,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-revs{row-gap:0}
 }
 @container ctc (min-width:900px){
-.ctc-page .ctc-facts{grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:0}
-.ctc-page .ctc-fact,.ctc-page .ctc-fact:nth-child(3){border-bottom:0;border-right:1px solid #e3e9e8;padding:12px 18px 12px 0}
-.ctc-page .ctc-fact+.ctc-fact{padding-left:18px}
-.ctc-page .ctc-fact:last-child{border-right:0;padding-right:0}
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
 .ctc-page .ctc-hero__copy{padding:60px 22px 60px max(44px,calc((100cqw - 1180px)/2))}
 .ctc-page .ctc-hero .ctc-btns,.ctc-page .ctc-cta .ctc-btns{flex-wrap:nowrap}
@@ -673,6 +670,18 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-fgcol{padding:0 26px;border-left:1px solid #e3e9e8}
 .ctc-page .ctc-fgcol:first-child{padding-left:0;border-left:0}
 .ctc-page .ctc-fgcol:last-child{padding-right:0}
+}
+@container ctc (min-width:1000px){
+.ctc-page .ctc-facts{grid-template-columns:.78fr 1fr 1fr 1.24fr;column-gap:0}
+.ctc-page .ctc-fact,.ctc-page .ctc-fact:nth-child(3){gap:10px;margin:8px 0;padding:6px 0 6px 16px;border-bottom:0;border-left:1px solid #dfe7e6}
+.ctc-page .ctc-fact:first-child{padding-left:0;border-left:0}
+.ctc-page .ctc-fact>svg{width:32px;height:32px}
+}
+@container ctc (min-width:1240px){
+.ctc-page .ctc-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctc-page .ctc-fact,.ctc-page .ctc-fact:nth-child(3){gap:14px;padding-left:24px}
+.ctc-page .ctc-fact:first-child{padding-left:0}
+.ctc-page .ctc-fact>svg{width:36px;height:36px}
 }
 @container ctc (min-width:1060px){
 .ctc-page .ctc-aud{grid-template-columns:28fr 34fr 38fr}
@@ -766,8 +775,7 @@ mind = (f'<div class="ctc-mapw"><div class="ctc-mm">{I("lines")}<div class="ctc-
         '<div class="ctc-nodes">' + "".join(f'<div class="ctc-node ctc-hover" style="--c:{k};--x:{x};--y:{y};--w:{w}"><i>{I(i)}</i>{t}</div>' for i, t, k, x, y, w in nodes) + "</div></div></div>")
 gf = [("target", g["facts"]["focus"]), ("users", g["facts"]["designed_for"]), ("chart", g["facts"]["outcomes"])]
 sec("glance", "ctc-white ctc-mt", f'''<div class="ctc-split"><div>{head(F["glance"]["label"], E(g["heading"]), E(g["intro"]))}<p class="ctc-answer">{E(g["answer"])}</p><p class="ctc-note ctc-note--go">Relevant skills. Real workplace impact.</p></div>{mind}</div>
-<div class="ctc-grid2 ctc-g3 ctc-gfacts">{"".join(card(i, n, E(t), k) for k, ((i, t), n) in enumerate(zip(gf, F["glance"]["fact_names"])))}</div>''',
-    hand(["A more capable", "New Zealand"], "left:62%;bottom:22px"))
+<div class="ctc-grid2 ctc-g3 ctc-gfacts">{"".join(card(i, n, E(t), k) for k, ((i, t), n) in enumerate(zip(gf, F["glance"]["fact_names"])))}</div>''')
 
 # ---------------------------------------------------------------- 3 why
 w = c["why"]
@@ -788,7 +796,7 @@ o = c["outcomes"]
 IC = {"search": "search", "chat": "chat", "users": "users", "arrows": "compass", "laptop": "laptop", "bulb": "bulb"}
 sec("outcomes", "ctc-pale ctc-mt ctc-mt--flip", f'''{head("Learning outcomes", E(o["heading"]), E(o["intro"]), "Practical skills. Real workplace impact.")}
 <div class="ctc-grid2 ctc-g3">{"".join(card(IC[x["icon"]], E(x["title"]), E(x["line"]), i) for i, x in enumerate(o["items"]))}</div>''',
-    hand(["Stronger people", "Brighter New Zealand"], "right:4%;bottom:34px;color:var(--n)"))
+    hand(["Stronger people", "Brighter New Zealand"], "right:4%;bottom:74px;color:var(--n)"))
 
 # ---------------------------------------------------------------- 6 apply
 a = c["apply"]
@@ -947,12 +955,12 @@ svg = (f'<svg viewBox="0 0 530 640" role="img" aria-label="Map of {COUNTRY} show
        f'<path d="{path(MAP["country"])}" fill="#b5d0de"/>' + "".join(pins) + "</svg>")
 sec("locations", "ctc-pale ctc-mt", f'''<div class="ctc-split ctc-loc"><div>{head("Nationwide delivery", LOCATIONS["heading"], LOCATIONS["intro"], "Onsite, at a venue or live online")}
 <ul class="ctc-regs">{"".join(f'<li class="c-{k}">{ic(n)}<div><h3>{ttl}</h3><p>{"".join(f"<span>{x}</span>" for x in l)}</p></div></li>' for n, k, ttl, l in REGIONS)}</ul></div>
-<div class="ctc-map">{svg}</div></div>''', hand(["A more capable", "New Zealand"], "left:58%;bottom:40px"))
+<div class="ctc-map">{svg}</div></div>''', hand(["A more capable", "New Zealand"], "right:max(4%,calc((100cqw - 1180px)/2 - 20px));top:56px"))
 
 # ---------------------------------------------------------------- 26 cta
 ct = c["cta"]
 tr = [("people", "Develop your people", E(ct["point_course"])), ("chart", F["cta"]["points_fixed"]["2"], F["cta"]["point2_line"]),
-      ("flag", "A stronger New Zealand", "Capable people help organisations and communities across the country move forward.")]
+      ("flag", "A stronger New Zealand", "Capable people help organisations nationwide move forward.")]
 H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{photo("IMG-11", "ctc-cta__bg", pos="50% 0")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"])}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
 <div class="ctc-btns">{BTNS}</div></div></div></div>
 <div class="ctc-trust">{"".join(f"<div>{I('users' if i == 'people' else i)}<div><b>{t}</b><span>{l}</span></div></div>" for i, t, l in tr)}</div></section>''')

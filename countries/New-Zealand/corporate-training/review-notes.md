@@ -1,6 +1,6 @@
 # Review notes: New Zealand · 21st Century Skills in the Workplace (page 85460)
 
-Not signed off yet. Preview `d0833a190e05683a` (autosave 85462, 2026-11-24 11:20), live page unchanged.
+Not signed off yet. Preview `ab6a057a5137337b` (autosave 85462, 2026-11-24 11:42), live page unchanged.
 
 ## Checks (2026-11-24, on the preview at 320 / 375 / 768 / 1440 / 1920 px)
 | Width | Page | Side scroll | Cut off | Uneven card rows | Section padding | Photos shown |
@@ -63,6 +63,17 @@ messages. Links: 21 answer 200; the 22nd is Forminator's admin-only edit link, h
 | 11 | © | 2026–2027, now the rule in `shared/rules/footer.md` |
 
 Checked again at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no text over a photo (new check), button pairs in one row from 768.
+
+## Round 2 (user, 2026-11-24)
+| # | Asked | Done |
+|---|---|---|
+| 1 | hero facts not aligned | dividers on the column edges, icons the same distance after each; 4 equal columns (295px) at 1920, fitted columns at 1440, 2×2 on tablets |
+| 2 | glance: remove "A more capable New Zealand" | removed |
+| 3 | outcomes: label a bit higher | 40px higher |
+| 4 | locations: label to the upper right, near the map | done, clear of the map and its names (checked) |
+| 5 | CTA strip: shorten "A stronger New Zealand" | "Capable people help organisations nationwide move forward."; gaps tightened so all three are 2 lines at 1440 and 1920 |
+
+Checked again at 320 / 375 / 768 / 1440 / 1920: no side scroll, even rows, no text over a photo, no label over a card or map name.
 
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
