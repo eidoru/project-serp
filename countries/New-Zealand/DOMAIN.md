@@ -150,7 +150,7 @@ Training Courses*), 24 numbered sections.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | Stage 6: final photos in, preview on 83730 (sha b305676bf5623f6a, 2026-11-24), live page unchanged; SEO and page options wait for the user's OK |
+| Status | Stage 6: final photos in, preview on 83730 (sha b305676bf5623f6a, 2026-11-24), live page unchanged; SEO (title = full H1, user) and page options set in the open editor tab, not saved; the user clicks Update there |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in New Zealand (the live H1 and closing paragraphs say **Israel**; corrected in our page) |
 | Staging page URL | https://newzealand.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-new-zealand/ |
 | Staging post ID | **83730** (a *page*; publish, template default, no featured image, last modified 2024-05-14; autosave 84540 is from the same day, 2024; REST 2026-11-24) |
