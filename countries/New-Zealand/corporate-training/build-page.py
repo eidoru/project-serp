@@ -85,7 +85,7 @@ TOP6_LOOK = {"Leadership": ("manager", "Inspire people and drive change."), "Cor
 # photos: slot → (path under uploads, Media ID, width, height, alt). alt "" = a stand-in until Stage 6 (section map → Images)
 PHOTOS = {"IMG-01": ("2026/11/knowles-21st-century-skills-training-new-zealand-hero.webp", 87041, 2560, 1270, "Facilitator presenting to a small team in an Auckland office overlooking the Sky Tower and harbour"),
           "IMG-02": ("2026/11/course-new-zealand-apply.webp", 87053, 1600, 1200, "A team leader in Wellington guiding a discussion with three colleagues at a meeting table"),
-          "IMG-03": ("2026/11/knowles-21st-century-skills-learning-by-doing-stand-in.webp", 87004, 753, 831, "Trainer talking with a small team beside a whiteboard reading Real people, Real skills, Real impact"),
+          "IMG-03": ("2026/11/course-new-zealand-scenarios.webp", 87070, 1400, 1400, "Colleagues in a Hamilton office working through a business problem together"),
           "IMG-04": ("2026/11/course-new-zealand-choose.webp", 87062, 2400, 600, "Aoraki / Mount Cook above the still water of Lake Pukaki at dusk"),
           "IMG-05": ("2026/11/course-new-zealand-audience.webp", 87055, 1600, 1200, "A team leader in an Auckland office talking with colleagues at different career stages"),
           "IMG-06": ("2026/11/course-new-zealand-assess.webp", 87054, 1400, 1400, "A facilitator in Christchurch reviewing progress with two members of a small team"),
@@ -93,7 +93,7 @@ PHOTOS = {"IMG-01": ("2026/11/knowles-21st-century-skills-training-new-zealand-h
           "IMG-08": ("2026/11/course-new-zealand-formats.webp", 87064, 1400, 1400, "A facilitator delivering an in-house training session to a team at a client's office in Auckland"),
           "IMG-09": ("2026/11/course-new-zealand-resources.webp", 87066, 1500, 1200, "A participant using a course workbook to plan how to apply new skills at work"),
           "IMG-10": ("2026/11/course-new-zealand-evidence.webp", 87063, 1500, 1200, "The red Wellington Cable Car above the city and harbour"),
-          "IMG-11": ("2026/11/knowles-21st-century-skills-get-started-stand-in.webp", 87036, 968, 730, "Trainer talking with colleagues at a meeting table in an office overlooking Auckland")}
+          "IMG-11": ("2026/11/course-new-zealand-cta.webp", 87069, 1920, 1280, "A facilitator talking with two colleagues in an office overlooking the Auckland skyline")}
 
 # ---------------------------------------------------------------- helpers
 E = ks.esc
@@ -511,7 +511,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-cta{position:relative;overflow:hidden;background:#0d3b4d linear-gradient(135deg,#0f3e50,#0b3b4d 60%,#113a4a);color:#fff}
 .ctc-page .ctc-cta__main{position:relative;overflow:hidden}
 .ctc-page .ctc-cta__bg{position:absolute!important;right:0;top:0;bottom:0;width:49%;border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
-.ctc-page .ctc-cta__bg img{width:142%!important;height:142%!important;margin-left:-24%}
+.ctc-page [data-img="IMG-03"] img{transform:scale(1.4);transform-origin:50% 30%}
 .ctc-page .ctc-cta .ctc-wrap{padding-top:64px;padding-bottom:36px}
 .ctc-page .ctc-cta .ctc-head{flex:none}
 .ctc-page .ctc-cta .ctc-h2{color:#fff!important;font-size:clamp(28px,3.5cqw,46px)!important}
@@ -832,7 +832,7 @@ sec("curriculum", "ctc-dark", f'''{head("Course curriculum", E(cu["heading"]), E
 # ---------------------------------------------------------------- 9 scenarios
 sc = c["scenarios"]
 sec("scenarios", "ctc-pale", f'''{head("Real workplace scenarios", E(sc["heading"]), E(sc["intro"]), "Real people. Real situations.")}
-<div class="ctc-split ctc-split--r">{photo("IMG-03", pos="50% 30%")}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-hover ctc-scen {rot(i)}"><span class="ctc-scen__city">{I("pin")}{E(x["city"])}</span><h3>{E(x["title"])}</h3><p>{E(x["line"])}</p><p class="ctc-scen__s">{I("tick")}{E(x["skill"])}</p></div>' for i, x in enumerate(sc["cards"]))}</div></div>''')
+<div class="ctc-split ctc-split--r">{photo("IMG-03", pos="50% 25%")}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-hover ctc-scen {rot(i)}"><span class="ctc-scen__city">{I("pin")}{E(x["city"])}</span><h3>{E(x["title"])}</h3><p>{E(x["line"])}</p><p class="ctc-scen__s">{I("tick")}{E(x["skill"])}</p></div>' for i, x in enumerate(sc["cards"]))}</div></div>''')
 
 # ---------------------------------------------------------------- 10 choose
 cho = F["choose"]
@@ -972,7 +972,7 @@ sec("locations", "ctc-pale ctc-mt", f'''<div class="ctc-split ctc-loc"><div>{hea
 ct = c["cta"]
 tr = [("people", "Develop your people", E(ct["point_course"])), ("chart", F["cta"]["points_fixed"]["2"], F["cta"]["point2_line"]),
       ("flag", "A stronger New Zealand", "Capable people help organisations nationwide move forward.")]
-H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{photo("IMG-11", "ctc-cta__bg", pos="50% 0")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"])}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
+H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{photo("IMG-11", "ctc-cta__bg", pos="60% 20%")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"])}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
 <div class="ctc-btns">{BTNS}</div></div></div></div>
 <div class="ctc-trust">{"".join(f"<div>{I('users' if i == 'people' else i)}<div><b>{t}</b><span>{l}</span></div></div>" for i, t, l in tr)}</div></section>''')
 
