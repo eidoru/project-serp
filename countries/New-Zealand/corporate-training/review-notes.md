@@ -1,6 +1,6 @@
 # Review notes: New Zealand · 21st Century Skills in the Workplace (page 85460)
 
-Not signed off yet. Preview `d79e9615b64b806d` (autosave 85462, 2026-11-24 11:59), live page unchanged.
+Not signed off yet. Preview `079d6f4cf964cfd9` (autosave 85462, 2026-11-24 12:06), live page unchanged.
 
 ## Checks (2026-11-24, on the preview at 320 / 375 / 768 / 1440 / 1920 px)
 | Width | Page | Side scroll | Cut off | Uneven card rows | Section padding | Photos shown |
@@ -91,6 +91,10 @@ Small arrows between cramped cards → no separate arrows. **§13:** vertical st
 line, one card per step). **§17:** ribbon of five interlocking colour arrows with number and icon, the text card under each; below
 900px both are the vertical stepper. **§27** shares the component, so it has the ribbon too. Photo = steps height (377 / 377),
 rows even, no clipped text at 320 / 375 / 768 / 1440 / 1920.
+
+## Round 5 (user, 2026-11-24)
+The ribbon's last arrow was narrower than its card at the bottom: it now ends flat, the card's full width (0px difference at 1440 and 1920),
+in §27 and §17. Checked at all five widths.
 
 ## For the user to decide or know
 1. Words written for this page (no fixed text): §14's four lines, §21's intro, the CTA's third point ("A stronger New Zealand"),
