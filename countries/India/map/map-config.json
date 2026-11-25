@@ -103,5 +103,5 @@
       30.7333
     ]
   },
-  "note": "2026-11-25: ADM0 geoBoundaries gbOpen (Wikimedia Commons, CC0); ADM1 gbOpen full file (DataMeet / Election Commission of India, 2011, CC BY 2.5 IN; 46 MB, sha256 47aa0acb6f69868d… = the publisher's; a first download came back empty). Both show the border as India's own maps do, including Jammu & Kashmir and Ladakh. 17 Nominatim hits checked. Gurugram, Noida, Bhopal, Raipur, Bhubaneswar, Guwahati and Chandigarh: Wikipedia coordinates (2026-11-25; Nominatim refused with HTTP 629; check cities Jaipur, Lucknow, Kochi agree within 5 km), added to india-map.json without a rebuild (geometry unchanged)."
+  "note": "2026-11-25: ADM0 geoBoundaries gbOpen (Wikimedia Commons, CC0); ADM1 gbOpen full file (DataMeet / Election Commission of India, 2011, CC BY 2.5 IN; 46 MB, sha256 47aa0acb6f69868d… = the publisher's; a first download came back empty). Both files reach 37° N and include Jammu & Kashmir and Ladakh; NOT checked against the Survey of India map: the border question is open with the user. 17 Nominatim hits checked. Gurugram, Noida, Bhopal, Raipur, Bhubaneswar, Guwahati and Chandigarh: Wikipedia coordinates (2026-11-25; Nominatim refused with HTTP 629; check cities Jaipur, Lucknow, Kochi agree within 5 km), added to india-map.json without a rebuild (geometry unchanged)."
 }
