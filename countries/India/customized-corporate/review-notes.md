@@ -89,3 +89,5 @@ map, but the user looks at the borders and says it is fine **before publishing**
 - At 1280 the page column is 935 px, so a common laptop gets the stacked 16:9 hero and fit photos: measure 1280 too.
 - In a hidden pane `decoding="async"` photos are loaded but not painted (the hero looked blank in screenshots; `img.decode()` timed
   out). `img.decoding='sync'` for the screenshot, or show the pane. `kti.layout` does not see it.
+- The SEO approval ("save to the draft") came after the user had published and Tweaks 1 had saved a preview: re-read status, saved sha and
+  autosave before acting on an answer. The publish also went out before the SEO values and the map look: ask for both before the publish hand-over.

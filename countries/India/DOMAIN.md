@@ -125,7 +125,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
 | Customized form ID | **82395** "Customized Training Enquiry (India)" (slug `customized-training-enquiry-india`) = Pakistan 84407 localised, imported 2026-11-25 with the user's OK ("Change all recipients…" unticked): phone `in`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (India)", from Knowles Training Institute India · clyde@ssgc.group, button "Send My Enquiry", reCAPTCHA v2. Re-exported: identical to the JSON imported (0 differences). Email heading US "Customized", colours from the mock-ups |
 | Final images | hero **82405** · fit **82406** · CTA background **82404** (`2026/11/customized-corporate-training-india-….webp`, 2026-11-25, served files = `images/`) |
-| Featured image · Yoast | |
+| Featured image · Yoast | **Values approved (user, 2026-11-25), not set yet:** featured, Facebook and X image = hero 82405 · SEO title and breadcrumb = "Customized Corporate Training in India" · keyphrase "customized corporate training in India" · meta "Customized corporate training in India, built around your team's goals, challenges and real work situations, delivered onsite or online." (136) · Media Library alt text set on 82404 / 82405 / 82406. Set in the editor tab the user clicks Update in, no preview save |
 
 ## First-page decisions (ask once, in one message, before the section map is approved)
 | # | Decision | Options (default first) | Pakistan's answer (reference only) |
