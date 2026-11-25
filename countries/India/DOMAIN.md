@@ -14,23 +14,23 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site URL | https://india.knowlesti.com/ |
 | wp-admin | https://india.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://india.knowlesti.com/wp-admin/post-new.php?post_type=page |
-| Login | **Hidden login**: `/wp-admin/` is 404 signed out; the user signs in (2026-11-25) |
-| Page builder (`shared/domains.md`) | **Avada** (old domain; signed-out pages show theme Avada, 2026-11-25; confirm the versions in wp-admin) |
-| Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
-| Code Block encoding | e.g. On (base64) |
-| WordPress | |
-| Full-width template name | e.g. *100% Width* |
+| Login | **WPS Hide Login 1.9.20** active: `/wp-admin/` is 404 signed out; the user signs in (2026-11-25) |
+| Page builder (`shared/domains.md`) | **Avada** (old domain): theme Avada 7.17, no Elementor among the plugins (2026-11-25) |
+| Theme · editor | **Avada 7.17 + Avada Builder 3.17** (Avada Core 5.17) (2026-11-25); editor mode not checked (no editor opened) |
+| Code Block encoding | not checked yet (no Code Block on 81923; check at the first paste) |
+| WordPress | 7.1.5 (2026-11-25) |
+| Full-width template name | `100-width.php` (REST, used by the lunch talks hub 79578, 2026-11-25); the name shown in the editor not checked |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
 | Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-25; the Customized session measured 330 px wide, `#main` 1095 px, at 1440) |
 | Theme fonts loaded | **Raleway** 400/700 (body and H1 on 81923, loaded in the page, 2026-11-25; not from a Google Fonts link, so probably self-hosted: not checked); the Customized session also saw PT Sans 700. The one Google Fonts link on the page is Google Sans, from a widget |
-| Forms plugin | Forminator (confirm installed; the user installs it if not) |
-| reCAPTCHA | v2 Checkbox keys set by the user? |
-| Other plugins | |
+| Forms plugin | ⚠ **Forminator is NOT installed** (not in the plugin list; `admin.php?page=forminator-cform` answers 403, 2026-11-25): the user installs it before N6. WPForms Lite 2.0.5.1 is active, not used by us |
+| reCAPTCHA | not readable until Forminator is installed; the user adds the v2 Checkbox keys |
+| Other plugins | Yoast SEO 28.9 · WP Mail SMTP 4.10.4 · Wordfence 9.1.1 · Site Kit 1.192.0 · Joinchat 6.4.4 · Tawk.to 0.9.3 · Redirection 5.10.1 · SMNTCS Google Webmaster Tools 3.8 (2026-11-25) |
 | Contact email | contact@knowlesti.sg |
-| Form "From" | Knowles Training Institute India · it@ssgc.group or clyde@ssgc.group (= the WP Mail SMTP sender) |
+| Form "From" | **Knowles Training Institute India · clyde@ssgc.group** (WP Mail SMTP, 2026-11-25) |
 | Phone default | India `in` +91 |
 | Server stable? | Yes: about 45 signed-out page and REST requests answered normally, no 500s (2026-11-25) |
-| Access confirmed on | <date> — by <agent> in its browser |
+| Access confirmed on | 2026-11-25 — Claude (Opus 5.5), the Claude app's built-in browser, signed in by the user (account 5, administrator) |
 
 ## URLs
 | Page | URL (post ID, status) |
@@ -76,7 +76,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | Status | (not started / preview only / live, checked <date>) |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in India |
 | Course staging page URL | (candidate 2026-11-25, the user confirms: https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ ; the usual slug is 404) |
-| Course staging post ID | (candidate 2026-11-25: **81923**, the only REST hit with this title; publish, template default, no featured image, modified 2024-06-07; the user confirms) |
+| Course staging post ID | (candidate 2026-11-25: **81923**, the only REST hit with this title; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave and no draft of this page; the user confirms) |
 | Course staging edit URL | (after the ID is confirmed: https://india.knowlesti.com/wp-admin/post.php?post=81923&action=edit) |
 | Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
 | Currency | (⚠ conflict, 2026-11-25: page 81923 shows **SGD**; five other course pages checked show **USD**; the user decides) |
