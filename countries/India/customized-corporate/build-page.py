@@ -37,7 +37,13 @@ PHOTOS = {"IMG-01": ("2026/11/customized-corporate-training-india-hero.webp", 82
 
 # backdrop images (user, 2026-11-25): slot → final (path under uploads, Media ID, width, height); None = an empty slot with a faint
 # wash until ChatGPT's image (no drawn scenery, design rule U22). White lines on black (screen): BG-01, BG-03. Grey lines on white (multiply): the others. The plain ground disappears.
-BACKDROPS = {"BG-01": None, "BG-02": None, "BG-03": None, "BG-04": None, "BG-05": None, "BG-06": None, "BG-07": None}
+BACKDROPS = {"BG-01": ("2026/11/customized-corporate-training-india-bg-01-hero.webp", 82418, 1000, 1000),
+             "BG-02": ("2026/11/customized-corporate-training-india-bg-02-why.webp", 82417, 1600, 1000),
+             "BG-03": ("2026/11/customized-corporate-training-india-bg-03-enquire.webp", 82416, 1600, 800),
+             "BG-04": ("2026/11/customized-corporate-training-india-bg-04-approach.webp", 82415, 2400, 800),
+             "BG-05": ("2026/11/customized-corporate-training-india-bg-05-journey.webp", 82414, 1600, 1000),
+             "BG-06": ("2026/11/customized-corporate-training-india-bg-06-locations.webp", 82413, 2400, 800),
+             "BG-07": ("2026/11/customized-corporate-training-india-bg-07-faq.webp", 82412, 2400, 800)}
 
 # ---------------------------------------------------------------- icons (24x24)
 LINE = {
