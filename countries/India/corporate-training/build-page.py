@@ -32,7 +32,7 @@ COUNTRY = "India"
 SITE = S.url_site
 UP = SITE + "/wp-content/uploads/"
 HUB = S.url("corporate training courses hub")
-CUSTOM = "#ctc-enquire"          # section map Q3: the form until India's Customized page is live, then S.url("customized page")
+CUSTOM = S.url("customized page")          # live since 2026-11-25 (section map Q3)
 TALKS = S.url("lunch talks hub")
 REVIEWS = S.url("reviews (real")
 CONTACT = S.url("contact · about")
@@ -73,16 +73,23 @@ EVIDENCE = {"heading": "Experience your organisation can build on",      # secti
             "intro": "What stands behind the course when you bring it to your people in India."}
 PREREQ_NOTE = ("How the course adapts to your team", "Facilitators adapt the discussions, examples and activities to your participants' experience, so everyone gets relevant ideas, practical tools and next steps for work.")
 LEARN_BAND = ("Learning shaped around your team", "Tell us about your people and we'll adapt the examples and activities to them.")
-# photos: slot → (path under uploads, Media ID, width, height, alt). alt "" = a stand-in until Stage 6 (section map → Images)
-A_ = ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, "")
-B_ = ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, "")
-C_ = ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, "")
-PHOTOS = {"IMG-01": A_, "IMG-02": B_, "IMG-03": C_, "IMG-04": B_, "IMG-05": A_, "IMG-06": C_, "IMG-07": B_, "IMG-08": B_,
-          "IMG-09": C_, "IMG-10": B_, "IMG-11": A_}
-
-# backdrop images (user, 2026-11-25): slot → final (path under uploads, Media ID, width, height); None = the drawn stand-in until ChatGPT's image.
-# BG-01 and BG-03 are white lines on black (screen), BG-02 is grey lines on white (multiply), so the plain ground disappears on the page.
-BACKDROPS = {"BG-01": None, "BG-02": None, "BG-03": None}
+# photos: slot → (path under uploads, Media ID, width, height, alt), final 2026-11-25 (alt text as in image-prompts.md)
+PHOTOS = {"IMG-01": ("2026/11/course-india-hero.webp", 82441, 1800, 1440, "A facilitator in a black blazer leading a workshop for three colleagues in an Indian office"),
+          "IMG-02": ("2026/11/course-india-apply.webp", 82440, 1600, 1280, "A team leader guiding three colleagues through ideas on coloured notes in an Indian office"),
+          "IMG-03": ("2026/11/course-india-scenarios.webp", 82438, 1600, 1600, "A team leader working through a business problem with two colleagues at a table in an Indian office"),
+          "IMG-04": ("2026/11/course-india-choose.webp", 82439, 1600, 800, "India Gate in New Delhi with green trees under a pale blue sky"),
+          "IMG-05": ("2026/11/course-india-audience.webp", 82436, 1600, 1200, "A team leader talking with four colleagues of different career stages around a table in an Indian office"),
+          "IMG-06": ("2026/11/course-india-assess.webp", 82437, 1600, 1600, "A facilitator reviewing progress with two colleagues at a table in an Indian office"),
+          "IMG-07": ("2026/11/course-india-local.webp", 82435, 1600, 1600, "Four colleagues talking and laughing outdoors near India Gate in New Delhi"),
+          "IMG-08": ("2026/11/course-india-formats.webp", 82434, 1600, 1600, "A trainer in a navy suit leading a session for seated colleagues at an office in India"),
+          "IMG-09": ("2026/11/course-india-resources.webp", 82433, 1600, 1280, "A participant thinking over course materials at a desk by a window in India"),
+          "IMG-10": ("2026/11/course-india-evidence.webp", 82431, 1600, 1280, "New Delhi skyline with a domed sandstone building above green treetops"),
+          "IMG-11": ("2026/11/course-india-cta.webp", 82432, 1800, 1200, "Colleagues in an easy, smiling discussion around a laptop in an Indian office")}
+# backdrop images (user, 2026-11-25): (path under uploads, Media ID, width, height). BG-01 and BG-03 are white lines on black (screen),
+# BG-02 is grey lines on white (multiply), so the plain ground disappears on the page. Decorative: empty alt.
+BACKDROPS = {"BG-01": ("2026/11/course-india-bg-01-cta.webp", 82444, 1600, 1000),
+             "BG-02": ("2026/11/course-india-bg-02-enquire.webp", 82443, 1600, 640),
+             "BG-03": ("2026/11/course-india-bg-03-panel.webp", 82442, 1600, 560)}
 
 # ---------------------------------------------------------------- helpers
 E = ks.esc
@@ -107,12 +114,10 @@ def band(icon, h, line, buttons, col="rs"):
     return f'<div class="ctc-band c-{col}">{ic(icon)}<div class="ctc-band__t"><h3>{h}</h3><p>{line}</p></div><div class="ctc-btns">{buttons}</div></div>'
 def photo(slot, cls="", hero=False, pos="center"):
     s = ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
-    return s.replace(f'class="{X}-img {X}-lowhide', f'class="{X}-img {X}-lowhide {cls}"') if cls else s
+    return s.replace(f'class="{X}-img {X}-lowhide', f'class="{X}-img {X}-lowhide {cls}') if cls else s
 def backdrop(slot, cls):
     """A decorative image behind a section's content (never read out; hidden with the photos on phones)."""
     b = BACKDROPS[slot]
-    if not b:
-        return f'<figure class="ctc-bd ctc-bd--{cls} is-drawn" data-img="{slot}" data-standin="drawn" aria-hidden="true"></figure>'
     return (f'<figure class="ctc-bd ctc-bd--{cls}" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
             f'<img src="{UP}{b[0]}" alt="" data-media="{b[1]}" width="{b[2]}" height="{b[3]}" loading="lazy" decoding="async"></picture></figure>')
 def framed(slot, pos="center", tag=None, cls=""):
@@ -185,36 +190,6 @@ def I(name):
     if name in FILL: return f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{FILL[name]}</svg>'
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
             f'stroke-linejoin="round" aria-hidden="true">{LINE[name]}</svg>')
-
-# ---------------------------------------------------------------- decoration: a generic skyline in line art, a geometric rosette (Q4)
-def uri(svg): return 'url("data:image/svg+xml,' + svg.replace("%", "%25").replace("#", "%23").replace("<", "%3C").replace(">", "%3E").replace('"', "'") + '")'
-def skyline():
-    d = ["M0 168H640"]
-    def tower(x, w, h, step=14):
-        d.append(f"M{x} 168v-{h}h{w}v{h}")
-        for k in range(1, int(h // step)):
-            d.append(f"M{x + 5} {168 - h + k * step}h{w - 10}")
-    def tree(x, r):
-        d.append(f"M{x} 168v-{r + 6}M{x - r} {158 - r}a{r} {r} 0 1 1 {2 * r} 0a{r * .7:.0f} {r * .7:.0f} 0 0 1-{r} 6a{r * .7:.0f} {r * .7:.0f} 0 0 1-{r}-6z")
-    def hall(x, w, h, dome):                       # an arcaded hall with a drum, a dome and a finial
-        cx = x + w / 2
-        d.append(f"M{x} 168v-{h}h{w}v{h}M{x - 4} {168 - h}h{w + 8}")
-        n = int(w // 18); g = w / n
-        for k in range(n):
-            a = x + k * g + 3
-            d.append(f"M{a:.0f} 168v-{h * .45:.0f}a{(g - 6) / 2:.1f} {(g - 6) / 1.700:.1f} 0 0 1 {g - 6:.1f} 0v{h * .45:.0f}")
-        y = 168 - h
-        d.append(f"M{cx - dome} {y}v-12h{2 * dome}v12M{cx - dome * .92:.0f} {y - 12}c0-{dome * .9:.0f} {dome * .5:.0f}-{dome * 1.250:.0f} {dome * .92:.0f}-{dome * 1.400:.0f}c{dome * .42:.0f} {dome * .15:.0f} {dome * .92:.0f} {dome * .5:.0f} {dome * .92:.0f} {dome * 1.400:.0f}M{cx} {y - 12 - dome * 1.400:.0f}v-12")
-    tree(22, 15); tower(48, 30, 86); tower(84, 24, 60); tree(124, 12); hall(146, 128, 50, 26); tree(294, 14)
-    tower(318, 34, 118); tower(358, 26, 78); hall(400, 92, 38, 17); tree(512, 13); tower(534, 28, 96); tower(568, 34, 64); tree(622, 14)
-    return uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" fill="none" stroke="#b3a692" stroke-width="1.1"><path d="' + "".join(d) + '"/></svg>')
-def rosette():
-    p = []
-    for n, r, o in ((12, 34, 34), (12, 20, 66), (24, 10, 88)):
-        for k in range(n):
-            a = 2 * math.pi * k / n
-            p.append(f'<circle cx="{100 + o * math.cos(a):.1f}" cy="{100 + o * math.sin(a):.1f}" r="{r}"/>')
-    return uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".8">' + "".join(p) + "</svg>")
 
 # ---------------------------------------------------------------- CSS (this page's own look; the base CSS is in kti_starter)
 CSS = r"""
@@ -305,13 +280,10 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 .ctc-page .ctc-bd--cta{left:0;top:0;bottom:0;width:50%;mix-blend-mode:screen;opacity:.3;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 .ctc-page .ctc-bd--cta img{object-position:0 100%}
-.ctc-page .ctc-bd--cta.is-drawn{background:var(--ros) left -110px bottom -130px/340px no-repeat}
-.ctc-page .ctc-bd--enq{display:none;right:0;top:0;width:min(50%,680px);height:225px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 45%);mask-image:linear-gradient(90deg,transparent 8%,#000 45%)}
+.ctc-page .ctc-bd--enq{display:none;opacity:.6;right:0;top:0;width:min(50%,680px);height:225px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 45%);mask-image:linear-gradient(90deg,transparent 8%,#000 45%)}
 .ctc-page .ctc-bd--enq img{object-position:100% 100%}
-.ctc-page .ctc-bd--enq.is-drawn{opacity:.62;background:var(--sky) right bottom 20px/100% auto no-repeat}
 .ctc-page .ctc-bd--aside{display:none;left:0;right:0;bottom:0;height:130px;mix-blend-mode:screen;opacity:.3}
 .ctc-page .ctc-bd--aside img{object-position:50% 100%}
-.ctc-page .ctc-bd--aside.is-drawn{opacity:.2;background:var(--ros) right -110px bottom -110px/300px no-repeat}
 /* ---- 4 challenges */
 .ctc-page .ctc-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .ctc-page .ctc-fcol{display:flex;flex-direction:column;background:var(--t);border-radius:12px;padding:16px;min-width:0}
@@ -647,7 +619,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 """
 
 H = []
-CSS = ks.base_css(X, D["VARS"], ROT, ("Figtree", "Figtree")) + CSS + f".ctc-page{{--sky:{skyline()};--ros:{rosette()}}}\n"
+CSS = ks.base_css(X, D["VARS"], ROT, ("Figtree", "Figtree")) + CSS
 BTN_E, BTN_H = F["hero"]["buttons"]["enquire"], F["hero"]["buttons"]["hub"]
 
 # ---------------------------------------------------------------- 1 hero
@@ -656,7 +628,7 @@ H.append(f'''<section id="ctc-hero" class="ctc-hero"><div class="ctc-hero__grid"
 <p class="ctc-eyebrow">{h["label"]}</p><h1>{E(c["course"])} Training Course in {COUNTRY}</h1>
 <p class="ctc-hero__sub">{E(c["hero"]["subtitle"])}</p><p class="ctc-hero__lead">{E(c["hero"]["description"])}</p>
 <div class="ctc-btns">{btn("#ctc-enquire", BTN_E)}{btn(HUB, BTN_H, "out", False)}</div></div>
-<div class="ctc-hero__photo">{photo("IMG-01", hero=True, pos="50% 25%")}</div></div>
+<div class="ctc-hero__photo">{photo("IMG-01", hero=True, pos="50% 8%")}</div></div>
 <div class="ctc-factsbar"><div class="ctc-wrap ctc-facts">{"".join(f'<div class="ctc-fact {rot(i)}"><span>{I(n)}</span><div><b>{R(x["title"])}</b><span>{R(x["line"])}</span></div></div>' for i, (n, x) in enumerate(zip(["cal", "users", "target", "pin"], h["facts"])))}</div></div>
 </section>''')
 
@@ -687,7 +659,7 @@ sec("outcomes", "ctc-teal", f'''{head("Lasting outcomes", E(o["heading"]), E(o["
 # ---------------------------------------------------------------- 6 apply
 a = c["apply"]
 sec("apply", "ctc-white", f'''{head("Where skills show up", E(a["heading"]), E(a["intro"]))}
-<div class="ctc-split ctc-split--l">{photo("IMG-02", pos="50% 25%")}<ul class="ctc-areas">{"".join(f'<li class="ctc-card ctc-hover {rot(i)}">{ic(x["icon"])}<b>{E(x["label"])}</b></li>' for i, x in enumerate(a["areas"]))}</ul></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-02", pos="20% 25%")}<ul class="ctc-areas">{"".join(f'<li class="ctc-card ctc-hover {rot(i)}">{ic(x["icon"])}<b>{E(x["label"])}</b></li>' for i, x in enumerate(a["areas"]))}</ul></div>''')
 
 # ---------------------------------------------------------------- 7 framework
 fw = c["framework"]
@@ -706,7 +678,7 @@ sec("curriculum", "ctc-white", f'''{head("Course curriculum", E(cu["heading"]), 
 # ---------------------------------------------------------------- 9 scenarios
 sc = c["scenarios"]
 sec("scenarios", "ctc-mist", f'''{head("Real workplace scenarios", E(sc["heading"]), E(sc["intro"]))}
-<div class="ctc-split ctc-split--r">{framed("IMG-03", "50% 30%", ["Real learning.", "Real impact."])}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-plain ctc-hover ctc-scen {rot(i)}"><span class="ctc-scen__c">{I("pin")}{E(x["city"])}</span><h3>{E(x["title"])}</h3><p>{E(x["line"])}</p><p class="ctc-scen__s">{I("tick")}{E(x["skill"])}</p></div>' for i, x in enumerate(sc["cards"]))}</div></div>''')
+<div class="ctc-split ctc-split--r">{framed("IMG-03", "50% 12%", ["Real learning.", "Real impact."])}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-plain ctc-hover ctc-scen {rot(i)}"><span class="ctc-scen__c">{I("pin")}{E(x["city"])}</span><h3>{E(x["title"])}</h3><p>{E(x["line"])}</p><p class="ctc-scen__s">{I("tick")}{E(x["skill"])}</p></div>' for i, x in enumerate(sc["cards"]))}</div></div>''')
 
 # ---------------------------------------------------------------- 10 choose
 cho = F["choose"]
@@ -719,7 +691,7 @@ au = F["audience"]
 sec("audience", "ctc-cream", f'''{head("Who should attend", au["heading"], R(au["intro"]), hand("People at every level", "power progress"))}
 <div class="ctc-aud"><div class="ctc-box c-tl"><h3>{ic("tick")}Ideal for</h3><ul>{"".join(f"<li>{I(n)}{E(t)}</li>" for t, n in zip(au["ideal_for"], ["network", "person", "star", "cap", "users"]))}</ul></div>
 <div class="ctc-box c-rs"><h3>{ic("target")}{au["consider_label"]}</h3><ul>{"".join(f"<li>{I(n)}{E(t)}</li>" for t, n in zip(c["audience"]["goals"], ["chat", "users", "arrows", "laptop", "layers"]))}</ul></div>
-{framed("IMG-05", "50% 20%", ["Different roles.", "One stronger team."])}</div>
+{framed("IMG-05", "50% 8%", ["Different roles.", "One stronger team."])}</div>
 {band("question", au["band"]["heading"], au["band"]["line"], btn("#ctc-enquire", au["band"]["help"]) + btn(HUB, au["band"]["hub"], "out", False))}''')
 
 # ---------------------------------------------------------------- 12 prereq
@@ -731,11 +703,11 @@ sec("prereq", "ctc-white", f'''{head("Prerequisites and experience level", pr["h
 # ---------------------------------------------------------------- 13 assess
 s_ = F["assess"]
 sec("assess", "ctc-mist", f'''{head("Assessment and learning diagnostic", s_["heading"], s_["intro"])}
-<div class="ctc-split ctc-split--l">{photo("IMG-06", pos="50% 30%")}<ol class="ctc-grid2 ctc-g2">{"".join(f'<li class="ctc-card ctc-plain ctc-stp ctc-hover {rot(i)}">{ic(n)}<div><small>{i + 1:02d}</small><h3>{x["title"]}</h3><p>{x["line"]}</p></div></li>' for i, (x, n) in enumerate(zip(s_["steps"], ["clipboard", "search", "sliders", "chart"])))}</ol></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-06", pos="10% 30%")}<ol class="ctc-grid2 ctc-g2">{"".join(f'<li class="ctc-card ctc-plain ctc-stp ctc-hover {rot(i)}">{ic(n)}<div><small>{i + 1:02d}</small><h3>{x["title"]}</h3><p>{x["line"]}</p></div></li>' for i, (x, n) in enumerate(zip(s_["steps"], ["clipboard", "search", "sliders", "chart"])))}</ol></div>''')
 
 # ---------------------------------------------------------------- 14 local
 sec("local", "ctc-white", f'''{head("Adapting the programme for India", LOCAL["heading"], LOCAL["intro"])}
-<div class="ctc-split ctc-split--r">{photo("IMG-07", pos="50% 30%")}<div class="ctc-grid2 ctc-g2">{"".join(card(n, t, l, i, "ctc-stp") for i, (n, t, l) in enumerate(LOCAL["points"]))}</div></div>''')
+<div class="ctc-split ctc-split--r">{photo("IMG-07", pos="75% 30%")}<div class="ctc-grid2 ctc-g2">{"".join(card(n, t, l, i, "ctc-stp") for i, (n, t, l) in enumerate(LOCAL["points"]))}</div></div>''')
 
 # ---------------------------------------------------------------- 15 custom
 cs = F["custom"]
@@ -746,7 +718,7 @@ sec("custom", "ctc-cream", f'''{head("Course customisation", cs["heading"], cs["
 # ---------------------------------------------------------------- 16 formats
 fm = F["formats"]
 sec("formats", "ctc-white", f'''{head("Choose your training format", fm["heading"], fm["intro"])}
-<div class="ctc-split ctc-split--l">{photo("IMG-08", pos="50% 30%")}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-fmt ctc-hover {rot(i)}">{ic(n)}<div><h3>{x["title"]}</h3><p>{R(x["line"])}</p></div></div>' for i, (x, n) in enumerate(zip(fm["formats"], ["building", "laptop", "cal", "users"])))}</div></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-08", pos="50% 14%")}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-fmt ctc-hover {rot(i)}">{ic(n)}<div><h3>{x["title"]}</h3><p>{R(x["line"])}</p></div></div>' for i, (x, n) in enumerate(zip(fm["formats"], ["building", "laptop", "cal", "users"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 17 learn, 27 process: step cards
 def steps(items, icons_, num):
@@ -781,7 +753,7 @@ sec("agenda", "ctc-white", f'''{head("Two-day course agenda", ag["heading"], R(a
 # ---------------------------------------------------------------- 19 resources
 re_ = F["resources"]
 sec("resources", "ctc-cream", f'''{head("Participant resources", re_["heading"], re_["intro"])}
-<div class="ctc-split ctc-split--r">{photo("IMG-09", pos="50% 30%")}<div class="ctc-grid2 ctc-g2 ctc-g5">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(re_["items"], ["book", "clipboard", "laptop", "doc", "cert"])))}</div></div>''')
+<div class="ctc-split ctc-split--r">{photo("IMG-09", pos="50% 8%")}<div class="ctc-grid2 ctc-g2 ctc-g5">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(re_["items"], ["book", "clipboard", "laptop", "doc", "cert"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 20 pricing
 p = F["pricing"]
@@ -866,7 +838,7 @@ sec("locations", "ctc-cream", f'''{head("Nationwide delivery", LOCATIONS["headin
 ct = c["cta"]
 tr = [("users", "Develop your people", E(ct["point_course"])), ("chart", F["cta"]["points_fixed"]["2"], F["cta"]["point2_line"]),
       ("flag", "A stronger India", "Capable people help organisations across India move forward.")]
-H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{backdrop("BG-01", "cta")}{photo("IMG-11", "ctc-cta__bg", pos="50% 25%")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"]).replace("future-ready", '<span class="ctc-nb">future-ready</span>')}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
+H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{backdrop("BG-01", "cta")}{photo("IMG-11", "ctc-cta__bg", pos="50% 18%")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"]).replace("future-ready", '<span class="ctc-nb">future-ready</span>')}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
 <div class="ctc-btns">{btn("#ctc-enquire", BTN_E, "inv")}{btn(HUB, BTN_H, "ghost", False)}</div></div></div></div>
 <div class="ctc-pts"><div class="ctc-wrap">{"".join(f'<div class="ctc-pt">{I(i)}<div><b>{t}</b><span>{l}</span></div></div>' for i, t, l in tr)}</div></div></section>''')
 
