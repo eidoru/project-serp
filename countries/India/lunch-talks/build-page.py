@@ -98,10 +98,32 @@ def skyline():
     return (f"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {x} 130' width='{x}' height='130' "
             f"fill='%23FBE8D6' fill-opacity='.55' stroke='%23E5B68E' stroke-width='1.2' stroke-linejoin='round'%3E"
             f"%3Cpath d='M0 128h{x}' /%3E{''.join(g)}%3C/svg%3E\")")
-def art(name):
-    """A small line-art monument on a soft wash, beside a section heading (the mock-up's watercolours)."""
+PALM = ('<path d="M0 0C-3 -20 3 -38 1 -56" fill="none" stroke="#A87A4E" stroke-width="3.2" stroke-linecap="round"/><g fill="none" stroke="#5F9C7E" stroke-width="3.4" stroke-linecap="round">'
+        '<path d="M1 -56q-11 -13 -25 -2M1 -56q-16 -2 -22 14M1 -56q-5 -16 -18 -19M1 -56q11 -13 25 -2M1 -56q16 -2 22 14M1 -56q5 -16 18 -19M1 -56q0 8 -5 17M1 -56q2 9 7 16"/></g>')
+def motif(name):
+    """One faint monument as an SVG data URI (the hero's, beside the label)."""
     w, d = ART[name]
-    return f'<div class="lt-art" aria-hidden="true"><svg viewBox="0 0 {w} 130"><path d="{d}"/></svg></div>'
+    return (f"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} 130' width='{w}' height='130' fill='%23FBE8D6' fill-opacity='.55' "
+            f"stroke='%23E5B68E' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='{d}'/%3E%3C/svg%3E\")")
+SCENES = {   # backdrop images (user, 2026-11-25): slot -> final (file, media id, width, height), None = drawn stand-in: the Media Library has no India illustration
+ "IMG-02": None, "IMG-03": None, "IMG-06": None, "IMG-07": None, "IMG-09": None,
+}
+def scene(slot, name, far=("tower", "gopuram")):
+    """A watercolour scene behind a section's heading, bleeding to the right edge, its base tucked behind the cards (the mock-up's backdrops)."""
+    if SCENES[slot]:
+        src, mid, w, h = SCENES[slot]
+        inner = (f'<picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" alt="" data-media="{mid}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>')
+        tag = ""
+    else:
+        w, d = ART[name]; k = min(1.38, 256 / w); x = 252 - w * k / 2
+        fw, fd = ART[far[0]]; gw, gd = ART[far[1]]
+        inner = (f'<svg viewBox="0 0 420 230" preserveAspectRatio="xMaxYMax meet"><g fill="#FBE3CC" stroke="#DCA77B" stroke-width="1.2" stroke-linejoin="round" opacity=".6">'
+                 f'<path transform="translate({x - fw * .72:.0f} 110) scale(.75)" d="{fd}"/><path transform="translate({x + w * k - 18:.0f} 96) scale(.85)" d="{gd}"/></g>'
+                 f'<path transform="translate({x:.0f} {206 - 128 * k:.0f}) scale({k:.3f})" d="{d}" fill="#F5D2AE" stroke="#A9673C" stroke-width="1.15" stroke-linejoin="round"/>'
+                 f'<path d="M60 230V210q40 -7 90 -4t120 -1 90 2 60 -3V230z" fill="#BFDDE0" opacity=".8"/><path d="M110 214h60M200 219h80M300 213h70M150 224h50" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>'
+                 f'<g transform="translate({x - 20:.0f} 208) scale(1.05)">{PALM}</g><g transform="translate({x + w * k + 16:.0f} 208) scale(1.25)">{PALM}</g><g transform="translate({x + w * k + 48:.0f} 210) scale(.8)">{PALM}</g></svg>')
+        tag = ' data-standin="drawn"'
+    return f'<div class="lt-scene lt-lowhide" aria-hidden="true"><figure class="lt-scene__img{"" if SCENES[slot] else " lt-scene__img--svg"}" data-img="{slot}"{tag}>{inner}</figure></div>'
 def curve(i=0):
     """The connector line with coloured dots, beside a heading that has no drawing."""
     ds = ["M4 74C44 92 62 24 110 46S176 70 216 14", "M4 24C40 4 66 78 112 58S170 4 216 40"][i % 2]
@@ -127,13 +149,13 @@ def hand(*lines, cls=""):
 def head(label, h2, intro=None, extra=""):
     s = f'<p class="lt-eyebrow"><i class="lt-lead"></i>{label}</p><h2 class="lt-h2">{h2}</h2>'
     if intro: s += f'<p class="lt-intro">{intro}</p>'
-    return f'<div class="lt-head"><div>{s}</div>{extra}</div>'
+    return f'<div class="lt-head{" lt-head--sc" if "lt-scene" in extra else ""}"><div>{s}</div>{extra}</div>'
 
 PHOTOS = {  # stand-ins (Media Library, DOMAIN.md); the three 300x200 ones look soft until the final photos arrive (Stage 6)
  "IMG-01": ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, ""),
- "IMG-02": ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, ""),
- "IMG-03": ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, ""),
- "IMG-04": ("2025/04/Live-Talk-2-300x200-1.jpeg", 82304, 300, 200, ""),
+ "IMG-04": ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, ""),
+ "IMG-05": ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, ""),
+ "IMG-08": ("2025/04/Live-Talk-2-300x200-1.jpeg", 82304, 300, 200, ""),
 }
 def photo(slot, cut, pos="center", hero=False):
     src, mid, w, h, alt = PHOTOS[slot]
@@ -197,9 +219,11 @@ CSS = r"""
 .lt-card p,.lt-hero__desc,.lt-band p{text-wrap:pretty}
 .lt-hand{font-family:'Caveat','Segoe Script',cursive!important;font-weight:600;font-size:27px!important;line-height:1.05!important;color:#1C2E52;transform:rotate(-6deg);margin:0 14px 4px 0!important;white-space:nowrap;position:relative}
 .lt-hand::after{content:"";display:block;width:46px;height:0;margin:7px 0 0 4px;border-top:2.5px solid var(--k);border-radius:2px;transform:rotate(-4deg)}
-.lt-art{width:230px;padding:8px 12px 0;margin:-14px 0 -8px;background:radial-gradient(closest-side at 64% 34%,rgba(176,212,222,.6),transparent),radial-gradient(closest-side at 38% 62%,rgba(252,216,184,.75),transparent)}
-.lt-art svg{width:auto;max-width:100%;height:118px;margin:0 auto;overflow:visible}
-.lt-art path{fill:#FBE3CC;stroke:#B9764A;stroke-width:1.3;stroke-linejoin:round}
+.lt-head--sc{--sw:clamp(320px,36cqi,620px);grid-template-columns:minmax(0,1fr) max(0px,calc(var(--sw) - var(--gut) - 78px))}
+.lt-scene{position:absolute;z-index:-1;right:calc(-1*var(--gut));width:var(--sw);top:calc(-1*var(--pad));bottom:-46px;pointer-events:none}
+.lt-scene__img{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lt-scene__img img{width:100%;height:100%;object-fit:cover;object-position:100% 100%;display:block}
+.lt-scene__img--svg svg{position:absolute;right:0;bottom:0;width:100%;height:auto;aspect-ratio:420/230;max-height:100%;background:radial-gradient(closest-side at 66% 36%,rgba(170,210,224,.6),transparent),radial-gradient(closest-side at 46% 70%,rgba(252,216,184,.85),transparent),radial-gradient(closest-side at 88% 64%,rgba(252,216,184,.55),transparent)}
 .lt-curve{width:224px;height:92px;overflow:visible}
 .lt-curve path{fill:none;stroke:var(--k);stroke-width:1.8}
 .lt-curve circle{stroke:#fff;stroke-width:2}
@@ -248,9 +272,10 @@ CSS = r"""
 /* 1 HERO */
 .lt-hero{overflow:hidden;background:linear-gradient(100deg,#FDF9F2 0%,#FBF1E2 100%);padding-bottom:calc(var(--pad) - 14px)}
 .lt-hero__top{margin-top:calc(-1*var(--pad));padding-top:var(--pad);position:relative;z-index:1}
-.lt-hero__top::before{content:"";position:absolute;left:0;right:0;bottom:0;height:86px;background:@@SKY@@ repeat-x left bottom/auto 86px;pointer-events:none}
+.lt-hero__text::after{content:"";position:absolute;right:5%;top:-46px;width:128px;height:70px;background:@@TAJ@@ no-repeat right bottom/contain;pointer-events:none}
 .lt-ph--hero{right:0;top:0;bottom:-22px;width:50%}
-.lt-hero__text{width:53%;padding:16px 0 104px}
+.lt-hero__text{width:53%;padding:8px 0 24px;position:relative}
+.lt-hero .lt-eyebrow{margin-bottom:12px!important}
 .lt-hero h1{font-size:clamp(34px,4.4cqi,58px)!important;font-weight:700!important;letter-spacing:-.032em!important;line-height:1.04!important;margin:0 0 14px!important;max-width:94%;text-wrap:balance}
 .lt-hero__desc{font-size:18px;line-height:1.5;max-width:88%;margin:0 0 20px!important}
 .lt-hero .lt-hand{position:absolute;right:18px;bottom:22px;margin:0!important;z-index:2;font-size:clamp(21px,2.1cqi,27px)!important}
@@ -517,6 +542,7 @@ CSS = r"""
 .lt-dir a{font-size:16px}
 .lt-regions p span{font-size:14px;padding:5px 8px 3px}
 .lt-ph--hero{width:46%}
+.lt-hero__text::after{display:none}
 .lt-hero__text{width:56%}
 .lt-hero .lt-btns{gap:10px}
 .lt-hero .lt-btn{padding:2px 15px 0}
@@ -541,18 +567,17 @@ CSS = r"""
 .lt-pills li:nth-child(4){grid-column:2/span 2}
 .lt-why{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
 .lt-why li:nth-child(odd){border-left:0;padding-left:0}
-.lt-art{width:180px}
 .lt-aud h3{min-height:0}
 }
 @container lt (max-width:920px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-head .lt-art,.lt-head .lt-curve,.lt-hero .lt-hand,.lt-cta .lt-hand{display:none}
+.lt-head .lt-hand,.lt-head .lt-scene,.lt-head .lt-curve,.lt-hero .lt-hand,.lt-cta .lt-hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:0 0 22px}
 .lt-hero h1,.lt-hero__desc{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
 .lt-ph--hero,.lt-ph--cta{width:calc(100% - 80px);margin:0 40px}
 .lt-ph--hero .lt-img,.lt-ph--cta .lt-img{clip-path:none;border-radius:20px 20px 110px 20px;overflow:hidden}
-.lt-edge,.lt-dot,.lt-hero__top::before{display:none}
+.lt-edge,.lt-dot{display:none}
 .lt-hero__foot{margin-top:18px}
 .lt-wp,.lt-loc,.lt-del__top{grid-template-columns:minmax(0,1fr);gap:20px}
 .lt-del__photo{aspect-ratio:auto}
@@ -629,8 +654,8 @@ def scope(css):
     return re.sub(r"\n\s*", "\n", out).strip()
 
 V = dict(D["VARS"]); V["c0"] = V.pop("c")          # --c is the card colour in this CSS, so coral is --c0
-CSS = scope(CSS).replace("@@SKY@@", "var(--m-sky)")       # the motif goes in once, as a custom property (url(data:) stays inside <style>)
-RAW = kb.with_vars(RAW, V).replace("--lab:", f"--m-sky:{skyline()};--lab:", 1)
+CSS = scope(CSS).replace("@@SKY@@", "var(--m-sky)").replace("@@TAJ@@", "var(--m-taj)")       # the motif goes in once, as a custom property (url(data:) stays inside <style>)
+RAW = kb.with_vars(RAW, V).replace("--lab:", f"--m-sky:{skyline()};--m-taj:{motif('taj')};--lab:", 1)
 CSS = RAW.strip() + "\n" + CSS
 
 # ---------------------------------------------------------------- sections
@@ -641,6 +666,7 @@ facts = [("clock", "k", "30–120 Minutes"), ("laptop", "t", "Onsite / Virtual /
          ("gear", "a", "Customisable"), ("pin", "p", "Delivered Across India")]
 H.append(f'''<section id="lt-hero" class="lt-section lt-hero">
 <div class="lt-hero__top"><div class="lt-wrap"><div class="lt-hero__text">
+<p class="lt-eyebrow"><i class="lt-lead"></i>Lunch Talk · Networking Confidence</p>
 <h1>10 Ways to Overcome a Fear of Networking Lunch Talk in India</h1>
 <p class="lt-hero__desc">Help your people in India approach professional conversations more confidently and build meaningful work relationships.</p>
 {BTNS}
@@ -661,7 +687,7 @@ able = ["Manage anxiety and start conversations", "Listen actively and build rap
 ticks = lambda xs: "".join(f"<li>{I('check')}<span>{x}</span></li>" for x in xs)
 H.append(f'''<section id="lt-about" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("What is this lunch talk about?", "What Is This Lunch Talk Really About?", "Fear of networking is the nervousness or discomfort many people feel when meeting and speaking with someone new at work. In India's fast-growing, relationship-led workplaces, from IT and manufacturing to financial services and healthcare, one good conversation often opens the next door. This lunch talk turns that discomfort into practical habits people can use straight away.", art("gateway"))}
+{head("What is this lunch talk about?", "What Is This Lunch Talk Really About?", "Fear of networking is the nervousness or discomfort many people feel when meeting and speaking with someone new at work. In India's fast-growing, relationship-led workplaces, from IT and manufacturing to financial services and healthcare, one good conversation often opens the next door. This lunch talk turns that discomfort into practical habits people can use straight away.", scene("IMG-02", "gateway"))}
 <div class="lt-card lt-hover lt-known c-k"><div class="lt-ctop">{ic("tag")}<h3>Commonly known as</h3></div><ul class="lt-pills">{"".join(f'<li class="c-{c}">{t}</li>' for c, t in known)}</ul></div>
 <div class="lt-card lt-tint lt-hover lt-panel c-t"><div class="lt-ctop">{ic("target")}<h3>Why it matters at work</h3></div><ul class="lt-why">{"".join(f'<li class="c-{c}">{ic(i)}<span><b>{t}</b>{d}</span></li>' for i, c, t, d in why)}</ul></div>
 <div class="lt-panels lt-panel">
@@ -700,7 +726,7 @@ durs = [("30", "Awareness Boost", "A quick confidence lift for busy teams."),
 DC = ["k", "t", "b", "c", "a"]
 H.append(f'''<section id="lt-agenda" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Session formats", "Flexible Agenda. Practical Learning.", "Choose 30, 45, 60, 90 or 120 minutes. Every length follows the same five steps, with practical takeaways your people can use at work.", art("gate"))}
+{head("Session formats", "Flexible Agenda. Practical Learning.", "Choose 30, 45, 60, 90 or 120 minutes. Every length follows the same five steps, with practical takeaways your people can use at work.", scene("IMG-03", "gate", ("gopuram", "tower")))}
 <div class="lt-flowbox"><svg class="lt-wavy" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 34C30 20 60 6 100 8S170 44 200 44S260 8 300 8S370 44 400 44S460 8 500 8S570 44 600 44S660 8 700 8S770 44 800 44S860 6 900 8S970 20 1000 4"/></svg>
 <ol class="lt-flow">{"".join(f'<li class="lt-card lt-hover c-{ROT[i]}">{ic(n)}<h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(flow))}</ol></div>
 <div class="lt-card lt-durs"><div class="lt-durs__l c-k">{ic("clock")}<span>Choose the session length that fits you</span></div>{"".join(f'<div class="lt-dur lt-hover c-{DC[i]}{" lt-dur--pop" if m == "60" else ""}">{"<span class=lt-pop>Most popular</span>" if m == "60" else ""}<b>{m}</b><small>Minutes</small><h3>{n}</h3><p>{d}</p></div>' for i, (m, n, d) in enumerate(durs))}</div>
@@ -714,7 +740,7 @@ aud = [("cap", "k", "Early-Career Professionals", "Build confidence and a first 
        ("network", "b", f"Cross-Functional {A} Project Teams", "Break silos and work together more easily.")]
 H.append(f'''<section id="lt-audience" class="lt-section lt-s2">
 <div class="lt-wrap">
-{head("Who should attend?", "Who Will Get the Most From This Session?", "For professionals at every stage who want to feel more at ease meeting new people, build stronger work relationships and open up new opportunities.", art("taj"))}
+{head("Who should attend?", "Who Will Get the Most From This Session?", "For professionals at every stage who want to feel more at ease meeting new people, build stronger work relationships and open up new opportunities.", curve(0))}
 <div class="lt-grid lt-g5">{"".join(f'<div class="lt-card lt-tint lt-hover lt-aud c-{c}">{ic(n)}<h3>{t}</h3><p>{d}</p></div>' for n, c, t, d in aud)}</div>
 </div></section>''')
 
@@ -729,7 +755,7 @@ H.append(f'''<section id="lt-workplace" class="lt-section lt-s1">
 <div class="lt-wrap">
 {head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.")}
 <div class="lt-wp"><div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div>
-<div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 30%")}</div></div>
+<div class="lt-wp__photo">{photo("IMG-04", "wp", "50% 30%")}</div></div>
 {band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
 </div></section>''')
 
@@ -742,7 +768,7 @@ H.append(f'''<section id="lt-delivery" class="lt-section lt-s2">
 <div class="lt-wrap">
 <div class="lt-del__top"><div>{head("Delivery options", "Choose How Your Team Joins", "Bring meaningful conversations to your people in the format that works best for your team. Each one is led live by a trainer and keeps everyone involved.")}
 <ul class="lt-notes">{"".join(f"<li>{I(n)}{t}</li>" for n, t in notes)}</ul></div>
-<div class="lt-del__photo">{photo("IMG-03", "del", "50% 60%")}</div></div>
+<div class="lt-del__photo">{photo("IMG-05", "del", "50% 60%")}</div></div>
 <div class="lt-grid lt-g3 lt-modes">{"".join(f'<div class="lt-card lt-tint lt-hover lt-mode c-{c}"><div class="lt-ctop">{ic(n)}<h3>{t}</h3></div><p>{d}</p><ul class="lt-ben">{"".join(f"<li>{I(i)}<span>{b}</span></li>" for i, b in bs)}</ul></div>' for n, c, t, d, bs in modes)}</div>
 </div></section>''')
 
@@ -754,7 +780,7 @@ opts = [("target", "k", "Your Objectives", "We align the session with your busin
         ("sliders", "p", f"Your Session Length {A} Interaction", "From 30 to 120 minutes, from a focused talk to a hands-on workshop.")]
 H.append(f'''<section id="lt-customise" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Customisable for you", "Built Around Your People and Context", "Every organisation is different. We tailor each lunch talk to your goals, people and workplace, so the conversations feel relevant and practical.", art("fort"))}
+{head("Customisable for you", "Built Around Your People and Context", "Every organisation is different. We tailor each lunch talk to your goals, people and workplace, so the conversations feel relevant and practical.", scene("IMG-06", "taj"))}
 <div class="lt-grid lt-g5">{"".join(f'<div class="lt-card lt-tint lt-hover lt-opt c-{c}">{ic(n)}<h3>{t}</h3><p>{d}</p></div>' for n, c, t, d in opts)}</div>
 {band("form", "c", "We'll Customise It for Your Team.", "Tell us about your people and goals, and we will suggest the right setup.", "Explore Customisation Options", CUSTOM or "#lt-contact", external=bool(CUSTOM))}
 </div></section>''')
@@ -823,7 +849,6 @@ H.append(f'''<section id="lt-locations" class="lt-section lt-s2">
 <div class="lt-loc"><div class="lt-card lt-mapcard">{inmap()}</div>
 <div class="lt-locr"><ul class="lt-card lt-regions">{"".join(f'<li class="c-{c}">{ic("pin", "lt-ic--sm")}<div><h3>{t}</h3><p>{"".join(f"<span>{SHOW.get(n, n)}</span>" for n in cs)}</p></div></li>' for t, c, cs in REG)}</ul>
 <ul class="lt-how">{"".join(f'<li class="lt-card lt-tint c-{c}">{ic(n, "lt-ic--sm")}<span>{t}</span></li>' for n, c, t in how)}</ul></div></div>
-{band("pin", "t", "Ask About Delivery in Your Location", "Based somewhere else in India? Tell us where your people are and we will suggest the best way to reach them.", "Ask About Your Location", "#lt-contact")}
 </div></section>''')
 
 # 10 RELATED (decision 5; all six pages checked for content 2026-11-25, DOMAIN.md)
@@ -836,14 +861,14 @@ rel = [("chat", "k", "Communication Strategies", "Speak clearly, listen well and
 RTOP = '<svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C90 -6 170 40 260 22S360 4 400 14V34H0z"/><path vector-effect="non-scaling-stroke" d="M0 15C90 -13 170 33 260 15S360 -3 400 7"/></svg>'
 H.append(f'''<section id="lt-related" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Top 6 lunch talks for India", "Keep Building Your People Skills", "More lunch talks that help your people communicate better, work together more easily and build professional relationships.", curve(1))}
+{head("Top 6 lunch talks for India", "Keep Building Your People Skills", "More lunch talks that help your people communicate better, work together more easily and build professional relationships.", scene("IMG-07", "fort", ("gopuram", "tower")))}
 <div class="lt-grid lt-g3 lt-rels">{"".join(f'<a class="lt-card lt-tint lt-hover lt-rel c-{c}" href="{SITE}/{u}/" target="_blank" rel="noopener"><span class="lt-rel__top">{RTOP}{ic(n)}</span><span class="lt-rel__body"><span><h3>{t}</h3><p>{d}</p></span><span class="lt-rel__go">{I("arrow")}</span></span></a>' for n, c, t, d, u in rel)}</div>
 {band("head", "t", "Not Sure Which Topic Is Right for Your Team?", "Browse every lunch talk we deliver in India and find the right fit.", "View All Lunch Talk Topics", HUB, external=True)}
 </div></section>''')
 
 # 11 CTA (before the FAQ: decision 3)
 H.append(f'''<section id="lt-cta" class="lt-section lt-sky lt-cta">
-{photo("IMG-04", "cta", "30% 20%")}
+{photo("IMG-08", "cta", "30% 20%")}
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Turn Networking Anxiety Into Confident Connection", "Give the people in your Indian organisation practical tools, a fresh perspective and a supportive space to feel confident in professional conversations.")}
 {BTNS}{hand("More Confident Conversations, Brighter Opportunities")}</div></div></section>''')
@@ -874,7 +899,7 @@ prom = [("bolt", "t", "Fast Response", "We reply within 1 business day."), ("use
 help_ = [("laptop", "Delivery format", "Onsite, virtual or hybrid"), ("calendar", "Scheduling", "Dates, times and multiple sessions"), ("sliders", "Customisation", "Goals, examples and situations")]
 H.append(f'''<section id="lt-contact" class="lt-section lt-s2">
 <div class="lt-wrap">
-{head("Get in touch", "Tell Us What Your Team Needs", "Share a few details about your team and goals, and we will come back to you with a tailored recommendation.", art("gateway"))}
+{head("Get in touch", "Tell Us What Your Team Needs", "Share a few details about your team and goals, and we will come back to you with a tailored recommendation.", scene("IMG-09", "gateway", ("tower", "tower")))}
 <div class="lt-ct">
 <div class="lt-card lt-form"><div class="lt-ctop c-k">{ic("pencil")}<h3>Enquiry Form</h3><i></i></div>
 [forminator_form id="{FORM_ID}"]
