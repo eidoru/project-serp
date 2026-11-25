@@ -72,64 +72,18 @@ FILLED = {
 }
 I = kb.icons(P, FILLED)
 
-# ---------------------------------------------------------------- line-art monuments (drawn here, generic, no image files)
-def _crenel(x, y, w, n):
-    s = w / (2 * n)
-    return f"M{x} {y}v-6" + "".join(f"h{s:g}v6h{s:g}v-6" for _ in range(n)) + "v6"
-ART = {   # name: (width, path) on a 130-high box, baseline 128
- "gateway": (220, "M14 128V66h34V52h124v14h34v62zM10 66h38M172 66h38M44 52h132M14 76h34M172 76h34M48 72h124"
-   + "".join(f"M{x} 52V31h11v21M{x - 2} 31q7.500-15 15 0zM{x + 5.5} 23v-6" for x in (49, 84, 125, 160))
-   + "M91 128V94c0-14 8-22 19-27 11 5 19 13 19 27v34M56 128V99c0-7 5-11 10-14 5 3 10 7 10 14v29M144 128V99c0-7 5-11 10-14 5 3 10 7 10 14v29"
-   + "M22 128v-25c0-5 4-8 8-10 4 2 8 5 8 10v25M182 128v-25c0-5 4-8 8-10 4 2 8 5 8 10v25M2 128h216"),
- "gate": (160, "M26 128V40h108v88zM20 40h120v-6H20zM34 34v-9h92v9zM44 25v-7h72v7zM58 18q22-15 44 0zM56 128V80c0-18 11-27 24-27s24 9 24 27v48M62 128V82c0-15 8-22 18-22s18 7 18 22v46M26 60h31M103 60h31M34 70h14v12H34zM112 70h14v12h-14zM12 128V86h14M148 128V86h-14M4 128h152"),
- "taj": (240, "M18 128V44h8v84zM15 70h14M15 98h14M17 44q5-13 10 0zM22 35v-7M214 128V44h8v84zM211 70h14M211 98h14M213 44q5-13 10 0zM218 35v-7M40 128v-10h160v10M62 118V68h116v50M98 118V78h44v40M106 118V98q14-23 28 0v20"
-   "M72 96V86q7-11 14 0v10zM154 96V86q7-11 14 0v10zM72 118v-11q7-10 14 0v11M154 118v-11q7-10 14 0v11M100 68c-14-18-4-37 20-51 24 14 34 33 20 51zM120 17V5M66 68q12-22 24 0zM150 68q12-22 24 0zM78 57v-7M162 57v-7M4 128h232"),
- "fort": (240, "M10 128V78h220v50M40 128V54h26v74M174 128V54h26v74M38 54q15-23 30 0zM172 54q15-23 30 0zM53 42v-8M187 42v-8M96 128V48h48v80M107 128V88q13-21 26 0v40M94 48q8-15 16 0zM110 48q10-22 20 0zM130 48q8-15 16 0zM120 36v-8M14 78V62h12v16M12 62q8-13 16 0zM214 78V62h12v16M212 62q8-13 16 0z"
-   "M74 96q7-10 14 0v12H74zM152 96q7-10 14 0v12h-14zM46 70q7-10 14 0v10H46zM180 70q7-10 14 0v10h-14zM2 128h236" + _crenel(66, 78, 30, 3) + _crenel(144, 78, 30, 3)),
- "tower": (60, "M18 128l4-84h16l4 84M16 44h28v-6H16zM22 38V14h16v24M20 14q10-16 20 0zM30 6V1M20.500 72h19M19.500 100h21M4 128h52"),
- "gopuram": (96, "M6 128L26 46h44l20 82M22 62h52M18 78h60M14 94h68M10 110h76M28 46q20-20 40 0M48 36v-8M40 128v-18h16v18M36 78V66h24v12M2 128h92"),
-}
-def skyline():
-    """One repeat of the faint skyline as an SVG data URI (used in <style> only)."""
-    x, g = 20, []
-    for name, gap in (("tower", 30), ("gate", 70), ("taj", 60), ("gopuram", 50), ("gateway", 60), ("tower", 40), ("fort", 60)):
-        w, d = ART[name]
-        g.append(f"%3Cpath transform='translate({x} 0)' d='{d}'/%3E"); x += w + gap
-    return (f"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {x} 130' width='{x}' height='130' "
-            f"fill='%23FBE8D6' fill-opacity='.55' stroke='%23E5B68E' stroke-width='1.2' stroke-linejoin='round'%3E"
-            f"%3Cpath d='M0 128h{x}' /%3E{''.join(g)}%3C/svg%3E\")")
-PALM = ('<path d="M0 0C-3 -20 3 -38 1 -56" fill="none" stroke="#A87A4E" stroke-width="3.2" stroke-linecap="round"/><g fill="none" stroke="#5F9C7E" stroke-width="3.4" stroke-linecap="round">'
-        '<path d="M1 -56q-11 -13 -25 -2M1 -56q-16 -2 -22 14M1 -56q-5 -16 -18 -19M1 -56q11 -13 25 -2M1 -56q16 -2 22 14M1 -56q5 -16 18 -19M1 -56q0 8 -5 17M1 -56q2 9 7 16"/></g>')
-def motif(name):
-    """One faint monument as an SVG data URI (the hero's, beside the label)."""
-    w, d = ART[name]
-    return (f"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} 130' width='{w}' height='130' fill='%23FBE8D6' fill-opacity='.55' "
-            f"stroke='%23E5B68E' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='{d}'/%3E%3C/svg%3E\")")
-SCENES = {   # backdrop images (user, 2026-11-25): slot -> final (file, media id, width, height), None = drawn stand-in: the Media Library has no India illustration
- "IMG-02": None, "IMG-03": None, "IMG-06": None, "IMG-07": None, "IMG-09": None,
-}
-def scene(slot, name, far=("tower", "gopuram")):
-    """A watercolour scene behind a section's heading, bleeding to the right edge, its base tucked behind the cards (the mock-up's backdrops)."""
-    if SCENES[slot]:
-        src, mid, w, h = SCENES[slot]
-        inner = (f'<picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" alt="" data-media="{mid}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>')
-        tag = ""
-    else:
-        w, d = ART[name]; k = min(1.38, 256 / w); x = 252 - w * k / 2
-        fw, fd = ART[far[0]]; gw, gd = ART[far[1]]
-        inner = (f'<svg viewBox="0 0 420 230" preserveAspectRatio="xMaxYMax meet"><g fill="#FBE3CC" stroke="#DCA77B" stroke-width="1.2" stroke-linejoin="round" opacity=".6">'
-                 f'<path transform="translate({x - fw * .72:.0f} 110) scale(.75)" d="{fd}"/><path transform="translate({x + w * k - 18:.0f} 96) scale(.85)" d="{gd}"/></g>'
-                 f'<path transform="translate({x:.0f} {206 - 128 * k:.0f}) scale({k:.3f})" d="{d}" fill="#F5D2AE" stroke="#A9673C" stroke-width="1.15" stroke-linejoin="round"/>'
-                 f'<path d="M60 230V210q40 -7 90 -4t120 -1 90 2 60 -3V230z" fill="#BFDDE0" opacity=".8"/><path d="M110 214h60M200 219h80M300 213h70M150 224h50" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>'
-                 f'<g transform="translate({x - 20:.0f} 208) scale(1.05)">{PALM}</g><g transform="translate({x + w * k + 16:.0f} 208) scale(1.25)">{PALM}</g><g transform="translate({x + w * k + 48:.0f} 210) scale(.8)">{PALM}</g></svg>')
-        tag = ' data-standin="drawn"'
-    return f'<div class="lt-scene lt-lowhide" aria-hidden="true"><figure class="lt-scene__img{"" if SCENES[slot] else " lt-scene__img--svg"}" data-img="{slot}"{tag}>{inner}</figure></div>'
-def curve(i=0):
-    """The connector line with coloured dots, beside a heading that has no drawing."""
-    ds = ["M4 74C44 92 62 24 110 46S176 70 216 14", "M4 24C40 4 66 78 112 58S170 4 216 40"][i % 2]
-    pts = [[(4, 74, "a"), (87, 41, "t"), (150, 54, "k"), (216, 14, "c0")], [(4, 24, "t"), (84, 56, "k"), (150, 35, "a"), (216, 40, "p")]][i % 2]
-    return (f'<svg class="lt-curve" viewBox="0 0 224 92" aria-hidden="true"><path d="{ds}"/>'
-            + "".join(f'<circle cx="{x}" cy="{y}" r="6.500" style="fill:var(--{c})"/>' for x, y, c in pts) + "</svg>")
+# ---------------------------------------------------------------- backdrop images (user, 2026-11-25: ChatGPT images only, no drawn scenery)
+# slot -> final (path under uploads, media id, width, height); None = empty slot with a soft colour wash until the image arrives (Stage 6).
+# Painted on plain white and multiplied into the section's cream, so the white ground disappears (prompts: image-prompts.md).
+BACKDROPS = {f"BG-0{i}": None for i in range(1, 9)}
+def backdrop(slot, cls):
+    """A decorative image behind a section: 'scene' beside a heading (right edge, base tucked behind the cards), or 'strip' along a section's base."""
+    b = BACKDROPS[slot]
+    img = "" if not b else (f'<picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{b[0]}" alt="" data-media="{b[1]}" width="{b[2]}" height="{b[3]}" '
+                            f'loading="lazy" decoding="async"></picture>')
+    return (f'<figure class="lt-bd {cls} lt-lowhide{"" if b else " lt-bd--empty"}" data-img="{slot}"{"" if b else " data-standin=" + chr(34) + "empty" + chr(34)} aria-hidden="true">{img}</figure>')
+def scene(slot): return backdrop(slot, "lt-scene")
+def strip(slot, where): return backdrop(slot, f"lt-strip lt-strip--{where}")
 
 # curve-cut photo shapes (objectBoundingBox units): (closed clip path, the open edge drawn as a thin line, dots on the edge: x%, y%, colour)
 CUT = {
@@ -153,9 +107,9 @@ def head(label, h2, intro=None, extra=""):
 
 PHOTOS = {  # stand-ins (Media Library, DOMAIN.md); the three 300x200 ones look soft until the final photos arrive (Stage 6)
  "IMG-01": ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, ""),
- "IMG-04": ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, ""),
- "IMG-05": ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, ""),
- "IMG-08": ("2025/04/Live-Talk-2-300x200-1.jpeg", 82304, 300, 200, ""),
+ "IMG-02": ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, ""),
+ "IMG-03": ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, ""),
+ "IMG-04": ("2025/04/Live-Talk-2-300x200-1.jpeg", 82304, 300, 200, ""),
 }
 def photo(slot, cut, pos="center", hero=False):
     src, mid, w, h, alt = PHOTOS[slot]
@@ -206,7 +160,6 @@ CSS = r"""
 .lt-s1{background:var(--cr)}
 .lt-s2{background:linear-gradient(180deg,#FBF0E1 0%,#FCF7EE 100%)}
 .lt-sky{padding-bottom:calc(var(--pad) + 62px)}
-.lt-sky::before{content:"";position:absolute;left:0;right:0;bottom:0;height:92px;background:@@SKY@@ repeat-x left bottom/auto 92px;pointer-events:none}
 /* header: connector line + dot, small label, serif heading */
 .lt-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin:0 0 26px;position:relative}
 .lt-eyebrow{font-size:13px!important;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--lab)!important;margin:0 0 8px!important;line-height:1.4!important;position:relative}
@@ -220,13 +173,20 @@ CSS = r"""
 .lt-hand{font-family:'Caveat','Segoe Script',cursive!important;font-weight:600;font-size:27px!important;line-height:1.05!important;color:#1C2E52;transform:rotate(-6deg);margin:0 14px 4px 0!important;white-space:nowrap;position:relative}
 .lt-hand::after{content:"";display:block;width:46px;height:0;margin:7px 0 0 4px;border-top:2.5px solid var(--k);border-radius:2px;transform:rotate(-4deg)}
 .lt-head--sc{--sw:clamp(320px,36cqi,620px);grid-template-columns:minmax(0,1fr) max(0px,calc(var(--sw) - var(--gut) - 78px))}
-.lt-scene{position:absolute;z-index:-1;right:calc(-1*var(--gut));width:var(--sw);top:calc(-1*var(--pad));bottom:-46px;pointer-events:none}
-.lt-scene__img{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);-webkit-mask-composite:source-in;mask-composite:intersect}
-.lt-scene__img img{width:100%;height:100%;object-fit:cover;object-position:100% 100%;display:block}
-.lt-scene__img--svg svg{position:absolute;right:0;bottom:0;width:100%;height:auto;aspect-ratio:420/230;max-height:100%;background:radial-gradient(closest-side at 66% 36%,rgba(170,210,224,.6),transparent),radial-gradient(closest-side at 46% 70%,rgba(252,216,184,.85),transparent),radial-gradient(closest-side at 88% 64%,rgba(252,216,184,.55),transparent)}
-.lt-curve{width:224px;height:92px;overflow:visible}
-.lt-curve path{fill:none;stroke:var(--k);stroke-width:1.8}
-.lt-curve circle{stroke:#fff;stroke-width:2}
+.lt-section:has(.lt-bd){isolation:isolate}
+.lt-section:has(.lt-scene)>.lt-wrap{z-index:auto}
+.lt-bd{position:absolute;z-index:-1;pointer-events:none;mix-blend-mode:multiply}
+.lt-bd picture,.lt-bd img{display:block;width:100%;height:100%;max-width:none}
+.lt-bd img{object-fit:cover}
+.lt-scene{right:calc(-1*var(--gut));width:var(--sw);top:calc(-1*var(--pad));bottom:-46px;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lt-scene img{object-position:100% 100%}
+.lt-scene.lt-bd--empty{background:radial-gradient(closest-side at 64% 42%,rgba(170,210,224,.24),transparent),radial-gradient(closest-side at 60% 74%,rgba(252,216,184,.4),transparent)}
+.lt-strip{left:0;bottom:0;width:64%;-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}
+.lt-strip img{object-position:50% 100%}
+.lt-strip--hero{bottom:-14px;height:clamp(96px,11cqi,150px);-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 24px);mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 24px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lt-strip--frame{width:100%;height:clamp(120px,16.5cqi,260px);-webkit-mask-image:none;mask-image:none}
+.lt-strip--cta{height:clamp(100px,10.4cqi,120px)}
+.lt-strip.lt-bd--empty{background:linear-gradient(0deg,rgba(252,216,184,.3),transparent)}
 /* icons */
 .lt-ic{width:52px;height:52px;border-radius:50%;background:var(--c,var(--k));color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .lt-ic svg{width:27px;height:27px}
@@ -271,8 +231,7 @@ CSS = r"""
 
 /* 1 HERO */
 .lt-hero{overflow:hidden;background:linear-gradient(100deg,#FDF9F2 0%,#FBF1E2 100%);padding-bottom:calc(var(--pad) - 14px)}
-.lt-hero__top{margin-top:calc(-1*var(--pad));padding-top:var(--pad);position:relative;z-index:1}
-.lt-hero__text::after{content:"";position:absolute;right:5%;top:-46px;width:128px;height:70px;background:@@TAJ@@ no-repeat right bottom/contain;pointer-events:none}
+.lt-hero__top{margin-top:calc(-1*var(--pad));padding-top:var(--pad);position:relative}
 .lt-ph--hero{right:0;top:0;bottom:-22px;width:50%}
 .lt-hero__text{width:53%;padding:8px 0 25px;position:relative}
 .lt-hero .lt-eyebrow{margin-bottom:12px!important}
@@ -440,20 +399,20 @@ CSS = r"""
 .lt-form .lt-ctop .lt-ic svg{width:29px;height:29px}
 .lt-form .lt-ctop i{flex:1;height:2px;background:var(--k);opacity:.7;position:relative;margin-right:8px}
 .lt-form .lt-ctop i::after{content:"";position:absolute;right:-8px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--pe)}
-.lt-side{padding:22px 22px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.lt-side{padding:20px 22px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .lt-side .lt-ctop{margin:0 0 2px}
 .lt-side .lt-ctop h3{font-size:24px}
-.lt-prom{flex:3 1 auto;display:grid;grid-auto-rows:1fr;gap:10px}
-.lt-prom li{display:flex;gap:14px;align-items:center;background:var(--tt);border-radius:14px;padding:9px 14px;font-size:15.5px;line-height:1.3}
+.lt-prom{flex:3 1 auto;display:grid;grid-auto-rows:1fr;gap:8px}
+.lt-prom li{display:flex;gap:14px;align-items:center;background:var(--tt);border-radius:14px;padding:6px 14px;font-size:15.5px;line-height:1.3}
 .lt-prom b{display:block;font-family:var(--hf);font-size:19px;line-height:1.2;color:var(--n);margin-bottom:2px}
-.lt-side h4{font-size:20px;margin:0 0 10px;color:var(--n)}
+.lt-side h4{font-size:20px;margin:0 0 7px;color:var(--n)}
 .lt-adv{padding:2px}
-.lt-hlp{display:grid;gap:7px}
+.lt-hlp{display:grid;gap:5px}
 .lt-hlp li{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.25}
 .lt-hlp svg{width:24px;height:24px;color:var(--lab);flex:none}
 .lt-hlp b{display:block;color:var(--n)}
-.lt-direct{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin:0 -22px;padding:14px 22px 16px;background:linear-gradient(180deg,#FBE4D6,#FCEBDD);border-top:1px solid var(--gl)}
-.lt-dir{display:grid;gap:9px}
+.lt-direct{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin:0 -22px;padding:10px 22px 13px;background:linear-gradient(180deg,#FBE4D6,#FCEBDD);border-top:1px solid var(--gl)}
+.lt-dir{display:grid;gap:7px}
 .lt-dir li{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.3}
 .lt-dir a{display:block;font-weight:600;font-size:17px;color:var(--n);overflow-wrap:anywhere}
 .lt-dir a:hover{color:var(--k2)}
@@ -494,7 +453,7 @@ CSS = r"""
 .lt-form .forminator-ui .forminator-label{display:block!important;font-size:14px!important;font-weight:600!important;color:var(--n)!important;margin:0 0 6px!important;line-height:1.3!important;font-family:'Hind',sans-serif!important}
 .lt-form .forminator-ui .forminator-required{color:#C8372D!important}
 .lt-form .forminator-ui input.forminator-input,.lt-form .forminator-ui textarea.forminator-textarea{width:100%!important;height:48px!important;border:1px solid #D9CDBF!important;border-radius:10px!important;background:#fff!important;padding:0 14px!important;font-size:15px!important;color:var(--n)!important;font-family:'Hind',sans-serif!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s}
-.lt-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:256px!important;padding:12px 14px!important;resize:vertical}
+.lt-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:140px!important;padding:12px 14px!important;resize:vertical}
 .lt-form .forminator-ui input.forminator-input:focus,.lt-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--k)!important;box-shadow:0 0 0 3px rgba(200,80,28,.18)!important;outline:0!important}
 .lt-form .forminator-ui .iti{display:block!important;width:100%!important}
 .lt-form .forminator-ui .iti input[type=text],.lt-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
@@ -508,18 +467,16 @@ CSS = r"""
 .lt-form .forminator-ui .select2-selection__rendered{padding:0 14px!important;font-size:15px!important;color:var(--n)!important;line-height:46px!important}
 .lt-form .forminator-ui form,.lt-form form.forminator-ui{display:flex!important;flex-wrap:wrap;justify-content:space-between}
 .lt-form form.forminator-ui>.forminator-row{flex:0 0 calc(100% + 16px);max-width:none!important}
-.lt-form form.forminator-ui>.forminator-row:has(.forminator-field-captcha){flex:0 0 320px;margin-bottom:0!important;width:auto!important}
-.lt-form form.forminator-ui>.forminator-row-last{flex:1 1 0;width:auto!important;margin-left:8px!important}
 .lt-form form.forminator-ui>.forminator-response-message{flex:0 0 100%}
 .lt-form .forminator-ui .forminator-checkbox__label,.lt-form .forminator-ui .forminator-checkbox__label p{font-size:14px!important;color:var(--ink)!important;line-height:1.45!important;margin:0!important}
 .lt-form .forminator-ui .forminator-checkbox__label{margin:0 0 0 10px!important}
 .lt-form .forminator-ui .forminator-checkbox-box{border-color:var(--k)!important}
-.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:76px!important;margin:1px 0 0!important;background:linear-gradient(180deg,#CE5620,#BF4714)!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important;font-family:'Hind',sans-serif!important;box-shadow:0 14px 24px -14px rgba(184,69,18,.95)!important;cursor:pointer;transition:background .2s}
+.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;margin:0!important;background:linear-gradient(180deg,#CE5620,#BF4714)!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important;font-family:'Hind',sans-serif!important;box-shadow:0 14px 24px -14px rgba(184,69,18,.95)!important;cursor:pointer;transition:background .2s}
 .lt-form .forminator-ui .forminator-button-submit:hover{background:#A63C0E!important}
 .lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
 .lt-form .forminator-module-edit-link{display:none!important}
 .lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
-@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}.lt-hero .lt-hero__foot{margin-top:2px}}
+@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}.lt-hero .lt-hero__foot{margin-top:2px}.lt-section.lt-sky{padding-bottom:36px}}
 
 /* RESPONSIVE (container queries: left side header; the column is ~1095px at a 1440px window) */
 @container lt (max-width:1200px){
@@ -542,12 +499,10 @@ CSS = r"""
 .lt-dir a{font-size:16px}
 .lt-regions p span{font-size:14px;padding:5px 8px 3px}
 .lt-ph--hero{width:46%}
-.lt-hero__text::after{display:none}
 .lt-hero__text{width:56%}
 .lt-hero .lt-btns{gap:10px}
 .lt-hero .lt-btn{padding:2px 15px 0}
 .lt-map text{font-size:20px}
-.lt-form .forminator-ui textarea.forminator-textarea{min-height:170px!important}
 }
 @container lt (max-width:980px){
 .lt-g5,.lt-flow,.lt-facts{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -571,7 +526,7 @@ CSS = r"""
 }
 @container lt (max-width:920px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-head .lt-scene,.lt-head .lt-curve,.lt-hero .lt-hand,.lt-cta .lt-hand{display:none}
+.lt-head .lt-hand,.lt-head .lt-scene,.lt-hero .lt-hand,.lt-cta .lt-hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:0 0 22px}
 .lt-hero h1,.lt-hero__desc{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
@@ -589,7 +544,6 @@ CSS = r"""
 .lt-fcol:nth-child(3){border-left:0;padding-left:0}
 .lt-fcol:nth-child(even){padding-right:0}
 .lt-fcol:nth-child(n+3){border-top:1px solid #E5E1DA;padding-top:20px;margin-top:12px}
-.lt-form .forminator-ui textarea.forminator-textarea{min-height:140px!important}
 }
 @container lt (max-width:720px){
 .lt-band{flex-wrap:wrap}
@@ -597,8 +551,6 @@ CSS = r"""
 }
 @container lt (max-width:600px){
 .lt-section{padding:36px 0}
-.lt-sky{padding-bottom:104px}
-.lt-cta{padding-bottom:96px}
 .lt-hero__top{margin-top:-36px;padding-top:36px}
 .lt-wrap{--gp:18px}
 .lt-lead{width:40px;margin-right:6px}
@@ -626,9 +578,6 @@ CSS = r"""
 .lt-prom,.lt-hlp,.lt-dir{grid-template-columns:minmax(0,1fr)}
 .lt-prom li,.lt-hlp li{align-items:center}
 .lt-direct{margin:0 -16px;padding:18px 16px 20px}
-.lt-form form.forminator-ui>.forminator-row-last{flex:0 0 calc(100% + 16px);margin:14px -8px 0!important}
-.lt-form form.forminator-ui>.forminator-row:has(.forminator-field-captcha){flex:0 0 calc(100% + 16px)}
-.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{height:54px!important}
 .lt-form .lt-ctop h3{white-space:normal}
 .lt-form .lt-ctop i{display:none}
 .lt-faq__a{padding-left:18px}
@@ -654,8 +603,8 @@ def scope(css):
     return re.sub(r"\n\s*", "\n", out).strip()
 
 V = dict(D["VARS"]); V["c0"] = V.pop("c")          # --c is the card colour in this CSS, so coral is --c0
-CSS = scope(CSS).replace("@@SKY@@", "var(--m-sky)").replace("@@TAJ@@", "var(--m-taj)")       # the motif goes in once, as a custom property (url(data:) stays inside <style>)
-RAW = kb.with_vars(RAW, V).replace("--lab:", f"--m-sky:{skyline()};--m-taj:{motif('taj')};--lab:", 1)
+CSS = scope(CSS)
+RAW = kb.with_vars(RAW, V)
 CSS = RAW.strip() + "\n" + CSS
 
 # ---------------------------------------------------------------- sections
@@ -671,7 +620,7 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-hero">
 <p class="lt-hero__desc">Help your people in India approach professional conversations more confidently and build meaningful work relationships.</p>
 {BTNS}
 </div></div>
-{photo("IMG-01", "hero", "42% 30%", hero=True)}{hand("Conversations", "Create", "Opportunities")}</div>
+{strip("BG-01", "hero")}{photo("IMG-01", "hero", "42% 30%", hero=True)}{hand("Conversations", "Create", "Opportunities")}</div>
 <div class="lt-wrap lt-hero__foot"><ul class="lt-facts">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in facts)}</ul></div>
 </section>''')
 
@@ -687,7 +636,7 @@ able = ["Manage anxiety and start conversations", "Listen actively and build rap
 ticks = lambda xs: "".join(f"<li>{I('check')}<span>{x}</span></li>" for x in xs)
 H.append(f'''<section id="lt-about" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("What is this lunch talk about?", "What Is This Lunch Talk Really About?", "Fear of networking is the nervousness or discomfort many people feel when meeting and speaking with someone new at work. In India's fast-growing, relationship-led workplaces, from IT and manufacturing to financial services and healthcare, one good conversation often opens the next door. This lunch talk turns that discomfort into practical habits people can use straight away.", scene("IMG-02", "gateway"))}
+{head("What is this lunch talk about?", "What Is This Lunch Talk Really About?", "Fear of networking is the nervousness or discomfort many people feel when meeting and speaking with someone new at work. In India's fast-growing, relationship-led workplaces, from IT and manufacturing to financial services and healthcare, one good conversation often opens the next door. This lunch talk turns that discomfort into practical habits people can use straight away.", scene("BG-02"))}
 <div class="lt-card lt-hover lt-known c-k"><div class="lt-ctop">{ic("tag")}<h3>Commonly known as</h3></div><ul class="lt-pills">{"".join(f'<li class="c-{c}">{t}</li>' for c, t in known)}</ul></div>
 <div class="lt-card lt-tint lt-hover lt-panel c-t"><div class="lt-ctop">{ic("target")}<h3>Why it matters at work</h3></div><ul class="lt-why">{"".join(f'<li class="c-{c}">{ic(i)}<span><b>{t}</b>{d}</span></li>' for i, c, t, d in why)}</ul></div>
 <div class="lt-panels lt-panel">
@@ -706,7 +655,7 @@ steps = [("bulb", "Adopt a Growth Mindset", "See every conversation as a chance 
          ("door", "Join and Leave Conversations", "Enter, contribute and step away politely."),
          ("idcard", "Exchange Details Gracefully", "Share contacts without seeming pushy."),
          ("mail", "Follow Up After the Event", "Send a short, personal note that keeps it going.")]
-H.append(f'''<section id="lt-framework" class="lt-section lt-s2 lt-sky">
+H.append(f'''<section id="lt-framework" class="lt-section lt-s2 lt-sky">{strip("BG-03", "frame")}
 <div class="lt-wrap">
 {head("The framework", "The 10-Step Networking Confidence Framework", "Ten practical steps that carry people from the nerves before an event, through the conversations, to the follow-up after it.", hand("Small Conversations,", "Big Opportunities"))}
 <ol class="lt-steps">{"".join(f'<li class="lt-card lt-hover lt-step c-{ROT[i % 5]}"><span class="lt-num">{i + 1}</span><span class="lt-step__i">{I(n)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(steps))}</ol>
@@ -726,7 +675,7 @@ durs = [("30", "Awareness Boost", "A quick confidence lift for busy teams."),
 DC = ["k", "t", "b", "c", "a"]
 H.append(f'''<section id="lt-agenda" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Session formats", "Flexible Agenda. Practical Learning.", "Choose 30, 45, 60, 90 or 120 minutes. Every length follows the same five steps, with practical takeaways your people can use at work.", scene("IMG-03", "gate", ("gopuram", "tower")))}
+{head("Session formats", "Flexible Agenda. Practical Learning.", "Choose 30, 45, 60, 90 or 120 minutes. Every length follows the same five steps, with practical takeaways your people can use at work.", scene("BG-04"))}
 <div class="lt-flowbox"><svg class="lt-wavy" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 34C30 20 60 6 100 8S170 44 200 44S260 8 300 8S370 44 400 44S460 8 500 8S570 44 600 44S660 8 700 8S770 44 800 44S860 6 900 8S970 20 1000 4"/></svg>
 <ol class="lt-flow">{"".join(f'<li class="lt-card lt-hover c-{ROT[i]}">{ic(n)}<h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(flow))}</ol></div>
 <div class="lt-card lt-durs"><div class="lt-durs__l c-k">{ic("clock")}<span>Choose the session length that fits you</span></div>{"".join(f'<div class="lt-dur lt-hover c-{DC[i]}{" lt-dur--pop" if m == "60" else ""}">{"<span class=lt-pop>Most popular</span>" if m == "60" else ""}<b>{m}</b><small>Minutes</small><h3>{n}</h3><p>{d}</p></div>' for i, (m, n, d) in enumerate(durs))}</div>
@@ -740,7 +689,7 @@ aud = [("cap", "k", "Early-Career Professionals", "Build confidence and a first 
        ("network", "b", f"Cross-Functional {A} Project Teams", "Break silos and work together more easily.")]
 H.append(f'''<section id="lt-audience" class="lt-section lt-s2">
 <div class="lt-wrap">
-{head("Who should attend?", "Who Will Get the Most From This Session?", "For professionals at every stage who want to feel more at ease meeting new people, build stronger work relationships and open up new opportunities.", curve(0))}
+{head("Who should attend?", "Who Will Get the Most From This Session?", "For professionals at every stage who want to feel more at ease meeting new people, build stronger work relationships and open up new opportunities.")}
 <div class="lt-grid lt-g5">{"".join(f'<div class="lt-card lt-tint lt-hover lt-aud c-{c}">{ic(n)}<h3>{t}</h3><p>{d}</p></div>' for n, c, t, d in aud)}</div>
 </div></section>''')
 
@@ -753,9 +702,9 @@ sits = [("calendar", "k", "Industry Events", "Meet new people, hear about trends
         ("laptop", "c", "Online Professional Networking", "Make a good impression in messages and video calls.")]
 H.append(f'''<section id="lt-workplace" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.")}
+{head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.", hand("Conversations Open Doors", "to New Opportunities"))}
 <div class="lt-wp"><div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div>
-<div class="lt-wp__photo">{photo("IMG-04", "wp", "50% 30%")}</div></div>
+<div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 30%")}</div></div>
 {band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
 </div></section>''')
 
@@ -768,7 +717,7 @@ H.append(f'''<section id="lt-delivery" class="lt-section lt-s2">
 <div class="lt-wrap">
 <div class="lt-del__top"><div>{head("Delivery options", "Choose How Your Team Joins", "Bring meaningful conversations to your people in the format that works best for your team. Each one is led live by a trainer and keeps everyone involved.")}
 <ul class="lt-notes">{"".join(f"<li>{I(n)}{t}</li>" for n, t in notes)}</ul></div>
-<div class="lt-del__photo">{photo("IMG-05", "del", "50% 60%")}</div></div>
+<div class="lt-del__photo">{photo("IMG-03", "del", "50% 60%")}</div></div>
 <div class="lt-grid lt-g3 lt-modes">{"".join(f'<div class="lt-card lt-tint lt-hover lt-mode c-{c}"><div class="lt-ctop">{ic(n)}<h3>{t}</h3></div><p>{d}</p><ul class="lt-ben">{"".join(f"<li>{I(i)}<span>{b}</span></li>" for i, b in bs)}</ul></div>' for n, c, t, d, bs in modes)}</div>
 </div></section>''')
 
@@ -780,7 +729,7 @@ opts = [("target", "k", "Your Objectives", "We align the session with your busin
         ("sliders", "p", f"Your Session Length {A} Interaction", "From 30 to 120 minutes, from a focused talk to a hands-on workshop.")]
 H.append(f'''<section id="lt-customise" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Customisable for you", "Built Around Your People and Context", "Every organisation is different. We tailor each lunch talk to your goals, people and workplace, so the conversations feel relevant and practical.", scene("IMG-06", "taj"))}
+{head("Customisable for you", "Built Around Your People and Context", "Every organisation is different. We tailor each lunch talk to your goals, people and workplace, so the conversations feel relevant and practical.", scene("BG-05"))}
 <div class="lt-grid lt-g5">{"".join(f'<div class="lt-card lt-tint lt-hover lt-opt c-{c}">{ic(n)}<h3>{t}</h3><p>{d}</p></div>' for n, c, t, d in opts)}</div>
 {band("form", "c", "We'll Customise It for Your Team.", "Tell us about your people and goals, and we will suggest the right setup.", "Explore Customisation Options", CUSTOM or "#lt-contact", external=bool(CUSTOM))}
 </div></section>''')
@@ -845,7 +794,7 @@ def inmap():
 how = [("building", "k", "Onsite at your workplace"), ("pin", "t", "At a venue we arrange in your city"), ("laptop", "c", "Live online, anywhere in India")]
 H.append(f'''<section id="lt-locations" class="lt-section lt-s2">
 <div class="lt-wrap">
-{head("Lunch talks across India", "Lunch Talks Across India", "We deliver lunch talks at your office, at an arranged venue or live online, so teams in different cities can share the same practical session.")}
+{head("Lunch talks across India", "Lunch Talks Across India", "We deliver lunch talks at your office, at an arranged venue or live online, so teams in different cities can share the same practical session.", hand("Different Cities, Same", "Meaningful Conversations"))}
 <div class="lt-loc"><div class="lt-card lt-mapcard">{inmap()}</div>
 <div class="lt-locr"><ul class="lt-card lt-regions">{"".join(f'<li class="c-{c}">{ic("pin", "lt-ic--sm")}<div><h3>{t}</h3><p>{"".join(f"<span>{SHOW.get(n, n)}</span>" for n in cs)}</p></div></li>' for t, c, cs in REG)}</ul>
 <ul class="lt-how">{"".join(f'<li class="lt-card lt-tint c-{c}">{ic(n, "lt-ic--sm")}<span>{t}</span></li>' for n, c, t in how)}</ul></div></div>
@@ -861,14 +810,14 @@ rel = [("chat", "k", "Communication Strategies", "Speak clearly, listen well and
 RTOP = '<svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C90 -6 170 40 260 22S360 4 400 14V34H0z"/><path vector-effect="non-scaling-stroke" d="M0 15C90 -13 170 33 260 15S360 -3 400 7"/></svg>'
 H.append(f'''<section id="lt-related" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Top 6 lunch talks for India", "Keep Building Your People Skills", "More lunch talks that help your people communicate better, work together more easily and build professional relationships.", scene("IMG-07", "fort", ("gopuram", "tower")))}
+{head("Top 6 lunch talks for India", "Keep Building Your People Skills", "More lunch talks that help your people communicate better, work together more easily and build professional relationships.", scene("BG-06"))}
 <div class="lt-grid lt-g3 lt-rels">{"".join(f'<a class="lt-card lt-tint lt-hover lt-rel c-{c}" href="{SITE}/{u}/" target="_blank" rel="noopener"><span class="lt-rel__top">{RTOP}{ic(n)}</span><span class="lt-rel__body"><span><h3>{t}</h3><p>{d}</p></span><span class="lt-rel__go">{I("arrow")}</span></span></a>' for n, c, t, d, u in rel)}</div>
 {band("head", "t", "Not Sure Which Topic Is Right for Your Team?", "Browse every lunch talk we deliver in India and find the right fit.", "View All Lunch Talk Topics", HUB, external=True)}
 </div></section>''')
 
 # 11 CTA (before the FAQ: decision 3)
-H.append(f'''<section id="lt-cta" class="lt-section lt-sky lt-cta">
-{photo("IMG-08", "cta", "30% 20%")}
+H.append(f'''<section id="lt-cta" class="lt-section lt-sky lt-cta">{strip("BG-07", "cta")}
+{photo("IMG-04", "cta", "30% 20%")}
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Turn Networking Anxiety Into Confident Connection", "Give the people in your Indian organisation practical tools, a fresh perspective and a supportive space to feel confident in professional conversations.")}
 {BTNS}{hand("More Confident Conversations, Brighter Opportunities")}</div></div></section>''')
@@ -899,7 +848,7 @@ prom = [("bolt", "t", "Fast Response", "We reply within 1 business day."), ("use
 help_ = [("laptop", "Delivery format", "Onsite, virtual or hybrid"), ("calendar", "Scheduling", "Dates, times and multiple sessions"), ("sliders", "Customisation", "Goals, examples and situations")]
 H.append(f'''<section id="lt-contact" class="lt-section lt-s2">
 <div class="lt-wrap">
-{head("Get in touch", "Tell Us What Your Team Needs", "Share a few details about your team and goals, and we will come back to you with a tailored recommendation.", scene("IMG-09", "gateway", ("tower", "tower")))}
+{head("Get in touch", "Tell Us What Your Team Needs", "Share a few details about your team and goals, and we will come back to you with a tailored recommendation.", scene("BG-08"))}
 <div class="lt-ct">
 <div class="lt-card lt-form"><div class="lt-ctop c-k">{ic("pencil")}<h3>Enquiry Form</h3><i></i></div>
 [forminator_form id="{FORM_ID}"]
