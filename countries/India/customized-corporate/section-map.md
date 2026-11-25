@@ -104,6 +104,6 @@ Stand-ins: 3 Media Library IDs **(check, needs the sign-in)**.
 ## Open questions (default = used if you say "use defaults")
 1. Reviews are Singapore clients, as on India's page. *Default: use them. The course page may also need reviews; we'd keep the three above for this page.*
 2. Map: 8 pins, or all 10 of the mock-up's footer (adds Gurugram, Noida, both inside the Delhi region)? *Default: 8.*
-3. India's outline: the borders are geoBoundaries' version. Indian rules expect Survey of India's borders (Jammu & Kashmir, Ladakh, Arunachal). *Default: use the data and you look at the drawing before launch.*
+3. India's outline: the borders are geoBoundaries' version. Indian rules expect Survey of India's borders (Jammu & Kashmir, Ladakh, Arunachal). The Lunch Talk session rendered the map data (2026-11-25): by eye it includes full J&K, Ladakh (with Aksai Chin) and Arunachal; not compared with a Survey of India source. *Default: use the data and you look at the drawing before launch.*
 4. Brochure: link to `/download-course-brochure/`? *Default: leave it out (no PDF found there).*
 5. Photos: 3. *Default: yes; topic tiles use icons.*
