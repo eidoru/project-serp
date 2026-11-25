@@ -4,18 +4,15 @@
   python3 -I countries/India/customized-corporate/build-page.py [out.html]   (default: page-copy.html here)
 Started from products/customized-corporate/tools/starter-build.py; technique (subgrid cards, container queries, form
 grid, map) from the first finished builder; the look is India's own mock-ups (DESIGN.md), the words section-map.md.
-Site facts: ../DOMAIN.md · palette: DESIGN.md → Build values · drawn stand-ins for the backdrop images: skyline.py · map: ../map/india-map.json.
+Site facts: ../DOMAIN.md · palette: DESIGN.md → Build values · backdrop images: BACKDROPS · map: ../map/india-map.json.
 Spelling: US. First written 2026-11-25."""
 import json, os, sys
-from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared", "tools"))
-sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import kti_build as kb
 import kti_starter as ks
-import skyline as art
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "page-copy.html")
 S = kb.site(HERE)
@@ -38,8 +35,8 @@ PHOTOS = {"IMG-01": ("2026/11/customized-corporate-training-india-hero.webp", 82
           "IMG-02": ("2026/11/customized-corporate-training-india-fit.webp", 82406, 1600, 1600, "A trainer speaking with a team around a meeting table in a modern Indian office"),
           "IMG-03": ("2026/11/customized-corporate-training-india-cta.webp", 82404, 2400, 1000, "The Gateway of India on the Mumbai waterfront under a pink and violet dusk sky")}
 
-# backdrop images (user, 2026-11-25): slot → final (path under uploads, Media ID, width, height); None = the drawn stand-in until
-# ChatGPT's image. White lines on black (screen): BG-01, BG-03. Grey lines on white (multiply): the others. The plain ground disappears.
+# backdrop images (user, 2026-11-25): slot → final (path under uploads, Media ID, width, height); None = an empty slot with a faint
+# wash until ChatGPT's image (no drawn scenery, design rule U22). White lines on black (screen): BG-01, BG-03. Grey lines on white (multiply): the others. The plain ground disappears.
 BACKDROPS = {"BG-01": None, "BG-02": None, "BG-03": None, "BG-04": None, "BG-05": None, "BG-06": None, "BG-07": None}
 
 # ---------------------------------------------------------------- icons (24x24)
@@ -81,14 +78,9 @@ FILL = {   # solid icons, as the mock-up's
 }
 I = kb.icons(LINE, FILL)
 
-def data_svg(d, w, h, sw=1.1):
-    s = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='{w}' height='{h}'><path d='{d}' fill='none' "
-         f"stroke='#000' stroke-width='{sw}' stroke-linecap='round' stroke-linejoin='round'/></svg>")
-    return 'url("data:image/svg+xml,' + quote(s, safe=" ='/:.,-") + '")'
-
 # ---------------------------------------------------------------- CSS (on top of kti_starter's base; every rule is .ct-page …)
 CSS = r"""
-.ct-page{--sky:@@SKY@@;--mandala:@@MANDALA@@;--t2:#026D74;--g2:#9E6B06;--m3:#8B1249;--line:#E2E0D8;--mut:#56657A;--pad:48px;
+.ct-page{--t2:#026D74;--g2:#9E6B06;--m3:#8B1249;--line:#E2E0D8;--mut:#56657A;--pad:48px;
  --hf:'Newsreader',Georgia,'Times New Roman',serif;--gut:max(32px,calc((100cqi - 1200px)/2 + 32px));
  container:ct / inline-size;background:var(--cr);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html:has(.ct-page){scroll-behavior:smooth}
@@ -109,7 +101,7 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .c-b{--c:var(--b)}
 .ct-page .ct-ic{color:var(--c)}
 .ct-page .ct-ic svg{width:100%;height:100%}
-/* backdrop images (BG-01…07); .is-drawn = the drawn stand-in */
+/* backdrop images (BG-01…07); .is-empty = a faint wash until the image arrives (U22) */
 .ct-page .ct-bd{position:absolute!important;margin:0!important;pointer-events:none;mix-blend-mode:multiply}
 .ct-page .ct-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
 .ct-page .ct-bd--hero{right:-70px;top:-110px;width:340px;height:340px;mix-blend-mode:screen;opacity:.2}
@@ -118,12 +110,11 @@ body:has(.ct-page) #main{padding:0!important}
 /* skyline strip: 15.6% of the page width in the flow; the image is 3:1, its empty top lies behind the content above */
 .ct-page .ct-bd--strip{position:relative!important;height:15.6cqi;margin:26px 0 calc(-1*var(--pad))!important}
 .ct-page .ct-bd--strip img{position:absolute;left:0;bottom:0;height:auto;aspect-ratio:3/1}
-.ct-page .ct-bd.is-drawn{mix-blend-mode:normal}
-.ct-page .ct-bd--hero.is-drawn{background:#8FB0CF;-webkit-mask:var(--mandala) center/contain no-repeat;mask:var(--mandala) center/contain no-repeat}
-.ct-page .ct-bd--mon.is-drawn{bottom:0;width:214px;height:128px;aspect-ratio:auto;background:#B4BEC5;-webkit-mask:var(--sky) 0 bottom/auto 100% repeat-x;mask:var(--sky) 0 bottom/auto 100% repeat-x}
-.ct-page #ct-journey .ct-bd--mon.is-drawn{width:222px;-webkit-mask-position:-823px bottom;mask-position:-823px bottom}
-.ct-page .ct-bd--enq.is-drawn{bottom:18px;width:auto;height:118px;aspect-ratio:auto;opacity:1;background:rgba(190,214,232,.5);-webkit-mask:var(--sky) center bottom/auto 100% repeat-x;mask:var(--sky) center bottom/auto 100% repeat-x}
-.ct-page .ct-bd--strip.is-drawn{height:120px;background:#A9B4BC;-webkit-mask:var(--sky) center bottom/auto 100% repeat-x;mask:var(--sky) center bottom/auto 100% repeat-x}
+.ct-page .ct-bd.is-empty{mix-blend-mode:normal;opacity:1}
+.ct-page .ct-bd--hero.is-empty{background:radial-gradient(closest-side,rgba(143,176,207,.16),transparent)}
+.ct-page .ct-bd--mon.is-empty{background:radial-gradient(closest-side,rgba(8,150,152,.1),transparent)}
+.ct-page .ct-bd--enq.is-empty{width:auto;height:150px;aspect-ratio:auto;background:linear-gradient(0deg,rgba(143,176,207,.16),transparent)}
+.ct-page .ct-bd--strip.is-empty{height:72px;background:linear-gradient(0deg,rgba(0,38,65,.07),transparent)}
 .ct-page .ct-wrap:has(.ct-bd--mon){z-index:auto;--mw:clamp(190px,25cqi,310px)}
 .ct-page .ct-headrow{position:relative;margin-bottom:30px}
 .ct-page .ct-headrow .ct-head{margin-bottom:0;padding-bottom:4px;max-width:min(800px,calc(100% - var(--mw) - 24px))}
@@ -459,7 +450,6 @@ body:has(.ct-page) #main{padding:0!important}
 @media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-hero__photo,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg,.ct-page .ct-bd{display:none!important}.ct-page .ct-enq__panel{padding-bottom:36px}.ct-page .ct-headrow .ct-head{max-width:none}}
 @media (prefers-reduced-motion:reduce){.ct-page *{transition:none!important}html:has(.ct-page){scroll-behavior:auto}}
 """
-CSS = CSS.replace("@@SKY@@", data_svg(art.skyline(), 1600, 170)).replace("@@MANDALA@@", data_svg(art.mandala(), 400, 400, 1.2))
 
 H = []
 def head(label, h2, intro=None, cls=""):
@@ -472,7 +462,7 @@ def bd(slot, cls):
     """A decorative image behind a section's content: never read out, hidden and not downloaded on phones."""
     b = BACKDROPS[slot]
     if not b:
-        return f'<figure class="ct-bd ct-bd--{cls} is-drawn" data-img="{slot}" data-standin="drawn" aria-hidden="true"></figure>'
+        return f'<figure class="ct-bd ct-bd--{cls} is-empty" data-img="{slot}" data-standin="empty" aria-hidden="true"></figure>'
     return (f'<figure class="ct-bd ct-bd--{cls}" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
             f'<img src="{UP}{b[0]}" alt="" data-media="{b[1]}" width="{b[2]}" height="{b[3]}" loading="lazy" decoding="async"></picture></figure>')
 def ask(cls): return f'<a class="ct-btn {cls}" href="#ct-enquire">Get a Custom Proposal {I("arrow")}</a>'
