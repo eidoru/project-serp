@@ -376,7 +376,6 @@ CSS = r"""
 .lt-cta__text{width:57%;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .lt-cta .lt-intro{max-width:560px}
 .lt-cta .lt-head{margin:0 0 20px}
-.lt-cta .lt-hand{align-self:flex-start;margin:24px 0 0 6px!important;font-size:25px!important;transform:rotate(-2deg)}
 
 /* 12 FAQ */
 .lt-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;align-items:start}
@@ -526,7 +525,7 @@ CSS = r"""
 }
 @container lt (max-width:920px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-head .lt-scene,.lt-hero .lt-hand,.lt-cta .lt-hand{display:none}
+.lt-strip--hero,.lt-head .lt-hand,.lt-head .lt-scene,.lt-hero .lt-hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:0 0 22px}
 .lt-hero h1,.lt-hero__desc{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
@@ -657,7 +656,7 @@ steps = [("bulb", "Adopt a Growth Mindset", "See every conversation as a chance 
          ("mail", "Follow Up After the Event", "Send a short, personal note that keeps it going.")]
 H.append(f'''<section id="lt-framework" class="lt-section lt-s2 lt-sky">{strip("BG-03", "frame")}
 <div class="lt-wrap">
-{head("The framework", "The 10-Step Networking Confidence Framework", "Ten practical steps that carry people from the nerves before an event, through the conversations, to the follow-up after it.", hand("Small Conversations,", "Big Opportunities"))}
+{head("The framework", "The 10-Step Networking Confidence Framework", "Ten practical steps that carry people from the nerves before an event, through the conversations, to the follow-up after it.")}
 <ol class="lt-steps">{"".join(f'<li class="lt-card lt-hover lt-step c-{ROT[i % 5]}"><span class="lt-num">{i + 1}</span><span class="lt-step__i">{I(n)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(steps))}</ol>
 </div></section>''')
 
@@ -689,7 +688,7 @@ aud = [("cap", "k", "Early-Career Professionals", "Build confidence and a first 
        ("network", "b", f"Cross-Functional {A} Project Teams", "Break silos and work together more easily.")]
 H.append(f'''<section id="lt-audience" class="lt-section lt-s2">
 <div class="lt-wrap">
-{head("Who should attend?", "Who Will Get the Most From This Session?", "For professionals at every stage who want to feel more at ease meeting new people, build stronger work relationships and open up new opportunities.")}
+{head("Who should attend?", "Who Will Get the Most From This Session?", "For professionals at every stage who want to feel more at ease meeting new people, build stronger work relationships and open up new opportunities.", hand("Different People,", "Shared Goals"))}
 <div class="lt-grid lt-g5">{"".join(f'<div class="lt-card lt-tint lt-hover lt-aud c-{c}">{ic(n)}<h3>{t}</h3><p>{d}</p></div>' for n, c, t, d in aud)}</div>
 </div></section>''')
 
@@ -702,7 +701,7 @@ sits = [("calendar", "k", "Industry Events", "Meet new people, hear about trends
         ("laptop", "c", "Online Professional Networking", "Make a good impression in messages and video calls.")]
 H.append(f'''<section id="lt-workplace" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.", hand("Conversations Open Doors", "to New Opportunities"))}
+{head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.")}
 <div class="lt-wp"><div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div>
 <div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 30%")}</div></div>
 {band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
@@ -820,7 +819,7 @@ H.append(f'''<section id="lt-cta" class="lt-section lt-sky lt-cta">{strip("BG-07
 {photo("IMG-04", "cta", "30% 20%")}
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Turn Networking Anxiety Into Confident Connection", "Give the people in your Indian organisation practical tools, a fresh perspective and a supportive space to feel confident in professional conversations.")}
-{BTNS}{hand("More Confident Conversations, Brighter Opportunities")}</div></div></section>''')
+{BTNS}</div></div></section>''')
 
 # 12 FAQ (KTI's published Lunch Talk answers, localised)
 cities = [SHOW.get(n, n) for _, _, c in REG for n in c]
@@ -838,7 +837,7 @@ def faq(i, q, a):
     return f'<details class="lt-faq c-{["k", "t", "c", "a"][(i - 1) % 4]}" name="lt-faq"><summary><span class="lt-num">{i}</span><span class="lt-faq__q">{q}</span>{I("chev")}</summary><div class="lt-faq__a"><p>{a}</p></div></details>'
 H.append(f'''<section id="lt-faq" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Frequently asked questions", "Questions Indian Organisations Ask Before Booking", "Quick answers about the talk, delivery options, customisation, group sizes and how to book.")}
+{head("Frequently asked questions", "Questions Indian Organisations Ask Before Booking", "Quick answers about the talk, delivery options, customisation, group sizes and how to book.", hand("Curious Questions,", "Clear Answers"))}
 <div class="lt-faqs"><div class="lt-faqcol">{"".join(faq(i + 1, q, a) for i, (q, a) in enumerate(faqs[:5]))}</div><div class="lt-faqcol">{"".join(faq(i + 6, q, a) for i, (q, a) in enumerate(faqs[5:]))}</div></div>
 </div></section>''')
 
@@ -882,5 +881,7 @@ H.append(f'''<footer id="lt-footer" class="lt-footer"><div class="lt-wrap"><div 
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hind:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">\n')
+_at = [i for i, x in enumerate(H) if "lt-hand" in x]   # design rule U21: 2 or 3 sections without a handwritten line between two that have one
+assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {_at}"
 n = ks.write_page(OUT, "lt", CSS, H, ks.base_js("lt"), FONTS)
 print(f"{OUT}: {n} bytes")

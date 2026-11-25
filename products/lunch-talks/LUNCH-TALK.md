@@ -41,7 +41,7 @@ disagree, the rules file wins: say so and fix this file.
 | no `P/section-map.md`, or no "Approved" line in it | read mock-ups | Stage 1 |
 | `section-map.md` approved, no `P/page-copy.html` | build | Stages 2–3 |
 | `page-copy.html`, no "Signed off" line in `P/review-notes.md` | review / tweaks | Stage 4 |
-| signed off, no `P/image-prompts.md` | photos | Stage 5 |
+| signed off, no `P/image-prompts.md`, or one with backdrop prompts only (no `IMG-01` block) | photos | Stage 5 |
 | `image-prompts.md`, `data-standin=` still in `page-copy.html` | waiting for images | Stage 6 when the user says they're uploaded |
 | no `data-standin=` left, Status in `C/DOMAIN.md` not "Live, checked" | SEO / Update / live check | read the last rows of `P/audit-log.md` |
 

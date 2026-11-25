@@ -65,5 +65,8 @@ sec("contact", "Get in touch", "Get in touch", "We reply within 1 working day: c
     f'\n[forminator_form id="{FORM_ID}"]\n')
 
 CSS = ks.base_css(X, D["VARS"], D["ROT"]) + CSS
+# design rule U21 (user, 2026-11-25): 2 or 3 sections without a handwritten line between two that have one
+_at = [i for i, x in enumerate(H) if f"{X}-hand" in x]
+assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {_at}"
 n = ks.write_page(OUT, X, CSS, H, ks.base_js(X))
 print(f"{OUT}: {n} bytes")

@@ -30,7 +30,7 @@ for a new domain.
 | 2 | Phone | Phone (`phone-1`) | ✓ | Validation **International**, national mode off, flag + dial-code picker, **default country = the domain's** (Seychelles `sc` +248 → Qatar `qa` +974) |
 | 2 | Team Size | Select (`select-1`) | ✓ | Placeholder "Select team size". Options **1-9 · 10-25 · 26-50 · Others** |
 | 3 | Team size (please specify) | Text (`text-1`) | ✓ when shown | Placeholder "e.g. 80 participants". **Visibility: show only if Team Size is "Others"** |
-| 4 | Message | Textarea (`textarea-1`), full width | ✓ | Placeholder "Tell us about your goals, topics of interest, or any specific requests..." · min height 140px |
+| 4 | Message | Textarea (`textarea-1`), full width | ✓ | Placeholder "Tell us about your goals, topics of interest, or any specific requests..." · min height 140px, not stretched to fill the card; the reCAPTCHA sits above the full-width Send button, never beside it (user, India, 2026-11-25) |
 | 5 | Consent | GDPR/Consent (`consent-1`) | ✓ | "I agree that Knowles Training Institute may contact me about this enquiry." |
 | 6 | — | reCAPTCHA (`captcha-1`) | ✓ | **v2 Checkbox**. Keys entered **by the user** (Forminator → Settings → CAPTCHA) |
 | — | — | Submit button | | Text **"Send Enquiry"** |

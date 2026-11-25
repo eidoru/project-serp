@@ -76,3 +76,16 @@ IMG-06 394×275 (567×230) · IMG-08 471×498. Backdrops for Stage 5: cream pape
 
 **Found:** the user's Update at 14:46 made Tweaks 1 live (content = `page-copy.html` then). Logged out: 200, 10 FAQs closed, form 82394 + 1 reCAPTCHA, no slideshow,
 no WPForms. Not set yet: template 100% Width, title bar, featured image, Yoast meta (Stage 6). The live page still has the 4 stand-in photos.
+
+## Tweaks 3 (user, 2026-11-25, same session as Tweaks 2) · preview only, sha `e709dec2fa0c05f2`
+| # | Asked | Done |
+|---|---|---|
+| 1 | Handwritten lines 2–3 sections apart, as a design rule ("ctc-hands": here `lt-hand`) | §1 hero, 5 audience, 9 locations, 12 FAQ: 3, 3 and 2 sections without one in between. Framework and CTA lost theirs. Same reading as the India course session. Rule U21 |
+| 2 | No vector images or skylines; ChatGPT images instead; prompts in `image-prompts.md`; maybe a design rule | all monuments, palms, skylines and the audience curve removed; 8 image slots (BG-01…08) with a faint wash until the images come; 8 prompts written; rule U22. Kept: the map, icons, label lines, photo edges, number badges, the wave on the related cards |
+| 3 | Shorter message box, side panel to match | box 256 → 140px; panel tightened; both cards 763 → 716px, level at 1440 and 1920 (716 = 716) |
+| 4 | reCAPTCHA above the Send button | stacked, button full width and 54px high, as Qatar, Pakistan, New Zealand |
+
+Checked on the preview at 320 / 375 / 768 / 1280 / 1440 / 1920 (the last save at 375 / 1280 / 1440 / 1920; 320 and 768 on the save before it): no sideways scroll, no uneven rows, nothing cut off in the side panel, hero gap 24px.
+Slots at 1440 (1920): BG-01 701×120 (1008×150) · BG-02 394×353 (567×283) · BG-03 1095×181 (1575×260) · BG-04, 06, 08 394×228 (567×230) · BG-05 394×275 (567×230) · BG-07 701×114 (1008×120).
+**Stage 5 still to do:** the 4 photo prompts (IMG-01…04) are not in `image-prompts.md` yet (layout not signed off).
+**Found:** the user's Update at 15:19 made Tweaks 2 live (sha be80352a66a5d4f0); logged out: 200, 10 FAQs closed, form 82394 + 1 reCAPTCHA, no slideshow, no bad links.
