@@ -36,7 +36,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page | URL (post ID, status) |
 |---|---|
 | Corporate training courses hub | https://india.knowlesti.com/corporate-training-courses-in-india/ (70103, publish; 14 category tabs; 2026-11-25) |
-| Customized page | (none: `/customised-…` and `/customized-corporate-training-in-india/` are both 404 signed out, 2026-11-25; its own session owns this row) |
+| Customized page | none yet: slug `customized-corporate-training-in-india` free, no Customized page in any status (signed-in check 2026-11-25); created in Stage 3 |
 | Lunch talks hub | https://india.knowlesti.com/lunch-talks-in-india/ (79578, publish, 100% Width) |
 | Contact · About | https://india.knowlesti.com/contact-us-2/ (13301; `/contact-us/` redirects to it) · https://india.knowlesti.com/about-us/ (13340) |
 | Privacy · Terms | https://india.knowlesti.com/privacy-policy/ (3) · https://india.knowlesti.com/terms-conditions/ (13170) · also linked in the footer: /accessibility/ · /cookies/ · /legal-disclaimer/ · /trademarks/ |
@@ -106,7 +106,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | Not started (2026-11-25): slug `customized-corporate-training-in-india` returns 404, no page with that title in public search; drafts not checked (needs the sign-in) |
+| Status | Not started (2026-11-25): slug `customized-corporate-training-in-india` returns 404, no Customized page in any status (signed-in REST search: draft, pending, private, future, trash, publish; 2026-11-25) |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | ← filled in after the first Save Draft |
@@ -114,7 +114,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | Preview URL | https://india.knowlesti.com/?page_id=<ID>&preview=true |
 | Live URL | ← filled in after the user publishes |
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
-| Customized form ID | (reuse on every Customized page of this domain) |
+| Customized form ID | (reuse on every Customized page of this domain; **Forminator is not installed**, plugin list read 2026-11-25: the user installs it, then export Pakistan 84407 → localise → import; From clyde@ssgc.group, name "Knowles Training Institute India", read in WP Mail SMTP) |
 | Final images | |
 | Featured image · Yoast | |
 

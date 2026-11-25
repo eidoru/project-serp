@@ -1,7 +1,8 @@
 # Section map: Customized Corporate Training in India
 
-*Not approved yet.* Stage 1 draft, 2026-11-25, written before Stage 0 was finished (the sign-in and the first-page
-decisions are still open). Facts marked **(check)** are rechecked after the user's sign-in.
+Approved: 2026-11-25 (user: "Use defaults", for the 9 first-page decisions and the 5 open questions)
+
+Stage 1, 2026-11-25. Facts marked **(check)** are rechecked in wp-admin.
 
 - **Mock-ups (design + copy):** `templates/template-1…4.png`, copied from `~/Downloads/India/Customise Page`; slices in `templates/sections/`.
 - **Contents:** `products/customized-corporate/rules/customized-checklist.md`; mock-up copy where it leaves the words open.
