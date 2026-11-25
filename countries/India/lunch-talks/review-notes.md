@@ -1,0 +1,46 @@
+# Review notes · India · Lunch Talk (Fear of Networking)
+
+First build, 2026-11-25: sha `fc8ed85f250eee9d`, saved as a **preview only** on 79787. The live page is unchanged (modified 2025-04-16).
+Waiting for the user's review.
+
+## Mock-up vs page (before the user's first review, 2026-11-25)
+| § | Matches the mock-up | Differs on purpose |
+|---|---|---|
+| 1 Hero | text left, curve-cut photo with the rust line and coloured dots, peach "Lunch Talk" pill, skyline, white strip of 5 facts, handwritten tagline in the cream corner | full H1 ("Lunch Talk in India"); 3 benefit phrases; facts "Delivered Across India"; no wall words |
+| 2 About | white card with 5 tinted pills, pale green "Why it matters" panel with 4 icons | two more cards (problems, participants leave able to); Gateway watercolour → line art |
+| 3 Framework | 10 white cards 5×2, number discs on a rust line that loops on the right | the staging page's 10 objectives; lotus and palms dropped; skyline in line art |
+| 4 Formats | 5 flow cards, overhanging circles on a dotted wave, white strip with 5 tinted duration tiles | Open … Commit; format names + "Most popular" badge; India Gate in line art |
+| 5 Audience | 5 tinted cards, centred solid circle, short rule under each title | line-art dome instead of the watercolour |
+| 6 Workplace | 2×3 white cards, curve-cut photo to the right edge, line with dots; photo = card grid height (465 = 465px at 1440, 402 = 402px at 1920) | lotus and skyline strip dropped; card band added |
+| 7 Delivery | pink, green and amber cards with a white benefit panel and 3 icon rows | 1 photo beside the intro instead of 3; 3 short facts beside it |
+| 8 Customise | 5 tinted cards, circle and text left, white band with a divider | industry card added, length + interaction joined; band button → `#lt-contact` (no Customized page yet) |
+| 9 Locations | text + 5 white region cards left, map right, pins in the region colour | real borders and true pins; line-art in the cards dropped; 3 delivery ways and a card band added |
+| 10 Related | 3×2 tinted cards, serif title, round arrow | photos → tinted icon panels; 1 line each; band |
+| 11 CTA | cream band, photo right with a curved edge, solid + outlined button, tagline, skyline | before the FAQ (decision 3) |
+| 12 FAQ | 2 columns, solid number circles in rotation, chevrons | 10 questions, all closed |
+| 13 Contact | white form card with the line and dot, side panel with solid circles and a dotted rule | SOP form fields; KTI's real contact details; "We can advise on" list added |
+| Footer | — | the KTI global footer, © 2026–2027 |
+
+Nothing is marked "needs fix". No section numbers (D1): the line and dots before each label stay.
+
+## Layout check (preview, signed in)
+| Width | Column | Result |
+|---|---|---|
+| 320 · 375 | 320 · 375 | no sideways scroll, photos hidden, one column, reCAPTCHA inside the form card (320) |
+| 768 | 753 | 3 + 2 card rows, 4 photos, hero photo under the text |
+| 1440 | 1095 | form card = side panel (852px), button pairs on one row |
+| 1920 | 1575 | same |
+| 1280 (extra) | 935 | button pair clear of the hero photo (fixed: it touched the photo in the first paste) |
+
+At every width: 1 visible H1 (the theme's title bar is hidden by our CSS), 10 FAQs closed, even card rows, no text under 12px outside the map,
+no broken images. FAQ opens one at a time (tested). 20 links on the site: all 200. No text runs over a photo (the hero tagline sits in the cut corner).
+Map labels are about 12 to 15px, except 11px at a 320px screen.
+
+## For the user
+- **Stand-ins:** 81946 (hero, no words in it) and three 300×200 photos, so workplace, delivery and CTA look soft. Final photos come in Stages 5–6.
+- **Delhi, Gurugram, Noida:** true dots almost touch (about 30 km apart), so the labels are on leader lines. Map borders as the user approved (question 6).
+- **Footer "Soft Skills"** goes to the filled Interpersonal Communication page (79607): the soft skills page is blank.
+- **Not set yet:** template 100% Width, title bar, theme footer, Show First Featured Image. A preview save would write the Avada options to the live page,
+  so they are set at Stage 6 in the tab the user clicks Update in (`stages.md`). The preview already looks right through the page's own CSS.
+- **Site problem, not ours:** on phones the theme's mobile logo is missing (`2016/04/agency_logo_mobile2x.png` does not load).
+- The enquiry form has not been test-submitted (the user's test, Stage 7).

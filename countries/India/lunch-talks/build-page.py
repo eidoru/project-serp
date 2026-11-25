@@ -256,8 +256,9 @@ CSS = r"""
 .lt-chip{display:inline-flex!important;align-items:center;gap:12px;background:var(--pe);color:var(--n)!important;font-weight:600;font-size:15px;line-height:1.2;border-radius:20px;padding:8px 18px 6px 14px;margin:0 0 14px!important}
 .lt-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:-2px}
 .lt-hero h1{font-size:clamp(34px,4.4cqi,58px)!important;font-weight:700!important;letter-spacing:-.032em!important;line-height:1.04!important;margin:0 0 14px!important;max-width:94%;text-wrap:balance}
-.lt-hero__tag{font-weight:600;color:var(--lab);font-size:16.5px;line-height:1.4;margin:0 0 8px!important;max-width:92%}
-.lt-hero__tag span{white-space:nowrap}
+.lt-hero__tag{font-weight:600;color:var(--lab);font-size:16.5px;line-height:1.4;margin:0 0 8px!important;max-width:94%;display:flex;flex-wrap:wrap;gap:0 18px}
+.lt-hero__tag span{display:flex;align-items:baseline;gap:8px}
+.lt-hero__tag span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
 .lt-hero__desc{font-size:18px;line-height:1.5;max-width:88%;margin:0 0 20px!important}
 .lt-hero .lt-hand{position:absolute;right:18px;bottom:22px;margin:0!important;z-index:2;font-size:clamp(21px,2.1cqi,27px)!important}
 .lt-hero__foot{position:relative;z-index:2;margin-top:-1px}
@@ -502,6 +503,12 @@ CSS = r"""
 
 /* RESPONSIVE (container queries: left side header; the column is ~1095px at a 1440px window) */
 @container lt (max-width:1060px){
+.lt-ph--hero{width:46%}
+.lt-hero__text{width:56%}
+.lt-hero .lt-btns{gap:10px}
+.lt-hero .lt-btn{padding:2px 15px 0}
+.lt-map text{font-size:20px}
+.lt-form .forminator-ui textarea.forminator-textarea{min-height:170px!important}
 .lt-regions{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lt-reg{grid-column:span 2}
 .lt-reg:nth-child(n+4){grid-column:span 3}
@@ -575,7 +582,6 @@ CSS = r"""
 .lt-facts li{border-left:0;border-top:1px solid var(--line);padding:10px 0}
 .lt-facts li:first-child{border-top:0}
 .lt-why li{border-left:0;padding:0}
-.lt-hero__tag span{white-space:normal}
 .lt-btns{flex-wrap:wrap}
 .lt-btns .lt-btn{flex:1 1 100%}
 .lt-btn{white-space:normal;text-align:center;padding:12px 20px}
@@ -621,7 +627,7 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-hero">
 <div class="lt-hero__top"><div class="lt-wrap"><div class="lt-hero__text">
 <p class="lt-chip">Lunch Talk</p>
 <h1>10 Ways to Overcome a Fear of Networking Lunch Talk in India</h1>
-<p class="lt-hero__tag"><span>Start conversations naturally</span> · <span>Build confidence in any room</span> · <span>Turn introductions into connections</span></p>
+<p class="lt-hero__tag"><span class="c-k">Start conversations naturally</span> <span class="c-t">Build confidence in any room</span> <span class="c-a">Turn introductions into connections</span></p>
 <p class="lt-hero__desc">Help your people in India approach professional conversations more confidently and build meaningful work relationships.</p>
 {BTNS}
 </div></div>

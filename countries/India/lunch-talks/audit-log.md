@@ -7,3 +7,7 @@
 | 3 | 2026-11-25 | 0 | Forminator installed by the user; Lunch Talk form **82394** imported from Qatar 90291 (user OK), re-export identical (sha 0a253491445686c5); Qatar's export call answered HTTP 500 once, retried | **live** (new form, not on any page yet) |
 | 4 | 2026-11-25 | 1 | `live-page.html` saved (sha 7b8a54d908650995); `section-map.md` + `DESIGN.md` drafted, waiting for approval | — |
 | 5 | 2026-11-25 | 1 | Section map approved (user: "Approve, use defaults") | — |
+| 6 | 2026-11-25 | 2 | `build-page.py` + `page-copy.html` built (stand-ins 81946 · 82302 · 82305 · 82304), `check-page.py` exit 0, looked at in local Firefox at 375 / 768 / 1095 / 1575 | — |
+| 7 | 2026-11-25 | 3 | Saved content of 79787 read again: identical to the committed `live-page.html` (sha 7b8a54d908650995, modified 2025-04-16), no autosave; `kti-browser.js` installed on this origin (sha c1de3fef0ae653d5) | — (browser storage only) |
+| 8 | 2026-11-25 | 3 | Editor 79787 (no other editor open): Text mode, 1 container (100% width, padding 0) + 1 Code Block; pasted (sha 299021d82927edee), Preview Changes; live page unchanged (REST + signed-out HTML) | preview only |
+| 9 | 2026-11-25 | 4 | Layout check; fixed at 1280: Browse button touched the hero photo, tagline dots; saved content unchanged (7b8a54d908650995), re-saved (sha **fc8ed85f250eee9d**), Preview Changes; checked at 320 / 375 / 768 / 1280 / 1440 / 1920; `review-notes.md` written. Next: the user reviews the preview | preview only |

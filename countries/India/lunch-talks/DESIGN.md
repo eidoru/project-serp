@@ -8,17 +8,20 @@
 - Fonts (user, 2026-11-25): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
 
 ## Look
+Current build: `build-page.py`, first preview 2026-11-25 (not signed off yet).
 | Element | India choice |
 |---|---|
 | Mood | warm cream pages, white and pastel cards, soft watercolour India; friendly and editorial |
 | Palette | cream `#FCF8F0` · navy-black headings `#040C26` · body `#36425A` · rust `#C8501C` (buttons, labels; `#B84512` for small text) · teal `#046C74` · coral `#E2474D` · amber `#D89B2A` · purple `#5C3CA4` · peach chip `#FCD8B8` |
 | Icon rotation | rust → teal → coral → amber → purple: **solid circles with white line icons** (amber and coral only behind white icons, never as text colour) |
-| Card tints | green `#E4F0EA` · pink `#FDE5DF` · blue `#E0F0F8` · amber `#FDF0D2` · lilac `#EAE6F4` (deepened a little from the mock-ups so they show on cream, D3) |
+| Card tints | green `#E4F0EA` · pink `#FDE5DF` · blue `#E0F0F8` · amber `#FDF0D2` · lilac `#E8E3F5` · peach `#FBE4D6` (as built: green `#E0EFE9`, pink `#FDE1DC`, blue `#DDEEF8`, amber `#FDEDC8`; deepened from the mock-ups so they show on cream, D3) |
+| Extra blue | `#2E86C1` (mock-up §5), one card in §4, §5, §8 and §10 · white numbers use deeper tones (amber `#A06706`, coral `#CB3640`) |
+| Section backgrounds | cream, alternating with a slightly deeper cream; a thin peach line between sections |
 | Headings | bold tight serif, one colour; small letter-spaced UPPERCASE rust label above · 1–2 line intro |
-| Signature motifs | (1) **thin rust connector line with coloured dots** (SVG), curving between sections and into the framework loop · (2) **handwritten Caveat tagline** with a short rust underline, in a few sections only, never over a photo |
+| Signature motifs | (1) **thin rust connector line with coloured dots** (SVG), curving between sections and into the framework loop · (2) **handwritten Caveat tagline** with a short rust underline, in hero, framework and CTA, never over a photo |
 | Photo shape | flowing **curve-cut edge** (hero, workplace, CTA) |
 | Buttons | solid rust with "→", white with a navy outline, 12 px radius |
-| Skyline | faint peach line-art monuments (SVG) at section bases, in 3 or 4 sections only; the watercolour art is dropped |
+| Skyline | faint peach line-art monuments (SVG) at section bases, in hero, framework and CTA; small line-art monuments on a soft wash beside the headings of About, Formats, Audience, Customise and Contact replace the watercolours |
 | Section spacing | 48px top and bottom, 36px on phones (user, 2026-11-25) |
 | Photos on phones | all hidden ≤767px (user, 2026-11-25) |
 | Dropped | logo/menu bar (U1), section numbers (D1; the line + dot stay), lotus and palms, template footer |

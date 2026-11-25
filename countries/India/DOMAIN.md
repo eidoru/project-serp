@@ -158,7 +158,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | not started: section map approved 2026-11-25, next is Stage 2 (build) |
+| Status | preview only: first build (sha fc8ed85f250eee9d, 2026-11-25), waiting for the user's review (Stage 4) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |
@@ -219,5 +219,9 @@ Unlike earlier countries, they show the **staging topic itself** (fear of networ
   the privacy page all have text. **Site problem to report, not ours to fix:** Adaptability & Flexibility (79807) opens
   its content with the heading "10 Ways To Overcome A Fear Of Networking Lunch Talk In India".
 - *Overcoming The Fear of Networking* (80164) also exists on this site and competes with this page.
+- **Editor facts (first paste, 2026-11-25):** Code Block Encoding is **on** (stored as base64); the editor opens in Visual mode, so switch to Text
+  (`switchEditors.go('content','html')`) before `kti.save`. Page column 1095 px at 1440, 1575 px at 1920, 935 px at 1280, 753 px at 768.
+- **Site problem to report, not ours to fix:** the theme's mobile logo `2016/04/agency_logo_mobile2x.png` does not load (seen at 375 px, 2026-11-25).
+- The old live page's WPForms fields change on every load (its spam trap): compare the saved content, not the page text.
 - Map: pins for §9 as in the mock-up: Delhi NCR (New Delhi), Gurugram, Noida, Jaipur, Mumbai, Pune, Ahmedabad, Bengaluru,
   Hyderabad, Chennai, Kochi, Kolkata, Bhopal, Indore, Raipur, Nagpur.
