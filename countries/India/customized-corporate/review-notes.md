@@ -118,7 +118,11 @@ decoration": one-off, easy to take back.
 - Pakistan course page: none (its drawn mosque is defined in the builder but not used on the page). Pakistan Customized: the enquiry panel's landmark photo is the panel background, fine.
 - Qatar, Pakistan and New Zealand Lunch Talks: no skyline or scenery band found.
 
-## SEO hand-over (user, 2026-11-25: "With Tweaks 1")
+## Live check (2026-11-25 17:16; sha cee477bcb745bc4c)
+Tweaks 2 approved (user). Clean, details in `audit-log.md` 24. 768 names the cut mandala again, on purpose. Images on a 375 load: none on clean loads; 10 entries only
+right after the pane shrank from 768 (not a page fault as far as seen). Still the user's: form test, map borders.
+
+## SEO hand-over (user, 2026-11-25: "With Tweaks 1"; done 17:15)
 Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don't ask again). For the session that puts in BG-01…07:
 1. Final preview first (now Tweaks 2, cee477bcb745bc4c), checked and approved by the user. The live page stays d98a1eae7956c5ee until the Update.
 2. Then, in **that same editor tab**, `kti.seo({… imageId: 82405})`; check `#_thumbnail_id` = 82405, template 100-width.php, title bar No,
