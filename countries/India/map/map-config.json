@@ -1,0 +1,79 @@
+{
+  "iso3": "IND",
+  "iso2": "in",
+  "out": "india-map.json",
+  "tolerance_deg": 0.06,
+  "min_area": 0.02,
+  "groups": {},
+  "places": {
+    "Mumbai": [
+      72.8692,
+      19.055
+    ],
+    "New Delhi": [
+      77.209,
+      28.6139
+    ],
+    "Bengaluru": [
+      77.5901,
+      12.9768
+    ],
+    "Hyderabad": [
+      78.4741,
+      17.3606
+    ],
+    "Ahmedabad": [
+      72.5801,
+      23.0215
+    ],
+    "Chennai": [
+      80.2808,
+      13.0801
+    ],
+    "Kolkata": [
+      88.3639,
+      22.5726
+    ],
+    "Surat": [
+      72.8317,
+      21.2095
+    ],
+    "Pune": [
+      73.8545,
+      18.5214
+    ],
+    "Jaipur": [
+      75.819,
+      26.9155
+    ],
+    "Lucknow": [
+      80.9346,
+      26.8381
+    ],
+    "Kanpur": [
+      80.3218,
+      26.4609
+    ],
+    "Nagpur": [
+      79.0821,
+      21.1498
+    ],
+    "Indore": [
+      75.8682,
+      22.7204
+    ],
+    "Kochi": [
+      76.2444,
+      9.9679
+    ],
+    "Coimbatore": [
+      76.9628,
+      11.0018
+    ],
+    "Visakhapatnam": [
+      83.2921,
+      17.6936
+    ]
+  },
+  "note": "2026-11-25: ADM0 geoBoundaries gbOpen (Wikimedia Commons, CC0); ADM1 gbOpen full file (DataMeet / Election Commission of India, 2011, CC BY 2.5 IN; 46 MB, sha256 47aa0acb6f69868d… = the publisher's; a first download came back empty). Both show the border as India's own maps do, including Jammu & Kashmir and Ladakh. 17 Nominatim hits checked. Bhubaneswar, Guwahati and Chandigarh not looked up: Nominatim refused (HTTP 629) after 17 places; add them as null and re-run another day if wanted."
+}

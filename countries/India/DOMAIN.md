@@ -1,0 +1,191 @@
+# Domain: India
+
+One file for every product on https://india.knowlesti.com/. **Country part** first (the same for every product),
+then **one part per product**. A site fact found later goes here once, with its date.
+Model: `countries/Pakistan/DOMAIN.md`.
+
+---
+
+# Country part
+
+## Site facts
+| Field | Value |
+|---|---|
+| Site URL | https://india.knowlesti.com/ |
+| wp-admin | https://india.knowlesti.com/wp-admin/ |
+| New page URL (create) | https://india.knowlesti.com/wp-admin/post-new.php?post_type=page |
+| Login | **Hidden login**: `/wp-admin/` is 404 signed out; the user signs in (2026-11-25) |
+| Page builder (`shared/domains.md`) | **Avada** (old domain; signed-out pages show theme Avada, 2026-11-25; confirm the versions in wp-admin) |
+| Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
+| Code Block encoding | e.g. On (base64) |
+| WordPress | |
+| Full-width template name | e.g. *100% Width* |
+| Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
+| Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-25) |
+| Theme fonts loaded | no Google Fonts on the signed-out 404 page; load the page's own (2026-11-25; recheck on a normal page) |
+| Forms plugin | Forminator (confirm installed; the user installs it if not) |
+| reCAPTCHA | v2 Checkbox keys set by the user? |
+| Other plugins | |
+| Contact email | contact@knowlesti.sg |
+| Form "From" | Knowles Training Institute India · it@ssgc.group or clyde@ssgc.group (= the WP Mail SMTP sender) |
+| Phone default | India `in` +91 |
+| Server stable? | Yes: about 45 signed-out page and REST requests answered normally, no 500s (2026-11-25) |
+| Access confirmed on | <date> — by <agent> in its browser |
+
+## URLs
+| Page | URL (post ID, status) |
+|---|---|
+| Corporate training courses hub | https://india.knowlesti.com/corporate-training-courses-in-india/ (70103, publish; 14 category tabs; 2026-11-25) |
+| Customized page | (none: `/customised-…` and `/customized-corporate-training-in-india/` are both 404 signed out, 2026-11-25; its own session owns this row) |
+| Lunch talks hub | https://india.knowlesti.com/lunch-talks-in-india/ (79578, publish, 100% Width) |
+| Contact · About | https://india.knowlesti.com/contact-us-2/ (13301; `/contact-us/` redirects to it) · https://india.knowlesti.com/about-us/ (13340) |
+| Privacy · Terms | https://india.knowlesti.com/privacy-policy/ (3) · https://india.knowlesti.com/terms-conditions/ (13170) · also linked in the footer: /accessibility/ · /cookies/ · /legal-disclaimer/ · /trademarks/ |
+| Reviews (real testimonials) | https://india.knowlesti.com/knowles-training-institute-reviews-india/ (72688; KTI client feedback, **Singapore** clients) |
+| Site logo | `/wp-content/uploads/2021/02/Knowles-Training-Institute-India-logo.png` (linked on the site, 2026-11-25) |
+| Social | LinkedIn https://www.linkedin.com/company/knowles-training-institute/mycompany/ · Facebook https://www.facebook.com/KnowlesTrainingInstitute (as linked on the site) |
+| Footer domain link text | india.knowlesti.com |
+
+### Category pages and hub tabs
+Checked 200 on 2026-11-25: the six in the Corporate Training Courses part, plus Problem Solving `/problem-solving-skills-training-courses-workshops-in-india/`, Soft Skills `/soft-skills-training-courses-workshops-in-india/` and Interpersonal Communication `/interpersonal-communication-skills-training-courses-workshops-in-india/`.
+**Hub tabs** (14, same hashes as New Zealand's): Career `#tab-70145e13008be377d2f` · Communication `#tab-8cc442b847d03d94cc4` · Conflict Resolution `#tab-973aa04b98330fb13e3` · Customer Service `#tab-71c77aff1ee6eda6508` · Facilitation `#tab-8bf79661611f007e6f2` · Leadership & Management `#tab-95a384e9f9d52061182` · Mentoring and Coaching `#tab-e55f517720f36856911` · Marketing `#tab-99d188f4a21f270c10f` · Organisation Level `#tab-e49a714cf8abcef4bf2` · Personal Development `#tab-f932085f08a537d2624` · Problem Solving & Decision Making `#tab-00648c0cedb1c9c94d5` · Sales `#tab-2e8a1b482ba5be537cb` · Strategy Tools `#tab-ef21ec17302d65ff89a` · Teamwork `#tab-2a50de5ad2da7f3d9cf`
+
+### Footer course links
+Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-management · emotional-intelligence · change-management-skills · strategic-thinking-skills · stress-management · train-the-trainer · talent-management · anger-management · being-assertive · customer-service-skills · sales-skills · coaching-and-mentoring-skills · critical-thinking-skills · conflict-resolution-in-the-workplace · personal-development-skills · team-building · communication-skills-for-business-executives. 404: leadership-skills.
+
+## Country content (every product)
+| Field | Value |
+|---|---|
+| Cities | Map pool of 17: Mumbai · New Delhi · Bengaluru · Hyderabad · Ahmedabad · Chennai · Kolkata · Surat · Pune · Jaipur · Lucknow · Kanpur · Nagpur · Indore · Kochi · Coimbatore · Visakhapatnam (all on the old course page 81923; Nominatim, hits checked 2026-11-25; the page's older names, e.g. Bangalore, are the same cities) |
+| Map | `map/india-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`) |
+| Contact details | (Contact Us page 2026-11-25: email contact@knowlesti.sg only; the home page shows +65 6714 6663, Singapore; no office or hours: the user confirms) |
+| National goal or vision | (proposed 2026-11-25: Viksit Bharat @2047, https://www.niti.gov.in/node/1630 ; the user confirms) |
+| Key sectors | (proposed 2026-11-25: IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals; the user confirms) |
+| Photo style (people, dress, places) | (written once at the first Stage 5; each scene comes from the mock-up's own photo) |
+| Stand-in images | **81946** `2024/06/Leadership-Training-Courses-in-India.png` (2000×1167) · **82305** `2025/04/Live-Talk-4-300x200-1.jpeg` (300×200, training room) · **82302** `…/Live-Talks-300x200-1.jpeg` (300×200) · **82304** `…/Live-Talk-2-300x200-1.jpeg` (300×200). Few suitable photos on the site; 79592/79594/79602 carry text |
+
+## Notes for this site
+- (2026-11-25) **Course page:** the slug pattern `21st-century-skills-in-the-workplace-training-course-in-india` is **404** here; the same-titled page is **81923**, see its part.
+- (2026-11-25) 🟠 Three India sessions (Customized, Lunch Talk, Course page · 1 Intake) ran at once in this folder. Commit only your own product's folder and edit this file with small, guarded changes.
+---
+
+---
+
+# Corporate Training Courses
+| Field | Value |
+|---|---|
+| Status | (not started / preview only / live, checked <date>) |
+| Course staging page title | 21st Century Skills in the Workplace Training Course in India |
+| Course staging page URL | (candidate 2026-11-25, the user confirms: https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ ; the usual slug is 404) |
+| Course staging post ID | (candidate 2026-11-25: **81923**, the only REST hit with this title; publish, template default, no featured image, modified 2024-06-07; the user confirms) |
+| Course staging edit URL | (after the ID is confirmed: https://india.knowlesti.com/wp-admin/post.php?post=81923&action=edit) |
+| Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
+| Currency | (SGD, as page 81923 shows, 2026-11-25; the user confirms) |
+| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | (page 81923, 2026-11-25: SGD 889.97 per Lunch Talk session of 60 min · 389.97 Half Day · 589.97 1 Day · 789.97 2 Days per participant; discounts for more than 2 participants; the user confirms) |
+| Top 6 course categories | (proposed 2026-11-25, all 200: Leadership `/leadership-training-courses-in-india/` · Communication `/communication-skills-training-courses-workshops-in-india/` · Customer Service `/customer-service-skills-training-courses-workshops-in-india/` · Sales `/sales-skills-training-courses-workshops-in-india/` · Personal Development `/personal-development-skills-training-courses-workshops-in-india/` · Teamwork & Collaboration `/teamwork-collaboration-skills-training-courses-workshops-in-india/`; the user confirms) |
+| Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 5/6 (`products/corporate-training/rules/course-checklist.md` → Images) |
+
+## First-page decisions (ask once, in one message, on the domain's first course page)
+| # | Decision | Options (default first) | Notes |
+|---|---|---|---|
+| 1 | Look | follow this domain's course templates (`DESIGN.md`) / a reference URL | |
+| 2 | Form | a course copy of the domain's Customized form (own subject) / the Customized form ID itself | the Nigeria form either way |
+| 3 | Section order | checklist order 1–28 / the template's order | |
+| 4 | Spelling | the domain's: UK "customised / programme / organisation" or US | |
+| 5 | Footer | global KTI footer in-page, theme footer hidden / the template's footer bar / the theme footer | |
+| 6 | Photos | full library (11 + 2 optional), landmark slots may share 2–3 images / fewer · hidden on phones ≤767px | |
+| 7 | Agenda break times | UAE: 10:30–10:45 · 12:15–13:15 · 14:45–15:00 / the template's | fixed on every course page |
+| 8 | Prices | the figures above (confirm them) | never from a template |
+| 9 | Check level before hand-off | full (5 widths) / quick (1 width) | |
+
+| # | This domain's answer | Date |
+|---|---|---|
+| 1–9 | | |
+
+---
+
+# Customized Corporate Training
+| Field | Value |
+|---|---|
+| Status | Not started (2026-11-25): slug `customized-corporate-training-in-india` returns 404, no page with that title in public search; drafts not checked (needs the sign-in) |
+| Page title (= H1) | Customized Corporate Training in India |
+| Page slug | customized-corporate-training-in-india |
+| Page post ID | ← filled in after the first Save Draft |
+| Page edit URL | https://india.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Preview URL | https://india.knowlesti.com/?page_id=<ID>&preview=true |
+| Live URL | ← filled in after the user publishes |
+| Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
+| Customized form ID | (reuse on every Customized page of this domain) |
+| Final images | |
+| Featured image · Yoast | |
+
+## First-page decisions (ask once, in one message, before the section map is approved)
+| # | Decision | Options (default first) | Pakistan's answer (reference only) |
+|---|---|---|---|
+| 1 | Content | the user's checklist `products/customized-corporate/rules/customized-checklist.md` + template copy for gaps / template copy only | checklist (2026-11-19) |
+| 2 | Form | the Nigeria form (export Pakistan 84407 or Nigeria 8531) / the template's fields | Nigeria form |
+| 3 | Footer | global KTI footer (`shared/rules/footer.md`) / the template's footer | global footer |
+| 4 | Testimonials | 3 real reviews from this domain's reviews page / another KTI domain's / remove | Pakistan reviews page (Singapore clients) |
+| 5 | Spelling | match the domain: US "customized / program" or UK "customised / programme" | US |
+| 6 | Photos | ~4 (hero, fit, CTA background, optional one) · hidden on phones ≤767px | 3, hidden ≤767px |
+| 7 | Enquiry panel | Nigeria-style solid panel, template copy / template photo | Nigeria-style, template copy |
+| 8 | Form "From" address | the domain's WP Mail SMTP sender | clyde@ssgc.group |
+| 9 | Check level before hand-off | full (5 widths) / quick (1 width) | full |
+
+| # | This domain's answer | Date |
+|---|---|---|
+| 1–9 | | |
+
+---
+
+---
+
+# Lunch Talks
+| Field | Value |
+|---|---|
+| Status | not started (Stage 0 under way 2026-11-25) |
+| Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
+| Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
+| Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |
+| Staging edit URL | https://india.knowlesti.com/wp-admin/post.php?post=79787&action=edit |
+| Lunch Talk form ID | (reuse it on every talk of this domain) |
+| Final images | |
+| Brand accent colour | rust orange, about `#CA511D` (buttons and labels; averaged from the mock-up, refine at Stage 1) on cream `#FBF8F0`, navy-black headings `#040C26` |
+
+## First-page decisions (ask once, in one message, before the section map is approved)
+| # | Decision | Options | Qatar's answer (for reference only) |
+|---|---|---|---|
+| 1 | Look | follow this domain's templates (default) · a reference URL/screenshot for any band | own templates |
+| 2 | "Hybrid" delivery | yes (SOP) / no (supervisor checklist) | yes |
+| 3 | Section order (U8) | … Related → FAQ → CTA → Get in touch / SOP: CTA → FAQ → form | FAQ → CTA → Get in touch |
+| 4 | Get in touch (U9) | label only / full heading + intro + 3 promises | label only |
+| 5 | §10 cards | Top 6 from the hub ("Top 6 Lunch Talks for India") / 6 topic-related talks | Top 6 from the hub |
+| 6 | Photos on phones | all hidden ≤767px / D11 low-end only / hero ≤1279px + big photos ≤1024px | all hidden ≤767px |
+| 7 | Section padding | 24px (SOP D2) / 64px | 24px |
+| 8 | Supervisor-checklist fixes (design-rules) | all / none / list | none (undone) |
+| 9 | Form "From" address | it@ssgc.group / clyde@ssgc.group (= the WP Mail SMTP sender) | clyde@ssgc.group |
+| 10 | Missing pages (customised training, privacy) | link to … / leave out the link | both exist |
+
+| # | This domain's answer | Date |
+|---|---|---|
+| 1–10 | | |
+
+## Mock-ups on file
+`lunch-talks/templates/template-1…5.png` (copied 2026-11-25 from the user's Downloads → *India / Individual Lunch Talk*).
+Unlike earlier countries, they show the **staging topic itself** (fear of networking). 13 numbered sections + a footer.
+
+## Notes for Lunch Talks (2026-11-25, read-only checks, signed out)
+- **The staging page's first 3 paragraphs are about storytelling** (another talk); the 10 Talk Objectives and the closing
+  paragraphs are about networking. Contact email on the page has typos (contact@knolwesti.in): ours is contact@knowlesti.sg.
+- Duration 60 minutes; fees ~~$1299.97~~ USD 661.00 (the lunch talk page shows no prices in our build).
+- **Privacy page exists** (`/privacy-policy/`, page 3). **No Customized page yet** (both spellings 404; none among the 670
+  pages): the Customized job for India is under way, §8 links to it.
+- **Lunch talks hub** `/lunch-talks-in-india/` (79578, 100% Width). It links to the talks with `-in-India/` (capital I).
+- **Related talks, all 200:** Communication Strategies 79914 `/communication-strategies-lunch-talk-in-india/` · Teamwork And
+  Team Building 80268 `/teamwork-and-team-building-lunch-talk-in-india/` · Emotional Intelligence 80008
+  `/emotional-intelligence-lunchtime-talk-in-india/` · Adaptability & Flexibility 79807
+  `/adaptability-flexibility-corporate-talk-in-india/` · Problem-Solving 80192 `/problem-solving-lunch-learn-talk-in-india/` ·
+  Conflict Resolution 79923 `/conflict-resolution-lunch-talk-in-india/` (= the mock-up's six). Others: Creative
+  Problem-Solving 79939 · Active Listening 79804 · Building Rapport 79878 · Making A Great First Impression 80108.
+- *Overcoming The Fear of Networking* (80164) also exists on this site and competes with this page.
+- Map: pins for §9 as in the mock-up: Delhi NCR (New Delhi), Gurugram, Noida, Jaipur, Mumbai, Pune, Ahmedabad, Bengaluru,
+  Hyderabad, Chennai, Kochi, Kolkata, Bhopal, Indore, Raipur, Nagpur.
