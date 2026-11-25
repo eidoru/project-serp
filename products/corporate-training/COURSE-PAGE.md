@@ -60,7 +60,7 @@ A course page is long, and most of its text is the same on every site, so it is 
 | no "Approved" line at the top of `P/section-map.md`, or no *Course facts* block | read mock-ups | Stage 1 |
 | approved, no `P/page-copy.html` | build | Stages 2–3 |
 | `page-copy.html`, no "Signed off" line in `P/review-notes.md` | review / tweaks | Stage 4 |
-| signed off, no `P/image-prompts.md` | photos | Stage 5 |
+| signed off, `P/image-prompts.md` missing or without an `IMG-01` block (backdrop prompts may be there already) | photos | Stage 5 |
 | `data-standin=` in `page-copy.html`, *Image library* in `C/DOMAIN.md` still empty | waiting for images | remind the user; Stage 6 when they're uploaded |
 | `data-standin=` in `page-copy.html`, library filled | final photos + SEO | Stage 6 |
 | no `data-standin=`, REST content sha ≠ `page-copy.html` sha | waiting for the user's **Update** | say so and stop |

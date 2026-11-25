@@ -57,6 +57,11 @@ T = mock-up file and section · Words = where the text lives.
 Domain library IMG-01…IMG-11, hidden ≤767px; IMG-12/13 not used. Stand-ins until Stage 6: 81946 (2000×1167) and 82305/82302/82304
 (300×200, very small; used only to hold the slots).
 
+**Tweaks 2 (user, 2026-11-25): 3 backdrop images**, prompts in `image-prompts.md` (backdrops only so far; the photo blocks IMG-01…11 are added to
+the same file at Stage 5). BG-01 §26 CTA (T8 §23 floral) · BG-02 §28 heading and BG-03 §28 panel (T8 §24 Taj and trees). This replaces Q4's "only faint, generic
+skyline line-art" for these three; no lotus and no tricolour stroke still holds. Slots at 1440 (1920): BG-01 548×374 (788×387) · BG-02 548×225 (680×225) ·
+BG-03 389×130 (456×130).
+
 ## Open questions (the default is used unless you say otherwise)
 1. **Group size:** old page 5–15, checklist and mock-up 1–25. → *Default: 1–25 everywhere.*
 2. **WordPress title** has the typo "21'st". → *Default: correct it in the editor; live only with your Update; the slug stays.*

@@ -80,6 +80,10 @@ C_ = ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, "")
 PHOTOS = {"IMG-01": A_, "IMG-02": B_, "IMG-03": C_, "IMG-04": B_, "IMG-05": A_, "IMG-06": C_, "IMG-07": B_, "IMG-08": B_,
           "IMG-09": C_, "IMG-10": B_, "IMG-11": A_}
 
+# backdrop images (user, 2026-11-25): slot → final (path under uploads, Media ID, width, height); None = the drawn stand-in until ChatGPT's image.
+# BG-01 and BG-03 are white lines on black (screen), BG-02 is grey lines on white (multiply), so the plain ground disappears on the page.
+BACKDROPS = {"BG-01": None, "BG-02": None, "BG-03": None}
+
 # ---------------------------------------------------------------- helpers
 E = ks.esc
 ROT = D["ROT"]
@@ -104,6 +108,13 @@ def band(icon, h, line, buttons, col="rs"):
 def photo(slot, cls="", hero=False, pos="center"):
     s = ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
     return s.replace(f'class="{X}-img {X}-lowhide', f'class="{X}-img {X}-lowhide {cls}"') if cls else s
+def backdrop(slot, cls):
+    """A decorative image behind a section's content (never read out; hidden with the photos on phones)."""
+    b = BACKDROPS[slot]
+    if not b:
+        return f'<figure class="ctc-bd ctc-bd--{cls} is-drawn" data-img="{slot}" data-standin="drawn" aria-hidden="true"></figure>'
+    return (f'<figure class="ctc-bd ctc-bd--{cls}" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
+            f'<img src="{UP}{b[0]}" alt="" data-media="{b[1]}" width="{b[2]}" height="{b[3]}" loading="lazy" decoding="async"></picture></figure>')
 def framed(slot, pos="center", tag=None, cls=""):
     """A photo with the mock-ups' foot: a raspberry bar and a teal block (decorative words, hidden with the photo)."""
     t = f'<p class="ctc-tag" aria-hidden="true">{"".join(f"<span>{x}</span>" for x in tag)}</p>' if tag else ""
@@ -276,8 +287,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-hero__lead{font-size:clamp(16px,1.6cqw,19px);line-height:1.5;color:var(--ink);max-width:600px;margin:0 0 24px!important}
 .ctc-page .ctc-hero__photo{position:relative;min-height:300px}
 .ctc-page .ctc-hero__photo .ctc-img{border-radius:0;height:100%;aspect-ratio:16/9}
-.ctc-page .ctc-hero__photo::after{content:"";position:absolute;z-index:1;left:18%;right:0;bottom:0;height:62px;background:var(--rose);clip-path:polygon(0 60%,100% 0,100% 100%,0 100%)}
-.ctc-page .ctc-hero__photo .ctc-tag{left:32%;bottom:30px;padding:18px 30px 18px 24px;font-size:14px!important}
 .ctc-page .ctc-factsbar{position:relative;z-index:2;background:#fff;border-top:4px solid var(--rose)}
 .ctc-page .ctc-facts{display:grid;grid-template-columns:minmax(0,1fr);padding-top:14px;padding-bottom:14px}
 .ctc-page .ctc-fact{display:flex;align-items:center;gap:14px;padding:10px 0}
@@ -291,7 +300,18 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-gf small{display:block;font:500 14px/1.3 var(--bf);color:var(--ink);margin-bottom:3px}
 .ctc-page .ctc-gf b{display:block;font:700 17px/1.3 var(--bf);color:var(--n)}
 .ctc-page .ctc-s-choose .ctc-intro{max-width:640px}
-.ctc-page .ctc-sky::before{content:"";display:none;position:absolute;right:0;top:0;width:min(52%,680px);aspect-ratio:640/170;background:var(--sky) no-repeat right top/100% auto;opacity:.62;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}
+/* ---- backdrop images: §26, §28 */
+.ctc-page .ctc-bd{position:absolute!important;margin:0!important;pointer-events:none;overflow:hidden}
+.ctc-page .ctc-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.ctc-page .ctc-bd--cta{left:0;top:0;bottom:0;width:50%;mix-blend-mode:screen;opacity:.3;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.ctc-page .ctc-bd--cta img{object-position:0 100%}
+.ctc-page .ctc-bd--cta.is-drawn{background:var(--ros) left -110px bottom -130px/340px no-repeat}
+.ctc-page .ctc-bd--enq{display:none;right:0;top:0;width:min(50%,680px);height:225px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 45%);mask-image:linear-gradient(90deg,transparent 8%,#000 45%)}
+.ctc-page .ctc-bd--enq img{object-position:100% 100%}
+.ctc-page .ctc-bd--enq.is-drawn{opacity:.62;background:var(--sky) right bottom 20px/100% auto no-repeat}
+.ctc-page .ctc-bd--aside{display:none;left:0;right:0;bottom:0;height:130px;mix-blend-mode:screen;opacity:.3}
+.ctc-page .ctc-bd--aside img{object-position:50% 100%}
+.ctc-page .ctc-bd--aside.is-drawn{opacity:.2;background:var(--ros) right -110px bottom -110px/300px no-repeat}
 /* ---- 4 challenges */
 .ctc-page .ctc-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .ctc-page .ctc-fcol{display:flex;flex-direction:column;background:var(--t);border-radius:12px;padding:16px;min-width:0}
@@ -424,7 +444,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 /* ---- 26 cta */
 .ctc-page .ctc-cta{position:relative;overflow:hidden;background:#A22450 linear-gradient(120deg,#B02C5B,#A22450 55%,#8C1E45);color:#fff}
 .ctc-page .ctc-cta__main{position:relative;overflow:hidden}
-.ctc-page .ctc-cta__main::before{content:"";position:absolute;left:-110px;bottom:-130px;width:340px;height:340px;background:var(--ros) center/contain no-repeat;opacity:.28}
 .ctc-page .ctc-cta__bg{position:absolute!important;right:0;top:0;bottom:0;width:56%;border-radius:0!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
 .ctc-page .ctc-cta .ctc-wrap{padding-top:56px;padding-bottom:56px}
 .ctc-page .ctc-cta .ctc-head::before{background:#fff}
@@ -449,7 +468,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-fcard>p.ctc-eyebrow{font-size:13px;color:#04737A;margin:0}
 .ctc-page .ctc-priv a{color:var(--rs);text-decoration:underline}
 .ctc-page .ctc-aside{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:24px;border-radius:14px;padding:32px;color:#fff;background:linear-gradient(160deg,#07757B,#045F64 60%,#034B4F)}
-.ctc-page .ctc-aside::before{content:"";position:absolute;right:-110px;bottom:-110px;width:300px;height:300px;background:var(--ros) center/contain no-repeat;opacity:.2}
 .ctc-page .ctc-aside>*{position:relative}
 .ctc-page .ctc-aside h3{font-size:24px!important;line-height:1.18!important;color:#fff!important}
 .ctc-page .ctc-aside>div>p{font-size:16px;line-height:1.45;color:rgba(255,255,255,.94);margin:8px 0 0}
@@ -556,8 +574,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-farr span{transform:none}
 }
 @container ctc (min-width:900px){
-.ctc-page .ctc-hand{display:block}
-.ctc-page .ctc-sky::before{display:block}
+.ctc-page .ctc-hand,.ctc-page .ctc-bd--enq,.ctc-page .ctc-bd--aside{display:block}
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
 .ctc-page .ctc-hero__copy{padding:56px 24px 56px max(var(--gut),calc((100cqw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
 .ctc-page .ctc-hero__photo .ctc-img{position:absolute;inset:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
@@ -600,7 +617,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 }
 /* ---- phones */
 .ctc-page .ctc-lowhide{display:block}
-@media (max-width:767px){.ctc-page .ctc-lowhide,.ctc-page .ctc-hero__photo{display:none!important}}
+@media (max-width:767px){.ctc-page .ctc-bd,.ctc-page .ctc-lowhide,.ctc-page .ctc-hero__photo{display:none!important}}
 @container ctc (max-width:767px){
 .ctc-page{--x:0}
 .ctc-page .ctc-section{--pad:36px;padding:36px 0}
@@ -639,14 +656,14 @@ H.append(f'''<section id="ctc-hero" class="ctc-hero"><div class="ctc-hero__grid"
 <p class="ctc-eyebrow">{h["label"]}</p><h1>{E(c["course"])} Training Course in {COUNTRY}</h1>
 <p class="ctc-hero__sub">{E(c["hero"]["subtitle"])}</p><p class="ctc-hero__lead">{E(c["hero"]["description"])}</p>
 <div class="ctc-btns">{btn("#ctc-enquire", BTN_E)}{btn(HUB, BTN_H, "out", False)}</div></div>
-<div class="ctc-hero__photo">{photo("IMG-01", hero=True, pos="50% 25%")}<p class="ctc-tag" aria-hidden="true"><span>Skills</span><span>for a stronger</span><span>tomorrow</span></p></div></div>
+<div class="ctc-hero__photo">{photo("IMG-01", hero=True, pos="50% 25%")}</div></div>
 <div class="ctc-factsbar"><div class="ctc-wrap ctc-facts">{"".join(f'<div class="ctc-fact {rot(i)}"><span>{I(n)}</span><div><b>{R(x["title"])}</b><span>{R(x["line"])}</span></div></div>' for i, (n, x) in enumerate(zip(["cal", "users", "target", "pin"], h["facts"])))}</div></div>
 </section>''')
 
 # ---------------------------------------------------------------- 2 glance
 g = c["glance"]
 gf = [("target", g["facts"]["focus"]), ("users", g["facts"]["designed_for"]), ("chart", g["facts"]["outcomes"])]
-sec("glance", "ctc-mist ctc-sky", f'''{head(F["glance"]["label"], E(g["heading"]), E(g["intro"]), hand("A more", "capable India", "at work"))}<p class="ctc-answer">{E(g["answer"])}</p>
+sec("glance", "ctc-mist", f'''{head(F["glance"]["label"], E(g["heading"]), E(g["intro"]), hand("A more", "capable India", "at work"))}<p class="ctc-answer">{E(g["answer"])}</p>
 <div class="ctc-grid2 ctc-g3 ctc-g3x">{"".join(f'<div class="ctc-card ctc-gf ctc-hover {rot([2, 1, 0][i])}">{ic(n)}<div><small>{k}</small><b>{E(t)}</b></div></div>' for i, ((n, t), k) in enumerate(zip(gf, F["glance"]["fact_names"])))}</div>''')
 
 # ---------------------------------------------------------------- 3 why
@@ -659,7 +676,7 @@ ch = c["challenges"]
 def fcol(col, icon, title, items, icons_):
     return (f'<div class="ctc-fcol c-{col}"><h3>{ic(icon)}{title}</h3><ul>' + "".join(f"<li>{I(i)}{E(t)}</li>" for t, i in zip(items, icons_)) + "</ul></div>")
 fa = f'<div class="ctc-farr" aria-hidden="true"><span>{I("arrow")}</span></div>'
-sec("challenges", "ctc-cream", f'''{head("Real workplace realities", E(ch["heading"]), E(ch["intro"]), hand("Real challenges.", "Stronger people."))}
+sec("challenges", "ctc-cream", f'''{head("Real workplace realities", E(ch["heading"]), E(ch["intro"]))}
 <div class="ctc-flow">{fcol("rs", "question", "Common challenges", ch["challenges"], ["users", "chat", "refresh", "bulb", "laptop"])}{fa}{fcol("tl", "layers", "Skills that bridge them", ch["skills"], ["brain", "chat", "users", "arrows", "laptop", "spark"])}{fa}{fcol("in", "target", "Business outcomes", ch["outcomes"], ["target", "chat", "users", "refresh", "chart"])}</div>''')
 
 # ---------------------------------------------------------------- 5 outcomes
@@ -722,7 +739,7 @@ sec("local", "ctc-white", f'''{head("Adapting the programme for India", LOCAL["h
 
 # ---------------------------------------------------------------- 15 custom
 cs = F["custom"]
-sec("custom", "ctc-cream", f'''{head("Course customisation", cs["heading"], cs["intro"])}
+sec("custom", "ctc-cream", f'''{head("Course customisation", cs["heading"], cs["intro"], hand("Your context.", "Our expertise."))}
 <div class="ctc-grid2 ctc-g3 ctc-g3x">{"".join(card(n, x["title"], x["line"], i) for i, (x, n) in enumerate(zip(cs["options"], ["target", "building", "users", "monitor", "layers", "headset"])))}</div>
 {band("sliders", cs["banner"]["heading"], "Design training around your people, priorities and workplace.", btn(CUSTOM, cs["banner"]["button"]))}''')
 
@@ -774,7 +791,7 @@ sec("pricing", "ctc-white", f'''{head("Pricing and investment", p["heading"], p[
 {band("percent", "Team discounts", p["discounts"], btn("#ctc-enquire", "Request a quote"))}''')
 
 # ---------------------------------------------------------------- 21 evidence
-sec("evidence", "ctc-mist", f'''{head("Our track record", EVIDENCE["heading"], EVIDENCE["intro"])}
+sec("evidence", "ctc-mist", f'''{head("Our track record", EVIDENCE["heading"], EVIDENCE["intro"], hand("Skilled people,", "stronger India"))}
 <div class="ctc-split ctc-split--l">{photo("IMG-10", pos="50% 30%")}<div class="ctc-grid2 ctc-g2">{"".join(card(n, x["title"], x["line"], i, "ctc-plain ctc-stp") for i, (x, n) in enumerate(zip(F["evidence"]["points"], ["star", "gear", "chart", "handshake"])))}</div></div>''')
 
 # ---------------------------------------------------------------- 22 reviews (real, word for word)
@@ -798,7 +815,7 @@ co = F["courses"]
 def course(i, name, u):
     icon, line = TOP6_LOOK[name]
     return (f'<a class="ctc-card ctc-hover ctc-course {rot(i)}" href="{SITE}{u}" target="_blank" rel="noopener">{ic(icon)}<div><h3>{name}</h3><p>{line}</p></div></a>')
-sec("courses", "ctc-white", f'''{head("Top 6 corporate training courses", co["heading"], R(co["intro"]))}
+sec("courses", "ctc-white", f'''{head("Top 6 corporate training courses", co["heading"], R(co["intro"]), hand("More skills, stronger", "organisations"))}
 <div class="ctc-grid2 ctc-g3 ctc-g3x">{"".join(course(i, n.strip(), u) for i, (n, u) in enumerate(TOP6))}</div>
 {band("book", "Looking for something else?", f"Browse every corporate training course we deliver in {COUNTRY}.", btn(HUB, co["button"]))}''')
 
@@ -849,7 +866,7 @@ sec("locations", "ctc-cream", f'''{head("Nationwide delivery", LOCATIONS["headin
 ct = c["cta"]
 tr = [("users", "Develop your people", E(ct["point_course"])), ("chart", F["cta"]["points_fixed"]["2"], F["cta"]["point2_line"]),
       ("flag", "A stronger India", "Capable people help organisations across India move forward.")]
-H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{photo("IMG-11", "ctc-cta__bg", pos="50% 25%")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"]).replace("future-ready", '<span class="ctc-nb">future-ready</span>')}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
+H.append(f'''<section id="ctc-cta" class="ctc-cta"><div class="ctc-cta__main">{backdrop("BG-01", "cta")}{photo("IMG-11", "ctc-cta__bg", pos="50% 25%")}<div class="ctc-wrap"><div class="ctc-cta__copy"><div class="ctc-head"><p class="ctc-eyebrow">Take the next step</p><h2 class="ctc-h2">{E(ct["heading"]).replace("future-ready", '<span class="ctc-nb">future-ready</span>')}</h2><p class="ctc-intro">{E(ct["intro"])}</p></div>
 <div class="ctc-btns">{btn("#ctc-enquire", BTN_E, "inv")}{btn(HUB, BTN_H, "ghost", False)}</div></div></div></div>
 <div class="ctc-pts"><div class="ctc-wrap">{"".join(f'<div class="ctc-pt">{I(i)}<div><b>{t}</b><span>{l}</span></div></div>' for i, t, l in tr)}</div></div></section>''')
 
@@ -863,13 +880,13 @@ en = F["enquire"]
 en_intro = R(en["intro"]).split(" It's quick")[0]      # section map §28: "no obligation" is not a published promise on this site
 pts = [("bolt", "Fast response", "We reply within 1 working day.", "rs"), ("target", "Tailored to your team", "We recommend the best approach for your goals.", "in"),
        ("pin", "Anywhere in India", "Training delivered across India, onsite or online.", "am")]
-sec("enquire", "ctc-cream ctc-sky", f'''{head("Get in touch", en["heading"], en_intro)}
+sec("enquire", "ctc-cream", f'''{head("Get in touch", en["heading"], en_intro)}
 <div class="ctc-enq"><div class="ctc-fcard"><p class="ctc-eyebrow">Enquiry form</p><h3>Tell us your training requirements.</h3><p>We reply within one working day.</p>
 <div class="ctc-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="ctc-priv">We use your details only to respond to this enquiry. See our {kb.ext(SITE + "/privacy-policy/", "privacy policy")}.</p></div>
-<div class="ctc-aside"><div><h3>Tell us what your team needs</h3><p>Share your team's goals, size and preferred dates, and our training team will come back with a recommendation.</p></div>
+<div class="ctc-aside">{backdrop("BG-03", "aside")}<div><h3>Tell us what your team needs</h3><p>Share your team's goals, size and preferred dates, and our training team will come back with a recommendation.</p></div>
 <ul>{"".join(f'<li class="c-{k}">{ic(i)}<div><h4>{ttl}</h4><p>{l}</p></div></li>' for i, ttl, l, k in pts)}</ul>
-<div class="ctc-ways"><a class="c-rs" href="mailto:contact@knowlesti.sg">{ic("mail")}<span><small>Email us</small><b>contact@knowlesti.sg</b></span></a><a class="c-tl" href="tel:{PHONE.replace(" ", "")}">{ic("phone")}<span><small>Call us</small><b>{PHONE}</b></span></a></div></div></div>''')
+<div class="ctc-ways"><a class="c-rs" href="mailto:contact@knowlesti.sg">{ic("mail")}<span><small>Email us</small><b>contact@knowlesti.sg</b></span></a><a class="c-tl" href="tel:{PHONE.replace(" ", "")}">{ic("phone")}<span><small>Call us</small><b>{PHONE}</b></span></a></div></div></div>''', backdrop("BG-02", "enq"))
 
 # ---------------------------------------------------------------- footer (shared/rules/footer.md; category links = the six in DOMAIN.md, most category pages are blank)
 quick = [("Home", SITE + "/"), ("Corporate Training Courses", HUB), ("Lunch Talks", TALKS), ("Customised Training", CUSTOM),
@@ -885,6 +902,8 @@ H.append(f'''<footer id="ctc-footer" class="ctc-footer"><div class="ctc-wrap"><d
 <li>{I("pin")}<span>Training delivered across {COUNTRY}, onsite or online</span></li><li>{I("clock")}<span>We reply in less than 1 working day</span></li></ul>{kb.ext(CONTACT, "Send an Enquiry " + I("arrow"), "ctc-more")}</div>
 </div></div><div class="ctc-fbar">© {YEAR} Knowles Training Institute {COUNTRY}. All rights reserved.</div></footer>''')
 
+_at = [i for i, x in enumerate(H) if "ctc-hand" in x]   # user, 2026-11-25: 2 or 3 sections without a handwritten line between two that have one
+assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {[i + 1 for i in _at]}"
 H = [re.sub(r">[^<]*", lambda m: m.group(0).replace("'", "’"), x) for x in H]   # typographic apostrophes in text only
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Kalam:wght@400&display=swap" rel="stylesheet">\n')
