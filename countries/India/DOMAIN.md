@@ -23,8 +23,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
 | Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-25; the Customized session measured 330 px wide, `#main` 1095 px, at 1440) |
 | Theme fonts loaded | **Raleway** 400/700 (body and H1 on 81923, loaded in the page, 2026-11-25; not from a Google Fonts link, so probably self-hosted: not checked); the Customized session also saw PT Sans 700. The one Google Fonts link on the page is Google Sans, from a widget |
-| Forms plugin | ⚠ **Forminator is NOT installed** (not in the plugin list; `admin.php?page=forminator-cform` answers 403, 2026-11-25): the user installs it before N6. WPForms Lite 2.0.5.1 is active, not used by us |
-| reCAPTCHA | not readable until Forminator is installed; the user adds the v2 Checkbox keys |
+| Forms plugin | **Forminator 1.58.6** active (installed by the user 2026-11-25; earlier the same day it was not installed). One form: 82394 "Lunch Talks Enquiry in India" (Lunch Talk session). WPForms Lite 2.0.5.1 active too, not used by us |
+| reCAPTCHA | v2 Checkbox site key and secret are both filled in Forminator (2026-11-25; values not read) |
 | Other plugins | Yoast SEO 28.9 · WP Mail SMTP 4.10.4 · Wordfence 9.1.1 · Site Kit 1.192.0 · Joinchat 6.4.4 · Tawk.to 0.9.3 · Redirection 5.10.1 · SMNTCS Google Webmaster Tools 3.8 (2026-11-25) |
 | Contact email | contact@knowlesti.sg |
 | Form "From" | **Knowles Training Institute India · clyde@ssgc.group** (WP Mail SMTP, 2026-11-25) |

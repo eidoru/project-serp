@@ -8,3 +8,4 @@
 | 4 | 2026-11-25 | 0 | wp-admin read-only checks (N3, N4): WP 7.1.5, Avada 7.17 + Builder 3.17, SMTP clyde@ssgc.group, account 5. **Forminator not installed** (blocks N6). Page 81923: publish, 17 containers, last revision 2024-06-07, no autosave. Raleway fonts and the SGD/USD price conflict recorded earlier the same day | — |
 | 5 | 2026-11-25 | 0 | User decided: prices in SGD, as page 81923 (decision 8). Page ID, contact details, vision, sectors, categories and decisions 1–7, 9 still open | — |
 | 6 | 2026-11-25 | 0 | Correction: rows "checked 200" in DOMAIN.md were not checked for content. 8 category pages and stress-management (72013) are blank; Top 6 re-proposed as Leadership 81760 + 5 hub tabs; found by the Customized session, verified here | — |
+| 7 | 2026-11-25 | 0 | Forminator 1.58.6 installed by the user, CAPTCHA keys filled (checked read-only); N6 no longer blocked. Course form not made: needs decision 2 and the user's OK to import | — |
