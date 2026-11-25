@@ -55,7 +55,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 ## Country content (every product)
 | Field | Value |
 |---|---|
-| Cities | Map pool of 17: Mumbai · New Delhi · Bengaluru · Hyderabad · Ahmedabad · Chennai · Kolkata · Surat · Pune · Jaipur · Lucknow · Kanpur · Nagpur · Indore · Kochi · Coimbatore · Visakhapatnam (all on the old course page 81923; Nominatim, hits checked 2026-11-25; the page's older names, e.g. Bangalore, are the same cities) |
+| Cities | Map pool of 24: Mumbai · New Delhi · Bengaluru · Hyderabad · Ahmedabad · Chennai · Kolkata · Surat · Pune · Jaipur · Lucknow · Kanpur · Nagpur · Indore · Kochi · Coimbatore · Visakhapatnam (these 17 are on the old course page 81923; Nominatim, hits checked 2026-11-25) · Gurugram · Noida · Bhopal · Raipur · Bhubaneswar · Guwahati · Chandigarh (Wikipedia coordinates, Nominatim refused, 2026-11-25; the page's older names, e.g. Bangalore, are the same cities) |
 | Map | `map/india-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`) |
 | Contact details | (Contact Us page 2026-11-25: email contact@knowlesti.sg only; the home page shows +65 6714 6663, Singapore; no office or hours: the user confirms) |
 | National goal or vision | (proposed 2026-11-25: Viksit Bharat @2047, https://www.niti.gov.in/node/1630 ; the user confirms) |
@@ -167,7 +167,16 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 
 | # | This domain's answer | Date |
 |---|---|---|
-| 1–10 | | |
+| 1 | own templates → `lunch-talks/DESIGN.md` | 2026-11-25 (user: "Yes, use those") |
+| 2 | hybrid: yes | 2026-11-25 (user: "Yes, use those") |
+| 3 | … Related → **CTA → FAQ** → Get in touch (as Pakistan and New Zealand; the mock-up has FAQ → CTA) | 2026-11-25 (user: "Yes, use those") |
+| 4 | full heading + intro + 3 promises | 2026-11-25 (user: "Yes, use those") |
+| 5 | the mock-up's six talks (Communication Strategies · Teamwork And Team Building · Emotional Intelligence · Adaptability & Flexibility · Problem-Solving · Conflict Resolution) | 2026-11-25 (user: "Yes, use those") |
+| 6 | all photos hidden ≤767px | 2026-11-25 (user: "Yes, use those") |
+| 7 | 48px (36px on phones) | 2026-11-25 (user: "Yes, use those") |
+| 8 | none | 2026-11-25 (user: "Yes, use those") |
+| 9 | whichever of it@ssgc.group / clyde@ssgc.group WP Mail SMTP sends from (still to be read, needs sign-in) | 2026-11-25 (user: "Yes, use those") |
+| 10 | link to privacy (exists); leave the Customized link out until that page is published | 2026-11-25 (user: "Yes, use those") |
 
 ## Mock-ups on file
 `lunch-talks/templates/template-1…5.png` (copied 2026-11-25 from the user's Downloads → *India / Individual Lunch Talk*).
@@ -178,7 +187,7 @@ Unlike earlier countries, they show the **staging topic itself** (fear of networ
   paragraphs are about networking. Contact email on the page has typos (contact@knolwesti.in): ours is contact@knowlesti.sg.
 - Duration 60 minutes; fees ~~$1299.97~~ USD 661.00 (the lunch talk page shows no prices in our build).
 - **Privacy page exists** (`/privacy-policy/`, page 3). **No Customized page yet** (both spellings 404; none among the 670
-  pages): the Customized job for India is under way, §8 links to it.
+  pages): the Customized job for India is under way; §8 leaves the link out until it is published (decision 10).
 - **Lunch talks hub** `/lunch-talks-in-india/` (79578, 100% Width). It links to the talks with `-in-India/` (capital I).
 - **Related talks, all 200:** Communication Strategies 79914 `/communication-strategies-lunch-talk-in-india/` · Teamwork And
   Team Building 80268 `/teamwork-and-team-building-lunch-talk-in-india/` · Emotional Intelligence 80008

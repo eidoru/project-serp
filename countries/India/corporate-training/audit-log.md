@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 1 | 2026-11-25 | 0 | Folders + mock-ups copied (8); public site facts read signed out; map built (17 places, 36 regions); candidate page **81923** (usual slug is 404). Not done: sign-in, wp-admin checks, form (N6), decisions (N8). Two other India sessions ran in the same folder at the same time | — |
 | 2 | 2026-11-25 | 0 | `map/map-src/` (46 MB ADM1 download, sha256 47aa0acb6f69868d… = the publisher's) deleted by this session; it was in the shared folder and may have been another session's download. `map-config.json` rewritten twice by this session | — |
+| 3 | 2026-11-25 | 0 | Correction to row 2: the Lunch Talk session says it replaced this session's smaller ADM1 file with the full 46 MB one at 09:27, so the deleted file was that download; nothing unique lost. Map now 24 places (7 from Wikipedia, Nominatim refused): all 16 Lunch Talk cities in. Lunch Talk session handed N7 and the country part (N3 + N4) to this session | — |
