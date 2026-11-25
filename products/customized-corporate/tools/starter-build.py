@@ -44,7 +44,7 @@ def cards(n, words="A short line for this card."):
     return f'<div class="{X}-grid">' + "".join(
         f'<div class="{X}-card {X}-hover c-{rot[i % len(rot)]}"><h3>Card {i + 1}</h3><p>{words}</p></div>' for i in range(n)) + "</div>"
 
-sec("hero", "Customized training", f"Customized Corporate Training in {COUNTRY}", "One line on what the page offers.",
+sec("hero", None, f"Customized Corporate Training in {COUNTRY}", "One line on what the page offers.",
     f'<p><a class="{X}-btn c-{D["ROT"][0]}" href="#{X}-enquire">Start Your Enquiry</a> '
     f'{kb.ext(COURSES, "Browse Corporate Courses", X + "-btn")}</p>' + ks.img(X, UP, "IMG-01", PHOTOS["IMG-01"], "1/1", hero=True),
     level="h1")

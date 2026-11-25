@@ -58,7 +58,7 @@ map, but the user looks at the borders and says it is fine **before publishing**
 | # | Item | Done | Kind |
 |---|---|---|---|
 | 1 | All vector backdrops, depictions, skylines → ChatGPT images | all drawn art out (mandala, India Gate, Gateway, Taj, 3 skylines; `skyline.py` deleted, 13 KB less). 7 slots BG-01…07, empty with a faint wash until the images arrive; prompts appended to `image-prompts.md` (subjects from the mock-ups). Kept: the **map** (true borders + labelled pins, U6) and icons | rule U22 (already there) |
-| 2 | Hero eyebrow back | "Knowles Training Institute" above the H1, gold, as on Pakistan's page | every Customized page → checklist 1 |
+| 2 | Hero eyebrow back | "Knowles Training Institute" above the H1, gold, as on Pakistan's page | **taken back** (user, same day): see the follow-up below |
 | 3 | Topic art = SVG icons | large icon on a white circle in a tinted area; mandala and badge out; See all navy + gold | checklist 8 |
 | 4 | No dates in reviews | removed on all 3; company name beside the logo stays | every Customized page (second product asked the same day) → checklist 10, `deviations.md` |
 | 5 | FAQ two columns, 5 each | two independent columns, 1–5 left, 6–10 right | every Customized page (Pakistan has it too) → checklist 11 |
@@ -71,6 +71,10 @@ map, but the user looks at the borders and says it is fine **before publishing**
   strips: the image is 3:1 at full width (753–1575), 15.6% of the width is kept free for it, the rest lies behind the cards.
 - First saved with the old drawings as stand-ins (8fd08c19da4f9a3a), replaced at once by the version without them (U22, written by the Lunch Talk session meanwhile).
 - **Live check (signed out, read-only):** 200, 1 H1, 10 FAQs, form 82395 + reCAPTCHA, no dead links. **Open: no Yoast description, no featured image, social image = the logo** (Stage 6 SEO was never set); the map borders and the form test are still the user's.
+
+### Follow-up (user, same day; sha 9cb5cd2ef6adfe7e), preview only
+- Hero eyebrow out again: rule **U23** (`design-rules.md`), the three checklists, the starters. Checked at 375 / 768 / 1440: no eyebrow, hero 508px at 1440 as before, nothing broken.
+- Older pages that don't follow U23 yet (not touched): Lunch Talks India, New Zealand ("Lunch Talk · Networking Confidence") and Pakistan ("Corporate Lunch Talk · Networking Confidence"); Pakistan Customized ("Knowles Training Institute"). The three course pages and the Qatar Lunch Talk already do.
 
 ## For the retro
 - 29 KB of packed HTML was typed into the editor in slices with a sha each: 13 of 17 slices of 1800 characters were right

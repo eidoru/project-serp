@@ -142,7 +142,6 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-hero{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:stretch}
 .ct-page .ct-hero__panel{position:relative;overflow:hidden;padding:60px 36px 56px var(--gut)}
 .ct-page .ct-hero__panel>*{position:relative}
-.ct-page .ct-hero .ct-eyebrow{color:#F2A72B;margin:0 0 14px}
 .ct-page .ct-hero h1{color:#fff;font-size:clamp(38px,5.1cqi,64px)!important;line-height:1.03;margin-bottom:18px}
 .ct-page .ct-hero h1 span{display:block;color:#F2A72B}
 .ct-page .ct-hero__sub{color:#fff;font-size:clamp(18px,1.85cqi,21px);line-height:1.45;max-width:540px;margin:0 0 12px}
@@ -470,7 +469,6 @@ def browse(cls): return ext(COURSES, f'Browse Corporate Courses {I("arrow")}', f
 
 # ---------------------------------------------------------------- 1 HERO
 sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">{bd("BG-01", "hero")}
-<p class="ct-eyebrow">Knowles Training Institute</p>
 <h1>Customized Corporate Training <span>in {COUNTRY}</span></h1>
 <p class="ct-hero__sub">Practical, industry-relevant training programs built around your team’s goals, challenges and real workplace situations.</p>
 <p class="ct-hero__lead">Knowles helps organizations run existing courses, customize proven programs or build bespoke learning.</p>

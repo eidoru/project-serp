@@ -48,7 +48,7 @@ def sec(sid, label, h2, intro=None, body="", cls="", level="h2"):
              f'{ks.head(X, label, h2, intro, level)}{body}</div></section>')
 
 TITLE = f'{C["course"]} Training Course in {COUNTRY}'
-sec("hero", "Corporate training course", TITLE, "One line from the course facts.",
+sec("hero", "Corporate Training Course", TITLE, "One line from the course facts.",
     f'<p><a class="{X}-btn c-{D["ROT"][0]}" href="#{X}-enquire">Enquire about this course</a> '
     f'{kb.ext(HUB, "Explore Corporate Training Courses", X + "-btn")}</p>' + ks.img(X, UP, "IMG-01", PHOTOS["IMG-01"], "1/1", hero=True),
     level="h1")

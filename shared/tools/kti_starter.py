@@ -77,7 +77,8 @@ def esc(s):
 
 
 def head(x, label, h2, intro=None, level="h2"):
-    s = f'<p class="{x}-eyebrow">{label}</p><{level} class="{x}-{level}">{h2}</{level}>'
+    eb = f'<p class="{x}-eyebrow">{label}</p>' if label else ""        # no label: no eyebrow (Customized hero, design rule U23)
+    s = f'{eb}<{level} class="{x}-{level}">{h2}</{level}>'
     return s + (f'<p class="{x}-intro">{intro}</p>' if intro else "")
 
 
