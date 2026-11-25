@@ -86,3 +86,8 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
   downloaded border file were overwritten). Before `new-country.py new`, check the other sessions of that country's sidebar section and agree who does N3, N4 and N7. · open
 - 2026-11-25 (India Lunch Talk, Stage 1) · `slice-mockups.py` misses thin coloured divider lines (India: 4 of 5 mock-ups cut inside a section). Let it take the cut rows (`--cuts 544,1010`). · open
 - 2026-11-25 (India, Stage 0) · A link that answers 200 can still be an empty page: Stage 0 link checks should also read the REST content length (about 8 India category pages are blank). · open
+- 2026-11-25 (India Lunch Talk, Tweaks 1) · **Token diff in `mkdiff.py`**: splitting on `{ } ; < >` and new lines (as well as lines) made the same diff 8.4 KB instead of 65 KB
+  (`--chars` is slow); send the ops as plain JSON text, not b64 (a 3.3 KB b64 copy got corrupted, the JSON did not). Make it the default. · open
+- 2026-11-25 (India Lunch Talk, Tweaks 1) · **Rebuild the Code Block from an open preview tab** when the autosave was overwritten: `<style>` and `<script>` text are exact; take
+  `.lt-page` outerHTML, put the form shortcode back, `></path>` → `/>`, and compare line hashes with `page-copy.html` (only 5 of 110 lines
+  differed: `→`/`–` entities, one unquoted class, one added `decoding="async"`). `kti.fromAutosave` should save a copy of the autosave to localStorage on load. · open

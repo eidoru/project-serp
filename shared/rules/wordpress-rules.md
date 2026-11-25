@@ -74,6 +74,11 @@
   it) overwrites Claude's preview with the old content. Before building, ask the user to close other editor
   tabs for the post. The user reviews in the agent's browser and clicks Update **from that browser's editor tab**. If the preview
   shows old content, re-run the preview POST from that editor tab (Stage 3).
+- **A freshly opened editor can overwrite the preview (India, 2026-11-25).** On a page not yet Updated, the editor opens on the old saved content, Avada
+  normalises it, and within about 3 minutes WordPress autosaves that old content over our preview. So before opening the editor, open the preview
+  in a tab, and keep it open: the build can be rebuilt from it. In the editor, put our build back (one container + Code Block) **first**, then do
+  the tweak work. If `kti.save` then says "another editor", check whether it was our own tab: the same time in "Draft saved at …" and the same content. Only
+  then use `force: true`; otherwise ask the user.
 - **Ignore existing autosave notices** ("There is an autosave of this post that is more recent…")
   (user, 2026-11-18). Don't restore them, don't ask about them, just work on the editor content.
 

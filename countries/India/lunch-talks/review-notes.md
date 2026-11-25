@@ -44,3 +44,19 @@ Map labels are about 12 to 15px, except 11px at a 320px screen.
   so they are set at Stage 6 in the tab the user clicks Update in (`stages.md`). The preview already looks right through the page's own CSS.
 - **Site problem, not ours:** on phones the theme's mobile logo is missing (`2016/04/agency_logo_mobile2x.png` does not load).
 - The enquiry form has not been test-submitted (the user's test, Stage 7).
+
+## Tweaks 1 (user, 2026-11-25) · preview only, sha `2f03b0a237c07fa5`
+| # | Asked | Done |
+|---|---|---|
+| 1 | Label text on the heading's left edge, decoration spacing unchanged | all 12 labels: 0px off the heading at every width; line and dots hang in the margin, still 14px from the text. Side margins widened (28 → 74px, 40px at 1280 and below) so they show; at 1280 and 768 the first dot runs off the edge, on phones a smaller dot 6px from the text |
+| 2 | Hero: remove pill and benefit phrases | removed; photo dots moved so none sits behind the facts strip. Both are in the checklist (§1): user override for this page |
+| 3 | Framework: no connector lines, loop or small circles | removed; badges and cards unchanged |
+| 4 | Workplace: regular image card, no wavy edge or decorations | rounded rectangle in line with the cards (402 = 402px at 1440, 338 = 338 at 1920, 465 = 465 at 1280); the small wavy line with dots beside the heading went too |
+| 5 | Locations: another layout | map card left, one region list right, 3 delivery tiles under it, level (557 = 557 at 1440, 626 = 626 at 1920, 541 = 541 at 1280) |
+| 6 | Get in touch: use the card whitespace better | both cards 852 → 763px, level at 1440 and 1920; button beside the reCAPTCHA; side panel in filled zones; 3 columns at 768 and 1280 |
+
+Checked on the preview at 320 / 375 / 768 / 1280 / 1440 / 1920: no sideways scroll, no text outside its card, FAQ closed, hero buttons clear of the photo (21px at 1280).
+Same words everywhere, except capital letters at the start of the three "We can advise on" lines. Stage 5 slot change: IMG-02 is now about 313×402 at 1440 and 378×338 at 1920.
+
+**Incident:** opening the editor put the OLD page over the saved preview (WordPress's own autosave at 11:54:07, from this session's tab, checked: same text and
+"Draft saved at 11:54:07" in that editor). Nothing lost: rebuilt from the open preview tab (sha fc8ed85f250eee9d), then tweaked. Live page unchanged throughout.
