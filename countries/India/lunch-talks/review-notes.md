@@ -1,7 +1,8 @@
 # Review notes · India · Lunch Talk (Fear of Networking)
 
-First build, 2026-11-25: sha `fc8ed85f250eee9d`, saved as a **preview only** on 79787. The live page is unchanged (modified 2025-04-16).
-Waiting for the user's review.
+**Signed off: 2026-11-25 (user)** · layout, sha `e709dec2fa0c05f2` (Tweaks 3, preview only; live = Tweaks 2 until the user clicks Update).
+
+First build, 2026-11-25: sha `fc8ed85f250eee9d`, saved as a preview on 79787; three tweak rounds after it (below).
 
 ## Mock-up vs page (before the user's first review, 2026-11-25)
 | § | Matches the mock-up | Differs on purpose |
