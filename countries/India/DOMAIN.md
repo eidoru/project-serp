@@ -100,7 +100,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | # | This domain's answer | Date |
 |---|---|---|
 | 8 | Prices: SGD, as page 81923 (889.97 · 389.97 · 589.97 · 789.97) | 2026-11-25 (user) |
-| 1–7, 9 | | |
+| 1–9 | | |
 
 ---
 
