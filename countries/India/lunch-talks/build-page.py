@@ -112,9 +112,7 @@ def curve(i=0):
 # curve-cut photo shapes (objectBoundingBox units): (closed clip path, the open edge drawn as a thin line, dots on the edge: x%, y%, colour)
 CUT = {
  "hero": ("M.02 0C.1 .12 .085 .28 .085 .42C.085 .66 .11 .8 .17 .87C.28 .9 .36 1 .52 1C.7 1 .62 .66 1 .62L1 0Z",
-          "M.02 0C.1 .12 .085 .28 .085 .42C.085 .66 .11 .8 .17 .87C.28 .9 .36 1 .52 1C.7 1 .62 .66 1 .62", [(8.5, 42, "k"), (17, 87, "t"), (64, 94, "a"), (91, 63.5, "c0")]),
- "wp": ("M.02 .2C.04 .06 .2 0 .34 .01C.52 .02 .6 .09 .75 .08C.86 .075 .94 .03 1 0L1 .86C.9 .85 .85 .9 .74 .95C.6 1.01 .42 1 .3 .98C.15 .95 .12 .88 .08 .78C.02 .62 0 .36 .02 .2Z",
-        "M1 .86C.9 .85 .85 .9 .74 .95C.6 1.01 .42 1 .3 .98C.15 .95 .12 .88 .08 .78", [(12, 88, "c0"), (30, 98, "k"), (86, 88.5, "t")]),
+          "M.02 0C.1 .12 .085 .28 .085 .42C.085 .66 .11 .8 .17 .87C.28 .9 .36 1 .52 1C.7 1 .62 .66 1 .62", [(8.5, 42, "k"), (17, 87, "t"), (65.7, 87.8, "a"), (91, 63.5, "c0")]),
  "cta": ("M.1 0C.2 .2 .02 .4 .04 .62C.06 .84 .18 .9 .22 1L1 1L1 0Z", "M.1 0C.2 .2 .02 .4 .04 .62C.06 .84 .18 .9 .22 1", [(12.5, 14, "t"), (4, 62, "k"), (14, 88, "a")]),
 }
 DEFS = ('<svg class="lt-defs" width="0" height="0" aria-hidden="true"><defs>' + "".join(
@@ -180,7 +178,7 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 """
 CSS = r"""
 .lt-defs{position:absolute}
-.lt-wrap{--gut:calc(max(0px,(100cqi - 1200px)/2) + 28px);max-width:1200px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.lt-wrap{--gp:74px;--gut:calc(max(0px,(100cqi - 1144px - 2*var(--gp))/2) + var(--gp));max-width:calc(1144px + 2*var(--gp));margin:0 auto;padding:0 var(--gp);position:relative;z-index:1}
 .lt-section{padding:var(--pad) 0;position:relative;scroll-margin-top:80px;border-top:1px solid var(--gl)}
 .lt-hero{border-top:0}
 .lt-s1{background:var(--cr)}
@@ -189,9 +187,9 @@ CSS = r"""
 .lt-sky::before{content:"";position:absolute;left:0;right:0;bottom:0;height:92px;background:@@SKY@@ repeat-x left bottom/auto 92px;pointer-events:none}
 /* header: connector line + dot, small label, serif heading */
 .lt-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin:0 0 26px;position:relative}
-.lt-eyebrow{font-size:13px!important;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--lab)!important;margin:0 0 8px!important;line-height:1.4!important;display:flex;align-items:center;gap:14px;position:relative}
-.lt-lead{display:block;flex:none;width:58px;height:16px;position:relative}
-.lt-lead::before{content:"";position:absolute;right:6px;top:7px;width:calc(var(--gut) + 46px);height:2px;background:linear-gradient(90deg,var(--t),var(--k) 70%)}
+.lt-eyebrow{font-size:13px!important;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--lab)!important;margin:0 0 8px!important;line-height:1.4!important;position:relative}
+.lt-lead{position:absolute;right:100%;top:1px;margin-right:14px;width:58px;height:16px}
+.lt-lead::before{content:"";position:absolute;right:6px;top:7px;width:var(--gut);height:2px;background:linear-gradient(90deg,var(--t),var(--k) 70%)}
 .lt-lead::after{content:"";position:absolute;right:0;top:1px;width:14px;height:14px;border-radius:50%;background:var(--pe);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--k)}
 .lt-lead{background:radial-gradient(circle at 9px 8px,var(--k) 0 6px,transparent 6.5px)}
 .lt-h2{font-size:clamp(29px,3.9cqi,45px)!important;font-weight:700!important;letter-spacing:-.028em!important;line-height:1.1!important;margin:0 0 8px!important;text-wrap:balance}
@@ -242,7 +240,7 @@ CSS = r"""
 .lt-img{position:absolute;inset:0;background:linear-gradient(135deg,#F6E2CC,#FBF0E3)}
 .lt-img picture{display:block;width:100%;height:100%}
 .lt-img img{display:block;width:100%;height:100%;object-fit:cover}
-.lt-ph--hero .lt-img{clip-path:url(#lt-cp-hero)}.lt-ph--wp .lt-img{clip-path:url(#lt-cp-wp)}.lt-ph--cta .lt-img{clip-path:url(#lt-cp-cta)}
+.lt-ph--hero .lt-img{clip-path:url(#lt-cp-hero)}.lt-ph--cta .lt-img{clip-path:url(#lt-cp-cta)}
 .lt-edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:translate(-5px,5px)}
 .lt-edge path{fill:none;stroke:var(--k);stroke-width:1.8}
 .lt-dot{position:absolute;width:15px;height:15px;border-radius:50%;margin:-3px 0 0 -13px;border:2px solid #fff;box-shadow:0 2px 5px rgba(90,48,16,.3)}
@@ -252,13 +250,8 @@ CSS = r"""
 .lt-hero__top{margin-top:calc(-1*var(--pad));padding-top:var(--pad);position:relative;z-index:1}
 .lt-hero__top::before{content:"";position:absolute;left:0;right:0;bottom:0;height:86px;background:@@SKY@@ repeat-x left bottom/auto 86px;pointer-events:none}
 .lt-ph--hero{right:0;top:0;bottom:-22px;width:50%}
-.lt-hero__text{width:53%;padding-bottom:96px}
-.lt-chip{display:inline-flex!important;align-items:center;gap:12px;background:var(--pe);color:var(--n)!important;font-weight:600;font-size:15px;line-height:1.2;border-radius:20px;padding:8px 18px 6px 14px;margin:0 0 14px!important}
-.lt-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k);margin-top:-2px}
+.lt-hero__text{width:53%;padding:16px 0 104px}
 .lt-hero h1{font-size:clamp(34px,4.4cqi,58px)!important;font-weight:700!important;letter-spacing:-.032em!important;line-height:1.04!important;margin:0 0 14px!important;max-width:94%;text-wrap:balance}
-.lt-hero__tag{font-weight:600;color:var(--lab);font-size:16.5px;line-height:1.4;margin:0 0 8px!important;max-width:94%;display:flex;flex-wrap:wrap;gap:0 18px}
-.lt-hero__tag span{display:flex;align-items:baseline;gap:8px}
-.lt-hero__tag span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
 .lt-hero__desc{font-size:18px;line-height:1.5;max-width:88%;margin:0 0 20px!important}
 .lt-hero .lt-hand{position:absolute;right:18px;bottom:22px;margin:0!important;z-index:2;font-size:clamp(21px,2.1cqi,27px)!important}
 .lt-hero__foot{position:relative;z-index:2;margin-top:-1px}
@@ -293,11 +286,7 @@ CSS = r"""
 .lt-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:46px 18px;padding-top:24px!important;position:relative}
 .lt-step{text-align:center;padding:30px 14px 18px}
 .lt-step>.lt-num{position:absolute;left:50%;top:-22px;margin-left:-22px;width:44px;height:44px;border:3px solid var(--cr);box-sizing:content-box;margin-left:-25px;top:-25px;z-index:2}
-.lt-step::before{content:"";position:absolute;left:-10px;right:-10px;top:-2px;height:2px;background:var(--k);z-index:1;opacity:.85}
-.lt-step:not(:nth-child(5n))::after{content:"";position:absolute;right:-16px;top:-7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--k);z-index:2}
-.lt-stepbox,.lt-flowbox{position:relative}
-.lt-loop{position:absolute!important;right:-16px;top:22px;width:30px;height:calc(50% + 12px);border:2px solid var(--k);border-left:0;border-radius:0 34px 34px 0;opacity:.85;pointer-events:none}
-.lt-loop::after{content:"";position:absolute;right:-8px;top:50%;width:13px;height:13px;border-radius:50%;background:var(--a);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--k)}
+.lt-flowbox{position:relative}
 .lt-step__i{display:block;color:var(--d);margin:0 0 6px}
 .lt-step__i svg{width:40px;height:40px;margin:0 auto}
 .lt-step h3{font-size:18.5px;line-height:1.15;margin-bottom:5px}
@@ -332,9 +321,10 @@ CSS = r"""
 .lt-card.lt-aud h3{font-size:18.5px;min-height:2.3em;display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin-bottom:0}
 
 /* 6 WORKPLACE */
-.lt-wp{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:22px}
+.lt-wp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.02fr);gap:14px}
 .lt-wp__photo{position:relative}
-.lt-ph--wp{inset:0 calc(-1*var(--gut)) 0 0}
+.lt-ph--wp{inset:0}
+.lt-ph--wp .lt-img{border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 26px -18px rgba(90,48,16,.45)}
 .lt-wp__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
 .lt-sit{display:flex;gap:14px;align-items:flex-start;padding:17px 16px}
 .lt-sit h3{font-size:18.5px;line-height:1.15;margin-bottom:4px}
@@ -363,21 +353,22 @@ CSS = r"""
 .lt-opt .lt-ic{margin:0 0 14px}
 
 /* 9 LOCATIONS */
-.lt-loc{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:26px;align-items:center}
-.lt-loc .lt-head{margin-bottom:20px}
+.lt-loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.lt-mapcard{display:flex;align-items:center;padding:16px;background:radial-gradient(closest-side at 50% 46%,#fff,transparent),linear-gradient(160deg,#E6F1F6,#F1F3EE)}
 .lt-map{width:100%;height:auto;max-width:540px;margin:0 auto;overflow:visible}
 .lt-map text{font-family:var(--bf);font-size:17px;font-weight:600;fill:#0B1030;paint-order:stroke;stroke:#FEF8EF;stroke-width:4.5px;stroke-linejoin:round}
 .lt-map .pn{fill:var(--c);stroke:#fff;stroke-width:1.3}
 .lt-map .ld{stroke:#7A5A40;stroke-width:1.1;fill:none}
-.lt-regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.lt-reg{padding:14px 8px 14px 12px}
-.lt-reg svg{width:30px;height:30px;color:var(--c);margin:0 0 4px -4px}
-.lt-reg svg path{fill:currentColor}
-.lt-reg svg circle{fill:#fff;stroke:#fff}
-.lt-card.lt-reg h3{font-size:19px;margin-bottom:3px}
-.lt-reg li{font-size:15px;line-height:1.5}
-.lt-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px!important}
-.lt-how li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;line-height:1.25;color:var(--n)}
+.lt-locr{display:flex;flex-direction:column;gap:14px}
+.lt-regions{flex:1;display:flex;flex-direction:column;padding:4px 20px}
+.lt-page ul.lt-regions{padding:4px 20px}
+.lt-regions li{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lt-regions li:first-child{border-top:0}
+.lt-card.lt-regions h3{font-size:20px;margin:0 0 5px}
+.lt-regions p{display:flex;flex-wrap:wrap;gap:6px}
+.lt-regions p span{background:var(--tt);color:var(--n);font-weight:500;font-size:15px;line-height:1.2;border-radius:20px;padding:6px 10px 4px}
+.lt-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lt-how li{display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;text-align:center;padding:14px 10px;font-weight:600;font-size:15px;line-height:1.25;color:var(--n);text-wrap:balance}
 
 /* 10 RELATED */
 .lt-rels{grid-auto-rows:1fr}
@@ -424,21 +415,20 @@ CSS = r"""
 .lt-form .lt-ctop .lt-ic svg{width:29px;height:29px}
 .lt-form .lt-ctop i{flex:1;height:2px;background:var(--k);opacity:.7;position:relative;margin-right:8px}
 .lt-form .lt-ctop i::after{content:"";position:absolute;right:-8px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--pe)}
-.lt-side{padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(180deg,#FFFDF9,#FDF4E8)}
-.lt-side .lt-ctop{margin:0}
-.lt-side .lt-ctop h3{font-size:22px}
-.lt-prom{display:grid;gap:16px}
-.lt-prom li{display:flex;gap:16px;align-items:center;font-size:15px;line-height:1.4}
-.lt-prom .lt-ic{box-shadow:0 0 0 6px var(--tt);margin-left:6px}
-.lt-prom b{display:block;font-family:var(--hf);font-size:19px;line-height:1.2;color:var(--n)}
-.lt-rule{height:2px;background:var(--k);opacity:.75;position:relative;margin:2px 0}
-.lt-rule::after{content:"";position:absolute;left:50%;top:-5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--k)}
+.lt-side{padding:22px 22px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.lt-side .lt-ctop{margin:0 0 2px}
+.lt-side .lt-ctop h3{font-size:24px}
+.lt-prom{flex:3 1 auto;display:grid;grid-auto-rows:1fr;gap:10px}
+.lt-prom li{display:flex;gap:14px;align-items:center;background:var(--tt);border-radius:14px;padding:9px 14px;font-size:15.5px;line-height:1.3}
+.lt-prom b{display:block;font-family:var(--hf);font-size:19px;line-height:1.2;color:var(--n);margin-bottom:2px}
+.lt-side h4{font-size:20px;margin:0 0 10px;color:var(--n)}
+.lt-adv{padding:2px}
 .lt-hlp{display:grid;gap:7px}
-.lt-hlp li{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.35}
-.lt-hlp svg{width:21px;height:21px;color:var(--lab);flex:none}
-.lt-hlp b,.lt-side h4{color:var(--n)}
-.lt-side h4{font-size:20px;margin:0 0 10px}
-.lt-dir{display:grid;gap:10px}
+.lt-hlp li{display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.25}
+.lt-hlp svg{width:24px;height:24px;color:var(--lab);flex:none}
+.lt-hlp b{display:block;color:var(--n)}
+.lt-direct{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin:0 -22px;padding:14px 22px 16px;background:linear-gradient(180deg,#FBE4D6,#FCEBDD);border-top:1px solid var(--gl)}
+.lt-dir{display:grid;gap:9px}
 .lt-dir li{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.3}
 .lt-dir a{display:block;font-weight:600;font-size:17px;color:var(--n);overflow-wrap:anywhere}
 .lt-dir a:hover{color:var(--k2)}
@@ -479,7 +469,7 @@ CSS = r"""
 .lt-form .forminator-ui .forminator-label{display:block!important;font-size:14px!important;font-weight:600!important;color:var(--n)!important;margin:0 0 6px!important;line-height:1.3!important;font-family:'Hind',sans-serif!important}
 .lt-form .forminator-ui .forminator-required{color:#C8372D!important}
 .lt-form .forminator-ui input.forminator-input,.lt-form .forminator-ui textarea.forminator-textarea{width:100%!important;height:48px!important;border:1px solid #D9CDBF!important;border-radius:10px!important;background:#fff!important;padding:0 14px!important;font-size:15px!important;color:var(--n)!important;font-family:'Hind',sans-serif!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s}
-.lt-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:270px!important;padding:12px 14px!important;resize:vertical}
+.lt-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:256px!important;padding:12px 14px!important;resize:vertical}
 .lt-form .forminator-ui input.forminator-input:focus,.lt-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--k)!important;box-shadow:0 0 0 3px rgba(200,80,28,.18)!important;outline:0!important}
 .lt-form .forminator-ui .iti{display:block!important;width:100%!important}
 .lt-form .forminator-ui .iti input[type=text],.lt-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
@@ -491,10 +481,15 @@ CSS = r"""
 .lt-form .forminator-ui .select2-container{width:100%!important}
 .lt-form .forminator-ui .select2-selection{height:48px!important;border:1px solid #D9CDBF!important;border-radius:10px!important;background:#fff!important;display:flex!important;align-items:center}
 .lt-form .forminator-ui .select2-selection__rendered{padding:0 14px!important;font-size:15px!important;color:var(--n)!important;line-height:46px!important}
+.lt-form .forminator-ui form,.lt-form form.forminator-ui{display:flex!important;flex-wrap:wrap;justify-content:space-between}
+.lt-form form.forminator-ui>.forminator-row{flex:0 0 calc(100% + 16px);max-width:none!important}
+.lt-form form.forminator-ui>.forminator-row:has(.forminator-field-captcha){flex:0 0 320px;margin-bottom:0!important;width:auto!important}
+.lt-form form.forminator-ui>.forminator-row-last{flex:1 1 0;width:auto!important;margin-left:8px!important}
+.lt-form form.forminator-ui>.forminator-response-message{flex:0 0 100%}
 .lt-form .forminator-ui .forminator-checkbox__label,.lt-form .forminator-ui .forminator-checkbox__label p{font-size:14px!important;color:var(--ink)!important;line-height:1.45!important;margin:0!important}
 .lt-form .forminator-ui .forminator-checkbox__label{margin:0 0 0 10px!important}
 .lt-form .forminator-ui .forminator-checkbox-box{border-color:var(--k)!important}
-.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;margin:6px 0 0!important;background:linear-gradient(180deg,#CE5620,#BF4714)!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important;font-family:'Hind',sans-serif!important;box-shadow:0 14px 24px -14px rgba(184,69,18,.95)!important;cursor:pointer;transition:background .2s}
+.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:76px!important;margin:1px 0 0!important;background:linear-gradient(180deg,#CE5620,#BF4714)!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important;font-family:'Hind',sans-serif!important;box-shadow:0 14px 24px -14px rgba(184,69,18,.95)!important;cursor:pointer;transition:background .2s}
 .lt-form .forminator-ui .forminator-button-submit:hover{background:#A63C0E!important}
 .lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
 .lt-form .forminator-module-edit-link{display:none!important}
@@ -502,17 +497,31 @@ CSS = r"""
 @media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}}
 
 /* RESPONSIVE (container queries: left side header; the column is ~1095px at a 1440px window) */
+@container lt (max-width:1200px){
+.lt-hero .lt-btn,.lt-cta .lt-btn{padding:2px 14px 0}
+.lt-hero .lt-btns,.lt-cta .lt-btns{gap:12px}
+.lt-regions p{gap:5px}
+.lt-regions p span{padding:6px 9px 4px}
+}
 @container lt (max-width:1060px){
+.lt-wrap{--gp:40px}
+.lt-loc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lt-page ul.lt-regions{padding:4px 16px}
+.lt-regions .lt-ic{width:38px;height:38px}
+.lt-regions li{gap:12px}
+.lt-ct{grid-template-columns:minmax(0,1fr)}
+.lt-prom,.lt-hlp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lt-prom li,.lt-hlp li{align-items:flex-start}
+.lt-dir{grid-template-columns:auto auto auto;justify-content:space-between}
+.lt-dir li{gap:10px}
+.lt-dir a{font-size:16px}
+.lt-regions p span{font-size:14px;padding:5px 8px 3px}
 .lt-ph--hero{width:46%}
 .lt-hero__text{width:56%}
 .lt-hero .lt-btns{gap:10px}
 .lt-hero .lt-btn{padding:2px 15px 0}
 .lt-map text{font-size:20px}
 .lt-form .forminator-ui textarea.forminator-textarea{min-height:170px!important}
-.lt-regions{grid-template-columns:repeat(6,minmax(0,1fr))}
-.lt-reg{grid-column:span 2}
-.lt-reg:nth-child(n+4){grid-column:span 3}
-.lt-how{grid-template-columns:minmax(0,1fr)}
 }
 @container lt (max-width:980px){
 .lt-g5,.lt-flow,.lt-facts{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -521,7 +530,7 @@ CSS = r"""
 .lt-g5>*,.lt-flow>li,.lt-facts>*{grid-column:span 2}
 .lt-g5>:nth-child(4),.lt-flow>li:nth-of-type(4),.lt-facts>:nth-child(4){grid-column:2/span 2}
 .lt-facts li:nth-child(4){border-left:0}
-.lt-flow li::after,.lt-wavy,.lt-step::before,.lt-step:not(:nth-child(5n))::after,.lt-loop{display:none}
+.lt-flow li::after,.lt-wavy{display:none}
 .lt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-durs{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
 .lt-durs__l{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}
@@ -539,19 +548,18 @@ CSS = r"""
 .lt-head{grid-template-columns:minmax(0,1fr)}
 .lt-head .lt-hand,.lt-head .lt-art,.lt-head .lt-curve,.lt-hero .lt-hand,.lt-cta .lt-hand{display:none}
 .lt-hero__text,.lt-cta__text{width:100%;min-height:0;padding:0 0 22px}
-.lt-hero h1,.lt-hero__desc,.lt-hero__tag{max-width:none}
+.lt-hero h1,.lt-hero__desc{max-width:none}
 .lt-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
-.lt-ph--hero,.lt-ph--cta{width:calc(100% - 56px);margin:0 28px}
-.lt-ph--hero .lt-img,.lt-ph--cta .lt-img,.lt-ph--wp .lt-img{clip-path:none;border-radius:20px 20px 110px 20px;overflow:hidden}
+.lt-ph--hero,.lt-ph--cta{width:calc(100% - 80px);margin:0 40px}
+.lt-ph--hero .lt-img,.lt-ph--cta .lt-img{clip-path:none;border-radius:20px 20px 110px 20px;overflow:hidden}
 .lt-edge,.lt-dot,.lt-hero__top::before{display:none}
 .lt-hero__foot{margin-top:18px}
-.lt-wp,.lt-loc,.lt-ct,.lt-del__top{grid-template-columns:minmax(0,1fr);gap:20px}
+.lt-wp,.lt-loc,.lt-del__top{grid-template-columns:minmax(0,1fr);gap:20px}
 .lt-del__photo{aspect-ratio:auto}
 .lt-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-modes{grid-template-columns:minmax(0,1fr)}
 .lt-faq summary{min-height:58px}
 .lt-faqs,.lt-panels{grid-template-columns:minmax(0,1fr)}
-.lt-how{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lt-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-fcol:nth-child(3){border-left:0;padding-left:0}
 .lt-fcol:nth-child(even){padding-right:0}
@@ -567,17 +575,18 @@ CSS = r"""
 .lt-sky{padding-bottom:104px}
 .lt-cta{padding-bottom:96px}
 .lt-hero__top{margin-top:-36px;padding-top:36px}
-.lt-wrap{padding:0 18px}
-.lt-lead{width:40px}
-.lt-eyebrow{letter-spacing:.1em;gap:10px}
+.lt-wrap{--gp:18px}
+.lt-lead{width:40px;margin-right:6px}
+.lt-lead::after{width:8px;height:8px;top:4px;border-width:1px;box-shadow:0 0 0 1px var(--k)}
+.lt-eyebrow{letter-spacing:.1em}
 .lt-g3,.lt-g5,.lt-flow,.lt-steps,.lt-wp__cards,.lt-pills,.lt-why,.lt-ticks,.lt-durs,.lt-how,.lt-facts{grid-template-columns:minmax(0,1fr)}
 .lt-g5>*,.lt-g5>:nth-child(4),.lt-flow>li,.lt-flow>li:nth-of-type(4),.lt-dur,.lt-dur:nth-child(5),.lt-pills li,.lt-pills li:nth-child(4),.lt-facts>*,.lt-facts>:nth-child(4){grid-column:auto}
 .lt-pills li{min-height:48px}
 .lt-steps{gap:40px}
 .lt-wp__cards,.lt-steps{grid-auto-rows:auto}
-.lt-regions{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lt-reg,.lt-reg:nth-child(n+4){grid-column:auto}
-.lt-reg:nth-child(5){grid-column:1/-1}
+.lt-regions li{align-items:flex-start}
+.lt-how li{flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 16px}
+.lt-mapcard{padding:14px 10px}
 .lt-facts{row-gap:0;padding:6px 16px}
 .lt-facts li{border-left:0;border-top:1px solid var(--line);padding:10px 0}
 .lt-facts li:first-child{border-top:0}
@@ -588,6 +597,12 @@ CSS = r"""
 .lt-band{flex-direction:column;align-items:flex-start}
 .lt-band .lt-btn{width:100%}
 .lt-form,.lt-side{padding:20px 16px}
+.lt-side{padding-bottom:0}
+.lt-prom,.lt-hlp,.lt-dir{grid-template-columns:minmax(0,1fr)}
+.lt-prom li,.lt-hlp li{align-items:center}
+.lt-direct{margin:0 -16px;padding:18px 16px 20px}
+.lt-form form.forminator-ui>.forminator-row-last{flex:0 0 calc(100% + 16px);margin:14px -8px 0!important}
+.lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{height:54px!important}
 .lt-form .lt-ctop h3{white-space:normal}
 .lt-form .lt-ctop i{display:none}
 .lt-faq__a{padding-left:18px}
@@ -625,9 +640,7 @@ facts = [("clock", "k", "30–120 Minutes"), ("laptop", "t", "Onsite / Virtual /
          ("gear", "a", "Customisable"), ("pin", "p", "Delivered Across India")]
 H.append(f'''<section id="lt-hero" class="lt-section lt-hero">
 <div class="lt-hero__top"><div class="lt-wrap"><div class="lt-hero__text">
-<p class="lt-chip">Lunch Talk</p>
 <h1>10 Ways to Overcome a Fear of Networking Lunch Talk in India</h1>
-<p class="lt-hero__tag"><span class="c-k">Start conversations naturally</span> <span class="c-t">Build confidence in any room</span> <span class="c-a">Turn introductions into connections</span></p>
 <p class="lt-hero__desc">Help your people in India approach professional conversations more confidently and build meaningful work relationships.</p>
 {BTNS}
 </div></div>
@@ -669,7 +682,7 @@ steps = [("bulb", "Adopt a Growth Mindset", "See every conversation as a chance 
 H.append(f'''<section id="lt-framework" class="lt-section lt-s2 lt-sky">
 <div class="lt-wrap">
 {head("The framework", "The 10-Step Networking Confidence Framework", "Ten practical steps that carry people from the nerves before an event, through the conversations, to the follow-up after it.", hand("Small Conversations,", "Big Opportunities"))}
-<div class="lt-stepbox"><ol class="lt-steps">{"".join(f'<li class="lt-card lt-hover lt-step c-{ROT[i % 5]}"><span class="lt-num">{i + 1}</span><span class="lt-step__i">{I(n)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(steps))}</ol><i class="lt-loop"></i></div>
+<ol class="lt-steps">{"".join(f'<li class="lt-card lt-hover lt-step c-{ROT[i % 5]}"><span class="lt-num">{i + 1}</span><span class="lt-step__i">{I(n)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(steps))}</ol>
 </div></section>''')
 
 # 4 AGENDA
@@ -713,7 +726,7 @@ sits = [("calendar", "k", "Industry Events", "Meet new people, hear about trends
         ("laptop", "c", "Online Professional Networking", "Make a good impression in messages and video calls.")]
 H.append(f'''<section id="lt-workplace" class="lt-section lt-s1">
 <div class="lt-wrap">
-{head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.", curve(0))}
+{head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.")}
 <div class="lt-wp"><div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div>
 <div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 30%")}</div></div>
 {band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
@@ -805,10 +818,10 @@ def inmap():
 how = [("building", "k", "Onsite at your workplace"), ("pin", "t", "At a venue we arrange in your city"), ("laptop", "c", "Live online, anywhere in India")]
 H.append(f'''<section id="lt-locations" class="lt-section lt-s2">
 <div class="lt-wrap">
-<div class="lt-loc"><div>{head("Lunch talks across India", "Lunch Talks Across India", "We deliver lunch talks at your office, at an arranged venue or live online, so teams in different cities can share the same practical session.")}
-<div class="lt-regions">{"".join(f'<div class="lt-card lt-hover lt-reg c-{c}">{I("pin")}<h3>{t}</h3><ul>{"".join(f"<li>{SHOW.get(n, n)}</li>" for n in cs)}</ul></div>' for t, c, cs in REG)}</div>
-<ul class="lt-how">{"".join(f'<li class="c-{c}">{ic(n, "lt-ic--sm")}<span>{t}</span></li>' for n, c, t in how)}</ul></div>
-{inmap()}</div>
+{head("Lunch talks across India", "Lunch Talks Across India", "We deliver lunch talks at your office, at an arranged venue or live online, so teams in different cities can share the same practical session.")}
+<div class="lt-loc"><div class="lt-card lt-mapcard">{inmap()}</div>
+<div class="lt-locr"><ul class="lt-card lt-regions">{"".join(f'<li class="c-{c}">{ic("pin", "lt-ic--sm")}<div><h3>{t}</h3><p>{"".join(f"<span>{SHOW.get(n, n)}</span>" for n in cs)}</p></div></li>' for t, c, cs in REG)}</ul>
+<ul class="lt-how">{"".join(f'<li class="lt-card lt-tint c-{c}">{ic(n, "lt-ic--sm")}<span>{t}</span></li>' for n, c, t in how)}</ul></div></div>
 {band("pin", "t", "Ask About Delivery in Your Location", "Based somewhere else in India? Tell us where your people are and we will suggest the best way to reach them.", "Ask About Your Location", "#lt-contact")}
 </div></section>''')
 
@@ -857,7 +870,7 @@ H.append(f'''<section id="lt-faq" class="lt-section lt-s1">
 # 13 CONTACT (decision 4: full heading + intro + 3 promises)
 prom = [("bolt", "t", "Fast Response", "We reply within 1 business day."), ("users", "c", "No Obligation", "Ask questions and explore options at your own pace."),
         ("gear", "a", "Tailored Solution", "We suggest the right format and approach for your team.")]
-help_ = [("laptop", "Delivery format", "onsite, virtual or hybrid"), ("calendar", "Scheduling", "dates, times and multiple sessions"), ("sliders", "Customisation", "goals, examples and situations")]
+help_ = [("laptop", "Delivery format", "Onsite, virtual or hybrid"), ("calendar", "Scheduling", "Dates, times and multiple sessions"), ("sliders", "Customisation", "Goals, examples and situations")]
 H.append(f'''<section id="lt-contact" class="lt-section lt-s2">
 <div class="lt-wrap">
 {head("Get in touch", "Tell Us What Your Team Needs", "Share a few details about your team and goals, and we will come back to you with a tailored recommendation.", art("gateway"))}
@@ -867,9 +880,8 @@ H.append(f'''<section id="lt-contact" class="lt-section lt-s2">
 <p class="lt-privacy">{I("lock")}<span>We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</span></p></div>
 <aside class="lt-card lt-side"><div class="lt-ctop c-k">{ic("handshake")}<h3>We're Here to Help</h3></div>
 <ul class="lt-prom">{"".join(f'<li class="c-{c}">{ic(n)}<span><b>{t}</b>{d}</span></li>' for n, c, t, d in prom)}</ul>
-<div><h4>We can advise on</h4><ul class="lt-hlp">{"".join(f'<li>{I(n)}<span><b>{t}:</b> {d}</span></li>' for n, t, d in help_)}</ul></div>
-<div class="lt-rule"></div>
-<div><h4>Get in Touch Directly</h4><ul class="lt-dir"><li class="c-t">{ic("globe", "lt-ic--sm")}<span>Website{ext(SITE + "/", "india.knowlesti.com")}</span></li><li class="c-c">{ic("mail", "lt-ic--sm")}<span>Enquiries<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></span></li><li class="c-a">{ic("call", "lt-ic--sm")}<span>Phone<a href="tel:+6567146663">+65 6714 6663</a></span></li></ul></div></aside>
+<div class="lt-adv"><h4>We can advise on</h4><ul class="lt-hlp">{"".join(f'<li>{I(n)}<span><b>{t}</b>{d}</span></li>' for n, t, d in help_)}</ul></div>
+<div class="lt-direct"><h4>Get in Touch Directly</h4><ul class="lt-dir"><li class="c-t">{ic("globe", "lt-ic--sm")}<span>Website{ext(SITE + "/", "india.knowlesti.com")}</span></li><li class="c-c">{ic("mail", "lt-ic--sm")}<span>Enquiries<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></span></li><li class="c-a">{ic("call", "lt-ic--sm")}<span>Phone<a href="tel:+6567146663">+65 6714 6663</a></span></li></ul></div></aside>
 </div></div></section>''')
 
 # FOOTER (shared/rules/footer.md; URLs from DOMAIN.md: only filled pages and hub tabs, most category pages are blank)
