@@ -47,6 +47,11 @@ live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-sp
     can wake this session and re-send its whole history: **call `detach_session` on it straight after starting it**
     (user, 2026-11-24), then check it is in its country's section (`move_sessions`). Then suggest archiving the old
     session. The user may also start one themselves with the job command (never nested).
+  - **Next session as a card** (user, 2026-11-25): a proposed session (`start_session` `own_initiative`) that the user
+    starts with a click is nested too, and the click gives this session no turn to detach it (India Customized photos).
+    So the card's brief must say: **first call `detach_session("self")`, then name and file yourself** (not tested yet;
+    the tool may refuse a session the user placed). If it refuses, the new session says so in one line and carries on,
+    and this session detaches it at its next turn (that worked on 2026-11-25). When proposing a card, tell the user this.
   - **Brief for a build session** (2026-11-24): don't list the full mock-ups as inputs. It works from `section-map.md`,
     `DESIGN.md` and the slices in `templates/sections/`, and opens a full mock-up only when a slice isn't enough.
 - **Git** (user, 2026-11-24): a local repository only, with no remote. Commit, never push. A "push" request means
