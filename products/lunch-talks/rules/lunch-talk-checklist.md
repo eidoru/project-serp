@@ -13,7 +13,7 @@ Tags: *topic* = written per talk · *fixed* = same on every talk (only country c
 
 Every section has a **small label + heading + 1–2 sentence intro** unless noted.
 **Optional** items (keep only if the template shows them): handwritten taglines, bottom bars/banners,
-decorative skylines/patterns, and the items marked (optional) below.
+decorative skylines/patterns (behind the content, no height of their own: U24), and the items marked (optional) below.
 Every photo: set in [Country] (local people, offices, landmarks), has alt text, uploaded as **WebP**.
 
 ## Section order

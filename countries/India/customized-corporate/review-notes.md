@@ -82,9 +82,45 @@ map, but the user looks at the borders and says it is fine **before publishing**
 - `?page_id=82397&preview=true` redirects to the live page once published: use the preview URL `kti.save` returns.
 - Found, not this page: the theme's mobile logo `2016/04/agency_logo_mobile1x.png` is broken on this site (alt text shows ≤1024).
 
+## Round 3 · 2026-11-25 · Tweaks 2 (user, 1 item; sha cee477bcb745bc4c), preview only
+User: "For each page section, make the primary content the main visual focus, not the decorative backgrounds. Reduce any extra vertical space used
+just to showcase decoration, and if there's an illustration like a skyline, keep it subtle by anchoring it behind the content instead of giving it
+its own big area. Make this into a shared design rule as well." → rule **U24** (`design-rules.md`).
+
+| Section | Before | Now | Height at 1440 |
+|---|---|---|---|
+| 1 Hero | mandala 20%, behind the H1's end | 12% | 508 = 508 |
+| 2 Strip | no decoration | unchanged | 88 = 88 |
+| 3 Why | India Gate at full strength; the heading was narrowed to leave it room | 36%, behind the heading row, foot hidden by the cards; heading at its full width | 624 = 624 |
+| 4 Enquiry | Taj 50%; 160px kept free under the panel's content | 22%, behind the content; padding even, content truly centred | 922 = 922 (the form sets it; stacked: 112px less) |
+| 5 Approach | skyline strip with its own 171px + 26px gap; icons in a row of their own | skyline 28% behind the foot of the section, fading out upwards; icon beside the text | 818 → **596** |
+| 6 Fit | no decoration (photo = card height, U13) | unchanged | 780 = 780 |
+| 7 Journey | Charminar at full strength; heading narrowed | 36%, behind the heading row; heading at its full width | 512 = 512 |
+| 8 Topics | 124px art area for a 78px icon circle | 100px | 650 → **602** |
+| 9 Locations | skyline strip with its own 171px + 26px gap | 28% behind the foot, under the columns | 854 → **705** |
+| 10 Reviews | no decoration | unchanged | 696 = 696 |
+| 11 FAQ | skyline strip with its own 171px + 26px gap | 28% behind the foot | 782 → **634** |
+| 12 CTA | the photo is the section's background (checklist 12), no height of its own | unchanged | 489 = 489 |
+
+Page at 1440: **567px shorter**. The approach icons and the topic art area are this session's reading of "extra vertical space used just to showcase
+decoration": one-off, easy to take back.
+- Checked on the preview at 320 / 375 / 768 / 1024 / 1440 / 1920: no side scroll, rows even, nothing broken, 1 H1, FAQ closed, panel = form card. Hiding every
+  `.ct-bd` changes no section height (U24's check). Backdrops hidden on phones and not downloaded on a clean load (375). The `.ct-bd` named at 768 is the cut mandala, on purpose.
+- The two monuments stay at the heading row: the foot of §3 is a solid white card, and §7 has plain text there. The skylines' tops are covered by the cards and faded, so no dome
+  shows in a gap; what stays is arcades and trees along the foot. All 7 images are kept; no new prompt needed.
+- Text stays readable: at 28% on cream the skyline lines are far paler than the text; the monuments drop to 22% where the intro crosses them.
+
+**Older pages that don't follow U24 yet (found in the code, not touched, not measured):**
+- India Lunch Talk: `.lt-sky` adds 62px under §framework and the CTA for BG-03 / BG-07; `.lt-scene` keeps a header column (`--sw`) free for its drawings. Its images are not in yet: best
+  changed when they go in.
+- India course page: BG header drawing in the enquiry (`.ctc-bd--enq`, 225px band, full strength) and `.ctc-aside` / CTA drawings at 30%: look at their strength when the images go in.
+- New Zealand course page: mountain bands at 60–70% (`.ctc-mt`, `.ctc-s-curriculum`), behind the content but stronger than U24.
+- Pakistan course page: none (its drawn mosque is defined in the builder but not used on the page). Pakistan Customized: the enquiry panel's landmark photo is the panel background, fine.
+- Qatar, Pakistan and New Zealand Lunch Talks: no skyline or scenery band found.
+
 ## SEO hand-over (user, 2026-11-25: "With Tweaks 1")
 Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don't ask again). For the session that puts in BG-01…07:
-1. Final Tweaks 1 preview first (backdrops in), checked. The live page stays d98a1eae7956c5ee until the Update.
+1. Final preview first (now Tweaks 2, cee477bcb745bc4c), checked and approved by the user. The live page stays d98a1eae7956c5ee until the Update.
 2. Then, in **that same editor tab**, `kti.seo({… imageId: 82405})`; check `#_thumbnail_id` = 82405, template 100-width.php, title bar No,
    Show First Featured Image No. **No preview save after it** (it would put Yoast live before the Update).
 3. Media Library alt text for the 7 backdrops: ask first. Map borders: the user's yes before the Update.

@@ -115,7 +115,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); **Live** since the user's Publish 2026-11-25 15:20 (sha d98a1eae7956c5ee) · **preview only: Tweaks 1 + 7 backdrops** (sha 17cfe962f229197e, 2026-11-25), the user has tweaks (Tweaks 2, list to come); then SEO + featured image again (`review-notes.md` → SEO hand-over), map look, Update |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); **Live** since the user's Publish 2026-11-25 15:20 (sha d98a1eae7956c5ee) · **preview only: Tweaks 1 + 7 backdrops + Tweaks 2** (sha cee477bcb745bc4c, 2026-11-25), waiting for the user's approval; then SEO + featured image again (`review-notes.md` → SEO hand-over), map look, Update |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (published 2026-11-25 15:20; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |

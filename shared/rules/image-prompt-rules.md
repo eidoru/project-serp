@@ -39,7 +39,9 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
   Decorative scenery and collages from templates are not prompted, **except backdrops the user asked for**
   (India Lunch Talk, 2026-11-25): one prompt per backdrop slot, in the mock-up's own watercolour style; the agent places them at Stage 6 instead of the drawn stand-ins.
   India course page (2026-11-25): slots are `BG-01…` so the photo library keeps IMG-01…11; the user wanted the prompts in `image-prompts.md` at
-  the tweak, before Stage 5. Line art on plain black (`mix-blend-mode:screen`) or plain white (`multiply`), so no transparency is needed (not tried with a real image yet).
+  the tweak, before Stage 5. Line art on plain black (`mix-blend-mode:screen`) or plain white (`multiply`), so no transparency is needed (works with real images: India Customized, 2026-11-25).
+  **A skyline or landmark slot sits behind the content at the section's foot, faint, with no height of its own** (U24): cards cover most of it and it fades out upwards, so
+  keep the interest low in the picture and at the left and right ends, and don't write a prompt that counts on the tops showing.
 - File-name pattern (as on Seychelles): `<topic-slug>-<country>-<section>.webp`, e.g.
   `fear-of-networking-lunch-talk-seychelles-hero.webp`.
 - Every block has **file name, dimensions, ratio, .webp, alt text, placement, prompt**.

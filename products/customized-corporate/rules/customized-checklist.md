@@ -12,7 +12,7 @@ within `shared/rules/design-rules.md`). First applied: Pakistan, 2026-11-19 (pag
   matching the rest of that domain. Pakistan: **US** (title + slug are "customized").
 - **Images are described, not fixed:** every photo set in [Country] (local people, offices, landmarks), alt text, WebP.
 - **Optional** (keep if the country's template has them, else remove): handwritten taglines · bottom bars and banners ·
-  decorative illustrations · the optional images below.
+  decorative illustrations (behind the content, no height of their own: U24) · the optional images below.
 - Every section except the hero (U23): small uppercase eyebrow + H2 + intro, unless noted. No section numbers (D1). One H1 only.
 
 | # | id | Section | Must contain |

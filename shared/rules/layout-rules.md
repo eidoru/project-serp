@@ -16,6 +16,7 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
   **unless the user asks for backdrop images** (India Lunch Talk, user, 2026-11-25): then each is an image slot, prompted at Stage 5.
   Asked again on the India course page the same day ("replace all vectorized backdrops … into images as per the template"): where a mock-up's
   landmark or plant backdrop is kept, **make it an image slot from the first build, never a finished vector drawing**. U19 still holds.
+  A kept backdrop sits **behind the content and gets no height of its own** (U24; user, 2026-11-25), even where the mock-up gives it a band.
 
 ## Structure
 - **Skip the logo/menu top bar** in templates. Only build the sections (user, 2026-11-18).

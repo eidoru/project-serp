@@ -90,6 +90,9 @@ in order, one per block, each as a **.webp** file with the exact file name and p
 
 # Backdrops (BG-01 to BG-07)
 
+> **After tweaks 2 (2026-11-25, U24):** no slot has a height of its own any more. The skylines (BG-04, 06, 07) lie behind the content at the section's foot, so cards cover
+> most of them and only about the lowest 48px, the gutters and the fade show. The images were kept; nothing needs generating again.
+
 Generate the 7 images below in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
 
 ## Style for the backdrops

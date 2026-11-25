@@ -51,7 +51,7 @@ Reference screenshots (1440px desktop, scaled to 900px wide) are in `reference/v
    (usually the country name or a key phrase: "Lunch Talk in **Croatia**", "Teams **Explore Next**").
 3. **Intro**: 1–2 sentences of grey body text, max ~70 characters a line.
 4. Optional **decoration** on the right of the header: a fine line-art sketch of a local landmark or skyline, or a
-   handwritten tagline.
+   handwritten tagline. On new pages the sketch sits faintly behind the content and takes no space of its own (design rule U24).
 
 **Typography**
 - Body: **Inter** almost everywhere (15–17px, grey-navy).
