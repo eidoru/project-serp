@@ -131,3 +131,15 @@ the same look in the preview. The corrected title is in the preview only.
 - **Unsaved, in the editor tab the user clicks Update in:** template 100% Width · title bar No · footer widgets/copyright No · Show First Featured Image No · `_thumbnail_id` 82441 · Yoast: SEO title and breadcrumb = H1,
   keyphrase "21st Century Skills training course in India", meta (132) "Two-day 21st Century Skills training course in India: critical thinking, communication, teamwork and AI awareness, onsite or online.", Facebook and X image = hero 82441. `check-seo.py`: OK.
 - **Media Library alt text** set on the 11 photos (user: "Yes, set alt text", 2026-11-25), same text as on the page, read back; the 3 backdrops stay empty (decorative).
+
+## Stage 7 · 2026-11-25 · live check after the Update (sha 28063c31c924c098), live
+- **User, 2026-11-25: "Update for me."** One-off, for this Update only: the agent clicked Update once (17:36). Rule 3 (the user clicks Update) still stands for every other save.
+- Found first: the editor tab had been **reloaded** since the settings were set (it held the live version f6a391df8ea75159, template default, no featured image, empty Yoast). Clicking Update there would have
+  published the old page without its settings. Pasted the autosave (28063c31c924c098, sha checked) back into the Code Block, set the same approved SEO values and page settings again, checked every field, then clicked Update.
+- REST after the Update: modified 17:36:48, content = `page-copy.html` (28063c31c924c098), raw 1d808851639600e4, template 100-width.php, featured 82441, slug and status unchanged. Editor: "Page updated", title bar No, footer No,
+  Show First Featured Image No.
+- Signed out (`?v=82`): 200, one H1 (the theme title bar is gone), `<title>` = H1, meta 132, Facebook/X image = hero 82441 (1800 px), breadcrumb Home › H1, canonical, index/follow, 28 sections, 10 modules all in the agenda,
+  14 sessions, 6 breaks, 4 prices, 3 reviews, 22 pins, 10 FAQs closed and one open at a time, form 82396 + reCAPTCHA, no WPForms, no stand-ins, placeholders or bad words, 3 links to the Customized page, no dead page links.
+- Layout live at 320 / 375 / 768 / 1440 / 1920: no sideways scroll, nothing too wide, rows even, no broken images, text ≥12 px; photos shown 14 (≥1024), 12 (768), 0 on phones and none downloaded at 375. Page column 1095 px at 1440.
+- Only 404s on the page are the theme's: its mobile logo (`2016/04/agency_logo_mobile*.png`, known) and Cloudflare's email script.
+- **Open with the user:** the form test (send one enquiry and check it arrives at contact@knowlesti.sg), the map border against the Survey of India.
