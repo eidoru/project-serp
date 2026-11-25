@@ -60,7 +60,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (Singapore; the only number on the site). No India office, hours or phone shown (user, 2026-11-25) |
 | National goal or vision | **Viksit Bharat @2047** (developed India by 2047; source https://www.niti.gov.in/node/1630). User confirmed 2026-11-25 |
 | Key sectors | IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals (user confirmed 2026-11-25) |
-| Photo style (people, dress, places) | (written once at the first Stage 5; each scene comes from the mock-up's own photo) |
+| Photo style (people, dress, places) | (2026-11-25, first Stage 5, from the Customized mock-ups) **People:** Indian professionals in their late 20s to 40s, men and women, medium shots. **Dress:** navy or charcoal suits, light-blue and cream shirts; one sari (maroon and gold) where the mock-up shows it. **Places:** warm modern offices with light wood, cream walls, dark-framed windows and green plants, pale city view blurred; landmarks in warm dusk light. Soft warm daylight. No whiteboards (the mock-ups' boards carry writing) |
 | Stand-in images | **81946** `2024/06/Leadership-Training-Courses-in-India.png` (2000×1167) · **82305** `2025/04/Live-Talk-4-300x200-1.jpeg` (300×200, training room) · **82302** `…/Live-Talks-300x200-1.jpeg` (300×200) · **82304** `…/Live-Talk-2-300x200-1.jpeg` (300×200). Few suitable photos on the site; 79592/79594/79602 carry text. 81946's smaller sizes (‑600x350, ‑1200x700…) are **404** although REST lists them: use the original (952 KB) |
 
 ## Notes for this site
@@ -115,7 +115,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user), next Stage 5 photos. Not published |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); Stage 5 `image-prompts.md` written 2026-11-25, waiting for the 3 uploads. Not published |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (draft, created 2026-11-25; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |

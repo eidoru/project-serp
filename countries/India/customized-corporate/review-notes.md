@@ -28,6 +28,14 @@ shown (not submitted). Smallest text: 11px, the footer logo line (as on the othe
 **Photo slots** (w×h at 768 / 1024 / 1440 / 1920): IMG-01 753×424, 464×556, 504×508, 725×536 · IMG-02 717×403, 408×587,
 446×516, 492×516 · IMG-03 753×407, 1009×435, 1095×489, 1575×494. Measure again at Stage 5.
 
+**Measured again at Stage 5 (2026-11-25):** w×h at 820 / 880 / 920 / 1024 / 1280 / 1360 / 1440 / 1920 (no change of layout, IMG-01's
+1024 value above was from before the hero-column fix):
+| Slot | 820 | 880 | 920 | 1024 | 1280 | 1360 | 1440 | 1920 | Prompt |
+|---|---|---|---|---|---|---|---|---|---|
+| IMG-01 | 805×453 | 865×487 | 905×509 | 434×490 | 935×526 | 436×492 | 471×508 | 725×536 | 1600×1600 |
+| IMG-02 | 741×417 | 801×451 | 841×473 | 408×587 | 871×490 | 411×587 | 446×516 | 492×516 | 1600×1600 |
+| IMG-03 | 805×409 | 865×412 | 905×414 | 1009×435 | 935×415 | 1015×435 | 1095×489 | 1575×494 | 2400×1000 |
+
 ## Open questions for the user
 1. **Soft Skills** tile and footer link open the hub's *Career* tab (no Soft Skills tab, the category page is blank).
 2. **"Support from India-based experts"** (checklist benefit, CTA): no India office is on file. Keep or reword?
@@ -42,3 +50,7 @@ shown (not submitted). Smallest text: 11px, the footer logo line (as on the othe
   shortcut for getting a file into the editor.
 - First page: shell shortcode (container + column + Code Block) set in `#content`, then the builder button, then `kti.save`.
 - Repacking with `7z -tgzip -mx=9 -mfb=258 -mpass=15` and whole-number line art saved about 3 KB of base64.
+- **Two rules disagree on whiteboards:** `customized-checklist.md` → Photos (2026-11-20) asks for readable boards, the shared
+  `image-prompt-rules.md` (2026-11-21 and 2026-11-24) allows no text or handwriting and no new exception. The later, shared rule
+  was followed: the two mock-up photos with a board were prompted without it. Settle the checklist line at Stage 8.
+- At 1280 the page column is 935 px, so a common laptop gets the stacked 16:9 hero and fit photos: measure 1280 too.
