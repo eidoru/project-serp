@@ -28,6 +28,7 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 | 18 | Customized Pakistan hero: a 2 MB PNG with a readable whiteboard (media 84423), against the 1600×1600 `.webp` / no-text rules | Stage 5 review | **open**: the user decides (a live change) |
 | 19 | An Elementor pipeline for the new domains (`shared/domains.md`): build, save and fetch steps for Elementor beside the Avada ones | user, 2026-11-21 | **open**: not started until the user says so. Until then, Stage 0 stops on an Elementor domain |
 | 20 | Two or three sessions on one country at once collide: they share `DOMAIN.md`, `map/` and the Nominatim rate limit (HTTP 629 after 17 places, 2026-11-25). Run Stage 0's country part in **one** session first; then start the others. And `make-map-data.py` keeps an empty download in `map-src/` as if it were good: check the file is not empty | India Stage 0, 2026-11-25 | **open** |
+| 21 | `kti.siteCheck` and the Stage 0 link checks read only the HTTP status. India (2026-11-25): 8 category pages and one course page answer 200 but have 0 characters of content. Check the length of `.post-content` (or REST `content.raw`) of every category and footer link too | India Stage 0, 2026-11-25 | **open** |
 
 - 2026-11-21 (Phase E4) · **`kti.layout` false alarm**: it lists a cropped `object-fit: cover` photo inside an
   `overflow: hidden` frame as "too wide". Skip elements whose clipping parent stays inside the screen. · open
