@@ -59,3 +59,15 @@ the same look in the preview. The corrected title is in the preview only.
 - The Nanyang quote is published cut off ("…courses which h…"); ours ends "courses…". FrieslandCampina is on the Customized page too (another sentence of
   the same review). Only six logos work on the site: the other choices were the Customized page's three and Singapore Police Force ("helpful to an extent").
 - Checked on the preview: 3 logos load, cites on one line at 768 and 1440, nothing too wide at 375 / 768 / 1440. `check-page.py`: 0 placeholders.
+
+## Round 3 · 2026-11-25 · Tweaks 1 (user, 2 items; sha f6a391df8ea75159), preview only
+| # | Item | Done | Kind |
+|---|---|---|---|
+| 1 | §2 glance: third card's text on two lines like the others | "Clearer decisions, stronger teamwork, confident use of digital tools" → "Clearer decisions, stronger teamwork and digital confidence" (Course facts) | this site's look (`DESIGN.md`) |
+| 2 | §22 reviews: remove the course title and date on all cards | logo + company name only; both stay in the Course facts | every course page (checklist §22, `deviations.md`): New Zealand asked the same on 2026-11-24 |
+
+- Checked on the preview at 375 / 768 / 1024 / 1440 / 1920: glance text 2·2·2 lines at 1920 (was 2·2·3), 3·3·3 at 1440 (was 3·3·4); cards in a row
+  always the same height; the third is never taller than its neighbours. Review cards even, 3 logos load, no sideways scroll.
+- FrieslandCampina's full name still takes two lines (as before); the other two take one.
+- **The user clicked Update at 14:59** (before this round): live = round 2 (a02c28b30db29600). `kti.check` signed out: 28 sections, form 82396 with
+  CAPTCHA, no dead links. Live now shows **11 stand-ins**, 2 H1 (theme title bar), no Yoast description: all Stage 6.

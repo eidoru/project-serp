@@ -23,7 +23,7 @@ Read this first. Anything **not** listed here follows `shared/rules/` (and, wher
 | Link to the Customized page | §8 band | (is that page) | **§15 banner** (and optionally §17) |
 | Related cards | 6 talks | 7 topic tiles | **Top 6 course categories** (real category pages) + "Browse all courses" |
 | FAQ | 10 | 10 | **10** (3 per course + 7 fixed); a template's 20 → 10 |
-| Testimonials | — | 3 real reviews | **3 real reviews** with company logo, different from the domain's other course pages where possible |
+| Testimonials | — | 3 real reviews | **3 real reviews** with company logo and name, no course title or date (user, 2026-11-25), different from the domain's other course pages where possible |
 | Footer | global footer | global footer | **global footer** *(default, first-page decision 5)* |
 | Form | Lunch Talk form | Nigeria form | **the Nigeria form** (user, 2026-11-20; overrides the checklist's SG layout and "Training topic or course title" field) with its own subject (`forminator-form.md`) |
 | Contact details | — | — | **§28 shows the domain's Contact Us details** (office, phone, hours + time zone) beside the form; email stays `contact@knowlesti.sg` |

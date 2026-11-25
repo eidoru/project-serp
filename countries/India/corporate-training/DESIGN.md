@@ -29,6 +29,8 @@ solid shapes (PNG pixels) and `pick-colours.py`. The current look only (first bu
 | Motifs (lightly) | handwritten line with a short amber underline in 7 sections (§2 4 5 8 11 18 27) · faint generic skyline line-art behind the headers of §2 and §28 · raspberry wedge + teal block on photos (§1 9 11) · geometric white rosette on the CTA and enquiry panels |
 | Teal band | §5 outcomes: deep teal with white cards |
 | CTA | raspberry panel left, photo right |
+| Glance cards (§2) | the three facts wrap to the same number of lines on wide screens: keep each to about 60 characters (user, 2026-11-25) |
+| Reviews (§22) | quote, logo and company name only; no course title or date (user, 2026-11-25) |
 | Agenda | teal (Day 1) and pink (Day 2) panels, white rows, both the same height |
 | Pricing | tinted head, white body, pink discount band |
 | Enquiry panel | solid teal gradient, content vertically centred; white form card |
