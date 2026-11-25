@@ -133,7 +133,15 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 
 | # | This domain's answer | Date |
 |---|---|---|
-| 1–9 | | |
+| 1 | Content: the user's checklist + template copy for gaps | 2026-11-25 (user: use defaults) |
+| 2 | Form: the Nigeria form (export Pakistan 84407), localised | 2026-11-25 (user: use defaults) |
+| 3 | Footer: global KTI footer, theme footer hidden | 2026-11-25 (user: use defaults) |
+| 4 | Testimonials: 3 real reviews from the India reviews page (Singapore clients) | 2026-11-25 (user: use defaults) |
+| 5 | Spelling: US (customized / program / organization) | 2026-11-25 (user: use defaults) |
+| 6 | Photos: 3 (hero, fit, CTA background), hidden ≤767px | 2026-11-25 (user: use defaults) |
+| 7 | Enquiry panel: Nigeria-style solid panel (navy), template copy | 2026-11-25 (user: use defaults) |
+| 8 | Form "From": the domain's WP Mail SMTP sender (value: Form "From" row, Site facts) | 2026-11-25 (user: use defaults) |
+| 9 | Check level: full (5 widths) | 2026-11-25 (user: use defaults) |
 
 ---
 
@@ -147,7 +155,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |
 | Staging edit URL | https://india.knowlesti.com/wp-admin/post.php?post=79787&action=edit |
-| Lunch Talk form ID | (reuse it on every talk of this domain) |
+| Lunch Talk form ID | (waiting: Forminator not installed, 2026-11-25; reuse it on every talk of this domain) |
 | Final images | |
 | Brand accent colour | rust orange, about `#CA511D` (buttons and labels; averaged from the mock-up, refine at Stage 1) on cream `#FBF8F0`, navy-black headings `#040C26` |
 
@@ -175,7 +183,7 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | 6 | all photos hidden ≤767px | 2026-11-25 (user: "Yes, use those") |
 | 7 | 48px (36px on phones) | 2026-11-25 (user: "Yes, use those") |
 | 8 | none | 2026-11-25 (user: "Yes, use those") |
-| 9 | whichever of it@ssgc.group / clyde@ssgc.group WP Mail SMTP sends from (still to be read, needs sign-in) | 2026-11-25 (user: "Yes, use those") |
+| 9 | clyde@ssgc.group (= the WP Mail SMTP sender, read in wp-admin 2026-11-25) | 2026-11-25 (user: "Yes, use those") |
 | 10 | link to privacy (exists); leave the Customized link out until that page is published | 2026-11-25 (user: "Yes, use those") |
 
 ## Mock-ups on file
@@ -195,6 +203,10 @@ Unlike earlier countries, they show the **staging topic itself** (fear of networ
   `/adaptability-flexibility-corporate-talk-in-india/` · Problem-Solving 80192 `/problem-solving-lunch-learn-talk-in-india/` ·
   Conflict Resolution 79923 `/conflict-resolution-lunch-talk-in-india/` (= the mock-up's six). Others: Creative
   Problem-Solving 79939 · Active Listening 79804 · Building Rapport 79878 · Making A Great First Impression 80108.
+- **Signed in (account 5, administrator), read-only, 2026-11-25:** page 79787 has no autosave and no Code Block (7,793
+  characters of Avada shortcodes). **Forminator is not installed** (not among the plugins, its admin pages answer 403);
+  the user installs it before the form can be imported, then the reCAPTCHA keys can be checked. Drafts on the site: 81921, 80321,
+  80272, 80078, 79823, 77959 (all 2022–2024, none a new-style Lunch Talk).
 - *Overcoming The Fear of Networking* (80164) also exists on this site and competes with this page.
 - Map: pins for §9 as in the mock-up: Delhi NCR (New Delhi), Gurugram, Noida, Jaipur, Mumbai, Pune, Ahmedabad, Bengaluru,
   Hyderabad, Chennai, Kochi, Kolkata, Bhopal, Indore, Raipur, Nagpur.
