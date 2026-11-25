@@ -1,6 +1,6 @@
 # Review notes · India · Lunch Talk (Fear of Networking)
 
-**Signed off: 2026-11-25 (user)** · layout, sha `e709dec2fa0c05f2` (Tweaks 3, preview only; live = Tweaks 2 until the user clicks Update).
+**Signed off: 2026-11-25 (user)** · layout, sha `e709dec2fa0c05f2` (Tweaks 3); final images approved and live, sha `87fddc2b3b71324f`.
 
 First build, 2026-11-25: sha `fc8ed85f250eee9d`, saved as a preview on 79787; three tweak rounds after it (below).
 
@@ -120,4 +120,4 @@ cards 716px. `tooWide: img` is the framework strip inside its `overflow:hidden` 
 **Approved (user, 2026-11-25): preview and SEO values**, the Customized link included. SEO title + breadcrumb "10 Ways to Overcome a Fear of Networking Lunch Talk in India" ·
 keyphrase "fear of networking lunch talk in India" · meta "A fear of networking lunch talk in India that helps your people start conversations, manage nerves and build real work relationships." ·
 featured, Facebook and X image 82430. **Set unsaved in the editor tab; if that tab is reloaded before the Update, set them again** (`kti.seo`, then template and the 4 Avada options).
-**Open:** the user's Update; Media Library alt text for 82426 · 82427 · 82429 · 82430 (asked, not answered).
+**Live since 2026-11-25 17:36** (Update clicked by Claude, user: "Update for me"); live check passed (audit row 21). **Open:** the user's form test; Media Library alt text for 82426 · 82427 · 82429 · 82430 (asked, not answered).

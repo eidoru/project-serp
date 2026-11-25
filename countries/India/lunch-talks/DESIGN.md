@@ -8,7 +8,7 @@
 - Fonts (user, 2026-11-25): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
 
 ## Look
-Current build: `build-page.py`, Stage 6 preview with the final images, 2026-11-25 (layout signed off; live = Tweaks 2).
+Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b71324f).
 | Element | India choice |
 |---|---|
 | Mood | warm cream pages, white and pastel cards, soft watercolour India; friendly and editorial |

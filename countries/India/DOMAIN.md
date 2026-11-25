@@ -159,7 +159,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | **Live: Tweaks 2** (the user's Update 2026-11-25 15:19, sha be80352a66a5d4f0, with stand-in photos; template still default, no featured image, no Yoast meta) · **preview only: Tweaks 3** (sha e709dec2fa0c05f2, 2026-11-25) · **layout signed off** 2026-11-25 (user) · **preview only: Stage 6, final images** (sha 87fddc2b3b71324f, 2026-11-25), **approved** (user); SEO and page options set unsaved in the editor tab, waiting for the user's Update |
+| Status | **Live: final images** (sha 87fddc2b3b71324f, Update 2026-11-25 17:36 clicked by Claude at the user's request; 100% Width, featured image 82430, Yoast set); live check passed 2026-11-25; waiting for the user's form test, then sign-off |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |
