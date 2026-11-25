@@ -76,6 +76,12 @@ map, but the user looks at the borders and says it is fine **before publishing**
 - Hero eyebrow out again: rule **U23** (`design-rules.md`), the three checklists, the starters. Checked at 375 / 768 / 1440: no eyebrow, hero 508px at 1440 as before, nothing broken.
 - Older pages that don't follow U23 yet (not touched): Lunch Talks India, New Zealand ("Lunch Talk · Networking Confidence") and Pakistan ("Corporate Lunch Talk · Networking Confidence"); Pakistan Customized ("Knowles Training Institute"). The three course pages and the Qatar Lunch Talk already do.
 
+### Backdrops in (2026-11-25; sha 17cfe962f229197e), preview only
+- Art: no text, true landmarks, grounds 254 of 255 (white) and 0–1 (black), so they disappear. Tops empty as asked; only a finial and birds of BG-07 reach above the strip.
+- 320 / 375 / 768 / 1024 / 1440 / 1920: no side scroll, rows even, nothing broken, 1 H1, FAQ closed. Not downloaded on a clean phone load (375). The `.ct-bd` named at 768 is the cut mandala, on purpose.
+- `?page_id=82397&preview=true` redirects to the live page once published: use the preview URL `kti.save` returns.
+- Found, not this page: the theme's mobile logo `2016/04/agency_logo_mobile1x.png` is broken on this site (alt text shows ≤1024).
+
 ## SEO hand-over (user, 2026-11-25: "With Tweaks 1")
 Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don't ask again). For the session that puts in BG-01…07:
 1. Final Tweaks 1 preview first (backdrops in), checked. The live page stays d98a1eae7956c5ee until the Update.
@@ -99,3 +105,5 @@ Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don
   out). `img.decoding='sync'` for the screenshot, or show the pane. `kti.layout` does not see it.
 - The SEO approval ("save to the draft") came after the user had published and Tweaks 1 had saved a preview: re-read status, saved sha and
   autosave before acting on an answer. The publish also went out before the SEO values and the map look: ask for both before the publish hand-over.
+- A 1.3 KB b64 copied by hand into the editor came out corrupt (`Failed to fetch` from gunzip). The 7 image swaps were one regular replace on the
+  autosave content in the page, proved by the sha of `page-copy.html`: quicker than any diff.
