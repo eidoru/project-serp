@@ -57,9 +57,9 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 |---|---|
 | Cities | Map pool of 24: Mumbai · New Delhi · Bengaluru · Hyderabad · Ahmedabad · Chennai · Kolkata · Surat · Pune · Jaipur · Lucknow · Kanpur · Nagpur · Indore · Kochi · Coimbatore · Visakhapatnam (these 17 are on the old course page 81923; Nominatim, hits checked 2026-11-25) · Gurugram · Noida · Bhopal · Raipur · Bhubaneswar · Guwahati · Chandigarh (Wikipedia coordinates, Nominatim refused, 2026-11-25; the page's older names, e.g. Bangalore, are the same cities) |
 | Map | `map/india-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`) |
-| Contact details | (Contact Us page 2026-11-25: email contact@knowlesti.sg only; the home page shows +65 6714 6663, Singapore; no office or hours: the user confirms) |
-| National goal or vision | (proposed 2026-11-25: Viksit Bharat @2047, https://www.niti.gov.in/node/1630 ; the user confirms) |
-| Key sectors | (proposed 2026-11-25: IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals; the user confirms) |
+| Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore, home page). No Indian office or business hours on the Contact Us page (2026-11-25; user confirmed 2026-11-25) |
+| National goal or vision | **Viksit Bharat @2047**. Source https://www.niti.gov.in/node/1630 (user confirmed 2026-11-25) |
+| Key sectors | IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals (user confirmed 2026-11-25) |
 | Photo style (people, dress, places) | (written once at the first Stage 5; each scene comes from the mock-up's own photo) |
 | Stand-in images | **81946** `2024/06/Leadership-Training-Courses-in-India.png` (2000×1167) · **82305** `2025/04/Live-Talk-4-300x200-1.jpeg` (300×200, training room) · **82302** `…/Live-Talks-300x200-1.jpeg` (300×200) · **82304** `…/Live-Talk-2-300x200-1.jpeg` (300×200). Few suitable photos on the site; 79592/79594/79602 carry text |
 
