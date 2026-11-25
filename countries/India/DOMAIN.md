@@ -79,8 +79,8 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | Course staging post ID | (candidate 2026-11-25: **81923**, the only REST hit with this title; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave and no draft of this page; the user confirms) |
 | Course staging edit URL | (after the ID is confirmed: https://india.knowlesti.com/wp-admin/post.php?post=81923&action=edit) |
 | Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
-| Currency | (⚠ conflict, 2026-11-25: page 81923 shows **SGD**; five other course pages checked show **USD**; the user decides) |
-| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | (⚠ conflict, 2026-11-25, the user decides: page 81923 = SGD 889.97 · 389.97 · 589.97 · 789.97; time-management, emotional-intelligence, sales-skills, customer-service-skills and change-management-skills pages = USD 679.97 · 259.97 · 419.97 · 569.97; per participant except the Lunch Talk per session) |
+| Currency | **SGD** (as page 81923 shows; user, 2026-11-25) |
+| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 81923; user, 2026-11-25). Not used: USD 679.97 · 259.97 · 419.97 · 569.97, shown on five other India course pages |
 | Top 6 course categories | (proposed 2026-11-25, all 200: Leadership `/leadership-training-courses-in-india/` · Communication `/communication-skills-training-courses-workshops-in-india/` · Customer Service `/customer-service-skills-training-courses-workshops-in-india/` · Sales `/sales-skills-training-courses-workshops-in-india/` · Personal Development `/personal-development-skills-training-courses-workshops-in-india/` · Teamwork & Collaboration `/teamwork-collaboration-skills-training-courses-workshops-in-india/`; the user confirms) |
 | Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 5/6 (`products/corporate-training/rules/course-checklist.md` → Images) |
 
@@ -99,7 +99,8 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 
 | # | This domain's answer | Date |
 |---|---|---|
-| 1–9 | | |
+| 8 | Prices: SGD, as page 81923 (889.97 · 389.97 · 589.97 · 789.97) | 2026-11-25 (user) |
+| 1–7, 9 | | |
 
 ---
 
