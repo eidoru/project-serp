@@ -92,3 +92,15 @@ Slots at 1440 (1920): BG-01 701×120 (1008×150) · BG-02 394×353 (567×283) ·
 **Found:** the user's Update at 15:19 made Tweaks 2 live (sha be80352a66a5d4f0); logged out: 200, 10 FAQs closed, form 82394 + 1 reCAPTCHA, no slideshow, no bad links.
 
 **After Tweaks 3 (user, 2026-11-25):** related-talk cards keep their icons, no photos. The preview is unchanged (sha `e709dec2fa0c05f2`).
+
+## Stage 5: photo slots measured (2026-11-25, saved preview e709dec2fa0c05f2)
+| Slot | 820–920 | 1024 | 1280 | 1440 | 1920 | Image |
+|---|---|---|---|---|---|---|
+| IMG-01 | 1.78 (725–825 wide) | 464×437 | 430×427 | 548×449 | 788×452 | 1800×1200 (3:2) |
+| IMG-02 | 1.78 | 309×402 | 284×465 | 315×402 | 382×338 | 1500×1200 (5:4) |
+| IMG-03 | 1.78 | 403×227 | 370×208 | 411×231 | 500×281 | 1600×900 (16:9, the same ratio everywhere) |
+| IMG-04 | 1.78 | 434×462 | 402×462 | 471×462 | 677×462 | 1600×1200 (4:3) |
+
+Backdrops as in Tweaks 3, all inside their prompts' safe areas up to 1920. **Stage 6:** the stand-ins' `object-position` values (42% 30%, 50% 30%, 50% 60%,
+30% 20%) were set for the stand-ins: set them again for the final photos. At 2560 the strips BG-01 (ratio 9.5) and BG-07 (11.8) would cut the
+tops of the towers: cap their width or use a taller strip there.

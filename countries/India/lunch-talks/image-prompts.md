@@ -1,8 +1,65 @@
 # Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in India
 
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. Generate the 8 images in order, one per block, each as a **.webp** file with the
+Paste this whole file in one message. Generate the 12 images in order, one per block, each as a **.webp** file with the
 exact file name and pixel size given.
+
+---
+
+## Style: photos (applies to IMG-01 to IMG-04)
+- Photorealistic, candid corporate photography, **set in India**. Eye level, 50–85mm lens at f/2, the people sharp and the
+  room behind them softly blurred.
+- Warm soft daylight from large windows mixed with the golden glow of wall lamps. Warm, natural colours: cream walls, light
+  stone columns, honey-coloured wood, navy, white, green plants.
+- Indian professionals in their late 20s to 30s, real skin texture, natural hair, open and friendly expressions. Nobody looks
+  at the camera.
+- All four photos show the **same woman**: late twenties, warm brown skin, long dark wavy hair with a centre parting, small
+  gold jhumka earrings, a cream kurta with a small scattered print of red, ochre and teal flowers, round neck with a short
+  slit, three-quarter sleeves.
+- IMG-01 and IMG-02 show the **same two men**: one in his early thirties, seen from behind and in profile, short black hair,
+  short beard, rectangular glasses, plain white shirt; the other in his early thirties, thick black hair combed to the side,
+  full trimmed beard, navy suit jacket over a white open-collar shirt.
+- No lanyards, badges or name tags. No text, handwriting, signs, wall lettering, screens, logos, watermarks or brand names.
+- The full rectangle is photo: no curves, frames, borders or painted edges.
+- **Output: .webp**, at the exact pixel size of each block, under about 400 KB.
+
+---
+
+### IMG-01: Hero
+- **File name:** fear-of-networking-lunch-talk-india-hero.webp
+- **Dimensions:** 1800×1200 px · **Ratio:** 3:2 · **Format:** .webp
+- **Replaces:** stand-in 81946
+- **Alt text:** Four colleagues in India smiling and talking over tea at a relaxed work lunch
+- **Placement:** Hero, top right of the page, up to the right edge. A curve cuts off the left tenth, the lower left corner and the lower right corner; on small laptops only the middle 67% of the width shows, on wide screens the top and bottom are trimmed. Keep the woman's and both men's faces and the hands with the cup inside 22–78% across and 15–62% down. The bottom 25% holds nothing important.
+- **Prompt:** Medium shot of four colleagues standing in a loose half-circle during a tea break at a work lunch in a bright hotel-style business venue in Mumbai. In the middle, the woman in the printed kurta, her face at about 46% across and 36% down, smiles broadly with her head turned to the right, looking up at the man in the navy jacket; her forearms are raised, both palms open in a natural gesture while she speaks, hands at about 52% across and 58% down. On the right, the man in the navy jacket, his face at about 70% across and 28% down, looks at her with a warm smile and holds a plain white teacup on a saucer in front of him at about 68% across and 58% down. On the left, at 18–34% across, the man with glasses and the white shirt is seen from behind and in profile, his face turned to the woman, holding a plain cup. At the right edge, a slice of a second woman in profile, long dark hair, pale yellow kurta, slightly blurred. Behind them: tall windows with dark frames on the left, a light stone column and a plain cream wall, a glowing wall lamp, a large green leafy plant, a buffet table with small bowls and plates of snacks, and a man in a white shirt further back, all softly blurred.
+- **Avoid:** text, wall lettering, lanyards, badges, logos, people looking at the camera, distorted hands, extra fingers, floating cups.
+
+### IMG-02: Workplace application
+- **File name:** fear-of-networking-lunch-talk-india-workplace.webp
+- **Dimensions:** 1500×1200 px · **Ratio:** 5:4 · **Format:** .webp
+- **Replaces:** stand-in 82302
+- **Alt text:** Two professionals in India enjoying an easy conversation over tea with a colleague
+- **Placement:** Workplace section, right column, a tall card with rounded corners. On small laptops only the middle 49% of the width shows, and on tablets the top and bottom 15% are cut off. Keep the woman's and the navy-jacket man's faces, and the hands with the cup, inside 29–71% across and 18–80% down.
+- **Prompt:** The same conversation as IMG-01 a few minutes later and from closer: a medium close-up, waist up, of the woman in the printed kurta and the man in the navy jacket standing close together, shoulder to shoulder at a slight angle. Her face is at about 40% across and 40% down, his at about 62% across and 30% down; she is a little shorter. She smiles openly towards the man with glasses, her hands raised and open at about 43% across and 72% down. The man in the navy jacket looks at the same person with an engaged smile and holds a plain white teacup on a saucer at about 60% across and 74% down. At the left edge, close to the camera and slightly blurred, the man with glasses in the white shirt is seen from behind and in profile, from 0 to 24% across. At the right edge, a blurred slice of a woman's shoulder in a pale yellow kurta. Behind them: tall dark-framed windows, a glowing wall lamp, a green plant, and other colleagues in white and dark clothes talking, all softly blurred.
+- **Avoid:** text, wall lettering, lanyards, badges, logos, people looking at the camera, distorted hands, extra fingers, floating cups.
+
+### IMG-03: Delivery (lunch talk in progress)
+- **File name:** fear-of-networking-lunch-talk-india-delivery.webp
+- **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
+- **Replaces:** stand-in 82305
+- **Alt text:** A speaker leading an onsite lunch talk for a group of seated colleagues in an Indian office
+- **Placement:** Delivery section, beside the intro. The whole rectangle shows at every width, but the top right and bottom left corners are rounded off in large arcs (about 30% of the width and half of the height), so those two corners hold only background or the backs of listeners. Keep the speaker's face and hands inside 34–66% across and 14–62% down.
+- **Prompt:** A lunch talk in progress in a bright office meeting room in Bengaluru, seen from the back row. The woman in the printed kurta stands in front of the group, shown from the knees up at about 48% across, her face at about 48% across and 24% down, turned slightly to the right with a lively smile; both forearms are raised with open palms at about 55% across and 48% down as she explains something. In the foreground, the backs of the heads and shoulders of five or six seated colleagues in white, pale blue and dark clothes, sharp at first and then blurred towards the edges, with tea cups and small lunch plates on the light wooden tables in front of them. More listeners sit further back at the right, facing her. Behind her: long cream curtains and a light stone column on the left, a plain cream wall, green palms in pots on the right, and warm daylight.
+- **Avoid:** text, whiteboards, flip charts, screens, lanyards, badges, logos, an empty room, people looking at the camera, distorted hands, extra fingers.
+
+### IMG-04: Closing call to action
+- **File name:** fear-of-networking-lunch-talk-india-cta.webp
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** stand-in 82304
+- **Alt text:** A smiling professional in India speaking confidently with a colleague
+- **Placement:** Closing section, right side, up to the right edge. A wavy curve cuts off about 10% at the left and the lower left corner; on small laptops only the middle 65% of the width shows, on tablets the top and bottom 12% are cut off. Keep the woman's face and hands inside 28–78% across and 15–80% down.
+- **Prompt:** Medium close-up, chest up, of the woman in the printed kurta in conversation, turned three-quarters to the right, her face at about 46% across and 36% down, laughing warmly with bright eyes at someone just outside the right edge of the photo. Her shoulders are level, her long hair falls over both shoulders, and both hands are raised in front of her with open fingers in a natural gesture, at about 66% across and 72% down. She is the only person in focus. Behind her: a bright cream-coloured lobby with tall windows and light stone, strongly blurred, and a large green leafy plant at about 75% across behind her hands.
+- **Avoid:** text, handwriting, lanyards, badges, logos, buildings or monuments, people looking at the camera, distorted hands, extra fingers.
 
 ---
 
@@ -31,7 +88,7 @@ exact file name and pixel size given.
 - **File name:** fear-of-networking-lunch-talk-india-bg-about.webp
 - **Dimensions:** 1500×1000 px · **Ratio:** 3:2 · **Format:** .webp
 - **Alt text:** (empty: decorative)
-- **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a white card. Text sits on the left. On smaller screens the left 26% is cut off, on wide screens the top 25%, and the left part fades out. Keep the building and palms inside 38–97% across and 28–82% down; below that only soft ground that fades to white. The left 34% stays plain white.
+- **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a white card. Text sits on the left. On smaller screens the left 30% is cut off, on wide screens the top 25%, and the left part fades out. Keep the building and palms inside 38–97% across and 28–82% down; below that only soft ground that fades to white. The left 34% stays plain white.
 - **Prompt:** The Gateway of India in Mumbai, seen from the front and slightly from the right, in warm sandstone watercolour: the large central arch, the two side halls, four turrets with small domes, carved details in fine brown ink. Behind it a loose sky wash of pale blue and cream brush strokes that breaks off into white. A few small green palms and low bushes at both sides, a strip of soft teal water in front that fades out.
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
