@@ -772,7 +772,7 @@ def mpath(rings, tol, close=True):
 REG = [("North", "k", ["New Delhi", "Gurugram", "Noida", "Jaipur"]), ("West", "t", ["Mumbai", "Pune", "Ahmedabad"]),
        ("South", "c", ["Bengaluru", "Hyderabad", "Chennai", "Kochi"]), ("East", "a", ["Kolkata"]), ("Central", "p", ["Bhopal", "Indore", "Raipur", "Nagpur"])]
 SHOW = {"New Delhi": "Delhi NCR"}
-LAB = {"Jaipur": "l", "Ahmedabad": "l", "Kochi": "l", "Bengaluru": "l", "Mumbai": "lu", "Indore": "b", "Nagpur": "b"}   # label side: left, left-up, below (default right)
+LAB = {"Jaipur": "l", "Ahmedabad": "u", "Kochi": "l", "Bengaluru": "l", "Mumbai": "lu", "Indore": "b", "Nagpur": "b"}   # label side: left, up, left-up, below (default right)
 DENSE = {"New Delhi": (52, -54), "Noida": (78, -22), "Gurugram": (-86, -34)}     # about 30 km apart: true dots, labels on leader lines
 def inmap():
     pins = []
@@ -787,7 +787,7 @@ def inmap():
                 g.append(f'<path class="ld" d="M{x:.1f} {y:.1f}L{x + dx:.0f} {y + dy:.0f}"/><circle class="pn" cx="{x:.1f}" cy="{y:.1f}" r="3.600" style="stroke-width:.8"/>'
                          f'<text x="{x + dx + (-4 if dx < 0 else 4):.0f}" y="{y + dy + 5:.0f}"{an}>{t}</text>')
                 continue
-            tx, ty, an = {"l": (x - 11, y - 7, ' text-anchor="end"'), "lu": (x - 9, y - 15, ' text-anchor="end"'), "b": (x, y + 16, ' text-anchor="middle"')}.get(LAB.get(n), (x + 11, y - 7, ""))
+            tx, ty, an = {"l": (x - 11, y - 7, ' text-anchor="end"'), "lu": (x - 9, y - 15, ' text-anchor="end"'), "u": (x, y - 27, ' text-anchor="middle"'), "b": (x, y + 16, ' text-anchor="middle"')}.get(LAB.get(n), (x + 11, y - 7, ""))
             g.append(f'<path class="pn" d="M{x:.1f} {y:.1f}c-1.600-5-8-8.500-8-14.500a8 8 0 0 1 16 0c0 6-6.400 9.500-8 14.500z"/>'
                      f'<circle cx="{x:.1f}" cy="{y - 14.5:.1f}" r="3" fill="#fff"/><text x="{tx:.0f}" y="{ty:.0f}"{an}>{t}</text>')
         pins.append(f'<g class="c-{c}">{"".join(g)}</g>')
