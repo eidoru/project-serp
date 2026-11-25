@@ -151,12 +151,12 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | not started (Stage 0 under way 2026-11-25) |
+| Status | not started (Stage 0: form 82394 imported, decisions recorded, 2026-11-25) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |
 | Staging edit URL | https://india.knowlesti.com/wp-admin/post.php?post=79787&action=edit |
-| Lunch Talk form ID | (waiting: Forminator not installed, 2026-11-25; reuse it on every talk of this domain) |
+| Lunch Talk form ID | **82394** "Lunch Talks Enquiry in India" (imported 2026-11-25 from Qatar 90291, user OK; localised: `in`, subject *New Lunch Talks Enquiry in India*, From *Knowles Training Institute India · clyde@ssgc.group*, to contact@knowlesti.sg, email in rust/amber/navy; "Change all recipients…" unticked; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
 | Final images | |
 | Brand accent colour | rust orange, about `#CA511D` (buttons and labels; averaged from the mock-up, refine at Stage 1) on cream `#FBF8F0`, navy-black headings `#040C26` |
 
@@ -205,8 +205,8 @@ Unlike earlier countries, they show the **staging topic itself** (fear of networ
   Conflict Resolution 79923 `/conflict-resolution-lunch-talk-in-india/` (= the mock-up's six). Others: Creative
   Problem-Solving 79939 · Active Listening 79804 · Building Rapport 79878 · Making A Great First Impression 80108.
 - **Signed in (account 5, administrator), read-only, 2026-11-25:** page 79787 has no autosave and no Code Block (7,793
-  characters of Avada shortcodes). **Forminator is not installed** (not among the plugins, its admin pages answer 403);
-  the user installs it before the form can be imported, then the reCAPTCHA keys can be checked. Drafts on the site: 81921, 80321,
+  characters of Avada shortcodes). Forminator was missing; the user installed it
+  the same day (1.58.6, active; reCAPTCHA v2 site key and secret both filled, values not read). Drafts on the site: 81921, 80321,
   80272, 80078, 79823, 77959 (all 2022–2024, none a new-style Lunch Talk).
 - *Overcoming The Fear of Networking* (80164) also exists on this site and competes with this page.
 - Map: pins for §9 as in the mock-up: Delhi NCR (New Delhi), Gurugram, Noida, Jaipur, Mumbai, Pune, Ahmedabad, Bengaluru,
