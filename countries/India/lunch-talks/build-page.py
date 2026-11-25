@@ -274,7 +274,7 @@ CSS = r"""
 .lt-hero__top{margin-top:calc(-1*var(--pad));padding-top:var(--pad);position:relative;z-index:1}
 .lt-hero__text::after{content:"";position:absolute;right:5%;top:-46px;width:128px;height:70px;background:@@TAJ@@ no-repeat right bottom/contain;pointer-events:none}
 .lt-ph--hero{right:0;top:0;bottom:-22px;width:50%}
-.lt-hero__text{width:53%;padding:8px 0 24px;position:relative}
+.lt-hero__text{width:53%;padding:8px 0 25px;position:relative}
 .lt-hero .lt-eyebrow{margin-bottom:12px!important}
 .lt-hero h1{font-size:clamp(34px,4.4cqi,58px)!important;font-weight:700!important;letter-spacing:-.032em!important;line-height:1.04!important;margin:0 0 14px!important;max-width:94%;text-wrap:balance}
 .lt-hero__desc{font-size:18px;line-height:1.5;max-width:88%;margin:0 0 20px!important}
@@ -519,7 +519,7 @@ CSS = r"""
 .lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
 .lt-form .forminator-module-edit-link{display:none!important}
 .lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
-@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}}
+@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}.lt-hero .lt-hero__foot{margin-top:2px}}
 
 /* RESPONSIVE (container queries: left side header; the column is ~1095px at a 1440px window) */
 @container lt (max-width:1200px){
