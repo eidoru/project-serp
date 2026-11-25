@@ -16,7 +16,7 @@ YEAR = "2026&ndash;2027"   # shared/rules/footer.md (user, 2026-11-24)
 S = kb.site(HERE)
 D = kb.design(HERE)
 SITE, HUB, COURSES, CONTACT = S.url_site, S.url("lunch talks hub"), S.url("corporate training courses hub"), S.url("contact ·")
-CUSTOM = None              # no Customized page on this site yet (decision 10): section 8 goes to #lt-contact, no footer link
+CUSTOM = S.url("customized page")  # published 2026-11-25 (decision 10): section 8 button + footer link
 UP = SITE + "/wp-content/uploads/"
 FORM_ID = S.number("lunch talk form id")
 ROT = D["ROT"]
@@ -75,7 +75,11 @@ I = kb.icons(P, FILLED)
 # ---------------------------------------------------------------- backdrop images (user, 2026-11-25: ChatGPT images only, no drawn scenery)
 # slot -> final (path under uploads, media id, width, height); None = empty slot with a soft colour wash until the image arrives (Stage 6).
 # Painted on plain white and multiplied into the section's cream, so the white ground disappears (prompts: image-prompts.md).
-BACKDROPS = {f"BG-0{i}": None for i in range(1, 9)}
+_f = "2026/11/fear-of-networking-lunch-talk-india-"
+BACKDROPS = {  # final images (user, 2026-11-25); the three wide ones: the uploaded 3000px file, not WordPress's 2560px "-scaled" copy
+ "BG-01": (_f + "bg-hero.webp", 82428, 3000, 600), "BG-02": (_f + "bg-about.webp", 82425, 1500, 1000), "BG-03": (_f + "bg-framework.webp", 82422, 3000, 600),
+ "BG-04": (_f + "bg-formats.webp", 82423, 1800, 800), "BG-05": (_f + "bg-customise.webp", 82424, 1800, 800), "BG-06": (_f + "bg-related.webp", 82421, 1800, 800),
+ "BG-07": (_f + "bg-cta.webp", 82419, 3000, 600), "BG-08": (_f + "bg-contact.webp", 82420, 1800, 800)}
 def backdrop(slot, cls):
     """A decorative image behind a section: 'scene' beside a heading (right edge, base tucked behind the cards), or 'strip' along a section's base."""
     b = BACKDROPS[slot]
@@ -105,11 +109,11 @@ def head(label, h2, intro=None, extra=""):
     if intro: s += f'<p class="lt-intro">{intro}</p>'
     return f'<div class="lt-head{" lt-head--sc" if "lt-scene" in extra else ""}"><div>{s}</div>{extra}</div>'
 
-PHOTOS = {  # stand-ins (Media Library, DOMAIN.md); the three 300x200 ones look soft until the final photos arrive (Stage 6)
- "IMG-01": ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, ""),
- "IMG-02": ("2025/04/Live-Talks-300x200-1.jpeg", 82302, 300, 200, ""),
- "IMG-03": ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, ""),
- "IMG-04": ("2025/04/Live-Talk-2-300x200-1.jpeg", 82304, 300, 200, ""),
+PHOTOS = {  # final photos (user, 2026-11-25); alt text from image-prompts.md
+ "IMG-01": (_f + "hero.webp", 82430, 1800, 1200, "Four colleagues in India smiling and talking over tea at a relaxed work lunch"),
+ "IMG-02": (_f + "workplace.webp", 82429, 1500, 1200, "Two professionals in India enjoying an easy conversation over tea with a colleague"),
+ "IMG-03": (_f + "delivery.webp", 82426, 1600, 900, "A speaker leading an onsite lunch talk for a group of seated colleagues in an Indian office"),
+ "IMG-04": (_f + "cta.webp", 82427, 1600, 1200, "A smiling professional in India speaking confidently with a colleague"),
 }
 def photo(slot, cut, pos="center", hero=False):
     src, mid, w, h, alt = PHOTOS[slot]
@@ -159,7 +163,6 @@ CSS = r"""
 .lt-hero{border-top:0}
 .lt-s1{background:var(--cr)}
 .lt-s2{background:linear-gradient(180deg,#FBF0E1 0%,#FCF7EE 100%)}
-.lt-sky{padding-bottom:calc(var(--pad) + 62px)}
 /* header: connector line + dot, small label, serif heading */
 .lt-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin:0 0 26px;position:relative}
 .lt-eyebrow{font-size:13px!important;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--lab)!important;margin:0 0 8px!important;line-height:1.4!important;position:relative}
@@ -172,21 +175,20 @@ CSS = r"""
 .lt-card p,.lt-hero__desc,.lt-band p{text-wrap:pretty}
 .lt-hand{font-family:'Caveat','Segoe Script',cursive!important;font-weight:600;font-size:27px!important;line-height:1.05!important;color:#1C2E52;transform:rotate(-6deg);margin:0 14px 4px 0!important;white-space:nowrap;position:relative}
 .lt-hand::after{content:"";display:block;width:46px;height:0;margin:7px 0 0 4px;border-top:2.5px solid var(--k);border-radius:2px;transform:rotate(-4deg)}
-.lt-head--sc{--sw:clamp(320px,36cqi,620px);grid-template-columns:minmax(0,1fr) max(0px,calc(var(--sw) - var(--gut) - 78px))}
+.lt-head--sc{--sw:clamp(320px,36cqi,620px)}
 .lt-section:has(.lt-bd){isolation:isolate}
 .lt-section:has(.lt-scene)>.lt-wrap{z-index:auto}
 .lt-bd{position:absolute;z-index:-1;pointer-events:none;mix-blend-mode:multiply}
 .lt-bd picture,.lt-bd img{display:block;width:100%;height:100%;max-width:none}
-.lt-bd img{object-fit:cover}
-.lt-scene{right:calc(-1*var(--gut));width:var(--sw);top:calc(-1*var(--pad));bottom:-46px;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);-webkit-mask-composite:source-in;mask-composite:intersect}
-.lt-scene img{object-position:100% 100%}
-.lt-scene.lt-bd--empty{background:radial-gradient(closest-side at 64% 42%,rgba(170,210,224,.24),transparent),radial-gradient(closest-side at 60% 74%,rgba(252,216,184,.4),transparent)}
-.lt-strip{left:0;bottom:0;width:64%;-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}
-.lt-strip img{object-position:50% 100%}
-.lt-strip--hero{bottom:-14px;height:clamp(96px,11cqi,150px);-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 24px);mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 24px);-webkit-mask-composite:source-in;mask-composite:intersect}
-.lt-strip--frame{width:100%;height:clamp(120px,16.5cqi,260px);-webkit-mask-image:none;mask-image:none}
-.lt-strip--cta{height:clamp(100px,10.4cqi,120px)}
-.lt-strip.lt-bd--empty{background:linear-gradient(0deg,rgba(252,216,184,.3),transparent)}
+.lt-scene{overflow:hidden;opacity:.34;right:calc(-1*var(--gut));width:var(--sw);top:calc(-1*var(--pad));bottom:-46px;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);mask-image:linear-gradient(90deg,transparent 6%,#000 42%),linear-gradient(0deg,transparent 4px,#000 48px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lt-scene img{position:absolute;right:0;bottom:0;width:auto;height:100%}
+.lt-strip{opacity:.28;left:0;bottom:0;width:64%;overflow:hidden;-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}
+.lt-strip img{position:absolute;left:0;bottom:0;width:auto;height:142%;object-fit:fill}
+.lt-strip--hero{bottom:-14px;height:clamp(96px,11cqi,150px);-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 24px,#000 56px,transparent 116px);mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 24px,#000 56px,transparent 116px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lt-strip--frame{width:100%;height:17.8cqi;-webkit-mask-image:linear-gradient(0deg,#000 46px,transparent 150px);mask-image:linear-gradient(0deg,#000 46px,transparent 150px)}
+.lt-strip--frame img{left:-33.35%;width:166.7%;height:auto}
+.lt-strip--cta{height:clamp(100px,10.4cqi,120px);-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,#000 44px,transparent 108px);mask-image:linear-gradient(270deg,transparent,#000 22%),linear-gradient(0deg,#000 44px,transparent 108px);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lt-strip--cta img{height:166%}
 /* icons */
 .lt-ic{width:52px;height:52px;border-radius:50%;background:var(--c,var(--k));color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .lt-ic svg{width:27px;height:27px}
@@ -371,7 +373,7 @@ CSS = r"""
 .lt-rel:hover .lt-rel__go{background:var(--d);color:#fff}
 
 /* 11 CTA */
-.lt-cta{overflow:hidden;background:linear-gradient(100deg,#FDF8F0,#FBEBD8);padding-bottom:calc(var(--pad) + 66px)}
+.lt-cta{overflow:hidden;background:linear-gradient(100deg,#FDF8F0,#FBEBD8)}
 .lt-ph--cta{right:0;top:0;bottom:0;width:43%}
 .lt-cta__text{width:57%;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .lt-cta .lt-intro{max-width:560px}
@@ -475,7 +477,7 @@ CSS = r"""
 .lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
 .lt-form .forminator-module-edit-link{display:none!important}
 .lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
-@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}.lt-hero .lt-hero__foot{margin-top:2px}.lt-section.lt-sky{padding-bottom:36px}}
+@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__photo{display:none!important}.lt-hero .lt-hero__foot{margin-top:2px}}
 
 /* RESPONSIVE (container queries: left side header; the column is ~1095px at a 1440px window) */
 @container lt (max-width:1200px){
@@ -503,6 +505,8 @@ CSS = r"""
 .lt-hero .lt-btn{padding:2px 15px 0}
 .lt-map text{font-size:20px}
 }
+@container lt (min-width:1800px){.lt-ph--hero img{object-position:64% 22%!important}}
+@container lt (max-width:1060px){.lt-scene{opacity:.22}.lt-ph--hero img{object-position:78% 45%!important}.lt-hero .lt-hand{font-size:19px!important;right:12px;bottom:16px}}
 @container lt (max-width:980px){
 .lt-g5,.lt-flow,.lt-facts{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lt-facts{row-gap:18px}
@@ -614,12 +618,12 @@ facts = [("clock", "k", "30–120 Minutes"), ("laptop", "t", "Onsite / Virtual /
          ("gear", "a", "Customisable"), ("pin", "p", "Delivered Across India")]
 H.append(f'''<section id="lt-hero" class="lt-section lt-hero">
 <div class="lt-hero__top"><div class="lt-wrap"><div class="lt-hero__text">
-<p class="lt-eyebrow"><i class="lt-lead"></i>Lunch Talk · Networking Confidence</p>
+<p class="lt-eyebrow"><i class="lt-lead"></i>Lunch Talk</p>
 <h1>10 Ways to Overcome a Fear of Networking Lunch Talk in India</h1>
 <p class="lt-hero__desc">Help your people in India approach professional conversations more confidently and build meaningful work relationships.</p>
 {BTNS}
 </div></div>
-{strip("BG-01", "hero")}{photo("IMG-01", "hero", "42% 30%", hero=True)}{hand("Conversations", "Create", "Opportunities")}</div>
+{strip("BG-01", "hero")}{photo("IMG-01", "hero", "64% 45%", hero=True)}{hand("Conversations", "Create", "Opportunities")}</div>
 <div class="lt-wrap lt-hero__foot"><ul class="lt-facts">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in facts)}</ul></div>
 </section>''')
 
@@ -654,7 +658,7 @@ steps = [("bulb", "Adopt a Growth Mindset", "See every conversation as a chance 
          ("door", "Join and Leave Conversations", "Enter, contribute and step away politely."),
          ("idcard", "Exchange Details Gracefully", "Share contacts without seeming pushy."),
          ("mail", "Follow Up After the Event", "Send a short, personal note that keeps it going.")]
-H.append(f'''<section id="lt-framework" class="lt-section lt-s2 lt-sky">{strip("BG-03", "frame")}
+H.append(f'''<section id="lt-framework" class="lt-section lt-s2">{strip("BG-03", "frame")}
 <div class="lt-wrap">
 {head("The framework", "The 10-Step Networking Confidence Framework", "Ten practical steps that carry people from the nerves before an event, through the conversations, to the follow-up after it.")}
 <ol class="lt-steps">{"".join(f'<li class="lt-card lt-hover lt-step c-{ROT[i % 5]}"><span class="lt-num">{i + 1}</span><span class="lt-step__i">{I(n)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(steps))}</ol>
@@ -703,7 +707,7 @@ H.append(f'''<section id="lt-workplace" class="lt-section lt-s1">
 <div class="lt-wrap">
 {head("Workplace application", "From Lunch Talk to Real Conversations", "The techniques go straight into the situations people meet in Indian workplaces, in the office, with clients and online.")}
 <div class="lt-wp"><div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-hover lt-sit c-{c}">{ic(n, "lt-ic--sm")}<div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in sits)}</div>
-<div class="lt-wp__photo">{photo("IMG-02", "wp", "50% 30%")}</div></div>
+<div class="lt-wp__photo">{photo("IMG-02", "wp", "54% 18%")}</div></div>
 {band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
 </div></section>''')
 
@@ -716,7 +720,7 @@ H.append(f'''<section id="lt-delivery" class="lt-section lt-s2">
 <div class="lt-wrap">
 <div class="lt-del__top"><div>{head("Delivery options", "Choose How Your Team Joins", "Bring meaningful conversations to your people in the format that works best for your team. Each one is led live by a trainer and keeps everyone involved.")}
 <ul class="lt-notes">{"".join(f"<li>{I(n)}{t}</li>" for n, t in notes)}</ul></div>
-<div class="lt-del__photo">{photo("IMG-03", "del", "50% 60%")}</div></div>
+<div class="lt-del__photo">{photo("IMG-03", "del")}</div></div>
 <div class="lt-grid lt-g3 lt-modes">{"".join(f'<div class="lt-card lt-tint lt-hover lt-mode c-{c}"><div class="lt-ctop">{ic(n)}<h3>{t}</h3></div><p>{d}</p><ul class="lt-ben">{"".join(f"<li>{I(i)}<span>{b}</span></li>" for i, b in bs)}</ul></div>' for n, c, t, d, bs in modes)}</div>
 </div></section>''')
 
@@ -815,8 +819,8 @@ H.append(f'''<section id="lt-related" class="lt-section lt-s1">
 </div></section>''')
 
 # 11 CTA (before the FAQ: decision 3)
-H.append(f'''<section id="lt-cta" class="lt-section lt-sky lt-cta">{strip("BG-07", "cta")}
-{photo("IMG-04", "cta", "30% 20%")}
+H.append(f'''<section id="lt-cta" class="lt-section lt-cta">{strip("BG-07", "cta")}
+{photo("IMG-04", "cta", "40% 20%")}
 <div class="lt-wrap"><div class="lt-cta__text">
 {head("Take the next step", "Turn Networking Anxiety Into Confident Connection", "Give the people in your Indian organisation practical tools, a fresh perspective and a supportive space to feel confident in professional conversations.")}
 {BTNS}</div></div></section>''')
