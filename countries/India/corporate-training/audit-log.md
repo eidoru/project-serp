@@ -14,3 +14,4 @@
 | 10 | 2026-11-25 | 0 | Course form **82396** imported with the user's OK and verified by re-export (identical to the checked file). The form is saved but on no page yet | **live** (form only; no page changed) |
 | 11 | 2026-11-25 | 1 | Old content of 81923 saved as `live-page.html` (sha 8b8b3a3cb0a82522, 90,194 bytes; checked slice by slice). 8 mock-ups read | — |
 | 12 | 2026-11-25 | 1 | `DESIGN.md` and `section-map.md` drafted (28 sections, course facts valid JSON, 10 open questions); waiting for the user's approval | — |
+| 13 | 2026-11-25 | 1 | User approved the section map with all 10 open-question defaults. Stage 1 done; next: Stage 2 (Build) in a fresh session | — |

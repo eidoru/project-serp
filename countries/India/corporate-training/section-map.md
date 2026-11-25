@@ -1,7 +1,8 @@
 # Section map — 21st Century Skills in the Workplace Training Course in India
 
+Approved: 2026-11-25 (user, with the 10 open-question defaults)
 Page **81923** (live, published 2024-06-07 content). Backup of the old content: `live-page.html` (sha `8b8b3a3cb0a82522`, 90,194 bytes).
-Fixed words: `products/corporate-training/fixed-content.json`. Look: `DESIGN.md`. **Not approved yet.**
+Fixed words: `products/corporate-training/fixed-content.json`. Look: `DESIGN.md`.
 
 ## Old page: facts kept
 - 2 full days, 9 a.m. to 5 p.m. · all staff, managers, team leaders, executives, assistants, officers, secretaries · group 5–15
