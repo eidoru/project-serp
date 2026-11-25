@@ -95,3 +95,12 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
   index), then gzip-b64. The same diff: 15.0 KB → **2.1 KB** (3 slices; the sha check caught one wrong slice, found with 50-character sub-hashes). Decode: `o = base; for (x of ops) o += typeof x === 'string' ? x : o.slice(x[0], x[0] + x[1])`.
   Make it the default, with per-slice shas in the output and the decoder in `kti.apply`. A one-rule change: `replace()` in the editor + the sha check is enough. · open
 - 2026-11-25 (India Lunch Talk, Tweaks 2) · `new-country` / Stage 4: start a tweak session with `kti.status` before anything else; the user may have clicked Update since the last row of the audit log (it happened here). · open
+- 2026-11-25 (India Lunch Talk, Stage 6) · **Local render before the paste**: headless Firefox (`firefox --headless --screenshot --window-size <column width>,9000`)
+  on `page-copy.html` with the uploads URLs pointed at `P/images/` (file://) showed the final images, crops and backdrops at 935 / 1095 / 1575 / 2215 px before
+  anything touched the site, so the one paste was right first time. Make it a tool (`shared/tools/local-shot.py P widths`). · open
+- 2026-11-25 (India Lunch Talk, Stage 6) · Confirms the Tweaks 2 idea above: the copy-from-base delta for 12 images + CSS was 3.4 KB of plain JSON in one call, decoded
+  against the autosave read by REST in a non-editor tab and sha-checked there; the editor was opened only to save. · open
+- 2026-11-25 (India Lunch Talk, Stage 5) · Confirms "Preview URL without opening the editor" (2026-11-24): the autosave's `preview_link` from REST worked for measuring;
+  the autosave was never at risk. · open
+- 2026-11-25 (India Lunch Talk, Stage 6) · `kti.layout().tooWide` lists a backdrop `img` inside an `overflow:hidden` figure (the 1.67× framework strip): skip it (same as the
+  NZ courses item). · open

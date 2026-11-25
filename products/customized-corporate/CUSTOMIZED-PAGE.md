@@ -83,7 +83,7 @@ the other files **only at the stage that needs them** (`shared/rules/token-savin
 | 4 Review / tweaks | `P/review-notes.md` | tweak rounds (§4); `review-notes.md` | layout signed off |
 | 5 Photos | `R/image-prompt-rules.md`, `rules/customized-checklist.md` → Photos | `P/image-prompts.md` (ratios **measured** at 820 / 1024 / 1280 / 1440 / 1920 px; safe areas; people as medium shots; ChatGPT only generates) | the images are in the Media Library |
 | 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image), `rules/customized-checklist.md` → SEO | final images (alt text), Yoast, `_thumbnail_id`, Media Library alt text (ask first), no `data-placeholder` left, `kti.saveDraft` | **the user publishes** |
-| 7 Live check | `shared/rules/stages.md` → Stage 7 | `kti.check()` on the live URL (logged out) + the 5-width layout check; the user tests the form | final sign-off |
+| 7 Live check | `shared/rules/stages.md` → Stage 7 | `kti.check()` on the live URL (logged out) + the 5-width layout check; the user's form test is independent (it holds up nothing) | final sign-off |
 | 8 Learn | `shared/rules/stages.md` → Stage 8 | rules, `retro.md`, `shared/ideas.md`, commit | — |
 | audit | `P/audit-log.md`, git history | read-only: rebuild = `page-copy.html`? REST content sha = `page-copy.html`? `kti.check()` on preview or live. Append an *Audit check* section + open items to `audit-log.md` | — |
 

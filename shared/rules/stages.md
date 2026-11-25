@@ -125,8 +125,10 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
   images load, 10 FAQs closed with one open at a time, the form shows with its CAPTCHA, no console errors, SEO title /
   meta / social image / breadcrumb match the H1, no "Lorem", "undefined", stand-ins, placeholders, wrong durations or
   wrong contact details. One report.
-- **The user tests the enquiry form** themself. The agent sends no test enquiry.
-- **Sign-off:** set the product's Status in `C/DOMAIN.md` to `Live, checked <date>`, add an audit-log row, commit.
+- **The user tests the enquiry form** themself, whenever they like. The agent sends no test enquiry. **The form test is independent of the stages**
+  (user, 2026-11-25): it holds up no stage and no sign-off, and the agent does not wait or ask for it. Note "form test: the user's, not reported" in the
+  sign-off row; if the user later reports a problem, fix it as its own job.
+- **Sign-off:** after the live check passes and the user says go on (or asks for Stage 8), set the product's Status in `C/DOMAIN.md` to `Live, checked <date>`, add an audit-log row, commit.
 
 ## Stage 8 · Learn
 - New rules go where `AGENTS.md` rule 11 says (shared rules, product rules, `DOMAIN.md`, `DESIGN.md`,

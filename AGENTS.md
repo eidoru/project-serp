@@ -30,7 +30,7 @@ WordPress site (`https://<country>.knowlesti.com/`). One site holds all three pr
 - **The agent:** reads the mock-ups, builds the page with **stand-in Media Library images**, and writes the **image
   prompts** for ChatGPT.
 - **ChatGPT (third party):** generates the images. The user saves and uploads them.
-- **User:** approves each stage, uploads images, tests the enquiry form, and clicks Update / Publish.
+- **User:** approves each stage, uploads images, tests the enquiry form (independent of the stages: it holds up nothing, 2026-11-25), and clicks Update / Publish.
 
 ## The stages (the same for every product)
 0 set up country · 1 read mock-ups · 2 build · 3 put on website · 4 review and tweaks · 5 photos (image prompts) ·

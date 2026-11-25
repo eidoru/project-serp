@@ -159,7 +159,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | **Live: final images** (sha 87fddc2b3b71324f, Update 2026-11-25 17:36 clicked by Claude at the user's request; 100% Width, featured image 82430, Yoast set); live check passed 2026-11-25; waiting for the user's form test, then sign-off |
+| Status | **Live, checked 2026-11-25** (final images, sha 87fddc2b3b71324f, Update 17:36; 100% Width, featured image 82430, Yoast set). Form test: the user's, independent of the stages, not reported |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |

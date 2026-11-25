@@ -49,5 +49,6 @@ Forminator's own submission data (the form posts `page_id` and `current_url`), s
 
 ## Testing (user, 2026-11-21)
 **The user tests the enquiry form themself** and checks that the email arrived at contact@knowlesti.sg. The agent does
-not send test enquiries and never completes a CAPTCHA. The test values the user approved are in each product's
+not send test enquiries and never completes a CAPTCHA. The test is **independent of the stages** (user, 2026-11-25):
+no stage or sign-off waits for it (`stages.md` → Stage 7). The test values the user approved are in each product's
 `form-notes.md`.

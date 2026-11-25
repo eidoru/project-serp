@@ -17,6 +17,8 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
   Asked again on the India course page the same day ("replace all vectorized backdrops … into images as per the template"): where a mock-up's
   landmark or plant backdrop is kept, **make it an image slot from the first build, never a finished vector drawing**. U19 still holds.
   A kept backdrop sits **behind the content and gets no height of its own** (U24; user, 2026-11-25), even where the mock-up gives it a band.
+  Size a scene by its **height and anchor it to its corner** (`height:100%;width:auto;right:0;bottom:0` in an `overflow:hidden` box), not `object-fit:cover`:
+  on wide screens cover cuts the tops of the monuments, the height rule always shows the whole picture (India Lunch Talk, 2026-11-25).
 
 ## Structure
 - **Skip the logo/menu top bar** in templates. Only build the sections (user, 2026-11-18).

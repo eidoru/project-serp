@@ -65,3 +65,9 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
 - Replacement photos may keep the old file name once the old upload is deleted (user, 2026-11-24, New Zealand Lunch Talk:
   same URLs, and Cloudflare served the new files straight away). Check the served sha against `images/` after the upload.
 - Measure the slots again when the layout changed after the first prompts, and at 880 / 920 px too (2026-11-24).
+- **Wide strips: ask for the painting edge to edge** (India Lunch Talk, 2026-11-25): with "the right 20% nearly empty" and "everything in the bottom 60%",
+  ChatGPT painted the 5:1 skylines on only part of the canvas (the hero and CTA strips the left half, the framework strip the middle 60%). Say in the prompt
+  "the painted scene runs the full width of the image, from the left edge to the right edge; the fade at the end is done by the page", and let the page's
+  mask do the fading. The builder can rescale a narrow painting (India: by height, or 1.67× wide), but an edge-to-edge one needs no tricks.
+- **Width over 2560 px:** WordPress keeps the uploaded file and adds a `-scaled` 2560 px copy as the Media Library's main file (India, 3000×600 strips).
+  Link the original file name (its served sha = `images/`), or prompt at 2560 px wide at most.

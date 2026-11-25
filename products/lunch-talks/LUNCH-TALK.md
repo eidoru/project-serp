@@ -75,7 +75,7 @@ files **only at the stage that needs them** (`shared/rules/token-saving.md`). `R
 | 4 Review / tweaks | `P/review-notes.md` | tweak rounds (§4), `review-notes.md` | layout signed off |
 | 5 Photos | `R/image-prompt-rules.md` | `P/image-prompts.md` (one file, measured slot ratios, set in this country) | images are in the Media Library |
 | 6 Final photos + SEO | `R/wordpress-rules.md` (Yoast + featured image) | final images with alt text, Yoast, `_thumbnail_id`, Show First Featured Image = No, Preview Changes | the user clicks Update |
-| 7 Live check | `shared/rules/stages.md` → Stage 7 | REST + logged-out checks at 5 widths; the user tests the form | final sign-off |
+| 7 Live check | `shared/rules/stages.md` → Stage 7 | REST + logged-out checks at 5 widths; the user's form test is independent (it holds up nothing) | final sign-off |
 | 8 Learn | `shared/rules/stages.md` → Stage 8 | rules, `retro.md`, `shared/ideas.md`, commit | — |
 
 ## 3. A new country: what changes
