@@ -1,11 +1,33 @@
 # India design system (india.knowlesti.com) · Corporate Training Courses
 
-*Stub: written at Stage 1 from this site's own mock-ups (fonts, motifs, one row per section). The current look only.*
+Written 2026-11-25 (Stage 1) from this course's mock-ups (`templates/template-1…8.png`). Colours sampled from the mock-ups'
+solid shapes (PNG pixels) and `pick-colours.py`. The current look only; not built yet.
 
 ## Build values (read by `build-page.py`)
-Fill from `python3 -I shared/tools/pick-colours.py templates/*.png --md`, then rebuild.
-
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"n": "#1F2933", "ink": "#3E4C59", "a": "#52606D", "b": "#7B8794"}` | the page wrapper's colour variables (placeholder greys) |
-| `ROT` | `["a", "b"]` | icon / card colour rotation |
+| `VARS` | `{"n": "#0A0D1C", "ink": "#2B3344", "mut": "#5B6374", "rs": "#AA2755", "rsh": "#8C1E45", "rose": "#C34A6D", "tl": "#07858C", "tld": "#045F64", "am": "#D99630", "in": "#6F6DC4", "bg": "#FAF7F3", "cream": "#F9F4ED", "mist": "#EFF0F0", "line": "#E6E1DC", "pk": "#FBE9EF", "mt": "#E4F3F3", "ap": "#FBF0DD", "ip": "#ECECFB"}` | the page wrapper's colour variables |
+| `ROT` | `["rs", "tl", "am", "in"]` | icon / card colour rotation: raspberry · teal · amber · indigo |
+
+## Site setup that shapes the layout
+- **Left side header** (330 px at 1440, as the Customized session measured) → container queries on `.ctc-page`.
+- **Fonts:** Figtree 700/800 headings and 300–600 body (close to the mock-ups' rounded grotesque); Kalam 400 for handwritten lines.
+  The site's own font is Raleway. Load the page's own from Google Fonts (section map, Q6).
+- **Spelling** UK. **Photos** hidden on phones ≤767px.
+
+## Look
+| Element | India choice |
+|---|---|
+| Mood | warm and bright: cream and pale grey bands, one teal band, one raspberry CTA panel, four icon colours |
+| Headings | 800, near-black navy `#0A0D1C`, tight tracking, H2 about 30–40px |
+| Section header | thin raspberry vertical rule on the left + letter-spaced teal UPPERCASE label (**no number**, D1) · H2 · intro |
+| Icons | white line glyph in a solid circle, rotating through `ROT` |
+| Cards | tinted 12px-radius panels, no border: pink / mint / amber / indigo tints |
+| Buttons | primary solid raspberry `#AA2755` (hover `#8C1E45`), white, 4px radius, arrow; secondary white with a dark outline |
+| Motifs (lightly) | handwritten line with a short amber underline in about 1 of 4 sections · faint line-art of Indian landmarks behind a few headers (decorative, optional; section map, Q4) |
+| Teal band | §5 outcomes: deep teal with white cards |
+| CTA | raspberry panel left, photo right |
+| Map | pale land, coloured pins at true positions, five region cards |
+
+## Sections (checklist order) → mock-up source
+See `section-map.md`.
