@@ -34,9 +34,9 @@ ext = kb.ext
 esc = ks.esc
 
 # photos: (path under uploads, Media ID, width, height, alt). alt "" = a stand-in (final photos at Stage 6)
-PHOTOS = {"IMG-01": ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, ""),
-          "IMG-02": ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, ""),
-          "IMG-03": ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, "")}
+PHOTOS = {"IMG-01": ("2026/11/customized-corporate-training-india-hero.webp", 82405, 1600, 1600, "A trainer in a maroon sari leading a customized workshop for three colleagues in an Indian office"),
+          "IMG-02": ("2026/11/customized-corporate-training-india-fit.webp", 82406, 1600, 1600, "A trainer speaking with a team around a meeting table in a modern Indian office"),
+          "IMG-03": ("2026/11/customized-corporate-training-india-cta.webp", 82404, 2400, 1000, "The Gateway of India on the Mumbai waterfront under a pink and violet dusk sky")}
 
 # ---------------------------------------------------------------- icons (24x24)
 LINE = {
@@ -462,7 +462,7 @@ sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">
 <p class="ct-hero__sub">Practical, industry-relevant training programs built around your team’s goals, challenges and real workplace situations.</p>
 <p class="ct-hero__lead">Knowles helps organizations run existing courses, customize proven programs or build bespoke learning.</p>
 <div class="ct-btns">{ask("ct-btn--m")}{browse("ct-btn--w")}</div>
-</div><div class="ct-hero__photo">{photo("IMG-01", hero=True, pos="60% 30%")}</div></div>''')
+</div><div class="ct-hero__photo">{photo("IMG-01", hero=True, pos="50% 30%")}</div></div>''')
 
 # ---------------------------------------------------------------- 2 FORMATS STRIP
 strip = [("building", "In-house", "at your office"), ("screen", "Live online", f"anywhere in {COUNTRY}"),
@@ -518,7 +518,7 @@ fit = [("target", "m", "Objectives &amp; content", "Focus on the outcomes that m
        ("route", "t", "Sequence &amp; pathways", "Build a journey across multiple topics.")]
 sec("fit", wrap(
     head("Made to fit", "What we can fit to your team", "Customization is a conversation, not a menu. These are the parts most often adapted, and we work out together which ones matter for your program.")
-    + f'<div class="ct-fit"><div class="ct-fit__photo">{photo("IMG-02", pos="62% center")}</div><div class="ct-fitgrid">'
+    + f'<div class="ct-fit"><div class="ct-fit__photo">{photo("IMG-02", pos="62% 30%")}</div><div class="ct-fitgrid">'
     + "".join(f'<div class="ct-fitcard ct-card ct-hover c-{c}"><span class="ct-ic">{I(i)}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, c, t, d in fit) + "</div></div>"), "ct-white")
 
 # ---------------------------------------------------------------- 7 JOURNEY
@@ -624,8 +624,8 @@ sec("faq", wrap(
     + '<div class="ct-faqs">' + "".join(faq(q, a) for q, a in FAQS) + "</div>") + SKY)
 
 # ---------------------------------------------------------------- 12 CLOSING CTA
-bens = ["Tailored to your goals", "Practical and relevant learning", f"Support from {COUNTRY}-based experts", "Results that make a difference"]
-sec("cta", f'''<div class="ct-cta__bg">{photo("IMG-03", pos="center 30%")}</div><div class="ct-cta">
+bens = ["Tailored to your goals", "Practical and relevant learning", f"Support for teams across {COUNTRY}", "Results that make a difference"]
+sec("cta", f'''<div class="ct-cta__bg">{photo("IMG-03", pos="75% center")}</div><div class="ct-cta">
 <p class="ct-eyebrow">Next step</p><h2 class="ct-h2">Let us shape your team’s next step</h2>
 <p class="ct-cta__lead">Partner with us for customized corporate training programs that build skills and drive performance.</p>
 <ul class="ct-cta__ben">{"".join(f'<li><span class="ct-tick">{I("check")}</span><span>{b}</span></li>' for b in bens)}</ul>
