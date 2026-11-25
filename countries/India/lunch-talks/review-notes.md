@@ -117,4 +117,7 @@ tops of the towers: cap their width or use a taller strip there.
 
 Checked on the preview: no sideways scroll, no uneven rows, 0 broken images, no text under 12px, FAQ closed, hero gap 24px (768: the photo sits between, as before), both contact
 cards 716px. `tooWide: img` is the framework strip inside its `overflow:hidden` figure. Page at 1440: 9949px. Photos hidden at 375 and 320.
-**Open:** the user's review; SEO values (proposed, not set); Media Library alt text for 82426 · 82427 · 82429 · 82430 (ask first).
+**Approved (user, 2026-11-25): preview and SEO values**, the Customized link included. SEO title + breadcrumb "10 Ways to Overcome a Fear of Networking Lunch Talk in India" ·
+keyphrase "fear of networking lunch talk in India" · meta "A fear of networking lunch talk in India that helps your people start conversations, manage nerves and build real work relationships." ·
+featured, Facebook and X image 82430. **Set unsaved in the editor tab; if that tab is reloaded before the Update, set them again** (`kti.seo`, then template and the 4 Avada options).
+**Open:** the user's Update; Media Library alt text for 82426 · 82427 · 82429 · 82430 (asked, not answered).
