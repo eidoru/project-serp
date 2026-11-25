@@ -10,3 +10,4 @@
 | 6 | 2026-11-25 | 0 | Correction: rows "checked 200" in DOMAIN.md were not checked for content. 8 category pages and stress-management (72013) are blank; Top 6 re-proposed as Leadership 81760 + 5 hub tabs; found by the Customized session, verified here | — |
 | 7 | 2026-11-25 | 0 | Forminator 1.58.6 installed by the user, CAPTCHA keys filled (checked read-only); N6 no longer blocked. Course form not made: needs decision 2 and the user's OK to import | — |
 | 8 | 2026-11-25 | 0 | User confirmed page **81923** as the course staging page (not the usual slug) | — |
+| 9 | 2026-11-25 | 0 | User answered: contact details, vision, sectors, Top 6 and decisions 1–9 (defaults). Open: the course form (N6) | — |

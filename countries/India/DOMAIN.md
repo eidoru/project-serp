@@ -57,8 +57,8 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 |---|---|
 | Cities | Map pool of 24: Mumbai · New Delhi · Bengaluru · Hyderabad · Ahmedabad · Chennai · Kolkata · Surat · Pune · Jaipur · Lucknow · Kanpur · Nagpur · Indore · Kochi · Coimbatore · Visakhapatnam (these 17 are on the old course page 81923; Nominatim, hits checked 2026-11-25) · Gurugram · Noida · Bhopal · Raipur · Bhubaneswar · Guwahati · Chandigarh (Wikipedia coordinates, Nominatim refused, 2026-11-25; the page's older names, e.g. Bangalore, are the same cities) |
 | Map | `map/india-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`) |
-| Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore, home page). No Indian office or business hours on the Contact Us page (2026-11-25; user confirmed 2026-11-25) |
-| National goal or vision | **Viksit Bharat @2047**. Source https://www.niti.gov.in/node/1630 (user confirmed 2026-11-25) |
+| Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (Singapore; the only number on the site). No India office, hours or phone shown (user, 2026-11-25) |
+| National goal or vision | **Viksit Bharat @2047** (developed India by 2047; source https://www.niti.gov.in/node/1630). User confirmed 2026-11-25 |
 | Key sectors | IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals (user confirmed 2026-11-25) |
 | Photo style (people, dress, places) | (written once at the first Stage 5; each scene comes from the mock-up's own photo) |
 | Stand-in images | **81946** `2024/06/Leadership-Training-Courses-in-India.png` (2000×1167) · **82305** `2025/04/Live-Talk-4-300x200-1.jpeg` (300×200, training room) · **82302** `…/Live-Talks-300x200-1.jpeg` (300×200) · **82304** `…/Live-Talk-2-300x200-1.jpeg` (300×200). Few suitable photos on the site; 79592/79594/79602 carry text |
@@ -81,7 +81,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
 | Currency | **SGD** (as page 81923 shows; user, 2026-11-25) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 81923; user, 2026-11-25). Not used: USD 679.97 · 259.97 · 419.97 · 569.97, shown on five other India course pages |
-| Top 6 course categories | (proposed 2026-11-25, the user confirms; hub tabs where the category page is blank: Leadership `/leadership-training-courses-in-india/` (81760) · Communication `/corporate-training-courses-in-india/#tab-8cc442b847d03d94cc4` · Customer Service `/corporate-training-courses-in-india/#tab-71c77aff1ee6eda6508` · Sales `/corporate-training-courses-in-india/#tab-2e8a1b482ba5be537cb` · Personal Development `/corporate-training-courses-in-india/#tab-f932085f08a537d2624` · Teamwork `/corporate-training-courses-in-india/#tab-2a50de5ad2da7f3d9cf`. Before: five category pages chosen on HTTP 200 alone, all blank) |
+| Top 6 course categories | Leadership `/leadership-training-courses-in-india/` (81760) · Communication `/corporate-training-courses-in-india/#tab-8cc442b847d03d94cc4` · Customer Service `/corporate-training-courses-in-india/#tab-71c77aff1ee6eda6508` · Sales `/corporate-training-courses-in-india/#tab-2e8a1b482ba5be537cb` · Personal Development `/corporate-training-courses-in-india/#tab-f932085f08a537d2624` · Teamwork `/corporate-training-courses-in-india/#tab-2a50de5ad2da7f3d9cf` (user, 2026-11-25; the other category pages are blank) |
 | Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 5/6 (`products/corporate-training/rules/course-checklist.md` → Images) |
 
 ## First-page decisions (ask once, in one message, on the domain's first course page)
@@ -99,8 +99,15 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 
 | # | This domain's answer | Date |
 |---|---|---|
+| 1 | Look: the India course mock-ups (`corporate-training/templates/`) | 2026-11-25 (user: defaults) |
+| 2 | Form: a course copy of New Zealand's course form **87047** (Nigeria fields, own subject); ask before importing | 2026-11-25 (user: defaults) |
+| 3 | Section order: checklist order 1–28 | 2026-11-25 (user: defaults) |
+| 4 | Spelling: UK ("customised / programme / organisation") | 2026-11-25 (user: defaults) |
+| 5 | Footer: global KTI footer in-page, theme footer hidden | 2026-11-25 (user: defaults) |
+| 6 | Photos: full library (11 + 2 optional), landmark slots may share 2–3 images, hidden on phones ≤767px | 2026-11-25 (user: defaults) |
+| 7 | Agenda break times: 10:30–10:45 · 12:15–13:15 · 14:45–15:00 | 2026-11-25 (user: defaults) |
 | 8 | Prices: SGD, as page 81923 (889.97 · 389.97 · 589.97 · 789.97) | 2026-11-25 (user) |
-| 1–9 | | |
+| 9 | Check level before hand-off: full (5 widths) | 2026-11-25 (user: defaults) |
 
 ---
 
