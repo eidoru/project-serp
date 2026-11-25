@@ -44,7 +44,7 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page h1,.ct-page h2,.ct-page h3{letter-spacing:-.018em}
 .ct-page cite{font-style:normal}
 .ct-page .ct-section{scroll-margin-top:80px}
-.ct-page .ct-wrap{position:relative;z-index:1}
+.ct-page .ct-wrap{position:relative;z-index:1;padding:0 32px}
 .ct-page .ct-white{background:#fff}
 .ct-page .ct-blue{background:#EDF3F7}
 .ct-page .ct-head{max-width:880px;margin-bottom:28px}
@@ -305,6 +305,9 @@ body:has(.ct-page) #main{padding:0!important}
 
 /* ---------- container breakpoints (side header: page column about 1095px at 1440) ---------- */
 @container ct (max-width:1150px){
+ .ct-page .ct-hero{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
+ .ct-page .ct-hero__panel{padding-right:20px}
+ .ct-page .ct-btns{gap:12px}
  .ct-page .ct-strip li{padding:2px 12px;gap:11px;font-size:14.5px}
  .ct-page .ct-strip strong{font-size:15.5px}
  .ct-page .ct-strip .ct-ic{flex-basis:32px;width:32px;height:32px}

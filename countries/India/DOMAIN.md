@@ -17,7 +17,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Login | **WPS Hide Login 1.9.20** active: `/wp-admin/` is 404 signed out; the user signs in (2026-11-25) |
 | Page builder (`shared/domains.md`) | **Avada** (old domain): theme Avada 7.17, no Elementor among the plugins (2026-11-25) |
 | Theme · editor | **Avada 7.17 + Avada Builder 3.17** (Avada Core 5.17) (2026-11-25); editor mode not checked (no editor opened) |
-| Code Block encoding | not checked yet (no Code Block on 81923; check at the first paste) |
+| Code Block encoding | **On**: stored base64 (checked on 82397 after Save Draft and a reload, 2026-11-25) |
 | WordPress | 7.1.5 (2026-11-25) |
 | Full-width template name | `100-width.php` (REST, used by the lunch talks hub 79578, 2026-11-25); the name shown in the editor not checked |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
@@ -114,7 +114,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | Not started (2026-11-25): slug `customized-corporate-training-in-india` returns 404, no Customized page in any status (signed-in REST search: draft, pending, private, future, trash, publish; 2026-11-25) |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); waiting for the user's review. Not published |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (draft, created 2026-11-25; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
