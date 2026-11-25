@@ -76,6 +76,14 @@ map, but the user looks at the borders and says it is fine **before publishing**
 - Hero eyebrow out again: rule **U23** (`design-rules.md`), the three checklists, the starters. Checked at 375 / 768 / 1440: no eyebrow, hero 508px at 1440 as before, nothing broken.
 - Older pages that don't follow U23 yet (not touched): Lunch Talks India, New Zealand ("Lunch Talk · Networking Confidence") and Pakistan ("Corporate Lunch Talk · Networking Confidence"); Pakistan Customized ("Knowles Training Institute"). The three course pages and the Qatar Lunch Talk already do.
 
+## SEO hand-over (user, 2026-11-25: "With Tweaks 1")
+Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don't ask again). For the session that puts in BG-01…07:
+1. Final Tweaks 1 preview first (backdrops in), checked. The live page stays d98a1eae7956c5ee until the Update.
+2. Then, in **that same editor tab**, `kti.seo({… imageId: 82405})`; check `#_thumbnail_id` = 82405, template 100-width.php, title bar No,
+   Show First Featured Image No. **No preview save after it** (it would put Yoast live before the Update).
+3. Media Library alt text for the 7 backdrops: ask first. Map borders: the user's yes before the Update.
+4. The user clicks Update in that tab without reloading it. Then Stage 7, with `featured_media` = 82405 and the meta description, then Stage 8.
+
 ## For the retro
 - 29 KB of packed HTML was typed into the editor in slices with a sha each: 13 of 17 slices of 1800 characters were right
   first time; 300-character slices were safer. `shared/tools/kti-browser.js` was already in the site's `localStorage`.
