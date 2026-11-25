@@ -4,7 +4,7 @@
   python3 -I countries/India/customized-corporate/build-page.py [out.html]   (default: page-copy.html here)
 Started from products/customized-corporate/tools/starter-build.py; technique (subgrid cards, container queries, form
 grid, map) from the first finished builder; the look is India's own mock-ups (DESIGN.md), the words section-map.md.
-Site facts: ../DOMAIN.md · palette: DESIGN.md → Build values · line art: skyline.py · map: ../map/india-map.json.
+Site facts: ../DOMAIN.md · palette: DESIGN.md → Build values · drawn stand-ins for the backdrop images: skyline.py · map: ../map/india-map.json.
 Spelling: US. First written 2026-11-25."""
 import json, os, sys
 from urllib.parse import quote
@@ -37,6 +37,10 @@ esc = ks.esc
 PHOTOS = {"IMG-01": ("2026/11/customized-corporate-training-india-hero.webp", 82405, 1600, 1600, "A trainer in a maroon sari leading a customized workshop for three colleagues in an Indian office"),
           "IMG-02": ("2026/11/customized-corporate-training-india-fit.webp", 82406, 1600, 1600, "A trainer speaking with a team around a meeting table in a modern Indian office"),
           "IMG-03": ("2026/11/customized-corporate-training-india-cta.webp", 82404, 2400, 1000, "The Gateway of India on the Mumbai waterfront under a pink and violet dusk sky")}
+
+# backdrop images (user, 2026-11-25): slot → final (path under uploads, Media ID, width, height); None = the drawn stand-in until
+# ChatGPT's image. White lines on black (screen): BG-01, BG-03. Grey lines on white (multiply): the others. The plain ground disappears.
+BACKDROPS = {"BG-01": None, "BG-02": None, "BG-03": None, "BG-04": None, "BG-05": None, "BG-06": None, "BG-07": None}
 
 # ---------------------------------------------------------------- icons (24x24)
 LINE = {
@@ -105,12 +109,24 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .c-b{--c:var(--b)}
 .ct-page .ct-ic{color:var(--c)}
 .ct-page .ct-ic svg{width:100%;height:100%}
-/* skyline line art: one tile, tinted through a mask */
-.ct-page .ct-sky{height:120px;background:#A9B4BC;-webkit-mask:var(--sky) center bottom/auto 100% repeat-x;mask:var(--sky) center bottom/auto 100% repeat-x;pointer-events:none}
-.ct-page .ct-sky--base{margin-top:26px;margin-bottom:calc(-1*var(--pad))}
-.ct-page .ct-mon{position:absolute;right:0;bottom:0;width:214px;height:128px;background:#B4BEC5;pointer-events:none;-webkit-mask:var(--sky) var(--mx,0) bottom/auto 100% repeat-x;mask:var(--sky) var(--mx,0) bottom/auto 100% repeat-x}
+/* backdrop images (BG-01…07); .is-drawn = the drawn stand-in */
+.ct-page .ct-bd{position:absolute!important;margin:0!important;pointer-events:none;mix-blend-mode:multiply}
+.ct-page .ct-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
+.ct-page .ct-bd--hero{right:-70px;top:-110px;width:340px;height:340px;mix-blend-mode:screen;opacity:.2}
+.ct-page .ct-bd--mon{right:0;bottom:-12px;width:var(--mw);aspect-ratio:16/10}
+.ct-page .ct-bd--enq{left:0;right:0;bottom:0;width:min(100%,480px);margin:0 auto!important;aspect-ratio:2/1;mix-blend-mode:screen;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* skyline strip: 15.6% of the page width in the flow; the image is 3:1, its empty top lies behind the content above */
+.ct-page .ct-bd--strip{position:relative!important;height:15.6cqi;margin:26px 0 calc(-1*var(--pad))!important}
+.ct-page .ct-bd--strip img{position:absolute;left:0;bottom:0;height:auto;aspect-ratio:3/1}
+.ct-page .ct-bd.is-drawn{mix-blend-mode:normal}
+.ct-page .ct-bd--hero.is-drawn{background:#8FB0CF;-webkit-mask:var(--mandala) center/contain no-repeat;mask:var(--mandala) center/contain no-repeat}
+.ct-page .ct-bd--mon.is-drawn{bottom:0;width:214px;height:128px;aspect-ratio:auto;background:#B4BEC5;-webkit-mask:var(--sky) 0 bottom/auto 100% repeat-x;mask:var(--sky) 0 bottom/auto 100% repeat-x}
+.ct-page #ct-journey .ct-bd--mon.is-drawn{width:222px;-webkit-mask-position:-823px bottom;mask-position:-823px bottom}
+.ct-page .ct-bd--enq.is-drawn{bottom:18px;width:auto;height:118px;aspect-ratio:auto;opacity:1;background:rgba(190,214,232,.5);-webkit-mask:var(--sky) center bottom/auto 100% repeat-x;mask:var(--sky) center bottom/auto 100% repeat-x}
+.ct-page .ct-bd--strip.is-drawn{height:120px;background:#A9B4BC;-webkit-mask:var(--sky) center bottom/auto 100% repeat-x;mask:var(--sky) center bottom/auto 100% repeat-x}
+.ct-page .ct-wrap:has(.ct-bd--mon){z-index:auto;--mw:clamp(190px,25cqi,310px)}
 .ct-page .ct-headrow{position:relative;margin-bottom:30px}
-.ct-page .ct-headrow .ct-head{margin-bottom:0;padding-bottom:4px;max-width:min(800px,calc(100% - 244px))}
+.ct-page .ct-headrow .ct-head{margin-bottom:0;padding-bottom:4px;max-width:min(800px,calc(100% - var(--mw) - 24px))}
 /* buttons */
 .ct-page .ct-btns{display:flex;gap:14px;flex-wrap:wrap}
 .ct-page .ct-btn{justify-content:center;gap:10px;min-height:52px;padding:2px 20px 0;border-radius:8px;font-weight:600;font-size:16.5px;line-height:1.2;white-space:nowrap;border:2px solid transparent;transition:background .25s,border-color .25s,color .25s,transform .25s}
@@ -134,8 +150,8 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page #ct-hero{padding:0;background:var(--n)}
 .ct-page .ct-hero{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:stretch}
 .ct-page .ct-hero__panel{position:relative;overflow:hidden;padding:60px 36px 56px var(--gut)}
-.ct-page .ct-hero__panel::before{content:"";position:absolute;right:-70px;top:-110px;width:340px;height:340px;background:#8FB0CF;opacity:.2;-webkit-mask:var(--mandala) center/contain no-repeat;mask:var(--mandala) center/contain no-repeat}
 .ct-page .ct-hero__panel>*{position:relative}
+.ct-page .ct-hero .ct-eyebrow{color:#F2A72B;margin:0 0 14px}
 .ct-page .ct-hero h1{color:#fff;font-size:clamp(38px,5.1cqi,64px)!important;line-height:1.03;margin-bottom:18px}
 .ct-page .ct-hero h1 span{display:block;color:#F2A72B}
 .ct-page .ct-hero__sub{color:#fff;font-size:clamp(18px,1.85cqi,21px);line-height:1.45;max-width:540px;margin:0 0 12px}
@@ -166,8 +182,8 @@ body:has(.ct-page) #main{padding:0!important}
 
 /* 4 ENQUIRY: navy panel beside the white form card */
 .ct-page .ct-enq{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.ct-page .ct-enq__panel{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(165deg,#002641 0%,#063451 60%,#0B4464 100%);color:#fff;padding:48px 40px 150px;display:flex;align-items:center}
-.ct-page .ct-enq__panel .ct-sky{position:absolute;left:0;right:0;bottom:18px;height:118px;background:rgba(190,214,232,.5);-webkit-mask-position:calc(50%) bottom;mask-position:calc(50%) bottom}
+.ct-page .ct-enq__panel{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(165deg,#002641 0%,#063451 60%,#0B4464 100%);color:#fff;padding:48px 40px 160px;display:flex;align-items:center}
+.ct-page .ct-enq__panel>div{position:relative;z-index:1}
 .ct-page .ct-enq__panel .ct-eyebrow{color:#F2A72B}
 .ct-page .ct-enq__panel .ct-h2{color:#fff;font-size:clamp(30px,3.7cqi,42px)!important}
 .ct-page .ct-enq__panel .ct-intro{color:rgba(255,255,255,.9);font-size:17.5px}
@@ -262,17 +278,17 @@ body:has(.ct-page) #main{padding:0!important}
 /* 8 TOPICS */
 .ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .ct-page .ct-topic{position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--n)!important}
-.ct-page .ct-topic__art{height:104px;position:relative;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 20%,#fff),color-mix(in srgb,var(--c) 9%,#fff))}
-.ct-page .ct-topic__art::before{content:"";position:absolute;right:-46px;top:-46px;width:196px;height:196px;background:var(--c);opacity:.2;-webkit-mask:var(--mandala) center/contain no-repeat;mask:var(--mandala) center/contain no-repeat}
-.ct-page .ct-topic__body{display:flex;align-items:center;gap:12px;flex:1;min-height:76px;padding:10px 14px 12px 84px}
-.ct-page .ct-topic__badge{position:absolute;left:14px;top:74px;width:60px;height:60px;border-radius:50%;background:var(--c);color:#fff;border:4px solid #fff;display:flex;align-items:center;justify-content:center;--hole:var(--c)}
-.ct-page .ct-topic__badge svg{width:29px;height:29px}
+.ct-page .ct-topic__art{height:124px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.ct-page .ct-topic__ic{width:78px;height:78px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;--hole:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ct-page .ct-topic__ic svg{width:42px;height:42px}
+.ct-page .ct-topic:hover .ct-topic__ic{transform:scale(1.06)}
+.ct-page .ct-topic__body{display:flex;align-items:center;gap:12px;flex:1;min-height:72px;padding:12px 18px}
 .ct-page .ct-topic h3{flex:1;min-width:0;font-family:var(--bf)!important;font-size:17px;font-weight:600;letter-spacing:0;line-height:1.25}
 .ct-page .ct-topic__go{flex:0 0 18px;width:18px;height:18px;color:var(--c);transition:transform .25s}
 .ct-page .ct-topic:hover .ct-topic__go{transform:translateX(3px)}
 .ct-page .ct-topic--all{background:#FBE6EE}
-.ct-page .ct-topic--all .ct-topic__art{background:linear-gradient(120deg,#F3B68B,#E58FA8 60%,#B77BB0)}
-.ct-page .ct-topic--all .ct-topic__art::before{right:0;left:0;top:auto;bottom:0;width:auto;height:92px;opacity:.75;background:#5B1B45;-webkit-mask:var(--sky) calc(50% + 5px) bottom/auto 100% no-repeat;mask:var(--sky) -560px bottom/auto 100% no-repeat;-webkit-mask-position:-560px bottom}
+.ct-page .ct-topic--all .ct-topic__art{background:var(--n)}
+.ct-page .ct-topic--all .ct-topic__ic{background:rgba(255,255,255,.12);color:#F2A72B}
 
 /* 9 LOCATIONS */
 .ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr);gap:26px;align-items:center}
@@ -299,18 +315,18 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-test__course{font-weight:700;font-size:16px;color:var(--n);margin:0;padding-bottom:14px;border-bottom:1px solid #D7DEE3}
 .ct-page .ct-test cite{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;font-size:15px;line-height:1.35;color:var(--n)}
 .ct-page .ct-test cite img{max-width:104px;max-height:58px;width:auto;height:auto;object-fit:contain;justify-self:start}
-.ct-page .ct-test cite span span{display:block;color:var(--mut);margin-top:2px}
 .ct-page .ct-srcnote{font-size:15px;color:var(--ink);margin:18px 0 0}
 .ct-page .ct-srcnote a{color:var(--m)!important;border-bottom:1px solid currentColor}
 
-/* 11 FAQ: one column; every closed row has the same height */
-.ct-page .ct-faqs{display:grid;gap:10px}
+/* 11 FAQ: two columns of five (user, 2026-11-25); every closed row has the same height */
+.ct-page .ct-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;align-items:start}
+.ct-page .ct-faqcol{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .ct-page .ct-faq{margin:0;border:1px solid var(--line);border-radius:8px;transition:box-shadow .3s}
 .ct-page .ct-faq[open]{box-shadow:0 12px 26px -18px rgba(0,38,65,.45)}
-.ct-page .ct-faq summary{justify-content:space-between;gap:16px;min-height:60px;padding:12px 24px 10px;font-size:18px;font-weight:500;line-height:1.3;color:var(--n)}
+.ct-page .ct-faq summary{justify-content:space-between;gap:16px;min-height:64px;padding:12px 20px 10px;font-size:17.5px;font-weight:500;line-height:1.3;color:var(--n)}
 .ct-page .ct-faq summary svg{flex:0 0 18px;width:18px;height:18px;stroke-width:2.6;transition:transform .3s}
 .ct-page .ct-faq[open] summary svg{transform:rotate(45deg)}
-.ct-page .ct-faq__a{padding:0 64px 18px 24px;font-size:16.8px}
+.ct-page .ct-faq__a{padding:0 54px 18px 20px;font-size:16.5px}
 .ct-page .ct-faq__a a{color:var(--m)!important;font-weight:600}
 
 /* 12 CTA */
@@ -366,6 +382,7 @@ body:has(.ct-page) #main{padding:0!important}
 }
 @container ct (max-width:960px){
  .ct-page .ct-hero{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-faq summary{min-height:74px}
  .ct-page .ct-hero__panel{padding:48px 32px 44px}
  .ct-page .ct-hero__photo{min-height:0;aspect-ratio:16/9}
  .ct-page .ct-strip{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}
@@ -394,11 +411,11 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-fcol:nth-child(2){padding-left:0;border-left:0}
  .ct-page .ct-fcol{padding:20px}
 }
+@container ct (max-width:719px){.ct-page .ct-faqs{grid-template-columns:minmax(0,1fr)}}
 @container ct (max-width:640px){
  .ct-page{--pad:36px}
  .ct-page .ct-section{--pad:36px}
  .ct-page .ct-wrap{padding:0 18px}
- .ct-page .ct-mon{display:none}
  .ct-page .ct-headrow .ct-head{max-width:none}
  .ct-page .ct-intro{font-size:17px}
  .ct-page .ct-hero__panel{padding:40px 18px 36px}
@@ -410,14 +427,13 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-quotes,.ct-page .ct-fitgrid,.ct-page .ct-topicgrid,.ct-page .ct-steps,.ct-page .ct-loc,.ct-page .ct-cta__ben,.ct-page .ct-fgrid{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-quotes{margin-bottom:38px;gap:32px}
  .ct-page .ct-step::after,.ct-page .ct-step::before{display:none!important}
- .ct-page .ct-sky{height:84px}
  .ct-page .ct-topicgrid{gap:12px}
- .ct-page .ct-topic__art{height:54px}
- .ct-page .ct-topic__badge{top:26px}
- .ct-page .ct-topic__body{min-height:64px}
- .ct-page .ct-topic--all .ct-topic__art::before{height:54px;-webkit-mask-position:-330px bottom;mask-position:-330px bottom}
- .ct-page .ct-enq__panel{padding:36px 22px 124px;border-radius:12px}
- .ct-page .ct-enq__panel .ct-sky{height:92px}
+ .ct-page .ct-topic{flex-direction:row}
+ .ct-page .ct-topic__art{flex:0 0 84px;height:auto;min-height:76px}
+ .ct-page .ct-topic__ic{width:54px;height:54px}
+ .ct-page .ct-topic__ic svg{width:29px;height:29px}
+ .ct-page .ct-topic__body{padding:10px 16px}
+ .ct-page .ct-enq__panel{padding:36px 22px;border-radius:12px}
  .ct-page .ct-formcard{padding:22px 18px;border-radius:12px}
  .ct-page .ct-head--mid .ct-eyebrow{gap:12px}
  .ct-page .ct-head--mid .ct-eyebrow::before,.ct-page .ct-head--mid .ct-eyebrow::after{width:34px}
@@ -440,7 +456,7 @@ body:has(.ct-page) #main{padding:0!important}
 }
 /* photos: hidden on phones (viewport ≤767px) only; the starter's container rule must not hide them on narrow desktops */
 @media (min-width:768px){.ct-page .ct-lowhide{display:block}}
-@media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-hero__photo,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg{display:none!important}}
+@media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-hero__photo,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg,.ct-page .ct-bd{display:none!important}.ct-page .ct-enq__panel{padding-bottom:36px}.ct-page .ct-headrow .ct-head{max-width:none}}
 @media (prefers-reduced-motion:reduce){.ct-page *{transition:none!important}html:has(.ct-page){scroll-behavior:auto}}
 """
 CSS = CSS.replace("@@SKY@@", data_svg(art.skyline(), 1600, 170)).replace("@@MANDALA@@", data_svg(art.mandala(), 400, 400, 1.2))
@@ -452,12 +468,19 @@ def sec(sid, body, cls=""):
     H.append(f'<section id="{X}-{sid}" class="{X}-section{" " + cls if cls else ""}">{body}</section>')
 def wrap(body): return f'<div class="ct-wrap">{body}</div>'
 def photo(slot, hero=False, pos="center"): return ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
-SKY = '<div class="ct-sky ct-sky--base" aria-hidden="true"></div>'
+def bd(slot, cls):
+    """A decorative image behind a section's content: never read out, hidden and not downloaded on phones."""
+    b = BACKDROPS[slot]
+    if not b:
+        return f'<figure class="ct-bd ct-bd--{cls} is-drawn" data-img="{slot}" data-standin="drawn" aria-hidden="true"></figure>'
+    return (f'<figure class="ct-bd ct-bd--{cls}" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
+            f'<img src="{UP}{b[0]}" alt="" data-media="{b[1]}" width="{b[2]}" height="{b[3]}" loading="lazy" decoding="async"></picture></figure>')
 def ask(cls): return f'<a class="ct-btn {cls}" href="#ct-enquire">Get a Custom Proposal {I("arrow")}</a>'
 def browse(cls): return ext(COURSES, f'Browse Corporate Courses {I("arrow")}', f"ct-btn {cls}")
 
 # ---------------------------------------------------------------- 1 HERO
-sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">
+sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">{bd("BG-01", "hero")}
+<p class="ct-eyebrow">Knowles Training Institute</p>
 <h1>Customized Corporate Training <span>in {COUNTRY}</span></h1>
 <p class="ct-hero__sub">Practical, industry-relevant training programs built around your team’s goals, challenges and real workplace situations.</p>
 <p class="ct-hero__lead">Knowles helps organizations run existing courses, customize proven programs or build bespoke learning.</p>
@@ -482,7 +505,7 @@ promises = [("doc", "m", "No training brief needed", "Just tell us what you’re
 sec("why", wrap(
     '<div class="ct-headrow">' + head("Why customized training", "Start with what you see at work",
          "You don’t need to diagnose the training need yourself. From day-to-day challenges to bigger goals, we design training that fits your team’s reality.")
-    + '<div class="ct-mon" style="--mx:0px" aria-hidden="true"></div></div>'
+    + bd("BG-02", "mon") + "</div>"
     + '<div class="ct-quotes">' + "".join(f'<figure class="ct-quote c-{c}" style="--bg:{bg}">{I("quote")}<blockquote>{q}”</blockquote></figure>' for c, bg, q in quotes) + "</div>"
     + '<div class="ct-promises">' + "".join(f'<div class="ct-promise c-{c}"><span class="ct-ic">{I(i)}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, c, t, d in promises) + "</div>"))
 
@@ -493,7 +516,7 @@ sec("enquire", wrap(f'''<div class="ct-enq"><div class="ct-enq__panel"><div>
 {head("Enquire", "What would you like your team to achieve?", "Tell us about your team, your goals and the skills you want to build. We’ll share a tailored proposal with relevant program options.")}
 <ul class="ct-enq__list">{"".join(f'<li><i>{I(i)}</i><span>{t}</span></li>' for i, t in needs)}</ul>
 <p class="ct-enq__mail">{I("mail")}<span>Prefer email? {MAIL}</span></p>
-</div><div class="ct-sky" aria-hidden="true"></div></div>
+</div>{bd("BG-03", "enq")}</div>
 <div class="ct-formcard"><div class="ct-formhead"><p class="ct-formlabel">Enquiry form</p><h3>Tell us your training requirements.</h3><p>We reply within one working day.</p></div>
 <div class="ct-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="ct-formnote">{I("lock")}<span>We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</span></p></div></div>'''))
@@ -507,7 +530,7 @@ sec("approach", wrap(
     + '<div class="ct-ways">' + "".join(
         f'<div class="ct-way ct-hover c-{c}" style="--bg:{bg};--pill:{pill};--num:{num}"><div class="ct-way__top"><span class="ct-way__n">{n}</span><span class="ct-way__tag">{tag}</span></div><h3>{t}</h3><p>{d}</p><span class="ct-way__ic">{I(i)}</span></div>'
         for n, c, bg, pill, num, tag, t, i, d in ways) + "</div>"
-    + f'<div class="ct-band c-m"><span class="ct-ic">{I("chat")}</span><p><strong>Not sure which route fits?</strong>Tell us the goal and we will recommend one.</p>{ask("ct-btn--m")}</div>') + SKY)
+    + f'<div class="ct-band c-m"><span class="ct-ic">{I("chat")}</span><p><strong>Not sure which route fits?</strong>Tell us the goal and we will recommend one.</p>{ask("ct-btn--m")}</div>') + bd("BG-04", "strip"))
 
 # ---------------------------------------------------------------- 6 FIT
 fit = [("target", "m", "Objectives &amp; content", "Focus on the outcomes that matter to you."),
@@ -528,7 +551,7 @@ steps = [("m", "Tell us your priorities", "Talk to us about your goals, team and
          ("n", "You review the proposal", "Content, format, timeline and investment, before anything is agreed.")]
 sec("journey", wrap(
     '<div class="ct-headrow">' + head("How it works", "A clear next step at every stage", "You will always know what happens next, and nothing is committed until you have seen the scope and the cost.")
-    + '<div class="ct-mon ct-mon--gateway" style="--mx:-823px;width:222px" aria-hidden="true"></div></div>'
+    + bd("BG-05", "mon") + "</div>"
     + '<ol class="ct-steps">' + "".join(f'<li class="ct-step c-{c}"{" style=--c:var(--g2)" if c == "g" else ""}><span class="ct-step__n"><small>STEP</small><b>{k + 1:02d}</b></span><h3>{t}</h3><p>{d}</p></li>' for k, (c, t, d) in enumerate(steps)) + "</ol>"))
 
 # ---------------------------------------------------------------- 8 TOPICS (pages and hub tabs with content, section-map.md §8)
@@ -543,8 +566,8 @@ topics = [("team", "m", "Leadership", LEAD),
           ("rise", "m", "Personal Development", HUB("Personal Development"))]
 def tile(i, c, t, u, cls=""):
     st = ' style="--c:var(--g2)"' if c == "g" else ""
-    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}"{st} href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art"></span>'
-            f'<span class="ct-topic__badge">{I(i)}</span><span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__go">{I("arrow")}</span></span></a>')
+    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}"{st} href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art"><span class="ct-topic__ic">{I(i)}</span></span>'
+            f'<span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__go">{I("arrow")}</span></span></a>')
 sec("topics", wrap(
     head("Training topics", "What does your team need to strengthen?", "Any of these areas can be customized for your organization, or combined into a longer pathway.")
     + '<div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("grid", "n", "See all", COURSES, " ct-topic--all") + "</div>"), "ct-blue")
@@ -586,22 +609,22 @@ sec("locations", wrap(
     head(f"Across {COUNTRY}", "Planning across teams and locations?", f"We deliver training programs across multiple cities in {COUNTRY}, customized for your teams. Tell us where your people are based, and we will plan the groups, dates and delivery mix with you.")
     + f'''<div class="ct-loc"><div><p class="ct-loc__count">8 cities<span>across 6 states and Delhi</span></p><ul class="ct-loclist">{"".join(f"<li><b>{r}</b><span>{c}</span></li>" for r, c in regions)}</ul></div>
 <div class="ct-map">{svg}</div>
-<ul class="ct-plans">{"".join(f'<li class="ct-plan"><span class="ct-tick">{I("check")}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for t, d in plans)}</ul></div>''') + SKY)
+<ul class="ct-plans">{"".join(f'<li class="ct-plan"><span class="ct-tick">{I("check")}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for t, d in plans)}</ul></div>''') + bd("BG-06", "strip"))
 
-# ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page, read 2026-11-25)
+# ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page, read 2026-11-25; no dates: user, 2026-11-25)
 tests = [("The trainer is open to engaging participants on a work level to discuss real-life challenges while enhancing the use of concepts taught.",
-          "Balanced Scorecard Course", "Singapore Institute of Management Group Limited", "April 06, 2021",
+          "Balanced Scorecard Course", "Singapore Institute of Management Group Limited",
           "2023/05/Singapore-Institute-of-Management-Group-Limited-200x96-1.png", 200, 96),
          ("The Trainer has been an excellent Coach who brought life to his training … I was totally engaged in his training and was able to pick up the theoretical information from his excellent communication skill.",
-          "Critical Thinking Course", "FrieslandCampina Development Centre AMEA Pte Ltd", "January 05, 2021", "2023/05/Friesland.png", 200, 132),
+          "Critical Thinking Course", "FrieslandCampina Development Centre AMEA Pte Ltd", "2023/05/Friesland.png", 200, 132),
          ("Sharing of the experience as a mentor and mentee and being able to discuss how I could design the mentoring programme.",
-          "Mentoring Course", "Eu Yan Sang", "March 18, 2021", "2023/05/Eu-Yan-Sang2-200x32-1.png", 200, 32)]
+          "Mentoring Course", "Eu Yan Sang", "2023/05/Eu-Yan-Sang2-200x32-1.png", 200, 32)]
 sec("testimonials", wrap(
     head("Client reviews", "What clients say", "Post-course feedback from organizations we have trained, published word for word on our reviews page.")
     + '<div class="ct-tests">' + "".join(
         f'<figure class="ct-test ct-card ct-hover"><div class="ct-test__q">{I("quote")}<blockquote>{q}</blockquote></div><p class="ct-test__course">{course}</p>'
-        f'<cite><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{org}<span>{date}</span></span></cite></figure>'
-        for q, course, org, date, logo, w, h in tests) + "</div>"
+        f'<cite><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{org}</span></cite></figure>'
+        for q, course, org, logo, w, h in tests) + "</div>"
     + f'<p class="ct-srcnote">Read more on our {ext(REVIEWS, "client reviews page")}.</p>'), "ct-blue")
 
 # ---------------------------------------------------------------- 11 FAQ (answers from KTI's published information)
@@ -621,7 +644,7 @@ def faq(q, a):
     return f'<details class="ct-faq" name="ct-faq"><summary><span>{q}</span>{I("plus")}</summary><div class="ct-faq__a"><p>{a}</p></div></details>'
 sec("faq", wrap(
     head("FAQ", "Questions we are asked most", f"Quick answers about customizing, delivering and booking corporate training in {COUNTRY}. Something not covered here? Add it to your enquiry.")
-    + '<div class="ct-faqs">' + "".join(faq(q, a) for q, a in FAQS) + "</div>") + SKY)
+    + '<div class="ct-faqs">' + "".join('<div class="ct-faqcol">' + "".join(faq(q, a) for q, a in part) + "</div>" for part in (FAQS[:5], FAQS[5:])) + "</div>") + bd("BG-07", "strip"))
 
 # ---------------------------------------------------------------- 12 CLOSING CTA
 bens = ["Tailored to your goals", "Practical and relevant learning", f"Support for teams across {COUNTRY}", "Results that make a difference"]
