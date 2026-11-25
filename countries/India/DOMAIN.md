@@ -21,8 +21,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | WordPress | |
 | Full-width template name | e.g. *100% Width* |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
-| Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-25) |
-| Theme fonts loaded | no Google Fonts on the signed-out 404 page; load the page's own (2026-11-25; recheck on a normal page) |
+| Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-25; the Customized session measured 330 px wide, `#main` 1095 px, at 1440) |
+| Theme fonts loaded | **Raleway** 400/700 (body and H1 on 81923, loaded in the page, 2026-11-25; not from a Google Fonts link, so probably self-hosted: not checked); the Customized session also saw PT Sans 700. The one Google Fonts link on the page is Google Sans, from a widget |
 | Forms plugin | Forminator (confirm installed; the user installs it if not) |
 | reCAPTCHA | v2 Checkbox keys set by the user? |
 | Other plugins | |
@@ -79,8 +79,8 @@ Checked 200 on 2026-11-25, all `/<slug>-training-course-in-india/`: time-managem
 | Course staging post ID | (candidate 2026-11-25: **81923**, the only REST hit with this title; publish, template default, no featured image, modified 2024-06-07; the user confirms) |
 | Course staging edit URL | (after the ID is confirmed: https://india.knowlesti.com/wp-admin/post.php?post=81923&action=edit) |
 | Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
-| Currency | (SGD, as page 81923 shows, 2026-11-25; the user confirms) |
-| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | (page 81923, 2026-11-25: SGD 889.97 per Lunch Talk session of 60 min · 389.97 Half Day · 589.97 1 Day · 789.97 2 Days per participant; discounts for more than 2 participants; the user confirms) |
+| Currency | (⚠ conflict, 2026-11-25: page 81923 shows **SGD**; five other course pages checked show **USD**; the user decides) |
+| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | (⚠ conflict, 2026-11-25, the user decides: page 81923 = SGD 889.97 · 389.97 · 589.97 · 789.97; time-management, emotional-intelligence, sales-skills, customer-service-skills and change-management-skills pages = USD 679.97 · 259.97 · 419.97 · 569.97; per participant except the Lunch Talk per session) |
 | Top 6 course categories | (proposed 2026-11-25, all 200: Leadership `/leadership-training-courses-in-india/` · Communication `/communication-skills-training-courses-workshops-in-india/` · Customer Service `/customer-service-skills-training-courses-workshops-in-india/` · Sales `/sales-skills-training-courses-workshops-in-india/` · Personal Development `/personal-development-skills-training-courses-workshops-in-india/` · Teamwork & Collaboration `/teamwork-collaboration-skills-training-courses-workshops-in-india/`; the user confirms) |
 | Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 5/6 (`products/corporate-training/rules/course-checklist.md` → Images) |
 
