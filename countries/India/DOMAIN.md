@@ -115,12 +115,12 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); **Live** since the user's Publish 2026-11-25 15:20 (sha d98a1eae7956c5ee) · **preview only: Tweaks 1 + 7 backdrops** (sha 17cfe962f229197e, 2026-11-25), waiting for the user's review, map look and Update (SEO + featured image are set unsaved in the editor tab) |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); **Live** since the user's Publish 2026-11-25 15:20 (sha d98a1eae7956c5ee) · **preview only: Tweaks 1 + 7 backdrops** (sha 17cfe962f229197e, 2026-11-25), the user has tweaks (Tweaks 2, list to come); then SEO + featured image again (`review-notes.md` → SEO hand-over), map look, Update |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (published 2026-11-25 15:20; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
 | Page edit URL | https://india.knowlesti.com/wp-admin/post.php?post=82397&action=edit |
-| Preview URL | https://india.knowlesti.com/?page_id=82397&preview=true |
+| Preview URL | the URL `kti.save` returns (`?page_id=82397&preview=true` goes to the live page since the publish) |
 | Live URL | https://india.knowlesti.com/customized-corporate-training-in-india/ |
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
 | Customized form ID | **82395** "Customized Training Enquiry (India)" (slug `customized-training-enquiry-india`) = Pakistan 84407 localised, imported 2026-11-25 with the user's OK ("Change all recipients…" unticked): phone `in`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (India)", from Knowles Training Institute India · clyde@ssgc.group, button "Send My Enquiry", reCAPTCHA v2. Re-exported: identical to the JSON imported (0 differences). Email heading US "Customized", colours from the mock-ups |
