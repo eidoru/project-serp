@@ -117,9 +117,9 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Status | Not started (2026-11-25): slug `customized-corporate-training-in-india` returns 404, no Customized page in any status (signed-in REST search: draft, pending, private, future, trash, publish; 2026-11-25) |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
-| Page post ID | ← filled in after the first Save Draft |
-| Page edit URL | https://india.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Preview URL | https://india.knowlesti.com/?page_id=<ID>&preview=true |
+| Page post ID | **82397** (draft, created 2026-11-25; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
+| Page edit URL | https://india.knowlesti.com/wp-admin/post.php?post=82397&action=edit |
+| Preview URL | https://india.knowlesti.com/?page_id=82397&preview=true |
 | Live URL | ← filled in after the user publishes |
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
 | Customized form ID | **82395** "Customized Training Enquiry (India)" (slug `customized-training-enquiry-india`) = Pakistan 84407 localised, imported 2026-11-25 with the user's OK ("Change all recipients…" unticked): phone `in`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (India)", from Knowles Training Institute India · clyde@ssgc.group, button "Send My Enquiry", reCAPTCHA v2. Re-exported: identical to the JSON imported (0 differences). Email heading US "Customized", colours from the mock-ups |

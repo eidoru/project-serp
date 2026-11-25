@@ -4,7 +4,7 @@ the Gateway of India, palms. skyline() is one seamless 1600x170 tile with its gr
 (India Gate 150, Taj 800, Gateway 1240) are what build-page.py crops to. Written 2026-11-25."""
 import math
 
-def _n(v): return f"{v:.1f}".rstrip("0").rstrip(".")
+def _n(v): return str(round(v))          # whole numbers: the art is shown at about 0.7 scale, and the page stays small
 def PT(*a): return "".join(x if isinstance(x,str) else " "+_n(x) for x in a)
 G=164   # ground line
 def minaret(x,h,w=9):
