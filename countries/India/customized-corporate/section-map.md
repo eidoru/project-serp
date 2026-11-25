@@ -75,7 +75,9 @@ Stand-ins: 3 Media Library IDs **(check, needs the sign-in)**.
 
 ## 8 What does your team need to strengthen? `#ct-topics` ← template-3 §1 · country links
 - Eyebrow: TRAINING TOPICS · H2 + intro · 7 icon tiles + See all (hub). Links checked 2026-11-25 (200):
-  Leadership `/leadership-training-courses-in-india/` (81760) · Corporate Communication `/communication-skills-training-courses-workshops-in-india/` (79649; corrected 2026-11-25 after approval, my first search missed it, found by the Course page session; was the hub tab) · Interpersonal Communication `/interpersonal-communication-courses-in-india/` (79783) · Sales `/sales-skills-training-courses-workshops-in-india/` (79770) · Customer Service `/customer-service-skills-training-courses-workshops-in-india/` (79659) · Soft Skills `/soft-skills-training-courses-workshops-in-india/` (79766) · Personal Development `/personal-development-skills-training-courses-workshops-in-india/` (79724) · See all → `/corporate-training-courses-in-india/`
+  **Corrected 2026-11-25 after approval (the user has not seen this yet):** of 53 "courses in India" pages with REST content read, 49 have no content at all. Links now go to pages or hub tabs that have content.
+  Leadership `/leadership-training-courses-in-india/` (81760) · Corporate Communication hub `#tab-8cc442b847d03d94cc4` · Interpersonal Communication `/interpersonal-communication-skills-training-courses-workshops-in-india/` (79607) · Sales hub `#tab-2e8a1b482ba5be537cb` · Customer Service hub `#tab-71c77aff1ee6eda6508` · Personal Development hub `#tab-f932085f08a537d2624` · Soft Skills hub Career Skills tab `#tab-70145e13008be377d2f` (no Soft Skills tab exists; closest match, **question for the user**) · See all → `/corporate-training-courses-in-india/` (hub = 70103)
+  Empty pages not linked: 79649, 79783, 79770, 79766, 79724, 79659.
 - **Keep:** 4×2 grid, round icon badge on the photo edge. **Simplify:** photo area → tinted icon panel.
 
 ## 9 Planning across teams and locations? `#ct-locations` ← template-3 §2–3 · country
