@@ -115,7 +115,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); waiting for the user's review. Not published |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user), next Stage 5 photos. Not published |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (draft, created 2026-11-25; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |

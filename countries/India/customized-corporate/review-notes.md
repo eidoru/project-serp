@@ -1,6 +1,8 @@
 # Review notes: India · Customized Corporate Training
 
-Not signed off. Draft 82397, Code Block sha 49868994cab68c3e = `page-copy.html`.
+Signed off: 2026-11-25 (user: "Layout approved"). Layout only: the open questions below are not answered yet.
+
+Draft 82397, Code Block sha 49868994cab68c3e = `page-copy.html`.
 
 ## Round 1 (2026-11-25): first build against the mock-ups
 | Section | Result | Notes |

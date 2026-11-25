@@ -11,3 +11,4 @@
 | 7 | 2026-11-25 | 3 | Page **82397** created (Draft): 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No; Save Draft with an empty Code Block | **draft saved** |
 | 8 | 2026-11-25 | 3 | Pasted sha 7c9088a404ab7044 with `kti.save`, Save Draft | **draft saved** |
 | 9 | 2026-11-25 | 4 | `live-page.html` = saved draft (sha f074ac8bfb70e653). Fixes: hero buttons in one row at 1024, same side margin at 641–767. Pasted sha **49868994cab68c3e**, Save Draft. Editor reloaded: settings kept, slug free, status draft. Layout clean at 320/375/768/1024/1440/1920. Waiting for the user's review | **draft saved** |
+| 10 | 2026-11-25 | 4 | User: "Layout approved" → layout signed off. REST re-checked: draft, sha 49868994cab68c3e = `page-copy.html`. Open questions 1–4 in `review-notes.md` not answered. Next: Stage 5 in a fresh session | — |
