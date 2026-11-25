@@ -130,4 +130,4 @@ the same look in the preview. The corrected title is in the preview only.
   form 82396 + CAPTCHA, 10 FAQs closed, no dead links (the one 404 is Forminator's admin-only edit link). "2 H1" = ours + the theme's title bar, gone once title bar = No is live.
 - **Unsaved, in the editor tab the user clicks Update in:** template 100% Width · title bar No · footer widgets/copyright No · Show First Featured Image No · `_thumbnail_id` 82441 · Yoast: SEO title and breadcrumb = H1,
   keyphrase "21st Century Skills training course in India", meta (132) "Two-day 21st Century Skills training course in India: critical thinking, communication, teamwork and AI awareness, onsite or online.", Facebook and X image = hero 82441. `check-seo.py`: OK.
-- **Not done:** Media Library alt text on the 11 photos (saves at once; asked the user).
+- **Media Library alt text** set on the 11 photos (user: "Yes, set alt text", 2026-11-25), same text as on the page, read back; the 3 backdrops stay empty (decorative).
