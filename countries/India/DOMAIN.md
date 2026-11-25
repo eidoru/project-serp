@@ -158,7 +158,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | not started (Stage 0: form 82394 imported, decisions recorded, 2026-11-25) |
+| Status | not started: section map approved 2026-11-25, next is Stage 2 (build) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |

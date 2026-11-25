@@ -5,7 +5,7 @@
 ## Site setup that shapes the layout
 - **Left side header** (about 330 px, Customized session 2026-11-25: page column about 1095 px at 1440) → container queries
   (`.lt-page{container:lt / inline-size}`), no viewport `@media`. Measure again at Stage 3.
-- Fonts (question 8): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
+- Fonts (user, 2026-11-25): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
 
 ## Look
 | Element | India choice |

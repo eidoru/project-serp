@@ -1,6 +1,6 @@
 # Section map: 10 Ways to Overcome a Fear of Networking Lunch Talk in India
 
-Approved: (waiting for the user)
+Approved: 2026-11-25 (user: "Approve, use defaults"; all 8 open questions use their default)
 
 Stage 1, 2026-11-25. Staging page **79787**, saved content backed up as `live-page.html` (7,803 bytes, sha `7b8a54d908650995`).
 Look: `DESIGN.md`. Mock-ups: `templates/`, slices (cut by hand at the section lines) in `templates/sections/`. Spelling: UK (as the
