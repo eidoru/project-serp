@@ -36,7 +36,8 @@ Sources: user (2026-11-18) + Team Claude SOP tabs *Step 3: Images*, *ChatGPT Gui
   (`C/DOMAIN.md` → *Photo style*), no text, handwriting, badges or screen content, and the slot's size and safe area. Don't
   invent a new scene. A slot whose mock-up shows no photo gets a scene in the same look as the page's other photos.
 - **Expect about 4 photos per page**: hero, workplace application, delivery, CTA (`fidelity.md`).
-  Decorative scenery and collages from templates are not prompted.
+  Decorative scenery and collages from templates are not prompted, **except backdrops the user asked for**
+  (India Lunch Talk, 2026-11-25): one prompt per backdrop slot, in the mock-up's own watercolour style; the agent places them at Stage 6 instead of the drawn stand-ins.
 - File-name pattern (as on Seychelles): `<topic-slug>-<country>-<section>.webp`, e.g.
   `fear-of-networking-lunch-talk-seychelles-hero.webp`.
 - Every block has **file name, dimensions, ratio, .webp, alt text, placement, prompt**.
