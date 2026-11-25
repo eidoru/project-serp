@@ -40,7 +40,7 @@ Current build: `build-page.py`, preview after Tweaks 3, 2026-11-25 (not signed o
 | Delivery | 3 tinted cards with a white benefit panel; one photo |
 | Customise | 5 tinted cards, text left; white card band |
 | Locations | heading full width; map in a pale blue card left, one white list of 5 regions right (solid pin circle, name, cities as tinted pills), 3 tinted delivery tiles under it; both columns end level (user asked for another layout, 2026-11-25); **no card band** (user, 2026-11-25) |
-| Related | 3×2 tinted cards, icon, title, round arrow |
+| Related | 3×2 tinted cards, icon, title, round arrow; **icons stay, no photos** on the cards (user, 2026-11-25) |
 | CTA | cream band, photo right, 2 buttons |
 | FAQ | 2 columns, solid number circles |
 | Get in touch | white form card left (message box 140px, **reCAPTCHA above the full-width Send button**: user, 2026-11-25), side panel right in three filled zones: 3 tinted promises, advice list, peach contact panel to the card's edges; both cards end level. One column below a 1061px column, with the side panel's lists in 3 columns (user: use the whitespace better, 2026-11-25) |

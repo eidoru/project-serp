@@ -89,3 +89,5 @@ Checked on the preview at 320 / 375 / 768 / 1280 / 1440 / 1920 (the last save at
 Slots at 1440 (1920): BG-01 701×120 (1008×150) · BG-02 394×353 (567×283) · BG-03 1095×181 (1575×260) · BG-04, 06, 08 394×228 (567×230) · BG-05 394×275 (567×230) · BG-07 701×114 (1008×120).
 **Stage 5 still to do:** the 4 photo prompts (IMG-01…04) are not in `image-prompts.md` yet (layout not signed off).
 **Found:** the user's Update at 15:19 made Tweaks 2 live (sha be80352a66a5d4f0); logged out: 200, 10 FAQs closed, form 82394 + 1 reCAPTCHA, no slideshow, no bad links.
+
+**After Tweaks 3 (user, 2026-11-25):** related-talk cards keep their icons, no photos. The preview is unchanged (sha `e709dec2fa0c05f2`).
