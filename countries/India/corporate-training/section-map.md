@@ -100,7 +100,7 @@ Keep it valid JSON; change it here, then rebuild.
     "facts": {
       "focus": "Critical thinking, communication, teamwork and digital skills",
       "designed_for": "Employees, team leaders and managers across all functions",
-      "outcomes": "Clearer decisions, stronger teamwork, confident use of digital tools"
+      "outcomes": "Clearer decisions, stronger teamwork and digital confidence"
     }
   },
   "why": {

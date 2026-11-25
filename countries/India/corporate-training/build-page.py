@@ -782,7 +782,7 @@ def review(r, k):
     f = r.get("logo")      # a review without a logo file shows a neutral icon, marked data-placeholder
     logo = f'<img src="{UP}{f}" alt="{E(r["company"])} logo" loading="lazy" decoding="async">' if f else f'<span class="ctc-nolog" data-placeholder="logo: {E(r["company"])}">{I("building")}</span>'
     return (f'<figure class="ctc-card ctc-plain ctc-hover ctc-review c-{k}"><span>{I("quote")}</span><blockquote>“{E(r["quote"])}”</blockquote>'
-            f'<div class="ctc-review__l">{logo}</div><figcaption><cite><b>{E(r["company"])}</b>{E(r["course"])} · {E(r["date"])}</cite></figcaption></figure>')
+            f'<div class="ctc-review__l">{logo}</div><figcaption><cite><b>{E(r["company"])}</b></cite></figcaption></figure>')
 sec("reviews", "ctc-cream", f'''{head("In their own words", "What participants tell us", "Feedback from organisations that have trained with Knowles, word for word. Read more on our " + kb.ext(REVIEWS, "reviews page") + ".")}
 <div class="ctc-revs">{"".join(review(r, k) for r, k in zip(c["reviews"]["items"], ["rs", "tl", "in"]))}</div>''')
 
