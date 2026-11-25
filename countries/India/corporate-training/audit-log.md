@@ -11,3 +11,4 @@
 | 7 | 2026-11-25 | 0 | Forminator 1.58.6 installed by the user, CAPTCHA keys filled (checked read-only); N6 no longer blocked. Course form not made: needs decision 2 and the user's OK to import | — |
 | 8 | 2026-11-25 | 0 | User confirmed page **81923** as the course staging page (not the usual slug) | — |
 | 9 | 2026-11-25 | 0 | User answered: contact details, vision, sectors, Top 6 and decisions 1–9 (defaults). Open: the course form (N6) | — |
+| 10 | 2026-11-25 | 0 | Course form **82396** imported with the user's OK and verified by re-export (identical to the checked file). The form is saved but on no page yet | **live** (form only; no page changed) |
