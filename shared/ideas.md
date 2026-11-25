@@ -91,3 +91,7 @@ Talks (2026-11-20, with its session audit) and the stage-by-stage review.
 - 2026-11-25 (India Lunch Talk, Tweaks 1) · **Rebuild the Code Block from an open preview tab** when the autosave was overwritten: `<style>` and `<script>` text are exact; take
   `.lt-page` outerHTML, put the form shortcode back, `></path>` → `/>`, and compare line hashes with `page-copy.html` (only 5 of 110 lines
   differed: `→`/`–` entities, one unquoted class, one added `decoding="async"`). `kti.fromAutosave` should save a copy of the autosave to localStorage on load. · open
+- 2026-11-25 (India Lunch Talk, Tweaks 2) · **Copy-from-base delta instead of `mkdiff.py` + `pack.py`**: ops are either literal text or `[start, length]` copied from base + output so far (greedy, 14-character
+  index), then gzip-b64. The same diff: 15.0 KB → **2.1 KB** (3 slices; the sha check caught one wrong slice, found with 50-character sub-hashes). Decode: `o = base; for (x of ops) o += typeof x === 'string' ? x : o.slice(x[0], x[0] + x[1])`.
+  Make it the default, with per-slice shas in the output and the decoder in `kti.apply`. A one-rule change: `replace()` in the editor + the sha check is enough. · open
+- 2026-11-25 (India Lunch Talk, Tweaks 2) · `new-country` / Stage 4: start a tweak session with `kti.status` before anything else; the user may have clicked Update since the last row of the audit log (it happened here). · open

@@ -60,3 +60,19 @@ Same words everywhere, except capital letters at the start of the three "We can 
 
 **Incident:** opening the editor put the OLD page over the saved preview (WordPress's own autosave at 11:54:07, from this session's tab, checked: same text and
 "Draft saved at 11:54:07" in that editor). Nothing lost: rebuilt from the open preview tab (sha fc8ed85f250eee9d), then tweaked. Live page unchanged throughout.
+
+## Tweaks 2 (user, 2026-11-25) · preview only, sha `be80352a66a5d4f0`
+| # | Asked | Done |
+|---|---|---|
+| 1 | Images for the backdrop of some sections, as the mock-ups | 5 image slots behind the headings of About, Formats, Customise, Related, Get in touch (U19: no two neighbours), right edge, tucked behind the cards. Media Library has no India illustration → drawn stand-ins (Gateway, India Gate, Taj, fort, palms, water); ChatGPT prompts at Stage 5. Audience's line art → connector line |
+| 2 | Hero eyebrow back, as other countries, not a pill | "Lunch Talk · Networking Confidence" (New Zealand's words) in the section-label style, 0px off the H1's edge, 12px above it |
+| 3 | Buttons and facts strip closer, as other countries | 103 → **24px** (New Zealand 24, Qatar 24, Pakistan 60, measured live at 1440); phones 24 too. Hero skyline strip gone (no room); one faint Taj beside the label, from the mock-up |
+| 4 | Locations: remove the card band | removed (the checklist's §9 has none) |
+
+Checked on the preview at 320 / 375 / 768 / 1280 / 1440 / 1920: no sideways scroll, no uneven rows, no text under 12px, no broken images; text ends
+before the scenes become visible (2px at worst, 1280); map = list (557 = 557 at 1440); FAQ one at a time. At 768 the hero photo sits between buttons and strip, as before.
+Slots at 1440 (1920): IMG-01 548×449 (788×451) · IMG-02 394×353 (567×283) · IMG-03, 07, 09 394×228 (567×230) · IMG-04 315×402 · IMG-05 411×231 ·
+IMG-06 394×275 (567×230) · IMG-08 471×498. Backdrops for Stage 5: cream paper `#FCF8F0` (§13 sits on the deeper cream) or transparent, subject bottom right, left 40% empty.
+
+**Found:** the user's Update at 14:46 made Tweaks 1 live (content = `page-copy.html` then). Logged out: 200, 10 FAQs closed, form 82394 + 1 reCAPTCHA, no slideshow,
+no WPForms. Not set yet: template 100% Width, title bar, featured image, Yoast meta (Stage 6). The live page still has the 4 stand-in photos.

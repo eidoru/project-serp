@@ -44,6 +44,7 @@ These rules are behaviour and structure, and apply everywhere unless the user sa
 | U17 | Hover lifts must be **smooth on every card, including link cards** (see D4a). | 2026-11-18 |
 | U18 | §8 customisation band → the domain's **Customized corporate training page**, new tab. | 2026-11-18 |
 | U19 | **No two consecutive sections with a background image.** Alternate, or leave plain sections between them. In a card section the cards lead: the image only shows faintly behind them, never as extra empty height. (New Zealand course page) | 2026-11-24 |
+| U20 | **Lunch Talk hero: the facts strip sits close under the buttons, about 24px, at every width** where no photo is between them (New Zealand and Qatar 24px, measured). A mock-up's skyline between the two is dropped or moved, not given extra height. (India) | 2026-11-25 |
 
 ### Supervisor's "Page Tweaking Checklist" (10 Oct 2026): status
 Audited on Qatar (`countries/Qatar/lunch-talks/review-notes.md`). **User decisions:** Forminator, not WPForms · in-page

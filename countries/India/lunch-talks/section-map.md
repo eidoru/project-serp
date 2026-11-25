@@ -29,6 +29,11 @@ for this page. **FAQ answers:** KTI's published Lunch Talk answers (as on Qatar,
 | IMG-03 | 7 Delivery | about 16:9 | template-3 *Onsite*: a speaker addressing seated colleagues |
 | IMG-04 | 12 CTA | about 4:3, right edge | template-4: a smiling woman in conversation, plants behind |
 
+**Tweaks 2 (user, 2026-11-25): 5 backdrop images added, slots renumbered top to bottom.** Photos: IMG-01 hero · IMG-04 workplace (was 02) ·
+IMG-05 delivery (was 03) · IMG-08 CTA (was 04). Backdrops (drawn stand-ins): IMG-02 About, Gateway of India (template-1) · IMG-03 Formats,
+India Gate (template-2) · IMG-06 Customise, Taj and minarets (template-3) · IMG-07 Related, palace and palms (template-4) · IMG-09 Get in touch,
+Gateway (template-5). §9 has no card band any more.
+
 Stand-ins at Stage 2 (`../DOMAIN.md`): 81946 (large) and the three 300×200 training-room photos 82305 · 82302 · 82304.
 
 ---
