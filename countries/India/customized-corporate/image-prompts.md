@@ -1,8 +1,8 @@
 # Image Prompts: Customized Corporate Training in India
 
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. Generate the 3 images in order, one per block, each as a **.webp** file with the
-exact file name and pixel size given.
+IMG-01 to IMG-03 are already made. Paste only the part below the line **"Backdrops"** in one message. It has 7 images: generate them
+in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
 
 ---
 
@@ -85,3 +85,110 @@ exact file name and pixel size given.
   nothing but a low, distant shoreline. Quiet and dignified.
 - **Avoid:** text, signage, flags, logos, boats or people as the subject, crowds, haze or grey skies, a clock tower, the
   monument left of 60% or cut off at the edges.
+
+---
+
+# Backdrops (BG-01 to BG-07)
+
+Generate the 7 images below in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
+
+## Style for the backdrops
+- Fine hand-drawn **line art**, like an old travel engraving: delicate, even pen strokes, light hatching for the shaded sides,
+  carefully drawn architectural detail (arches, domes, balconies, brackets). It sits quietly behind a page, so it stays airy:
+  no heavy black areas, no filled shapes, no washes.
+- One ground colour only, completely flat and even, right to all four edges: **pure white #FFFFFF** or **pure black #000000**,
+  as each block says. No paper texture, no gradient, no vignette, no frame. The drawing thins out softly where a block says so.
+- One line colour only, as each block says. No other colours.
+- Indian landmarks, true to the real buildings, upright and with correct proportions. No people, vehicles, flags, lotus flowers or
+  orange-white-green strokes.
+- No text, handwriting, letters, numbers, logos, watermarks or signatures.
+- **Output: .webp**, at the exact pixel size of each block, under about 300 KB.
+
+---
+
+### BG-01: Hero mandala
+- **File name:** customized-corporate-training-india-bg-01-hero.webp
+- **Dimensions:** 1000×1000 px · **Ratio:** 1:1 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Top right corner of the navy hero panel, very faint. The black ground disappears and only the white lines show. The
+  **top 32% and the right 20% are cut off** by the panel's edges, and the end of the white H1 runs over the lower left part.
+- **Prompt:** A single round floral mandala in thin white lines on pure black, inspired by Indian henna and jaali ornament: a small
+  flower in the centre, then rings of layered pointed petals, fine teardrops and dots, and a scalloped outer ring of open
+  petals. Perfectly centred and symmetrical, it fills 92% of the picture and does not touch the edges. Open outlines only.
+- **Avoid:** filled petals, lotus flower, grey background, glow, colour, text, borders.
+
+### BG-02: Start with what you see at work, India Gate
+- **File name:** customized-corporate-training-india-bg-02-why.webp
+- **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Small, right of the section heading, above four speech-bubble cards, on cream. The white ground disappears and only
+  the lines show. Nothing is cut off and nothing overlaps it; the heading ends just left of it.
+- **Prompt:** Blue-grey (#8FA0AE) line drawing on pure white of **India Gate** in New Delhi, seen straight on, a little right of the centre
+  (about 62% across), as tall as 88% of the picture, with its high arch, stepped cornice and shallow dome bowl on top. On its left, smaller and
+  looser, three slender ornamental trees and low round shrubs; on its right, a few shrubs and one tree. One thin ground line at the very bottom
+  edge that fades out towards both sides. The left 15% is empty pure white.
+- **Avoid:** dark outlines, cream or grey background, colour washes, people, flags, text.
+
+### BG-03: Enquiry panel, Taj Mahal
+- **File name:** customized-corporate-training-india-bg-03-enquire.webp
+- **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Foot of the navy panel beside the enquiry form, under the text. The black ground disappears and only the white lines
+  show at half strength. The **top 42%** must be empty pure black (text and an email line sit there), and the outer 12% on each side fades out.
+- **Prompt:** White line drawing on pure black of the **Taj Mahal** seen straight on, right of the centre (about 60% across), with its main onion dome,
+  side domes and arched front, on its plinth with four minarets. On the left, smaller and softer, a domed and arcaded Mughal
+  pavilion and a low red-fort-style gatehouse with two small towers, joined by low round trees. Everything stands on one ground line at the very bottom
+  edge and stays in the **lower 55%**; the dome's tip reaches 55% of the height. Open outlines with a little light hatching.
+- **Avoid:** lotus, filled white areas, grey background, glow, stars, moon, water reflection, colour, text.
+
+### BG-04: Three ways, skyline
+- **File name:** customized-corporate-training-india-bg-04-approach.webp
+- **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Across the whole bottom edge of a cream section, full width, its left and right ends at the page's edges. The white
+  ground disappears on the page and only the lines show. Cards and text cover the **top 53%**, so that part must be empty
+  pure white. Everything stands on one ground line at the very bottom edge and stays in the **lower 45%** of the picture.
+- **Prompt:** A long, continuous skyline of Indian landmarks in blue-grey (#8FA0AE) lines on pure white, evenly spread from edge to edge. From left to
+  right: a slim tower with a balcony and a small dome, palms, a fort gatehouse with battlements, a low domed and arcaded pavilion, palms and a small
+  chhatri kiosk, the **Taj Mahal** with its four minarets in the centre (the tallest part, its tip at 45% of the height), a small carved temple gateway,
+  **India Gate**, a long arcaded palace with small domes, a tall minaret, palms and bushes. Low garden trees join the buildings, and
+  a few tiny birds fly just above them.
+- **Avoid:** anything in the upper 53%, dark outlines, cream or grey background, colour washes, people, flags, text.
+
+### BG-05: A clear next step, minarets
+- **File name:** customized-corporate-training-india-bg-05-journey.webp
+- **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Small, right of the section heading, above four numbered circles, on cream. The white ground disappears and only
+  the lines show. Nothing is cut off and nothing overlaps it; the heading ends just left of it.
+- **Prompt:** Blue-grey (#8FA0AE) line drawing on pure white of the **Charminar** in Hyderabad, seen straight on and slightly from below, right of the centre (about
+  66% across): four tall minarets with ringed balconies and small domes, the large pointed arches between them, the arcaded upper gallery. As tall as 90% of the
+  picture. At its foot on the left, smaller and looser, an arcaded wall with two small domes, two palms and low shrubs. Three tiny birds in the sky on the left. One thin ground line at
+  the very bottom edge that fades out towards both sides. The left 15% is empty pure white.
+- **Avoid:** dark outlines, cream or grey background, colour washes, people, vehicles, flags, text.
+
+### BG-06: Locations, skyline
+- **File name:** customized-corporate-training-india-bg-06-locations.webp
+- **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Across the whole bottom edge of a cream section, full width, its left and right ends at the page's edges. The white
+  ground disappears on the page and only the lines show. Cards and text cover the **top 53%**, so that part must be empty
+  pure white. Everything stands on one ground line at the very bottom edge and stays in the **lower 45%** of the picture.
+- **Prompt:** A long skyline of Indian city landmarks in blue-grey (#8FA0AE) lines on pure white, **taller at both ends and low in the middle** (a map stands above the
+  middle). From left to right: leafy trees, **India Gate**, the **Qutub Minar**, palms, a cluster of plain modern office towers; in the middle third only low
+  round trees, small domes and little kiosks, no higher than 18% of the picture; then palms, the **Charminar**, a tall slim minaret, the **Victoria Memorial** in
+  Kolkata with its broad dome and corner domes, a South Indian temple gopuram, palms and trees. The highest tip reaches 45% of the height. A few tiny birds above both ends.
+- **Avoid:** anything in the upper 53%, dark outlines, cream or grey background, colour washes, people, flags, text.
+
+### BG-07: FAQ, skyline
+- **File name:** customized-corporate-training-india-bg-07-faq.webp
+- **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
+- **Alt text:** (empty, decorative)
+- **Placement:** Across the whole bottom edge of a cream section, full width, its left and right ends at the page's edges. The white
+  ground disappears on the page and only the lines show. Cards and text cover the **top 53%**, so that part must be empty
+  pure white. Everything stands on one ground line at the very bottom edge and stays in the **lower 45%** of the picture.
+- **Prompt:** A long, calm skyline in blue-grey (#8FA0AE) lines on pure white with **two large landmarks and quiet space between them**. In the left third, the **Taj Mahal**
+  with its onion dome, side domes, arched front, long plinth and four minarets, leafy trees on both sides (dome tip at 45% of the height). In the right
+  fifth, the **Gateway of India** in Mumbai with its large central arch, side arches, four turrets and small domes, trees beside it. Between them only
+  low, distant garden trees, two or three tiny pavilions and kiosks, no higher than 18% of the picture. A few tiny birds above each landmark.
+- **Avoid:** anything in the upper 53%, water, dark outlines, cream or grey background, colour washes, people, flags, text.

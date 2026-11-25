@@ -20,7 +20,7 @@ Recorded 2026-11-19 from the user's kickoff for Pakistan.
 | §8 band → Customized page (U18) | Lunch Talks link to the Customized page | Not applicable (this *is* that page) |
 | Related talks | 6 related talks | **Training topics** (7 tiles + "See all") → real category pages, or the course hub's category tab (`#tab-…` opens it) |
 | FAQ | 10 (D7) | **Still exactly 10** (D7 wins over a template's 8): add the missing ones from KTI's published info |
-| Testimonials | — | **3 real reviews word for word** with course, company, date and company logo (`content-rules.md` → Honesty) |
+| Testimonials | — | **3 real reviews word for word** with course, company and company logo, no date (user, 2026-11-25) (`content-rules.md` → Honesty) |
 | Footer | `footer.md` global Lunch Talk footer | **Same global footer** (`shared/rules/footer.md`, as on Nigeria + Qatar), built in-page, localised, in the domain's accent colour; theme footer hidden (user, 2026-11-19: not the template's footer) |
 | Form | Lunch Talk form (Name, Email, Phone, Team Size, Message) | **The Nigeria Customized form** (`forminator-form.md`): Name, Phone, Email, Company, Number of participants, Training needs (user, 2026-11-19: not the template's form fields) |
 | Email subject | New Lunch Talks Enquiry in <Country> | **Customized Corporate Training Enquiry (<Country>)** (as on Nigeria) |

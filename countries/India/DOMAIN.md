@@ -36,7 +36,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page | URL (post ID, status) |
 |---|---|
 | Corporate training courses hub | https://india.knowlesti.com/corporate-training-courses-in-india/ (70103, publish; 14 category tabs; 2026-11-25) |
-| Customized page | none yet: slug `customized-corporate-training-in-india` free, no Customized page in any status (signed-in check 2026-11-25); created in Stage 3 |
+| Customized page | https://india.knowlesti.com/customized-corporate-training-in-india/ (82397, published 2026-11-25) |
 | Lunch talks hub | https://india.knowlesti.com/lunch-talks-in-india/ (79578, publish, 100% Width) |
 | Contact · About | https://india.knowlesti.com/contact-us-2/ (13301; `/contact-us/` redirects to it) · https://india.knowlesti.com/about-us/ (13340) |
 | Privacy · Terms | https://india.knowlesti.com/privacy-policy/ (3) · https://india.knowlesti.com/terms-conditions/ (13170) · also linked in the footer: /accessibility/ · /cookies/ · /legal-disclaimer/ · /trademarks/ |
@@ -115,13 +115,13 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); final photos in the draft 2026-11-25 (sha d98a1eae7956c5ee); SEO values and map look wait for the user. Not published |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); **Live** since the user's Publish 2026-11-25 15:20 (sha d98a1eae7956c5ee) · **preview only: Tweaks 1** (sha bcb2af59819df6bf), waiting for the user's review and 7 backdrop images; SEO values, featured image and map look still open |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
-| Page post ID | **82397** (draft, created 2026-11-25; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
+| Page post ID | **82397** (published 2026-11-25 15:20; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
 | Page edit URL | https://india.knowlesti.com/wp-admin/post.php?post=82397&action=edit |
 | Preview URL | https://india.knowlesti.com/?page_id=82397&preview=true |
-| Live URL | ← filled in after the user publishes |
+| Live URL | https://india.knowlesti.com/customized-corporate-training-in-india/ |
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
 | Customized form ID | **82395** "Customized Training Enquiry (India)" (slug `customized-training-enquiry-india`) = Pakistan 84407 localised, imported 2026-11-25 with the user's OK ("Change all recipients…" unticked): phone `in`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (India)", from Knowles Training Institute India · clyde@ssgc.group, button "Send My Enquiry", reCAPTCHA v2. Re-exported: identical to the JSON imported (0 differences). Email heading US "Customized", colours from the mock-ups |
 | Final images | hero **82405** · fit **82406** · CTA background **82404** (`2026/11/customized-corporate-training-india-….webp`, 2026-11-25, served files = `images/`) |

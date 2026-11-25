@@ -54,6 +54,24 @@ map, but the user looks at the borders and says it is fine **before publishing**
 - `kti.check` on the preview lists `/wp-admin/admin.php` (Forminator's "Edit form" link, shown to admins only) and the page's own link
   (404 until published): both expected.
 
+## Round 2 · 2026-11-25 · Tweaks 1 (user, 5 items; sha bcb2af59819df6bf), preview only
+| # | Item | Done | Kind |
+|---|---|---|---|
+| 1 | All vector backdrops, depictions, skylines → ChatGPT images | all drawn art out (mandala, India Gate, Gateway, Taj, 3 skylines; `skyline.py` deleted, 13 KB less). 7 slots BG-01…07, empty with a faint wash until the images arrive; prompts appended to `image-prompts.md` (subjects from the mock-ups). Kept: the **map** (true borders + labelled pins, U6) and icons | rule U22 (already there) |
+| 2 | Hero eyebrow back | "Knowles Training Institute" above the H1, gold, as on Pakistan's page | every Customized page → checklist 1 |
+| 3 | Topic art = SVG icons | large icon on a white circle in a tinted area; mandala and badge out; See all navy + gold | checklist 8 |
+| 4 | No dates in reviews | removed on all 3; company name beside the logo stays | every Customized page (second product asked the same day) → checklist 10, `deviations.md` |
+| 5 | FAQ two columns, 5 each | two independent columns, 1–5 left, 6–10 right | every Customized page (Pakistan has it too) → checklist 11 |
+
+- **The user published the page at 15:20** (live = d98a1eae7956c5ee = the old `page-copy.html`), so this round is Preview Changes; live unchanged.
+- Checked on the preview at 320 / 375 / 768 / 1440 / 1920 (1024 on the version before the drawings came out): no side scroll, rows even, no broken images, one H1, FAQ closed on load and
+  one open at a time, backdrops hidden on phones, panel and form card same height. `kti.layout` names the hero `.ct-bd` at 768: it is cut off by the panel on purpose.
+- Image mode tried **locally in Firefox with dummy line art** (screen and multiply): the plain grounds disappear, strips sit under the content. The real
+  images are not tried. Slots w×h at 768 / 1024 / 1440 / 1920: BG-01 340×340 · BG-02, 05 190×119, 252×158, 274×171, 310×194 · BG-03 480×240, 426×213, 466×233, 480×240 ·
+  strips: the image is 3:1 at full width (753–1575), 15.6% of the width is kept free for it, the rest lies behind the cards.
+- First saved with the old drawings as stand-ins (8fd08c19da4f9a3a), replaced at once by the version without them (U22, written by the Lunch Talk session meanwhile).
+- **Live check (signed out, read-only):** 200, 1 H1, 10 FAQs, form 82395 + reCAPTCHA, no dead links. **Open: no Yoast description, no featured image, social image = the logo** (Stage 6 SEO was never set); the map borders and the form test are still the user's.
+
 ## For the retro
 - 29 KB of packed HTML was typed into the editor in slices with a sha each: 13 of 17 slices of 1800 characters were right
   first time; 300-character slices were safer. `shared/tools/kti-browser.js` was already in the site's `localStorage`.
