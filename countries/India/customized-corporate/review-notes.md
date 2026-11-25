@@ -43,6 +43,17 @@ shown (not submitted). Smallest text: 11px, the footer logo line (as on the othe
    are too small for the map file and are not drawn; Andaman and Nicobar are.
 4. The site's chat and WhatsApp widgets cover part of the page on phones (site-wide, not ours).
 
+**Answers (user, 2026-11-25: "Use defaults"):** 1 keep the Career tab · 2 reworded to "Support for teams across India" · 3 keep the
+map, but the user looks at the borders and says it is fine **before publishing** (not said yet) · 4 leave the widgets.
+
+## Stage 6 (2026-11-25): final photos, draft sha d98a1eae7956c5ee
+- IMG-01 `object-position` 50% 30% · IMG-02 62% 30% · IMG-03 75% center. No faces, hands or the monument lost at 768 / 1024 / 1280 / 1440 / 1920.
+- Layout clean at 320 / 375 / 768 / 1440 / 1920: no side scroll, nothing too wide, rows even, photos hidden on phones, no broken images.
+- IMG-02: a faint, half-hidden mark on the laptop lid, a few pixels on the page and unreadable: left. The man at the right of IMG-01
+  is cut by the photo's own edge.
+- `kti.check` on the preview lists `/wp-admin/admin.php` (Forminator's "Edit form" link, shown to admins only) and the page's own link
+  (404 until published): both expected.
+
 ## For the retro
 - 29 KB of packed HTML was typed into the editor in slices with a sha each: 13 of 17 slices of 1800 characters were right
   first time; 300-character slices were safer. `shared/tools/kti-browser.js` was already in the site's `localStorage`.
@@ -54,3 +65,5 @@ shown (not submitted). Smallest text: 11px, the footer logo line (as on the othe
   `image-prompt-rules.md` (2026-11-21 and 2026-11-24) allows no text or handwriting and no new exception. The later, shared rule
   was followed: the two mock-up photos with a board were prompted without it. Settle the checklist line at Stage 8.
 - At 1280 the page column is 935 px, so a common laptop gets the stacked 16:9 hero and fit photos: measure 1280 too.
+- In a hidden pane `decoding="async"` photos are loaded but not painted (the hero looked blank in screenshots; `img.decode()` timed
+  out). `img.decoding='sync'` for the screenshot, or show the pane. `kti.layout` does not see it.

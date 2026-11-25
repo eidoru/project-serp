@@ -115,7 +115,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); Stage 5 `image-prompts.md` written 2026-11-25, waiting for the 3 uploads. Not published |
+| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); final photos in the draft 2026-11-25 (sha d98a1eae7956c5ee); SEO values and map look wait for the user. Not published |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (draft, created 2026-11-25; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
@@ -124,7 +124,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Live URL | ← filled in after the user publishes |
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
 | Customized form ID | **82395** "Customized Training Enquiry (India)" (slug `customized-training-enquiry-india`) = Pakistan 84407 localised, imported 2026-11-25 with the user's OK ("Change all recipients…" unticked): phone `in`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (India)", from Knowles Training Institute India · clyde@ssgc.group, button "Send My Enquiry", reCAPTCHA v2. Re-exported: identical to the JSON imported (0 differences). Email heading US "Customized", colours from the mock-ups |
-| Final images | |
+| Final images | hero **82405** · fit **82406** · CTA background **82404** (`2026/11/customized-corporate-training-india-….webp`, 2026-11-25, served files = `images/`) |
 | Featured image · Yoast | |
 
 ## First-page decisions (ask once, in one message, before the section map is approved)
