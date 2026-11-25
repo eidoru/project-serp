@@ -19,7 +19,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Theme · editor | **Avada 7.17 + Avada Builder 3.17** (Avada Core 5.17) (2026-11-25); editor mode not checked (no editor opened) |
 | Code Block encoding | **On**: stored base64 (checked on 82397 after Save Draft and a reload, 2026-11-25) |
 | WordPress | 7.1.5 (2026-11-25) |
-| Full-width template name | `100-width.php` (REST, used by the lunch talks hub 79578, 2026-11-25); the name shown in the editor not checked |
+| Full-width template name | `100-width.php` (REST, used by the lunch talks hub 79578, 2026-11-25); shown in the editor as **100% Width** (default = Site Width; checked on 81923, 2026-11-25) |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
 | Header position | **Left side header** (`side-header side-header-left`) → container queries (2026-11-25; the Customized session measured 330 px wide, `#main` 1095 px, at 1440) |
 | Theme fonts loaded | **Raleway** 400/700 (body and H1 on 81923, loaded in the page, 2026-11-25; not from a Google Fonts link, so probably self-hosted: not checked); the Customized session also saw PT Sans 700. The one Google Fonts link on the page is Google Sans, from a widget |
@@ -61,9 +61,10 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | National goal or vision | **Viksit Bharat @2047** (developed India by 2047; source https://www.niti.gov.in/node/1630). User confirmed 2026-11-25 |
 | Key sectors | IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals (user confirmed 2026-11-25) |
 | Photo style (people, dress, places) | (written once at the first Stage 5; each scene comes from the mock-up's own photo) |
-| Stand-in images | **81946** `2024/06/Leadership-Training-Courses-in-India.png` (2000×1167) · **82305** `2025/04/Live-Talk-4-300x200-1.jpeg` (300×200, training room) · **82302** `…/Live-Talks-300x200-1.jpeg` (300×200) · **82304** `…/Live-Talk-2-300x200-1.jpeg` (300×200). Few suitable photos on the site; 79592/79594/79602 carry text |
+| Stand-in images | **81946** `2024/06/Leadership-Training-Courses-in-India.png` (2000×1167) · **82305** `2025/04/Live-Talk-4-300x200-1.jpeg` (300×200, training room) · **82302** `…/Live-Talks-300x200-1.jpeg` (300×200) · **82304** `…/Live-Talk-2-300x200-1.jpeg` (300×200). Few suitable photos on the site; 79592/79594/79602 carry text. 81946's smaller sizes (‑600x350, ‑1200x700…) are **404** although REST lists them: use the original (952 KB) |
 
 ## Notes for this site
+- (2026-11-25) **Review logos:** most logo files on the reviews page (72688) are broken. 404: `2023/05/Global-PSA-Singapore.png`, `2023/05/Mitsubishi-elevator.png` and 19 others of that page's 28; 200: `2023/05/` sota-200x104-1, Friesland, Eu-Yan-Sang2-200x32-1, Nanyang-Polytechnic-150x150-1, Singapore-Institute-of-Management-Group-Limited-200x96-1, Singapore-Police-Force-150x150-1, and knowlesti.sg `2021/07/Alexandra-Hospital.png`. Check a logo file before using its review.
 - (2026-11-25) **Course page:** the slug pattern `21st-century-skills-in-the-workplace-training-course-in-india` is **404** here; the same-titled page is **81923**, see its part.
 - (2026-11-25) 🟠 Three India sessions (Customized, Lunch Talk, Course page · 1 Intake) ran at once in this folder. Commit only your own product's folder and edit this file with small, guarded changes.
 ---
@@ -73,7 +74,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | (not started / preview only / live, checked <date>) |
+| Status | preview only: first build (sha 1188625f64f58929, 2026-11-25), waiting for the user's review (Stage 4) |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in India (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in India) |
 | Course staging page URL | https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ (user, 2026-11-25; **not** the usual slug, which is 404 here; the slug is never changed) |
 | Course staging post ID | **81923** (user, 2026-11-25; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave; REST 2026-11-25) |

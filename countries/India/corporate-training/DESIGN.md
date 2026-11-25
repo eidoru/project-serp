@@ -1,7 +1,7 @@
 # India design system (india.knowlesti.com) · Corporate Training Courses
 
 Written 2026-11-25 (Stage 1) from this course's mock-ups (`templates/template-1…8.png`). Colours sampled from the mock-ups'
-solid shapes (PNG pixels) and `pick-colours.py`. The current look only; not built yet.
+solid shapes (PNG pixels) and `pick-colours.py`. The current look only (first build 2026-11-25).
 
 ## Build values (read by `build-page.py`)
 | Name | Value (JSON) | What it is |
@@ -20,14 +20,19 @@ solid shapes (PNG pixels) and `pick-colours.py`. The current look only; not buil
 |---|---|
 | Mood | warm and bright: cream and pale grey bands, one teal band, one raspberry CTA panel, four icon colours |
 | Headings | 800, near-black navy `#0A0D1C`, tight tracking, H2 about 30–40px |
+| Spacing | 48px section padding (36px in a column ≤767px); content 1180px wide, 44px side gutter |
+| Bands | white · cream `#F9F4ED` · mist `#EDF1F1` alternate; tints are a little stronger on cream and mist so cards stand out (D3) |
 | Section header | thin raspberry vertical rule on the left + letter-spaced teal UPPERCASE label (**no number**, D1) · H2 · intro |
 | Icons | white line glyph in a solid circle, rotating through `ROT` |
 | Cards | tinted 12px-radius panels, no border: pink / mint / amber / indigo tints |
 | Buttons | primary solid raspberry `#AA2755` (hover `#8C1E45`), white, 4px radius, arrow; secondary white with a dark outline |
-| Motifs (lightly) | handwritten line with a short amber underline in about 1 of 4 sections · faint line-art of Indian landmarks behind a few headers (decorative, optional; section map, Q4) |
+| Motifs (lightly) | handwritten line with a short amber underline in 7 sections (§2 4 5 8 11 18 27) · faint generic skyline line-art behind the headers of §2 and §28 · raspberry wedge + teal block on photos (§1 9 11) · geometric white rosette on the CTA and enquiry panels |
 | Teal band | §5 outcomes: deep teal with white cards |
 | CTA | raspberry panel left, photo right |
-| Map | pale land, coloured pins at true positions, five region cards |
+| Agenda | teal (Day 1) and pink (Day 2) panels, white rows, both the same height |
+| Pricing | tinted head, white body, pink discount band |
+| Enquiry panel | solid teal gradient, content vertically centred; white form card |
+| Map | sand land with white state lines, pins coloured by region at true positions (Delhi NCR = dots with leader lines), five region cards |
 
 ## Sections (checklist order) → mock-up source
 See `section-map.md`.
