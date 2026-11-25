@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 1 | 2026-11-25 | 0–1 | Folder + DOMAIN.md part added; mock-ups copied and sliced; public checks read-only (slug 404 free, category links, reviews, FAQ facts); DESIGN.md + draft section-map.md. wp-admin not reached (hidden login). Not built, nothing saved on the site | — |
 | 2 | 2026-11-25 | 0 | User: "Use defaults" → 9 decisions and section map recorded as approved. Signed in (user). Read-only: no Customized page in any status, slug free; WP Mail SMTP sender clyde@ssgc.group; Avada Builder 3.17; Forminator not installed. No form imported | — |
+| 3 | 2026-11-25 | 1 | Corporate Communication tile: hub tab → category page 79649 (published, 200), per checklist 8; section map corrected after approval, user told | — |
