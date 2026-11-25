@@ -116,3 +116,18 @@ the same look in the preview. The corrected title is in the preview only.
 | IMG-11 CTA | 0.98–2.86, left 24% fades | 1800×1200 | T8 §23: four colleagues, laptop |
 
 - Left out of the mock-up photos, as the rules say: words, boards, lanyards and badges. The amber wall panel stays, plain.
+
+## Stage 6 · 2026-11-25 · final photos + SEO (sha 28063c31c924c098), preview only, waiting for the user's Update
+- All 14 images uploaded by the user (82431–82444); served files = `images/` (sha, all 200). `check-photos.py` passes, `check-page.py --final` OK (0 stand-ins, 0 placeholders).
+- Before the paste: live raw b4771debb6ee5b28 = `live-page.html`, live f6a391df8ea75159, autosave 55fd26643c9cfecb. Saved with Preview Changes: autosave 82402 = 28063c31c924c098, live unchanged.
+- **Photos:** 11 photos with their alt text. `object-position` set per slot so that no head or face is cut where the slot is a low band (§1 8% · §9 12% · §11 8% · §16 14% · §19 8% · §26 18% down)
+  and whole faces stay in the narrow slots (§6 20% · §13 10% · §14 75% across).
+- **Backdrops:** BG-01…03 in place of the drawn ones; the drawn skyline, the rosette and their CSS are out of the builder (U22). BG-02 at 60% on its pale line art: about a third of full strength by eye;
+  U24 check: with every decoration hidden, no section height changes at 320 / 375 / 768 / 1024 / 1280 / 1440 / 1920.
+- **Customized links** (§15, §17, footer) → the live page (200 in a browser, H1, 12 sections; one plain curl request got a 406, the next five 200).
+- Also fixed: a doubled quote in the class of the §10 and §26 photos (no visible effect).
+- Preview checked at 320 / 375 / 768 / 1024 / 1280 / 1440 / 1920: no sideways scroll, nothing too wide, rows even, no broken images, text ≥12 px, 14 images shown from 1024 px, 12 at 768 px, none ≤767 px. `kti.check`: 28 sections,
+  form 82396 + CAPTCHA, 10 FAQs closed, no dead links (the one 404 is Forminator's admin-only edit link). "2 H1" = ours + the theme's title bar, gone once title bar = No is live.
+- **Unsaved, in the editor tab the user clicks Update in:** template 100% Width · title bar No · footer widgets/copyright No · Show First Featured Image No · `_thumbnail_id` 82441 · Yoast: SEO title and breadcrumb = H1,
+  keyphrase "21st Century Skills training course in India", meta (132) "Two-day 21st Century Skills training course in India: critical thinking, communication, teamwork and AI awareness, onsite or online.", Facebook and X image = hero 82441. `check-seo.py`: OK.
+- **Not done:** Media Library alt text on the 11 photos (saves at once; asked the user).

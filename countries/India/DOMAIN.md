@@ -74,7 +74,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | **Live: Tweaks 1** (the user's Update 2026-11-25 15:19, sha f6a391df8ea75159, stand-in photos; template still default) · **preview only: Tweaks 2** (sha 55fd26643c9cfecb, 2026-11-25), **layout signed off** 2026-11-25 (user); Stage 5: prompts for 3 backdrops + 11 photos written 2026-11-25, waiting for the images |
+| Status | **Live: Tweaks 1** (the user's Update 2026-11-25 15:19, sha f6a391df8ea75159, stand-in photos; template still default) · **layout signed off** 2026-11-25 (user, Tweaks 2) · **preview only: Stage 6, final photos + backdrops** (sha 28063c31c924c098, 2026-11-25), waiting for the user's Update (SEO and page settings unsaved in that editor tab) |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in India (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in India) |
 | Course staging page URL | https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ (user, 2026-11-25; **not** the usual slug, which is 404 here; the slug is never changed) |
 | Course staging post ID | **81923** (user, 2026-11-25; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave; REST 2026-11-25) |
@@ -83,7 +83,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Currency | **SGD** (as page 81923 shows; user, 2026-11-25) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 81923; user, 2026-11-25). Not used: USD 679.97 · 259.97 · 419.97 · 569.97, shown on five other India course pages |
 | Top 6 course categories | Leadership `/leadership-training-courses-in-india/` (81760) · Communication `/corporate-training-courses-in-india/#tab-8cc442b847d03d94cc4` · Customer Service `/corporate-training-courses-in-india/#tab-71c77aff1ee6eda6508` · Sales `/corporate-training-courses-in-india/#tab-2e8a1b482ba5be537cb` · Personal Development `/corporate-training-courses-in-india/#tab-f932085f08a537d2624` · Teamwork `/corporate-training-courses-in-india/#tab-2a50de5ad2da7f3d9cf` (user, 2026-11-25; the other category pages are blank) |
-| Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 5/6 (`products/corporate-training/rules/course-checklist.md` → Images) |
+| Image library | `2026/11/course-india-<slot>.webp` (2026-11-25, served files = `images/`): IMG-01 hero **82441** · 02 apply 82440 · 03 scenarios 82438 · 04 choose 82439 · 05 audience 82436 · 06 assess 82437 · 07 local 82435 · 08 formats 82434 · 09 resources 82433 · 10 evidence 82431 · 11 cta 82432 (12, 13 not used) · backdrops BG-01 82444, BG-02 82443, BG-03 82442 (empty alt) |
 
 ## First-page decisions (ask once, in one message, on the domain's first course page)
 | # | Decision | Options (default first) | Notes |
