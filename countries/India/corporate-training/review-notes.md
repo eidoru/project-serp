@@ -45,12 +45,17 @@ images, FAQs closed, form 82396 with its CAPTCHA, photos not shown or downloaded
 - §17 has a second band to the form (section map Q3).
 
 **Needs the user**
-1. **Review logos:** the Global PSA and Mitsubishi files named in the section map are 404 on this site (and on knowlesti.sg). The two cards show a
-   neutral icon for now (`data-placeholder`, so the final check fails until it is solved). Copies exist on southafrica.knowlesti.com, but that
-   "Mitsubishi" file is the *Mitsubishi Electric* logo. Options: upload logos to the India Media Library, or swap the two reviews for ones whose logo works.
+1. **Review logos:** solved in round 2.
 2. Map border against the Survey of India: still open.
 3. Photos are stand-ins (most are 300×200 px, so blurry).
 
 **Not set yet, on purpose:** template 100% Width, title bar Hide, footer widgets/copyright No, Show First Featured Image No, Yoast. A preview
 save writes page options to the live page (`wordpress-rules.md`), so they are set at Stage 6 in the tab the user clicks Update in. The page CSS gives
 the same look in the preview. The corrected title is in the preview only.
+
+## Round 2 · 2026-11-25 · "Swap the two reviews" (user; sha a02c28b30db29600), preview only
+- Global PSA and Mitsubishi (logos 404) → **Nanyang Polytechnic** (Strategic Thinking, July 08, 2021) and **FrieslandCampina** (Critical Thinking,
+  January 05, 2021), word for word from the India reviews page; School of the Arts stays. One-off. Logo box 66 px high (was 50).
+- The Nanyang quote is published cut off ("…courses which h…"); ours ends "courses…". FrieslandCampina is on the Customized page too (another sentence of
+  the same review). Only six logos work on the site: the other choices were the Customized page's three and Singapore Police Force ("helpful to an extent").
+- Checked on the preview: 3 logos load, cites on one line at 768 and 1440, nothing too wide at 375 / 768 / 1440. `check-page.py`: 0 placeholders.

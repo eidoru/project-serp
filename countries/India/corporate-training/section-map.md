@@ -36,7 +36,7 @@ T = mock-up file and section · Words = where the text lives.
 | 19 | Resources | T5 §15 | fixed | 7 → 5 fixed; “NO PowerPoint” dropped (the old page lists PPT slides) | Keep cards | IMG-09 |
 | 20 | Pricing | T6 §16 | fixed + country | $679.97 · 259.97 · 419.97 · 569.97 → **SGD 889.97 · 389.97 · 589.97 · 789.97**; “1–2 hours” → 1 hour; buttons per card dropped, one in the discount band | Keep 4 tinted cards + pink discount band | — |
 | 21 | Evidence | **Add** (T6 §18 cards) | fixed + country | 4 fixed proof points | Add | IMG-10 |
-| 22 | Reviews | T6 §17 | country | 4 invented reviews with names and stars → **3 real ones** (Global PSA Singapore, Mitsubishi Elevator, School of the Arts), different from the Customized page's three | Keep white cards with coloured quote marks; no stars | — |
+| 22 | Reviews | T6 §17 | country | 4 invented reviews with names and stars → **3 real ones** (Nanyang Polytechnic, FrieslandCampina, School of the Arts; user, 2026-11-25: swapped from Global PSA and Mitsubishi, whose logos are 404). FrieslandCampina is on the Customized page too, with another sentence of the same review | Keep white cards with coloured quote marks; no stars | — |
 | 23 | FAQ | T7 §19 | course + fixed | 20 → **10** (3 + 7 fixed), all closed, numbered 1–10 (mock-up repeats 4 and 5) | Keep two columns, coloured numbers | — |
 | 24 | Top 6 courses | T7 §20 | fixed + country | 6 courses → the 6 categories in `DOMAIN.md` + “Browse all courses” | Keep icon cards, no photos | — |
 | 25 | Locations | T7 §21 | country | mock-up's 12 pins → 22 pins; 5 region cards | Keep map left; real borders, true positions | — |
@@ -72,7 +72,7 @@ Domain library IMG-01…IMG-11, hidden ≤767px; IMG-12/13 not used. Stand-ins u
 8. **Scenario cities** (Bengaluru, Chennai, Hyderabad, Mumbai) are illustrations, not case studies. → *Default: use them.*
 9. **Evidence heading:** "Trusted by organisations across India" has no published India client behind it (the reviews are Singapore's). →
    *Default: "Experience your organisation can build on".*
-10. **Reviews:** Global PSA Singapore · Mitsubishi Elevator · School of the Arts, word for word. The first names the trainer (Karan), as published. → *Default: use them.*
+10. **Reviews:** Global PSA Singapore · Mitsubishi Elevator · School of the Arts, word for word. → *Default: use them.* **Changed 2026-11-25 (user: "Swap the two reviews"):** Nanyang Polytechnic · FrieslandCampina · School of the Arts. The Nanyang quote is published cut off ("…courses which h…"), so ours ends at "courses…".
 
 ## Course facts (read by `build-page.py`)
 Keep it valid JSON; change it here, then rebuild.
@@ -437,18 +437,18 @@ Keep it valid JSON; change it here, then rebuild.
   "reviews": {
     "items": [
       {
-        "quote": "It’s a great session with Karan, really appreciate the well-planned training materials and his facilitating skills",
-        "course": "Resilience in Business Course",
-        "company": "Global PSA Singapore",
-        "date": "December 11, 2020",
-        "logo": "2023/05/Global-PSA-Singapore.png"
+        "quote": "Yes. This has been one of the better strategic thinking courses…",
+        "course": "Strategic Thinking Course",
+        "company": "Nanyang Polytechnic",
+        "date": "July 08, 2021",
+        "logo": "2023/05/Nanyang-Polytechnic-150x150-1.png"
       },
       {
-        "quote": "Trainer is very informative and makes the class interesting",
-        "course": "Business Etiquette Course",
-        "company": "Mitsubishi Elevator",
-        "date": "August 4, 2021",
-        "logo": "2023/05/Mitsubishi-elevator.png"
+        "quote": "I was totally engaged in his training and was able to pick up the theoretical information from his excellent communication skill.",
+        "course": "Critical Thinking Course",
+        "company": "FrieslandCampina Development Centre AMEA Pte Ltd",
+        "date": "January 05, 2021",
+        "logo": "2023/05/Friesland.png"
       },
       {
         "quote": "Well presented and organized",

@@ -73,10 +73,6 @@ EVIDENCE = {"heading": "Experience your organisation can build on",      # secti
             "intro": "What stands behind the course when you bring it to your people in India."}
 PREREQ_NOTE = ("How the course adapts to your team", "Facilitators adapt the discussions, examples and activities to your participants' experience, so everyone gets relevant ideas, practical tools and next steps for work.")
 LEARN_BAND = ("Learning shaped around your team", "Tell us about your people and we'll adapt the examples and activities to them.")
-# the review logo files that exist on this site (checked 2026-11-25: Global-PSA-Singapore.png and Mitsubishi-elevator.png are 404);
-# a company without one shows a neutral icon marked data-placeholder until the user uploads its logo
-LOGOS = {"School of the Arts Singapore": "2023/05/sota-200x104-1.png"}
-
 # photos: slot → (path under uploads, Media ID, width, height, alt). alt "" = a stand-in until Stage 6 (section map → Images)
 A_ = ("2024/06/Leadership-Training-Courses-in-India.png", 81946, 2000, 1167, "")
 B_ = ("2025/04/Live-Talk-4-300x200-1.jpeg", 82305, 300, 200, "")
@@ -395,8 +391,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-review{display:grid;align-items:start;grid-template-rows:auto 1fr auto auto;gap:0;margin:0;padding:24px}
 .ctc-page .ctc-review>span{width:34px;height:34px;color:var(--c)}
 .ctc-page .ctc-review blockquote{font-size:18px!important;line-height:1.45;color:var(--n);padding:12px 0 18px!important;font-style:normal}
-.ctc-page .ctc-review__l{display:flex;align-items:center;height:64px;padding-top:14px;border-top:1px solid var(--line)}
-.ctc-page .ctc-review__l img{width:auto;max-width:130px;height:50px;object-fit:contain;border-radius:0}
+.ctc-page .ctc-review__l{display:flex;align-items:center;height:80px;padding-top:14px;border-top:1px solid var(--line)}
+.ctc-page .ctc-review__l img{width:auto;max-width:140px;height:66px;object-fit:contain;border-radius:0}
 .ctc-page .ctc-nolog{width:46px;height:46px;border-radius:10px;background:var(--t);color:var(--k);padding:10px}
 .ctc-page .ctc-review cite{display:block;font-style:normal;font-size:14px;line-height:1.4;color:var(--mut);margin-top:10px}
 .ctc-page .ctc-review cite b{display:block;font:700 15px/1.3 var(--bf);color:var(--n)}
@@ -783,7 +779,7 @@ sec("evidence", "ctc-mist", f'''{head("Our track record", EVIDENCE["heading"], E
 
 # ---------------------------------------------------------------- 22 reviews (real, word for word)
 def review(r, k):
-    f = LOGOS.get(r["company"])
+    f = r.get("logo")      # a review without a logo file shows a neutral icon, marked data-placeholder
     logo = f'<img src="{UP}{f}" alt="{E(r["company"])} logo" loading="lazy" decoding="async">' if f else f'<span class="ctc-nolog" data-placeholder="logo: {E(r["company"])}">{I("building")}</span>'
     return (f'<figure class="ctc-card ctc-plain ctc-hover ctc-review c-{k}"><span>{I("quote")}</span><blockquote>“{E(r["quote"])}”</blockquote>'
             f'<div class="ctc-review__l">{logo}</div><figcaption><cite><b>{E(r["company"])}</b>{E(r["course"])} · {E(r["date"])}</cite></figcaption></figure>')
