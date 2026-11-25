@@ -95,3 +95,24 @@ the same look in the preview. The corrected title is in the preview only.
 - U22 (no drawn landmarks or skylines, not even as stand-ins; written after Tweaks 2): the 3 drawn backdrops (`data-standin="drawn"`) are still in the page. Replace them
   with BG-01…03 at Stage 6; if those are late, make the slots `data-standin="empty"`.
 - Open: the map border (Survey of India), the form test, page settings + Yoast (Stage 6), the Customized links (§15, §17, footer) once that page's link is wanted: it has been live since 2026-11-25 15:20.
+
+## Stage 5 · 2026-11-25 · photo prompts IMG-01…11 written (`image-prompts.md`, BG blocks unchanged)
+- Checked first (REST, read-only): live = f6a391df8ea75159, autosave 82402 = 55fd26643c9cfecb, as at the sign-off. No `course-india-` photo in the Media Library yet.
+- Measured on the preview at 768 / 820 / 920 / 1024 / 1200 / 1280 / 1440 / 1920 / 2560 px (slots change shape with the column, not only the screen: 1200 px gives the tablet
+  layout, 1280 the narrowest split). Ratios chosen so that the crop stays even across the range; safe areas count on the builder's `object-position`.
+
+| Slot | Shape (w:h, narrowest–widest) | Prompt | Mock-up photo it follows |
+|---|---|---|---|
+| IMG-01 hero | 0.83–2.06 | 1800×1440 | T1 §01: facilitator in black blazer, dome in the window |
+| IMG-02 apply | 0.87–1.78 | 1600×1280 | T7 §20 *Critical thinking* (man, coloured notes) + colleagues: T4 §10's own photo is Parliament, the checklist wants a team leader guiding a discussion |
+| IMG-03 scenarios | 0.56–1.78, tag + wedge on it | 1600×1600 | T3 §09: woman in beige blazer, two colleagues |
+| IMG-04 choose | 1.23–3.61, 30% opacity | 1600×800 | T7 §19: India Gate, trees |
+| IMG-05 audience | 0.82–2.5, tag + wedge on it | 1600×1200 | T4 §11: standing team leader, four around a table |
+| IMG-06 assess | 0.64–1.78 | 1600×1600 | none; T7 §20 *Communication* (woman in black blazer) as a small review meeting |
+| IMG-07 local | 0.59–1.78 | 1600×1600 | T6 §16: four colleagues, India Gate |
+| IMG-08 formats | 0.66–1.78 | 1600×1600 | T7 §20 *Leadership* (man in navy suit, tablet, seated group) |
+| IMG-09 resources | 0.70–1.78 | 1600×1280 | T2 §04: woman thinking, pen, laptop |
+| IMG-10 evidence | 0.64–1.78 | 1600×1280 | none; T5 §13 domed sandstone building as a New Delhi city view |
+| IMG-11 CTA | 0.98–2.86, left 24% fades | 1800×1200 | T8 §23: four colleagues, laptop |
+
+- Left out of the mock-up photos, as the rules say: words, boards, lanyards and badges. The amber wall panel stays, plain.
