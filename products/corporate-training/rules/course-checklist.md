@@ -13,6 +13,8 @@ Two of its lines are overridden by the user (2026-11-20, see `deviations.md`): t
 - **Every section:** small label + heading + 1–2 sentence intro, unless noted. No section numbers (D1). One H1 only.
 - **Optional** (keep if the country's template has them, else remove): handwritten taglines · bottom bars and banners ·
   decorative illustrations (skylines, dunes, patterns) · the items marked *(optional)*.
+- **Handwritten lines** (user, 2026-11-25, every course page), where the page has them (`ctc-hand`): **always 2 or 3 sections without one between
+  two that have one**, all the way down the page, never in neighbouring sections. The builder stops if this breaks.
 - **Images are described, not fixed.** Every photo is set in [Country] (local people, offices, landmarks), has alt text,
   and is WebP. All of them are *country* images: one library per domain (Images, below).
 

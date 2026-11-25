@@ -64,6 +64,10 @@ sec("enquire", "Get in touch", "Enquire about this course", "We reply within 1 w
     f'\n[forminator_form id="{FORM_ID}"]\n')
 sec("footer", "Knowles Training Institute", "Footer", "The global KTI footer (shared/rules/footer.md).", level="h3")
 
+# user, 2026-11-25, every course page: 2 or 3 sections without a handwritten line between two that have one
+_at = [i for i, x in enumerate(H) if f"{X}-hand" in x]
+assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {[i + 1 for i in _at]}"
+
 CSS = ks.base_css(X, D["VARS"], D["ROT"]) + CSS
 n = ks.write_page(OUT, X, CSS, H, ks.base_js(X))
 print(f"{OUT}: {n} bytes")

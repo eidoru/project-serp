@@ -76,7 +76,7 @@ the same look in the preview. The corrected title is in the preview only.
 | # | Item | Done | Kind |
 |---|---|---|---|
 | 1 | Vector backdrops → images as per the mock-ups, with ChatGPT prompts | 3 image slots: BG-01 CTA floral (T8 §23), BG-02 get in touch heading, BG-03 its teal panel (T8 §24). Prompts in `image-prompts.md`. Until the images are uploaded the old drawings hold the slots (`data-standin="drawn"`, 14 stand-ins in all) | this site's look; "image slot from the first build" → `layout-rules.md` |
-| 2 | 2–3 sections between two handwritten lines | 9 lines, §2 5 8 11 15 18 21 24 27 (gaps of 2, once 3). Taken out of §4; added to §15 "Your context. Our expertise." (T5 §14), §21 "Skilled people, stronger India" (T6 §18), §24 "More skills, stronger organisations" (T7 §20). The builder stops if the spacing breaks | `DESIGN.md`; asked the user whether it is for every course page |
+| 2 | 2–3 sections between two handwritten lines | 9 lines, §2 5 8 11 15 18 21 24 27 (gaps of 2, once 3). Taken out of §4; added to §15 "Your context. Our expertise." (T5 §14), §21 "Skilled people, stronger India" (T6 §18), §24 "More skills, stronger organisations" (T7 §20). The builder stops if the spacing breaks | **every course page** (user, 2026-11-25): checklist, `starter-build.py` |
 | 3 | Hero: offshoot rectangle and "Skills for a stronger tomorrow" out | the teal block with the words and the raspberry wedge under it, both gone. §9 and §11 photos keep theirs; §5 keeps the same words as its handwritten line | this site's look |
 | 4 | Glance: no vector backdrop behind "A more capable India at work" | removed; §2 has no backdrop and no image slot | this site's look |
 
