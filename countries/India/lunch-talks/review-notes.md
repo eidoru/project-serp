@@ -104,3 +104,17 @@ Slots at 1440 (1920): BG-01 701×120 (1008×150) · BG-02 394×353 (567×283) ·
 Backdrops as in Tweaks 3, all inside their prompts' safe areas up to 1920. **Stage 6:** the stand-ins' `object-position` values (42% 30%, 50% 30%, 50% 60%,
 30% 20%) were set for the stand-ins: set them again for the final photos. At 2560 the strips BG-01 (ratio 9.5) and BG-07 (11.8) would cut the
 tops of the towers: cap their width or use a taller strip there.
+
+## Stage 6: final images (2026-11-25) · preview only, sha `87fddc2b3b71324f`
+| What | Done |
+|---|---|
+| Photos | 82430 hero · 82429 workplace · 82426 delivery · 82427 CTA, each with its alt text; crops set per slot (hero: 78% across in a column ≤1060px so the cup at the left edge is out, 22% down in a column ≥1800px so no head is cut) |
+| Backdrops | 82428 · 82425 · 82422 · 82423 · 82424 · 82421 · 82419 · 82420 (BG-01…08). The three strips' paintings fill only part of their 5:1 files (hero and CTA the left half, framework the middle 60%): scaled by height (hero, CTA) or 1.67× wide (framework), so no tower is cut, up to 2560 |
+| U24 (user rule, 2026-11-25, after the sign-off) | scenes 34% (22% in a column ≤1060px), strips 28% fading upwards; **62–66px extra under framework and CTA removed**, headings no longer narrowed for a scene. Hiding every `.lt-bd` changes no section height at any of the 7 widths |
+| U23 | hero label "Lunch Talk" (was "Lunch Talk · Networking Confidence") |
+| Customized page | live since 15:20: §8 button (new tab) and the footer's "Customized Training" link go there (decision 10, section-map question 5) |
+| Hero tagline | 19px in a column ≤1060px: it touched the photo's edge line at 1280 |
+
+Checked on the preview: no sideways scroll, no uneven rows, 0 broken images, no text under 12px, FAQ closed, hero gap 24px (768: the photo sits between, as before), both contact
+cards 716px. `tooWide: img` is the framework strip inside its `overflow:hidden` figure. Page at 1440: 9949px. Photos hidden at 375 and 320.
+**Open:** the user's review; SEO values (proposed, not set); Media Library alt text for 82426 · 82427 · 82429 · 82430 (ask first).

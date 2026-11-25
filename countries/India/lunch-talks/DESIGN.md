@@ -8,7 +8,7 @@
 - Fonts (user, 2026-11-25): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
 
 ## Look
-Current build: `build-page.py`, preview after Tweaks 3, 2026-11-25 (not signed off yet; live = Tweaks 2).
+Current build: `build-page.py`, Stage 6 preview with the final images, 2026-11-25 (layout signed off; live = Tweaks 2).
 | Element | India choice |
 |---|---|
 | Mood | warm cream pages, white and pastel cards, soft watercolour India; friendly and editorial |
@@ -23,7 +23,7 @@ Current build: `build-page.py`, preview after Tweaks 3, 2026-11-25 (not signed o
 | Photo shape | flowing **curve-cut edge** (hero, CTA) · §6 workplace is a plain rounded rectangle, 16px corners like the cards (user, 2026-11-25) |
 | Buttons | solid rust with "→", white with a navy outline, 12 px radius |
 | Skyline | images only: BG-01 hero, BG-03 framework, BG-07 CTA |
-| Backdrop images | **No drawn (SVG) scenery at all** (user, 2026-11-25): every backdrop is a ChatGPT watercolour on white, `mix-blend-mode:multiply` into the cream (tested locally with mock-up crops). Eight slots: **scenes** beside the heading, right edge, base tucked 20px behind the cards, left and bottom faded: BG-02 About (Gateway of India) · BG-04 Formats (India Gate) · BG-05 Customise (Taj) · BG-06 Related (palace) · BG-08 Get in touch (Gateway). **Strips** along the base: BG-01 hero (behind the buttons, left 64%) · BG-03 framework (full width, behind the cards) · BG-07 CTA (left 64%). Until the images come each slot is a faint colour wash (`.lt-bd--empty`). Neighbouring sections (hero/About/framework/Formats, Related/CTA) go against U19 on purpose: the user asked to replace every one. Scenes hidden in a column ≤920px, all on phones. Prompts: `image-prompts.md` |
+| Backdrop images | **No drawn (SVG) scenery at all** (user, 2026-11-25): every backdrop is a ChatGPT watercolour on white, `mix-blend-mode:multiply` into the cream (tested locally with mock-up crops). Eight slots: **scenes** beside the heading, right edge, base tucked 20px behind the cards, left and bottom faded, the whole picture always shown by height, 34% (22% in a column ≤1060px): BG-02 About (Gateway of India) · BG-04 Formats (India Gate) · BG-05 Customise (Taj) · BG-06 Related (palace) · BG-08 Get in touch (Gateway). **Strips** along the base, 28%, fading upwards, no extra height (U24): BG-01 hero (behind the buttons, left 64%) · BG-03 framework (full width, behind the cards) · BG-07 CTA (left 64%). Headings run at full width beside them. Neighbouring sections (hero/About/framework/Formats, Related/CTA) go against U19 on purpose: the user asked to replace every one. Scenes hidden in a column ≤920px, all on phones. Prompts: `image-prompts.md` |
 | Section spacing | 48px top and bottom, 36px on phones (user, 2026-11-25) |
 | Photos on phones | all hidden ≤767px (user, 2026-11-25) |
 | Dropped | logo/menu bar (U1), section numbers (D1; the line + dot stay), lotus and palms, template footer |
@@ -31,7 +31,7 @@ Current build: `build-page.py`, preview after Tweaks 3, 2026-11-25 (not signed o
 ## Sections
 | Section | Layout from the mock-up |
 |---|---|
-| Hero | text left (**plain label "Lunch Talk · Networking Confidence"** like the section labels, not a pill; H1, 1 sentence, 2 buttons, **24px** to the fact strip at every width; no benefit phrases: user, 2026-11-25), curve-cut photo right; white 5-fact strip overlapping the bottom |
+| Hero | text left (**plain label "Lunch Talk"** (U23) like the section labels, not a pill; H1, 1 sentence, 2 buttons, **24px** to the fact strip at every width; no benefit phrases: user, 2026-11-25), curve-cut photo right; white 5-fact strip overlapping the bottom |
 | About | heading left; white "also known as" card with 5 pills; 3 cards |
 | Framework | 10 white cards 5×2, number discs overhang the top, no connector lines or dots (user, 2026-11-25) |
 | Formats | 5 flow cards with overhanging circles on a wavy line; white strip of 5 tinted duration tiles |

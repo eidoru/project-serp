@@ -159,13 +159,13 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | **Live: Tweaks 2** (the user's Update 2026-11-25 15:19, sha be80352a66a5d4f0, with stand-in photos; template still default, no featured image, no Yoast meta) · **preview only: Tweaks 3** (sha e709dec2fa0c05f2, 2026-11-25) · **layout signed off** 2026-11-25 (user) · 12 image prompts written (`lunch-talks/image-prompts.md`), waiting for the user's images; then Stage 6 |
+| Status | **Live: Tweaks 2** (the user's Update 2026-11-25 15:19, sha be80352a66a5d4f0, with stand-in photos; template still default, no featured image, no Yoast meta) · **preview only: Tweaks 3** (sha e709dec2fa0c05f2, 2026-11-25) · **layout signed off** 2026-11-25 (user) · **preview only: Stage 6, final images** (sha 87fddc2b3b71324f, 2026-11-25), waiting for the user's review and the SEO values; then Update |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |
 | Staging edit URL | https://india.knowlesti.com/wp-admin/post.php?post=79787&action=edit |
 | Lunch Talk form ID | **82394** "Lunch Talks Enquiry in India" (imported 2026-11-25 from Qatar 90291, user OK; localised: `in`, subject *New Lunch Talks Enquiry in India*, From *Knowles Training Institute India · clyde@ssgc.group*, to contact@knowlesti.sg, email in rust/amber/navy; "Change all recipients…" unticked; re-export identical to the checked file, no Qatar left). Reuse it on every talk of this domain |
-| Final images | |
+| Final images | hero **82430** · workplace **82429** · delivery **82426** · CTA **82427** · backdrops BG-01…08 **82428, 82425, 82422, 82423, 82424, 82421, 82419, 82420** (`2026/11/fear-of-networking-lunch-talk-india-….webp`, 2026-11-25, served files = `images/`; the 3000px strips also have a 2560px `-scaled` copy, not used) |
 | Brand accent colour | rust orange, about `#CA511D` (buttons and labels; averaged from the mock-up, refine at Stage 1) on cream `#FBF8F0`, navy-black headings `#040C26` |
 
 ## First-page decisions (ask once, in one message, before the section map is approved)
