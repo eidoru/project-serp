@@ -14,6 +14,8 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
 - Decorative backgrounds (skyline line-art, geometric lattice, diagonal corners, scenery) are
   **optional** (SOP). Simplify them to CSS/SVG shapes or drop them. They are never image-prompt targets,
   **unless the user asks for backdrop images** (India Lunch Talk, user, 2026-11-25): then each is an image slot, prompted at Stage 5.
+  Asked again on the India course page the same day ("replace all vectorized backdrops … into images as per the template"): where a mock-up's
+  landmark or plant backdrop is kept, **make it an image slot from the first build, never a finished vector drawing**. U19 still holds.
 
 ## Structure
 - **Skip the logo/menu top bar** in templates. Only build the sections (user, 2026-11-18).

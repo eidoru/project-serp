@@ -71,3 +71,17 @@ the same look in the preview. The corrected title is in the preview only.
 - FrieslandCampina's full name still takes two lines (as before); the other two take one.
 - **The user clicked Update at 14:59** (before this round): live = round 2 (a02c28b30db29600). `kti.check` signed out: 28 sections, form 82396 with
   CAPTCHA, no dead links. Live now shows **11 stand-ins**, 2 H1 (theme title bar), no Yoast description: all Stage 6.
+
+## Round 4 · 2026-11-25 · Tweaks 2 (user, 4 items; sha 55fd26643c9cfecb), preview only
+| # | Item | Done | Kind |
+|---|---|---|---|
+| 1 | Vector backdrops → images as per the mock-ups, with ChatGPT prompts | 3 image slots: BG-01 CTA floral (T8 §23), BG-02 get in touch heading, BG-03 its teal panel (T8 §24). Prompts in `image-prompts.md`. Until the images are uploaded the old drawings hold the slots (`data-standin="drawn"`, 14 stand-ins in all) | this site's look; "image slot from the first build" → `layout-rules.md` |
+| 2 | 2–3 sections between two handwritten lines | 9 lines, §2 5 8 11 15 18 21 24 27 (gaps of 2, once 3). Taken out of §4; added to §15 "Your context. Our expertise." (T5 §14), §21 "Skilled people, stronger India" (T6 §18), §24 "More skills, stronger organisations" (T7 §20). The builder stops if the spacing breaks | `DESIGN.md`; asked the user whether it is for every course page |
+| 3 | Hero: offshoot rectangle and "Skills for a stronger tomorrow" out | the teal block with the words and the raspberry wedge under it, both gone. §9 and §11 photos keep theirs; §5 keeps the same words as its handwritten line | this site's look |
+| 4 | Glance: no vector backdrop behind "A more capable India at work" | removed; §2 has no backdrop and no image slot | this site's look |
+
+- Checked on the preview at 375 / 768 / 1024 / 1440 / 1920: 28 sections, no sideways scroll, nothing broken, form there, FAQs closed; handwritten lines at least
+  37 px from the heading text, hidden below a 900 px column; CTA and get-in-touch content not moved. CTA, §2 and panel looked at on screenshots at 1440.
+- BG-02 and BG-03 only show beside the form layout (column ≥900 px); BG-01 from 768 px. The final-image look (blend, opacity) is not tried yet: check it at Stage 6.
+- **The user clicked Update at 15:19**: live = round 3 (f6a391df8ea75159).
+- The server hung for about four minutes during the save (524 on the first preview page; the second try worked). The autosave holds the new version, live unchanged.
