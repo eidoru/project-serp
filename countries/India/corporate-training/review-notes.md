@@ -1,3 +1,5 @@
+Signed off: 2026-11-25 (user, "Layout signed off.", after round 4 / Tweaks 2; preview `55fd26643c9cfecb`). Layout only.
+
 # Review notes — India · Corporate Training Course page (81923)
 
 ## Round 1 · 2026-11-25 · first build (sha 1188625f64f58929), preview only, waiting for the user's review
@@ -85,3 +87,11 @@ the same look in the preview. The corrected title is in the preview only.
 - BG-02 and BG-03 only show beside the form layout (column ≥900 px); BG-01 from 768 px. The final-image look (blend, opacity) is not tried yet: check it at Stage 6.
 - **The user clicked Update at 15:19**: live = round 3 (f6a391df8ea75159).
 - The server hung for about four minutes during the save (524 on the first preview page; the second try worked). The autosave holds the new version, live unchanged.
+
+## Sign-off · 2026-11-25 · what carries into Stages 5 and 6
+- Checked just before recording it (REST, read-only): live = f6a391df8ea75159 (Tweaks 1, modified 15:19:45), autosave 82402 = 55fd26643c9cfecb. **The signed-off
+  version is the preview, not the live page.**
+- `image-prompts.md` holds only BG-01…03; the prompts for **IMG-01…IMG-11 are not written yet** (Stage 5).
+- U22 (no drawn landmarks or skylines, not even as stand-ins; written after Tweaks 2): the 3 drawn backdrops (`data-standin="drawn"`) are still in the page. Replace them
+  with BG-01…03 at Stage 6; if those are late, make the slots `data-standin="empty"`.
+- Open: the map border (Survey of India), the form test, page settings + Yoast (Stage 6), the Customized links (§15, §17, footer) once that page's link is wanted: it has been live since 2026-11-25 15:20.

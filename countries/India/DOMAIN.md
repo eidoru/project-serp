@@ -74,7 +74,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | **Live: Tweaks 1** (the user's Update 2026-11-25 15:19, sha f6a391df8ea75159, stand-in photos; template still default) · **preview only: Tweaks 2** (sha 55fd26643c9cfecb, 2026-11-25), waiting for the user's review (Stage 4) |
+| Status | **Live: Tweaks 1** (the user's Update 2026-11-25 15:19, sha f6a391df8ea75159, stand-in photos; template still default) · **preview only: Tweaks 2** (sha 55fd26643c9cfecb, 2026-11-25), **layout signed off** 2026-11-25 (user); next: Stage 5 photos |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in India (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in India) |
 | Course staging page URL | https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ (user, 2026-11-25; **not** the usual slug, which is 404 here; the slug is never changed) |
 | Course staging post ID | **81923** (user, 2026-11-25; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave; REST 2026-11-25) |
