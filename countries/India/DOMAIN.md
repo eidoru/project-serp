@@ -74,10 +74,10 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Field | Value |
 |---|---|
 | Status | (not started / preview only / live, checked <date>) |
-| Course staging page title | 21st Century Skills in the Workplace Training Course in India |
-| Course staging page URL | (candidate 2026-11-25, the user confirms: https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ ; the usual slug is 404) |
-| Course staging post ID | (candidate 2026-11-25: **81923**, the only REST hit with this title; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave and no draft of this page; the user confirms) |
-| Course staging edit URL | (after the ID is confirmed: https://india.knowlesti.com/wp-admin/post.php?post=81923&action=edit) |
+| Course staging page title | 21'st Century Skills In The Workplace Training Course in India (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in India) |
+| Course staging page URL | https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ (user, 2026-11-25; **not** the usual slug, which is 404 here; the slug is never changed) |
+| Course staging post ID | **81923** (user, 2026-11-25; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave; REST 2026-11-25) |
+| Course staging edit URL | https://india.knowlesti.com/wp-admin/post.php?post=81923&action=edit |
 | Course form ID | (a course copy of the domain's Customized form, `products/corporate-training/rules/form-notes.md`) |
 | Currency | **SGD** (as page 81923 shows; user, 2026-11-25) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 81923; user, 2026-11-25). Not used: USD 679.97 · 259.97 · 419.97 · 569.97, shown on five other India course pages |
