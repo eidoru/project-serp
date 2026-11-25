@@ -73,15 +73,18 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
 - Before the user's first review: the layout check at **320 / 375 / 768 / 1440 / 1920** (set the width, then
   `kti.layout()` in the preview tab; one call per width) (no sideways scroll, nothing
   cut off, even card rows, same spacing in every section, one H1, no duplicate IDs). Compact JSON numbers, screenshots
-  only when the look itself is the question.
+  only when the look itself is the question. In a **hidden browser pane**, photos with `decoding="async"` load but are not painted (they look
+  blank in a screenshot, and `kti.layout()` does not see it): set `img.loading='eager'; img.decoding='sync'` in the preview tab first
+  (user, 2026-11-25, India Customized).
 - Compare each section with its mock-up → `P/review-notes.md` (*matches / differs on purpose / needs fix*), every round.
 - The user sends tweaks as **one numbered list**: one rebuild + one paste per list. Try a design change live in the
   preview tab before saving it. For a taste question, show **2–3 options side by side**.
 - When the user signs off: `Signed off: <date> (user)` at the top of `review-notes.md`.
 
 ## Stage 5 · Photos (image prompts)
-- **Measure every photo slot** on the preview at 820 / 1024 / 1440 / 1920 px (`kti.slots()` at each width); the ratio and
-  safe areas come from that.
+- **Measure every photo slot** on the preview at 820 / 1024 / **1280** / 1440 / 1920 px (`kti.slots()` at each width); the ratio and
+  safe areas come from that. 1280 (user, 2026-11-25, India Customized): beside a side header the page column is only 935 px there, so a common
+  laptop gets the stacked layout.
 - `P/image-prompts.md` (one file, `image-prompt-rules.md`): one block per `IMG-xx` slot, in page order. Each scene
   is the **mock-up's own photo** for that slot, described as it is (`image-prompt-rules.md`, user 2026-11-24); the country
   part of `C/DOMAIN.md` (*Photo style*) sets only the people, dress and places.
@@ -106,6 +109,9 @@ Each stage ends with a **checkpoint**: the agent stops and the user approves. **
   the SEO fields and page options (template, title bar, footer, featured image) in the editor tab the user will click Update
   in, with **no further preview save**, so nothing goes live before the Update. The user clicks Update there, then Stage 7.
   A draft page: Save Draft as usual. **The user clicks Update / Publish.**
+- **Before the publish hand-over** (user, 2026-11-25, India Customized): ask in one message for the yes to the SEO values and to the **map borders**, and say not
+  to publish until the SEO is saved. India was published without either. Before acting on a late answer, re-read the page's
+  status, saved sha and autosave: the user may have published, or another session may have saved a preview, meanwhile.
 - **SEO title wider than 600 px:** ask the user; the H1 is never shortened for it. NZ Lunch Talk (2026-11-24): keep the full
   H1 (634 px); `check-seo.py` then reports that one error on purpose.
 - **Photos uploaded again under the same file names:** add `?v=2` to their URLs in the builder, because browsers keep the old file

@@ -49,16 +49,16 @@ within `shared/rules/design-rules.md`). First applied: Pakistan, 2026-11-19 (pag
 ## Photos (~4, `shared/rules/fidelity.md`)
 Hero · Fit-to-your-team · CTA skyline background · (optional) one more. Topic tiles, map and footer are SVG/CSS.
 - **Prompt ratios (2026-11-19, Pakistan):** these slots fill their layout (`aspect-ratio:auto`), so their shape changes with
-  width. Measure each slot on the preview at 820 / 1024 / 1440 / 1920 px and pick a ratio that crops well across the range
+  width. Measure each slot on the preview at 820 / 1024 / 1280 / 1440 / 1920 px and pick a ratio that crops well across the range
   (Pakistan: hero 0.87–1.33 → 1:1, fit 0.70–1.78 → 1:1, CTA background 1.9–2.9 → 12:5). Give each prompt a safe area
   that avoids the overlaps (hero panel diagonal, facts strip, CTA gradient).
 - **Frame people close (user, 2026-11-19, Pakistan):** the hero and fit photos came back as wide room shots with small people,
   and had to be zoomed in CSS. Prompts for people photos ask for a **medium shot: the group fills about 70% of the frame
   width, faces large and clearly visible**, with little empty floor or ceiling. Don't ask for "generous space around the group".
-- **Readable whiteboards (user, 2026-11-20, Pakistan):** a blurred or smudged whiteboard or flipchart looks censored and
-  makes visitors think the photo is AI-generated. When one shows, the prompt gives its exact words (a short heading +
-  2–3 short bullets, handwritten marker) and asks for them spelled exactly. This overrides the Lunch Talks "no text in
-  images" rule for boards only: still no logos, signage, brand names or readable screens.
+- **No writing on boards** (user, 2026-11-25, India; replaces "Readable whiteboards", 2026-11-20, Pakistan): `image-prompt-rules.md` applies
+  (no text, no exceptions for new countries). Leave whiteboards and flipcharts out of the prompt, or out of frame, even when
+  the mock-up photo has one: a blurred or smudged board looks censored and makes visitors think the photo is AI-generated.
+  Pakistan's hero is the only kept exception.
 
 ## SEO & final checks
 Yoast SEO title = H1 · keyphrase "customized corporate training in [Country]" · meta description 120–140 chars

@@ -139,7 +139,7 @@ Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don
 - Repacking with `7z -tgzip -mx=9 -mfb=258 -mpass=15` and whole-number line art saved about 3 KB of base64.
 - **Two rules disagree on whiteboards:** `customized-checklist.md` → Photos (2026-11-20) asks for readable boards, the shared
   `image-prompt-rules.md` (2026-11-21 and 2026-11-24) allows no text or handwriting and no new exception. The later, shared rule
-  was followed: the two mock-up photos with a board were prompted without it. Settle the checklist line at Stage 8.
+  was followed: the two mock-up photos with a board were prompted without it. **Settled 2026-11-25 (user):** the shared rule wins; checklist line replaced.
 - At 1280 the page column is 935 px, so a common laptop gets the stacked 16:9 hero and fit photos: measure 1280 too.
 - In a hidden pane `decoding="async"` photos are loaded but not painted (the hero looked blank in screenshots; `img.decode()` timed
   out). `img.decoding='sync'` for the screenshot, or show the pane. `kti.layout` does not see it.
