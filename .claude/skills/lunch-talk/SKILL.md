@@ -1,15 +1,22 @@
 ---
 name: lunch-talk
-description: Build, continue or tweak a Knowles Training Institute "Lunch Talk" page for any country's WordPress site, from template images to a finished staging page with ChatGPT image prompts. Covers new-domain setup (Stage 0), intake and section map, building on the staging post, review tweaks, image prompts, final images + SEO, and the live check. Use when the user types /lunch-talk, asks for a new Lunch Talk (e.g. "Lunch Talk for Malaysia"), wants to set up a new country, continue or check on an existing Lunch Talk job, or sends a batch of tweaks or new images for one.
-argument-hint: <Country> [stage 0–8 | tweaks | status]
+description: Build, continue, tweak or audit a Knowles Training Institute "Lunch Talk" page for any country's WordPress site, from template images to the finished, live staging post with ChatGPT image prompts. Covers new-domain setup (Stage 0), intake with the section map and SEO, building and saving straight to the site, review tweaks, and the final photos. Use when the user types /lunch-talk, asks for a new Lunch Talk (e.g. "Lunch Talk for Malaysia"), wants to set up a new country, continue or check on an existing Lunch Talk job, or sends a batch of tweaks or says the images are uploaded.
+argument-hint: <Country> [stage 0–4 | tweaks | status | audit] [— answers, approvals, tweak list]
 ---
 
 # /lunch-talk
 
-Arguments: `$ARGUMENTS` (country, optional stage).
+Arguments: `$ARGUMENTS` — the country, an optional mode, and the user's answers (approvals, decisions, a numbered tweak
+list). Treat every answer in them as given up front: don't ask again later.
 
-Read **`products/lunch-talks/LUNCH-TALK.md`** and follow it, using these arguments. It is the agent-neutral job
-guide that every agent shares, so all instructions live there. Don't copy them into this file.
+1. `python3 -I shared/tools/job.py lunch-talks <Country>` (add `--tweaks` for a tweak session). With `tweaks`, first
+   name and file this session as `CLAUDE.md` → *Sessions in the Claude app* says.
+2. Read every file it lists in **one** batch of parallel reads, then follow `shared/PIPELINE.md` and
+   `products/lunch-talks/LUNCH-TALK.md` (the agent-neutral rules; don't copy them here).
+3. "The browser" is the built-in browser pane; the bridge is `preview_start` "kti-bridge" (`CLAUDE.md`).
 
-Claude-specific: "the browser" is the built-in browser pane (see `CLAUDE.md`). With `tweaks` in the arguments, this is
-a tweak session: before anything else, name and file it as `CLAUDE.md` → *Tweak sessions* says.
+Sample commands (fuller kickoffs in `products/lunch-talks/PROMPT.md`):
+- `/lunch-talk Malaysia — mock-ups are in templates/; use the defaults`
+- `/lunch-talk Malaysia — section map approved; 3: keep the mock-up's order`
+- `/lunch-talk Malaysia tweaks — 1. Hero: buttons side by side. 2. FAQ: answer 4 in two sentences. 3. …`
+- `/lunch-talk Malaysia — layout signed off`  ·  `/lunch-talk Malaysia — images uploaded`

@@ -13,9 +13,11 @@ Agent contract:
   * never prompts, never touches a website, never overwrites a file (it skips what exists)
   * exit 0 = done (check: Stage 0 complete) · 1 = open items · 2 = usage or setup error
   * --json: {ok, exit, next, country, folder, issues:[{part, step, msg}], warnings:[…], info:[…]}
-  * every open item carries its step (N3–N8 in shared/NEW-COUNTRY.md); `next` is the first one to do
+  * every open item carries its step (N3–N7 in shared/NEW-COUNTRY.md); `next` is the first one to do
   * the country is matched case-insensitively to an existing folder, so "pakistan" reuses countries/Pakistan/
 Rewritten 2026-11-21 for the country-first layout (one DOMAIN.md per country, one map, one folder per product).
+2026-11-26: no first-page decisions to answer (each job guide has defaults); check_result() is used by job.py; the map's
+shared `page` block (one drawn map for every product) is reported.
 """
 import argparse, json, os, re, shutil, sys
 from pathlib import Path
@@ -45,7 +47,8 @@ TITLES = {p["title"]: k for k, p in PRODUCTS.items()}
 # Country-part rows that only some products need (checked when one of those products is on the country).
 NEEDED_BY = {"contact details": {"courses"}, "national goal or vision": {"courses"}, "key sectors": {"courses"}}
 # Country-part rows that may stay open (info only).
-OPTIONAL = {"wordpress", "other plugins", "photo style", "new page url (create)", "new page url"}
+OPTIONAL = {"wordpress", "other plugins", "photo style", "new page url (create)", "new page url",
+            "page option field names", "map borders approved", "revisions"}
 
 
 def norm(field):
@@ -227,10 +230,8 @@ def cmd_add(a):
           "warnings": warn, "next": "N3 access, then `check`"}, a.json)
 
 
-def cmd_check(a):
-    folder = resolve(a.country)
-    if not (folder / "DOMAIN.md").exists():
-        fail(f"{folder.relative_to(ROOT)}/DOMAIN.md not found: run `new \"{a.country}\"` first", a.json)
+def check_result(folder):
+    """The check of one country folder as a dict (no printing, no exit): used by cmd_check and shared/tools/job.py."""
     country = folder.name.replace("-", " ")
     parts = split_parts((folder / "DOMAIN.md").read_text(encoding="utf-8"))
     present = [k for k in PRODUCTS if k in parts]
@@ -249,7 +250,7 @@ def cmd_check(a):
             continue
         step = "N3" if n.startswith("access confirmed") else "N7" if n == "map" else "N4"
         issues.append({"part": "country", "step": step, "msg": f"'{f}' ({heading}) is not filled in"})
-    # N7 map
+    # N7 map: the data, and the one drawn map every product uses
     cfg = folder / "map" / "map-config.json"
     maps = [m for m in (folder / "map").glob("*-map.json")] if (folder / "map").exists() else []
     if not cfg.exists():
@@ -258,22 +259,32 @@ def cmd_check(a):
         issues.append({"part": "country", "step": "N7", "msg": "no map/<country>-map.json yet: run shared/tools/make-map-data.py"})
     else:
         try:
-            places = json.loads(maps[0].read_text(encoding="utf-8")).get("places") or {}
+            data = json.loads(maps[0].read_text(encoding="utf-8"))
+            places = data.get("places") or {}
             info.append(f"map: {maps[0].name}, {len(places)} places")
-            if not places:
-                issues.append({"part": "country", "step": "N7", "msg": f"{maps[0].name} has no places"})
+            if not places or not data.get("country"):
+                issues.append({"part": "country", "step": "N7", "msg": f"{maps[0].name} has no places or no outline"})
         except ValueError:
             issues.append({"part": "country", "step": "N7", "msg": f"{maps[0].name} is not valid JSON"})
+    if cfg.exists():
+        try:
+            page = json.loads(cfg.read_text(encoding="utf-8")).get("page")
+        except ValueError:
+            page = None
+            issues.append({"part": "country", "step": "N7", "msg": "map/map-config.json is not valid JSON"})
+        if not page:
+            warn.append("map: no shared `page` block in map-config.json yet (the drawn map every product uses): "
+                        "add it before the next page that shows the map (shared/NEW-COUNTRY.md → N7)")
     for key in present:
         prod, text = PRODUCTS[key], parts[key]
         for heading, f, v in rows(text):
             n = norm(f)
             if not is_open(v) or n in prod["later"]:
                 continue
-            step = "N6" if n in prod["form"] else "N8" if heading.lower().startswith("first-page") else "N5"
+            if heading.lower().startswith("first-page"):
+                continue                                      # old decision tables: defaults now (2026-11-26)
+            step = "N6" if n in prod["form"] else "N5"
             issues.append({"part": key, "step": step, "msg": f"'{f}' is not filled in"})
-        if re.search(r"^\|\s*1[–-]\d+\s*\|\s*\|", text, re.M):
-            issues.append({"part": key, "step": "N8", "msg": "first-page decisions are not answered yet"})
         p = folder / prod["dir"]
         if not p.exists():
             issues.append({"part": key, "step": "N1", "msg": f"folder {p.relative_to(ROOT)}/ is missing: run add-product"})
@@ -281,16 +292,21 @@ def cmd_check(a):
         if not any(p.glob("templates/template-*.png")):
             warn.append(f"{key}: no mock-ups in {(p / 'templates').relative_to(ROOT)}/ (needed for Stage 1)")
         status = next((v for _, f, v in rows(text) if norm(f) == "status"), "")
-        if (p / "page-copy.html").exists() and not (p / "build-page.py").exists():
-            warn.append(f"{key}: page-copy.html is on disk but build-page.py is not")
-        if re.search(r"\b(live|preview)\b", status, re.I) and not (p / "page-copy.html").exists():
-            warn.append(f"{key}: DOMAIN.md says '{status[:40]}…' but page-copy.html is not on disk")
-    order = ["N1", "N3", "N4", "N5", "N6", "N7", "N8"]
+        if re.search(r"\b(live|built|draft|signed off|done)\b", status, re.I) and not (p / "audit-log.md").exists():
+            warn.append(f"{key}: DOMAIN.md says '{status[:40]}…' but there is no audit-log.md")
+    order = ["N1", "N3", "N4", "N5", "N6", "N7"]
     issues.sort(key=lambda i: order.index(i["step"]) if i["step"] in order else 99)
     code = 1 if issues else 0
     nxt = f"{issues[0]['step']}: {issues[0]['msg']}" if issues else "Stage 0 is complete"
-    emit({"ok": True, "exit": code, "country": country, "folder": str(folder.relative_to(ROOT)), "next": nxt,
-          "issues": issues, "warnings": warn, "info": info}, a.json)
+    return {"ok": True, "exit": code, "country": country, "folder": str(folder.relative_to(ROOT)), "next": nxt,
+            "issues": issues, "warnings": warn, "info": info}
+
+
+def cmd_check(a):
+    folder = resolve(a.country)
+    if not (folder / "DOMAIN.md").exists():
+        fail(f"{folder.relative_to(ROOT)}/DOMAIN.md not found: run `new \"{a.country}\"` first", a.json)
+    emit(check_result(folder), a.json)
 
 
 def main():

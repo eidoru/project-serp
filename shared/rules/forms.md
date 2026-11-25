@@ -1,0 +1,72 @@
+# Enquiry forms (Forminator) — every product
+
+Merged 2026-11-26 from `forminator-form.md` and the three products' `form-notes.md`. **Forminator only, never WPForms**
+(company default: free, no paid fields).
+
+## Our forms win (user, 2026-11-26)
+Every page uses the forms we already use: **one form per product per domain, imported from our reference export**. A
+mock-up's form fields, labels or layout never change it; where they differ, our form wins, unless the user asks for a
+change. The mock-up only gives the look of the card around the form (colours, panel), always within this file.
+
+| Product | Reference export (newest first) | Fields, in order | Button | Email subject |
+|---|---|---|---|---|
+| Lunch Talks | Qatar **90291** (or India 82394, Seychelles 12274) | Name · Email · Phone · Team Size (1-9 · 10-25 · 26-50 · Others) · *Team size (please specify)*, shown only for "Others" · Message · Consent · reCAPTCHA | Send Enquiry | `New Lunch Talks Enquiry in <Country>` |
+| Customized | Pakistan **84407** (Nigeria 8531 originally) | Name · Phone · Email · Company · Number of participants · Training needs (1000 chars) · Consent · reCAPTCHA | Send My Enquiry | `Customized Corporate Training Enquiry (<Country>)` |
+| Courses | a **course copy** of the domain's Customized form (or the newest course form, e.g. New Zealand 87047) | as Customized | Send My Enquiry | `Corporate Training Course Enquiry (<Country>): {embed_title}` (the page title; the email's *Page* row shows it anyway) |
+
+Placeholders (Lunch Talks): "Your full name" · "name@company.com" · "Select team size" · "e.g. 80 participants" · "Tell
+us about your goals, topics of interest, or any specific requests...". Customized: "Your full name" · the domain's
+phone example · "name@company.com" · "Your company name" · "e.g. 10" · "Tell us about the challenge, the skills you want
+to develop, or the outcomes you are looking for." Courses: Training needs "Tell us about the course you're interested in,
+your team and the outcomes you want." Consent (all): "I agree that Knowles Training Institute may contact me about this
+enquiry." Phone: International validation, flag + dial-code picker, default country = the domain's. Form settings:
+design style Default, colours Theme, AJAX submission, honeypot on, no "edit form" link for visitors.
+
+## Building it once per domain (Stage 0 · N6): export → localise → import
+1. **Export** the reference form on its site (Forminator → Forms; read-only; the browser is signed in there too):
+   `eval(localStorage.ktiTools); await kti.formExport(<ID>)` → `await kti.toDisk('form', window._formJson)` →
+   `python3 -I shared/tools/bridge.py take form shared/tools/.bridge/form.json --sha …` (no retyping).
+2. **Localise** the JSON on disk: the country name (also the lowercase `form_name` slug) · `phone_international_country`
+   = the domain's iso2 and the phone placeholder · the subject (table above) · From name `Knowles Training Institute
+   <Country>` · From address = the domain's **WP Mail SMTP sender** (`it@ssgc.group` or `clyde@ssgc.group`; anything else:
+   ask) · recipient `contact@knowlesti.sg` · the brand colour (`P/DESIGN.md`) · a course copy: form name
+   `Course Enquiry (<Country>)`.
+3. **Check** it: `python3 -I shared/tools/check-form.py form.json --country "<Country>" --iso2 xx --sender <sender>
+   --old "<source country>" --old-iso2 yy` (nothing of the old country may be left).
+4. **Import** on the target site (Forminator → Forms): send the file with the bridge (`--key form`), then
+   `await kti.formImport('kti:form')` (it uses Forminator's own Import popup and leaves "Change all recipients…" unticked;
+   its button's `data-nonce` only opens the popup, a direct AJAX save is refused: New Zealand, 2026-11-24). Re-export the
+   new form and check it again. Record the form ID in the product's part of `DOMAIN.md`.
+5. **The user adds the reCAPTCHA keys** (Forminator → Settings → CAPTCHA, v2 Checkbox; from the team's "Knowles Domains"
+   sheet). The agent never enters keys. Saving a form goes live at once: change a live form only with the user's OK.
+
+References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk-form-sample.png` (how the form looks),
+`lunch-talk-email-sample.png` (the notification email), `seychelles-form.css` (the live Seychelles form 12274's CSS).
+
+## Around the form (page HTML and CSS, not inside Forminator)
+- Copy only the form's **structure** from the reference; the **look** comes from this site's mock-ups and palette. Scope
+  all form CSS under the page wrapper (`.lt-page .lt-form .forminator-ui …`), as `shared/rules/reference/seychelles-form.css`:
+  reset Forminator's padding and background, bold 13px labels, coloured required asterisks, 42px inputs and selects with
+  a 6px radius, a full-width 46px submit button in the brand colour (darker on hover), the phone flag picker (`.iti`)
+  with left padding for the dial code, select2 matched to the inputs, small error text in the accent colour.
+- Under the button: "We use your details only to respond to this enquiry. See our privacy policy." (link to the privacy
+  page; leave the link out while the site has none).
+- **Lunch Talks** (§13): label "Enquiry Form" + "Tell us about your lunch talk." · the "We're here to help" panel
+  (delivery format, scheduling, customisation) and "Get in touch directly" (email + website) beside it · the Message box
+  at least 140px tall, not stretched to fill the card · the reCAPTCHA above the full-width Send button, never beside it
+  (user, India, 2026-11-25).
+- **Customized** (§4): inside the white card: small label ENQUIRY FORM (short accent line before it) · H3 "Tell us your
+  training requirements." · "We reply within one working day." · the form. Beside it the Nigeria-style solid panel,
+  vertically centred on the form, with the template's copy.
+- **Courses** (§28): the heading + intro (fixed) and a contact panel with the domain's Contact Us details (office,
+  `contact@knowlesti.sg`, phone, hours with time zone) beside the card; the card as Customized. **No character counter**
+  (user, 2026-11-20): the page CSS hides Forminator's "0 / 1000" (`.forminator-description>span[data-limit]`); the limit
+  itself stays (changing the form would go live).
+- The email: recipient `contact@knowlesti.sg`, the subject above, the brand-coloured HTML body of the reference form
+  (label, title, one row per field, the page title and page link). Forminator posts `page_id` and `current_url` itself, so
+  no hidden fields are needed.
+
+## Testing
+**The user tests the enquiry form, outside the runs** (user, 2026-11-26). The agent sends no test enquiry, never ticks a
+CAPTCHA, and no stage, audit row or report waits for, asks about or mentions the test. The page checks only confirm that
+the form and its CAPTCHA show.

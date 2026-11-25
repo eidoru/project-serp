@@ -3,10 +3,11 @@
 **Source: the user's checklist "Course Page Template", 2026-11-20** (PDF, based on *21st Century Skills in the
 Workplace*, ae.knowlesti.com page 89481). It sets **what every course page contains**, on every domain. Layout, shapes,
 card styles and colours follow that country's templates (`DESIGN.md`), within `shared/rules/design-rules.md`.
-Two of its lines are overridden by the user (2026-11-20, see `deviations.md`): the form (§28) and "publish every update".
+One of its lines is overridden by the user (2026-11-20): the form (§28, `shared/rules/forms.md`). Its "publish every
+update right away" holds again since 2026-11-26: every change is saved straight to the page.
 
 - **Placeholders:** `[Course]` = the course name · `[Country]` = the domain's country · `[City]` = a main city there.
-- **Tags** (they decide where the text lives, `AGENTS.md` → Three content tiers):
+- **Tags** (they decide where the text lives, `COURSE-PAGE.md` → Where the words live):
   **course** = written for each course (the *Course facts* block in `section-map.md`) · **fixed** = same text on every course page, only the country
   changes (`fixed-content.json`) · **country** = set once per domain (`DOMAIN.md`: locations, currency, prices, contact
   details, links, national goals).
@@ -47,13 +48,13 @@ Two of its lines are overridden by the user (2026-11-20, see `deviations.md`): t
 | 25 | `ctc-locations` | **Training across [Country]** · where KTI delivers, on a map and in a list | heading (e.g. "Local delivery across [Country]") + intro on where KTI delivers, in-person and virtual (country) · **map of [Country] is the main element**: real borders (sharp at every size), each location at its true position and labelled (country; `shared/rules/layout-rules.md` → maps) · **location list** in text (cards, columns or a list), grouped by region if many (country) · *(optional)* side note and handwritten tagline |
 | 26 | `ctc-cta` | **Take the next step** · the closing call to action | heading naming the course's aim and the country (e.g. "Build future-ready teams in [Country]") + intro (course + country) · **IMG-11** a wide, recognisable [Country] skyline or landmark **as the background** · button to view all courses (→ hub) (fixed) · **3 points**: develop your people (course) · drive better results · a stronger [Country] (country) |
 | 27 | `ctc-process` | **From enquiry to delivery** · what happens after the first contact | heading (e.g. "A simple process, from conversation to impact") + intro (fixed) · **5 numbered steps**: get in touch · discuss and plan · confirm and prepare · deliver the training · follow up for lasting impact (fixed) · *(optional)* closing banner |
-| 28 | `ctc-enquire` | **Get in touch** · the enquiry form and the country's contact details | heading (e.g. "Let's discuss your training needs") + intro (fixed) · **the Nigeria Customized form** (`forminator-form.md`; user, 2026-11-20: this overrides the checklist's SG form layout and its "Training topic or course title" field) with consent + privacy-policy link, reCAPTCHA and submit; notifications to the country's enquiry inbox (`contact@knowlesti.sg`) · **contact details from the domain's Contact Us page**: office location, email, phone, business hours with time zone (country) · *(optional)* closing note naming the country |
-| — | `ctc-footer` | **Footer** | Not in the checklist. Default: the global KTI footer (`shared/rules/footer.md`), built in-page and localised, theme footer hidden, as on the Customized pages (first-page decision 5) |
+| 28 | `ctc-enquire` | **Get in touch** · the enquiry form and the country's contact details | heading (e.g. "Let's discuss your training needs") + intro (fixed) · **the Nigeria Customized form** (`shared/rules/forms.md`; user, 2026-11-20: this overrides the checklist's SG form layout and its "Training topic or course title" field) with consent + privacy-policy link, reCAPTCHA and submit; notifications to the country's enquiry inbox (`contact@knowlesti.sg`) · **contact details from the domain's Contact Us page**: office location, email, phone, business hours with time zone (country) · *(optional)* closing note naming the country |
+| — | `ctc-footer` | **Footer** | Not in the checklist. Default: the global KTI footer (`shared/rules/footer.md`), built in-page and localised, theme footer hidden, as on the Customized pages (default 5, `COURSE-PAGE.md`) |
 
 ## Images (one library per domain)
-Every image is a *country* image, so `C/image-prompts.md` and `C/images/` are written once and every course page of the
-domain uses the same Media Library IDs (`DOMAIN.md` → *Country image library*). The images show training and work in
-general, never one course's subject. Several landmark/city slots may share one image (first-page decision 6).
+Every image is a *country* image, so `P/image-prompts.md` and `P/images/` are written once and every course page of the
+domain uses the same Media Library IDs (`DOMAIN.md` → *Image library*). The images show training and work in
+general, never one course's subject. Several landmark/city slots may share one image (default 6, `COURSE-PAGE.md`).
 
 | Slot | Section | Shows | Required |
 |---|---|---|---|
@@ -72,22 +73,24 @@ general, never one course's subject. Several landmark/city slots may share one i
 | IMG-13 | §23 FAQ | a landmark | optional |
 
 Photo rules from the sister projects still apply: people framed as **medium shots** (the group fills ~70% of the frame
-width), ratios measured on the preview, safe areas around overlaps, photos hidden on phones as the domain decided (D11),
+width), ratios measured on the saved page (`kti.slotsAt`), safe areas around overlaps, photos hidden on phones as the domain decided (D11),
 icons and the map are SVG.
 
 ## SEO and publishing checks
-**SEO (Yoast):** SEO title = the page name (the H1), no site name, within Yoast's 600px · focus keyphrase set · meta
-description ~120–140 characters containing it · Facebook and X image = hero · featured image = hero · every image has alt text.
+**SEO (Yoast):** written in the Course facts `seo` block (Stage 1), set at the first save (Stage 2), no separate yes
+(user, 2026-11-26): SEO title = the page name (the H1), no site name (over 600 px: keep the full H1) · focus keyphrase ·
+meta description ~120–140 characters containing it · breadcrumb = H1. At Stage 4: featured image = hero (Yoast's
+Facebook/X image follows it) · every image has alt text.
 
-**Publishing** (the checklist's lines, as this project applies them; user, 2026-11-20):
-- ~~Publish every update right away~~ → **the agent saves Preview Changes; the user clicks Update**. After each Update,
-  check the live page with a cache-buster (e.g. `?v=2`).
-- After each Update, check that the page template and the hidden title bar didn't switch back.
-- Old page content: delete only when asked, and save a backup first.
+**Publishing** (the checklist's lines, as this project applies them):
+- **Publish every update right away** (user, 2026-11-26): every change is saved straight to the page by the agent, and
+  checked logged out with a cache-buster (`kti.report`).
+- After each editor save, check that the page template and the hidden title bar didn't switch back (`kti.report`).
+- Old page content: backed up first (`live-page.html`); deleted only by the first paste or when asked.
 - The site header and footer are shared by every page: report problems, and change them only with an OK.
 
-**Final sweep on the live page (320px to 1920px):** no sideways scroll, nothing cut off, card rows even · spacing the
-same in every section · all links work (no 404s) and all images load · FAQs all closed on load, one open at a time ·
-the enquiry form shows with its CAPTCHA, and a test enquiry arrives · one H1, no duplicate IDs, no console errors ·
-SEO title, meta description, Facebook/X image, featured image and breadcrumb all match the H1 · search the page text
-for "Lorem", "undefined", placeholder text, wrong durations and wrong contact details.
+**Final sweep on the live page (320px to 1920px; `kti.report`):** no sideways scroll, nothing cut off, card rows even ·
+spacing the same in every section · all links work (no 404s) and all images load · FAQs all closed on load, one open at
+a time · the enquiry form shows with its CAPTCHA (the user tests it, outside the runs) · one H1, no duplicate IDs, no
+console errors · SEO title, meta description, Facebook/X image, featured image and breadcrumb all match the H1 · search
+the page text for "Lorem", "undefined", placeholder text, wrong durations and wrong contact details.

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Cut each mock-up into one image per section, once (Stage 1), so later stages look at only the slice they need.
 
-  python3 -I shared/tools/slice-mockups.py countries/<Country>/<product> [--min-gap 32] [--min-height 220] [--dry-run]
+  python3 -I shared/tools/slice-mockups.py countries/<Country>/<product> [--min-gap 32] [--min-height 220]
+      [--cuts N:y1,y2 …] [--dry-run]
 
 Reads `templates/template-N.png`, finds the horizontal cuts between sections (a band of quiet rows, where nearly every pixel
 is the background colour, or the background changing colour), and writes `templates/sections/template-N-sMM.png` plus `templates/sections/index.md`
 (which y-range each slice covers). It never changes the mock-ups themselves. Check the cuts in index.md (or look at a slice).
 Too many slices (a cut inside a section) → `--min-height 320`. Too few (busy or textured backgrounds) → `--quiet 0.93`.
+A missed cut (a thin coloured divider line, India 2026-11-25) → `--cuts 2:544,1010` adds cuts at those rows of template-2.
 Running it again replaces only the files in sections/. The slices are not kept in git (they can be remade).
 Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4).
 """
@@ -54,6 +56,7 @@ def main():
     ap.add_argument("folder"); ap.add_argument("--min-gap", type=int, default=32)
     ap.add_argument("--min-height", type=int, default=220); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--quiet", type=float, default=0.97, help="share of a row that must match its main colour")
+    ap.add_argument("--cuts", action="append", default=[], help="N:y1,y2 — extra cut rows for template-N")
     a = ap.parse_args()
     tdir = os.path.join(a.folder, "templates")
     files = sorted(glob.glob(os.path.join(tdir, "template-*.png")),
@@ -68,10 +71,16 @@ def main():
     index = ["# Mock-up slices", "", f"Made by `shared/tools/slice-mockups.py` (min gap {a.min_gap}px, "
              f"min height {a.min_height}px). One image per section; the full mock-ups are one folder up.", "",
              "| Slice | From mock-up | Rows (y) | Height |", "|---|---|---|---|"]
+    extra = {}
+    for c in a.cuts:
+        n, ys_ = c.split(":")
+        extra.setdefault(int(n), []).extend(int(y) for y in ys_.split(","))
     total = 0
     for f in files:
         w, h, ch, rows = read_png(f)
-        ys = [0] + cuts(rows, w, h, ch, a.min_gap, a.min_height, a.quiet) + [h]
+        num = int(re.search(r"(\d+)", os.path.basename(f)).group(1))
+        found = cuts(rows, w, h, ch, a.min_gap, a.min_height, a.quiet)
+        ys = [0] + sorted(set(found + [y for y in extra.get(num, []) if 0 < y < h])) + [h]
         n = os.path.splitext(os.path.basename(f))[0]
         for i in range(len(ys) - 1):
             y0, y1 = ys[i], ys[i + 1]

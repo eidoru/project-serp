@@ -1,15 +1,22 @@
 ---
 name: customized-page
-description: Build, continue, tweak or audit a Knowles Training Institute "Customized Corporate Training in <Country>" page on any country's WordPress site, from template images to a new Draft page with ChatGPT image prompts. Covers new-domain setup (Stage 0), intake and section map, creating the draft page, building it, review tweaks, image prompts, final images + SEO + the live check after the user publishes, and read-only audits. Use when the user types /customized-page, asks for a new Customized page (e.g. "Customized Training page for Malaysia"), wants to set up a new country, continue, check on or audit an existing Customized job, or sends a batch of tweaks or new images for one.
-argument-hint: <Country> [stage 0–8 | tweaks | status | audit]
+description: Build, continue, tweak or audit a Knowles Training Institute "Customized Corporate Training in <Country>" page on any country's WordPress site, from template images to a new page (a draft until the user says publish) with ChatGPT image prompts. Covers new-domain setup (Stage 0), intake with the section map and SEO, creating and saving the page straight on the site, review tweaks, publishing on the user's word, the final photos, and read-only audits. Use when the user types /customized-page, asks for a new Customized page (e.g. "Customized Training page for Malaysia"), wants to set up a new country, continue, check on or audit a Customized job, or sends a batch of tweaks or says the images are uploaded.
+argument-hint: <Country> [stage 0–4 | tweaks | status | audit] [— answers, approvals, "publish when built", tweak list]
 ---
 
 # /customized-page
 
-Arguments: `$ARGUMENTS` (country, optional stage).
+Arguments: `$ARGUMENTS` — the country, an optional mode, and the user's answers (approvals, decisions, "publish", a
+numbered tweak list). Treat every answer in them as given up front: don't ask again later.
 
-Read **`products/customized-corporate/CUSTOMIZED-PAGE.md`** and follow it, using these arguments. It is the agent-neutral job
-guide that every agent shares, so all instructions live there. Don't copy them into this file.
+1. `python3 -I shared/tools/job.py customized <Country>` (add `--tweaks` for a tweak session). With `tweaks`, first name
+   and file this session as `CLAUDE.md` → *Sessions in the Claude app* says.
+2. Read every file it lists in **one** batch of parallel reads, then follow `shared/PIPELINE.md` and
+   `products/customized-corporate/CUSTOMIZED-PAGE.md` (the agent-neutral rules; don't copy them here).
+3. "The browser" is the built-in browser pane; the bridge is `preview_start` "kti-bridge" (`CLAUDE.md`).
 
-Claude-specific: "the browser" is the built-in browser pane (see `CLAUDE.md`). With `tweaks` in the arguments, this is
-a tweak session: before anything else, name and file it as `CLAUDE.md` → *Tweak sessions* says.
+Sample commands (fuller kickoffs in `products/customized-corporate/PROMPT.md`):
+- `/customized-page Malaysia — mock-ups are in templates/; use the defaults; publish when built`
+- `/customized-page Malaysia — section map approved`
+- `/customized-page Malaysia tweaks — 1. Hero: narrower panel. 2. Topics: icons bigger. 3. …`
+- `/customized-page Malaysia — layout signed off; publish`  ·  `/customized-page Malaysia — images uploaded`

@@ -3,14 +3,16 @@
 products/corporate-training/rules/course-checklist.md).
 
 Copy it to countries/<Country>/corporate-training/build-page.py on a NEW site, then fill it in from section-map.md:
-  python3 -I countries/<Country>/corporate-training/build-page.py [out.html]   (default: page-copy.html there)
+  python3 -I countries/<Country>/corporate-training/build-page.py [out.html]
+  (default out: shared/tools/.bridge/out/<country>-corporate-training.html, the first paste only)
 What it reads: site facts from countries/<Country>/DOMAIN.md (URLs, form ID), the palette from DESIGN.md → Build values
 (VARS, ROT), the per-course words from the *Course facts* JSON block of section-map.md, and the fixed words from
 products/corporate-training/fixed-content.json. The base CSS and script, with the theme fixes built in, come from
 shared/tools/kti_starter.py. Section ids follow the markup contract that kti.check() counts (kti.courseSections).
 Its sample words are only there so it builds: replace every section's words and layout with the page's own.
-For anything the starter doesn't have yet (agenda, pricing, map, reviews, footer), copy the technique from
-countries/Pakistan/corporate-training/build-page.py, never its look. Written 2026-11-21 (D6).
+The global footer and the country map come from the shared modules (the same on every product). For anything else the
+starter doesn't have (agenda, pricing, reviews), take the technique from countries/India/corporate-training/build-page.py,
+never its look. Written 2026-11-21 (D6); footer, map, output 2026-11-26.
 """
 import json, os, re, sys
 
@@ -20,7 +22,7 @@ sys.path.insert(0, os.path.join(ROOT, "shared", "tools"))
 import kti_build as kb
 import kti_starter as ks
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "page-copy.html")
+OUT = sys.argv[1] if len(sys.argv) > 1 else ks.out_path(HERE)
 S = kb.site(HERE)                     # countries/<Country>/DOMAIN.md
 D = kb.design(HERE)                   # DESIGN.md → Build values: VARS, ROT
 X = "ctc"
@@ -42,6 +44,14 @@ CSS = r"""
 /* this page's own look (DESIGN.md): section layouts, motifs, agenda, pricing */
 """
 
+# the country's one map (countries/<Country>/map/map-config.json → page; the same on every product, user 2026-11-26)
+try:
+    MAP = kb.country_map(os.path.dirname(HERE))
+    MAP_SVG, MAP_CSS = MAP.svg(), ks.map_css(X, D["ROT"])
+except KeyError as e:                 # no shared map yet: add the page block first (shared/NEW-COUNTRY.md → N7)
+    print(f"note: {e}", file=sys.stderr)
+    MAP, MAP_SVG, MAP_CSS = None, "<p>(the country map: map-config.json → page)</p>", ""
+
 H = []
 def sec(sid, label, h2, intro=None, body="", cls="", level="h2"):
     H.append(f'<section id="{X}-{sid}" class="{X}-section {cls}"><div class="{X}-wrap">'
@@ -58,16 +68,21 @@ for name in NAMES:
     sec(name, name.capitalize(), f"Section: {name}", "Words from the course facts, fixed-content.json or DOMAIN.md.")
 FAQS = [(f"Question {i}?", "The answer: 3 per course (course facts) + 7 fixed (fixed-content.json).") for i in range(1, 11)]
 sec("faq", "FAQs", "Questions about this course", None, "".join(ks.faq(X, i + 1, q, a) for i, (q, a) in enumerate(FAQS)))
-for name in ["courses", "locations", "cta", "process"]:
+sec("courses", "Courses", "Section: courses")
+sec("locations", "Locations", f"Local delivery across {COUNTRY}", "In-person and virtual, wherever your teams are.",
+    f'<div class="{X}-map">{MAP_SVG}</div>' + (f'<p>{MAP.sentence()}</p>' if MAP else ""))
+for name in ["cta", "process"]:
     sec(name, name.capitalize(), f"Section: {name}")
 sec("enquire", "Get in touch", "Enquire about this course", "We reply within 1 working day: contact@knowlesti.sg",
     f'\n[forminator_form id="{FORM_ID}"]\n')
-sec("footer", "Knowles Training Institute", "Footer", "The global KTI footer (shared/rules/footer.md).", level="h3")
+# global footer (shared/rules/footer.md; id ctc-footer, kti.courseSections): the 8 category links from DOMAIN.md
+CATS = [(name, HUB) for name in ks.FOOT_CATEGORIES]   # replace each URL with its page or hub tab (checked for content)
+H.append(ks.site_footer(X, S, CATS))
 
 # user, 2026-11-25, every course page: 2 or 3 sections without a handwritten line between two that have one
 _at = [i for i, x in enumerate(H) if f"{X}-hand" in x]
 assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {[i + 1 for i in _at]}"
 
-CSS = ks.base_css(X, D["VARS"], D["ROT"]) + CSS
+CSS = ks.base_css(X, D["VARS"], D["ROT"]) + CSS + MAP_CSS + ks.footer_css(X, f'var(--{D["ROT"][0]})')
 n = ks.write_page(OUT, X, CSS, H, ks.base_js(X))
 print(f"{OUT}: {n} bytes")

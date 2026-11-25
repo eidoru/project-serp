@@ -2,7 +2,7 @@
 
 Source: the user's reference image, 2026-11-18 → `shared/rules/reference/global-footer-qatar.png`.
 This footer is used on **every Lunch Talk page, on every domain**, and on the Customized and course pages too
-(their checklists and `deviations.md`). Only the **localised** items
+(their checklists and job guides). Only the **localised** items
 change per domain (marked 🌐 below; the values go in `countries/<Country>/DOMAIN.md`).
 
 ## Layout
@@ -58,13 +58,14 @@ accent colour.
   Media Library. Otherwise it's a placeholder until the user provides one).
 
 ## Placement (user, 2026-11-18)
-- **Build it inside each Lunch Talk page's HTML**, as the last block after the enquiry form section.
+- **Build it inside each page's HTML** (every product), as the last block after the enquiry form section. The starter
+  builders draw it from one shared function (`kti_starter.footer`), localised from `DOMAIN.md`.
   Don't touch the site-wide Avada footer.
 - **Hide the theme footer on every Lunch Talk page** (user, 2026-11-18: "I only want the new footer to be seen").
   This is a standing instruction, so don't ask again. Do it two ways:
-  1. Avada page options → Footer: **Display Widgets Areas = No**, **Display Copyright Area = No**. These are saved
-     when the user clicks Update.
-  2. One CSS line in the page block, so the preview matches too:
+  1. Avada page options → Footer: **Display Widgets Areas = No**, **Display Copyright Area = No** (`kti.options()`, set
+     once at Stage 2).
+  2. One CSS line in the page block (in the starter's base CSS), so the page is right even if an option is lost:
      `body:has(.lt-page) .fusion-footer{display:none!important}`.
   The theme's copyright bar (legal links) goes with it. The in-page footer is the only footer on the page.
 

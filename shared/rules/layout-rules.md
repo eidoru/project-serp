@@ -7,13 +7,12 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
 ## Fidelity
 - **Read `fidelity.md` first.** Keep the template's soul (palette, type, header pattern, section
   layout, icon style, one signature motif), and simplify tedious details the way the Seychelles page did.
-- **Template text is not used.** Its words only show length and tone (e.g. a 3-phrase tagline, a short
-  card line). The copy comes from the staging post's topic (see AGENTS.md → Where the content comes
-  from) and must meet the checklist (e.g. FAQ count,
-  duration names).
+- **Mock-up text:** Lunch Talks don't use it (design only: its words only show length and tone, e.g. a 3-phrase
+  tagline; the copy comes from the staging post). Customized and course pages use it wherever the checklist leaves the
+  wording open (`content-rules.md`). Either way the checklist's counts win (FAQ count, duration names).
 - Decorative backgrounds (skyline line-art, geometric lattice, diagonal corners, scenery) are
   **optional** (SOP). Drop them or make them image slots, never drawn scenery (design rule U22). They are never image-prompt targets,
-  **unless the user asks for backdrop images** (India Lunch Talk, user, 2026-11-25): then each is an image slot, prompted at Stage 5.
+  **unless the user asks for backdrop images** (India Lunch Talk, user, 2026-11-25): then each is an image slot, prompted at Stage 4 (photos, the last stage).
   Asked again on the India course page the same day ("replace all vectorized backdrops … into images as per the template"): where a mock-up's
   landmark or plant backdrop is kept, **make it an image slot from the first build, never a finished vector drawing**. U19 still holds.
   A kept backdrop sits **behind the content and gets no height of its own** (U24; user, 2026-11-25), even where the mock-up gives it a band.
@@ -31,7 +30,7 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
 
 ## Image slots (stand-in images from the Media Library) (user, 2026-11-18)
 - Every photo slot uses an **existing image from the domain's Media Library** as a stand-in until
-  ChatGPT's final image arrives. **Don't upload anything new.**
+  ChatGPT's final image arrives (Stage 4, the last stage). **Don't upload anything new.**
 - Pick the closest fitting image you can find (people, office, meeting, the country's skyline). Find candidates
   in *Media → Library* (list view, search "office", "meeting", "team", the country name…).
 - Each slot is tagged so it can be found and swapped later:
@@ -52,26 +51,29 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
 - Icons are **not** image prompts. Use inline SVG and keep the template's icon colour coding
   (it also drives the hover-shadow colour, D4).
 - **SVG-style cards** replace tedious template parts **only when the user explicitly asks**, naming
-  the section. Follow `svg-style-guide.md` (3 reference styles: wave banner, scene tile, course card).
-- §9 map: an inline SVG from real country borders, with pins at true positions (user, 2026-11-18: "as accurate
-  as possible", styled like the template). Method (Qatar):
-  - Borders: geoBoundaries gbOpen ADM0 + ADM1 GeoJSON (country outline + municipality borders), simplified with
-    **`shared/tools/make-map-data.py countries/<Country>/map/map-config.json`** (any country, 2026-11-19; it downloads the borders and
-    looks up the places) into `countries/<Country>/map/<country>-map.json`. This is reusable by every talk on that domain.
-    Example config: `countries/Qatar/map-config.json` (it reproduces `qatar-map.json` exactly).
-  - Places: OpenStreetMap Nominatim (`countrycodes=<cc>`, generic User-Agent, 1 request/s). Check each hit is
-    the town/suburb, not a road or the municipality centroid, and store `[lon, lat]` in the JSON.
-  - Drawing: equirectangular projection true at the country's mid-latitude, simplified ~1px. Styling follows the
-    domain's template (Qatar's is in `countries/Qatar/DESIGN.md`): land fill, internal borders, pins in the brand colour, white-halo labels.
-  - A dense city cluster (e.g. Greater Doha): dots at true positions inside a dashed box, labels in west/east
-    columns with thin leader lines. Render-check the SVG locally with `rsvg-convert` before pasting.
+  the section. Follow `svg-style-guide.md` - **The map: one per country, the same on every product** (user, 2026-11-26; U6). Real borders and true pin positions
+  ("as accurate as possible", user 2026-11-18), styled with the page's palette:
+  - Data, once per country at Stage 0 (`shared/NEW-COUNTRY.md` → N7): geoBoundaries gbOpen ADM0 + ADM1, simplified by
+    `shared/tools/make-map-data.py countries/<Country>/map/map-config.json` into `<country>-map.json`; places from
+    OpenStreetMap Nominatim (`countrycodes=<cc>`, generic User-Agent, 1 request/s), each hit checked to be the town, not a
+    road or a region's centre.
+  - The drawn map, once per country (the first page that shows it): the `page` block of `map-config.json` holds the
+    projection, the cities shown, their regions and label sides, leader lines for a dense cluster, and whether internal
+    borders are drawn. `kti_build.country_map(<country folder>)` draws the SVG and the city list from it for **every**
+    product, so the Lunch Talk, Customized and course pages show the same cities in the same places. A page never picks
+    its own pins or projection. Check it once: `python3 -I shared/tools/map-preview.py <Country>` (SVG + PNG).
+  - The SVG uses classes (`km-land`, `km-borders`, `km-pin`, `km-label`, `km-r1`…): each page's CSS colours them with
+    its palette. No sea or neighbouring-country labels.
+  - The user's yes to the borders is asked once per country (Stage 0), never per page.
+
+-check the SVG locally with `rsvg-convert` before pasting.
 
 ## Interactive parts
 - FAQ → `<details>/<summary>` accordion, 10 items, one open at a time (D7).
 - Customisation (template §08 sliders) → static visual bars, not real inputs.
-- Enquiry form → **Forminator**, styled like the template (see `wordpress-rules.md` → Forms).
+- Enquiry form → **Forminator**: our form, never the mock-up's fields; the card around it styled like the mock-up (`forms.md`).
 - Email addresses → always `contact@knowlesti.sg`.
 
 ## Responsive
 - Must work from **320px to 1920px** with no sideways scroll, nothing cut off and even card rows.
-  Check at 375 / 768 / 1440 / 1920.
+  Check at 320 / 375 / 768 / 1440 / 1920 in one call (`kti.layoutAt`).

@@ -56,7 +56,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 
 | Field | Value |
 |---|---|
-| Status | **Live, but the last tweak is preview only**: the mobile alignment tweak of 2026-11-19 (sha `164a4ca193f33b2b` = `lunch-talks/page-copy.html`) is in the preview autosave, **not Updated** |
+| Status | done 2026-11-19 · **Live, but the last tweak is preview only**: the mobile alignment tweak of 2026-11-19 (sha `164a4ca193f33b2b` = `lunch-talks/page-copy.html`) is in the preview autosave, **not Updated** |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk |
 | Staging page URL | https://qatar.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk/ |
 | Staging post ID | **79666** |

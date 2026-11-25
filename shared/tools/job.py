@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Where is a page job, and what to read for it: the first call of every job session (every product, every agent).
+
+  python3 -I shared/tools/job.py <product> <Country> [--tweaks | --audit | --stage N] [--json]
+  products: lunch-talks (lt) · customized (ct, customized-corporate) · courses (ctc, corporate-training)
+
+It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
+next step, and the exact files and line ranges to read, all in one go, so a session needs no searching. Read-only.
+Written 2026-11-26 (pipeline audit). Exit 0 always, unless the arguments are wrong (2).
+"""
+import argparse, importlib.util, json, os, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TOOLS = ROOT / "shared" / "tools"
+PIPE = "shared/PIPELINE.md"
+
+PRODUCTS = {
+    "lunch-talks": {"dir": "lunch-talks", "title": "Lunch Talks", "guide": "products/lunch-talks/LUNCH-TALK.md",
+                    "checklist": "products/lunch-talks/rules/lunch-talk-checklist.md", "cmd": "/lunch-talk",
+                    "id": "staging post id", "form": "lunch talk form id", "nc": "lunch-talks"},
+    "customized": {"dir": "customized-corporate", "title": "Customized Corporate Training",
+                   "guide": "products/customized-corporate/CUSTOMIZED-PAGE.md",
+                   "checklist": "products/customized-corporate/rules/customized-checklist.md", "cmd": "/customized-page",
+                   "id": "page post id", "form": "customized form id", "nc": "customized"},
+    "courses": {"dir": "corporate-training", "title": "Corporate Training Courses",
+                "guide": "products/corporate-training/COURSE-PAGE.md",
+                "checklist": "products/corporate-training/rules/course-checklist.md", "cmd": "/course-page",
+                "id": "course staging post id", "form": "course form id", "nc": "courses"},
+}
+ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
+           "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
+           "customized-page": "customized"}
+STAGES = {0: "set up country", 1: "read mock-ups", 2: "build and save", 3: "review and tweaks", 4: "photos (last)"}
+
+
+def load_nc():
+    spec = importlib.util.spec_from_file_location("new_country", TOOLS / "new-country.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def ranges(path, wanted):
+    """'path lines a-b, c-d' for the headings that start with any of `wanted` (a heading runs to the next one of its
+    level or higher). Missing headings are skipped."""
+    p = ROOT / path
+    if not p.exists():
+        return None
+    lines = p.read_text(encoding="utf-8").splitlines()
+    heads = [(i, len(m.group(1)), m.group(2).strip()) for i, l in enumerate(lines) if (m := re.match(r"^(#{1,4}) (.+)", l))]
+    out = []
+    for k, (i, lvl, text) in enumerate(heads):
+        if any(text.lower().startswith(w.lower()) for w in wanted):
+            end = next((j for j, l2, _ in heads[k + 1:] if l2 <= lvl), len(lines))
+            out.append((i + 1, end))
+    out.sort()
+    merged = []
+    for a, b in out:                                   # merge touching ranges
+        if merged and a <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(b, merged[-1][1]))
+        else:
+            merged.append((a, b))
+    return f"{path} lines " + ", ".join(f"{a}-{b}" for a, b in merged) if merged else None
+
+
+def part_ranges(domain_path, titles):
+    """Line ranges of DOMAIN.md's country part and one product part (H1 sections)."""
+    p = ROOT / domain_path
+    if not p.exists():
+        return None
+    lines = p.read_text(encoding="utf-8").splitlines()
+    h1 = [(i, l[2:].strip()) for i, l in enumerate(lines) if l.startswith("# ")]
+    out = []
+    for k, (i, t) in enumerate(h1):
+        if t in titles:
+            end = h1[k + 1][0] if k + 1 < len(h1) else len(lines)
+            out.append(f"{i + 1}-{end}")
+    return f"{domain_path} lines " + ", ".join(out) if out else domain_path
+
+
+def last_round(path):
+    """The last '## ' block of review-notes.md (the newest round), as a line range."""
+    p = ROOT / path
+    if not p.exists():
+        return None
+    lines = p.read_text(encoding="utf-8").splitlines()
+    heads = [i for i, l in enumerate(lines) if l.startswith("## ")]
+    if not heads:
+        return f"{path} lines 1-{min(len(lines), 60)}"
+    return f"{path} lines {heads[-1] + 1}-{len(lines)} (the last round)"
+
+
+def audit_rows(path, n=3):
+    """The last n rows of audit-log.md, the newest saved sha in it (the page HTML's sha256[:16]) and the row count."""
+    p = ROOT / path
+    if not p.exists():
+        return [], None, 0
+    rows = [l for l in p.read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\s*\|", l)]
+    sha = None
+    for l in reversed(rows):
+        m = re.findall(r"sha\W{0,4}([0-9a-f]{16})", l) or re.findall(r"\b([0-9a-f]{16})\b", l)
+        if m:
+            sha = m[0]                                 # the page sha comes first; a "raw …" sha (shortcodes) follows
+            break
+    return [r if len(r) <= 260 else r[:257] + "…" for r in rows[-n:]], sha, len(rows)
+
+
+def closest_builder(product_dir_name, country_folder):
+    found = [p for p in (ROOT / "countries").glob(f"*/{product_dir_name}/build-page.py") if p.parent.parent != country_folder]
+    found.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return str(found[0].relative_to(ROOT)) if found else None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("product"); ap.add_argument("country", nargs="+")
+    ap.add_argument("--tweaks", action="store_true"); ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--stage", type=int, choices=range(5)); ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    key = ALIASES.get(a.product.lower(), a.product.lower())
+    if key not in PRODUCTS:
+        print(f"unknown product {a.product!r}: lunch-talks, customized or courses"); sys.exit(2)
+    P = PRODUCTS[key]
+    nc = load_nc()
+    cname = " ".join(a.country)
+    folder = nc.resolve(cname)
+    country = folder.name.replace("-", " ")
+    C = folder.relative_to(ROOT)
+    Pd = C / P["dir"]
+    res = {"country": country, "product": P["title"], "folder": str(Pd), "stage": None, "state": "", "facts": {},
+           "next": "", "read": [], "audit": [], "warnings": [], "issues": []}
+    dom = folder / "DOMAIN.md"
+    reads = []
+    if not dom.exists():
+        res.update(stage=0, state="new country",
+                   next=f'python3 -I shared/tools/new-country.py new "{country}" (then add-product {P["nc"]})')
+    else:
+        parts = nc.split_parts(dom.read_text(encoding="utf-8"))
+        rows = {nc.norm(f): v for _, f, v in nc.rows(parts.get(P["nc"], ""))}
+        crow = {nc.norm(f): v for _, f, v in nc.rows(parts.get("country", ""))}
+        site = re.search(r"https://[^\s)`|]+", crow.get("site url", "")) if crow else None
+        res["facts"] = {"site": site.group(0).rstrip("/") if site else None,
+                        "page id": (re.search(r"\d{3,}", rows.get(P["id"], "")) or [None])[0] if rows else None,
+                        "form id": (re.search(r"\d{3,}", rows.get(P["form"], "")) or [None])[0] if rows else None,
+                        "template": (re.search(r"`?([\w-]+\.php)`?", crow.get("full-width template name", "")) or [None, None])[1],
+                        "status": rows.get("status", "")[:160] if rows else ""}
+        if P["nc"] not in parts:
+            res.update(stage=0, state="product not set up here",
+                       next=f'python3 -I shared/tools/new-country.py add-product {P["nc"]} "{country}"')
+        else:
+            chk = nc.check_result(folder)
+            mine = [i for i in chk["issues"] if i["part"] in ("country", P["nc"])]
+            res["issues"] = [f"[{i['step']}] {i['part']}: {i['msg']}" for i in mine]
+            status = rows.get("status", "").lower()
+            sm = ROOT / Pd / "section-map.md"
+            rn = ROOT / Pd / "review-notes.md"
+            approved = sm.exists() and re.search(r"^Approved:", sm.read_text(encoding="utf-8"), re.M)
+            signed = rn.exists() and re.search(r"^Signed off:", rn.read_text(encoding="utf-8"), re.M)
+            built = rn.exists() or re.search(r"\b(built|live|draft|preview)\b", status)
+            # older pages: "Live, checked <date>" or plain "Live …" (not "… preview only") also mean done
+            done = (status.startswith("done") or "live, checked" in status
+                    or (re.match(r"\W*live\b", status) and "preview" not in status))
+            if mine:
+                res.update(stage=0, state="setup open", next=f"finish Stage 0: {res['issues'][0]}")
+            elif done:
+                res.update(stage=3, state="done (tweaks only)", next="a tweak list, one per session")
+            elif signed:
+                res.update(stage=4, state="layout signed off",
+                           next="images uploaded? → final photos; else measure the slots and write image-prompts.md")
+            elif built:
+                res.update(stage=3, state="built, in review", next="a tweak list (one per session) or the sign-off")
+            elif not any((ROOT / Pd / "templates").glob("template-*.png")):
+                res.update(stage=1, state="waiting for mock-ups",
+                           next=f"ask the user to put the mock-ups in {Pd}/templates/ (or pass --templates to add-product)")
+            elif not approved:
+                res.update(stage=1, state="read mock-ups" if not sm.exists() else "section map written, not approved",
+                           next="write section-map.md" if not sm.exists() else
+                           "the command approves it? record `Approved: <date> (user: …)` and go to Stage 2; else stop for it")
+            else:
+                res.update(stage=2, state="section map approved", next="build, check, save, page options + SEO, report")
+    if a.stage is not None and a.stage != res["stage"]:
+        res["warnings"].append(f"--stage {a.stage} given; the files say Stage {res['stage']}: follow the user, say so")
+        res["stage"] = a.stage
+        res["next"] = {0: "Stage 0 (shared/NEW-COUNTRY.md)", 1: "write or finish section-map.md (with its SEO block)",
+                       2: "build, check, save, page options + SEO, report", 3: "one numbered tweak list = one round",
+                       4: "measure the slots and write image-prompts.md, or put the uploaded images in"}[a.stage]
+    if a.tweaks:
+        res.update(stage=3, state=(res["state"] + " · tweak session").strip(" ·"),
+                   next="name and file this session (CLAUDE.md); one numbered list = one round")
+    if a.audit:
+        res.update(state="audit (read-only)", next="nothing is saved: kti.page + kti.report + the files, then an Audit check section")
+    st = res["stage"]
+    G = P["guide"]
+    # what to read: one parallel batch
+    pipe_secs = ["The stages", "Sessions and questions", "Every session starts the same"]
+    if st >= 1 or a.audit:
+        pipe_secs += ["Saving to the website"]
+    if st in (0, 2, 4):
+        pipe_secs += ["The bridge"]
+    pipe_secs += {0: ["Stage 0"], 1: ["Stage 1", "Token rules"], 2: ["Stage 2", "The audit log", "Token rules"],
+                  3: ["Stage 3", "The audit log", "Token rules"], 4: ["Stage 4", "The audit log", "Token rules"]}[st]
+    if a.audit:
+        pipe_secs += ["Audit"]
+    reads.append(ranges(PIPE, pipe_secs))
+    guide_secs = ["About"] + (["Defaults", "What differs", "Where the words live"] if st <= 2 else []) + [f"Stage {st}"]
+    if st in (0, 1):
+        guide_secs.append("Stage notes")
+    r = ranges(G, guide_secs)
+    reads.append(r if st not in (0, 1) else G)
+    domp = str(C / "DOMAIN.md")
+    if st == 0:
+        reads += ["shared/NEW-COUNTRY.md", "shared/rules/forms.md", ranges("shared/rules/wordpress-rules.md", ["The sites"])]
+        if (folder / "DOMAIN.md").exists():
+            reads.append(domp)
+    elif st == 1:
+        reads += [P["checklist"], "shared/rules/content-rules.md", "shared/rules/fidelity.md",
+                  ranges("shared/rules/layout-rules.md", ["Fidelity", "Structure", "Image slots", "Icons"]),
+                  part_ranges(domp, ["Country part", P["title"]])]
+        if key == "courses":
+            reads.append("products/corporate-training/fixed-content.json")
+        idx = Pd / "templates" / "sections" / "index.md"
+        reads.append(str(idx) if (ROOT / idx).exists() else f"(run first: python3 -I shared/tools/slice-mockups.py {Pd})")
+        if (ROOT / Pd / "section-map.md").exists():
+            reads.append(str(Pd / "section-map.md"))
+    elif st == 2:
+        builder = Pd / "build-page.py"
+        reads += [str(Pd / "section-map.md"), str(Pd / "DESIGN.md"), "shared/rules/design-rules.md",
+                  ranges("shared/rules/layout-rules.md", ["Structure", "Image slots", "Icons", "Interactive", "Responsive"]),
+                  ranges("shared/rules/footer.md", ["Placement", "Bottom row"]),
+                  ranges("shared/rules/forms.md", ["Our forms win", "Around the form"]),
+                  ranges("shared/rules/wordpress-rules.md", ["How the HTML", "The page on the site"]),
+                  part_ranges(domp, ["Country part", P["title"]])]
+        if (ROOT / builder).exists():
+            res["warnings"].append(f"{builder} exists: read only the parts you change (grep its section markers), never all of it")
+        else:
+            reads.append(f"products/{P['dir']}/tools/starter-build.py")
+            ref = closest_builder(P["dir"], folder)
+            if ref:
+                res["warnings"].append(f"closest finished builder (techniques only, read the parts you need): {ref}")
+    elif st == 3:
+        reads += [str(Pd / "DESIGN.md"), last_round(str(Pd / "review-notes.md"))]
+        res["warnings"].append("design-rules.md / the checklist only if a tweak touches a rule")
+    elif st == 4:
+        prompts = ROOT / Pd / "image-prompts.md"
+        smp = ROOT / Pd / "section-map.md"
+        if smp.exists():                                  # only the photo-slot block (above the first section)
+            sl = smp.read_text(encoding="utf-8").splitlines()
+            first = next((i for i, l in enumerate(sl) if re.match(r"^## (1\b|.*Hero)", l)), len(sl))
+            reads.append(f"{Pd}/section-map.md lines 1-{first}")
+        reads.append(ranges(domp, ["Country content"]) or domp)
+        if not prompts.exists():                          # writing the prompts: the rules and the photo notes
+            reads.append("shared/rules/image-prompt-rules.md")
+            if key != "lunch-talks":
+                reads.append(ranges(P["checklist"] if key == "courses" else "products/customized-corporate/rules/customized-checklist.md",
+                                    ["Images", "Photos"]))
+            if key == "courses":
+                reads.append(ranges("products/customized-corporate/rules/customized-checklist.md", ["Photos"]))
+        else:
+            res["warnings"].append("image-prompts.md exists: images uploaded → check-photos.py --map + kti.finalPhotos (no need to read the prompts)")
+    res["read"] = [x for x in reads if x]
+    res["audit"], sha, n = audit_rows(str(Pd / "audit-log.md"))
+    if sha:
+        res["facts"]["last saved sha"] = sha
+    # warnings
+    for stray in ("generated_images", "outputs"):
+        if (ROOT / stray).exists():
+            res["warnings"].append(f"a stray image folder {stray}/ is in the project: move its files into the right "
+                                   f"images/ folder or the trash (AGENTS.md rule 11)")
+    if (ROOT / Pd / "page-copy.html").exists():
+        res["warnings"].append("page-copy.html is history (before 2026-11-26): the website is the copy now; never paste it back")
+    res["warnings"].append("first browser step: eval(localStorage.ktiTools); kti.version  (≠ "
+                           + (re.search(r"kti\.version = '([^']+)'", (TOOLS / "kti-browser.js").read_text(encoding="utf-8")) or [0, "?"])[1]
+                           + " → install it with the bridge)")
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=1)); return
+    f = res["facts"]
+    print(f"{country} · {P['title']} — Stage {st} ({STAGES[st]}) · {res['state']}")
+    if f:
+        print("Facts: " + " · ".join(f"{k} {v}" for k, v in f.items() if v))
+    print("Next: " + res["next"])
+    if res["issues"]:
+        print("Open setup items:\n  " + "\n  ".join(res["issues"][:12]))
+    print("Read now, in ONE batch of parallel reads:\n  " + "\n  ".join(res["read"]))
+    if res["audit"]:
+        print("Last audit rows:\n  " + "\n  ".join(res["audit"]))
+    print("Notes:\n  " + "\n  ".join(res["warnings"]))
+    print(f"End of the session: commit; tell the user the website state, the sha, and the next command ({P['cmd']} {country} …).")
+
+
+if __name__ == "__main__":
+    main()

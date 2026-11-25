@@ -19,3 +19,9 @@ shared/secrets/
 
 # Mock-up slices (remade any time with shared/tools/slice-mockups.py)
 **/templates/sections/
+
+# Bridge payloads (shared/tools/bridge.py) and first-build output: transient, never the record
+shared/tools/.bridge/
+
+# Image tools' own output folders: final images go only to countries/<Country>/<product>/images/ (user, 2026-11-26)
+generated_images/

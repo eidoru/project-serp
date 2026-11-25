@@ -83,7 +83,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore). No office location or business hours on the site → **not shown** (user, 2026-11-20; never invent them) |
 | National goal or vision | **Uraan Pakistan**, the National Economic Transformation Plan 2024–29 (5Es: Exports · E-Pakistan · Environment and Climate Change · Energy and Infrastructure · Equity, Ethics and Empowerment), launched 31 Dec 2024. Source https://www.dawn.com/news/1882254 (official site uraanpakistan.pk). User confirmed 2026-11-20 |
 | Key sectors | IT and digital services · textiles and export manufacturing · banking and financial services · energy · agriculture and food processing (user confirmed 2026-11-20) |
-| Photo style (people, dress, places) | *To write at the next Stage 5, from the three `image-prompts.md` files.* Product prompts then add only colours and mood |
+| Photo style (people, dress, places) | *To write at the next photo stage (Stage 4), from the three `image-prompts.md` files.* Product prompts then add only colours and mood |
 | Stand-in images | **83823** `2024/06/Leadership-Training-Courses-in-Pakistan.png` (meeting, 2000×1167) · **82865** (team at laptop, 300×200) · **81898** `2024/02/Lunch-and-Learn-Pakistan-1.png` (lunch & learn, 1152×672, has text). The library has few other people photos |
 
 ## Notes for this site
@@ -152,7 +152,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | **Live** (published by the user 2026-11-19 16:29; last Update 2026-11-20 15:50, REST sha `c9f98d857d11cfce` = `customized-corporate/page-copy.html`). From now on: Preview Changes only, the user clicks Update |
+| Status | done 2026-11-20 · **Live** (published by the user 2026-11-19 16:29; last Update 2026-11-20 15:50, REST sha `c9f98d857d11cfce` = `customized-corporate/page-copy.html`). Since 2026-11-26 every change is saved straight to the page by the agent (`shared/PIPELINE.md` → Saving) |
 | Page title (= H1) | Customized Corporate Training in Pakistan |
 | Page slug | customized-corporate-training-in-pakistan |
 | Page post ID | **84403** (created 2026-11-19) |

@@ -1,60 +1,40 @@
 # Claude Code entry point
 
-Claude Code reads this file automatically at the start of every session. The project's rules are agent-neutral and
-live in `AGENTS.md` (imported below), so every agent shares them. Only Claude-specific notes go here.
+Claude Code reads this file at the start of every session. The project's rules are agent-neutral and live in
+`AGENTS.md` (imported below) and `shared/PIPELINE.md`. Only Claude-specific notes go here.
 
 @AGENTS.md
 
 ## Claude-specific notes
-- **Sessions start at the project root** (this folder). Every path in the files is written from here.
-- **Start a job:** `/lunch-talk <Country>`, `/customized-page <Country>` or `/course-page <Country>` run the skills in
-  `.claude/skills/`, which follow the product's job guide.
-- **Browser:** use the **built-in browser** (the Claude app's browser pane, tools `mcp__Claude_Browser__*`), not Claude
-  in Chrome. "The browser" / "the pane" in the rules means this. If a login appears, the user signs in.
-- **Running page JavaScript:** the built-in browser's `javascript_tool` (`javascript_exec`). The pane blocks pop-ups,
-  so previews and drafts are saved with a fetch POST (`shared/tools/kti-browser.js` → `kti.save`, which picks Save Draft
-  or Preview Changes from the page's status).
-- **Hidden pane:** if `innerWidth` reads 0, the pane is hidden; set a viewport with `resize_window` before measuring.
-- **Getting content in and out without the browser** (2026-11-21): `shared/tools/wp-page.py` (fetch / preview, with the
-  site's Application Password in `shared/secrets/`). The pane cannot reach a local server (tested three times).
-  **User, 2026-11-21:** no Application Password for now (making one needs a 2FA code from a colleague). The user signs
-  in in the built-in browser instead; read the page there (REST + `admin-ajax.php?action=rest-nonce`) and, when its
-  Code Block sha matches `page-copy.html`, copy only the container around it (`shared/ideas.md`, Phase E2).
-- **Getting content out of the browser** (2026-11-20, the fallback): copying a long b64 by hand gets corrupted (an 8.9 KB copy went
-  wrong after 4.4 KB). Copy it in **≤1100-character slices**, and check each slice's sha256 against the browser's before
-  appending; then `shared/tools/unpack.py` checks the whole sha.
-- **Sessions in the Claude app** (user, 2026-11-21):
-  - **Three fresh sessions per page**, each ending at a checkpoint and a commit:
-    **1 Intake** (Stage 0 if the country is new, + Stage 1; ends when the section map is approved) ·
-    **2 Build + review** (Stages 2–4; ends after the first build is pasted and reviewed; every later tweak list gets its own tweak session) ·
-    **3 Photos + live** (Stages 5–8). The job guide works out the stage from the files, so a new session needs only
-    the job command (plus the user's numbered tweak list, if any).
-  - **Sidebar:** one section per country (create it at Stage 0 with `create_section`, reuse it if it exists); sessions
-    that are not page jobs go in **Project & tools**. Name page sessions `<Product> · <n> <stage>`, e.g.
-    "Lunch Talk · 2 Build + review". At the start of a job session, rename it and file it into its country's section.
-    Leave the user's own sections (e.g. "Lunch Talks") alone.
-  - **Tweak sessions** (user, 2026-11-24): `/<job> <Country> tweaks` + a numbered list. One list per session (job
-    guide §1 step 5). **Name it yourself first**, so the user never renames by hand: `list_sessions`
-    (`include_archived: true`, `limit: 200`), take the sessions in the country's section whose title is
-    `<Product> · Tweaks <n>`, and `set_session_title("self", "<Product> · Tweaks <highest n + 1>")` (none yet →
-    `Tweaks 1`), e.g. "Lunch Talk · Tweaks 3". Then `move_sessions(["self"])` into the country's section (create it if
-    it is missing). If the session list can't be read, use the next number after the last `Tweaks <n>` row in
-    `P/audit-log.md`, or 1, and say so. Each tweak round's audit row starts with `Tweaks <n>:` so the fallback works. At the
+- **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page` or `/course-page`
+  `<Country> [stage | tweaks | status | audit] [answers]` (the skills in `.claude/skills/`).
+- **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
+  user signs in. Page JavaScript: `javascript_tool` (`javascript_exec`). A hidden pane: `innerWidth` reads 0 → set a
+  viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it).
+- **The bridge** (`shared/PIPELINE.md` → The bridge): `preview_start` with the name **`kti-bridge`** (`.claude/launch.json`),
+  then `navigate` a tab to the `/send/<key>` URL that `bridge.py send` prints. The pane cannot fetch a local server from a
+  site's page, but it can open one, and a site's page can open it back (tested 2026-11-24 and 2026-11-26).
+- **Batch:** read the files `job.py` lists in one message of parallel `Read` calls; put browser steps that follow each
+  other into one `browser_batch` or one `javascript_exec`.
+- **Sessions in the Claude app** (user, 2026-11-21 and -24):
+  - Three fresh sessions per page (**1 Intake** · **2 Build** · **3 Photos**) plus one per tweak list
+    (`shared/PIPELINE.md` → Sessions). The job command alone is enough to start one: the files say where the job is.
+  - **Sidebar:** one section per country (create it at Stage 0 with `create_section`, or reuse it); sessions that are
+    not page jobs go in **Project & tools**. Leave the user's own sections (e.g. "Lunch Talks") alone.
+  - **Name and file every job session first:** `<Product> · <n> <stage>` (e.g. "Lunch Talk · 2 Build") with
+    `set_session_title("self", …)`, then `move_sessions(["self"])` into the country's section. **Tweak sessions:**
+    `list_sessions` (`include_archived: true`, `limit: 200`), take the country section's `<Product> · Tweaks <n>`
+    titles, and name this one `Tweaks <highest n + 1>` (none → 1); if the list can't be read, use the next number after
+    the last `Tweaks <n>` row of `P/audit-log.md` and say so. Each tweak round's audit row starts `Tweaks <n>:`. At the
     end, suggest archiving the session.
-  - **Next session:** when the user says "start the next session", use `start_session` with `context: "fresh"` and a
-    short brief (job command, stage, tweak list), then name and file it as above. Never fork or hand off to continue a
-    job: both copy the whole history. A session started this way is **nested** under this one, and each of its turns
-    can wake this session and re-send its whole history: **call `detach_session` on it straight after starting it**
-    (user, 2026-11-24), then check it is in its country's section (`move_sessions`). Then suggest archiving the old
-    session. The user may also start one themselves with the job command (never nested).
-  - **Next session as a card** (user, 2026-11-25): a proposed session (`start_session` `own_initiative`) that the user
-    starts with a click is nested too, and the click gives this session no turn to detach it (India Customized photos).
-    So the card's brief must say: **first call `detach_session("self")`, then name and file yourself** (not tested yet;
-    the tool may refuse a session the user placed). If it refuses, the new session says so in one line and carries on,
-    and this session detaches it at its next turn (that worked on 2026-11-25). When proposing a card, tell the user this.
-  - **Brief for a build session** (2026-11-24): don't list the full mock-ups as inputs. It works from `section-map.md`,
-    `DESIGN.md` and the slices in `templates/sections/`, and opens a full mock-up only when a slice isn't enough.
-- **Git** (user, 2026-11-24): a local repository only, with no remote. Commit, never push. A "push" request means
-  commit locally.
-- **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 11), not only into Claude's
-  auto-memory, so other agents and accounts get it too.
+  - **Next session:** when the user says "start the next session", `start_session` with `context: "fresh"` and a short
+    brief (the job command, the stage, the user's answers or tweak list), then **`detach_session` on it straight away**
+    (a nested session wakes this one on every turn), check it is in its country's section, and suggest archiving the old
+    session. Never fork or hand off to continue a job: both copy the whole history.
+  - **As a card** (`start_session` `own_initiative`): its brief says **first call `detach_session("self")`, then name
+    and file yourself**; if that is refused, the new session says so in one line and carries on, and this session
+    detaches it at its next turn (worked 2026-11-25). Tell the user this when proposing a card.
+  - A build session's brief names `section-map.md`, `DESIGN.md` and the slices in `templates/sections/`, not the full
+    mock-ups.
+- **Git:** a local repository with no remote. Commit, never push; "push" means commit locally.
+- **Memory:** anything worth keeping goes into the project files (`AGENTS.md` rule 13), not only Claude's auto-memory.

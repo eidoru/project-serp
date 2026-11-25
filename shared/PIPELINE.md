@@ -1,0 +1,243 @@
+# The pipeline: how every page job runs (every product, every agent)
+
+One procedure for Lunch Talks, Customized and course pages. Each product's job guide (`products/<product>/<JOB>.md`)
+adds only what is special to it. `C` = `countries/<Country>/`, `P` = `C/<product>/`. Written 2026-11-26 from the
+pipeline audit (user): it replaces `shared/rules/stages.md`, `shared/rules/token-saving.md`, the three `WORKFLOW.md`
+files and the shared half of the job guides. `shared/tools/job.py` names the parts of this file each session reads.
+
+## The stages
+| # | Stage | Ends with (the checkpoint) | Session |
+|---|---|---|---|
+| 0 | Set up country (`shared/NEW-COUNTRY.md`) | `new-country.py check` exits 0 | 1 Intake |
+| 1 | Read mock-ups | `section-map.md` written (with its SEO block); the user approves it | 1 Intake |
+| 2 | Build and save | the page is on the website with stand-in photos, SEO and page options set, checked at 5 widths | 2 Build |
+| 3 | Review and tweaks | the user signs off the layout | tweak sessions |
+| 4 | Photos (last) | final photos in, featured image and alt text set, final check passed, retro written | 3 Photos |
+
+Every save goes straight to the website (user, 2026-11-26): there is no preview step and no local copy of the page.
+The user's own enquiry-form test is **not part of any stage** (user, 2026-11-26): no stage, row or report mentions it.
+Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them.
+
+## Sessions and questions
+- **Three sessions per page**, each a fresh one: **1 Intake** (Stage 0 if needed + Stage 1) · **2 Build** (Stage 2) ·
+  **3 Photos** (Stage 4). Every tweak list (Stage 3, or later on a finished page) is **its own session**. A long session
+  re-sends its whole history with every message, so it costs far more than a fresh one.
+- **Answers come in the job command** (user, 2026-11-26). The kickoff prompts (`products/<product>/PROMPT.md`) carry the
+  decisions; anything not given uses the defaults in the job guide. **Never stop mid-session to ask** what a default
+  answers: write the question with its default under *Open questions* (in `section-map.md` or the checkpoint report) and
+  go on with the default.
+- **A checkpoint answer comes with the next session's command**, e.g. `/lunch-talk Malaysia — section map approved; 3:
+  use the mock-up's order`. The new session records it (`Approved: <date> (user: …)`), applies it and goes on. So a
+  session ends at its checkpoint; it does not wait for the answer.
+- **"Go through to the build"** in the kickoff (Customized: "…to the draft") pre-approves the section map with the
+  defaults: the agent records `Approved: <date> (user: go through, defaults)` and builds in the same session (one longer
+  session instead of two; the user reviews everything at once on the saved page).
+- Stop and ask only when the job cannot go on without the user: a sign-in, a password or key, a fact no page shows (a
+  price, a contact detail), a deletion, or publishing a draft. Ask everything open in **one** message.
+- **End of every session:** commit; then one line: what changed on the website (**live** / **draft saved** / nothing),
+  the sha saved now, and the next command for the user to type, ready to copy.
+
+## Every session starts the same
+1. `python3 -I shared/tools/job.py <product> <Country>` → the stage, the site facts, the last audit rows, and the files
+   (and parts of files) to read. A tweak session: add `--tweaks`.
+2. **Read everything it lists in one batch of parallel reads**, never one file per turn. Read nothing else unless the
+   work needs it (a full mock-up only when its slice is not enough).
+3. Tell the user in one line, e.g. *"Malaysia · Lunch Talk: Stage 2 (build). Section map approved 2026-11-27."*, then work.
+4. First browser step on a site: `eval(localStorage.ktiTools); kti.version`. Missing, or older than the
+   `kti.version` line in `shared/tools/kti-browser.js` → install it with the bridge (below).
+5. Before the first change of a session: `kti.page(<ID>)`. Its `sha` must be the last sha in `P/audit-log.md`; if not,
+   someone changed the page: say so in one line and work from what is saved now.
+
+## Saving to the website
+- **Every change is saved straight to WordPress** (user, 2026-11-26: "instead of doing previews, any changes from now on
+  to the web page is a direct update. And you will perform the updates for me."). A published page is **Updated**: the
+  change is live at once. A draft is saved as a draft. The agent does it; the user clicks nothing.
+- **How:** the REST helpers in `shared/tools/kti-browser.js`, in any signed-in tab of the site:
+  `kti.edit(ID, [[find, replace], …], {expectSha, formId})` for changes (find strings copied from `kti.grep` snippets,
+  never from memory) · `kti.put(ID, 'kti:page', {wrap: true, expectRaw})` for the first paste over the old content ·
+  `kti.create({title, slug, html})` for a new Customized page · `kti.settings(ID, {template, featured})` ·
+  `kti.finalPhotos(…)` at Stage 4 · `kti.undo(ID)` puts back the HTML of the last save.
+- **Safety, built into every save:** the page ID comes from `C/DOMAIN.md`; `expectSha` must be the sha saved now (else
+  someone changed the page: read it again); `kti.lint` (the `check-page.py` checks) must pass; the saved sha is read back.
+  **WordPress keeps a revision of every save**, so any earlier version can be restored (wp-admin → Revisions).
+- **Backup once:** before the job's first change, the page's saved content goes to `P/live-page.html` and is committed:
+  `await kti.backup(ID)` (prints its sha) → `await kti.toDisk('live-page', window._kti[ID].raw)` →
+  `python3 -I shared/tools/bridge.py take live-page P/live-page.html --sha <sha>` → commit. It is the page as it was
+  before the job, never refreshed: the revisions hold everything after it. A new Customized page has nothing to back up.
+- **No local copy of the page** (user, 2026-11-26): there is no `page-copy.html`. The builder's output is only the first
+  paste (it goes to the bridge folder, never into the repo); after that, the saved page is the only copy. Never re-paste a
+  builder's output over a page that has had tweaks.
+- **The editor, once per page** (Stage 2), for what REST cannot set: the Avada page options and Yoast. Open
+  `post.php?post=<ID>&action=edit` **after** the last REST save (the editor form posts its own copy of the content),
+  then `kti.options()` + `kti.seo({…})` + `kti.editorSave({expectId})` in one call. It refuses when its copy is old.
+  Close or reload that tab afterwards.
+- **One editor at a time.** WordPress may save an open editor's old copy over newer work. The user keeps their own editor
+  tabs of the page closed while the agent works (the kickoff hint says so); `kti.editorSave` refuses when another editor
+  holds the page.
+- **Publishing a draft** (a new Customized page) happens only when the user says so in chat, e.g. "publish when built"
+  in the job command: `kti.settings(ID, {publish: true})`. Never Schedule, never change Visibility or a published page's
+  slug, never set a published page to Draft (that unpublishes it). Deleting anything needs the user's OK each time.
+- After every save: one row in `P/audit-log.md` with the new sha and **live** / **draft saved**.
+
+## The bridge
+Moves files between disk and the browser without passing through the agent (`shared/tools/bridge.py`): a whole page,
+a backup or a form costs two or three tool calls instead of dozens of copied slices.
+- **Start it** once per session: Claude: `preview_start` with the name `kti-bridge` (`.claude/launch.json`). Other
+  agents: run `python3 -I shared/tools/bridge.py serve` in the background and open `http://127.0.0.1:8765/`.
+- **Disk → browser:** `python3 -I shared/tools/bridge.py send <file> --site https://<host> --key <key>`, open the
+  `/send/<key>` URL it prints in a browser tab (the tab lands on the site), then in that tab
+  `eval(localStorage.ktiTools); await kti.receive()` → the text is in `localStorage['kti:<key>']`.
+- **Install or update the browser helpers** on a site (key `ktiTools`): send `shared/tools/kti-browser.js` with
+  `--key ktiTools`, open the URL, then run this line in that tab (it works before the helpers exist):
+  `const [k,s,b]=location.hash.slice(5).split('.');const t=await new Response(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==s)throw new Error('sha '+h);localStorage.setItem(k,t);history.replaceState(null,'',location.pathname);eval(t);kti.version`
+- **Browser → disk:** `await kti.toDisk('<key>', text)` (the tab moves to the bridge), then
+  `python3 -I shared/tools/bridge.py take <key> <dest> --sha <sha>`. It writes only inside the project, and replaces an
+  existing file only when it is `live-page.html` and git has it.
+- Tested 2026-11-26 on india.knowlesti.com: 171 KB there and back, sha intact, 4 tool calls. **Fallback** if it ever
+  fails: `pack.py` + checked ≤1100-character slices + `unpack.py` (slow and costly: say so in the audit row).
+
+## Stage 0 · Set up country
+`shared/NEW-COUNTRY.md`. The country part once per country (one session, before any product session of that country
+starts: two sessions doing it together overwrite each other), the product part once per country × product. Read the open
+items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` exits 0. Commit.
+
+## Stage 1 · Read mock-ups
+- Mock-ups in `P/templates/` as `template-1.png`, `template-2.png`… in page order (no spaces).
+- An existing page (Lunch Talk staging post, course page): back it up now (Saving → Backup once) and read its words.
+- `python3 -I shared/tools/slice-mockups.py P` once (index in `P/templates/sections/index.md`; a missed cut:
+  `--cuts 544,1010`). Look at the slices; later stages look at a slice, never the whole mock-up again.
+- **`P/section-map.md`**, the same layout in every product, kept short (aim for under ~12 KB; a course page's *Course
+  facts* block comes on top):
+  - top line `Approved: <date> (user)` once approved (the next session's command carries the approval);
+  - **SEO** (user, 2026-11-26: SEO as early as possible, no separate yes): SEO title = the H1 · focus keyphrase (the
+    product's formula) · meta description 120–140 characters containing the keyphrase · breadcrumb title = the H1.
+    Check it with `python3 -I shared/tools/check-seo.py P/section-map.md --early`. A title wider than 600 px keeps the
+    full H1 (user, New Zealand 2026-11-24): the checker reports it, nobody shortens the H1;
+  - one row (or short block) per **checklist section**, in the page's order: mock-up section(s) · words and their source ·
+    **fixed** (`fixed-content.json`) or **country** words · corrections (`shared/rules/content-rules.md`) · Keep /
+    Simplify / Add (`shared/rules/fidelity.md`) · layout · parts · photo slots `IMG-xx` (ratio + one line) · icons;
+  - **Open questions**, each with the default the build will use.
+- First page of this product on the site: `P/DESIGN.md` (fonts, motifs, one row per section; the palette from
+  `python3 -I shared/tools/pick-colours.py P/templates/*.png --md`, never by eye, into *Build values*). It holds the
+  current look only.
+- The map: the country's one map (`C/map/`, Stage 0) — never a page's own (rule 9 in `AGENTS.md`).
+- Checkpoint: commit; the report lists the open questions with their defaults and the next command
+  (`/<job> <Country> — section map approved`).
+
+## Stage 2 · Build and save
+1. **Build:** `P/build-page.py` writes the page (one `<style>` + the markup in the product's wrapper) to the bridge
+   folder (`shared/tools/.bridge/out/`, its default). New site: start from `products/<product>/tools/starter-build.py`
+   (base CSS, theme fixes, global footer and the country map built in: `shared/tools/kti_starter.py`); take techniques
+   (never the look) from the closest finished builder, reading it in parts. Site facts come from `C/DOMAIN.md`, the
+   palette from `P/DESIGN.md` → *Build values*: change those files, not the builder. Stand-in Media Library photos in
+   every slot (`data-standin`).
+2. **Check before saving:** `python3 -I shared/tools/check-page.py <the built file>` exits 0 (one H1, 10 closed FAQs, the
+   form ID from `DOMAIN.md`, only `contact@knowlesti.sg`, © 2026–2027, no `url(data:…)` in `style=""`, no duplicate ids,
+   handwritten-line spacing U21) and `grep -i <other country>` on the builder returns nothing. Optionally render it
+   locally first (headless Firefox, `firefox --headless --screenshot --window-size <column width>,9000 file://…`).
+3. **Save** (Saving to the website): `bridge.py send <built file> --key page --site …` → `kti.receive()` →
+   existing page: `kti.put(ID, 'kti:page', {wrap: true, expectRaw: <sha of live-page.html>, formId})` · new Customized
+   page: `kti.create({title, slug, html: 'kti:page', formId})` (post ID, edit URL, link → `C/DOMAIN.md`). Then
+   `kti.settings(ID, {template: '100-width.php'})` (the name in `DOMAIN.md`).
+4. **Page options + SEO in the editor, once:** a fresh editor tab: `kti.options()` (title bar, footer widgets, copyright,
+   Show First Featured Image: all off; template 100% Width) + `kti.seo({title, description, keyphrase, breadcrumbs})`
+   from the section map + `kti.editorSave({expectId})`. Any `NOT FOUND` option: set it by hand once and note its field
+   name in `DOMAIN.md`.
+5. **Check, in one call each:** `kti.report('<page path>')` = the live check (logged out) + the layout at 320 / 375 / 768
+   / 1440 / 1920 (`kti.layoutAt`): no sideways scroll, nothing too wide, even card rows, the same section padding, one
+   H1, FAQs closed, no broken images, no heading over a photo, no slideshow or title bar. Fix and save again until clean.
+   A **draft** page is not public: `kti.report(<preview link>, widths, {loggedOut: false})`.
+6. **Compare each section with its mock-up slice** → `P/review-notes.md` (*matches* / *differs on purpose* / *needs
+   fix*), once. Screenshots only where the look itself is the question (small scale).
+7. Status row → `built <date> (live)` / `(draft)`; one audit row; commit. The checkpoint: the user looks at the page
+   and sends a tweak list (a tweak session) or the sign-off.
+
+## Stage 3 · Review and tweaks
+- **One numbered list = one session = one round** (user, 2026-11-24). Name and file the session as `CLAUDE.md` says.
+  No list in the command → ask for it (the only question). Quick follow-ups on what this round just changed ("a bit more")
+  stay in the session; a new list goes in a new session.
+- **A round:** `kti.page` (sha = the last audit row) → for each item, `kti.grep` the part to change → try a design change
+  in the open page tab first (DOM only, nothing saved) → **one** `kti.edit` with every change of the list (or a few, if
+  the list is long) → `kti.report` at the widths the user asked for (quick = one width, full = five; full is the default
+  when the list changed layout) → `review-notes.md`: the list, what changed, the new sha → one audit row → commit.
+- For a taste question, show 2–3 options side by side in the page tab (DOM only) and save the one the user picks.
+- **Learn before you commit** (user, 2026-11-24): sort each item, and write each lasting one down with the date where
+  `AGENTS.md` rule 13 says: **one-off** (this page's words, or a fix of your own mistake) → `review-notes.md` only ·
+  **this product's look on this site** → `P/DESIGN.md` · **would come up again** (the user said "always" / "never", or it
+  corrects what a rule or the starter does by default) → the product's `rules/` or `shared/rules/`, and the starter
+  default. **Unsure** → treat it as one-off and list it at the end ("say 'rule' to make it a rule"): no question.
+  End by listing what you wrote and where, so the user can say "no, one-off".
+- A sign-off (any message or command that says so): `Signed off: <date> (user)` at the top of `review-notes.md`,
+  Status row `signed off <date>`. A tweak session never starts Stage 4.
+
+## Stage 4 · Photos (last)
+1. **Measure the slots** in one call: `kti.slotsAt('<page path>')` (820 / 880 / 920 / 1024 / 1280 / 1440 / 1920 / 2560
+   px: a side-header site's column is narrowest between the round widths, and a 1280 px laptop gets the stacked layout).
+   Ratios and safe areas come from these numbers.
+2. **`P/image-prompts.md`**, one file, one block per slot in page order (`shared/rules/image-prompt-rules.md`). Its top
+   block is the **saving instruction** for ChatGPT, word for word from that file. Commit. Checkpoint: the user generates
+   the images (ChatGPT saves them as `.webp` straight into `P/images/`), uploads them to the Media Library, and starts the
+   next session with "images uploaded".
+3. **When the images are in:** `python3 -I shared/tools/check-photos.py P --map shared/tools/.bridge/out/images.json`
+   (names, `.webp`, exact sizes, weight; it also fails while a stray image folder exists; `--map` writes the slot list) →
+   `bridge.py send shared/tools/.bridge/out/images.json --key images --site …` → `kti.receive()` → **one call:**
+   `kti.finalPhotos(ID, 'kti:images', {expectSha, formId})` finds
+   each upload by file name, swaps it into its slot (src, size, alt; `data-standin` → `data-media`), sets the **Media
+   Library alt text** (user, 2026-11-26: automatic, no question) and the **featured image** = IMG-01 (Yoast uses it as the
+   Facebook / X image). Slots it lists as `todo` (backdrops drawn in CSS) → one `kti.edit`. No `data-standin` or
+   `data-placeholder` may be left: the save then runs the final lint.
+4. **Final check:** `kti.report('<page path>')` (logged out, 5 widths): no 404 links, all images load, `ogIsHero`,
+   10 FAQs closed with one open at a time, the form shows with its CAPTCHA, SEO title / meta / breadcrumb = the H1,
+   no "Lorem", "undefined", stand-ins, placeholders, wrong durations or contact details. One report to the user.
+5. **Learn:** new rules where `AGENTS.md` rule 13 says · `P/retro.md`, at most about 6 lines under **Slow · Broke ·
+   Learned · Next time** (a longer session audit only on request) · every *Next time* item becomes a rule now or a row in
+   `shared/ideas.md` · `P/DESIGN.md` still the current look only.
+6. Status row → `done <date>`; one audit row; commit.
+- Photos uploaded again under the same file names: add `?v=2` to their URLs (browsers keep the old file for months), or
+  use new file names.
+
+## Audit (read-only, on request)
+`/<job> <Country> audit`: nothing is saved. `kti.page` (sha = the last audit row?), `kti.report` on the live page, the
+files against `DOMAIN.md` and the git history. Append an *Audit check* section with the open items to `P/audit-log.md`.
+
+## The audit log and the Status row
+`P/audit-log.md`, one row per action, written as you go, **one line each** (about 200 characters; the detail goes in
+`review-notes.md`):
+```
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-11-27 | 2 | First paste on 79787 (sha 1efc95c88497a89d), options + SEO set, report clean at 5 widths | live |
+```
+The product's **Status** row in `C/DOMAIN.md` holds exactly one of: `not started` · `section map approved <date>` ·
+`built <date> (live|draft)` · `signed off <date>` · `done <date>` (older pages: *Live, checked <date>* = done). `job.py`
+reads it, with the files, to find the stage.
+
+## Token rules
+Every tool call re-sends the whole session so far, so the number of calls and the size of what is read early cost the
+most (2026-11-26).
+- **Fewer, bigger calls:** batch reads in parallel; one `kti.edit` per tweak list; `kti.report` / `kti.layoutAt` /
+  `kti.slotsAt` check every width in one call; `job.py` replaces working out the stage by hand.
+- **Never pass bulk text through the conversation:** pages, backups, forms and helpers go through the bridge. Never paste
+  a file into a JavaScript call, never print a whole page.
+- **Read less, read late:** only what `job.py` lists; files in parts (a builder by its sections, the last round of
+  `review-notes.md`); `DOMAIN.md` + `DESIGN.md` replace re-reading mock-ups after Stage 1.
+- **Numbers, not pictures:** compact JSON from the page; screenshots only when the look itself is the question, at
+  small scale (in a hidden pane, set `img.loading='eager'; img.decoding='sync'` first, or photos look blank).
+- **Write short:** one-line audit rows, a short section map, no restating of rules in logs.
+- **No questions mid-session** (they cost a full turn): defaults, then the checkpoint report.
+- Start new countries from the starters and the shared modules, never by rewriting a builder from scratch.
+
+## Products at a glance
+| | Lunch Talks | Customized | Corporate Training Courses |
+|---|---|---|---|
+| Page | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | a new page the agent creates | the existing *21st Century Skills in the Workplace* course page |
+| Words | the staging post (mock-ups = design only) | the checklist + mock-up copy for gaps | the checklist + the old page's course facts + mock-up copy |
+| Checklist | `lunch-talk-checklist.md` (13) | `customized-checklist.md` (12) | `course-checklist.md` (28 + footer) |
+| Wrapper · ids | `.lt-page` · `lt-…` | `.ct-page` · `ct-…` | `.ctc-page` · `ctc-…` |
+| H1 | "[Topic] Lunch Talk in [Country]" | "Customized Corporate Training in [Country]" | "[Course] Training Course in [Country]" |
+| Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" |
+| Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` |
+| Form | the Lunch Talk form | the Nigeria Customized form | a course copy of the domain's Customized form |
+| Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` |
+| Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) |
+| Saving | Update (published) | draft saves; publish when the user says; then Update | Update (published) |

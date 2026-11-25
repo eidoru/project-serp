@@ -6,9 +6,10 @@
 
 Errors (exit 1): the old country's name, or its code as a quoted value ("yy"), is still in the file · any
 `phone_international_country` ≠ --iso2 · `contact@knowlesti.sg` missing · "Knowles Training Institute <Country>"
-missing · the sender address missing · another email address than those two · the subject missing (with --subject).
+missing · the sender address missing · another email address than those two (the fields' placeholder
+"name@company.com" is allowed: India, 2026-11-25) · the subject missing (with --subject).
 It reads the export's values, not its exact layout, so it works for the Lunch Talk, Customized and course forms.
-Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; the checklist is in shared/rules/forminator-form.md).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; the method is in shared/rules/forms.md).
 """
 import argparse, json, re, sys
 
@@ -52,7 +53,8 @@ def main():
     if a.subject and a.subject not in text:
         errors.append(f"subject missing: {a.subject}")
     emails = sorted(set(e.lower() for e in re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}", text)))
-    other = [e for e in emails if e not in ("contact@knowlesti.sg", a.sender.lower())]
+    placeholders = {"name@company.com", "you@company.com", "email@example.com"}   # field placeholders (shared/rules/forms.md)
+    other = [e for e in emails if e not in ("contact@knowlesti.sg", a.sender.lower()) and e not in placeholders]
     if other:
         errors.append(f"other email addresses: {', '.join(other)}")
     info["emails"] = emails

@@ -20,7 +20,7 @@ within `shared/rules/design-rules.md`). First applied: Pakistan, 2026-11-19 (pag
 | 1 | `ct-hero` | **Hero** | **No eyebrow** above the H1 (design rule U23; user, 2026-11-25) · **H1 "Customized Corporate Training in [Country]"** (only H1) · 1-line subtitle (e.g. "Tailored learning for high-performing [Country] organizations.") · short description: Knowles helps organizations run existing courses, customize proven programs or build bespoke learning (fixed) · hero image: a corporate team in a training workshop with a facilitator, recognisably [Country] · 2 buttons: **start your enquiry** (→ `#ct-enquire`) and **browse corporate courses** (→ course hub, new tab) |
 | 2 | `ct-formats` | **Training formats strip** | 5 quick facts: in-house at your office · live online anywhere in [Country] · blended learning · 1,500+ courses · tailored to your team and goals |
 | 3 | `ct-why` | **Start with what you see at work** | Heading "Start with what you see at work" + intro: you don't need to diagnose the training need yourself (fixed) · **4 example quotes**: problems a manager might describe in their own words (e.g. "Our new supervisors were promoted for technical skill, not for leading people."). They are examples, not testimonials: no names or companies · **3 promises**: no training brief needed · reply within one working day · ask before you commit · (optional) [Country] city/workplace image, up to half the section |
-| 4 | `ct-enquire` | **Enquiry form** | Heading (e.g. "What would you like your team to achieve?") + intro · **form: the Nigeria Customized form** (`forminator-form.md`; user, 2026-11-19: "keep the Nigeria form", this overrides the checklist's SG-form layout and "Training topic or course title" field) · privacy note: details used only to respond, with a link to the privacy policy · (optional) image of professionals in [Country], up to half the section, darkened/faded |
+| 4 | `ct-enquire` | **Enquiry form** | Heading (e.g. "What would you like your team to achieve?") + intro · **form: the Nigeria Customized form** (`shared/rules/forms.md`; user, 2026-11-19: "keep the Nigeria form", this overrides the checklist's SG-form layout and "Training topic or course title" field) · privacy note: details used only to respond, with a link to the privacy policy · (optional) image of professionals in [Country], up to half the section, darkened/faded |
 | 5 | `ct-approach` | **Three ways to build the right program** | Heading + intro · 3 options, each icon + name + 1–2 lines: **Run an existing course** (from 1,500+ courses) · **Customize a course** (sector, team and objectives) · **Develop a bespoke program** · (optional) card band with a button to the enquiry form |
 | 6 | `ct-fit` | **What we can fit to your team** | Heading + intro · image: colleagues in [Country] planning a tailored program · 6 elements (icon + name + 1 line): objectives and content · examples and industry context ([Country] market) · activities and scenarios · roles and experience levels · duration and format · sequence and pathways |
 | 7 | `ct-journey` | **A clear next step at every stage** | Heading + intro · 4 numbered steps (name + 1 line): Tell us your priorities · We clarify the requirement · We recommend an approach · You review the proposal (content, format, timeline and investment) |
@@ -49,7 +49,7 @@ within `shared/rules/design-rules.md`). First applied: Pakistan, 2026-11-19 (pag
 ## Photos (~4, `shared/rules/fidelity.md`)
 Hero · Fit-to-your-team · CTA skyline background · (optional) one more. Topic tiles, map and footer are SVG/CSS.
 - **Prompt ratios (2026-11-19, Pakistan):** these slots fill their layout (`aspect-ratio:auto`), so their shape changes with
-  width. Measure each slot on the preview at 820 / 1024 / 1280 / 1440 / 1920 px and pick a ratio that crops well across the range
+  width. Measure each slot on the saved page (`kti.slotsAt`, 820–2560 px) and pick a ratio that crops well across the range
   (Pakistan: hero 0.87–1.33 → 1:1, fit 0.70–1.78 → 1:1, CTA background 1.9–2.9 → 12:5). Give each prompt a safe area
   that avoids the overlaps (hero panel diagonal, facts strip, CTA gradient).
 - **Frame people close (user, 2026-11-19, Pakistan):** the hero and fit photos came back as wide room shots with small people,
@@ -61,8 +61,10 @@ Hero · Fit-to-your-team · CTA skyline background · (optional) one more. Topic
   Pakistan's hero is the only kept exception.
 
 ## SEO & final checks
-Yoast SEO title = H1 · keyphrase "customized corporate training in [Country]" · meta description 120–140 chars
-with the keyphrase · Facebook/X image = hero · featured image = hero. Then Stage 7.
+Written in the section map (Stage 1), set at the first save (Stage 2), no separate yes (user, 2026-11-26): Yoast SEO
+title = H1 · keyphrase "customized corporate training in [Country]" · meta description 120–140 chars with the keyphrase ·
+breadcrumb = H1. At Stage 4: featured image = hero (Yoast's Facebook/X image follows it).
 
-- **Media Library alt text (user, 2026-11-19, Pakistan):** when the final images are uploaded, also set each item's alt text
-  in the Media Library (same text as the page `<img>`, from `image-prompts.md`). Uploads arrive with it empty. It saves at once, so ask first.
+- **Media Library alt text (user, 2026-11-19, Pakistan; automatic since 2026-11-26):** when the final images are uploaded,
+  each item's alt text is set in the Media Library too (the same text as the page `<img>`, from `image-prompts.md`;
+  uploads arrive with it empty). `kti.finalPhotos` does it, without asking.

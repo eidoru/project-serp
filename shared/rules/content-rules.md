@@ -1,12 +1,12 @@
 # Content rules — where the words come from (every product)
 
 Merged 2026-11-21 from the Customized (2026-11-19) and Corporate Training Courses (2026-11-20) content rules.
-Each product's `rules/content-notes.md` says **where its words come from** (staging post, checklist, old page). This
+Each product's job guide (`products/<product>/<JOB>.md` → About) says **where its words come from** (staging post, checklist, old page). This
 file holds what is the same everywhere: how to transcribe and correct mock-up copy, and the honesty rules.
 
 ## Sources, in order
 1. **The product checklist** decides what each section contains and how many items.
-2. **The product's own source** (its `content-notes.md`): the Lunch Talk staging post, the Customized checklist, the
+2. **The product's own source** (its job guide): the Lunch Talk staging post, the Customized checklist, the
    old course page's facts.
 3. **The mock-ups** give the look, and the **wording** wherever the checklist leaves it open (headings, intros,
    labels, card lines), except for Lunch Talks, where the mock-ups are design only.
@@ -32,7 +32,7 @@ every fix under *Corrections*:
 | Wrong emails, phones, addresses | `contact@knowlesti.sg`; a phone or address only if `DOMAIN.md` has a real one |
 | Old years (© 2024) | the current year; the footer © line: `2026–2027` (`footer.md`, user 2026-11-24) |
 | Links to things that don't exist ("Download full course catalogue") | the closest real page (hub, category page, Customized page), or drop it |
-| US/UK spelling mix | one spelling throughout: the domain's first-page decision |
+| US/UK spelling mix | one spelling throughout: the domain's (the job guide's default) |
 
 ## Honesty (never invent proof or prices)
 - **Testimonials, client names, job titles, companies, star ratings, statistics, awards, certifications and "trusted

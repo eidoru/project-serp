@@ -9,7 +9,7 @@ Rules decide behaviour and must-haves.)
 | # | Rule | How to apply |
 |---|---|---|
 | D1 | **No section numbers.** No big "01, 02…" markers on sections. Numbers inside a section's own list (steps, habits, FAQs) are fine. | Templates show "01 —— LUNCH TALK". Keep only the small label (eyebrow) and drop the number. |
-| D2 | **Section spacing: 24px** top and bottom of every section (or the domain's own section padding). | `.lt-section{padding:24px 0}` as the default. |
+| D2 | **Section spacing: 24px** top and bottom of every section (or the domain's own section padding). | `.lt-section{padding:24px 0}` in the SOP. Lunch Talks default since New Zealand (user, 2026-11-24): **48px, 36px on phones**. |
 | D3 | **Boxes/cards contrast with their section background.** No pale card on a same-colour pale section. | Check each card against its section background in review. |
 | D4a | **Hover must animate smoothly on every card, including cards that are links.** A general `.lt-page a{transition:…}` rule silently overrides `.lt-hover`'s transition, so the lift jumps. Scope it as `.lt-page .lt-hover{transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s …}` (user, 2026-11-18). | |
 | D4 | **Card hover:** a quiet lift with a shadow, about 3px, nothing else changes. Cards with an icon get a shadow in the **icon's colour**. | `transform:translateY(-3px)` + `box-shadow` using a `--lt-icon-color` var per card. |
@@ -23,17 +23,17 @@ Rules decide behaviour and must-haves.)
 | D12 | **Global footer** must be the standard KTI footer, localised to the country. | Spec: `footer.md`. **Built inside each Lunch Talk page** (user, 2026-11-18). The site-wide theme footer is changed only with the user's OK. |
 
 ## Added by the user directly (all domains: the *essence* that carries over)
-Domain-specific looks (colours, the CTA treatment, hero layout…) live in `countries/<Country>/<product>/DESIGN.md` (Qatar: `countries/Qatar/DESIGN.md`).
+Domain-specific looks (colours, the CTA treatment, hero layout…) live in `countries/<Country>/<product>/DESIGN.md`.
 These rules are behaviour and structure, and apply everywhere unless the user says otherwise for a domain.
 
 | # | Rule | Added |
 |---|---|---|
 | U1 | Never build the logo / menu top bar from templates. | 2026-11-18 |
 | U2 | Pages span full width (page template *100% Width*, or the domain's equivalent). | 2026-11-18 |
-| U3 | **Every section spans the entire content width**, edge to edge: neutralise the theme's content padding, row max-width and builder column spacing with page-scoped CSS (`body:has(.lt-page)…`), so the preview matches before Update. | 2026-11-18 |
-| U6 | Maps: accurate (real boundary data + geocoded places), and **no sea or neighbouring-country labels**. | 2026-11-18 |
-| U8 | Section order: … Related → **FAQ → closing CTA → Get in touch** (user override of D9). Confirm on the first page of a new domain. | 2026-11-18 |
-| U9 | Get in touch: only the small "GET IN TOUCH" label above the info panel + form (no heading, intro, rule or promise strip). Confirm on the first page of a new domain. | 2026-11-18 |
+| U3 | **Every section spans the entire content width**, edge to edge: neutralise the theme's content padding, row max-width and builder column spacing with page-scoped CSS (`body:has(.lt-page)…`). | 2026-11-18 |
+| U6 | Maps: accurate (real boundary data + geocoded places), and **no sea or neighbouring-country labels**. **One map per country, the same on every product** (same borders, cities and labels; each page colours it with its palette): `C/map/map-config.json` → `page`, drawn by `kti_build.country_map` (user, 2026-11-26). | 2026-11-18, -26 |
+| U8 | Lunch Talk section order: … Related → **closing CTA → FAQ → Get in touch** (the SOP order; Pakistan 2026-11-23, New Zealand, India). Qatar keeps FAQ → CTA (user, 2026-11-18). A default, not a question (2026-11-26). | 2026-11-18, -26 |
+| U9 | Lunch Talk Get in touch: the full heading + intro + 3 promises above the info panel + form (Pakistan, New Zealand, India). Qatar keeps only the small "GET IN TOUCH" label. A default, not a question (2026-11-26). | 2026-11-18, -26 |
 | U10 | **Button pairs (hero, CTA) sit side by side in one row**; size the text column so they fit. They stack only on phones. | 2026-11-18 |
 | U11 | Both "Browse" buttons say **"Browse Lunch Talk Topics"** and open the lunch-talks hub in a new tab. | 2026-11-18 |
 | U12 | Hero: no extra space under its content on wide screens (no min-height growth). | 2026-11-18 |
@@ -56,5 +56,6 @@ footer stays · Claude doesn't publish unless asked · keep our accurate map (do
 no green "Need a programme…" band · ignore the generic-hero rule · **photos hidden on phones (≤767px viewport, any pixel density; 2026-11-19, Qatar DESIGN.md)**. **Undecided** (applied, then undone): hide hero
 ≤1279px and big photos ≤1024px, 64px section padding, and the 11 fixes (no text <12px, icon titles on one line,
 complete card rows, buttons in one row at 320px, reCAPTCHA 88%/80%, 32px subtitle→content, reduced-motion = no lift,
-mask fade instead of overlay, page title = H1, Media alt text). **Open:** "hybrid" (SOP requires it, the checklist bans it).
-Ask the user before applying any undecided item on the next page.
+mask fade instead of overlay, page title = H1, Media alt text). "Hybrid" (SOP requires it, the checklist bans it): the
+default is **yes** (every domain so far). **Default since 2026-11-26: none of the undecided items is applied** (the user's
+answer on every domain); the job command may ask for any of them. Media alt text is now always set (Stage 4).

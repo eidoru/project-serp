@@ -5,99 +5,78 @@ read `AGENTS.md` load it automatically; Claude Code loads it through `CLAUDE.md`
 root, and every path in every file is written from here.**
 
 ## Start a job
-Pick the product, then follow its job guide. It works out the stage from the files on disk and says what to read.
-
 | Product | Job guide | Trigger (any agent) | Claude Code |
 |---|---|---|---|
-| Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–8 \| tweaks \| status]` | `/lunch-talk <Country>` |
-| Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> [stage 0–8 \| tweaks \| status \| audit]` | `/customized-page <Country>` |
-| Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> [stage 0–8 \| tweaks \| status \| audit]` | `/course-page <Country>` |
+| Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| status \| audit] [answers]` | `/lunch-talk <Country> …` |
+| Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> […]` | `/customized-page <Country> …` |
+| Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> […]` | `/course-page <Country> …` |
 
-A new country starts with Stage 0: `shared/NEW-COUNTRY.md`.
+Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
+finds the stage from the files and lists what to read. Kickoff prompts that give every answer up front (so the agent asks
+nothing later): `products/<product>/PROMPT.md`. A new country starts with Stage 0: `shared/NEW-COUNTRY.md`.
 
 ## What this project is
 We turn **template images** (full-page design mock-ups) of a KTI page into a **working page** on that country's
 WordPress site (`https://<country>.knowlesti.com/`). One site holds all three products.
-
-| | Lunch Talks | Customized | Corporate Training Courses |
-|---|---|---|---|
-| Page | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | a new page the agent creates | the existing *21st Century Skills in the Workplace* course page |
-| Words come from | the staging post (mock-ups = design only) | the user's checklist + mock-up copy | the user's checklist + the old page's course facts + mock-up copy |
-| Saving | Preview Changes; the user clicks Update | Save Draft; the user publishes (then as Lunch Talks) | Preview Changes; the user clicks Update |
-| Checklist | `products/lunch-talks/rules/lunch-talk-checklist.md` (13 sections) | `products/customized-corporate/rules/customized-checklist.md` (12) | `products/corporate-training/rules/course-checklist.md` (28 + footer) |
-| Form | Lunch Talk form (Qatar 90291 export) | Nigeria Customized form (Pakistan 84407 export) | a course copy of the domain's Customized form |
-
-- **The agent:** reads the mock-ups, builds the page with **stand-in Media Library images**, and writes the **image
-  prompts** for ChatGPT.
-- **ChatGPT (third party):** generates the images. The user saves and uploads them.
-- **User:** approves each stage, uploads images, tests the enquiry form (independent of the stages: it holds up nothing, 2026-11-25), and clicks Update / Publish.
+- **The agent:** reads the mock-ups, builds the page with stand-in Media Library photos, **saves every change straight to
+  the site** (user, 2026-11-26), writes the image prompts, and puts the final photos in.
+- **ChatGPT (third party):** generates the images and saves them as `.webp` into the page's `images/` folder (rule 11).
+- **User:** answers in the job commands, approves each checkpoint, uploads the images to the Media Library, says when a
+  new draft page may be published, and tests the enquiry forms themself, outside the runs.
 
 ## The stages (the same for every product)
-0 set up country · 1 read mock-ups · 2 build · 3 put on website · 4 review and tweaks · 5 photos (image prompts) ·
-6 final photos + SEO · 7 live check · 8 learn. Each product's `WORKFLOW.md` has the detail. Each stage ends with a
-**checkpoint**: the agent stops and the user approves.
+0 set up country · 1 read mock-ups (section map + SEO) · 2 build and save · 3 review and tweaks · 4 photos (last).
+Each ends with a **checkpoint**; the user's answer comes with the next session's command. Detail: `shared/PIPELINE.md`.
 
 ## Folder layout
 ```
-AGENTS.md  CLAUDE.md  .claude/skills/       ← entry points (this folder)
+AGENTS.md  CLAUDE.md  .claude/ (skills, launch.json)   ← entry points
 shared/
-├── NEW-COUNTRY.md        ← Stage 0 for every product
-├── DOMAIN-TEMPLATE.md    ← becomes countries/<Country>/DOMAIN.md (country part + one part per product)
-├── domains.md            ← every domain and its page builder (old = Avada, new = Elementor)
-├── VISUAL-PATTERNS.md    ← the family look of the live pages (visual language only, not a strict guide)
-├── ideas.md              ← "next time" ideas from retros, with a status
-├── rules/                ← rules for every product (design, layout, WordPress, forms, content, photos, tokens, footer)
-├── tools/                ← tools for every product (new-country.py, make-map-data.py)
-├── reference/            ← reference screenshots
-└── archive/              ← finished project documents (the 2026-11-21 restructure plan + Phase E report)
-products/<product>/       ← lunch-talks · customized-corporate · corporate-training
-├── <job guide>.md        ← how to run a job: find the stage, what to read, where to stop
-├── WORKFLOW.md           ← Stages 0–8 for this product
-├── PROMPT.md             ← kickoff prompts
-├── rules/                ← only what is different for this product (checklist, form notes, content notes)
-└── tools/                ← this product's tools
-countries/<Country>/      ← spaces → hyphens (Saudi-Arabia)
-├── DOMAIN.md             ← site facts: a country part + one part per product
-├── map/                  ← map-config.json + <country>-map.json (one map for every product)
-└── <product>/            ← one folder per product, the same files in each:
-    ├── DESIGN.md             ← this product's look on this site (the current look only)
-    ├── build-page.py         ← builds the page → page-copy.html
-    ├── page-copy.html        ← exactly what was last pasted into the page
-    ├── live-page.html        ← the page's saved content, fetched before every paste, then committed
-    ├── templates/            ← template-1.png… (the mock-ups, no spaces in names)
-    ├── images/               ← final ChatGPT images (.webp), as uploaded
-    ├── image-prompts.md      ← every ChatGPT prompt in one file
-    ├── section-map.md        ← mock-up sections → checklist sections (approved before any HTML)
-    ├── review-notes.md       ← mock-up vs page, review rounds, sign-off
-    ├── audit-log.md          ← one row per action, written as you go
-    └── retro.md              ← end of job: Slow / Broke / Learned / Next time
+├── PIPELINE.md        ← how every job runs: stages, sessions, saving, the bridge, checks, token rules
+├── NEW-COUNTRY.md     ← Stage 0 for every product
+├── DOMAIN-TEMPLATE.md ← becomes countries/<Country>/DOMAIN.md
+├── domains.md         ← every domain and its page builder (old = Avada, new = Elementor)
+├── ideas.md           ← "next time" ideas, with a status
+├── VISUAL-PATTERNS.md ← the family look of the live pages (reference only)
+├── FORM-TEST.md       ← the user's own form-test values (agents don't read it)
+├── rules/             ← design, layout, content, fidelity, footer, forms, image prompts, WordPress, SVG styles
+├── tools/             ← job.py, bridge.py, kti-browser.js, new-country.py, the builders' modules, the checkers
+└── archive/           ← finished project documents
+products/<product>/    ← lunch-talks · customized-corporate · corporate-training
+├── <JOB>.md           ← this product's specifics: page, words, defaults, stage notes
+├── PROMPT.md          ← kickoff prompts for the user
+├── rules/             ← the checklist (and fixed words: fixed-content.json for courses)
+└── tools/             ← the starter builder
+countries/<Country>/   ← spaces → hyphens (Saudi-Arabia)
+├── DOMAIN.md          ← site facts: a country part + one part per product (with its Status row)
+├── map/               ← map-config.json + <country>-map.json: ONE map for every product
+└── <product>/         ← DESIGN.md · build-page.py · live-page.html (the page before the job) · templates/ ·
+                          images/ · image-prompts.md · section-map.md · review-notes.md · audit-log.md · retro.md
 ```
-One page per product per country: no page-slug folders. Country folders always go under `countries/`.
+One page per product per country. There is no local copy of a page: after the first save, the website (and its
+revisions) is the only copy.
 
 ## Words used in these files
-- **"Claude"** in the rules and logs means **whichever AI agent is running the job**. **"Team Claude SOP"** is a document.
-- **"The browser"** means the one browser this agent drives for the job. Older notes call it "the built-in browser" or
-  "the pane" (Claude's in-app browser).
-- **"Session"** means one conversation with the agent. Start a fresh one for each page.
-- **"Step"** in older logs = **"stage"** now. Old step numbers in dated logs are history: leave them.
+- **"Claude"** in older rules and logs means whichever AI agent runs the job. **"Team Claude SOP"** is a document.
+- **"The browser"** is the one browser this agent drives for the job (Claude: the built-in browser pane).
+- **"Session"** = one conversation with the agent. **"Stage"** = a step of the pipeline (older logs: "step"; old stage
+  numbers 0–8 in dated logs are history).
 - `C` = `countries/<Country>/` · `P` = `countries/<Country>/<product>/`.
 
 ## What the agent needs
 | Need | Why |
 |---|---|
-| Read and write files in this folder, run `python3` | builders, `shared/tools/`, `products/*/tools/` |
+| Read and write files here, run `python3` (and `node --check` for the browser helper) | builders, tools |
 | **See images** | the mock-ups are PNG files |
-| **A browser the user is signed in to** (wp-admin of the domain) that can open pages, read them and **run JavaScript in the page** | building in the Avada editor, the browser helpers, REST checks |
-| Screenshots at set widths (only when the look itself is the question) | review |
-| Network access for `shared/tools/make-map-data.py` (geoBoundaries, OpenStreetMap Nominatim) | the map, once per country |
+| **A browser the user is signed in to** (the domain's wp-admin) that can run JavaScript in the page and open `http://127.0.0.1:8765` | saving by REST, the bridge, the checks |
+| Network access for `shared/tools/make-map-data.py` (geoBoundaries, Nominatim) | the map, once per country |
 
-Use **one** browser for the whole job, and never a second editor on the same page. An agent without a browser that
-can run page JavaScript can still do Stage 1 (section map) and Stage 5 (image prompts) but not the build: say so and
-stop rather than improvise another way of saving the page.
+Use **one** browser for the whole job. An agent without such a browser can still do Stage 1 (section map) and the image
+prompts, but not save: say so and stop rather than improvise another way of saving.
 
 ## Sources and which one wins
 1. **The user's direct instructions** (recorded in the files with dates).
-2. **The product's `rules/`**, then **`shared/rules/`** where the product says nothing.
+2. **The product's `rules/`** and job guide, then **`shared/rules/`** where the product says nothing.
 3. **The product checklist:** what every section contains.
 4. **Template images:** layout and look (plus copy, for Customized and courses, wherever the checklist leaves it open).
 5. **Team Claude SOP** (Google Doc, *read-only, never edit it*, even though the link grants Editor):
@@ -107,29 +86,37 @@ stop rather than improvise another way of saving the page.
 ## Rules for every product
 1. **Soul and essence, not a copy** (`shared/rules/fidelity.md`). Capture the mock-up's feel; simplify tedious parts.
 2. **Never invent proof or prices** (`shared/rules/content-rules.md` → Honesty). Real reviews, word for word.
-3. **Never Update or Publish.** The agent saves only a preview (or a draft, for a new Customized page). The user clicks
-   Update / Publish. Never Schedule or change Visibility or the slug.
-4. **Fetch before you paste.** Before every paste, save the page's current saved content as `P/live-page.html` and
-   commit it. After the user's Update, check the live page straight away (Stage 7).
-5. **Stand-in images** (existing Media Library photos) until ChatGPT's images arrive. Icons are inline SVG.
+3. **Save straight to the website** (user, 2026-11-26): every change is an Update of the published page (or a save of
+   the draft), done by the agent, checked and logged (`shared/PIPELINE.md` → Saving). A new draft is **published only
+   when the user says so** in chat. Never Schedule, change Visibility or a published page's slug.
+4. **Back up once, keep no copy:** before the job's first change, the page's saved content → `P/live-page.html`,
+   committed. WordPress revisions keep every later save. No `page-copy.html`.
+5. **Stand-in photos** (existing Media Library images) until the final photos at Stage 4, the last stage. Icons are
+   inline SVG.
 6. **Sections only.** No logo / menu top bar: the theme provides it.
 7. **Email:** always **contact@knowlesti.sg**, whatever the mock-up shows.
-8. **Forms:** Forminator (`shared/rules/forminator-form.md`). Never WPForms.
-9. **One browser, signed in by the user.** Each agent's own file names which one (Claude: `CLAUDE.md`).
-10. **Never enter secrets.** Passwords, reCAPTCHA keys and 2FA/recovery codes are always entered by the user.
-    Deleting anything on the site (forms, media, revisions) needs the user's OK each time.
-11. **Rules grow over time.** A new rule or correction goes into a file straight away, with the date. Never only in
-    chat or in an agent's private memory: the files are what every agent shares. Where it goes:
+8. **Forms: our forms win** (user, 2026-11-26): Forminator, imported from our reference export (`shared/rules/forms.md`);
+   a mock-up never changes the fields. Never WPForms. **The form test is the user's, outside the runs.**
+9. **One map per country, the same on every product** (user, 2026-11-26): `C/map/`, drawn by the shared module.
+10. **One browser, signed in by the user. Never enter secrets:** passwords, reCAPTCHA keys and 2FA codes are always
+    entered by the user. Deleting anything on the site (forms, media, revisions) needs the user's OK each time.
+11. **Images (ChatGPT / any image tool):** save only the final `.webp` files, with the names in `image-prompts.md`,
+    into `countries/<Country>/<product>/images/`. **Never create another folder** (no `generated_images/`) or leave any
+    other file in the project; convert to `.webp` first (user, 2026-11-26).
+12. **Ask up front, not midway** (user, 2026-11-26): use the job guide's defaults and the job command's answers; open
+    questions go, with their defaults, into the checkpoint report. Stop to ask only for what no default can answer.
+13. **Rules grow over time.** A new rule or correction goes into a file straight away, with the date. Never only in
+    chat or in an agent's private memory: the files are what every agent shares.
 
     | The lesson is about… | It goes in |
     |---|---|
-    | every product | `shared/rules/*.md` |
-    | one product | `products/<product>/rules/*.md` |
+    | every product | `shared/rules/*.md` (or `shared/PIPELINE.md` for the procedure) |
+    | one product | `products/<product>/rules/*.md` or its job guide |
     | one site's facts (URLs, IDs, theme, plugins) | `countries/<Country>/DOMAIN.md` |
     | this product's look on one site | `countries/<Country>/<product>/DESIGN.md` (the current look only) |
     | fixed words used on every site | `products/<product>/fixed-content.json` |
     | a tool or process change for later | `shared/ideas.md` (with a status) |
-12. **Save tokens** (`shared/rules/token-saving.md`): one session per page; all image prompts in one file; tweaks in one
-    numbered list, one rebuild and one paste per list.
-13. **Setup and audit sessions stay read-only** on the website.
-14. **Commit at each checkpoint** (and before every paste, rule 4), so nothing on disk is lost.
+14. **Save tokens** (`shared/PIPELINE.md` → Token rules): one session per stage group, fewer and bigger tool calls,
+    bulk text through the bridge, one numbered tweak list per session.
+15. **Setup and audit sessions stay read-only** on the website.
+16. **Commit at each checkpoint** (and the backup before the first change), so nothing on disk is lost.

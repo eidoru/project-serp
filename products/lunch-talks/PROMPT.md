@@ -1,62 +1,65 @@
-# Kickoff prompts — Lunch Talks
+# Kickoff prompts — Lunch Talks (for the user)
 
-`AGENTS.md`, `products/lunch-talks/LUNCH-TALK.md`, `WORKFLOW.md` and the rules carry the standing rules, so a kickoff
-only needs what changes per job. Start a **new session per page** (`shared/rules/token-saving.md`). Sessions start at
-the project root.
+Each prompt starts a **fresh session** at the project root. Put every answer in the prompt: the agent uses the defaults
+(`LUNCH-TALK.md` → Defaults) for anything you leave out and asks nothing midway. A checkpoint's answer goes into the
+**next** session's prompt. Any agent: write `Lunch Talk job: <Country> …` instead of `/lunch-talk <Country> …`.
 
-## 0. Shortest kickoff (any agent)
+## 1 · Intake (new country or new product: Stage 0 + the section map)
 ```
-Lunch Talk job: <Country>
+/lunch-talk <Country> — new job.
+Mock-ups: countries/<Country>/lunch-talks/templates/ (<5> images, template-1.png … in order).
+Answers (leave a line out to use the default):
+- Look: follow the mock-ups | like <URL or screenshot> for <section>
+- Section order: CTA → FAQ (default) | FAQ → CTA
+- Get in touch: full heading + 3 promises (default) | label only
+- §10 talks: the mock-up's six (default) | top 6 from the hub | <list>
+- Section padding: 48px / 36px on phones (default) | 24px
+- Photos on phones: hidden (default) | shown
+- Notes: <anything different, e.g. "skip the framework strip", "red CTA buttons">
+Map borders: as drawn (default) | wait for my check.
 ```
-Claude Code: `/lunch-talk <Country>`. The agent works out the stage from the files, asks the first-page decisions on a
-new domain, and stops at each checkpoint. Add a stage (`stage 4`, `tweaks`, `status`) to jump straight there.
+Ends with `section-map.md` (SEO included) and its open questions, each with a default.
 
-## 1. Full kickoff (to give the decisions up front)
+## 2 · Build (Stage 2)
 ```
-New Lunch Talk job.
+/lunch-talk <Country> — section map approved. <Changes: 3: keep the mock-up's order. …>
+```
+Ends with the page saved on the site with stand-in photos, checked at 5 widths. Close your own editor tabs of the page
+while the agent works.
 
-Country:       <Qatar>                       (folder: countries/<Country>/lunch-talks/)
-Mock-ups:      countries/<Country>/lunch-talks/templates/  (<5> images: template-1.png … in order)
-               Words come from the staging post; the mock-ups are design only.
-Staging post:  use the ID in countries/<Country>/DOMAIN.md
-Start at:      <Stage 1 — read mock-ups>
+## 3 · Tweaks (Stage 3; one numbered list per session, 3+ items)
+```
+/lunch-talk <Country> tweaks — full check
+1. Hero — put the two buttons side by side.
+2. Related topics — SVG style A cards (reference attached).
+3. FAQ — answer 4 in two sentences.
+```
+Say **quick check** (one width) or **full check** (five widths). Add "always" / "only here" to a tweak to decide at once
+whether it becomes a rule. The list's last line may be `layout signed off`.
 
-Notes for this job:
-- <anything different from the usual rules, e.g. "skip section 09", "use red CTA buttons">
+## 4 · Photos (Stage 4, the last)
+```
+/lunch-talk <Country> — layout signed off; write the image prompts.
+```
+Then give `image-prompts.md` to ChatGPT (it saves the `.webp` files into `countries/<Country>/lunch-talks/images/`
+itself), upload them to the Media Library, and start:
+```
+/lunch-talk <Country> — images uploaded.
+```
+The agent puts them in, sets the featured image and the alt text, runs the final check and writes the retro.
 
-Decisions (leave a line out to use DESIGN.md or the default):
-- Look: same as countries/<Country>/lunch-talks/DESIGN.md  |  new domain: follow the mock-ups
-- "Hybrid" delivery: yes / no
-- Section padding: 24px / 64px
-- Hide photos on smaller screens (hero ≤1279px, big photos ≤1024px): yes / no
-- Supervisor-checklist fixes to apply: all / none / <list>
-- Checks: quick (one width, numbers) / full (5 widths + screenshots)
-```
+## Other
+- Status: `/lunch-talk <Country> status` · audit (read-only): `/lunch-talk <Country> audit`.
+- SVG-style cards for a tedious section: `Apply SVG style <A wave banner | B scene tile | C course card> on <section>`
+  (+ a reference image for a new style; `shared/rules/svg-style-guide.md`).
+- A rule mid-job: `New rule (all products | Lunch Talks | <Country> only): <rule>.`
+- The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).
 
-## 2. New domain
-```
-Lunch Talk job: <Country> stage 0
-```
-The agent finds the *10 Ways To Overcome A Fear Of Networking Lunch Talk* page, records its post ID and fills in
-`countries/<Country>/DOMAIN.md` (`shared/NEW-COUNTRY.md`). It tells you when you need to log in.
-
-## 3. Tweaks (always one numbered list, 3+ items)
-```
-Tweaks:
-1. Hero — the two buttons are stacked; put them side by side.
-2. Related topics — use SVG illustrations instead of photos (reference attached).
-3. FAQ — answer 4 is too long; shorten it to 2 sentences.
-```
-
-## 4. SVG-style cards for a tedious section
-```
-Apply SVG style <A wave banner | B scene tile | C course card> on the <section / cards>.
-<attach a reference image if it's a new style>
-```
-Only that section changes. See `shared/rules/svg-style-guide.md`.
-
-## 5. Give a rule mid-job
-```
-New rule (all products | Lunch Talks | <Country> only): <rule>.
-```
-The agent records it where `AGENTS.md` rule 11 says, with the date.
+## Tips that save tokens
+- **Fresh sessions**, one per stage group and one per tweak list: a long session re-sends its whole history every turn.
+- **Decide the look up front** (hero, CTA, buttons, padding): a reference ("make it like this URL") beats rounds of
+  "not quite".
+- **Batch tweaks** into one numbered list: every round costs the same fixed overhead, one line or ten.
+- **Point, don't paste:** name the section ("related cards: smooth hover") or select **one** element; selecting many
+  pastes their full HTML into the message.
+- **Audits: report only** first; approve the list, then ask for the fixes.

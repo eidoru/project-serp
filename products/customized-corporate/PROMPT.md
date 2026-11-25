@@ -1,50 +1,51 @@
-# Kickoff prompts — Customized Corporate Training
+# Kickoff prompts — Customized Corporate Training (for the user)
 
-`AGENTS.md`, `products/customized-corporate/CUSTOMIZED-PAGE.md`, `WORKFLOW.md` and the rules carry the standing rules,
-so a kickoff only needs what changes per job. Start a **new session per page** (`shared/rules/token-saving.md`).
-Sessions start at the project root.
+Each prompt starts a **fresh session** at the project root. Put every answer in the prompt: the agent uses the defaults
+(`CUSTOMIZED-PAGE.md` → Defaults) for anything you leave out and asks nothing midway. A checkpoint's answer goes into
+the **next** session's prompt. Any agent: write `Customized page job: <Country> …` instead of `/customized-page <Country> …`.
 
-## 0. Shortest kickoff (any agent)
+## 1 · Intake (Stage 0 if needed + the section map)
 ```
-Customized page job: <Country>
+/customized-page <Country> — new job.
+Mock-ups: countries/<Country>/customized-corporate/templates/ (<4> images, template-1.png … in order).
+Answers (leave a line out to use the default):
+- Testimonials: 3 real reviews from this domain's reviews page (default) | from knowlesti.sg | remove the section
+- Spelling: the domain's (default) | US | UK
+- Photos: ~4, hidden on phones (default) | <other>
+- Publish: when built (the agent publishes the draft after the first build) | after the sign-off | I'll say
+- Notes: <anything different, e.g. "skip the testimonials section", "green buttons">
+Map borders: as drawn (default) | wait for my check.
 ```
-Claude Code: `/customized-page <Country>`. The agent works out the stage from the files, asks the first-page decisions
-on a new domain, and stops at each checkpoint. Add a stage (`stage 3`, `tweaks`, `status`, `audit`) to jump there.
+The form is always our Customized form (the mock-up's fields never change it). Ends with `section-map.md` (SEO
+included) and its open questions, each with a default.
 
-## 1. Full kickoff (new domain + page)
+## 2 · Build (Stage 2)
 ```
-New Customized Corporate Training job.
-
-Country:     <Pakistan>                 (folder: countries/<Country>/customized-corporate/)
-Domain:      https://<pakistan>.knowlesti.com/   (wp-admin: /wp-admin/)
-Mock-ups:    countries/<Country>/customized-corporate/templates/  (<4> images, template-1.png … in order)
-Words:       products/customized-corporate/rules/customized-checklist.md, mock-up copy for gaps. There is no existing page.
-Page:        create a new page at /wp-admin/post-new.php?post_type=page. Keep it a Draft; I publish.
-Run:         Stage 0 → Stage 4 in one pass with the defaults, then stop with the draft preview for my review.
-             (or: "stop after section-map.md for my approval")
-
-Decisions (leave a line out to use the default in brackets):
-- Look: follow the mock-ups; reuse the technique of the Pakistan build, not its look  [default]
-- Testimonials: real reviews from the domain's reviews page / remove the section  [real reviews]
-- Photos: ~4 (hero, fit-to-team, enquiry landmark, CTA); topic cards as icon cards  [yes]
-- Hide photos on phones (≤767px)  [yes]
-- Footer: the global KTI footer in-page, theme footer hidden  [yes]
-- Checks: quick (one width, numbers) / full (5 widths + screenshots)  [full before hand-off]
-
-Notes for this job:
-- <anything different, e.g. "skip the testimonials section", "use green buttons">
+/customized-page <Country> — section map approved. <Changes …> <publish when built>
 ```
+The agent creates the page as a draft, saves it, sets SEO and page options, and checks it at 5 widths.
 
-## 2. Tweaks (always one numbered list, 3+ items)
+## 3 · Tweaks (Stage 3; one numbered list per session, 3+ items)
 ```
-Tweaks:
+/customized-page <Country> tweaks — full check
 1. Hero — make the green panel narrower.
 2. Topics — use the mock-up's photos instead of icons.
 3. FAQ — shorten answer 4 to 2 sentences.
 ```
+Add `publish` or `layout signed off` as a last line when you mean it.
 
-## 3. Give a rule mid-job
+## 4 · Photos (Stage 4, the last)
 ```
-New rule (all products | Customized | <Country> only): <rule>.
+/customized-page <Country> — layout signed off; write the image prompts.
 ```
-The agent records it where `AGENTS.md` rule 11 says, with the date.
+Give `image-prompts.md` to ChatGPT (it saves the `.webp` files into `countries/<Country>/customized-corporate/images/`),
+upload them, then:
+```
+/customized-page <Country> — images uploaded.
+```
+
+## Other
+- Status: `/customized-page <Country> status` · audit (read-only): `/customized-page <Country> audit`.
+- A rule mid-job: `New rule (all products | Customized | <Country> only): <rule>.`
+- The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).
+- Token tips: `products/lunch-talks/PROMPT.md` → Tips that save tokens.

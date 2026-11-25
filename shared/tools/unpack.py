@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Write page content copied out of the browser to disk (the reverse of shared/tools/pack.py).
+"""FALLBACK ONLY: write page content copied out of the browser by hand to disk (the reverse of shared/tools/pack.py).
+Normally the bridge does this with no copying: kti.toDisk(…) + bridge.py take (shared/PIPELINE.md → The bridge).
 
   python3 -I shared/tools/unpack.py <P>/live-page.html [<expected sha>] < b64.txt     (or the b64 as the 3rd argument)
 
 The browser helpers (kti.backup(), kti.current() packed) give {b64, sha, bytes}: b64 = base64(gzip(raw content)),
 sha = sha256[:16] of the raw content. This writes the raw content and checks the sha.
-It replaces `live-page.html` only when git has the old one (commit before every paste, AGENTS.md rule 4); any other
-existing file is never overwritten.
+It replaces `live-page.html` only when git has the old one (AGENTS.md rule 4); any other existing file is never
+overwritten.
 """
 import base64, gzip, hashlib, subprocess, sys
 from pathlib import Path

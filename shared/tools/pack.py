@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compress a file (or a shared/tools/mkdiff.py JSON diff) for sending into the browser (run JS in the editor tab).
+"""FALLBACK ONLY (shared/PIPELINE.md → The bridge): compress a file for copying into the browser by hand, in checked
+≤1100-character slices, when the bridge (shared/tools/bridge.py) cannot be used. Slow and costly: say so in the audit row.
 Usage: python3 -I shared/tools/pack.py <file>   -> prints base64(gzip(file)) and its sha256[:16]"""
 import base64, gzip, hashlib, sys
 d = open(sys.argv[1], 'rb').read()

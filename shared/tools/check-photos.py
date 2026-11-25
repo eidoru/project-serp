@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Photo checker for a page's final images (Stage 5 → 6, every product).
+"""Photo checker for a page's final images (Stage 4, every product).
 
-  python3 -I shared/tools/check-photos.py countries/<Country>/<product> [--convert] [--json]
+  python3 -I shared/tools/check-photos.py countries/<Country>/<product> [--convert] [--map FILE] [--json]
 
 Reads the expected file names and pixel sizes from `image-prompts.md` (**File name:** … / **Dimensions:** W×H px)
 and checks every file in `images/`:
-  errors   (exit 1): a prompted file is missing · wrong pixel size · not .webp · name not lowercase-hyphen
+  errors   (exit 1): a prompted file is missing · wrong pixel size · not .webp · name not lowercase-hyphen ·
+                     a stray image folder or file anywhere in the project (AGENTS.md rule 11: ChatGPT once left 34 PNGs
+                     in generated_images/, 2026-11-26)
   warnings:          heavier than about 400 KB · a file no prompt asks for
 --convert turns a .png/.jpg into .webp at quality 82 (needs `cwebp` from libwebp, or Pillow). The original stays.
-Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4).
+--map FILE writes [{slot, file, alt}] from image-prompts.md for kti.finalPhotos (send it with the bridge, key images).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4); --map and the stray check 2026-11-26.
 """
 import json, os, re, shutil, subprocess, sys
 
@@ -16,6 +19,40 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kti_images import image_size
 
 MAX_KB = 400
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+IMG = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+ALLOWED = ("templates", "images", "reference", "map-src")   # folders where image files belong
+
+
+def strays():
+    """Image folders or files an image tool left in the project (never in a git-ignored bridge folder)."""
+    out = [d for d in ("generated_images", "outputs", "output", "images") if os.path.isdir(os.path.join(ROOT, d))]
+    for base, dirs, files in os.walk(ROOT):
+        rel = os.path.relpath(base, ROOT)
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ALLOWED and d not in ("__pycache__", "generated_images")]
+        if rel == "." or rel.startswith("countries") or rel.startswith("products"):
+            out += [os.path.join(rel, f) for f in files if f.lower().endswith(IMG)]
+    return sorted(set(out))
+
+
+def slot_map(pdir):
+    """[{slot, file, alt}] in page order, from the ### IMG-xx / BG-xx blocks of image-prompts.md."""
+    text, out, cur = open(os.path.join(pdir, "image-prompts.md"), encoding="utf-8").read(), [], None
+    for line in text.splitlines():
+        m = re.match(r"^#{2,4}\s+((?:IMG|BG)-\d+)", line)
+        if m:
+            cur = {"slot": m.group(1), "file": None, "alt": ""}
+            out.append(cur)
+            continue
+        if cur is None:
+            continue
+        m = re.search(r"\*\*File name:\*\*\s*`?([\w.-]+)`?", line)
+        if m:
+            cur["file"] = m.group(1)
+        m = re.search(r"\*\*Alt text:\*\*\s*(.+?)\s*$", line)
+        if m:
+            cur["alt"] = m.group(1).strip()
+    return [x for x in out if x["file"]]
 
 
 def prompts(pdir):
@@ -50,7 +87,10 @@ def to_webp(src):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    if "--map" in argv:
+        i = argv.index("--map"); argv = argv[:i] + argv[i + 2:]
+    args = [a for a in argv if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
     pdir = args[0].rstrip("/")
@@ -83,6 +123,12 @@ def main():
             errors.append(f"{name}: {w}×{h}, prompted {want[name][0]}×{want[name][1]}")
         if kb_ > MAX_KB:
             warnings.append(f"{name}: {kb_} KB (aim for under about {MAX_KB} KB)")
+    for x in strays():
+        errors.append(f"stray image file or folder: {x} (move the .webp into its images/ folder, the rest to the trash)")
+    if "--map" in sys.argv:
+        dest = sys.argv[sys.argv.index("--map") + 1]
+        json.dump(slot_map(pdir), open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        warnings.append(f"wrote {dest}: bridge.py send {dest} --key images --site <site>, then kti.finalPhotos(ID, 'kti:images', …)")
     res = {"ok": not errors, "exit": 1 if errors else 0, "folder": pdir, "prompted": len(want), "files": rows,
            "errors": errors, "warnings": warnings}
     if "--json" in sys.argv:

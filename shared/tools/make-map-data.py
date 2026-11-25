@@ -25,19 +25,34 @@ What it does:
 """
 import json, math, os, sys, time, urllib.parse, urllib.request
 
-UA = {"User-Agent": "lunch-talk-map-builder/1.0"}
+UA = {"User-Agent": "kti-map-builder/1.0"}
+# One map per country, the same on every product (user, 2026-11-26): this writes the data; the drawn map (cities, labels,
+# projection) is the `page` block of map-config.json, drawn by shared/tools/kti_build.py → country_map.
 
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         return r.read()
 
 def boundary(iso3, level, cache):
+    """The geoBoundaries GeoJSON, downloaded once. An empty or broken file is never kept as if it were good (India,
+    2026-11-25: a first download came back empty and was reused): it is checked, and downloaded again up to 3 times."""
     path = os.path.join(cache, f"geoBoundaries-{iso3}-{level}.geojson")
-    if not os.path.exists(path):
+    def good():
+        try:
+            return os.path.getsize(path) > 0 and json.load(open(path, encoding="utf-8")).get("features")
+        except (OSError, ValueError):
+            return False
+    for attempt in range(3):
+        if good():
+            break
         meta = json.loads(get(f"https://www.geoboundaries.org/api/current/gbOpen/{iso3}/{level}/"))
         os.makedirs(cache, exist_ok=True)
         open(path, "wb").write(get(meta["gjDownloadURL"]))
         print(f"downloaded {level}: {meta.get('boundarySource')} ({meta.get('boundaryYearRepresented')})")
+    if not good():
+        if os.path.exists(path):
+            os.remove(path)
+        sys.exit(f"the {level} download is empty or broken three times: try later, or download it by hand into {cache}")
     return json.load(open(path, encoding="utf-8"))
 
 def geocode(name, iso2):

@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Pre-paste checker for page-copy.html (Stage 2 → 3, every product).
+"""Checker for a builder's output before the first save (Stage 2, every product). Later saves run the same checks in
+the browser (kti.lint in shared/tools/kti-browser.js), so a page is never checked against a local copy.
 
-  python3 -I shared/tools/check-page.py countries/<Country>/<product>/page-copy.html [--final] [--json]
+  python3 -I shared/tools/check-page.py <built file> [--dir countries/<Country>/<product>] [--final] [--json]
+
+The built file is normally shared/tools/.bridge/out/<country>-<product>.html (kti_starter.out_path): the product folder
+is then found from its name; otherwise give --dir (it holds the DOMAIN.md form ID to check against).
 
 Errors (exit 1): no © line with 2026–2027 (shared/rules/footer.md; user, 2026-11-24) · no `<prefix>-page` wrapper · not exactly one H1 · not 10 FAQs, or one open · the form ID differs from
 DOMAIN.md · any email other than contact@knowlesti.sg · `url(data:…)` inside a style="" attribute (WordPress strips it)
-· duplicate id="" · WPForms · "Lorem", "undefined", "NaN", "TBD" in the page text · with --final (Stage 6 and after):
+· duplicate id="" · WPForms · "Lorem", "undefined", "NaN", "TBD" in the page text · with --final (the final photos are in):
 any stand-in photo (data-standin) or placeholder review (data-placeholder) left.
-Warnings: another country's name in the text · stand-ins / placeholders before Stage 6.
-Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; the theme fixes it checks for are in shared/rules/design-rules.md).
+Warnings: another country's name in the text · stand-ins / placeholders before the final photos (Stage 4).
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4; the theme fixes it checks for are in shared/rules/design-rules.md);
+the bridge output and --dir 2026-11-26.
 """
 import json, os, re, sys
 from collections import Counter
@@ -24,12 +29,24 @@ OTHER = ["Nigeria", "Seychelles", "Qatar", "Pakistan", "Malaysia", "Mongolia", "
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    given = None
+    if "--dir" in argv:
+        i = argv.index("--dir"); given = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
+    args = [a for a in argv if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
     path = os.path.abspath(args[0])
     html = open(path, encoding="utf-8").read()
     pdir = os.path.dirname(path)
+    root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    m_out = re.match(r"(.+)-(lunch-talks|customized-corporate|corporate-training)\.html$", os.path.basename(path))
+    if given:
+        pdir = os.path.abspath(given)
+    elif m_out and not os.path.exists(os.path.join(pdir, "..", "DOMAIN.md")):
+        cdir = next((d for d in os.listdir(os.path.join(root, "countries")) if d.lower() == m_out.group(1)), None)
+        if cdir:
+            pdir = os.path.join(root, "countries", cdir, m_out.group(2))
     product = os.path.basename(pdir)
     country = os.path.basename(os.path.dirname(pdir)).replace("-", " ")
     errors, warnings, info = [], [], {}
