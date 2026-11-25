@@ -602,6 +602,7 @@ CSS = r"""
 .lt-prom li,.lt-hlp li{align-items:center}
 .lt-direct{margin:0 -16px;padding:18px 16px 20px}
 .lt-form form.forminator-ui>.forminator-row-last{flex:0 0 calc(100% + 16px);margin:14px -8px 0!important}
+.lt-form form.forminator-ui>.forminator-row:has(.forminator-field-captcha){flex:0 0 calc(100% + 16px)}
 .lt-form .forminator-ui .forminator-button-submit,.lt-form .forminator-ui .forminator-button-submit:focus{height:54px!important}
 .lt-form .lt-ctop h3{white-space:normal}
 .lt-form .lt-ctop i{display:none}
