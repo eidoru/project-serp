@@ -208,6 +208,9 @@ Unlike earlier countries, they show the **staging topic itself** (fear of networ
   characters of Avada shortcodes). Forminator was missing; the user installed it
   the same day (1.58.6, active; reCAPTCHA v2 site key and secret both filled, values not read). Drafts on the site: 81921, 80321,
   80272, 80078, 79823, 77959 (all 2022–2024, none a new-style Lunch Talk).
+- **Content checked, not just HTTP 200 (REST, signed in, 2026-11-25):** the six related talks, the four others, the hub (79578) and
+  the privacy page all have text. **Site problem to report, not ours to fix:** Adaptability & Flexibility (79807) opens
+  its content with the heading "10 Ways To Overcome A Fear Of Networking Lunch Talk In India".
 - *Overcoming The Fear of Networking* (80164) also exists on this site and competes with this page.
 - Map: pins for §9 as in the mock-up: Delhi NCR (New Delhi), Gurugram, Noida, Jaipur, Mumbai, Pune, Ahmedabad, Bengaluru,
   Hyderabad, Chennai, Kochi, Kolkata, Bhopal, Indore, Raipur, Nagpur.
