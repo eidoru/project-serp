@@ -120,7 +120,7 @@ decoration": one-off, easy to take back.
 
 ## Live check (2026-11-25 17:16; sha cee477bcb745bc4c)
 Tweaks 2 approved (user). Clean, details in `audit-log.md` 24. 768 names the cut mandala again, on purpose. Images on a 375 load: none on clean loads; 10 entries only
-right after the pane shrank from 768 (not a page fault as far as seen). Still the user's: form test, map borders.
+right after the pane shrank from 768 (not a page fault as far as seen). Map borders OK (user, 2026-11-25). Still the user's: form test (later).
 
 ## SEO hand-over (user, 2026-11-25: "With Tweaks 1"; done 17:15)
 Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don't ask again). For the session that puts in BG-01…07:
