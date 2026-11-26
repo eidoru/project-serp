@@ -295,10 +295,10 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-bd--enq img{object-position:100% 100%}
 .ctc-page .ctc-bd--aside{display:none;left:0;right:0;bottom:0;height:130px;mix-blend-mode:screen;opacity:.3}
 .ctc-page .ctc-bd--aside img{object-position:50% 100%}
-/* BG-04…08 (Tweaks 4): soft high-key photos multiplied into plain sections, behind the content (U24): §3 under the heading column,
+/* BG-04…08 (Tweaks 4): soft high-key photos multiplied into plain sections, behind the content (U24): §3 = a foot band in its own 210px of space under the content (user, 2026-11-26: no text over it),
    the others behind the free right side of the header row, fading left and down. .is-empty = a faint wash until the image arrives (U22) */
 .ctc-page .ctc-bd--why,.ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{display:none;mix-blend-mode:multiply;opacity:.6}
-.ctc-page .ctc-bd--why{left:0;bottom:0;width:min(42%,540px);height:320px;-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent),linear-gradient(270deg,transparent,#000 30%);mask-image:linear-gradient(0deg,#000 40%,transparent),linear-gradient(270deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ctc-page .ctc-bd--why{left:0;right:0;bottom:0;height:210px;-webkit-mask-image:linear-gradient(0deg,#000 45%,transparent),linear-gradient(270deg,transparent 10%,#000 50%);mask-image:linear-gradient(0deg,#000 45%,transparent),linear-gradient(270deg,transparent 10%,#000 50%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{right:0;top:0;width:min(50%,660px);height:330px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ctc-page .ctc-bd--why img{object-position:0 100%}
 .ctc-page .ctc-bd--fw img,.ctc-page .ctc-bd--learn img,.ctc-page .ctc-bd--price img,.ctc-page .ctc-bd--faq img{object-position:100% 0}
@@ -604,6 +604,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 @container ctc (min-width:900px){
 .ctc-page .ctc-hand,.ctc-page .ctc-bd--enq,.ctc-page .ctc-bd--aside,.ctc-page .ctc-bd--why,.ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{display:block}
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
+.ctc-page .ctc-section.ctc-s-why{padding-bottom:210px}
 .ctc-page .ctc-hero__copy{padding:56px 24px 56px max(var(--gut),calc((100cqw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
 .ctc-page .ctc-hero__photo .ctc-img{position:absolute;inset:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .ctc-page .ctc-hero .ctc-btn{padding:10px 15px;font-size:14.5px!important}
