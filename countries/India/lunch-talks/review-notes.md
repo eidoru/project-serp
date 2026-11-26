@@ -148,3 +148,8 @@ Coral `var(--c)` is not defined inside `.lt-wrap` (it made a whole gradient inva
 320 / 375 / 768 / 1440 / 1920. Section heights unchanged (576 / 780 / 774 / 667 at 1440).
 Written down: `DESIGN.md` (signature motifs, look line). One-off otherwise; say "rule" to make "decorate plain sections
 with tints, dot patches and the rail" a Lunch Talk default.
+
+**Tweaks 5 follow-up (2026-11-26) · live, sha `e75de88d0264000f`.** User: "Can you discard the tints. It's ugly, and the
+question mark too." Removed the corner tints from §5, §6, §7 and §12, and the §12 "?". Kept: the dot patches (§5, §6,
+§7), the connector rails (§5, §7) and the §6 photo frame. §12 FAQ is plain again. d38e5ec89780ce29 → e75de88d0264000f;
+`kti.report` clean at 320 / 375 / 768 / 1440 / 1920.
