@@ -1,7 +1,11 @@
 # Image Prompts: 21st Century Skills in the Workplace Training Course in India
 
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. It has 14 images: 3 line-art backdrops (BG-01 to BG-03) and 11 photos (IMG-01 to IMG-11).
+Paste this whole file in one message. It has 19 images: 3 line-art backdrops (BG-01 to BG-03), 5 photo backdrops (BG-04 to BG-08) and 11 photos (IMG-01 to IMG-11).
+
+> **Tweaks 4 (2026-11-26): generate only BG-04 to BG-08.** The other 14 are already on the website. Paste the whole file
+> anyway and add: "Generate only BG-04, BG-05, BG-06, BG-07 and BG-08." Upload the five files to the Media Library under these
+> exact names, then start the next session with `/course-page India — images uploaded (BG-04 to BG-08)`.
 Generate them in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
 Percentages run from the left edge (across) and from the top edge (down).
 
@@ -64,6 +68,87 @@ Percentages run from the left edge (across) and from the top edge (down).
   at both side edges.
 - **Avoid:** lotus, flags, filled white areas, grey background, glow, stars, moon, colour, text.
 
+
+---
+
+## Style for the photo backdrops (BG-04 to BG-08) (Tweaks 4, 2026-11-26: no line drawings)
+- **Soft, high-key photographs**, not drawings: real photographic texture, but very bright, airy and quiet, as if slightly
+  overexposed on purpose. Very shallow depth of field: only a small part is softly in focus, the rest melts into a creamy blur.
+- **Mostly near-white.** At least half of every picture is very pale cream or white (#FAF7F3 to #FFFFFF), with no texture there.
+  The page multiplies the picture into a light band, so white disappears and only the soft tones show, faintly, behind text.
+- **Low contrast:** no black, no deep shadows, no strong colour. Pale warm cream, light sand, soft grey-green, with only a hint
+  of the page's accents (warm amber, deep teal, raspberry) in small, desaturated touches.
+- Set in India, in the same world as the photos below: light wood, cream walls, dark-framed windows, green plants, warm daylight.
+- **No people** (at most a blurred shape far away), no faces, hands, text, letters, numbers, logos, signs, screens with content,
+  whiteboards or flipcharts.
+- Each block says where the interest sits; the rest of the frame stays empty and pale. No frame, border, vignette or fade: the
+  page does the fading.
+- **Output: .webp**, at the exact pixel size of each block, under about 250 KB.
+
+### BG-04: Why it matters in India (§3)
+- **File name:** course-india-bg-04-why.webp
+- **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
+- **Replaces stand-in:** empty slot (a faint teal wash)
+- **Alt text:** (empty, decorative)
+- **Placement:** Bottom left of a white section, under the heading and its two paragraphs, beside a grid of cards. Multiplied at about
+  60%, fading out upwards and to the right. Anchored to the **bottom left**; on wide screens the top 35% and the right 30% are faded away.
+  Keep the interest inside 0–60% across and 45–100% down.
+- **Prompt:** A soft, high-key photograph looking out through a tall office window in Bengaluru on a bright morning: in the
+  **lower left**, softly in focus, the edge of a light-wood window sill with a small leafy potted plant; beyond the glass, far away and
+  heavily blurred, pale modern glass towers and green tree tops in a light haze. The upper half and the right side are bright,
+  empty, creamy white haze.
+- **Avoid:** people, dark window frames filling the picture, blue sky colour, reflections, text, logos, strong contrast.
+
+### BG-05: The KTI workplace capability framework (§7)
+- **File name:** course-india-bg-05-framework.webp
+- **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
+- **Replaces stand-in:** empty slot (a faint raspberry wash)
+- **Alt text:** (empty, decorative)
+- **Placement:** Top right of a cream section, behind the free space right of the heading, above a row of five cards. Multiplied at
+  about 60%, fading out to the left and downwards. Anchored to the **top right**. Keep the interest inside 55–100% across and 0–55% down.
+- **Prompt:** A soft, high-key close-up photograph of the corner of a light-wood workshop table in a bright Indian office: in the
+  **top right**, softly in focus, a closed cream notebook, a pen and three small pastel sticky notes (pale amber, pale pink, pale teal,
+  all blank), with a sprig of green leaves from a plant at the very top edge. Morning light falls from the right. Everything else
+  dissolves into an even, creamy white blur.
+- **Avoid:** writing on the notes or notebook, laptops, people, hands, dark wood, harsh shadows, text.
+
+### BG-06: How participants learn (§17)
+- **File name:** course-india-bg-06-learn.webp
+- **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
+- **Replaces stand-in:** empty slot (a faint indigo wash)
+- **Alt text:** (empty, decorative)
+- **Placement:** Top right of a cream section, behind the free space right of the heading, above a row of five step cards.
+  Multiplied at about 60%, fading out to the left and downwards. Anchored to the **top right**. Keep the interest inside 55–100% across
+  and 0–55% down.
+- **Prompt:** A soft, high-key photograph of an empty, bright training room in a modern Indian office, seen from a low angle: in the
+  **top right**, softly in focus, a row of light-wood chairs and a long table by a tall window with sheer cream curtains glowing in
+  daylight, a tall leafy plant beside it. The rest of the frame is a calm, creamy white blur of floor and wall.
+- **Avoid:** people, screens, projectors, whiteboards, flipcharts, text, dark furniture, strong colours.
+
+### BG-07: Pricing and investment (§20)
+- **File name:** course-india-bg-07-pricing.webp
+- **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
+- **Replaces stand-in:** empty slot (a faint raspberry wash)
+- **Alt text:** (empty, decorative)
+- **Placement:** Top right of a white section, behind the free space right of the heading, above four price cards. Multiplied at about
+  60%, fading out to the left and downwards. Anchored to the **top right**. Keep the interest inside 55–100% across and 0–55% down.
+- **Prompt:** A soft, high-key photograph of warm sunlight falling through a carved sandstone **jaali** lattice screen, as in a Jaipur
+  haveli, onto a smooth pale cream wall: in the **top right**, the delicate geometric pattern of light and soft shadow on the wall, gently
+  out of focus, in pale sand and honey tones. Towards the left and bottom the light pattern fades into a plain, bright cream wall.
+- **Avoid:** the screen itself filling the frame, dark stone, deep shadows, people, text, saturated orange.
+
+### BG-08: Questions HR and L&D teams ask (§23)
+- **File name:** course-india-bg-08-faq.webp
+- **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
+- **Replaces stand-in:** empty slot (a faint indigo wash)
+- **Alt text:** (empty, decorative)
+- **Placement:** Top right of a pale grey-green section, behind the free space right of the heading, above two columns of questions.
+  Multiplied at about 60%, fading out to the left and downwards. Anchored to the **top right**. Keep the interest inside 55–100% across
+  and 0–55% down.
+- **Prompt:** A soft, high-key photograph of a quiet corner of a bright meeting room in an Indian office: in the **top right**, softly in
+  focus, a light-wood side table with two white cups of chai on saucers and a small green plant, by a window with soft daylight.
+  The rest is a calm, creamy white blur.
+- **Avoid:** people, hands, laptops, phones, papers with writing, text, logos, dark colours, steam clouds.
 ---
 
 ## Style for the photos (IMG-01 to IMG-11)
