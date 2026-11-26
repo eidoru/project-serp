@@ -16,7 +16,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-11-26b';
+kti.version = '2026-11-26c';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -551,7 +551,9 @@ kti.formExport = async id => {                         // read-only; the JSON go
 // opens the popup; a direct AJAX save is refused: New Zealand, 2026-11-24). json: a string or 'kti:<key>'.
 kti.formImport = async json => {
   const src = json.startsWith('kti:') ? kti.load(json.slice(4)) : json;
-  const open = [...document.querySelectorAll('button, a')].find(b => /^\s*import\s*$/i.test(b.textContent) && b.offsetParent);
+  // Only Forminator's own button (inside .sui-wrap): the admin menu's Tools → Import link is also "Import" and may come
+  // first (Belize, 2026-11-26: it opened wp-admin/import.php).
+  const open = [...document.querySelectorAll('.sui-wrap button, .sui-wrap a')].find(b => /^\s*import\s*$/i.test(b.textContent) && b.offsetParent);
   if (!open) throw new Error('no Import button here: open Forminator → Forms');
   open.click(); await kti.wait(1500);
   const ta = document.querySelector('textarea[name="importable"]');
