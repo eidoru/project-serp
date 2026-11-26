@@ -80,9 +80,7 @@ If the country already has a map, check its cities match the *Cities* row and yo
 3. Add the **`page` block** to `map-config.json` (the drawn map: projection, the cities shown grouped by region, label
    sides, leader lines for a dense cluster, internal borders yes/no; format in `shared/tools/kti_build.py` →
    `country_map`), then `python3 -I shared/tools/map-preview.py "<Country>"` and look at the PNG. Every product of the
-   country draws exactly this map; the first page's build may fine-tune the labels here, never in a builder. **The
-   Customized page's map is the reference** (user, 2026-11-26): when the country has one, copy its projection, cities,
-   pins and colours into the block (`page.style`; example: Pakistan).
+   country draws exactly this map; the first page's build may fine-tune the labels here, never in a builder.
 4. The borders' yes from the user, once per country: an *Open question* (default: as drawn) in the first checkpoint
    report; the answer goes in the *Map borders approved* row.
 

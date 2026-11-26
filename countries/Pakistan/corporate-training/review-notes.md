@@ -39,7 +39,8 @@ photos hidden on phones (≤767 px), one H1, form 84425 with its CAPTCHA. Rounds
    Mitsubishi Elevator = Business Etiquette Course, August 4, 2021 · School of the Arts Singapore = Being an Effective
    Middle Manager, July 07, 2021.
 4. **Rule:** `shared/rules/content-rules.md` → Testimonial card format (every product, going forward).
-5. **Map:** the Customized page's map is now Pakistan's one map (`../../map/map-config.json` → `page`, drawn by
+5. **Map (Pakistan only,** user follow-up 2026-11-26: "Apply this change only to Pakistan … Undo the rule": the shared
+   map rule written in this round was taken back out of `shared/rules/`; the Pakistan pages being updated use it)**:** the Customized page's map is now Pakistan's one map (`../../map/map-config.json` → `page`, drawn by
    `kti_build.country_map`, colours in `page.style`): pale green land, white province lines, 7 amber pins (Lahore,
    Faisalabad, Multan, Karachi, Islamabad, Peshawar, Quetta) with haloed labels; no drop shadow. Region rows follow the
    Customized grouping (Punjab · Sindh · Islamabad Capital Territory · Khyber Pakhtunkhwa · Balochistan); chips "7 cities";

@@ -27,7 +27,7 @@ Draft until the user approves the section map; finalised in Step 3 review.
 | Buttons | primary: solid gold, white text, radius 8px, "Label →"; secondary: white with 1.5px teal-green outline; on dark bands: gold primary + white secondary |
 | Dark bands | §7 framework (journey) and §26 CTA in `#0e4340` with white text; the CTA photo on the right half fading into the green |
 | Section padding | 64px top/bottom desktop, 44px ≤767px; 28px card gaps |
-| Map | **the country's one map, as the Customized page draws it** (user, 2026-11-26): `../map/map-config.json` → `page` + `page.style`, drawn by `kti_build.country_map`: pale green land `#D3E5DD` with a `#7FAE9D` edge, white province lines, 7 amber `#D9961A` teardrop pins, white-halo labels; no drop shadow |
+| Map | **the country's one map, as the Pakistan Customized page draws it** (user, 2026-11-26; a Pakistan decision, not a shared rule): `../map/map-config.json` → `page` + `page.style`, drawn by `kti_build.country_map`: pale green land `#D3E5DD` with a `#7FAE9D` edge, white province lines, 7 amber `#D9961A` teardrop pins, white-halo labels; no drop shadow |
 | Agenda | two timetables side by side (stacked ≤900px): header bar in teal-green (Day 1) / blue-teal (Day 2) with the day title on the right, rows Time · Session, **break rows on a sand tint** with a cup / cutlery icon |
 | FAQ | two columns of 5 numbered rows, white with thin borders, "+" on the right turning to "−" (template) |
 | Form section | heading + intro, white form card left (2/3), a sage side panel right with the contact details and 3 promises (Fast response · No obligation · Tailored recommendation) |

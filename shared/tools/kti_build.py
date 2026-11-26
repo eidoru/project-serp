@@ -164,14 +164,13 @@ def projection(lon0, lat0, k, lat_c):
 #     "labels": {"Mumbai": "lu"},                                  label side: r (default) · l · u · b · lu
 #     "leaders": {"Noida": [78, -22]},                             a dense cluster: the label at dx, dy on a thin line
 #     "pin_r": 7, "label_off": [13, -8],                          optional: pin head radius (default 8) · label dx, dy
-#     "style": {"land": "#D3E5DD", "edge": "#7FAE9D", "pin": "#D9961A", …},   optional: the reference look (below)
+#     "style": {"land": "#D3E5DD", "edge": "#7FAE9D", "pin": "#D9961A", …},   optional: one fixed look (below)
 #     "approved": "2026-11-25 (user: borders as drawn)"
 #   }
-# The SVG has classes only (kti-map, km-land, km-borders, km-r1…, km-pin, km-dot, km-ld, km-label), coloured by
-# kti_starter.map_css. Same borders, cities and labels on every product. **The reference is the country's Customized
-# page map** (user, 2026-11-26, Pakistan: "Use that map as the standard reference so these pages follow the same map
-# design and implementation"): its look goes into "style" and every product draws it unchanged; without "style", each
-# page colours the map with its own palette (the older rule).
+# The SVG has classes only (kti-map, km-land, km-borders, km-r1…, km-pin, km-dot, km-ld, km-label): each page's CSS
+# colours them with its own palette (kti_starter.map_css). Same borders, cities and labels on every product.
+# "style" is a country's own decision, not a default: only Pakistan has one (user, 2026-11-26: its pages use the
+# Pakistan Customized page's map; "Apply this change only to Pakistan").
 def _dp(pts, tol):
     if len(pts) < 3:
         return pts

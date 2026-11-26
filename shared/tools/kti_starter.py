@@ -220,10 +220,9 @@ def footer_css(x, accent="var(--a)", accent_dark=None):
 
 
 def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", halo="#fff", style=None):
-    """Colours for the country map (kti_build.country_map): the same map on every product.
-    style: map-config.json → page.style (the country's reference look, from its Customized page; user, 2026-11-26):
-    every product then draws exactly that look. Without it: this page's palette, rot = DESIGN.md → ROT (one colour per
-    region, in order)."""
+    """Colours for the country map (kti_build.country_map): the same map on every product, this page's palette.
+    rot: DESIGN.md → ROT (one colour per region, in order). style: map-config.json → page.style, only where a country
+    decided on one fixed look (Pakistan only, user 2026-11-26); None = this page's palette."""
     st = {"land": land, "edge": edge, "edge_w": 1.3, "borders": "#fff", "borders_w": 1.1, "borders_op": .85,
           "pin": None, "pin_stroke_w": 1.3, "label": text, "label_size": 17, "label_weight": 600, "halo": halo,
           "halo_w": 4.5, "font": "var(--bf)", **(style or {})}
