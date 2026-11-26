@@ -1,6 +1,6 @@
 # India design system (india.knowlesti.com) · Customized Corporate Training
 
-From this site's own mock-ups, colours read from the PNGs, 2026-11-25. Current look only (page 82397; tweaks 2, 2026-11-25).
+From this site's own mock-ups, colours read from the PNGs, 2026-11-25. Current look only (page 82397; tweaks 3, 2026-11-26).
 
 ## Site setup that shapes the layout
 - Left side header 330 px (Avada 100% Width body class): page column ≈ 1095 px at 1440 → container queries on `.ct-page`.
@@ -17,7 +17,8 @@ From this site's own mock-ups, colours read from the PNGs, 2026-11-25. Current l
 | Sections | hero navy · strip navy · why cream · enquiry cream with navy panel · approach cream · fit white · journey cream · topics pale blue `#EDF3F7` · locations cream · reviews pale blue · FAQ cream · CTA magenta photo band. Padding 48px, 36px on phones |
 | Approach cards | number + pill, title, then text with the 60px icon beside it (bottom right), no icon row (tweaks 2) |
 | Topic tiles | tinted art area (100px) with the topic's SVG icon, 42px in its colour on a 78px white circle; no pattern, no badge; See all = navy with a gold icon. Phones: icon left, name right (user, 2026-11-25) |
-| Reviews | quote, course, logo + company; no date (user, 2026-11-25) |
+| Locations | the country's one map (`../map/map-config.json` → `page`, the Lunch Talk's 16 cities in 5 regions, state borders; user, 2026-11-26), coloured magenta · teal · gold · navy · blue by region, land `#D9E3E6`, labels 20px (22px on phones); the region list beside it: dot + region, cities below |
+| Reviews | quote, logo + company only: no course, no date (user, 2026-11-26) |
 | FAQ | two columns of 5 (1–5 left, 6–10 right), closed rows one height; one column when the page is under 720px wide (user, 2026-11-25) |
 | Buttons | magenta solid, white solid on navy, cream on the CTA; 8px corners |
 | Phones (≤767px) | no photos, single column |

@@ -147,3 +147,15 @@ Values: `countries/India/DOMAIN.md` → *Featured image · Yoast* (approved, don
   autosave before acting on an answer. The publish also went out before the SEO values and the map look: ask for both before the publish hand-over.
 - A 1.3 KB b64 copied by hand into the editor came out corrupt (`Failed to fetch` from gunzip). The 7 image swaps were one regular replace on the
   autosave content in the page, proved by the sha of `page-copy.html`: quicker than any diff.
+
+## Tweaks 3 (2026-11-26; live sha cee477bcb745bc4c → a005aab89394b8ba)
+User list: **ct-locations:** "redo map and cities and base it on lunch talk cities" · **ctc-tesimonials:** "remove the course title on the
+testimonials" (read as this page's `ct-testimonials`).
+1. **Map:** India's map is now the country's one map: the Lunch Talk's drawing (projection, 16 cities in North / West / South / East /
+   Central, state borders, leader lines for Delhi NCR, Gurugram, Noida) went into `countries/India/map/map-config.json` → `page`, and the
+   builder draws it with `kti_build.country_map` (was its own 8-city outline). Count "16 cities, in five regions of India"; the list shows
+   each region (coloured dot) with its cities below; the FAQ "Where in India…" names the same 16 cities. Labels 20px above 480px.
+2. **Reviews:** course line removed from the 3 cards (logo, quote, name: `content-rules.md` → Testimonial card format); cards share 2 rows.
+Saves: a005aab89394b8ba after 22d804802c32032b and 19cfba9ad57c98ff (list layout and label size tried in the page first). `kti.report`
+at 320 / 375 / 768 / 1440 / 1920 clean; 375 map and 1440 sections looked at. Builder output now goes to the bridge folder (no `page-copy.html`).
+

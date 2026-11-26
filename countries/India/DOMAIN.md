@@ -56,7 +56,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Field | Value |
 |---|---|
 | Cities | Map pool of 24: Mumbai · New Delhi · Bengaluru · Hyderabad · Ahmedabad · Chennai · Kolkata · Surat · Pune · Jaipur · Lucknow · Kanpur · Nagpur · Indore · Kochi · Coimbatore · Visakhapatnam (these 17 are on the old course page 81923; Nominatim, hits checked 2026-11-25) · Gurugram · Noida · Bhopal · Raipur · Bhubaneswar · Guwahati · Chandigarh (Wikipedia coordinates, Nominatim refused, 2026-11-25; the page's older names, e.g. Bangalore, are the same cities) |
-| Map | `map/india-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`) |
+| Map | `map/india-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`); the drawn map = `map-config.json` → `page`: the Lunch Talk's 16 cities in 5 regions with state borders, every product (user, 2026-11-26, Customized Tweaks 3) |
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (Singapore; the only number on the site). No India office, hours or phone shown (user, 2026-11-25) |
 | National goal or vision | **Viksit Bharat @2047** (developed India by 2047; source https://www.niti.gov.in/node/1630). User confirmed 2026-11-25 |
 | Key sectors | IT and IT-enabled services · manufacturing · financial services · healthcare and pharmaceuticals (user confirmed 2026-11-25) |

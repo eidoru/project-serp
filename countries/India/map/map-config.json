@@ -103,5 +103,95 @@
       30.7333
     ]
   },
-  "note": "2026-11-25: ADM0 geoBoundaries gbOpen (Wikimedia Commons, CC0); ADM1 gbOpen full file (DataMeet / Election Commission of India, 2011, CC BY 2.5 IN; 46 MB, sha256 47aa0acb6f69868d… = the publisher's; a first download came back empty). Both files reach 37° N and include Jammu & Kashmir and Ladakh; NOT checked against the Survey of India map: the border question is open with the user. 17 Nominatim hits checked. Gurugram, Noida, Bhopal, Raipur, Bhubaneswar, Guwahati and Chandigarh: Wikipedia coordinates (2026-11-25; Nominatim refused with HTTP 629; check cities Jaipur, Lucknow, Kochi agree within 5 km), added to india-map.json without a rebuild (geometry unchanged)."
+  "note": "2026-11-25: ADM0 geoBoundaries gbOpen (Wikimedia Commons, CC0); ADM1 gbOpen full file (DataMeet / Election Commission of India, 2011, CC BY 2.5 IN; 46 MB, sha256 47aa0acb6f69868d… = the publisher's; a first download came back empty). Both files reach 37° N and include Jammu & Kashmir and Ladakh; NOT checked against the Survey of India map: the border question is open with the user. 17 Nominatim hits checked. Gurugram, Noida, Bhopal, Raipur, Bhubaneswar, Guwahati and Chandigarh: Wikipedia coordinates (2026-11-25; Nominatim refused with HTTP 629; check cities Jaipur, Lucknow, Kochi agree within 5 km), added to india-map.json without a rebuild (geometry unchanged).",
+  "page": {
+    "reference": "the Lunch Talk's map (india.knowlesti.com, 10 Ways To Overcome A Fear Of Networking Lunch Talk in India, live 2026-11-25); made the country's one map 2026-11-26 (user, Customized Tweaks 3: 'base it on lunch talk cities')",
+    "projection": {
+      "lon0": 68.0,
+      "lat0": 37.1,
+      "k": 22.0
+    },
+    "viewBox": [
+      -6,
+      -6,
+      618,
+      678
+    ],
+    "borders": true,
+    "simplify": {
+      "outline": 0.9,
+      "borders": 1.3,
+      "min_ring": 12
+    },
+    "regions": [
+      [
+        "North",
+        [
+          "New Delhi",
+          "Gurugram",
+          "Noida",
+          "Jaipur"
+        ]
+      ],
+      [
+        "West",
+        [
+          "Mumbai",
+          "Pune",
+          "Ahmedabad"
+        ]
+      ],
+      [
+        "South",
+        [
+          "Bengaluru",
+          "Hyderabad",
+          "Chennai",
+          "Kochi"
+        ]
+      ],
+      [
+        "East",
+        [
+          "Kolkata"
+        ]
+      ],
+      [
+        "Central",
+        [
+          "Bhopal",
+          "Indore",
+          "Raipur",
+          "Nagpur"
+        ]
+      ]
+    ],
+    "show": {
+      "New Delhi": "Delhi NCR"
+    },
+    "labels": {
+      "Jaipur": "l",
+      "Ahmedabad": "u",
+      "Kochi": "l",
+      "Bengaluru": "l",
+      "Mumbai": "lu",
+      "Indore": "b",
+      "Nagpur": "b"
+    },
+    "leaders": {
+      "New Delhi": [
+        52,
+        -54
+      ],
+      "Noida": [
+        78,
+        -22
+      ],
+      "Gurugram": [
+        -86,
+        -34
+      ]
+    },
+    "approved": "2026-11-25 (user: map borders OK, on the Lunch Talk and Customized pages)"
+  }
 }

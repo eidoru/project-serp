@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 import kti_build as kb
 import kti_starter as ks
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "page-copy.html")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "..", "shared", "tools", ".bridge", "out", "page.html")   # the bridge folder: no local copy (PIPELINE.md)
 S = kb.site(HERE)
 D = kb.design(HERE)
 X = "ct"
@@ -292,25 +292,22 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-loc__count{display:block;font-family:var(--hf);font-weight:700;font-size:27px;line-height:1.15;letter-spacing:-.015em;color:var(--n);margin:0 0 12px}
 .ct-page .ct-loc__count span{display:block;font-family:var(--bf);font-weight:500;font-size:16.5px;letter-spacing:0;line-height:1.4;color:var(--ink);margin-top:4px}
 .ct-page .ct-loclist{border-top:1px solid #CFD6DC}
-.ct-page .ct-loclist li{display:flex;justify-content:space-between;gap:14px;padding:8px 0 6px;border-bottom:1px solid #E2E5E4;font-size:15.8px;line-height:1.35}
+.ct-page .ct-loclist li{display:grid;gap:1px;padding:8px 0 6px;border-bottom:1px solid #E2E5E4;font-size:15.8px;line-height:1.35}
 .ct-page .ct-loclist b{font-weight:600;color:var(--n)}
-.ct-page .ct-loclist span{text-align:right}
-.ct-page .ct-map svg{width:100%;height:auto;max-width:520px;margin:0 auto;overflow:visible}
-.ct-page .ct-map text{font-family:var(--bf);font-weight:600;font-size:20px;fill:var(--n);paint-order:stroke;stroke:#FCFBF7;stroke-width:4px;stroke-linejoin:round}
+.ct-page .ct-loclist b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--km,var(--m));margin:0 8px 1px 0}
 .ct-page .ct-plans{display:grid;gap:20px}
 .ct-page .ct-plan{display:flex;gap:14px;align-items:flex-start}
 .ct-page .ct-plan h3{font-size:19px;margin:0 0 3px}
 .ct-page .ct-plan p{font-size:15.8px;line-height:1.5}
 
-/* 10 REVIEWS: quote / course / logo rows are shared by the three cards (subgrid) */
+/* 10 REVIEWS: quote / logo rows are shared by the three cards (subgrid) */
 .ct-page .ct-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ct-page .ct-test{padding:26px 26px 22px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;--c:#00264199}
-@supports (grid-template-rows:subgrid){.ct-page .ct-test{grid-row:span 3;grid-template-rows:subgrid}}
+@supports (grid-template-rows:subgrid){.ct-page .ct-test{grid-row:span 2;grid-template-rows:subgrid}}
 .ct-page .ct-test__q{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
 .ct-page .ct-test__q>svg{width:40px;height:40px;color:#CBD9E2}
 .ct-page .ct-test blockquote{font-size:16.8px;line-height:1.55;color:var(--n)}
-.ct-page .ct-test__course{font-weight:700;font-size:16px;color:var(--n);margin:0;padding-bottom:14px;border-bottom:1px solid #D7DEE3}
-.ct-page .ct-test cite{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;font-size:15px;line-height:1.35;color:var(--n)}
+.ct-page .ct-test cite{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding-top:16px;border-top:1px solid #D7DEE3;font-size:15px;line-height:1.35;color:var(--n)}
 .ct-page .ct-test cite img{max-width:104px;max-height:58px;width:auto;height:auto;object-fit:contain;justify-self:start}
 .ct-page .ct-srcnote{font-size:15px;color:var(--ink);margin:18px 0 0}
 .ct-page .ct-srcnote a{color:var(--m)!important;border-bottom:1px solid currentColor}
@@ -568,46 +565,23 @@ sec("topics", wrap(
     head("Training topics", "What does your team need to strengthen?", "Any of these areas can be customized for your organization, or combined into a longer pathway.")
     + '<div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("grid", "n", "See all", COURSES, " ct-topic--all") + "</div>"), "ct-blue")
 
-# ---------------------------------------------------------------- 9 LOCATIONS (map: ../map/india-map.json, outline only)
-MAP = json.load(open(os.path.join(HERE, "..", "map", "india-map.json"), encoding="utf-8"))
-K = 18.0
-LON0, LAT0 = MAP["bbox"][0], MAP["bbox"][3]
-xy, CX = kb.projection(LON0, LAT0, K, MAP["mid_lat"])
-def path(rings):
-    out = []
-    for r in rings:
-        pts = [tuple(round(v) for v in xy(*p)) for p in r]
-        s, (px, py) = [f"M{pts[0][0]},{pts[0][1]}"], pts[0]
-        for x, y in pts[1:]:
-            if (x, y) != (px, py):
-                s.append(f"l{x - px},{y - py}"); px, py = x, y
-        out.append("".join(s) + "z")
-    return "".join(out)
-W, Hh = round((MAP["bbox"][2] - LON0) * CX * K), round((LAT0 - MAP["bbox"][1]) * K)
-PINS = [("Delhi", "New Delhi", "r"), ("Ahmedabad", "Ahmedabad", "r"), ("Mumbai", "Mumbai", "l"), ("Pune", "Pune", "r"),
-        ("Kolkata", "Kolkata", "l"), ("Hyderabad", "Hyderabad", "r"), ("Bengaluru", "Bengaluru", "l"), ("Chennai", "Chennai", "r")]
-pins = []
-for label, key, side in PINS:
-    x, y = xy(*MAP["places"][key])
-    tx, anchor = (x + 12, "start") if side == "r" else (x - 12, "end")
-    pins.append(f'<g><path d="M{x:.1f},{y:.1f}c-1.6-4.6-7.5-8.6-7.5-14a7.5 7.5 0 0 1 15 0c0 5.4-5.9 9.4-7.5 14z" fill="#A9195A" stroke="#fff" stroke-width="1.5"/>'
-                + f'<circle cx="{x:.1f}" cy="{y - 14:.1f}" r="2.7" fill="#fff"/>'
-                + f'<text x="{tx:.1f}" y="{y - 7:.1f}" text-anchor="{anchor}">{label}</text></g>')
-svg = (f'<svg viewBox="-34 -4 {W + 40} {Hh + 8}" role="img" aria-label="Map of {COUNTRY} showing ' + ", ".join(p[0] for p in PINS[:-1]) + f' and {PINS[-1][0]}">'
-       f'<path d="{path(MAP["country"])}" fill="#D9E3E6" stroke="#93A6B0" stroke-width="1.3" stroke-linejoin="round"/>' + "".join(pins) + "</svg>")
+# ---------------------------------------------------------------- 9 LOCATIONS (the country's one map: ../../map/map-config.json → page,
+# the Lunch Talk's 16 cities in 5 regions, state borders: user, Tweaks 3, 2026-11-26)
+M = kb.country_map(os.path.join(HERE, ".."))
+MAPROT = D["ROT"] + ["b"]                                   # 5 regions: magenta · teal · gold · navy · blue
+svg = M.svg()
 plans = [(f"Multi-site delivery across {COUNTRY}", "One program, delivered at your offices in different cities."),
          ("Multiple cohorts and phased rollouts", "Several groups across training dates, or a rollout in phases."),
          ("Pilot sessions", "Start with one session before committing to the full program."),
          ("In-person, virtual or blended", "Choose the mix that suits each team and location.")]
-regions = [("Delhi NCT", "Delhi"), ("Maharashtra", "Mumbai · Pune"), ("Gujarat", "Ahmedabad"), ("West Bengal", "Kolkata"),
-           ("Telangana", "Hyderabad"), ("Tamil Nadu", "Chennai"), ("Karnataka", "Bengaluru")]
 sec("locations", wrap(
     head(f"Across {COUNTRY}", "Planning across teams and locations?", f"We deliver training programs across multiple cities in {COUNTRY}, customized for your teams. Tell us where your people are based, and we will plan the groups, dates and delivery mix with you.")
-    + f'''<div class="ct-loc"><div><p class="ct-loc__count">8 cities<span>across 6 states and Delhi</span></p><ul class="ct-loclist">{"".join(f"<li><b>{r}</b><span>{c}</span></li>" for r, c in regions)}</ul></div>
+    + f'''<div class="ct-loc"><div><p class="ct-loc__count">{len(M.cities)} cities<span>in five regions of {COUNTRY}</span></p><ul class="ct-loclist">{"".join(f'<li style="--km:var(--{MAPROT[i]})"><b>{r}</b><span>{" · ".join(c)}</span></li>' for i, (r, c) in enumerate(M.regions))}</ul></div>
 <div class="ct-map">{svg}</div>
 <ul class="ct-plans">{"".join(f'<li class="ct-plan"><span class="ct-tick">{I("check")}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for t, d in plans)}</ul></div>''') + bd("BG-06", "strip"))
 
-# ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page, read 2026-11-25; no dates: user, 2026-11-25)
+# ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page, read 2026-11-25; the course is the record only:
+# cards show logo, quote and name, no course, no date (user, Tweaks 3, 2026-11-26))
 tests = [("The trainer is open to engaging participants on a work level to discuss real-life challenges while enhancing the use of concepts taught.",
           "Balanced Scorecard Course", "Singapore Institute of Management Group Limited",
           "2023/05/Singapore-Institute-of-Management-Group-Limited-200x96-1.png", 200, 96),
@@ -618,7 +592,7 @@ tests = [("The trainer is open to engaging participants on a work level to discu
 sec("testimonials", wrap(
     head("Client reviews", "What clients say", "Post-course feedback from organizations we have trained, published word for word on our reviews page.")
     + '<div class="ct-tests">' + "".join(
-        f'<figure class="ct-test ct-card ct-hover"><div class="ct-test__q">{I("quote")}<blockquote>{q}</blockquote></div><p class="ct-test__course">{course}</p>'
+        f'<figure class="ct-test ct-card ct-hover"><div class="ct-test__q">{I("quote")}<blockquote>{q}</blockquote></div>'
         f'<cite><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{org}</span></cite></figure>'
         for q, course, org, logo, w, h in tests) + "</div>"
     + f'<p class="ct-srcnote">Read more on our {ext(REVIEWS, "client reviews page")}.</p>'), "ct-blue")
@@ -626,7 +600,7 @@ sec("testimonials", wrap(
 # ---------------------------------------------------------------- 11 FAQ (answers from KTI's published information)
 FAQS = [
  ("How do we choose the right course?", "Start with the goal and the people involved. We hold a pre-course consultation to understand your goals and context, then recommend an existing course, a customized version or a bespoke program."),
- (f"Where in {COUNTRY} do you deliver training?", f"We deliver at your premises across {COUNTRY}, including Delhi, Mumbai, Pune, Ahmedabad, Kolkata, Hyderabad, Chennai and Bengaluru, or at an arranged venue that we can recommend for you."),
+ (f"Where in {COUNTRY} do you deliver training?", f"We deliver at your premises across {COUNTRY}, including {M.sentence()}, or at an arranged venue that we can recommend for you."),
  ("Do you offer live online and in-house training?", "Yes. We deliver in-house at your premises, and as interactive, facilitator-led virtual sessions with the same activities as the in-person format. The two can be combined into a blended program."),
  ("How quickly will you reply to our enquiry?", f"We reply in less than 1 working day. Your enquiry goes to our training consultants, who come back to you directly. You can also email {MAIL}."),
  ("Can you train several teams or locations at once?", "Yes. We can run several cohorts across different dates and cities, roll a program out in phases, or start with a pilot session. For interactive workshops the ideal group is 5 to 15 participants."),
@@ -674,6 +648,8 @@ H.append(f'''<footer id="ct-footer" class="ct-footer"><div class="ct-wrap"><div 
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">\n')
-CSS = ks.base_css(X, D["VARS"], D["ROT"], fonts=("Hind", "Newsreader")) + CSS
+CSS = (ks.base_css(X, D["VARS"], D["ROT"], fonts=("Hind", "Newsreader")) + CSS
+       + ks.map_css(X, MAPROT, land="#D9E3E6", edge="#93A6B0", halo="#FCFBF7")
+       + "@container (min-width:481px){.ct-page .kti-map .km-label{font-size:20px}}\n")         # the map's column is narrower here than on the Lunch Talk
 n = ks.write_page(OUT, X, CSS, H, ks.base_js(X), FONTS)
 print(f"{OUT}: {n} bytes")
