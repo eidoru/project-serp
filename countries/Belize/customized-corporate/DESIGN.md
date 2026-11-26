@@ -9,10 +9,10 @@ accents. Light, airy cards with soft shadows. The mock-ups lean on turquoise sea
 ## Fonts (Google Fonts, loaded by the page)
 - Headings: **Source Serif 4** 700 (sturdy, slightly condensed serif, navy), tight tracking.
 - Body and labels: **Inter** 400/500/600.
-- Signature tagline: **Caveat** 600 ("Stronger people, brighter Belize", the hero board's words), hero + CTA only.
+- Signature tagline: **Caveat** 600 ("Stronger people, brighter Belize", the hero board's words), hero only.
 
 ## Motifs
-- Handwritten tagline (above) in teal, once in the hero and once in the CTA.
+- Handwritten tagline (above) in teal, **in the hero only** (U21 spacing; the CTA has its photo there; Stage 2, 2026-11-26).
 - Eyebrow: small letter-spaced uppercase label in navy (no section numbers, D1).
 - Colour-coded icons rotating coral · teal · amber · navy, in soft tinted circles.
 - Dropped: palm fronds and leaf corners (U22). The sea lives in the photos (IMG-03, IMG-04).
@@ -41,8 +41,8 @@ icons; 8-level groups, 2026-11-26).
 | 6 | Fit | cream; photo left bleeding to the edge, 3×2 white icon cards |
 | 7 | Journey | pale sea; 4 numbered circles on a colour-changing line |
 | 8 | Topics | cream; 4×2 icon tiles + coral tick list and outlined button right |
-| 9 | Locations | sea backdrop (IMG-04) faded; text left, map centre, white tick card right |
+| 9 | Locations | sea backdrop (slot BG-01 on the page = the section map's IMG-04) faded; text left, map centre, white tick card right |
 | 10 | Testimonials | cream; 3 white quote cards, logos |
 | 11 | FAQ | cream; two columns of 5 outlined rows, navy chevrons |
-| 12 | CTA | deep-teal band, IMG-03 fading in from the right, coral button |
+| 12 | CTA | deep-teal band, IMG-03 fading in from the right, coral + outlined white buttons (the hero's) |
 | — | Footer | global KTI footer, teal accent |

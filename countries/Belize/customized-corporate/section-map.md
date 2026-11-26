@@ -43,7 +43,7 @@ Stage 1, 2026-11-26.
 | IMG-01 | Hero | 1:1 to start | facilitator with three colleagues at a table, Belize flag on the wall, plants | 84401 |
 | IMG-02 | Fit | 1:1 to start | four colleagues around a laptop, bright office, plants | 83583 |
 | IMG-03 | CTA background | 12:5 to start | thatched palapa on a wooden pier over turquoise water | 82458 |
-| IMG-04 | Locations backdrop (optional, Q3) | 12:5, behind the panel | turquoise sea with palms at the sides | 84401 |
+| IMG-04 | Locations backdrop (optional, Q3; slot **BG-01** on the page, Stage 2) | 12:5, behind the panel | turquoise sea with palms at the sides | 84401 |
 
 ---
 

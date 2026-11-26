@@ -104,12 +104,12 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | Stage 2 (build) next · section map approved 2026-11-26 · form imported 2026-11-26 |
+| Status | built 2026-11-26 (draft) |
 | Page title (= H1) | Customized Corporate Training in Belize |
 | Page slug | customized-corporate-training-in-belize |
-| Page post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Page edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Preview URL | https://belize.knowlesti.com/?page_id=<ID>&preview=true |
+| Page post ID | **84936** (Draft, created 2026-11-26 by `kti.create`; template 100% Width; saved sha `a3651850544e319d`) |
+| Page edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=84936&action=edit |
+| Preview URL | https://belize.knowlesti.com/?page_id=84936&preview=true |
 | Live URL | ← filled in when the page is published (on the user's word) |
 | Customized form ID | **84933** "Customized Training Enquiry (Belize)" (imported 2026-11-26 from Pakistan 84407, localised: `bz` "622 1234", subject *Customized Corporate Training Enquiry (Belize)*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#034D64`, heading "Customized Training Enquiry"; `check-form.py` OK; the re-export's sha `d2839498e7c22236` = the imported file) |
 | Final images | |
@@ -119,6 +119,11 @@ Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` ho
 note any other answer here with its date.
 - 2026-11-26 (user: "Approve, use defaults"): all 8 defaults; Singapore reviews; Soft Skills tile → hub Career Skills tab;
   4 photos (IMG-04 sea backdrop behind the locations band); map borders as drawn; Lunch Talk folder left as it is.
+- 2026-11-26 (Stage 2): page options set in the editor. **Avada 7.17 field names:** footer widgets
+  `_fusion[footer_widgets]`, copyright `_fusion[footer_copyright]` (button sets, `default`/`yes`/`no`; `kti.options()`
+  reported both NOT FOUND, set to `no` by hand); `_fusion[_page_title_bar]` and `_fusion[show_first_featured_image]` = `no`
+  by `kti.options()`. The sea backdrop (section map IMG-04) is slot **BG-01** on the page, so the checks treat it as a
+  backdrop (U24).
 
 ---
 
