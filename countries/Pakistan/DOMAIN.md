@@ -78,8 +78,8 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 ## Country content (every product)
 | Field | Value |
 |---|---|
-| Cities | Karachi · Lahore · Islamabad · Faisalabad · Multan · Peshawar · Quetta (the mock-ups' footer list); the site title also names Rawalpindi and Gujranwala. The map (`map/pakistan-map.json`) holds **11**: these 7 + Rawalpindi, Gujranwala, Sialkot, Hyderabad. Each page shows its own pins: Customized 7 · Lunch Talks 10 (+ Rawalpindi, Gujranwala, Hyderabad) · Courses 10 (+ Rawalpindi, Sialkot, Hyderabad; user, section map Q2, 2026-11-20) |
-| Map | `map/pakistan-map.json` (geoBoundaries ADM0 + ADM1 + OSM Nominatim, 2026-11-19; merged 2026-11-21) + `map/map-config.json`. **Gujranwala** was placed by hand, not Nominatim-checked |
+| Cities | Karachi · Lahore · Islamabad · Faisalabad · Multan · Peshawar · Quetta (the mock-ups' footer list); the site title also names Rawalpindi and Gujranwala. The map (`map/pakistan-map.json`) holds **11**: these 7 + Rawalpindi, Gujranwala, Sialkot, Hyderabad. **One map since 2026-11-26** (user: the Customized page's map is the standard): Customized 7 · Courses 7 (Tweaks 1, 2026-11-26) · Lunch Talks still 10 (+ Rawalpindi, Gujranwala, Hyderabad) until its own tweak. Before: courses 10 (+ Rawalpindi, Sialkot, Hyderabad; user, section map Q2, 2026-11-20) |
+| Map | `map/pakistan-map.json` (geoBoundaries ADM0 + ADM1 + OSM Nominatim, 2026-11-19; merged 2026-11-21) + `map/map-config.json` (its `page` block = the Customized page's map, projection, 7 cities and look in `page.style`, 2026-11-26). **Gujranwala** was placed by hand, not Nominatim-checked |
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (the only number on the site, Singapore). No office location or business hours on the site → **not shown** (user, 2026-11-20; never invent them) |
 | National goal or vision | **Uraan Pakistan**, the National Economic Transformation Plan 2024–29 (5Es: Exports · E-Pakistan · Environment and Climate Change · Energy and Infrastructure · Equity, Ethics and Empowerment), launched 31 Dec 2024. Source https://www.dawn.com/news/1882254 (official site uraanpakistan.pk). User confirmed 2026-11-20 |
 | Key sectors | IT and digital services · textiles and export manufacturing · banking and financial services · energy · agriculture and food processing (user confirmed 2026-11-20) |
@@ -181,7 +181,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | **Live, checked 2026-11-21** (content sha `b54d0d8961d3d97e` = `corporate-training/page-copy.html`; template 100% Width, featured image 84445, Update 2026-11-21 20:22). Still open: **the user's test enquiry** on the live form (confirm `{embed_title}` in the subject) |
+| Status | done 2026-11-21 · **Live** (template 100% Width, featured image 84445); last Update 2026-11-26 (Tweaks 1, sha `8711b31cf079edb0`) |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Pakistan (the old title has a typo: "21'st Century Skills In The Workplace…"; corrected in the editor, saved with the user's Update) |
 | Course staging page URL | https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ |
 | Course staging post ID | **83811** (old content: 15 Avada containers, 0 Code Blocks, template Site Width, last modified 2025-04-07; backup in commit 691afca) |

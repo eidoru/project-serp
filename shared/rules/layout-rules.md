@@ -62,6 +62,9 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
     borders are drawn. `kti_build.country_map(<country folder>)` draws the SVG and the city list from it for **every**
     product, so the Lunch Talk, Customized and course pages show the same cities in the same places. A page never picks
     its own pins or projection. Check it once: `python3 -I shared/tools/map-preview.py <Country>` (SVG + PNG).
+  - **The reference is the country's Customized page map** (user, 2026-11-26; U6): the `page` block reproduces it
+    (projection, cities, label sides, `pin_r`, `label_off`) and `page.style` holds its colours, so the Lunch Talk and
+    course pages draw the same map in the same look. Pakistan is the first (`countries/Pakistan/map/map-config.json`).
   - The SVG uses classes (`km-land`, `km-borders`, `km-pin`, `km-label`, `km-r1`…): each page's CSS colours them with
     its palette. No sea or neighbouring-country labels.
   - The user's yes to the borders is asked once per country (Stage 0), never per page.

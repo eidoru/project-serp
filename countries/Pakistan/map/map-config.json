@@ -50,5 +50,85 @@
       74.1934,
       32.1525
     ]
+  },
+  "page": {
+    "reference": "the Customized page's map (pakistan.knowlesti.com, Customized Corporate Training in Pakistan; user, 2026-11-26: every product follows it)",
+    "projection": {
+      "lon0": 60.6,
+      "lat0": 37.3,
+      "k": 33.0,
+      "lat_c": 30.5
+    },
+    "viewBox": [
+      0,
+      0,
+      498,
+      465
+    ],
+    "borders": true,
+    "simplify": {
+      "outline": 0.4,
+      "borders": 0.4,
+      "min_ring": 0
+    },
+    "regions": [
+      [
+        "Punjab",
+        [
+          "Lahore",
+          "Faisalabad",
+          "Multan"
+        ]
+      ],
+      [
+        "Sindh",
+        [
+          "Karachi"
+        ]
+      ],
+      [
+        "Islamabad Capital Territory",
+        [
+          "Islamabad"
+        ]
+      ],
+      [
+        "Khyber Pakhtunkhwa",
+        [
+          "Peshawar"
+        ]
+      ],
+      [
+        "Balochistan",
+        [
+          "Quetta"
+        ]
+      ]
+    ],
+    "labels": {
+      "Peshawar": "l",
+      "Faisalabad": "l"
+    },
+    "pin_r": 7,
+    "label_off": [
+      13,
+      -8
+    ],
+    "style": {
+      "land": "#D3E5DD",
+      "edge": "#7FAE9D",
+      "edge_w": 1.4,
+      "borders": "#fff",
+      "borders_w": 1.1,
+      "borders_op": 0.9,
+      "pin": "#D9961A",
+      "pin_stroke_w": 1.5,
+      "label": "#14243A",
+      "label_size": 15,
+      "label_weight": 700,
+      "halo": "#fff",
+      "halo_w": 4
+    },
+    "approved": "2026-11-19 (user: the Customized page's borders, live since 2026-11-19); made the country's one map 2026-11-26 (user, course Tweaks 1)"
   }
 }

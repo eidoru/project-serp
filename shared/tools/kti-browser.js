@@ -16,7 +16,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-11-26';
+kti.version = '2026-11-26b';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -501,7 +501,7 @@ kti.check = async (url, { loggedOut = true } = {}) => {
     const modules = attr('.ctc-module', 'data-module'), sessions = attr('[data-session]', 'data-session');
     Object.assign(out, { missingSections: kti.courseSections.filter(s => !d.getElementById(s)), modules: modules.length,
       modulesNotInAgenda: modules.filter(m => !sessions.includes(m)), sessions: sessions.length, breaks: q('[data-break]'),
-      prices: q('.ctc-price'), reviews: q('.ctc-review'), pins: q('.ctc-pin') });
+      prices: q('.ctc-price'), reviews: q('.ctc-review'), pins: q('.ctc-pin, .kti-map .km-pin') });
   }
   return out;
 };

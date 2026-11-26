@@ -219,20 +219,28 @@ def footer_css(x, accent="var(--a)", accent_dark=None):
 """
 
 
-def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", halo="#fff"):
-    """Colours for the country map (kti_build.country_map): the same map on every product, this page's palette.
-    rot: DESIGN.md → ROT (one colour per region, in order)."""
-    regions = "".join(f".{x}-page .kti-map .km-r{i + 1}{{--km:var(--{k})}}" for i, k in enumerate(rot * 3))
+def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", halo="#fff", style=None):
+    """Colours for the country map (kti_build.country_map): the same map on every product.
+    style: map-config.json → page.style (the country's reference look, from its Customized page; user, 2026-11-26):
+    every product then draws exactly that look. Without it: this page's palette, rot = DESIGN.md → ROT (one colour per
+    region, in order)."""
+    st = {"land": land, "edge": edge, "edge_w": 1.3, "borders": "#fff", "borders_w": 1.1, "borders_op": .85,
+          "pin": None, "pin_stroke_w": 1.3, "label": text, "label_size": 17, "label_weight": 600, "halo": halo,
+          "halo_w": 4.5, "font": "var(--bf)", **(style or {})}
+    if st["pin"]:
+        regions = f".{x}-page .kti-map{{--km:{st['pin']}}}"
+    else:
+        regions = "".join(f".{x}-page .kti-map .km-r{i + 1}{{--km:var(--{k})}}" for i, k in enumerate(rot * 3))
+    phone = "" if style else f"@container (max-width:480px){{.{x}-page .kti-map .km-label{{font-size:22px}}}}\n"
     return f"""
 .{x}-page .kti-map{{width:100%;height:auto;max-width:560px;margin:0 auto;overflow:visible}}
-.{x}-page .kti-map .km-land{{fill:{land};stroke:{edge};stroke-width:1.3;stroke-linejoin:round}}
-.{x}-page .kti-map .km-borders{{fill:none;stroke:#fff;stroke-width:1.1;stroke-linejoin:round;opacity:.85}}
-.{x}-page .kti-map .km-pin,.{x}-page .kti-map .km-dot{{fill:var(--km);stroke:#fff;stroke-width:1.3}}
+.{x}-page .kti-map .km-land{{fill:{st['land']};stroke:{st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
+.{x}-page .kti-map .km-borders{{fill:none;stroke:{st['borders']};stroke-width:{st['borders_w']};stroke-linejoin:round;opacity:{st['borders_op']}}}
+.{x}-page .kti-map .km-pin,.{x}-page .kti-map .km-dot{{fill:var(--km);stroke:#fff;stroke-width:{st['pin_stroke_w']}}}
 .{x}-page .kti-map .km-eye{{fill:#fff}}
-.{x}-page .kti-map .km-ld{{stroke:{edge};stroke-width:1.1;fill:none}}
-.{x}-page .kti-map .km-label{{font:600 17px var(--bf);fill:{text};paint-order:stroke;stroke:{halo};stroke-width:4.5px;stroke-linejoin:round}}
-@container (max-width:480px){{.{x}-page .kti-map .km-label{{font-size:22px}}}}
-{regions}
+.{x}-page .kti-map .km-ld{{stroke:{st['edge']};stroke-width:1.1;fill:none}}
+.{x}-page .kti-map .km-label{{font:{st['label_weight']} {st['label_size']}px {st['font']};fill:{st['label']};paint-order:stroke;stroke:{st['halo']};stroke-width:{st['halo_w']}px;stroke-linejoin:round}}
+{phone}{regions}
 """
 
 

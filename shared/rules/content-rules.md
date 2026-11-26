@@ -38,8 +38,14 @@ every fix under *Corrections*:
 - **Testimonials, client names, job titles, companies, star ratings, statistics, awards, certifications and "trusted
   by" claims must be real.** AI mock-ups make them up (e.g. a quote "attributed" to a real national bank).
 - **Reviews** come from the domain's reviews page (or another KTI domain's), quoted **word for word** (an ellipsis for
-  cuts is fine), attributed exactly as published (course, company, date, and the company's own logo where the product
-  shows logos). No stars unless a rating was published.
+  cuts is fine), attributed to the person or organisation exactly as the reviews page names them. No stars unless a
+  rating was published.
+- **Testimonial card format, every product** (user, 2026-11-26, Pakistan course page: "Remove the course titles and
+  dates from every testimonial, keeping only the logo, quotation, and attribution name"): each card holds **only** the
+  company's own logo, the quotation, and the attribution name (the person or organisation credited). **No course title,
+  no date** on the card (they stay in the page's notes as the record of the source). Cards in a row share their rows
+  (logo · quote · name line up), with even padding and no empty space left at the foot. Wins over a mock-up and over
+  older product rules; pages already live keep their format until the user asks.
 - **No real reviews yet:** keep the layout, attribute generically (role + sector, never a real organisation's name),
   mark each card `data-placeholder="testimonial"`, and say so in every hand-off. **Never hand a page over for Update or
   Publish with placeholders**: replace them or remove the section.

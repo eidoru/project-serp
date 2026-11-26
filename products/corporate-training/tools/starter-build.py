@@ -47,7 +47,7 @@ CSS = r"""
 # the country's one map (countries/<Country>/map/map-config.json → page; the same on every product, user 2026-11-26)
 try:
     MAP = kb.country_map(os.path.dirname(HERE))
-    MAP_SVG, MAP_CSS = MAP.svg(), ks.map_css(X, D["ROT"])
+    MAP_SVG, MAP_CSS = MAP.svg(), ks.map_css(X, D["ROT"], style=MAP.page.get("style"))
 except KeyError as e:                 # no shared map yet: add the page block first (shared/NEW-COUNTRY.md → N7)
     print(f"note: {e}", file=sys.stderr)
     MAP, MAP_SVG, MAP_CSS = None, "<p>(the country map: map-config.json → page)</p>", ""

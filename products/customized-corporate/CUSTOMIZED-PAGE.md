@@ -26,7 +26,7 @@ lists what to read. This file holds only what is special to Customized pages. `C
 | Durations | none (customized programs have no fixed durations); no §8 band to the Customized page (this *is* that page) |
 | Topic tiles | 7 tiles + "See all" → **real category pages**, or the course hub's category tab (`#tab-…` opens it); a 200 page with no content is not real (check the content length) |
 | FAQ | exactly 10 (D7 wins over a template's 8): add the missing ones from KTI's published info |
-| Testimonials | 3 real reviews, word for word, with course, company and company logo, no date (user, 2026-11-25) |
+| Testimonials | 3 real reviews, word for word: company logo, quote and attribution name only, **no course, no date** (user, 2026-11-26: `shared/rules/content-rules.md` → Testimonial card format; was "with course, no date", 2026-11-25) |
 | Footer | the same global footer (`shared/rules/footer.md`), in-page, in the domain's accent colour; theme footer hidden (not the template's footer) |
 | Form | the Nigeria Customized form (`shared/rules/forms.md`), never the template's fields |
 | Editor | Avada Code Block (every Customized site so far). A block-editor site is not supported by the REST helpers yet: stop and say so |

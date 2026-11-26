@@ -163,10 +163,15 @@ def projection(lon0, lat0, k, lat_c):
 #     "show": {"New Delhi": "Delhi NCR"},                          display names (default: the data's name)
 #     "labels": {"Mumbai": "lu"},                                  label side: r (default) · l · u · b · lu
 #     "leaders": {"Noida": [78, -22]},                             a dense cluster: the label at dx, dy on a thin line
+#     "pin_r": 7, "label_off": [13, -8],                          optional: pin head radius (default 8) · label dx, dy
+#     "style": {"land": "#D3E5DD", "edge": "#7FAE9D", "pin": "#D9961A", …},   optional: the reference look (below)
 #     "approved": "2026-11-25 (user: borders as drawn)"
 #   }
-# The SVG has classes only (kti-map, km-land, km-borders, km-r1…, km-pin, km-dot, km-ld, km-label): each page's CSS
-# colours them with its own palette (kti_starter.map_css). Same borders, cities and labels on every product.
+# The SVG has classes only (kti-map, km-land, km-borders, km-r1…, km-pin, km-dot, km-ld, km-label), coloured by
+# kti_starter.map_css. Same borders, cities and labels on every product. **The reference is the country's Customized
+# page map** (user, 2026-11-26, Pakistan: "Use that map as the standard reference so these pages follow the same map
+# design and implementation"): its look goes into "style" and every product draws it unchanged; without "style", each
+# page colours the map with its own palette (the older rule).
 def _dp(pts, tol):
     if len(pts) < 3:
         return pts
@@ -214,7 +219,7 @@ class CountryMap:
         self.data = json.load(open(os.path.join(mdir, cfg["out"]), encoding="utf-8"))
         self.country = os.path.basename(os.path.normpath(country_dir)).replace("-", " ")
         pr = self.page["projection"]
-        self.xy, _ = projection(pr["lon0"], pr["lat0"], pr["k"], pr.get("lat_c", self.data["mid_lat"]))
+        self.xy, _ = projection(pr["lon0"], pr["lat0"], pr["k"], pr["lat_c"] if "lat_c" in pr else self.data["mid_lat"])
         show = self.page.get("show", {})
         missing = [c for _, cs in self.page["regions"] for c in cs if c not in self.data["places"]]
         if missing:
@@ -242,6 +247,13 @@ class CountryMap:
             rings = [r for m in self.data.get("municipalities", self.data.get("provinces", [])) for r in m["rings"]]
             parts.append(f'<path class="km-borders" d="{_path(rings, xy, simp["borders"], simp["min_ring"])}"/>')
         labels, leaders, show = p.get("labels", {}), p.get("leaders", {}), p.get("show", {})
+        ldx, ldy = p.get("label_off", [11, -7])
+        r = p.get("pin_r")
+        if r:      # a teardrop of head radius r (r 7 = the Pakistan Customized pin)
+            pin, eye, eye_r = (f"c{-.229 * r:.1f}{-.629 * r:.1f}{-r:g}{-1.171 * r:.1f}{-r:g}{-1.886 * r:.1f}a{r:g} {r:g} 0 0 1 {2 * r:g} 0"
+                               f"c0 {.714 * r:.1f}{-.771 * r:.1f} {1.257 * r:.1f}{-r:g} {1.886 * r:.1f}z"), 1.886 * r, round(.371 * r, 1)
+        else:
+            pin, eye, eye_r = "c-1.6-5-8-8.5-8-14.5a8 8 0 0 1 16 0c0 6-6.4 9.5-8 14.5z", 14.5, 3
         for i, (_, cs) in enumerate(p["regions"], 1):
             g = []
             for c in cs:
@@ -254,11 +266,11 @@ class CountryMap:
                              f'<circle class="km-dot" cx="{x:.1f}" cy="{y:.1f}" r="3.6"/>'
                              f'<text class="km-label" x="{x + dx + (-4 if dx < 0 else 4):.0f}" y="{y + dy + 5:.0f}"{an}>{t}</text>')
                     continue
-                tx, ty, an = {"l": (x - 11, y - 7, ' text-anchor="end"'), "lu": (x - 9, y - 15, ' text-anchor="end"'),
+                tx, ty, an = {"l": (x - ldx, y + ldy, ' text-anchor="end"'), "lu": (x - 9, y - 15, ' text-anchor="end"'),
                               "u": (x, y - 27, ' text-anchor="middle"'), "b": (x, y + 16, ' text-anchor="middle"')
-                              }.get(labels.get(c), (x + 11, y - 7, ""))
-                g.append(f'<path class="km-pin" d="M{x:.1f} {y:.1f}c-1.6-5-8-8.5-8-14.5a8 8 0 0 1 16 0c0 6-6.4 9.5-8 14.5z"/>'
-                         f'<circle class="km-eye" cx="{x:.1f}" cy="{y - 14.5:.1f}" r="3"/>'
+                              }.get(labels.get(c), (x + ldx, y + ldy, ""))
+                g.append(f'<path class="km-pin" d="M{x:.1f} {y:.1f}{pin}"/>'
+                         f'<circle class="km-eye" cx="{x:.1f}" cy="{y - eye:.1f}" r="{eye_r:g}"/>'
                          f'<text class="km-label" x="{tx:.0f}" y="{ty:.0f}"{an}>{t}</text>')
             parts.append(f'<g class="km-r{i}">{"".join(g)}</g>')
         aria = label or f"Map of {self.country} showing {self.sentence()}"

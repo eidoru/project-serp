@@ -77,7 +77,7 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
   `fixed-content.json`, the site facts in `C/DOMAIN.md` and the country map. Same site: change only the words.
 - **Markup contract** (`kti.check` counts these): wrapper `.ctc-page`; sections `id="ctc-<name>"` as `kti.courseSections`;
   modules `.ctc-module[data-module="<title>"]`; agenda rows `[data-session="<name>"]` and `[data-break]`; prices
-  `.ctc-price`; reviews `.ctc-review`; map pins `.ctc-pin`; FAQ `details.ctc-faq`; stand-ins `data-standin`; testimonial
+  `.ctc-price`; reviews `.ctc-review`; map pins `.km-pin` in the shared `.kti-map` (older pages: `.ctc-pin`); FAQ `details.ctc-faq`; stand-ins `data-standin`; testimonial
   placeholders `data-placeholder`; every photo `data-img="IMG-xx"`.
 - Before the first save, after a redesign: `prune-css.py` drops CSS no longer used and `list-margins.py` makes
   list-class margins beat the theme's list reset (rebuild after each).

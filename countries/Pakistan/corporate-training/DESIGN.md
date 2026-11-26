@@ -27,7 +27,7 @@ Draft until the user approves the section map; finalised in Step 3 review.
 | Buttons | primary: solid gold, white text, radius 8px, "Label →"; secondary: white with 1.5px teal-green outline; on dark bands: gold primary + white secondary |
 | Dark bands | §7 framework (journey) and §26 CTA in `#0e4340` with white text; the CTA photo on the right half fading into the green |
 | Section padding | 64px top/bottom desktop, 44px ≤767px; 28px card gaps |
-| Map | flat land in pale sage, internal borders hairline, pins teal-green with white-halo labels, faint mountain line-art; region cards below (5) |
+| Map | **the country's one map, as the Customized page draws it** (user, 2026-11-26): `../map/map-config.json` → `page` + `page.style`, drawn by `kti_build.country_map`: pale green land `#D3E5DD` with a `#7FAE9D` edge, white province lines, 7 amber `#D9961A` teardrop pins, white-halo labels; no drop shadow |
 | Agenda | two timetables side by side (stacked ≤900px): header bar in teal-green (Day 1) / blue-teal (Day 2) with the day title on the right, rows Time · Session, **break rows on a sand tint** with a cup / cutlery icon |
 | FAQ | two columns of 5 numbered rows, white with thin borders, "+" on the right turning to "−" (template) |
 | Form section | heading + intro, white form card left (2/3), a sage side panel right with the contact details and 3 promises (Fast response · No obligation · Tailored recommendation) |
@@ -56,10 +56,10 @@ Draft until the user approves the section map; finalised in Step 3 review.
 | 19 | resources | T5 §15 | photo (IMG-09) + 5 resource cards (+ "No PowerPoint" card dropped: the old page lists PPT slides) |
 | 20 | pricing | T6 §16 | 4 coloured price cards + discount bar |
 | 21 | evidence | T6 §17 trust strip + §18 | city photo (IMG-10) + 4 proof points |
-| 22 | reviews | T6 §17 | 3 review cards (logo, quote, company · course · date), no stars / "Verified" badges |
+| 22 | reviews | T6 §17 | 3 review cards (logo, quote, company; no course or date since 2026-11-26), no stars / "Verified" badges |
 | 23 | faq | T7 §19 | 2 columns × 5 |
 | 24 | courses | T7 §20 | 3×2 illustrated category cards + "Browse all courses" band |
-| 25 | locations | T7 §21 | map right, text + 3 delivery modes left, 5 region cards below |
+| 25 | locations | T7 §21 | map right, text + 3 delivery modes left, 5 region rows (the Customized grouping: Punjab · Sindh · ICT · KP · Balochistan) |
 | 26 | cta | T8 §23 | dark green band, photo right (IMG-11), heading, 1 button, 3 points |
 | 27 | process | T8 §22 | 5 numbered step cards with connectors |
 | 28 | enquire | T8 §24 | form card + side panel |
@@ -75,8 +75,9 @@ Holds for every course page on this domain. The rounds themselves are in `review
 - **Framework:** a timeline path (round nodes on a dashed gold line, Foundation → Result); white nodes ringed in their
   colour, **solid icons, one colour per node** (teal, gold, blue, plum, terracotta).
 - **2-column card grids** share their rows (subgrid): icon, title and text start on the same line in every card.
-- **Audience:** photo with an overlapping class-size range card (1 → 25), "Ideal for" as role tiles, goals as a tinted
-  checklist.
+- **Audience:** photo with the class-size range card (1 → 25) **below it** (16 px gap, no overlap; user, 2026-11-26):
+  the card keeps its height, its foot level with the green goals card, and the photo fills the rest; "Ideal for" as
+  role tiles, goals as a tinted checklist.
 - **Skills in practice:** photo in an offset gold→teal frame with a dot patch and a white chip ("8 everyday work
   settings"); 8 white tiles with a solid colour icon block, a faint big number and a colour bar that grows on hover;
   4 → 2 → 1 columns, all rows equal height.
@@ -85,14 +86,15 @@ Holds for every course page on this domain. The rounds themselves are in `review
   breaks as slim sand rows. No timeline dots, no boxes inside rows.
 - **Pricing:** the price is the hero of each card (big number in the format colour, in a white price box under the
   title); titles fit on one line ("Lunch Talk", with "per 1-hour session" in the unit line).
-- **Reviews:** three quotes of similar length (trim word for word with an ellipsis).
+- **Reviews:** three quotes of similar length (trim word for word with an ellipsis); logo, quote and company only.
 - **Related courses:** equal cards (subgrid rows: illustration · title · tagline · footer).
-- **Locations:** the map sits directly on a **white** section, larger, with deeper province greens and a dark teal
-  outline; count chips above, legend below; delivery modes and region rows as icon tiles with even padding.
+- **Locations:** the map sits directly on a **white** section in the Customized page's look (Map row above; the deeper
+  province greens of round 5 are gone, 2026-11-26); count chips above ("7 cities"), legend below with an amber dot;
+  delivery modes and region rows as icon tiles with even padding.
 - **The seven photo + content sections each have their own layout:** scenarios = case-file rows + tall photo · why
   choose = arch photo + editorial numbered list · assessment = intro beside photo + horizontal stepper · adapting =
   photo bleeding to the section edge · formats = photo in the centre, two cards each side · resources = framed photo +
-  "kit" panel · evidence = wide city banner with a proof bar overlapping it.
+  "kit" panel (the panel sets the height, the photo matches it top and bottom; 2026-11-26) · evidence = wide city banner with a proof bar overlapping it.
 - **CTA, after the Nigeria course page** (https://nigeria.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-nigeria/):
   city photo full-bleed with a teal gradient wash from left (solid) to right (light), text straight on it: a one-line
   kicker "Invest in Pakistan" with a rule, heading, lead, gold + outlined buttons, three compact icon rows. The user's
@@ -129,5 +131,5 @@ rules (fallbacks such as `var(--c,#D2612E)`) still need changing by hand.
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `ROT` | `["t", "g", "b", "p", "o"]` | icon colour rotation |
-| `FILLS` | `{"Punjab": "#8fc1ad", "Sindh": "#a9d0bf", "Khyber Pakhtunkhwa": "#9cc8b6", "Balochistan": "#c4e0d3", "Islamabad Capital Territory": "#5f9f89", "Gilgit-Baltistan": "#b6d8c9", "Azad Kashmir": "#a3ccbb"}` | map province fills (deep enough to stand out, user, 2026-11-20) |
+| `FILLS` | `{"Punjab": "#8fc1ad", "Sindh": "#a9d0bf", "Khyber Pakhtunkhwa": "#9cc8b6", "Balochistan": "#c4e0d3", "Islamabad Capital Territory": "#5f9f89", "Gilgit-Baltistan": "#b6d8c9", "Azad Kashmir": "#a3ccbb"}` | map province fills (deep enough to stand out, user, 2026-11-20); **not on the page since 2026-11-26** (the shared map, Customized look) |
 | `VARS` | `{"dg": "#0e4340", "t": "#135652", "t2": "#0b3d3a", "gold": "#ca8e2d", "gold2": "#b07722", "n": "#07161b", "ink": "#3d4a4f", "mut": "#66727a"}` | the page wrapper's colour variables (`.ctc-page{--…}`), in this order |

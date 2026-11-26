@@ -27,6 +27,25 @@ photos hidden on phones (≤767 px), one H1, form 84425 with its CAPTCHA. Rounds
 ## Needs fix
 - None in the layout. Open: the 11 photos are stand-ins (Step 4 prompts → Step 5 final images, alt text, SEO).
 
+## Tweaks 1 (user, 2026-11-26) · live, sha `8711b31cf079edb0`
+1. **Audience:** the class-size card sits fully under the photo (16 px gap, no overlap, full column width), its foot
+   level with the green "You may also consider…" card; the card keeps its own height and the photo (object-fit cover)
+   takes the rest: 368 px tall at 1024–1920 (was 4:3, ~300 px, overlapped by 70 px).
+2. **Continued learning:** the kit panel sets the row height (normal 24 px under "Certificate of completion"); the photo
+   now matches it exactly, top and bottom (477 px at 1440; was up to 540 px with ~64 px empty in the panel at 1920).
+   The offset gold frame stays (shadow only, no extra space).
+3. **Reviews:** course titles and dates removed from all 3 cards: logo, quote, company only; cards 320 → 275 px at
+   1440, rows still shared (subgrid). Sources kept here: FrieslandCampina = Critical Thinking Course, January 05, 2021 ·
+   Mitsubishi Elevator = Business Etiquette Course, August 4, 2021 · School of the Arts Singapore = Being an Effective
+   Middle Manager, July 07, 2021.
+4. **Rule:** `shared/rules/content-rules.md` → Testimonial card format (every product, going forward).
+5. **Map:** the Customized page's map is now Pakistan's one map (`../../map/map-config.json` → `page`, drawn by
+   `kti_build.country_map`, colours in `page.style`): pale green land, white province lines, 7 amber pins (Lahore,
+   Faisalabad, Multan, Karachi, Islamabad, Peshawar, Quetta) with haloed labels; no drop shadow. Region rows follow the
+   Customized grouping (Punjab · Sindh · Islamabad Capital Territory · Khyber Pakhtunkhwa · Balochistan); chips "7 cities";
+   legend dot amber; FAQ "where" answer names the same 7 cities. Was 10 teal dots on deep province fills (round 5).
+Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, rows even, 7 pins, 3 reviews, form 84425.
+
 ## Review rounds 1–10 (history, moved from `DESIGN.md` on 2026-11-21)
 `DESIGN.md` → *Current look* holds the result. Paths below are as they were on 2026-11-20.
 
