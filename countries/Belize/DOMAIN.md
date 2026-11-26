@@ -18,7 +18,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page builder (`shared/domains.md`) | **Avada** (old domain; wp-admin agrees, 2026-11-26) |
 | Theme · editor | **Avada 7.17 + Avada Builder 3.17 + Avada Core 5.17**, classic back-end builder (2026-11-26) |
 | Code Block encoding | **On** (Avada option `disable_code_block_encoding: true` = the *Code Block Encoding* switch on, as on every other site; confirm on the first saved Code Block, 2026-11-26) |
-| Page option field names | (only if `kti.options()` reports NOT FOUND: the real `_fusion[…]` names) |
+| Page option field names | footer widgets `_fusion[footer_widgets]`, copyright `_fusion[footer_copyright]` (`default`/`yes`/`no`; `kti.options()` reports both NOT FOUND: set them to `no` by hand, 2026-11-26) |
 | Revisions | **on** (hub 70103: 35 revisions; lunch talks hub 82451: 48; 2026-11-26) |
 | WordPress | 7.1.5 (2026-11-26) |
 | Full-width template name | *100% Width* (`100-width.php`; used by 82451 and 72688, 2026-11-26) |
@@ -132,10 +132,10 @@ note any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-11-26 |
+| Status | built 2026-11-26 (live) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize |
 | Staging page URL | https://belize.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-belize/ |
-| Staging post ID | **82619** (a *page*; publish, template default (not 100% Width yet), no featured image, modified 2024-03-12, 8 revisions, raw 12 682 bytes, 2026-11-26) |
+| Staging post ID | **82619** (a *page*; publish; before the job: template default, 8 revisions, raw 12 682 bytes. Stage 2, 2026-11-26: 100% Width, Code Block encoded, page column 1095px at a 1440px window) |
 | Staging edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=82619&action=edit |
 | Lunch Talk form ID | **84934** "Lunch Talks Enquiry in Belize" (imported 2026-11-26 from Qatar 90291, localised: `bz`, subject *New Lunch Talks Enquiry in Belize*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email in deep teal `#033648` / teal `#0A6370` / coral `#F76249` on cream; `check-form.py` OK; the re-export's sha `13b68599fd4d270f` = the imported file). Reuse it on every talk of this domain |
 | Final images | |

@@ -25,7 +25,7 @@ cards with soft shadows, coral buttons, colourful solid icons. The sea and palms
 | Icon rotation | coral → teal → amber → green → blue (purple once in §8): **solid icons / solid number circles with white numbers** |
 | Card tints | pink `#FDEAE2` · blue `#DEF4F9` · amber `#FDF3DD` · green `#DCF2EB` · lilac `#ECE8FA` (one per card, in the rotation) with a coloured bar or slider along the bottom (§5, §8) |
 | Section header | small letter-spaced UPPERCASE label with a short teal line (no section number: D1) · two-tone H2 · 1–2 line intro |
-| Signature motifs | (1) **thin teal connector line with ringed dots** (SVG), across the hero photo, beside headings in §3, §7, §8 and in §10 · (2) **handwritten Caveat tagline** with a short teal underline, top right of §1, §2, §4, §6, §10 and §11 in the mock-ups → kept in **§1, §4, §6 and §11** (2 sections or more between them), never over a photo |
+| Signature motifs | (1) **thin teal connector line with ringed dots** (SVG), across the hero photo, beside headings in §3, §7, §8 and in §10 · (2) **handwritten Caveat tagline** with a short teal underline, top right of §1, §2, §4, §6, §10 and §11 in the mock-ups → built in **§1, §4, §7 and §11** (U21: 2 or 3 sections between them; §6's tagline moved to §7, Stage 2), never over a photo (hero: above the photo; CTA: right of it, hidden ≤1200px column) |
 | Buttons | solid coral with "→" · outlined white on deep teal (hero) · text link with arrow (CTA) |
 | Photo shape | hero: right half, curved top-left edge, the connector line across it · workplace and CTA: rounded, wave-cut left edge · delivery: rounded card photo |
 | Section spacing | 48px top and bottom, 36px on phones (default 7) |
