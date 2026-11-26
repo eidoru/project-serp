@@ -1,0 +1,6 @@
+# Audit log: Belize · Lunch Talks
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-11-26 | 0 | Product folder re-created (lost after 1933db3) from `~/Downloads/Belize/lunch-talk` (5 mock-ups); staging page **82619** found (publish, 8 revisions, template default). Form **84934** imported (Qatar 90291 export localised: `bz`, Belize teal/coral email; check-form OK; re-export sha 13b68599fd4d270f = imported file) | form imported (live, not on any page) |
+| 2 | 2026-11-26 | 1 | Backup `live-page.html` (82619, sha 9b82536bd8cf9bb0); mock-ups sliced (13, cuts by hand); section-map.md with SEO (check-seo --early OK, meta 131); DESIGN.md palette from pick-colours + icon samples; §10 six talks matched on the hub; 7 open questions with defaults | — |

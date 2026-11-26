@@ -120,3 +120,25 @@ note any other answer here with its date.
   4 photos (IMG-04 sea backdrop behind the locations band); map borders as drawn; Lunch Talk folder left as it is.
 
 ---
+
+---
+
+# Lunch Talks
+| Field | Value |
+|---|---|
+| Status | section map written 2026-11-26 (not approved) · Stage 0 done 2026-11-26 |
+| Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize |
+| Staging page URL | https://belize.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-belize/ |
+| Staging post ID | **82619** (a *page*; publish, template default (not 100% Width yet), no featured image, modified 2024-03-12, 8 revisions, raw 12 682 bytes, 2026-11-26) |
+| Staging edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=82619&action=edit |
+| Lunch Talk form ID | **84934** "Lunch Talks Enquiry in Belize" (imported 2026-11-26 from Qatar 90291, localised: `bz`, subject *New Lunch Talks Enquiry in Belize*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email in deep teal `#033648` / teal `#0A6370` / coral `#F76249` on cream; `check-form.py` OK; the re-export's sha `13b68599fd4d270f` = the imported file). Reuse it on every talk of this domain |
+| Final images | |
+| Brand accent colour | coral `#F35C46` (buttons, numbers; `#F76249` averaged, used in the form email) with deep teal `#033648` (hero, CTA band, footer) and teal `#0A6370` (heading accents) on cream `#F8F9F6`; the full palette is in `lunch-talks/DESIGN.md` |
+
+Decisions: the defaults in `products/lunch-talks/LUNCH-TALK.md` hold unless a job command says otherwise; note any
+other answer here with its date.
+- 2026-11-26 (user: "Approve defaults"): all 11 defaults. The product folder (lost from disk after commit 1933db3) was
+  re-created this day from the five mock-ups in `~/Downloads/Belize/lunch-talk`. The mock-ups show this same talk
+  (Fear of Networking), so their section headings fit the topic.
+
+---
