@@ -29,3 +29,10 @@ Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing). Preview onl
 
 Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing, 1 H1, FAQs closed). **Preview only** (sha f426a717bc4a33d8): the live page still shows 1efc95c88497a89d until the user clicks Update.
 **Live, 2026-11-23:** the user clicked Update; live check passed (sha f426a717bc4a33d8).
+
+## Tweaks 1 (user, 2026-11-26) · live, sha `cceec1b3d9b0b164`
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | Map: the Pakistan Customized page's map, as the course page has it (Pakistan only) | Locations map and the help-card map both = `kti_build.country_map("countries/Pakistan")` coloured by `kti_starter.map_css("lt", ROT, style=page.style)` (font set to Nunito Sans: the page has no `--bf`): pale green land, white province lines, 7 amber pins. Region cards → Punjab (Lahore, Faisalabad, Multan) · Sindh (Karachi) · Islamabad Capital Territory (Islamabad) · Khyber Pakhtunkhwa (Peshawar) · Balochistan (Quetta), icons and colours kept. FAQ 8 answer and both aria-labels name the same 7. Old `.lt-map text` / `.lt-help__map text` rules removed. Was 10 orange pins (+ Rawalpindi, Gujranwala, Hyderabad) and a 3-dot mini map | needs your check |
+
+Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, rows even, 1 H1, 10 FAQs closed, form 84427 + reCAPTCHA; 7 pins in each map, no label overlaps (labels ≈ 17px at 1440, 10px on phones as before; help map 13.5px). `build-page.py` still draws the old map: it is only the first paste, never re-pasted.
