@@ -295,15 +295,12 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-bd--enq img{object-position:100% 100%}
 .ctc-page .ctc-bd--aside{display:none;left:0;right:0;bottom:0;height:130px;mix-blend-mode:screen;opacity:.3}
 .ctc-page .ctc-bd--aside img{object-position:50% 100%}
-/* BG-04…08 (Tweaks 4): soft high-key photos multiplied into plain sections, behind the content (U24): §3 = a foot band in its own 210px of space under the content (user, 2026-11-26: no text over it),
-   the others behind the free right side of the header row, fading left and down. .is-empty = a faint wash until the image arrives (U22) */
+/* BG-04…08 (Tweaks 4): soft high-key photos multiplied into plain sections, behind the content (U24): §3 has none since Tweaks 5 follow-up (user, 2026-11-26: "remove the backdrop image");
+   §7 §17 §20 §23 behind the free right side of the header row, fading left and down. .is-empty = a faint wash until the image arrives (U22) */
 .ctc-page .ctc-bd--why,.ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{display:none;mix-blend-mode:multiply;opacity:.6}
-.ctc-page .ctc-bd--why{left:0;right:0;bottom:0;height:210px;-webkit-mask-image:linear-gradient(0deg,#000 45%,transparent),linear-gradient(270deg,transparent 10%,#000 50%);mask-image:linear-gradient(0deg,#000 45%,transparent),linear-gradient(270deg,transparent 10%,#000 50%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{right:0;top:0;width:min(50%,660px);height:330px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.ctc-page .ctc-bd--why img{object-position:0 100%}
 .ctc-page .ctc-bd--fw img,.ctc-page .ctc-bd--learn img,.ctc-page .ctc-bd--price img,.ctc-page .ctc-bd--faq img{object-position:100% 0}
 .ctc-page .ctc-bd.is-empty{mix-blend-mode:normal;opacity:1}
-.ctc-page .ctc-bd--why.is-empty{background:radial-gradient(closest-side at 35% 70%,rgba(7,133,140,.12),transparent)}
 .ctc-page .ctc-bd--fw.is-empty,.ctc-page .ctc-bd--price.is-empty{background:radial-gradient(closest-side at 70% 35%,rgba(170,39,85,.09),transparent)}
 .ctc-page .ctc-bd--learn.is-empty,.ctc-page .ctc-bd--faq.is-empty{background:radial-gradient(closest-side at 70% 35%,rgba(111,109,196,.12),transparent)}
 /* ---- 4 challenges */
@@ -604,7 +601,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 @container ctc (min-width:900px){
 .ctc-page .ctc-hand,.ctc-page .ctc-bd--enq,.ctc-page .ctc-bd--aside,.ctc-page .ctc-bd--why,.ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{display:block}
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
-.ctc-page .ctc-section.ctc-s-why{padding-bottom:210px}
 .ctc-page .ctc-hero__copy{padding:56px 24px 56px max(var(--gut),calc((100cqw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
 .ctc-page .ctc-hero__photo .ctc-img{position:absolute;inset:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .ctc-page .ctc-hero .ctc-btn{padding:10px 15px;font-size:14.5px!important}
@@ -645,15 +641,12 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-g5>*{grid-column:span 2;flex-direction:column!important;align-items:flex-start!important}
 .ctc-page .ctc-g5>:nth-child(n+4),.ctc-page .ctc-g5>:last-child:nth-child(odd){grid-column:span 3}
 }
-/* ---- photo-backdrop bands BG-04…08: on wide screens the content spans the whole band (Tweaks 5, 2026-11-26) */
+/* ---- photo-backdrop bands BG-04…08: on wide screens the content spans the whole band (Tweaks 5, 2026-11-26; §3 out since its backdrop went, Tweaks 5 follow-up) */
 @container ctc (min-width:1300px){
-.ctc-page :is(.ctc-s-why,.ctc-s-framework,.ctc-s-learn,.ctc-s-pricing,.ctc-s-faq) .ctc-wrap{max-width:none;padding:0 clamp(44px,4cqi,72px)}
-.ctc-page .ctc-s-why .ctc-split{gap:clamp(34px,3.4cqi,56px)}
-.ctc-page .ctc-s-why .ctc-g2,.ctc-page .ctc-fw,.ctc-page .ctc-steps,.ctc-page .ctc-prices{column-gap:clamp(14px,1.5cqi,24px)}
-.ctc-page .ctc-s-why .ctc-g2{row-gap:clamp(14px,1.5cqi,24px)}
+.ctc-page :is(.ctc-s-framework,.ctc-s-learn,.ctc-s-pricing,.ctc-s-faq) .ctc-wrap{max-width:none;padding:0 clamp(44px,4cqi,72px)}
+.ctc-page .ctc-fw,.ctc-page .ctc-steps,.ctc-page .ctc-prices{column-gap:clamp(14px,1.5cqi,24px)}
 .ctc-page .ctc-faqs{column-gap:clamp(16px,2cqi,32px)}
 .ctc-page .ctc-fw .ctc-card,.ctc-page .ctc-steps>.ctc-card{padding:28px clamp(16px,1.6cqi,26px)}
-.ctc-page .ctc-s-why .ctc-card{padding:clamp(22px,1.8cqi,30px)}
 }
 /* ---- phones */
 .ctc-page .ctc-lowhide{display:block}
@@ -711,7 +704,7 @@ sec("glance", "ctc-mist", f'''{head(F["glance"]["label"], E(g["heading"]), E(g["
 # ---------------------------------------------------------------- 3 why
 w = c["why"]
 sec("why", "ctc-white", f'''<div class="ctc-split">{head("Why it matters in " + COUNTRY, E(w["heading"]), '</p><p class="ctc-intro">'.join(E(t) for t in w["intro"].split(chr(10))))}
-<div class="ctc-grid2 ctc-g2">{"".join(card(p["icon"], E(p["title"]), E(p["line"]), i) for i, p in enumerate(w["points"]))}</div></div>''', backdrop("BG-04", "why"))
+<div class="ctc-grid2 ctc-g2">{"".join(card(p["icon"], E(p["title"]), E(p["line"]), i) for i, p in enumerate(w["points"]))}</div></div>''')
 
 # ---------------------------------------------------------------- 4 challenges → skills → outcomes
 ch = c["challenges"]
