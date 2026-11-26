@@ -6,6 +6,8 @@ Written at Stage 1, 2026-11-26, from this site's own course mock-ups (`templates
 Bright and Caribbean: soft white and pale-sea sections, near-black navy sans headings, a deep teal-navy band and coral
 buttons, with teal, green and amber as accents. Colour-blocked icon tiles (solid and pale, alternating), white cards
 with soft shadows. The mock-ups use turquoise sea, palms and a thatched pier as backdrops.
+**Lively, not monotone** (user, Tweaks 1, 2026-11-26): soft colour glows in every pale section (CSS radial gradients
+behind the content), cards washed with their own colour from the top, solid icon tiles, bright colours first.
 
 ## Fonts (Google Fonts, loaded by the page)
 - Headings: **Figtree** 700/800 (geometric sans, tight tracking, near-black navy).
@@ -14,9 +16,11 @@ with soft shadows. The mock-ups use turquoise sea, palms and a thatched pier as 
   §1, 5, 8, 11, 14, 18, 22, 26 (`section-map.md`).
 
 ## Motifs
-- Eyebrow: small letter-spaced uppercase label with a short amber line after it (no section numbers, D1).
-- Icon tiles and circles rotating deep teal · teal · green · coral · amber; solid tile with white icon, or pale tint with a
-  coloured icon.
+- Eyebrow: small letter-spaced uppercase label with a short amber → coral line after it (no section numbers, D1).
+- **Feature card** (`ctc-fc`, §6 · 19 · 27): white, washed with its colour from the top, 4 px colour bar, solid rounded
+  icon tile, title + one line. One style for the whole set; the colour is only the accent (U25).
+- Icon tiles and circles rotating teal · coral · green · amber · deep teal (`CARDS`); solid with a white icon (pale tiles
+  only inside the solid / pale checkered tile sets §5 · 17).
 - Dropped: palm fronds and leaf corners (U22), the wooden signposts and the words on mugs and posters (photos only),
   the "People | Places | Progress" bottom bars.
 
@@ -28,44 +32,45 @@ bar (averages of 25×25 px blocks, 2026-11-26).
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"n": "#091C2A", "ink": "#434542", "d": "#0C4154", "t": "#017D8F", "gr": "#326D5A", "c": "#DC694B", "g": "#E0AA36", "mint": "#C4DCD7", "sea": "#DFEDEF", "sky": "#C9DDE7", "peach": "#FAEADE", "cr": "#F8F8F7"}` | the page wrapper's colour variables |
-| `ROT` | `["d", "t", "gr", "c", "g"]` | icon / card colour rotation |
+| `ROT` | `["d", "t", "gr", "c", "g"]` | map region colours (the shared map module) |
+| `CARDS` | `["t", "c", "gr", "g", "d"]` | card and icon colour rotation: bright colours first (Tweaks 1, 2026-11-26) |
 
 `n` headings · `ink` body text · `d` deep teal-navy (hero facts strip, CTA panel, Day 1 chip, solid tiles) · `t` teal ·
 `gr` green (Day 2 chip) · `c` coral buttons and crosses · `g` amber lines and price bar · `mint` pale tile · `sea` pale
 sections · `sky` table heads · `peach` warm tint · `cr` page background.
 
 ## Sections
-Built 2026-11-26: below the white hero the sections alternate **pale sea / cream** strictly (2 sea, 3 cream, … 25 cream,
+Built 2026-11-26: below the white hero the sections alternate **pale sea / cream** strictly (each with soft colour glows) (2 sea, 3 cream, … 25 cream,
 26 deep-teal CTA, 27 sea, 28 cream). On sea: white cards with a soft shadow; on cream: tinted cards (each colour's pale tint).
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white panel left, photo right fading in; coral + outlined teal buttons; deep-teal 4-fact strip at the foot |
-| 2 | Glance | pale sea; one white card of icon facts with thin dividers |
+| 1 | Hero | white panel left, photo right fading in; coral + outlined teal buttons; deep-teal 4-fact strip 36 px under them; no hand line |
+| 2 | Glance | pale sea; one card: teal gradient half (answer + 4 fact chips) and white half (3 facts, solid icon tiles) |
 | 3 | Why | cream; text left, 2×2 tinted point cards right |
 | 4 | Challenges | pale sea; three-column white table, coloured column heads, arrows |
 | 5 | Outcomes | cream; 3×2 tiles, solid and pale alternating |
-| 6 | Apply | pale sea; 4×2 white cards with tinted icon circles beside the photo |
+| 6 | Apply | pale sea; heading beside the photo, then 8 feature cards 4×2 |
 | 7 | Framework | cream; 5 icon circles linked by a line |
 | 8 | Curriculum | pale sea; 5×2 numbered white cards with icon circles; agenda band |
 | 9 | Scenarios | cream; photo left, 2×2 tinted cards |
 | 10 | Why choose | pale sea; 2×3 white icon cards left, photo right |
 | 11 | Audience | cream; tinted cards, photo right, card band |
-| 12 | Prerequisites | pale sea; 3 white cards with icon circles + a white strip |
+| 12 | Prerequisites | pale sea; 3 tinted cards (coral, amber, green) with big values, tags / level meter / people row; strip with a colour edge |
 | 13 | Assessment | cream; 4 numbered cards beside the photo |
 | 14 | Local | pale sea; photo + white panel of 4 icon cards |
 | 15 | Customisation | cream; white panel of 6 icon items with dividers; banner |
 | 16 | Formats | pale sea; 4 white cards with icon circles |
 | 17 | Learn | cream; 5 tiles in a row, solid and pale alternating; card band |
 | 18 | Agenda | pale sea; two timetables, deep-teal / green day chips, sky table heads, tinted break rows |
-| 19 | Resources | cream; 5 solid coloured icon tiles (3 + 2) beside the photo |
+| 19 | Resources | cream; 5 feature cards (3 + 2) beside the photo |
 | 20 | Pricing | pale sea; 4 white cards with coloured foot bands; sky discount band |
 | 21 | Evidence | cream; photo + 2×2 cards |
-| 22 | Reviews | pale sea; 3 white quote cards, logos |
+| 22 | Reviews | pale sea; 3 cards: tinted top with quote badge + logo plate, quote, company; faint closing mark |
 | 23 | FAQ | cream; two columns of 5 white rows, coloured number chips |
-| 24 | Top 6 | pale sea; 3×2 icon cards + "Browse all courses" |
+| 24 | Top 6 | pale sea; 3×2 course cards (colour header, category tag, icon tile, chips, "View courses") + band |
 | 25 | Locations | cream; the country map left, district list card right |
 | 26 | CTA | deep-teal panel, IMG-11 fading in from the right, coral button |
-| 27 | Process | pale sea; 5 numbered cards with arrows |
-| 28 | Enquire | cream; white form card + pale-sea contact panel |
+| 27 | Process | pale sea; numbered stops on a dashed amber rail, arrows between stops, feature cards below (vertical on narrow) |
+| 28 | Enquire | cream; white form card + stacked panel: deep-teal promises, coral "Helpful to include" list, contact buttons |
 | — | Footer | global KTI footer, teal accent |

@@ -79,6 +79,9 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
   modules `.ctc-module[data-module="<title>"]`; agenda rows `[data-session="<name>"]` and `[data-break]`; prices
   `.ctc-price`; reviews `.ctc-review`; map pins `.km-pin` in the shared `.kti-map` (older pages: `.ctc-pin`); FAQ `details.ctc-faq`; stand-ins `data-standin`; testimonial
   placeholders `data-placeholder`; every photo `data-img="IMG-xx"`.
+- **Top 6 cards look like course cards** (user, Belize 2026-11-26: "does not feel like they're course cards"): a
+  colour or photo header, a "Course category" tag, the icon, the area name + tagline, a couple of true chips (e.g.
+  onsite or virtual · customisable) and a "View courses →" footer, the whole card one link. Not a plain icon card.
 - Before the first save, after a redesign: `prune-css.py` drops CSS no longer used and `list-margins.py` makes
   list-class margins beat the theme's list reset (rebuild after each).
 - The first paste replaces the old builder content with one Code Block (`kti.put(…, {wrap: true, expectRaw})`); the

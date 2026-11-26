@@ -174,7 +174,8 @@ any other answer here with its date.
   84933 (84935); contact panel (§28) shows the email only, as the Contact Us page has no phone, office or hours.
 - 2026-11-26 (user: "Approve, use defaults"): section map approved with its 12 defaults (map = the country's 9 cities,
   §15/§17 banners → the form until the Customized page is published, Figtree + Inter + Caveat, reviews Mitsubishi
-  Elevator · Alexandra Hospital · Nanyang Polytechnic, form 84932 left as it is).
+  Elevator · Alexandra Hospital · Nanyang Polytechnic, form 84932 left as it is). Courses Tweaks 1 (2026-11-26): Mitsubishi
+  Elevator → Singapore University of Social Sciences (`2023/05/sussss.png`, 297×166; the Mitsubishi logo is 104×48).
 - 2026-11-26 (Stage 2): built and saved live with stand-ins 84401 · 83583 · 82458 rotated over IMG-01…11. The WordPress
   post title stays *21'st Century Skills In The Workplace…* (as saved); the H1, Yoast title and breadcrumb title are
   *21st Century Skills in the Workplace Training Course in Belize*. Footer widgets / copyright set by hand as on the

@@ -43,7 +43,7 @@ T = mock-up file and section (`templates/sections/`: T1 = `template-1-s01`, T3a/
 | 19 | Resources | T5 §15 | fixed | 9 tiles → the 5 fixed; "No PowerPoint slides" dropped (the old page lists PPT slides) | Keep the coloured icon tiles | IMG-09 |
 | 20 | Pricing | T6 §16 | fixed + country | **$679.97 · 259.97 · 419.97 · 569.97 → SGD 889.97 · 389.97 · 589.97 · 789.97** (DOMAIN.md); taglines → the fixed lines; coloured footers kept as plain bands (no words); discount band = fixed text + one "Request a proposal" → form | Keep 4 white cards with icon circles, pale-blue discount band | — |
 | 21 | Evidence | **Add** (T6 §18 cards) | fixed + country | 4 fixed proof points; heading "Experience your organisation can build on" (Q9) | Add: photo + 2×2 cards | IMG-10 |
-| 22 | Reviews | T6 §17 | country | 3 invented reviews (names, stars) → **3 real ones**: Mitsubishi Elevator · Alexandra Hospital · Nanyang Polytechnic (Q10); intro links the reviews page. Hand line ✍ | Keep white cards with coloured quote marks over the sea band; no stars | — |
+| 22 | Reviews | T6 §17 | country | 3 invented reviews (names, stars) → **3 real ones**: Singapore University of Social Sciences (was Mitsubishi Elevator, Tweaks 1: low-quality logo) · Alexandra Hospital · Nanyang Polytechnic (Q10); intro links the reviews page. Hand line ✍ | Keep white cards with coloured quote marks over the sea band; no stars | — |
 | 23 | FAQ | T7 §19 | course + fixed | 20 → **10** (3 course + 7 fixed), all closed | Keep two columns of 5 white rows, coloured number chips, + icons | IMG-13 optional: not used |
 | 24 | Top 6 courses | T7 §20 | fixed + country | 6 course photos → the **6 categories** in DOMAIN.md + "Browse all courses" (mock-up "View All Courses") | Simplify: icon cards, no photos | — |
 | 25 | Locations | T7 §21 | country | the mock-up's 11 pins → **the country map's 9** (Q2); list grouped by district | Keep map left, list card right | — |
@@ -87,7 +87,7 @@ turquoise water (T1 §02, T2 §05) and a Belize City view · IMG-05 a smiling pr
 8. **Scenario cities** (Belize City, Belmopan, San Pedro, San Ignacio) are illustrations, not case studies. → *Default: use them.*
 9. **Evidence heading:** "Trusted by organisations across Belize" has no published Belize client behind it (the reviews are
    Singapore's). → *Default: "Experience your organisation can build on".*
-10. **Reviews:** Mitsubishi Elevator · Alexandra Hospital · Nanyang Polytechnic, word for word from the Belize reviews page
+10. **Reviews:** Singapore University of Social Sciences (Tweaks 1, replaced Mitsubishi Elevator: its logo is 104×48) · Alexandra Hospital · Nanyang Polytechnic, word for word from the Belize reviews page
     (the Customized page uses SIM, Global PSA and FrieslandCampina). → *Default: use them.*
 11. **Old form 84932** (same name as ours, not used). → *Default: left as it is; say "delete 84932" to remove it.*
 12. **National vision and sectors** (Horizon 2030; tourism, agriculture, fisheries and aquaculture, BPO) come from public
@@ -218,14 +218,14 @@ Keep it valid JSON; change it here, then rebuild.
     "heading": "Where these skills show up at work",
     "intro": "These skills apply across everyday work situations, helping people work smarter, communicate better and contribute to stronger results.",
     "areas": [
-      { "icon": "users", "label": "Meetings" },
-      { "icon": "doc", "label": "Projects" },
-      { "icon": "headset", "label": "Customer service" },
-      { "icon": "bulb", "label": "Team problem-solving" },
-      { "icon": "monitor", "label": "Digital workflows" },
-      { "icon": "chart", "label": "Change initiatives" },
-      { "icon": "chat", "label": "Stakeholder communication" },
-      { "icon": "gear", "label": "Continuous improvement" }
+      { "icon": "users", "label": "Meetings", "line": "Contribute ideas, listen actively and reach clearer decisions." },
+      { "icon": "doc", "label": "Projects", "line": "Plan, organise and work together to deliver results." },
+      { "icon": "headset", "label": "Customer service", "line": "Communicate with confidence and solve problems professionally." },
+      { "icon": "bulb", "label": "Team problem-solving", "line": "Apply critical thinking to find practical solutions." },
+      { "icon": "monitor", "label": "Digital workflows", "line": "Use technology more effectively in everyday tasks." },
+      { "icon": "chart", "label": "Change initiatives", "line": "Adapt to new ways of working and support positive change." },
+      { "icon": "chat", "label": "Stakeholder communication", "line": "Share information clearly and build stronger working relationships." },
+      { "icon": "gear", "label": "Continuous improvement", "line": "Look for better ways of working and contribute to a stronger organisation." }
     ]
   },
   "framework": {
@@ -351,11 +351,11 @@ Keep it valid JSON; change it here, then rebuild.
   "reviews": {
     "items": [
       {
-        "quote": "Trainer is very informative and makes the class interesting",
-        "course": "Business Etiquette Course",
-        "company": "Mitsubishi Elevator",
-        "date": "August 4, 2021",
-        "logo": "2023/05/Mitsubishi-elevator.png"
+        "quote": "Yes. Many of the strategies shared are easy to remember and useful.",
+        "course": "Encouraging Attention To Details Course",
+        "company": "Singapore University of Social Sciences",
+        "date": "May 07, 2021",
+        "logo": "2023/05/sussss.png"
       },
       {
         "quote": "Yes, it is a very good course to understand how to handle customers and hope to have good service skills",

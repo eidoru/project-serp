@@ -1,5 +1,42 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
+## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha cc2e1e264502f182)
+
+**The list (user):** hero: drop the handwritten tagline, facts strip closer · redo *Course at a glance* · redo the *Where
+skills show up* cards (too simple) · redo the prerequisites cards (monotone, corporate) · resources: one dark card among
+white ones, make them consistent · reviews: cards too generic; Mitsubishi logo low quality, swap the review · top 6: cards
+don't feel like course cards · process: arrows overlap the cards, no room · enquiry side panel: too much white space ·
+overall: livelier, still the mock-ups' feel.
+
+**Saved:** the live page was still the builder's output (sha `5a565c4a9c991f17` = a fresh build), so the builder was
+changed and its output saved whole (`kti.saveHtml`, expectSha), then 3 small `kti.edit`s; live = the builder again.
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Hero | hand line removed; copy padding 52/36 px → facts strip 36 px under the buttons (was ~130) |
+| 2 | Glance | one card in two halves: teal gradient panel ("In short" + the answer + chips 2 days · 10 modules · 1–25 participants · in-person or virtual) and the 3 facts with solid icon tiles, dashed dividers |
+| 6 | Apply | heading + IMG-02 side by side, then 8 feature cards 4×2 (tint wash, colour bar, solid icon tile, title + one line; lines from the T4 §10 mock-up copy, now in the course facts) |
+| 12 | Prereq | 3 tinted cards (coral · amber · green) with big values None / All levels / 1–25, plus "just bring" tags, a level meter and a people row; the note strip gets a colour edge |
+| 19 | Resources | the same feature cards as §6 (every card white with its colour as the accent; no dark tile) |
+| 22 | Reviews | cards with a tinted top (quote badge + logo on a white plate), quote in Figtree, a big faint closing mark; Mitsubishi Elevator (logo 104×48) → **Singapore University of Social Sciences** ("Yes. Many of the strategies shared are easy to remember and useful.", logo `2023/05/sussss.png` 297×166, from the Belize reviews page); every logo now shown below its own size |
+| 24 | Top 6 | course cards: colour header with a dot pattern, "Course category" tag and a large faint icon, white icon tile over the edge, title + tagline, chips "Onsite or virtual" · "Customisable", "View courses →" footer |
+| 27 | Process | numbered stops on a dashed amber rail, arrows on the rail between the stops (never on a card), feature cards below; 5 across from a 1000 px column, a vertical timeline below that |
+| 28 | Enquire | side panel = 3 stacked cards: deep-teal promises · "Helpful to include" checklist (team size and roles, focus, format, dates) · contact links as buttons; it fills the form's height with content |
+| all | Look | soft colour glows in every pale section, white cards washed with their colour, solid icon tiles (were pale), eyebrow line amber → coral, card colours start bright (`CARDS` t · c · gr · g · d; the map keeps `ROT`) |
+
+**Check:** `kti.report` logged out at 320 / 375 / 768 / 1440 / 1920: no sideways scroll, nothing too wide, even rows, one
+H1, 10 FAQs closed, no broken images, no heading over a photo; 28 sections, 10 modules, 14 sessions, 6 breaks, 4 prices,
+3 reviews, 9 pins, form 84935 + reCAPTCHA. tinyText 7 → 1 after the "Course category" tag went 11.5 → 12 px (the 1 left
+is the global footer's logo line). Phone (375) looked at: glance, process timeline, course cards.
+
+**Learned (written down):** one style per card set, colour only as the accent → `shared/rules/design-rules.md` U25 ·
+step arrows on a rail between the stops, never over a card → U26 · a review logo shown at most half its file width →
+`shared/rules/content-rules.md` · top-6 cards look like course cards → `COURSE-PAGE.md` Stage 2. One-off: the hero
+hand line (this page), the review swap. Say "one-off" to take any of these back out.
+
+**Open (defaults kept):** the mock-ups' sea / pier photo backdrops would add the most life; they would be new image slots
+(BG-xx, U22) for Stage 4. Say "add backdrops" in a tweak list to get them.
+
 ## Round 1 · 2026-11-26 · first build, saved live (sha 5a565c4a9c991f17)
 
 **Saved:** `kti.put` over the old Avada content (backup `live-page.html`, sha `bad9fc237c0890e7`), one encoded Code Block,
