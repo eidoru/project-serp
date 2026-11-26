@@ -303,6 +303,18 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-bd.is-empty{mix-blend-mode:normal;opacity:1}
 .ctc-page .ctc-bd--fw.is-empty,.ctc-page .ctc-bd--price.is-empty{background:radial-gradient(closest-side at 70% 35%,rgba(170,39,85,.09),transparent)}
 .ctc-page .ctc-bd--learn.is-empty,.ctc-page .ctc-bd--faq.is-empty{background:radial-gradient(closest-side at 70% 35%,rgba(111,109,196,.12),transparent)}
+/* ---- 3 why: numbered list 01–04 beside the heading (user picked option C, Tweaks 5 follow-up, 2026-11-26) */
+.ctc-page .ctc-wl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.ctc-page .ctc-wl::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--rs),var(--tl),var(--am),var(--in))}
+.ctc-page .ctc-wl li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.ctc-page .ctc-wl li:last-child{border-bottom:0}
+.ctc-page .ctc-wl__n{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--c)}
+.ctc-page .ctc-wl h3{margin:0 0 4px;font-size:18px;line-height:1.3;color:var(--n)}
+.ctc-page .ctc-wl p{margin:0;font-size:15px;line-height:1.55;color:var(--mut)}
+.ctc-page .ctc-wl__ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--t);color:var(--k)}
+.ctc-page .ctc-wl__ic svg{width:22px;height:22px}
+@container ctc (max-width:459px){.ctc-page .ctc-wl{padding-left:16px}.ctc-page .ctc-wl li{grid-template-columns:38px minmax(0,1fr);gap:10px}.ctc-page .ctc-wl__n{font-size:28px}.ctc-page .ctc-wl__ic{display:none}}
+@container ctc (min-width:900px){.ctc-page .ctc-wl li{grid-template-columns:64px minmax(0,1fr) auto;gap:18px;padding:20px 0}.ctc-page .ctc-wl__n{font-size:44px}}
 /* ---- 4 challenges */
 .ctc-page .ctc-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .ctc-page .ctc-fcol{display:flex;flex-direction:column;background:var(--t);border-radius:12px;padding:16px;min-width:0}
@@ -605,9 +617,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-hero__photo .ctc-img{position:absolute;inset:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .ctc-page .ctc-hero .ctc-btn{padding:10px 15px;font-size:14.5px!important}
 .ctc-page .ctc-facts{grid-template-columns:.82fr .86fr 1fr 1.2fr;column-gap:18px}
-.ctc-page .ctc-s-why .ctc-split{grid-template-columns:42fr 58fr;gap:34px;align-items:center}
+.ctc-page .ctc-s-why .ctc-split{grid-template-columns:44fr 56fr;gap:56px;align-items:center}
 .ctc-page .ctc-s-why .ctc-top{margin:0}
-.ctc-page .ctc-s-why .ctc-card{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
 .ctc-page .ctc-split--l{grid-template-columns:34fr 66fr}
 .ctc-page .ctc-split--r{grid-template-columns:64fr 36fr}
 .ctc-page .ctc-split--l>.ctc-img,.ctc-page .ctc-split--r>.ctc-img,.ctc-page .ctc-split .ctc-frame .ctc-img{aspect-ratio:auto;height:100%;min-height:100%}
@@ -704,7 +715,7 @@ sec("glance", "ctc-mist", f'''{head(F["glance"]["label"], E(g["heading"]), E(g["
 # ---------------------------------------------------------------- 3 why
 w = c["why"]
 sec("why", "ctc-white", f'''<div class="ctc-split">{head("Why it matters in " + COUNTRY, E(w["heading"]), '</p><p class="ctc-intro">'.join(E(t) for t in w["intro"].split(chr(10))))}
-<div class="ctc-grid2 ctc-g2">{"".join(card(p["icon"], E(p["title"]), E(p["line"]), i) for i, p in enumerate(w["points"]))}</div></div>''')
+<ol class="ctc-wl">{"".join(f'<li class="{rot(i)}"><span class="ctc-wl__n" aria-hidden="true">{i + 1:02d}</span><div><h3>{E(p["title"])}</h3><p>{E(p["line"])}</p></div><span class="ctc-wl__ic">{I(p["icon"])}</span></li>' for i, p in enumerate(w["points"]))}</ol></div>''')
 
 # ---------------------------------------------------------------- 4 challenges → skills → outcomes
 ch = c["challenges"]
