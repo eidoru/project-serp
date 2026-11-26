@@ -102,7 +102,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | **Live, checked 2026-11-20**; last Update 2026-11-26 (Tweaks 2, sha `75acc22875b41d04`) |
+| Status | **Live, checked 2026-11-20**; last Update 2026-11-26 (Tweaks 2 follow-up, sha `c91b30e603aa8c78`) |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Pakistan |
 | Staging page URL | https://pakistan.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-pakistan/ |
 | Staging post ID | **81992** |

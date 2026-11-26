@@ -37,10 +37,18 @@ Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing, 1 H1, FAQs c
 
 Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, rows even, 1 H1, 10 FAQs closed, form 84427 + reCAPTCHA; 7 pins in each map, no label overlaps (labels ≈ 17px at 1440, 10px on phones as before; help map 13.5px). `build-page.py` still draws the old map: it is only the first paste, never re-pasted.
 
-## Tweaks 2 (user, 2026-11-26) · live, sha `75acc22875b41d04`
+## Tweaks 2 (user, 2026-11-26) · live, sha `75acc22875b41d04` → follow-up `c91b30e603aa8c78`
 | # | Request | Done | Status |
 |---|---|---|---|
 | 1 | CTA: compact facts strip under the two buttons | `.lt-cfacts`: white card, 4 cells (icon in a tinted circle, bold label, muted line): 30–120 Minutes / 60 min most popular · Onsite / Virtual / or hybrid · All Levels / Any role or team · Customisable / To your goals (orange, blue, teal, purple; facts already on the page). One row of 4 down to 640px, 2 × 2 with a row divider on phones | needs your check |
 | 2 | CTA: a bit taller, balanced spacing | text column 64px top and bottom (was 44), ≤900px 52 / 40 (was 36 / 20); intro → buttons and buttons → strip both 28px (intro was 24). Section 387 → 567px tall at 1440 (strip included) | needs your check |
 
 Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, nothing too wide, rows even, 1 H1, 10 FAQs closed, form 84427 + reCAPTCHA, all images load. Every strip label on one line at 375 and up (one sub-line wraps at 320).
+
+**Follow-up in the same session (user, 2026-11-26)**, sha `c91b30e603aa8c78`:
+| # | Request | Done | Status |
+|---|---|---|---|
+| 3 | CTA strip: full section width, on the section's bottom edge | strip moved out of the text column to the end of `#lt-cta`: a white band across the whole section (1095px at 1440), bottom flush (0px), photo ends on its top edge; cells in the content column (first icon in line with the H2), icon left of the text, dividers between. ≤900px 2 × 2, ≤640px icons on top. Section 516px tall at 1440 | needs your check |
+| 4 | Framework cards: hover moves the card only | the dot (`::before`) and dotted line (`::after`) belonged to the card, so they rose 3px with it and broke the line. Now they move down 3px on the same transition (`.35s cubic-bezier(.2,.7,.2,1)`): net zero, the line stays whole. Under reduced motion they don't animate at all | needs your check |
+
+Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, nothing too wide, rows even, 1 H1, 10 FAQs closed, form 84427 + reCAPTCHA, all images load. Hover tested at 1440: card −3px, dot and line +3px.
