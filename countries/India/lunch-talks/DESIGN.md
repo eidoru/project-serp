@@ -8,7 +8,7 @@
 - Fonts (user, 2026-11-25): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
 
 ## Look
-Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b71324f).
+Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b71324f), then tweaked on the site (Tweaks 4, 2026-11-26: sha d046e53101116b7f).
 | Element | India choice |
 |---|---|
 | Mood | warm cream pages, white and pastel cards, soft watercolour India; friendly and editorial |
@@ -23,7 +23,7 @@ Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b713
 | Photo shape | flowing **curve-cut edge** (hero, CTA) · §6 workplace is a plain rounded rectangle, 16px corners like the cards (user, 2026-11-25) |
 | Buttons | solid rust with "→", white with a navy outline, 12 px radius |
 | Skyline | images only: BG-01 hero, BG-03 framework, BG-07 CTA |
-| Backdrop images | **No drawn (SVG) scenery at all** (user, 2026-11-25): every backdrop is a ChatGPT watercolour on white, `mix-blend-mode:multiply` into the cream (tested locally with mock-up crops). Eight slots: **scenes** beside the heading, right edge, base tucked 20px behind the cards, left and bottom faded, the whole picture always shown by height, 34% (22% in a column ≤1060px): BG-02 About (Gateway of India) · BG-04 Formats (India Gate) · BG-05 Customise (Taj) · BG-06 Related (palace) · BG-08 Get in touch (Gateway). **Strips** along the base, 28%, fading upwards, no extra height (U24): BG-01 hero (behind the buttons, left 64%) · BG-03 framework (full width, behind the cards) · BG-07 CTA (left 64%). Headings run at full width beside them. Neighbouring sections (hero/About/framework/Formats, Related/CTA) go against U19 on purpose: the user asked to replace every one. Scenes hidden in a column ≤920px, all on phones. Prompts: `image-prompts.md` |
+| Backdrop images | **No drawn (SVG) scenery at all** (user, 2026-11-25): every backdrop is a ChatGPT watercolour on white, `mix-blend-mode:multiply` into the cream (tested locally with mock-up crops). Eight slots: **scenes** beside the heading, right edge, base tucked 20px behind the cards, left and bottom faded, the whole picture always shown by height, 34% (22% in a column ≤1060px): BG-02 About (Gateway of India) · BG-04 Formats (India Gate) · BG-05 Customise (Taj) · BG-06 Related (palace) · BG-08 Get in touch (Gateway). **Strips** along the base, 28%, fading upwards, no extra height (U24): BG-01 hero (**the section's base, full width**, behind the fact strip and photo, painting scaled to the full width, max 62% of the section; shown down to 768: user, 2026-11-26) · BG-03 framework (full width, behind the cards) · BG-07 CTA (left 64%). Headings run at full width beside them. Neighbouring sections (hero/About/framework/Formats, Related/CTA) go against U19 on purpose: the user asked to replace every one. Scenes hidden in a column ≤920px, all on phones. Prompts: `image-prompts.md` |
 | Section spacing | 48px top and bottom, 36px on phones (user, 2026-11-25) |
 | Photos on phones | all hidden ≤767px (user, 2026-11-25) |
 | Dropped | logo/menu bar (U1), section numbers (D1; the line + dot stay), lotus and palms, template footer |
@@ -41,9 +41,9 @@ Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b713
 | Customise | 5 tinted cards, text left; white card band |
 | Locations | heading full width; map in a pale blue card left, one white list of 5 regions right (solid pin circle, name, cities as tinted pills), 3 tinted delivery tiles under it; both columns end level (user asked for another layout, 2026-11-25); **no card band** (user, 2026-11-25) |
 | Related | 3×2 tinted cards, icon, title, round arrow; **icons stay, no photos** on the cards (user, 2026-11-25) |
-| CTA | cream band, photo right, 2 buttons |
+| CTA | cream band, photo right, 2 buttons; **white 5-fact strip** overlapping the photo's base like the hero (reply in 1 business day, no obligation, tailored, formats, across India: user, 2026-11-26) |
 | FAQ | 2 columns, solid number circles |
-| Get in touch | white form card left (message box 140px, **reCAPTCHA above the full-width Send button**: user, 2026-11-25), side panel right in three filled zones: 3 tinted promises, advice list, peach contact panel to the card's edges; both cards end level. One column below a 1061px column, with the side panel's lists in 3 columns (user: use the whitespace better, 2026-11-25) |
+| Get in touch | white form card left (message box 140px, **reCAPTCHA above the full-width Send button**: user, 2026-11-25), side panel right (form 1.5 : side 1), **airy** (user: too crowded, 2026-11-26): 3 promises as plain rows with dashed rules, "We can advise on" as 3 white chips (titles only), peach contact panel to the card's edges; both cards end level. One column below a 1061px column, with the side panel's lists in 3 columns (user: use the whitespace better, 2026-11-25) |
 
 ## Build values (read by `build-page.py`)
 | Name | Value (JSON) | What it is |

@@ -121,3 +121,12 @@ cards 716px. `tooWide: img` is the framework strip inside its `overflow:hidden` 
 keyphrase "fear of networking lunch talk in India" · meta "A fear of networking lunch talk in India that helps your people start conversations, manage nerves and build real work relationships." ·
 featured, Facebook and X image 82430. **Set unsaved in the editor tab; if that tab is reloaded before the Update, set them again** (`kti.seo`, then template and the 4 Avada options).
 **Live since 2026-11-25 17:36** (Update clicked by Claude, user: "Update for me"); live check passed (audit row 21). Media Library alt text set on 82426 · 82427 · 82429 · 82430 (user, 2026-11-25). **Final sign-off 2026-11-25** (user: proceed with Stage 8; the form test is the user's, independent of the stages).
+
+## Tweaks 4 (2026-11-26) · live, sha `d046e53101116b7f`
+| # | User's item | What changed |
+|---|---|---|
+| 1 | lt-hero: skyline backdrop to the section's bottom edge, full width | BG-01 moved out of the top block to the section itself: full width, on the section's base, behind the fact strip and the photo; painting scaled to the full width (img 192% wide: the painting fills the file's left half), height by its ratio (max 62% of the section), fading upwards; now also shown in a column ≤920px (phones still hide it). 28% as U24 |
+| 2 | lt-cta: add a facts strip so the section is a bit taller | white 5-fact strip under the text, overlapping the photo's base like the hero: Reply Within 1 Business Day · No-Obligation Enquiry · Tailored to Your Team · Onsite / Virtual / Hybrid · Delivered Across India (words from the page's own promises and facts; icons reused). CTA 397 → 475px at 1440. BG-07 stays behind the buttons |
+| 3 | lt-contact: lt-side too crowded | column ≥1061px only: grid 1.62 : 1 → 1.5 : 1 (side 355 → 372px), promises as plain rows with dashed rules (no tinted boxes), "We can advise on" as 3 white chips (titles; the sub-lines are hidden there, still shown in one column), more padding and gaps. Both cards still 716px |
+
+First save 9aebae991c01f2c3 used `font-size:0` for the hidden sub-lines (3 tiny-text hits); fixed with an `<em>` hidden by CSS → d046e53101116b7f. `kti.report` logged out: 200, 1 H1, 10 FAQs closed, form 82394 + reCAPTCHA, 0 bad links/images, ogIsHero; layout clean at 320 / 375 / 768 / 1440 / 1920 (and 1060 / 1061).
