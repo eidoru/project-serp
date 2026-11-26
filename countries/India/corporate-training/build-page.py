@@ -614,7 +614,7 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-hand,.ctc-page .ctc-bd--enq,.ctc-page .ctc-bd--aside,.ctc-page .ctc-bd--why,.ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{display:block}
 .ctc-page .ctc-hero__grid{grid-template-columns:53% 47%;align-items:stretch}
 .ctc-page .ctc-hero__copy{padding:56px 24px 56px max(var(--gut),calc((100cqw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
-.ctc-page .ctc-hero__photo .ctc-img{position:absolute;inset:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.ctc-page .ctc-hero__photo .ctc-img{position:absolute;inset:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.05) 8%,rgba(0,0,0,.22) 17%,rgba(0,0,0,.5) 26%,rgba(0,0,0,.8) 35%,#000 44%),linear-gradient(0deg,transparent,rgba(0,0,0,.35) 7%,rgba(0,0,0,.8) 15%,#000 22%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.05) 8%,rgba(0,0,0,.22) 17%,rgba(0,0,0,.5) 26%,rgba(0,0,0,.8) 35%,#000 44%),linear-gradient(0deg,transparent,rgba(0,0,0,.35) 7%,rgba(0,0,0,.8) 15%,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ctc-page .ctc-hero .ctc-btn{padding:10px 15px;font-size:14.5px!important}
 .ctc-page .ctc-facts{grid-template-columns:.82fr .86fr 1fr 1.2fr;column-gap:18px}
 .ctc-page .ctc-s-why .ctc-split{grid-template-columns:44fr 56fr;gap:56px;align-items:center}

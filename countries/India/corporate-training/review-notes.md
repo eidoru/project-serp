@@ -200,3 +200,10 @@ User: "Some sections have gone way beyond the supposed padding line of the rest 
 - The whole Tweaks 5 wide-band block (`@container ctc (min-width:1300px)`: wrap without max width, wider gaps, roomier card padding) taken out of the page and the builder. Now all 28 sections share one content line: 528–1708 at 1920, 374–1381 at 1440. The BG-05…08 photos still run to the band's edge behind the content, as before Tweaks 5.
 - One `kti.edit` (1 op) 9e0dd0f74dc2cf92 → **61df6b8f84333c5a**. `kti.report` 320 / 375 / 768 / 1440 / 1920: clean (1 H1, 10 FAQs, form 82396 + CAPTCHA, 0 stand-ins, no sideways scroll, nothing too wide, rows even, 7 backdrops); "heading over photo" = §10 / CTA as before.
 - Written down: `DESIGN.md` (Spacing: every section keeps the same content line). Say "rule" to make it one for every product.
+
+### Tweaks 5, follow-up 3 · 2026-11-26 · seamless hero fade (sha b9bf3f5cb17fd16a), live
+User: "I can still discern the separation between the hero image and the solid background, make the fade seamless."
+- The hero photo faded in over only its first 14% (about 72 px at 1440) in a straight ramp, and its bottom edge stopped hard above the facts strip: both read as edges.
+- Now (≥900 px column): a long eased left fade (5% → 22% → 50% → 80% → full at 44% of the photo's width) intersected with a soft bottom fade (full from 22% up). Tried in the tab first; a version that also shifted the photo 120 px left under the copy put the faint start under the H1 (`kti.report` flagged it), so the photo stays inside its column (starts at 910 px at 1440; the H1 ends at 886).
+- Two `kti.edit`s (1 op each): 61df6b8f84333c5a → 9428d9a28b3df06f (shifted version) → **b9bf3f5cb17fd16a** (in its column). Builder updated. `kti.report` 320 / 375 / 768 / 1440 / 1920: clean (1 H1, 10 FAQs, form 82396 + CAPTCHA, 0 stand-ins, no sideways scroll, nothing too wide, rows even, OG image = hero); "heading over photo" = §10 / CTA as before. Phones unchanged (no hero photo ≤767 px).
+- Written down: `DESIGN.md` (new "Hero photo" row).
