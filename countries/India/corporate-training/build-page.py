@@ -93,7 +93,12 @@ BACKDROPS = {"BG-01": ("2026/11/course-india-bg-01-cta.webp", 82444, 1600, 1000)
              "BG-02": ("2026/11/course-india-bg-02-enquire.webp", 82443, 1600, 640),
              "BG-03": ("2026/11/course-india-bg-03-panel.webp", 82442, 1600, 560),
              # soft high-key photo backdrops for plain sections (user, Tweaks 4, 2026-11-26: "no line drawings"); None = empty slot, a faint wash (U22)
-             "BG-04": None, "BG-05": None, "BG-06": None, "BG-07": None, "BG-08": None}
+             # uploaded 2026-11-26 (Tweaks 4 follow-up, "images uploaded")
+             "BG-04": ("2026/11/course-india-bg-04-why.webp", 82461, 1600, 900),
+             "BG-05": ("2026/11/course-india-bg-05-framework.webp", 82460, 1600, 800),
+             "BG-06": ("2026/11/course-india-bg-06-learn.webp", 82459, 1600, 800),
+             "BG-07": ("2026/11/course-india-bg-07-pricing.webp", 82458, 1600, 800),
+             "BG-08": ("2026/11/course-india-bg-08-faq.webp", 82457, 1600, 800)}
 
 # ---------------------------------------------------------------- helpers
 E = ks.esc
@@ -295,6 +300,8 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-bd--why,.ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{display:none;mix-blend-mode:multiply;opacity:.6}
 .ctc-page .ctc-bd--why{left:0;bottom:0;width:min(42%,540px);height:320px;-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent),linear-gradient(270deg,transparent,#000 30%);mask-image:linear-gradient(0deg,#000 40%,transparent),linear-gradient(270deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ctc-page .ctc-bd--fw,.ctc-page .ctc-bd--learn,.ctc-page .ctc-bd--price,.ctc-page .ctc-bd--faq{right:0;top:0;width:min(50%,660px);height:330px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ctc-page .ctc-bd--why img{object-position:0 100%}
+.ctc-page .ctc-bd--fw img,.ctc-page .ctc-bd--learn img,.ctc-page .ctc-bd--price img,.ctc-page .ctc-bd--faq img{object-position:100% 0}
 .ctc-page .ctc-bd.is-empty{mix-blend-mode:normal;opacity:1}
 .ctc-page .ctc-bd--why.is-empty{background:radial-gradient(closest-side at 35% 70%,rgba(7,133,140,.12),transparent)}
 .ctc-page .ctc-bd--fw.is-empty,.ctc-page .ctc-bd--price.is-empty{background:radial-gradient(closest-side at 70% 35%,rgba(170,39,85,.09),transparent)}

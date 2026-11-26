@@ -3,9 +3,8 @@
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. It has 19 images: 3 line-art backdrops (BG-01 to BG-03), 5 photo backdrops (BG-04 to BG-08) and 11 photos (IMG-01 to IMG-11).
 
-> **Tweaks 4 (2026-11-26): generate only BG-04 to BG-08.** The other 14 are already on the website. Paste the whole file
-> anyway and add: "Generate only BG-04, BG-05, BG-06, BG-07 and BG-08." Upload the five files to the Media Library under these
-> exact names, then start the next session with `/course-page India — images uploaded (BG-04 to BG-08)`.
+> **All 19 are on the website** (BG-04 to BG-08 uploaded and put in 2026-11-26, Media IDs 82461…82457). Regenerate one only
+> if the user asks; upload it under a new file name (or add `?v=2`), as `shared/PIPELINE.md` → Stage 4 says.
 Generate them in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
 Percentages run from the left edge (across) and from the top edge (down).
 

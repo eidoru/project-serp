@@ -171,3 +171,9 @@ User: "I don't want a featured review. They should be equal. I don't want line d
 - Backdrops: the four reused line drawings removed. Five new photo-backdrop slots BG-04…08 (§3 bottom left; §7, §17, §20, §23 top right), empty for now with a faint colour wash (U22); soft high-key photo prompts added to `image-prompts.md`. §15 and the other sections with a handwritten line are skipped (U21); none adjacent (U19). The line-art BG-01…03 on the CTA and §28 are kept.
 - One `kti.edit` (18 ops, builder diff) 8da4e23c33134bb0 → **3f1f19df214974f4**. `kti.report` 320 / 375 / 768 / 1440 / 1920: content clean, no sideways scroll, nothing too wide, rows even, no broken images; 5 stand-ins = the empty BG-04…08 slots; "heading over photo" = §10's background photo (now behind the whole navy band, by design) and the CTA photo.
 - Written down: `DESIGN.md` (Mood, Bands, Backdrop images, Reviews rows). Kept as this site's look; say "rule" to make "equal review cards" or "a deep band about every five sections" a rule for every page.
+
+### Images uploaded · 2026-11-26 · photo backdrops BG-04…08 in (sha a60a153d5ac774d6), live
+User: "images uploaded (BG-04 to BG-08)".
+- `check-photos.py`: 19 prompted, 19 in `images/`, names and sizes right. Media Library: BG-04 82461 (1600×900) · BG-05 82460 · BG-06 82459 · BG-07 82458 · BG-08 82457 (1600×800), one upload each.
+- The five empty slots → `<picture>` backdrops like BG-01…03 (blank GIF on phones, empty alt, `data-media`); `object-position` 0 100% for §3's bottom-left slot, 100% 0 for the four top-right ones. Builder `BACKDROPS` updated to match.
+- One `kti.edit` (6 ops) 3f1f19df214974f4 → **a60a153d5ac774d6**. `kti.report` 320 / 375 / 768 / 1440 / 1920: 0 stand-ins, no broken images, 8 backdrops shown at 1440 / 1920 and none on phones, no sideways scroll, rows even; "heading over photo" = §10's background photo and the CTA photo, as before. Looked at 1440: all five soft and behind the free space, text clear.
