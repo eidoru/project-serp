@@ -17,6 +17,8 @@ behind the content), cards washed with their own colour from the top, solid icon
 
 ## Motifs
 - Eyebrow: small letter-spaced uppercase label with a short amber → coral line after it (no section numbers, D1).
+- **Every card** (follow-up to Tweaks 1, user: "apply the design to the rest of the webpage"): rounded 16–20 px, a 4 px
+  colour bar on top, rounded-square solid icon tiles (framework stops and number badges stay round), deeper soft shadows.
 - **Feature card** (`ctc-fc`, §6 · 19 · 27): white, washed with its colour from the top, 4 px colour bar, solid rounded
   icon tile, title + one line. One style for the whole set; the colour is only the accent (U25).
 - Icon tiles and circles rotating teal · coral · green · amber · deep teal (`CARDS`); solid with a white icon (pale tiles
@@ -56,7 +58,7 @@ Built 2026-11-26: below the white hero the sections alternate **pale sea / cream
 | 9 | Scenarios | cream; photo left, 2×2 tinted cards |
 | 10 | Why choose | pale sea; 2×3 white icon cards left, photo right |
 | 11 | Audience | cream; tinted cards, photo right, card band |
-| 12 | Prerequisites | pale sea; 3 tinted cards (coral, amber, green) with big values, tags / level meter / people row; strip with a colour edge |
+| 12 | Prerequisites | pale sea; 3 tinted cards (coral, amber, green): icon tile, big value as the heading, tags / level meter / people row; strip with a colour edge |
 | 13 | Assessment | cream; 4 numbered cards beside the photo |
 | 14 | Local | pale sea; photo + white panel of 4 icon cards |
 | 15 | Customisation | cream; white panel of 6 icon items with dividers; banner |
@@ -68,7 +70,7 @@ Built 2026-11-26: below the white hero the sections alternate **pale sea / cream
 | 21 | Evidence | cream; photo + 2×2 cards |
 | 22 | Reviews | pale sea; 3 cards: tinted top with quote badge + logo plate, quote, company; faint closing mark |
 | 23 | FAQ | cream; two columns of 5 white rows, coloured number chips |
-| 24 | Top 6 | pale sea; 3×2 course cards (colour header, category tag, icon tile, chips, "View courses") + band |
+| 24 | Top 6 | pale sea; 3×2 course cards (colour header, category tag, icon tile, tagline, "View courses") + band |
 | 25 | Locations | cream; the country map left, district list card right |
 | 26 | CTA | deep-teal panel, IMG-11 fading in from the right, coral button |
 | 27 | Process | pale sea; numbered stops on a dashed amber rail, arrows between stops, feature cards below (vertical on narrow) |

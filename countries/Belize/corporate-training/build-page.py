@@ -192,10 +192,12 @@ CSS = r"""
 .ctc-page .ctc-hand svg{width:96px;height:11px;margin:5px 0 0 auto;color:var(--g)}
 /* ---- shared parts */
 .ctc-page .ctc-ic{flex:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cc);color:#fff;box-shadow:0 8px 16px -8px var(--cc)}
+.ctc-page .ctc-card .ctc-ic,.ctc-page .ctc-opt .ctc-ic,.ctc-page .ctc-strip .ctc-ic,.ctc-page .ctc-band .ctc-ic,.ctc-page .ctc-disc .ctc-ic,.ctc-page .ctc-price__h .ctc-ic,.ctc-page .ctc-day__b .ctc-ic{border-radius:16px}
 .ctc-page .ctc-ic svg{width:50%;height:50%}
 .ctc-page h3{font-size:17px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:-.01em!important;color:var(--n)!important}
 .ctc-page .ctc-grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0}
-.ctc-page .ctc-card{display:flex;align-items:center;gap:18px;background:var(--ct,#fff);border-radius:12px;padding:20px;box-shadow:none;min-width:0}
+.ctc-page .ctc-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;background:var(--ct,#fff);border-radius:16px;padding:22px 20px 20px;box-shadow:none;min-width:0}
+.ctc-page .ctc-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cc)}
 .ctc-page .ctc-sea .ctc-card,.ctc-page .ctc-plain{background:linear-gradient(165deg,var(--ct,#fff) 0,#fff 48%);box-shadow:0 10px 26px -12px rgba(9,28,42,.2)}
 .ctc-page .ctc-card p{font-size:15px;line-height:1.42;color:var(--ink);margin:5px 0 0}
 .ctc-page .ctc-hover{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1)}
@@ -208,7 +210,7 @@ CSS = r"""
 .ctc-page .ctc-btn--ghost{background:transparent;border-color:rgba(255,255,255,.9)}
 .ctc-page .ctc-btn--ghost:hover{background:#fff;border-color:#fff;color:var(--d)!important}
 .ctc-page .ctc-btns{display:flex;flex-wrap:wrap;gap:12px}
-.ctc-page .ctc-band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px;padding:18px 22px;background:#fff;border-left:5px solid var(--cc);border-radius:12px;box-shadow:0 6px 20px rgba(9,28,42,.07)}
+.ctc-page .ctc-band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px;padding:18px 22px;background:linear-gradient(100deg,var(--ct) 0,#fff 55%);border-left:5px solid var(--cc);border-radius:16px;box-shadow:0 6px 20px rgba(9,28,42,.07)}
 .ctc-page .ctc-band__t{flex:1 1 260px;min-width:0}
 .ctc-page .ctc-band__t h3{font-size:19px!important}
 .ctc-page .ctc-band__t p{font-size:15px;line-height:1.4;color:var(--ink);margin:4px 0 0}
@@ -257,19 +259,20 @@ CSS = r"""
 .ctc-page .ctc-gf small{display:block;font:700 12.5px/1.3 var(--bf);letter-spacing:.16em;text-transform:uppercase;color:var(--ck);margin-bottom:4px}
 .ctc-page .ctc-gf b{display:block;font:600 16.5px/1.4 var(--bf);color:var(--n)}
 /* ---- 4 challenges: one white table, three coloured column heads */
-.ctc-page .ctc-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 8px 28px rgba(9,28,42,.08)}
+.ctc-page .ctc-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 16px 40px -18px rgba(9,28,42,.3)}
 .ctc-page .ctc-ccol{display:flex;flex-direction:column;min-width:0}
-.ctc-page .ctc-ccol>h3{display:flex;align-items:center;gap:10px;margin:0 0 8px!important;padding:10px 14px;border-radius:8px;background:var(--ct);font-size:16.5px!important;color:var(--ck)!important}
-.ctc-page .ctc-ccol>h3 svg{flex:none;width:24px;height:24px;color:var(--cc)}
+.ctc-page .ctc-ccol>h3{display:flex;align-items:center;gap:10px;margin:0 0 8px!important;padding:12px 14px;border-radius:12px;background:linear-gradient(120deg,var(--cc),color-mix(in srgb,var(--cc) 75%,#fff));font-size:16.5px!important;color:#fff!important;box-shadow:0 8px 18px -10px var(--cc)}
+.ctc-page .c-g.ctc-ccol>h3{color:#2B2205!important}
+.ctc-page .ctc-ccol>h3 svg{flex:none;width:24px;height:24px;color:currentColor}
 .ctc-page .ctc-ccol ul{flex:1;display:flex;flex-direction:column}
 .ctc-page .ctc-ccol li{flex:1 1 auto;display:flex;align-items:center;gap:12px;padding:9px 8px;min-height:54px;font:500 15px/1.3 var(--bf);color:var(--n)}
 .ctc-page .ctc-ccol li+li{border-top:1px solid var(--line)}
 .ctc-page .ctc-ccol li>span{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--cc)}
 .ctc-page .ctc-ccol li>span svg{width:19px;height:19px}
-.ctc-page .ctc-farr{display:flex;align-items:center;justify-content:center;color:var(--g)}
+.ctc-page .ctc-farr{display:flex;align-items:center;justify-content:center;color:var(--c)}
 .ctc-page .ctc-farr span{width:30px;height:30px;transform:rotate(90deg)}
 /* ---- 5 outcomes, 17 learn, 19 resources: solid and pale tiles */
-.ctc-page .ctc-tile{background:var(--ct)!important;box-shadow:none!important}
+.ctc-page .ctc-tile{background:var(--ct)!important;box-shadow:0 10px 24px -16px color-mix(in srgb,var(--cc) 80%,transparent)!important}
 .ctc-page .ctc-tile .ctc-ic{background:#fff;color:var(--cc)}
 .ctc-page .ctc-tile--solid{background:var(--cc)!important}
 .ctc-page .ctc-tile--solid h3,.ctc-page .ctc-tile--solid p,.ctc-page .ctc-tile--solid small{color:#fff!important}
@@ -283,25 +286,27 @@ CSS = r"""
 .ctc-page .ctc-fw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .ctc-page .ctc-fw li{position:relative}
 .ctc-page .ctc-fw .ctc-card{height:100%}
-.ctc-page .ctc-fw .ctc-ic{width:72px;height:72px;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--ct)}
+.ctc-page .ctc-fw .ctc-ic{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--ct)}
 /* ---- 8 curriculum */
 .ctc-page .ctc-mods{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .ctc-page .ctc-module{position:relative;padding:16px}
-.ctc-page .ctc-module small{flex:none;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--ct);font:700 15px/1 var(--bf);color:var(--ck)}
+.ctc-page .ctc-module small{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--cc);font:800 15px/1 var(--hf);color:var(--ck)}
 .ctc-page .ctc-module .ctc-ic{width:54px;height:54px}
 .ctc-page .ctc-module h3{font-size:16px!important}
 /* ---- 9 scenarios */
-.ctc-page .ctc-scen{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:0;align-items:start;border-top:4px solid var(--cc)}
-.ctc-page .ctc-scen__c{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border-radius:999px;background:var(--ct);font:600 14px/1.3 var(--bf);color:var(--ck)}
+.ctc-page .ctc-scen{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:0;align-items:start}
+.ctc-page .ctc-scen__c{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--cc);font:600 14px/1.3 var(--bf);color:#fff}
+.ctc-page .c-g .ctc-scen__c{color:#2B2205}
 .ctc-page .ctc-scen__c svg{width:16px;height:16px}
 .ctc-page .ctc-scen h3{font-size:18px!important;margin-top:12px!important}
 .ctc-page .ctc-scen__s{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px!important;padding-top:12px;border-top:1px solid var(--line);font-weight:600;font-size:14px!important;color:var(--ck)!important}
 .ctc-page .ctc-scen__s svg{flex:none;width:18px;height:18px}
 /* ---- 11 audience */
 .ctc-page .ctc-aud{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.ctc-page .ctc-box{display:flex;flex-direction:column;border-radius:12px;padding:20px;background:var(--ct);min-width:0}
+.ctc-page .ctc-box{position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:18px;padding:24px 20px 20px;background:var(--ct);min-width:0;box-shadow:0 10px 24px -16px color-mix(in srgb,var(--cc) 80%,transparent)}
+.ctc-page .ctc-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cc)}
 .ctc-page .ctc-box>h3{display:flex;align-items:center;gap:12px;font-size:18px!important;color:var(--ck)!important;margin:0 0 12px!important;min-height:46px}
-.ctc-page .ctc-box>h3 .ctc-ic{width:42px;height:42px}
+.ctc-page .ctc-box>h3 .ctc-ic{width:44px;height:44px;border-radius:12px}
 .ctc-page .ctc-box ul{display:grid;gap:8px;flex:1;grid-auto-rows:1fr}
 .ctc-page .ctc-box li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:8px;padding:8px 14px;min-height:54px;font-size:15px;line-height:1.3;color:var(--n)}
 .ctc-page .ctc-box li svg{flex:none;width:22px;height:22px;color:var(--cc)}
@@ -311,10 +316,8 @@ CSS = r"""
 .ctc-page .ctc-pqc{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:18px;background:var(--ct);overflow:hidden;min-width:0;box-shadow:0 10px 26px -14px color-mix(in srgb,var(--cc) 70%,transparent)}
 .ctc-page .ctc-pqc::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:var(--cc);opacity:.13;pointer-events:none}
 .ctc-page .ctc-pqc>*{position:relative;z-index:1}
-.ctc-page .ctc-pqc__t{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.ctc-page .ctc-pqc__t .ctc-fc__ic{margin:0}
-.ctc-page .ctc-pqc__t h3{font-size:15px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--ck)!important}
-.ctc-page .ctc-pqc b{display:block;font:800 clamp(30px,3.2cqw,38px)/1.05 var(--hf);letter-spacing:-.02em;color:var(--n)}
+.ctc-page .ctc-pqc .ctc-fc__ic{margin:0 0 10px}
+.ctc-page .ctc-pqc .ctc-pqc__v{font-size:clamp(30px,3.2cqw,38px)!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--n)!important}
 .ctc-page .ctc-pqc p{font-size:15px;line-height:1.45;color:var(--ink);margin:0 0 6px}
 .ctc-page .ctc-pqc__x{margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--cc) 25%,transparent)}
 .ctc-page .ctc-tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -335,10 +338,9 @@ CSS = r"""
 .ctc-page .ctc-stp{align-items:flex-start}
 .ctc-page .ctc-stp small{display:block;font:700 15px/1.2 var(--bf);color:var(--ck);margin-bottom:3px}
 /* ---- 14 local: white panel of icon cards */
-.ctc-page .ctc-panel{background:#fff;border-radius:14px;padding:10px;box-shadow:0 8px 28px rgba(9,28,42,.08)}
-.ctc-page .ctc-panel .ctc-card{background:#fff;box-shadow:none;align-items:flex-start}
 /* ---- 15 customisation: one white panel, items with dividers */
-.ctc-page .ctc-opts{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:14px;padding:6px 20px;box-shadow:0 8px 28px rgba(9,28,42,.08)}
+.ctc-page .ctc-opts{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:20px;padding:10px 22px 6px;box-shadow:0 16px 40px -18px rgba(9,28,42,.3)}
+.ctc-page .ctc-opts::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--t),var(--c),var(--gr),var(--g),var(--d))}
 .ctc-page .ctc-opt{display:flex;align-items:flex-start;gap:16px;padding:18px 4px;min-width:0}
 .ctc-page .ctc-opt+.ctc-opt{border-top:1px solid var(--line)}
 .ctc-page .ctc-opt .ctc-ic{width:52px;height:52px}
@@ -360,7 +362,7 @@ CSS = r"""
 .ctc-page .ctc-pstep .ctc-fc{height:100%}
 /* ---- 18 agenda */
 .ctc-page .ctc-days{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.ctc-page .ctc-day{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:12px;min-width:0;box-shadow:0 8px 28px rgba(9,28,42,.08)}
+.ctc-page .ctc-day{display:flex;flex-direction:column;background:#fff;border-top:4px solid var(--cc);border-radius:18px;padding:12px;min-width:0;box-shadow:0 16px 40px -18px rgba(9,28,42,.3)}
 .ctc-page .ctc-day__b{display:flex;align-items:center;gap:16px;padding:6px 6px 14px}
 .ctc-page .ctc-day__b .ctc-ic{border-radius:10px;width:56px;height:56px}
 .ctc-page .ctc-day__b h3{flex:none;white-space:nowrap;font-size:26px!important;font-weight:800!important;padding-right:16px;border-right:1px solid var(--line)}
@@ -383,15 +385,15 @@ CSS = r"""
 /* ---- 19 resources */
 /* ---- 20 pricing */
 .ctc-page .ctc-prices{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.ctc-page .ctc-price{display:flex;flex-direction:column;border-radius:14px;background:#fff;text-align:center;min-width:0;overflow:hidden;box-shadow:0 8px 28px rgba(9,28,42,.08)}
-.ctc-page .ctc-price__h{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px 6px}
+.ctc-page .ctc-price{display:flex;flex-direction:column;border-radius:18px;background:#fff;text-align:center;min-width:0;overflow:hidden;box-shadow:0 16px 36px -18px rgba(9,28,42,.3)}
+.ctc-page .ctc-price__h{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px 10px;background:linear-gradient(180deg,var(--ct),#fff)}
 .ctc-page .ctc-price__h h3{font-size:20px!important}
 .ctc-page .ctc-price__b{flex:1;padding:10px 20px 22px}
 .ctc-page .ctc-price__b b{display:block;font:800 clamp(25px,2.5cqw,31px)/1.1 var(--hf);letter-spacing:-.02em;color:var(--n)}
 .ctc-page .ctc-price__b span{display:block;font-size:14px;color:var(--mut);margin-top:4px}
 .ctc-page .ctc-price__b p{font-size:15px;line-height:1.42;color:var(--ink);margin:12px 0 0}
 .ctc-page .ctc-price::after{content:"";display:block;height:10px;background:var(--cc)}
-.ctc-page .ctc-disc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:18px;padding:18px 22px;border-radius:12px;background:var(--sky)}
+.ctc-page .ctc-disc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:18px;padding:18px 22px;border-radius:16px;border-left:5px solid var(--d);background:linear-gradient(100deg,var(--sky),#fff 70%)}
 .ctc-page .ctc-disc .ctc-ic{background:#fff;color:var(--d)}
 /* ---- 22 reviews */
 .ctc-page .ctc-revs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -413,7 +415,7 @@ CSS = r"""
 /* ---- 23 faq */
 .ctc-page .ctc-faqs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 16px}
 .ctc-page .ctc-faqcol{display:grid;gap:10px;align-content:start;min-width:0}
-.ctc-page .ctc-faq{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(9,28,42,.05)}
+.ctc-page .ctc-faq{margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px -12px rgba(9,28,42,.2)}
 .ctc-page .ctc-faq summary{gap:14px;min-height:66px;padding:10px 16px;font:600 16px/1.3 var(--bf);color:var(--n)}
 .ctc-page .ctc-faq summary b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--cc);color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px/1 var(--bf)}
 .ctc-page .ctc-faq.c-g summary b{color:#2B2205}
@@ -432,9 +434,6 @@ CSS = r"""
 .ctc-page .ctc-crs__b{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 20px 18px}
 .ctc-page .ctc-crs h3{font-size:19px!important}
 .ctc-page .ctc-crs p{font-size:15px;line-height:1.42;color:var(--ink);margin:0}
-.ctc-page .ctc-crs__m{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
-.ctc-page .ctc-crs__m li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:var(--ct);font:600 13px/1.3 var(--bf);color:var(--ck)}
-.ctc-page .ctc-crs__m svg{flex:none;width:15px;height:15px}
 .ctc-page .ctc-crs__go{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font:700 15px/1.3 var(--bf);color:var(--ck)}
 .ctc-page .ctc-crs__go svg{flex:none;width:30px;height:30px;padding:6px;border-radius:50%;background:var(--cc);color:#fff;transition:transform .3s}
 .ctc-page .ctc-crs:hover .ctc-crs__go svg{transform:translateX(4px)}
@@ -442,7 +441,8 @@ CSS = r"""
 /* ---- 25 locations */
 .ctc-page .ctc-map{width:100%;max-width:520px;margin:0 auto}
 .ctc-page .ctc-map svg{height:auto}
-.ctc-page .ctc-dist{background:#fff;border-radius:14px;padding:8px 22px;box-shadow:0 8px 28px rgba(9,28,42,.08)}
+.ctc-page .ctc-dist{position:relative;overflow:hidden;background:#fff;border-radius:20px;padding:12px 22px 8px;box-shadow:0 16px 40px -18px rgba(9,28,42,.3)}
+.ctc-page .ctc-dist::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
 .ctc-page .ctc-dist li{display:flex;align-items:flex-start;gap:14px;padding:14px 0}
 .ctc-page .ctc-dist li+li{border-top:1px solid var(--line)}
 .ctc-page .ctc-dist li>svg{flex:none;width:26px;height:26px;color:var(--c);margin-top:1px}
@@ -731,7 +731,7 @@ prx = ['<ul class="ctc-tags">' + "".join(f"<li>{t}</li>" for t in PREREQ_BRING) 
        '<div class="ctc-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><span>Early career</span><span>Senior leaders</span></div>',
        '<div class="ctc-ppl" aria-hidden="true">' + I("person") * 6 + "<span>1 to 25 per group</span></div>"]
 sec("prereq", "ctc-sea", f'''{head("Prerequisites and experience level", pr["heading"], pr["intro"])}
-<div class="ctc-pq">{"".join(f'<div class="ctc-pqc ctc-hover c-{k}"><div class="ctc-pqc__t"><span class="ctc-fc__ic">{I(n)}</span><h3>{x["title"]}</h3></div><b>{big}</b><p>{x["line"]}</p><div class="ctc-pqc__x">{xtra}</div></div>' for x, n, k, big, xtra in zip(pr["points"], ["tick", "cap", "users"], ["c", "g", "gr"], PREREQ_BIG, prx))}</div>
+<div class="ctc-pq">{"".join(f'<div class="ctc-pqc ctc-hover c-{k}"><span class="ctc-fc__ic">{I(n)}</span><h3 class="ctc-pqc__v">{big}</h3><p>{x["line"]}</p><div class="ctc-pqc__x">{xtra}</div></div>' for x, n, k, big, xtra in zip(pr["points"], ["tick", "cap", "users"], ["c", "g", "gr"], PREREQ_BIG, prx))}</div>
 <div class="ctc-strip c-t">{ic("gear")}<div><h3>{PREREQ_NOTE[0]}</h3><p>{PREREQ_NOTE[1]}</p></div></div>''')
 
 # ---------------------------------------------------------------- 13 assess
@@ -741,7 +741,7 @@ sec("assess", "ctc-cream", f'''{head("Assessment and learning diagnostic", s_["h
 
 # ---------------------------------------------------------------- 14 local
 sec("local", "ctc-sea", f'''{head("Adapting the programme for " + COUNTRY, LOCAL["heading"], LOCAL["intro"], hand("Real skills,", "real impact"))}
-<div class="ctc-split ctc-split--l">{photo("IMG-07", pos="50% 40%")}<div class="ctc-panel ctc-grid2 ctc-g2">{"".join(card(n, t, l, i, "ctc-stp") for i, (n, t, l) in enumerate(LOCAL["points"]))}</div></div>''')
+<div class="ctc-split ctc-split--l">{photo("IMG-07", pos="50% 40%")}<div class="ctc-grid2 ctc-g2">{"".join(card(n, t, l, i, "ctc-stp") for i, (n, t, l) in enumerate(LOCAL["points"]))}</div></div>''')
 
 # ---------------------------------------------------------------- 15 custom (banner → the form until the Customized page is published, Q3)
 cs = F["custom"]
@@ -827,7 +827,6 @@ def course(i, name, u):
     icon, line = TOP6_LOOK[name]
     return (f'<a class="ctc-crs ctc-hover {rot(i)}" href="{SITE}{u}" target="_blank" rel="noopener"><div class="ctc-crs__art"><em>Course category</em><span class="ctc-crs__bg" aria-hidden="true">{I(icon)}</span></div>'
             f'<div class="ctc-crs__b"><span class="ctc-crs__ic">{I(icon)}</span><h3>{name}</h3><p>{line}</p>'
-            f'<ul class="ctc-crs__m"><li>{I("monitor")}Onsite or virtual</li><li>{I("sliders")}Customisable</li></ul>'
             f'<span class="ctc-crs__go">View courses{I("arrow")}</span></div></a>')
 sec("courses", "ctc-sea", f'''{head("Top 6 corporate training courses", co["heading"], R(co["intro"]))}
 <div class="ctc-grid2 ctc-crsg">{"".join(course(i, n, u) for i, (n, u) in enumerate(TOP6))}</div>

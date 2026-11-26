@@ -1,6 +1,6 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
-## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha cc2e1e264502f182)
+## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha 1a513ecfd90ef3cd)
 
 **The list (user):** hero: drop the handwritten tagline, facts strip closer · redo *Course at a glance* · redo the *Where
 skills show up* cards (too simple) · redo the prerequisites cards (monotone, corporate) · resources: one dark card among
@@ -28,6 +28,15 @@ changed and its output saved whole (`kti.saveHtml`, expectSha), then 3 small `kt
 H1, 10 FAQs closed, no broken images, no heading over a photo; 28 sections, 10 modules, 14 sessions, 6 breaks, 4 prices,
 3 reviews, 9 pins, form 84935 + reCAPTCHA. tinyText 7 → 1 after the "Course category" tag went 11.5 → 12 px (the 1 left
 is the global footer's logo line). Phone (375) looked at: glance, process timeline, course cards.
+
+**Follow-up (user, same session):** course-card chips "Onsite or virtual" / "Customisable" removed · prerequisite labels
+removed (the big value is now each card's heading) · the "Client feedback" card label had already gone (testimonial
+format); the section's eyebrow "Client feedback" stays, like every section's · **the card style carried to the whole
+page**: every card rounded 16 px with a colour bar on top and rounded-square icon tiles (framework stops stay round), solid
+gradient column heads in §4, solid city pills in §9, audience boxes with colour bars, §14 cards out of their white panel,
+a rainbow edge on the §15 panel, agenda days and the district list with colour tops, price headers washed with their
+colour, tinted bands, FAQ rows with a colour edge. Saved whole (`kti.saveHtml`, cc2e1e26 → **1a513ecfd90ef3cd** = the
+builder); `kti.report` clean at 5 widths (tinyText 1 = the footer logo line).
 
 **Learned (written down):** one style per card set, colour only as the accent → `shared/rules/design-rules.md` U25 ·
 step arrows on a rail between the stops, never over a card → U26 · a review logo shown at most half its file width →
