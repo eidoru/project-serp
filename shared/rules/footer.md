@@ -58,6 +58,9 @@ accent colour.
   Media Library. Otherwise it's a placeholder until the user provides one).
 
 ## Placement (user, 2026-11-18)
+- **Its class names are reserved** (2026-11-26, Belize course page): `x-footer`, `x-fgrid`, `x-fcol`, `x-fcontact`, `x-flogo`,
+  `x-follow`, `x-social`, `x-more`, `x-fbar` (`kti_starter.footer` / `footer_css`). A section that reuses one (e.g. a
+  table column called `ctc-fcol`) takes the footer's padding and borders, and the footer takes the section's.
 - **Build it inside each page's HTML** (every product), as the last block after the enquiry form section. The starter
   builders draw it from one shared function (`kti_starter.footer`), localised from `DOMAIN.md`.
   Don't touch the site-wide Avada footer.

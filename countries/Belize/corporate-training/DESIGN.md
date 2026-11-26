@@ -35,30 +35,33 @@ bar (averages of 25×25 px blocks, 2026-11-26).
 sections · `sky` table heads · `peach` warm tint · `cr` page background.
 
 ## Sections
+Built 2026-11-26: below the white hero the sections alternate **pale sea / cream** strictly (2 sea, 3 cream, … 25 cream,
+26 deep-teal CTA, 27 sea, 28 cream). On sea: white cards with a soft shadow; on cream: tinted cards (each colour's pale tint).
+
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero | white panel left, photo right fading in; coral + outlined teal buttons; deep-teal 4-fact strip at the foot |
-| 2 | Glance | pale-sea band; one white card of icon facts with thin dividers |
+| 2 | Glance | pale sea; one white card of icon facts with thin dividers |
 | 3 | Why | cream; text left, 2×2 tinted point cards right |
 | 4 | Challenges | pale sea; three-column white table, coloured column heads, arrows |
 | 5 | Outcomes | cream; 3×2 tiles, solid and pale alternating |
-| 6 | Apply | cream; 4×2 tinted cards beside the photo |
-| 7 | Framework | pale sea; 5 icon circles linked by a line |
-| 8 | Curriculum | cream; 5×2 numbered white cards with icon circles; agenda band |
-| 9 | Scenarios | pale sea; photo left, 2×2 tinted cards |
-| 10 | Why choose | cream; 3×2 white icon cards, photo |
-| 11 | Audience | pale sea; tinted cards, photo right, card band |
-| 12 | Prerequisites | cream; 3 tinted cards with ticks |
-| 13 | Assessment | pale sea; 4 numbered cards beside the photo |
-| 14 | Local | cream; photo + white panel of 4 icon cards |
-| 15 | Customisation | pale sea; white panel of 6 icon items with dividers; banner |
-| 16 | Formats | cream; 4 white cards with icon circles |
-| 17 | Learn | pale sea; 5 tiles in a row |
-| 18 | Agenda | cream; two timetables, deep-teal / green day chips, sky table heads, tinted break rows |
-| 19 | Resources | pale sea; 5 coloured icon tiles |
-| 20 | Pricing | cream; 4 white cards with coloured foot bands; sky discount band |
-| 21 | Evidence | pale sea; photo + 2×2 cards |
-| 22 | Reviews | sea band; 3 white quote cards, logos |
+| 6 | Apply | pale sea; 4×2 white cards with tinted icon circles beside the photo |
+| 7 | Framework | cream; 5 icon circles linked by a line |
+| 8 | Curriculum | pale sea; 5×2 numbered white cards with icon circles; agenda band |
+| 9 | Scenarios | cream; photo left, 2×2 tinted cards |
+| 10 | Why choose | pale sea; 2×3 white icon cards left, photo right |
+| 11 | Audience | cream; tinted cards, photo right, card band |
+| 12 | Prerequisites | pale sea; 3 white cards with icon circles + a white strip |
+| 13 | Assessment | cream; 4 numbered cards beside the photo |
+| 14 | Local | pale sea; photo + white panel of 4 icon cards |
+| 15 | Customisation | cream; white panel of 6 icon items with dividers; banner |
+| 16 | Formats | pale sea; 4 white cards with icon circles |
+| 17 | Learn | cream; 5 tiles in a row, solid and pale alternating; card band |
+| 18 | Agenda | pale sea; two timetables, deep-teal / green day chips, sky table heads, tinted break rows |
+| 19 | Resources | cream; 5 solid coloured icon tiles (3 + 2) beside the photo |
+| 20 | Pricing | pale sea; 4 white cards with coloured foot bands; sky discount band |
+| 21 | Evidence | cream; photo + 2×2 cards |
+| 22 | Reviews | pale sea; 3 white quote cards, logos |
 | 23 | FAQ | cream; two columns of 5 white rows, coloured number chips |
 | 24 | Top 6 | pale sea; 3×2 icon cards + "Browse all courses" |
 | 25 | Locations | cream; the country map left, district list card right |

@@ -157,10 +157,10 @@ other answer here with its date.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | Stage 2 (build) next · section map approved 2026-11-26 · Stage 0 done 2026-11-26 (form 84935 imported) |
+| Status | built 2026-11-26 (live) |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in Belize (as saved; the H1 of the rebuild drops the stray apostrophe) |
 | Course staging page URL | https://belize.knowlesti.com/21st-century-skills-in-the-workplace-course-belize/ (**slug differs** from the usual `…-training-course-in-belize`: never change it) |
-| Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26) |
+| Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26). **Stage 2, 2026-11-26:** one Code Block (encoded), 100% Width, title bar / footer widgets / copyright / first featured image off, Yoast set; page column 1009px at a 1024px window; saved sha `5a565c4a9c991f17` |
 | Course staging edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=84390&action=edit |
 | Course form ID | **84935** "Course Enquiry (Belize)" (slug `course-enquiry-belize`) = the Customized form 84933 exported, localised and imported 2026-11-26 ("Change all recipients…" unticked): subject `Corporate Training Course Enquiry (Belize): {embed_title}`, email heading *Course Enquiry*, rows *Course Page* `{embed_title}` and *Page Link* `{embed_url}`, Training needs placeholder from `shared/rules/forms.md`; unchanged: phone `bz` "622 1234", to contact@knowlesti.sg, from Knowles Training Institute Belize · clyde@ssgc.group, "Send My Enquiry". `check-form.py` OK; the re-export equals the imported JSON field for field. The older form **84932** (same name, not a faithful copy: no "Send My Enquiry", no phone placeholder, no 1000-character limit) is **not** used and left as it is |
 | Currency | **SGD** (as page 84390 shows; default 8, user: "Approve defaults", 2026-11-26) |
@@ -175,3 +175,7 @@ any other answer here with its date.
 - 2026-11-26 (user: "Approve, use defaults"): section map approved with its 12 defaults (map = the country's 9 cities,
   §15/§17 banners → the form until the Customized page is published, Figtree + Inter + Caveat, reviews Mitsubishi
   Elevator · Alexandra Hospital · Nanyang Polytechnic, form 84932 left as it is).
+- 2026-11-26 (Stage 2): built and saved live with stand-ins 84401 · 83583 · 82458 rotated over IMG-01…11. The WordPress
+  post title stays *21'st Century Skills In The Workplace…* (as saved); the H1, Yoast title and breadcrumb title are
+  *21st Century Skills in the Workplace Training Course in Belize*. Footer widgets / copyright set by hand as on the
+  Customized page (`_fusion[footer_widgets]`, `_fusion[footer_copyright]`).

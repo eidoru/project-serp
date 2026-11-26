@@ -21,6 +21,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | 28 | Qatar Lunch Talk has no © 2026–2027 line (footer rule, `kti.lint` refuses saves without it): add it at its next tweak round | pipeline audit, 2026-11-26 | **open** |
 | 29 | New Zealand course page: handwritten lines in sections 7, 24, 27 break U21 (built before the rule): re-space them at its next tweak round | pipeline audit, 2026-11-26 | **open** |
 | 30 | Block-editor sites: `kti.wrap` / `kti.put` / `kti.create` support only the Avada Code Block; add a Custom HTML block (`<!-- wp:html -->`) when a site needs it | pipeline audit, 2026-11-26 | **open** |
+| 32 | `kti.options()`: on Avada 7.17 (Belize) the footer options are `_fusion[footer_widgets]` / `_fusion[footer_copyright]` (hidden inputs, `yes`/`no`), not `display_footer` / `display_copyright`: try both names, so they need no hand setting | Belize course + Customized pages, 2026-11-26 | **open** |
 | 31 | The agent could upload the final images itself (the bridge carries them; REST `media` upload), so the user only generates them | pipeline audit, 2026-11-26 | **open**: only if the user wants it (today the user uploads) |
 
 ## Done or dropped
