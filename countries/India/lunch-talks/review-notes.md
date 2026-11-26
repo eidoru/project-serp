@@ -130,3 +130,21 @@ featured, Facebook and X image 82430. **Set unsaved in the editor tab; if that t
 | 3 | lt-contact: lt-side too crowded | column ≥1061px only: grid 1.62 : 1 → 1.5 : 1 (side 355 → 372px), promises as plain rows with dashed rules (no tinted boxes), "We can advise on" as 3 white chips (titles; the sub-lines are hidden there, still shown in one column), more padding and gaps. Both cards still 716px |
 
 First save 9aebae991c01f2c3 used `font-size:0` for the hidden sub-lines (3 tiny-text hits); fixed with an `<em>` hidden by CSS → d046e53101116b7f. `kti.report` logged out: 200, 1 H1, 10 FAQs closed, form 82394 + reCAPTCHA, 0 bad links/images, ogIsHero; layout clean at 320 / 375 / 768 / 1440 / 1920 (and 1060 / 1061).
+
+## Tweaks 5 (2026-11-26) · live, sha `d38e5ec89780ce29`
+User: "Can you add some decorations to some sections? Some of them are bland." Looked at every section at 1440 (and 1920):
+the plainest were the four with no backdrop, and two of them had no handwritten line either. CSS only (pseudo-elements, no
+markup), one `kti.edit` d046e53101116b7f → **d38e5ec89780ce29**; no drawn scenery, handwritten lines unchanged (U21).
+| Section | Why | What changed |
+|---|---|---|
+| §5 Audience | cards on flat cream, nothing behind | rust connector rail with coloured dots threading the 5 cards at icon height (column ≥1061px) · peach tint bottom-left, green tint top-right · rust dot patch top-right |
+| §6 Workplace | no backdrop, no tagline | peach offset frame behind the photo (16px down-right) · amber tint right, lilac tint left · rust dot patch top-right. No connector (DESIGN rule) |
+| §7 Delivery | no backdrop, no tagline | rust connector rail with dots through the 3 mode cards (≥1061px) · blue tint behind the photo, peach tint bottom-left · rust dot patch behind the photo's top-right corner |
+| §12 FAQ | flat grid of 10 rows | lilac tint bottom-left, amber tint top-right · large faint coral "?" (Newsreader, 20%) top-right (hidden ≤1060px so it never touches the tagline) |
+
+Left alone: Locations (the map fills it), the sections with backdrops. Dot patches and the "?" hidden ≤720px; tints stay.
+Coral `var(--c)` is not defined inside `.lt-wrap` (it made a whole gradient invalid), so the rail dots use the hex values.
+`kti.report` logged out: 200, 1 H1, 10 FAQs closed, form 82394 + reCAPTCHA, 0 bad links/images, ogIsHero; layout clean at
+320 / 375 / 768 / 1440 / 1920. Section heights unchanged (576 / 780 / 774 / 667 at 1440).
+Written down: `DESIGN.md` (signature motifs, look line). One-off otherwise; say "rule" to make "decorate plain sections
+with tints, dot patches and the rail" a Lunch Talk default.
