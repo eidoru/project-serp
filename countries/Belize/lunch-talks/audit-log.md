@@ -6,3 +6,4 @@
 | 2 | 2026-11-26 | 1 | Backup `live-page.html` (82619, sha 9b82536bd8cf9bb0); mock-ups sliced (13, cuts by hand); section-map.md with SEO (check-seo --early OK, meta 131); DESIGN.md palette from pick-colours + icon samples; §10 six talks matched on the hub; 7 open questions with defaults | — |
 | 3 | 2026-11-26 | 1 | Section map approved (user: "Approve, use defaults"); recorded in section-map.md and DOMAIN.md | — |
 | 4 | 2026-11-26 | 2 | First paste on 82619 (build-page.py from the starter) + one re-save (Onsite photo on top), sha b49cf1a006d94b51; 100% Width, options + Yoast set; report clean at 5 widths; review-notes.md | live |
+| 5 | 2026-11-26 | 3 | Tweaks 1: new look (Plus Jakarta Sans + Figtree, full-height photos in hero/§6/§7 cards/CTA, 2 new slots IMG-04/05), re-paste a71a9a803dc95990 + 1 edit, sha 423250f600c4fda7; report clean at 5 widths | live |

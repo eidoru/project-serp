@@ -34,10 +34,12 @@ pier pictures, the Virtual and Hybrid photos and the 6 related-talk photos becom
 
 | Slot | Section | Ratio (estimate; measured at Stage 4) | Scene (as the mock-up's own photo) |
 |---|---|---|---|
-| IMG-01 | 1 Hero | about 1:1, curved top-left edge | template-1: colleagues with lanyards talking over coffee on a seaside terrace |
-| IMG-02 | 6 Workplace | about 3:4, wave-cut left edge | template-2: the same kind of networking conversation, closer |
-| IMG-03 | 7 Delivery | about 4:3 | template-3 *Onsite*: the mock-up's room is empty → a lunch talk in progress, a facilitator with seated colleagues |
-| IMG-04 | 11 CTA | about 4:3, wave-cut left edge | template-4: a smiling woman in conversation at a networking event |
+| IMG-01 | 1 Hero | wide, full height of the band, faded into it on the left (Tweaks 1) | template-1: colleagues with lanyards talking over coffee on a seaside terrace |
+| IMG-02 | 6 Workplace | tall, full section height, wave-cut left edge (Tweaks 1) | template-2: the same kind of networking conversation, closer |
+| IMG-03 | 7 Onsite card | right half of the card, full height, wave-cut (Tweaks 1) | template-3 *Onsite*: the mock-up's room is empty → a lunch talk in progress, a facilitator with seated colleagues |
+| IMG-04 | 7 Virtual card | right 40% of the card, wave-cut (Tweaks 1) | template-3 *Virtual*: a laptop showing a video call grid |
+| IMG-05 | 7 Hybrid card | right 40% of the card, wave-cut (Tweaks 1) | template-3 *Hybrid*: a meeting room with people in the room and remote faces on a screen |
+| IMG-06 | 11 CTA | wide, full height of the band, faded into it on the left (Tweaks 1) | template-4: a smiling woman in conversation at a networking event |
 
 Stand-ins at Stage 2 (`../DOMAIN.md`): 84401 (meeting, large) · 83583 (classroom) · 82458 (audience). Not 82464 (text).
 
@@ -143,7 +145,7 @@ Stand-ins at Stage 2 (`../DOMAIN.md`): 84401 (meeting, large) · 83583 (classroo
 - Benefit row: Practical skills for real conversations · Build a more connected and collaborative team · Increase
   confidence at every level · A more positive and inclusive workplace
 - **Keep:** deep-teal band, photo right with connector line, benefit row, tagline "Stronger People. Stronger Workplaces.
-  A Brighter Belize." · IMG-04
+  A Brighter Belize." · IMG-06
 
 ## 12 FAQ `#lt-faq` ← template-4-s02 · fixed, localised
 - Label: FREQUENTLY ASKED QUESTIONS · Heading: Questions Belize Organisations **Ask Before Booking** (mock-up: "Teams")

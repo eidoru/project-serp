@@ -27,3 +27,19 @@ subtitle (11px, `kti_starter.footer_css`). Page column: 1095px at a 1440px windo
 | Footer | template-5-s01 | **differs on purpose:** the global KTI footer (D12), © 2026–2027 |
 
 **Needs fix:** none found. Open for the user's review: the look at their own screen sizes; stand-in photos until Stage 4.
+
+## Tweaks 1 · 2026-11-26 (page 82619, sha a71a9a803dc95990 → 423250f600c4fda7, live)
+The list (user): redo the look and feel closer to the templates; a better font; better photo placement, e.g. the hero
+photo does not span the section's height.
+
+| # | Change |
+|---|---|
+| 1 | **Fonts:** Plus Jakarta Sans 800 headings (bigger H1/H2, tighter tracking) + Figtree body; Caveat 700 |
+| 2 | **Photos fill their section or card top to bottom:** hero and CTA full-bleed right, faded into the band with the arcing teal line; §6 right column, full section height to the right edge; §7 Onsite, Virtual and Hybrid each with a wave-cut photo on the card's right side (Virtual/Hybrid photos new, as template-3: slots IMG-04, IMG-05; CTA is now IMG-06) |
+| 3 | **Closer to the mock-ups:** fact strip straddles the hero's foot (teal line icons); CTA benefits in a strip across its foot; two-tone icons; softer gradient tints and shadows; FAQ numbers pale mint; Virtual/Hybrid ticks dropped; taglines now §4, §7, §10 (§10 the mock-up's own) |
+
+Saved by re-pasting the builder (no tweaks were on the page yet) with `kti.put` (sha b49cf1a006d94b51 → a71a9a803dc95990), then one
+`kti.edit` (phones: hero and CTA bottom padding 0, so the strip straddles there too) → 423250f600c4fda7. `kti.report`: clean at
+320 / 375 / 768 / 1440 / 1920 (no sideways scroll, nothing too wide, even rows, no heading over a photo, 10 FAQs closed,
+form + reCAPTCHA). Section padding 48/48 except hero and CTA (48/0: the photo and strip run to the band's foot, on purpose).
+Only small text: the shared footer's logo subtitle (known). Stage 4 now has **6 photo slots** (was 4).

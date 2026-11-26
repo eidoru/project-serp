@@ -13,21 +13,22 @@ Caribbean, fresh and friendly: a **deep-teal hero and CTA band** framing cream a
 cards with soft shadows, coral buttons, colourful solid icons. The sea and palms live in the photos only.
 
 ## Fonts (Google Fonts, loaded by the page)
-- Headings: **Outfit** 700/800, tight tracking (the mock-ups' heavy rounded geometric sans).
-- Body and labels: **Inter** 400/500/600 (as the Customized page).
-- Handwritten taglines: **Caveat** 600.
+Tweaks 1, 2026-11-26 (user: "find a better font"): Outfit + Inter replaced.
+- Headings: **Plus Jakarta Sans** 800 (h3 800 too), tracking −0.02 to −0.035em: the mock-ups' heavy, tight geometric sans.
+- Body and labels: **Figtree** 400/500/600/700, 16.5px.
+- Handwritten taglines: **Caveat** 700.
 
 ## Look
 | Element | Belize Lunch Talk choice |
 |---|---|
 | Palette | cream `#F8F9F6` · pale mint `#DFF2F1` · deep teal `#033648` (hero, CTA, "Choose the right duration" tab) · navy-black headings `#061E34` · body `#3C5464` · teal accent words `#0A6370` · coral `#F35C46` (buttons, number 1) · bright teal `#0D9FB0` · amber `#F0AE34` · green `#2E845F` · blue `#328FD5` · purple `#5B42CC` |
 | Two-tone headings | navy heading with its last words in teal (`#0A6370`); in the hero and CTA (on deep teal) white with the accent word in amber / mint. Sans, not Qatar's serif |
-| Icon rotation | coral → teal → amber → green → blue (purple once in §8): **solid icons / solid number circles with white numbers** |
+| Icon rotation | coral → teal → amber → green → blue (purple once in §8): **solid icons / solid number circles with white numbers**. Icons are **two-tone** (Tweaks 1): the closed shapes of each line icon get a soft fill of its colour (26%; white 30% inside solid circles) |
 | Card tints | pink `#FDEAE2` · blue `#DEF4F9` · amber `#FDF3DD` · green `#DCF2EB` · lilac `#ECE8FA` (one per card, in the rotation) with a coloured bar or slider along the bottom (§5, §8) |
 | Section header | small letter-spaced UPPERCASE label with a short teal line (no section number: D1) · two-tone H2 · 1–2 line intro |
-| Signature motifs | (1) **thin teal connector line with ringed dots** (SVG), across the hero photo, beside headings in §3, §7, §8 and in §10 · (2) **handwritten Caveat tagline** with a short teal underline, top right of §1, §2, §4, §6, §10 and §11 in the mock-ups → built in **§1, §4, §7 and §11** (U21: 2 or 3 sections between them; §6's tagline moved to §7, Stage 2), never over a photo (hero: above the photo; CTA: right of it, hidden ≤1200px column) |
+| Signature motifs | (1) **thin teal connector line with ringed dots** (SVG), across the hero photo, beside headings in §3, §7, §8 and in §10 · (2) **handwritten Caveat tagline** with a short teal underline, top right of §1, §2, §4, §6, §10 and §11 in the mock-ups → built in **§4, §7 and §10** (Tweaks 1: the hero and CTA photos now fill their bands, and U21 forbids a tagline over a photo; §10's is the mock-up's own) |
 | Buttons | solid coral with "→" · outlined white on deep teal (hero) · text link with arrow (CTA) |
-| Photo shape | hero: right half, curved top-left edge, the connector line across it · workplace and CTA: rounded, wave-cut left edge · delivery: rounded card photo |
+| Photo shape | **Every photo fills the full height of its section or card** (user, Tweaks 1, 2026-11-26: "the hero doesn't have the image span the entire height"). Hero and CTA: full-bleed right ~45%, top edge of the band to its foot, the deep teal fading into the photo's left side, the connector line arcing across with 2 ringed dots · §6: right column, full section height, bleeding to the right edge, wave-cut left edge with the line · §7: each card's right side (Onsite 46%, Virtual/Hybrid 40%), full card height, wave-cut. ≤920px column: hero, §6 and CTA photos become rounded 16:9 blocks; ≤600px column the card photos hide |
 | Section spacing | 48px top and bottom, 36px on phones (default 7) |
 | Photos on phones | all hidden ≤767px (default 6) |
 | Dropped | logo bar (U1), section numbers (D1), palm fronds and leaf corners (U22), the pier pictures in §2 and §13, the compass and sea art of the map, the related-talk photos, the mock-up footer |
@@ -35,18 +36,18 @@ cards with soft shadows, coral buttons, colourful solid icons. The sea and palms
 ## Sections
 | # | Section | Layout from the mock-up |
 |---|---|---|
-| 1 | Hero | deep-teal band: text left (label, H1 with the accent word in amber, 3 benefit items with solid icon circles, 1 sentence, 2 buttons), photo right; pale-mint 5-fact strip under it, white dividers |
+| 1 | Hero | deep-teal band: text left (label, H1 with the accent word in amber, 1 sentence, 3 benefit items with solid icon circles, 2 buttons), full-height faded photo right; pale-mint 5-fact strip (teal line icons) straddling the band's foot, half on cream |
 | 2 | About | heading + "What is this lunch talk about?" left; "Commonly known as" row of 5 tinted pills; **3 cards** with a tinted header strip and an icon list (mock-up: 2) |
 | 3 | Framework | pale-mint section; 10 white cards 5×2, solid number circles top left, coloured icon, title, 1 line; ringed-dot connectors between cards |
 | 4 | Formats | 5 tinted flow cards with number circles and round chevrons between; a timeline with 5 ringed dots over 5 tinted duration tiles; a deep-teal "Choose the right duration" tab at the left; 60 min badge |
 | 5 | Audience | 5 tinted cards, centred icon, title, line, coloured bottom bar |
-| 6 | Workplace | 2×3 tinted icon cards left, photo right; card band under it |
-| 7 | Delivery | Onsite: a large card with photo and 3 ticks; Virtual and Hybrid stacked beside it, solid icon circle and a short coloured bar |
+| 6 | Workplace | left: heading, 3×2 tinted icon cards and the card band; right: the photo, full section height |
+| 7 | Delivery | Onsite: a large card, text and 3 ticks left, photo right; Virtual and Hybrid stacked beside it, solid icon circle, a short coloured bar, photo right (no ticks, as the mock-up) |
 | 8 | Customise | 5 tinted cards on a connector line, icon, title, line, a slider bar at the foot; mint card band with a chat icon |
 | 9 | Locations | text and map left on a pale-sea backdrop; white "Our Delivery Locations" list right (coloured pin, place, one line) |
 | 10 | Related | 3×2 white cards with an icon disc, title, line and round arrow (no photos); card band with the coral button |
-| 11 | CTA | deep-teal band, photo right, coral button + text link, 4 benefit items in a row along the foot |
-| 12 | FAQ | 2 columns of white rows, solid teal number circles, chevrons |
+| 11 | CTA | deep-teal band, full-height faded photo right, coral button + text link; 4 benefit items in a translucent dark strip across the foot (over the photo) |
+| 12 | FAQ | 2 columns of white rows, pale-mint number circles with teal numbers, chevrons |
 | 13 | Get in touch | white form card left (a coral mail icon in the header); right: "Why enquire with us?" (3 promises in solid circles) and a mint "reach out directly" panel (website, email) |
 
 ## Build values (read by `build-page.py`)
