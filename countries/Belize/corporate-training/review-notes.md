@@ -1,6 +1,6 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
-## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha d72814302a0897d9)
+## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha 2ce705cc36b2f1cf)
 
 **The list (user):** hero: drop the handwritten tagline, facts strip closer · redo *Course at a glance* · redo the *Where
 skills show up* cards (too simple) · redo the prerequisites cards (monotone, corporate) · resources: one dark card among
@@ -42,6 +42,14 @@ builder); `kti.report` clean at 5 widths (tinyText 1 = the footer logo line).
 the "subheaders" were the extras under each card, not the labels. Tags, level meter and people row removed; the labels
 (Prerequisites · Experience level · Team participation) are back beside the icon tiles; the cards now carry the page's
 colour bar. Saved whole → **d72814302a0897d9** (= the builder); `kti.report` clean at 5 widths.
+
+**Follow-up 3 (user: "I can still discern a separation between the image and the solid color… make it look better"):**
+hero photo fade lengthened (clear → full over 46% of the photo, eased, was 16%); soft peach / sea / amber glows behind the
+copy instead of flat white; eyebrow as a white pill with a coral dot; "in Belize" in teal in the H1 (same text);
+subtitle in navy after an amber → coral dash; text column at least 620 px wide (55%) so both buttons stay on one row
+(they wrapped at 1440; measured one row at 1100 / 1280 / 1440 / 1920), primary button shadow; facts strip as a gradient
+with solid colour icon tiles. Saved whole → **2ce705cc36b2f1cf** (= the builder); `kti.report` clean at 5 widths, no
+heading over the photo.
 
 **Learned (written down):** one style per card set, colour only as the accent → `shared/rules/design-rules.md` U25 ·
 step arrows on a rail between the stops, never over a card → U26 · a review logo shown at most half its file width →

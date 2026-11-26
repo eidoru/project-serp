@@ -47,7 +47,7 @@ Built 2026-11-26: below the white hero the sections alternate **pale sea / cream
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white panel left, photo right fading in; coral + outlined teal buttons; deep-teal 4-fact strip 36 px under them; no hand line |
+| 1 | Hero | white with soft peach / sea / amber glows; eyebrow pill, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a long eased fade (0 → 46%); gradient facts strip with solid colour icon tiles, 36 px under the buttons; no hand line |
 | 2 | Glance | pale sea; one card: teal gradient half (answer + 4 fact chips) and white half (3 facts, solid icon tiles) |
 | 3 | Why | cream; text left, 2×2 tinted point cards right |
 | 4 | Challenges | pale sea; three-column white table, coloured column heads, arrows |
