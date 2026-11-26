@@ -157,3 +157,10 @@ question mark too." Removed the corner tints from §5, §6, §7 and §12, and th
 **Tweaks 5 follow-up 2 (2026-11-26) · live, sha `12f89998d571cca8`.** User: "I don't like the little grid patches too."
 Removed the rust dot patches from §5, §6 and §7. What remains of Tweaks 5: the connector rails (§5, §7) and the §6 photo
 frame. e75de88d0264000f → 12f89998d571cca8; `kti.report` clean at 5 widths.
+
+**Tweaks 5 follow-up 3 (2026-11-26) · live, sha `ae117517ea555367`.** User: "Move the handwritten tagline in the FAQ
+section further up. The same too in the map section." §12 FAQ and §9 Locations: the tagline now sits at the top of the
+heading block, level with the H2 (`align-self:start` + 20px), not at its base: FAQ 81 → 12px from the label line, map
+54 → 8px (1440). Two-column headings only (column ≥921px); below that the heading is one column as before. Hero and
+Audience taglines unchanged. 12f89998d571cca8 → ae117517ea555367 (the save call timed out in the hidden pane; sha read
+back, one copy of the rule); `kti.report` clean at 5 widths.

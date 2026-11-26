@@ -8,7 +8,7 @@
 - Fonts (user, 2026-11-25): **Newsreader** 600/700 headings · **Hind** 400–700 body · **Caveat** handwritten accents.
 
 ## Look
-Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b71324f), then tweaked on the site (Tweaks 4 and 5, 2026-11-26: sha 12f89998d571cca8).
+Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b71324f), then tweaked on the site (Tweaks 4 and 5, 2026-11-26: sha ae117517ea555367).
 | Element | India choice |
 |---|---|
 | Mood | warm cream pages, white and pastel cards, soft watercolour India; friendly and editorial |
@@ -19,7 +19,7 @@ Current build: `build-page.py`, final images, live 2026-11-25 (sha 87fddc2b3b713
 | Section backgrounds | cream, alternating with a slightly deeper cream; a thin peach line between sections |
 | Headings | bold tight serif, one colour; small letter-spaced UPPERCASE rust label above · 1–2 line intro. **Label, heading and intro share one left edge** (user, 2026-11-25): the line and dots (`.lt-lead`) hang in the left margin, 14px from the label (6px and a smaller dot on phones) |
 | Side margins | `--gp`: 74px at a 1061px column and wider, 40px below, 18px on phones, so the hanging line and dots have room (2026-11-25). Text block 1144px at most |
-| Signature motifs | (1) **thin rust connector line with coloured dots** (SVG), in the label lines, hero, CTA, §4 and §10; **not** in the framework or workplace sections (user, 2026-11-25) · (2) **handwritten Caveat tagline** with a short rust underline, in **hero, audience, locations and FAQ** (sections 1 · 5 · 9 · 12: always 2 or 3 sections without one in between, user, 2026-11-25; the builder stops if this breaks), words from the mock-ups, never over a photo or backdrop · (3) **decorations on the plain sections** (Tweaks 5, user: "some of them are bland", 2026-11-26), CSS only: the connector rail with coloured dots through the card row at icon height (§5, §7; column ≥1061px), a peach offset frame behind the §6 photo. **No soft tint blobs, no big glyph accents, no dot-grid patches** (user: "ugly" / "I don't like", 2026-11-26) |
+| Signature motifs | (1) **thin rust connector line with coloured dots** (SVG), in the label lines, hero, CTA, §4 and §10; **not** in the framework or workplace sections (user, 2026-11-25) · (2) **handwritten Caveat tagline** with a short rust underline, in **hero, audience, locations and FAQ** (sections 1 · 5 · 9 · 12: always 2 or 3 sections without one in between, user, 2026-11-25; the builder stops if this breaks), words from the mock-ups, never over a photo or backdrop; in FAQ and Locations it sits at the top of the heading block, level with the H2 (user, 2026-11-26), elsewhere at its base · (3) **decorations on the plain sections** (Tweaks 5, user: "some of them are bland", 2026-11-26), CSS only: the connector rail with coloured dots through the card row at icon height (§5, §7; column ≥1061px), a peach offset frame behind the §6 photo. **No soft tint blobs, no big glyph accents, no dot-grid patches** (user: "ugly" / "I don't like", 2026-11-26) |
 | Photo shape | flowing **curve-cut edge** (hero, CTA) · §6 workplace is a plain rounded rectangle, 16px corners like the cards (user, 2026-11-25) |
 | Buttons | solid rust with "→", white with a navy outline, 12 px radius |
 | Skyline | images only: BG-01 hero, BG-03 framework, BG-07 CTA |
