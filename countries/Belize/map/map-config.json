@@ -1,0 +1,137 @@
+{
+  "iso3": "BLZ",
+  "iso2": "bz",
+  "out": "belize-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {
+    "Belize": "Belize District",
+    "Cayo": "Cayo District",
+    "Corozal": "Corozal District",
+    "Orange Walk": "Orange Walk District",
+    "Stann Creek": "Stann Creek District",
+    "Toledo": "Toledo District"
+  },
+  "places": {
+    "Belize City": [
+      -88.1989,
+      17.5003
+    ],
+    "San Pedro": [
+      -87.9622,
+      17.9204
+    ],
+    "Caye Caulker": [
+      -88.025,
+      17.7432
+    ],
+    "Belmopan": [
+      -88.77,
+      17.2502
+    ],
+    "San Ignacio": [
+      -89.0762,
+      17.1528
+    ],
+    "Orange Walk Town": [
+      -88.5614,
+      18.0804
+    ],
+    "Dangriga": [
+      -88.2247,
+      16.9667
+    ],
+    "Placencia": [
+      -88.3672,
+      16.5156
+    ],
+    "Punta Gorda": [
+      -88.8079,
+      16.0991
+    ]
+  },
+  "page": {
+    "reference": "Belize Customized mock-up (template-3 map: San Pedro, Belize City, Caye Caulker, Belmopan, Placencia, Punta Gorda) + the site title's San Ignacio and Orange Walk + the mock-up footer's Dangriga (2026-11-26)",
+    "projection": {
+      "lon0": -89.62,
+      "lat0": 18.6,
+      "k": 165.0,
+      "lat_c": 17.19
+    },
+    "viewBox": [
+      0,
+      0,
+      440,
+      460
+    ],
+    "borders": true,
+    "simplify": {
+      "outline": 0.4,
+      "borders": 0.4,
+      "min_ring": 0
+    },
+    "regions": [
+      [
+        "Belize District",
+        [
+          "Belize City",
+          "San Pedro",
+          "Caye Caulker"
+        ]
+      ],
+      [
+        "Orange Walk District",
+        [
+          "Orange Walk Town"
+        ]
+      ],
+      [
+        "Cayo District",
+        [
+          "Belmopan",
+          "San Ignacio"
+        ]
+      ],
+      [
+        "Stann Creek District",
+        [
+          "Dangriga",
+          "Placencia"
+        ]
+      ],
+      [
+        "Toledo District",
+        [
+          "Punta Gorda"
+        ]
+      ]
+    ],
+    "show": {
+      "Orange Walk Town": "Orange Walk"
+    },
+    "labels": {
+      "San Ignacio": "b"
+    },
+    "pin_r": 7,
+    "label_off": [
+      13,
+      -8
+    ],
+    "style": {
+      "land": "#D6E8C7",
+      "edge": "#8DB89A",
+      "edge_w": 1.4,
+      "borders": "#fff",
+      "borders_w": 1.1,
+      "borders_op": 0.9,
+      "pin": "#FD6235",
+      "pin_stroke_w": 1.5,
+      "label": "#07284F",
+      "label_size": 15,
+      "label_weight": 700,
+      "halo": "#fff",
+      "halo_w": 4
+    },
+    "approved": null
+  }
+}
