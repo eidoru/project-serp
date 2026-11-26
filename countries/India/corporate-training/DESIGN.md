@@ -26,7 +26,7 @@ solid shapes (PNG pixels) and `pick-colours.py`. The current look only (first bu
 | Icons | white line glyph in a solid circle, rotating through `ROT` |
 | Cards | tinted 12px-radius panels, no border: pink / mint / amber / indigo tints |
 | Buttons | primary solid raspberry `#AA2755` (hover `#8C1E45`), white, 4px radius, arrow; secondary white with a dark outline |
-| Motifs (lightly) | handwritten line with a short amber underline in **9 sections (§2 5 8 11 15 18 21 24 27): always 2 or 3 sections without one between two that have one** (user, 2026-11-25; the builder stops if this breaks) · raspberry wedge + teal block on photos (§9 11 only; **none on the hero photo**: user, 2026-11-25) |
+| Motifs (lightly) | handwritten line with a short amber underline in **9 sections (§2 5 8 11 15 18 21 24 27): always 2 or 3 sections without one between two that have one** (user, 2026-11-25; the builder stops if this breaks) · raspberry wedge on photos (§9 11 only; **none on the hero photo**: user, 2026-11-25; **no teal tag block** with words: user, Tweaks 3, 2026-11-26) |
 | Backdrop images | **ChatGPT line-art images, never vector drawings** (user, 2026-11-25): BG-01 CTA (floral, left) · BG-02 §28 heading (Taj + trees, right) · BG-03 §28 panel foot (landmarks). `BACKDROPS` in the builder (82444, 82443, 82442; BG-01 and BG-03 at 30%, BG-02 at 60% of its pale lines, U24). White lines on black = `screen`, grey on white = `multiply`, so no transparency is needed. §2 has **no** backdrop (user, 2026-11-25). Hidden ≤767px; BG-02 and BG-03 only in a column ≥900px |
 | Photos | clear, slightly warm daylight, cream and pale-grey offices with light wood, green plants and one plain warm-amber wall panel; black, beige and navy blazers, light-blue shirts, beige kurta-style tops (the mock-ups' own photos, 2026-11-25). No words, boards, lanyards or badges |
 | Teal band | §5 outcomes: deep teal with white cards |
@@ -36,7 +36,7 @@ solid shapes (PNG pixels) and `pick-colours.py`. The current look only (first bu
 | Agenda | teal (Day 1) and pink (Day 2) panels, white rows, both the same height |
 | Pricing | tinted head, white body, pink discount band |
 | Enquiry panel | solid teal gradient, content vertically centred; white form card |
-| Map | sand land with white state lines, pins coloured by region at true positions (Delhi NCR = dots with leader lines), five region cards |
+| Map | sand land with white state lines, pins coloured by region at true positions (Delhi NCR = dots with leader lines), five region cards. **Cities = the Lunch Talk's 16, its regions and order** (user, Tweaks 3, 2026-11-26) |
 
 ## Sections (checklist order) → mock-up source
 See `section-map.md`.

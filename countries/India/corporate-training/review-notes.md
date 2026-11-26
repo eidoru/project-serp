@@ -143,3 +143,12 @@ the same look in the preview. The corrected title is in the preview only.
 - Layout live at 320 / 375 / 768 / 1440 / 1920: no sideways scroll, nothing too wide, rows even, no broken images, text ≥12 px; photos shown 14 (≥1024), 12 (768), 0 on phones and none downloaded at 375. Page column 1095 px at 1440.
 - Only 404s on the page are the theme's: its mobile logo (`2016/04/agency_logo_mobile*.png`, known) and Cloudflare's email script.
 - **Open with the user:** the form test (send one enquiry and check it arrives at contact@knowlesti.sg), the map border against the Survey of India.
+
+## Tweaks 3 · 2026-11-26 · tags out of two photos, map cities = the Lunch Talk's (sha 1bda092c6adf95c7), live
+User's list: "ctc-scenarios: remove ctc-tag in ctc-frame · ctc-audience: remove ctc-tag in ctc-frame · ctc-locations: redo cities and base it on lunch talk cities".
+- §9 scenarios (IMG-03) and §11 audience (IMG-05): the teal `ctc-tag` block ("Real learning. / Real impact.", "Different roles. / One stronger team.") removed; the raspberry bar stays. `.ctc-tag` CSS left in (unused).
+- §25 locations: 22 cities → the Lunch Talk's 16, in its regions and order: North New Delhi (Delhi NCR), Gurugram, Noida, Jaipur · West Mumbai, Pune, Ahmedabad · South Bengaluru, Hyderabad, Chennai, Kochi · East Kolkata · Central Bhopal, Indore, Raipur, Nagpur.
+  Out: Chandigarh, Lucknow, Surat, Coimbatore, Bhubaneswar, Guwahati. Map pins, map aria-label, region cards and the "where and how" FAQ answer all follow (one `[Cities]` list). Labels kept as they were.
+- How: builder changed (REGIONS, the two `framed()` calls); old and new builds diffed; four find/replace ops (applying them to the old build gives exactly the new build) sent over the bridge, matched once each on the live page, one `kti.edit` 28063c31c924c098 → **1bda092c6adf95c7**.
+- `kti.report` live, 320 / 375 / 768 / 1440 / 1920: 16 pins, 0 tags, 28 sections, form 82396 + CAPTCHA, 10 FAQs closed, SEO and social image OK, no sideways scroll, nothing too wide, rows even, no broken images.
+  "Heading over photo" at 768 / 1440 / 1920 = the §choose background photo (IMG-04) and the CTA photo (IMG-11), both designed overlays this round didn't touch. The check is stricter since helper 2026-11-26c, and both sections were like this at the Stage 7 check.

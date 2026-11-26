@@ -49,13 +49,13 @@ TOP6_LOOK = {"Leadership": ("flag", "Inspire people and drive change."), "Commun
              "Teamwork": ("users", "Work better together, across teams.")}
 FOOT_NAMES = {"Leadership": "Leadership Training", "Communication": "Communication Skills", "Teamwork": "Teamwork and Collaboration"}
 # pins (section map Q7): map-data name → region colour, label side/offset · bold = also labelled on phones
-REGIONS = [("North India", "rs", "dome", ["New Delhi", "Gurugram", "Noida", "Jaipur", "Chandigarh", "Lucknow"]),
-           ("West India", "tl", "arch", ["Mumbai", "Pune", "Ahmedabad", "Surat"]),
-           ("South India", "in", "steps", ["Bengaluru", "Chennai", "Hyderabad", "Kochi", "Coimbatore"]),
-           ("East India", "am", "bridge", ["Kolkata", "Bhubaneswar", "Guwahati"]),
-           ("Central India", "sl", "towers", ["Bhopal", "Indore", "Nagpur", "Raipur"])]
+REGIONS = [("North India", "rs", "dome", ["New Delhi", "Gurugram", "Noida", "Jaipur"]),          # the Lunch Talk's 16 cities (user, Tweaks 3, 2026-11-26)
+           ("West India", "tl", "arch", ["Mumbai", "Pune", "Ahmedabad"]),
+           ("South India", "in", "steps", ["Bengaluru", "Hyderabad", "Chennai", "Kochi"]),
+           ("East India", "am", "bridge", ["Kolkata"]),
+           ("Central India", "sl", "towers", ["Bhopal", "Indore", "Raipur", "Nagpur"])]
 CITIES = [x for r in REGIONS for x in r[3]]
-assert len(CITIES) == 22
+assert len(CITIES) == 16
 SHOW = {"New Delhi": "New Delhi (Delhi NCR)"}
 LABEL = {"New Delhi": (26, -20, "s"), "Noida": (30, 4, "s"), "Gurugram": (-26, -6, "e"), "Chandigarh": (-11, -8, "e"), "Jaipur": (-11, -6, "e"),
          "Mumbai": (-11, -8, "e"), "Pune": (11, 0, "s"), "Ahmedabad": (-11, -8, "e"), "Surat": (-11, -6, "e"), "Kochi": (-11, -4, "e"),
@@ -120,7 +120,7 @@ def backdrop(slot, cls):
     b = BACKDROPS[slot]
     return (f'<figure class="ctc-bd ctc-bd--{cls}" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
             f'<img src="{UP}{b[0]}" alt="" data-media="{b[1]}" width="{b[2]}" height="{b[3]}" loading="lazy" decoding="async"></picture></figure>')
-def framed(slot, pos="center", tag=None, cls=""):
+def framed(slot, pos="center", tag=None, cls=""):     # India: no tag on §9 / §11 photos (user, Tweaks 3, 2026-11-26)
     """A photo with the mock-ups' foot: a raspberry bar and a teal block (decorative words, hidden with the photo)."""
     t = f'<p class="ctc-tag" aria-hidden="true">{"".join(f"<span>{x}</span>" for x in tag)}</p>' if tag else ""
     return f'<div class="ctc-frame ctc-lowhide {cls}">{photo(slot, pos=pos)}{t}</div>'
@@ -678,7 +678,7 @@ sec("curriculum", "ctc-white", f'''{head("Course curriculum", E(cu["heading"]), 
 # ---------------------------------------------------------------- 9 scenarios
 sc = c["scenarios"]
 sec("scenarios", "ctc-mist", f'''{head("Real workplace scenarios", E(sc["heading"]), E(sc["intro"]))}
-<div class="ctc-split ctc-split--r">{framed("IMG-03", "50% 12%", ["Real learning.", "Real impact."])}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-plain ctc-hover ctc-scen {rot(i)}"><span class="ctc-scen__c">{I("pin")}{E(x["city"])}</span><h3>{E(x["title"])}</h3><p>{E(x["line"])}</p><p class="ctc-scen__s">{I("tick")}{E(x["skill"])}</p></div>' for i, x in enumerate(sc["cards"]))}</div></div>''')
+<div class="ctc-split ctc-split--r">{framed("IMG-03", "50% 12%")}<div class="ctc-grid2 ctc-g2">{"".join(f'<div class="ctc-card ctc-plain ctc-hover ctc-scen {rot(i)}"><span class="ctc-scen__c">{I("pin")}{E(x["city"])}</span><h3>{E(x["title"])}</h3><p>{E(x["line"])}</p><p class="ctc-scen__s">{I("tick")}{E(x["skill"])}</p></div>' for i, x in enumerate(sc["cards"]))}</div></div>''')
 
 # ---------------------------------------------------------------- 10 choose
 cho = F["choose"]
@@ -691,7 +691,7 @@ au = F["audience"]
 sec("audience", "ctc-cream", f'''{head("Who should attend", au["heading"], R(au["intro"]), hand("People at every level", "power progress"))}
 <div class="ctc-aud"><div class="ctc-box c-tl"><h3>{ic("tick")}Ideal for</h3><ul>{"".join(f"<li>{I(n)}{E(t)}</li>" for t, n in zip(au["ideal_for"], ["network", "person", "star", "cap", "users"]))}</ul></div>
 <div class="ctc-box c-rs"><h3>{ic("target")}{au["consider_label"]}</h3><ul>{"".join(f"<li>{I(n)}{E(t)}</li>" for t, n in zip(c["audience"]["goals"], ["chat", "users", "arrows", "laptop", "layers"]))}</ul></div>
-{framed("IMG-05", "50% 8%", ["Different roles.", "One stronger team."])}</div>
+{framed("IMG-05", "50% 8%")}</div>
 {band("question", au["band"]["heading"], au["band"]["line"], btn("#ctc-enquire", au["band"]["help"]) + btn(HUB, au["band"]["hub"], "out", False))}''')
 
 # ---------------------------------------------------------------- 12 prereq
