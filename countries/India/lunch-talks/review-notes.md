@@ -153,3 +153,7 @@ with tints, dot patches and the rail" a Lunch Talk default.
 question mark too." Removed the corner tints from §5, §6, §7 and §12, and the §12 "?". Kept: the dot patches (§5, §6,
 §7), the connector rails (§5, §7) and the §6 photo frame. §12 FAQ is plain again. d38e5ec89780ce29 → e75de88d0264000f;
 `kti.report` clean at 320 / 375 / 768 / 1440 / 1920.
+
+**Tweaks 5 follow-up 2 (2026-11-26) · live, sha `12f89998d571cca8`.** User: "I don't like the little grid patches too."
+Removed the rust dot patches from §5, §6 and §7. What remains of Tweaks 5: the connector rails (§5, §7) and the §6 photo
+frame. e75de88d0264000f → 12f89998d571cca8; `kti.report` clean at 5 widths.

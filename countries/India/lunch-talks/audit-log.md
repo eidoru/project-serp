@@ -28,3 +28,4 @@
 | 24 | 2026-11-26 | 3 | Tweaks 4: hero skyline full width at the section base · CTA fact strip (397 → 475px) · contact side panel decluttered. Saved 87fddc2b3b71324f → 9aebae991c01f2c3 → **d046e53101116b7f**; report clean, 5 widths | **live** |
 | 25 | 2026-11-26 | 3 | Tweaks 5: decorations (CSS only) on the plain sections §5 · §6 · §7 · §12: tints, dot patches, connector rail (§5, §7), photo frame (§6), "?" accent (§12). Saved d046e53101116b7f → **d38e5ec89780ce29**; report clean, 5 widths | **live** |
 | 26 | 2026-11-26 | 3 | Tweaks 5: follow-up (user: tints "ugly", the "?" too): corner tints and the §12 "?" removed; dot patches, rails, §6 frame kept. Saved d38e5ec89780ce29 → **e75de88d0264000f**; report clean, 5 widths | **live** |
+| 27 | 2026-11-26 | 3 | Tweaks 5: follow-up 2 (user: no grid patches): dot patches in §5 · §6 · §7 removed; rails and §6 frame kept. Saved e75de88d0264000f → **12f89998d571cca8**; report clean, 5 widths | **live** |
