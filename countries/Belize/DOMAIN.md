@@ -83,7 +83,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 |---|---|
 | Cities | **9 on the map** (2026-11-26): Belize City · San Pedro · Caye Caulker (Belize District) · Orange Walk (Orange Walk District) · Belmopan · San Ignacio (Cayo District) · Dangriga · Placencia (Stann Creek District) · Punta Gorda (Toledo District). Sources: the Customized mock-up's map (6), the site title (Belize City, San Ignacio, San Pedro, Orange Walk, Belmopan), the mock-up footer (+ Dangriga). Corozal District has no city on the map |
 | Map | `map/belize-map.json` (geoBoundaries ADM0 + ADM1 6 districts + OSM Nominatim, 2026-11-26; Placencia set by hand to the village, Nominatim's pick was Placencia Caye) + `map/map-config.json` (its `page` block: projection, 9 cities by district, the Customized palette) |
-| Map borders approved | (the user's yes to the borders, once per country: date) |
+| Map borders approved | **2026-11-26** (user: section map approved with defaults: geoBoundaries' six districts, as drawn) |
 | Contact details | Email **contact@knowlesti.sg** only: the Contact Us page shows no phone, office or hours (2026-11-26) → not shown; ask before courses |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
@@ -103,7 +103,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | Stage 1 (section map) · form imported 2026-11-26 |
+| Status | Stage 2 (build) next · section map approved 2026-11-26 · form imported 2026-11-26 |
 | Page title (= H1) | Customized Corporate Training in Belize |
 | Page slug | customized-corporate-training-in-belize |
 | Page post ID | ← filled in when the agent creates the draft (Stage 2) |
@@ -116,5 +116,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 
 Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` hold unless a job command says otherwise;
 note any other answer here with its date.
+- 2026-11-26 (user: "Approve, use defaults"): all 8 defaults; Singapore reviews; Soft Skills tile → hub Career Skills tab;
+  4 photos (IMG-04 sea backdrop behind the locations band); map borders as drawn; Lunch Talk folder left as it is.
 
 ---

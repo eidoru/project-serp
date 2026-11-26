@@ -1,6 +1,8 @@
 # Section map: Customized Corporate Training in Belize
 
-Stage 1, 2026-11-26. Waiting for the user's approval (`/customized-page Belize — section map approved`).
+Approved: 2026-11-26 (user: "Approve, use defaults": all 5 open questions take their defaults)
+
+Stage 1, 2026-11-26.
 
 - **Mock-ups (design + copy):** `templates/template-1…4.png` (from `~/Downloads/Belize/customized-corporate`); slices in
   `templates/sections/`. Contents: `products/customized-corporate/rules/customized-checklist.md`; mock-up copy where it
