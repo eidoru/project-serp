@@ -36,3 +36,11 @@ Checked: 1440 / 768 / 375 (no sideways scroll, nothing overflowing, 1 H1, FAQs c
 | 1 | Map: the Pakistan Customized page's map, as the course page has it (Pakistan only) | Locations map and the help-card map both = `kti_build.country_map("countries/Pakistan")` coloured by `kti_starter.map_css("lt", ROT, style=page.style)` (font set to Nunito Sans: the page has no `--bf`): pale green land, white province lines, 7 amber pins. Region cards → Punjab (Lahore, Faisalabad, Multan) · Sindh (Karachi) · Islamabad Capital Territory (Islamabad) · Khyber Pakhtunkhwa (Peshawar) · Balochistan (Quetta), icons and colours kept. FAQ 8 answer and both aria-labels name the same 7. Old `.lt-map text` / `.lt-help__map text` rules removed. Was 10 orange pins (+ Rawalpindi, Gujranwala, Hyderabad) and a 3-dot mini map | needs your check |
 
 Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, rows even, 1 H1, 10 FAQs closed, form 84427 + reCAPTCHA; 7 pins in each map, no label overlaps (labels ≈ 17px at 1440, 10px on phones as before; help map 13.5px). `build-page.py` still draws the old map: it is only the first paste, never re-pasted.
+
+## Tweaks 2 (user, 2026-11-26) · live, sha `75acc22875b41d04`
+| # | Request | Done | Status |
+|---|---|---|---|
+| 1 | CTA: compact facts strip under the two buttons | `.lt-cfacts`: white card, 4 cells (icon in a tinted circle, bold label, muted line): 30–120 Minutes / 60 min most popular · Onsite / Virtual / or hybrid · All Levels / Any role or team · Customisable / To your goals (orange, blue, teal, purple; facts already on the page). One row of 4 down to 640px, 2 × 2 with a row divider on phones | needs your check |
+| 2 | CTA: a bit taller, balanced spacing | text column 64px top and bottom (was 44), ≤900px 52 / 40 (was 36 / 20); intro → buttons and buttons → strip both 28px (intro was 24). Section 387 → 567px tall at 1440 (strip included) | needs your check |
+
+Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, nothing too wide, rows even, 1 H1, 10 FAQs closed, form 84427 + reCAPTCHA, all images load. Every strip label on one line at 375 and up (one sub-line wraps at 320).
