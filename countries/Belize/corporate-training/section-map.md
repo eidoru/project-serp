@@ -1,7 +1,6 @@
 # Section map — 21st Century Skills in the Workplace Training Course in Belize
 
-Not approved yet. The job command ("Approve defaults", 2026-11-26) settled the 8 job-guide defaults; the open questions
-below use their defaults unless the approval says otherwise.
+Approved: 2026-11-26 (user: "Approve, use defaults": the 12 open-question defaults below hold)
 Page **84390** (live, content from 2024-06-11). Backup of the old content: `live-page.html` (sha `bad9fc237c0890e7`, 93,032 bytes).
 Fixed words: `products/corporate-training/fixed-content.json`. Look: `DESIGN.md`. Slices: `templates/sections/` (12).
 

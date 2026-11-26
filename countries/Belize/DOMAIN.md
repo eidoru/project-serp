@@ -152,7 +152,7 @@ other answer here with its date.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | Stage 1: section map written 2026-11-26, waiting for approval · Stage 0 done 2026-11-26 (form 84935 imported) |
+| Status | Stage 2 (build) next · section map approved 2026-11-26 · Stage 0 done 2026-11-26 (form 84935 imported) |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in Belize (as saved; the H1 of the rebuild drops the stray apostrophe) |
 | Course staging page URL | https://belize.knowlesti.com/21st-century-skills-in-the-workplace-course-belize/ (**slug differs** from the usual `…-training-course-in-belize`: never change it) |
 | Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26) |
@@ -167,3 +167,6 @@ Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unl
 any other answer here with its date.
 - 2026-11-26 (user: "Approve defaults"): all 8 defaults; prices = page 84390's SGD set; form = a new course copy of
   84933 (84935); contact panel (§28) shows the email only, as the Contact Us page has no phone, office or hours.
+- 2026-11-26 (user: "Approve, use defaults"): section map approved with its 12 defaults (map = the country's 9 cities,
+  §15/§17 banners → the form until the Customized page is published, Figtree + Inter + Caveat, reviews Mitsubishi
+  Elevator · Alexandra Hospital · Nanyang Polytechnic, form 84932 left as it is).
