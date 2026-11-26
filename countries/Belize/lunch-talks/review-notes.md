@@ -43,3 +43,18 @@ Saved by re-pasting the builder (no tweaks were on the page yet) with `kti.put` 
 320 / 375 / 768 / 1440 / 1920 (no sideways scroll, nothing too wide, even rows, no heading over a photo, 10 FAQs closed,
 form + reCAPTCHA). Section padding 48/48 except hero and CTA (48/0: the photo and strip run to the band's foot, on purpose).
 Only small text: the shared footer's logo subtitle (known). Stage 4 now has **6 photo slots** (was 4).
+
+## Tweaks 1, follow-up · 2026-11-26 (sha 423250f600c4fda7 → 447010f7908b0aba, live)
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Hero: no curvy lines; the fade shows a hard line | lines and dots removed (CTA too, same treatment); the fade is now a mask on the photo itself, so the band shows through with no seam; the photo starts 36px into the column gap for a longer fade |
+| 2 | Hero: the tags above the buttons are unnecessary, find them a better home | the 3 benefits are white chips on the photo's lower right (hidden on phones with the photo) |
+| 3 | Framework: remove the dotted circles between cards and the curvy decoration top right | both removed |
+| 4 | Agenda: tagline further up | taglines in a heading block now sit at its top right (§4 and §10) |
+| 5 | Workplace: cards forced to fit the image; image holder design | a wide rounded photo under the heading; the 6 cards (natural size) overlap its lower part; no wave cut |
+| 6 | Delivery: no image on each card | heading, tagline and one rounded photo in the left column; the 3 cards stacked right, no photos; 2–3 ticks back on Virtual and Hybrid (checklist §7) |
+| 7 | Related: tagline further up | as 4 |
+| 8 | Get in touch: side card cramped | 1.3fr / 1fr columns, more padding and spacing, help list in a white panel |
+
+Photo slots back to **4** (IMG-03 = the §7 photo, IMG-04 = CTA). Builder output was checked equal to the live page (423250f600c4fda7)
+before the re-paste. `kti.report`: clean at 320 / 375 / 768 / 1440 / 1920.

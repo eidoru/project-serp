@@ -83,18 +83,16 @@ I = kb.icons(P, FILLED)
 # alt "" = a stand-in (Stage 2, DOMAIN.md → Stand-in images); the final photos come at Stage 4 (image-prompts.md).
 PHOTOS = {
  "IMG-01": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
- "IMG-02": ("2024/02/Corporate-Lunch-Time-Lunch-and-Learn-Talks-in-Belize.png", 82458, 300, 200, ""),
- "IMG-03": ("2024/03/Corporate-Courses-in-Belize.png", 83583, 300, 200, ""),
- "IMG-04": ("2024/02/Corporate-Lunch-Time-Lunch-and-Learn-Talks-in-Belize.png", 82458, 300, 200, ""),
- "IMG-05": ("2024/03/Corporate-Courses-in-Belize.png", 83583, 300, 200, ""),
- "IMG-06": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
+ "IMG-02": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
+ "IMG-03": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
+ "IMG-04": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
 }
-# photo shapes (Tweaks 1, 2026-11-26: every photo runs the full height of its section or card, as the mock-ups):
-# fade = full-bleed, the deep-teal band fading into its left side, the teal line with ringed dots arcing across (hero, CTA);
-# wave = a wave-cut left edge with the teal line along it (§6, the three §7 cards). Clip paths are objectBoundingBox.
+# photo shapes (Tweaks 1, 2026-11-26): fade = full-bleed, full height of its band, the photo itself fading out (a mask, so
+# no seam) into the band on its left (hero, CTA); plain = a rounded panel (§6 under the cards, §7 under the heading).
+# No connector lines on photos (user, Tweaks 1 follow-up). Clip paths, where a shape has one, are objectBoundingBox.
 CUT = {
- "fade": (None, "M.06 0C0 .5 .3 .92 .6 .85C.8 .8 .9 .62 1 .58", [(19.5, 63.9), (60, 85)]),
- "wave": ("M.08 0C.0 .18 .1 .34 .05 .52C0 .7 .09 .84 .04 1H1V0Z", "M.08 0C0 .18 .1 .34 .05 .52C0 .7 .09 .84 .04 1", [(5.6, 30), (3.8, 74)]),
+ "fade": (None, "", []),
+ "plain": (None, "", []),
 }
 DEFS = ('<svg class="lt-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' + "".join(
     f'<clipPath id="lt-cp-{k}" clipPathUnits="objectBoundingBox"><path d="{v[0]}"/></clipPath>' for k, v in CUT.items() if v[0]) + '</defs></svg>')
@@ -174,6 +172,7 @@ CSS = r"""
 .lt-intro{font-size:18px;max-width:780px;line-height:1.55;text-wrap:pretty}
 .lt-card p,.lt-band p{text-wrap:pretty}
 .lt-hand{font-family:'Caveat','Segoe Script',cursive!important;font-weight:700;font-size:31px!important;line-height:1.02!important;color:var(--d);transform:rotate(-6deg);margin:0 10px 6px 0!important;white-space:nowrap;position:relative}
+.lt-head>.lt-hand{align-self:start;margin-top:-10px!important}
 .lt-hand::after{content:"";display:block;width:64px;height:0;margin:8px 0 0 auto;border-top:2.5px solid var(--b);border-radius:2px;transform:rotate(-4deg)}
 .lt-wire{width:240px;height:44px;overflow:visible;margin:0 0 10px}
 .lt-wire path{fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round}
@@ -220,11 +219,9 @@ CSS = r"""
 .lt-img{position:absolute;inset:0;background:linear-gradient(135deg,#CFE9E6,#EAF6F4)}
 .lt-img picture{display:block;width:100%;height:100%}
 .lt-img img{display:block;width:100%;height:100%;object-fit:cover}
-.lt-ph--wave .lt-img{clip-path:url(#lt-cp-wave)}
-.lt-ph--fade,.lt-ph--wave{inset:0}
-.lt-ph--fade .lt-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--d) 0%,rgba(3,54,72,.62) 11%,rgba(3,54,72,0) 34%);pointer-events:none}
-.lt-ph--fade .lt-edge{transform:none}
-.lt-ph--fade .lt-dot{margin:-8px 0 0 -8px}
+.lt-ph--fade,.lt-ph--plain{inset:0}
+/* the photo fades itself out (mask): the band shows through, so there is no seam between colour and photo */
+.lt-ph--fade .lt-img{background:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 14%,rgba(0,0,0,.6) 30%,#000 50%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 14%,rgba(0,0,0,.6) 30%,#000 50%)}
 .lt-edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:translate(-7px,0)}
 .lt-edge path{fill:none;stroke:var(--b);stroke-width:2}
 .lt-dot{position:absolute;width:16px;height:16px;border-radius:50%;margin:-8px 0 0 -15px;background:var(--b);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--b)}
@@ -237,13 +234,14 @@ CSS = r"""
 .lt-hero .lt-lead{background:#7FD9D4}
 .lt-hero h1{font-size:clamp(34px,4.5cqi,58px)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.04!important;margin:0 0 16px!important;color:#fff!important;text-wrap:balance}
 .lt-hero h1 .lt-acc{color:var(--a)}
-.lt-hero__desc{font-size:18px;line-height:1.5;max-width:600px;margin:0 0 18px!important;color:#D6ECEF}
-.lt-bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 24px!important;max-width:620px}
-.lt-bens li{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15.5px;line-height:1.25;color:#fff}
-.lt-bens .lt-ic{width:46px;height:46px}
-.lt-bens .lt-ic svg{width:23px;height:23px}
+.lt-hero__desc{font-size:18px;line-height:1.5;max-width:600px;margin:0 0 28px!important;color:#D6ECEF}
+/* the 3 benefits: white chips on the photo, lower right (Tweaks 1 follow-up: not above the buttons) */
+.lt-bens{position:absolute;right:calc(var(--gut) + 4px);bottom:calc(var(--fh) + 30px);z-index:2;display:grid;justify-items:end;gap:10px;margin:0!important}
+.lt-bens li{display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:40px;background:rgba(255,255,255,.95);box-shadow:0 12px 26px -12px rgba(0,0,0,.55);font-weight:700;font-size:15px;line-height:1.2;color:var(--n);white-space:nowrap}
+.lt-bens .lt-ic{width:36px;height:36px}
+.lt-bens .lt-ic svg{width:19px;height:19px}
 /* the photo runs from the top of the band to the middle of the fact strip, full-bleed to the right edge (Tweaks 1) */
-.lt-hero__ph{position:relative;margin:calc(-1*var(--pad)) calc(-1*var(--gut)) calc(-1*var(--fh)) 0;min-height:440px}
+.lt-hero__ph{position:relative;margin:calc(-1*var(--pad)) calc(-1*var(--gut)) calc(-1*var(--fh)) -36px;min-height:440px}
 .lt-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;min-height:76px;background:#E4F4F2;border-radius:18px;padding:12px 6px;margin:0!important;position:relative;z-index:3;box-shadow:0 20px 36px -22px rgba(0,0,0,.55)}
 .lt-facts li{display:flex;align-items:center;justify-content:center;gap:11px;padding:4px 10px;border-left:1.5px solid #C6E3E0;font-weight:700;font-size:15.5px;line-height:1.25;color:var(--n)}
 .lt-facts li:first-child{border-left:0}
@@ -272,7 +270,7 @@ CSS = r"""
 .lt-step .lt-gl svg{width:44px;height:44px}
 .lt-step h3{font-size:18px;line-height:1.15;margin-bottom:6px;min-height:2.3em;display:flex;align-items:center;justify-content:center}
 .lt-step p{font-size:15px;line-height:1.4}
-.lt-step::after,.lt-step::before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--b);box-shadow:0 0 0 3px #EAF6F4}
+.lt-step::after,.lt-step::before{display:none;content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--b);box-shadow:0 0 0 3px #EAF6F4}
 .lt-step::after{right:-22px;top:50%;margin-top:-6px}
 .lt-step:nth-child(5n)::after{display:none}
 .lt-step::before{left:50%;bottom:-22px;margin-left:-6px}
@@ -307,31 +305,38 @@ CSS = r"""
 .lt-aud::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--cc)}
 
 /* 6 WORKPLACE */
-.lt-wp{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:36px}
-.lt-wp__main{min-width:0}
-.lt-wp__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
+/* Tweaks 1 follow-up: a wide rounded photo under the heading; the 6 cards (their own natural size) overlap its foot */
+.lt-wp{position:relative}
+.lt-wp__photo{position:relative;height:clamp(240px,30cqi,360px);border-radius:24px;overflow:hidden;margin:0 0 -120px;box-shadow:0 22px 40px -28px rgba(3,54,72,.6)}
+.lt-wp__photo .lt-img{position:relative;height:100%}
+.lt-wp__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,54,72,0) 45%,rgba(3,54,72,.45));pointer-events:none}
+.lt-wp__cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;padding:0 28px}
+.lt-wp__cards .lt-sit{box-shadow:0 18px 34px -20px rgba(3,54,72,.5)}
 .lt-sit{text-align:center;padding:18px 14px}
 .lt-sit .lt-gl{margin:0 0 8px}
 .lt-sit .lt-gl svg{width:42px;height:42px}
 .lt-sit h3{font-size:17.5px;line-height:1.15;margin-bottom:5px}
 .lt-sit p{font-size:14.5px;line-height:1.4}
-.lt-wp__photo{position:relative;margin:calc(-1*var(--pad)) calc(-1*var(--gut)) calc(-1*var(--pad)) 0;min-height:420px}
+
 
 /* 7 DELIVERY */
-.lt-del{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
-/* each card: text left, its photo filling the right side top to bottom, wave-cut (Tweaks 1, as template-3) */
-.lt-card.lt-mode{padding:26px 28px;overflow:hidden}
-.lt-mtxt{position:relative;z-index:1;width:55%}
-.lt-del__r .lt-mtxt{width:60%}
-.lt-cph{position:absolute;top:0;right:0;bottom:0;width:46%}
-.lt-del__r .lt-cph{width:40%}
+.lt-del{display:grid}
+/* Tweaks 1 follow-up: left = heading, tagline and one photo filling the rest of the column; right = the 3 cards */
+.lt-del{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;gap:32px!important;align-items:stretch}
+.lt-del__l{display:flex;flex-direction:column;min-width:0}
+.lt-del__l .lt-head{margin-bottom:6px}
+.lt-del__l>.lt-hand{align-self:flex-end;margin:0 14px 22px 0!important}
+.lt-del__ph{position:relative;flex:1 1 auto;min-height:260px;border-radius:24px;overflow:hidden;box-shadow:0 22px 40px -28px rgba(3,54,72,.6)}
+.lt-del__ph .lt-img{position:relative;height:100%}
+.lt-card.lt-mode{padding:22px 26px}
+.lt-mode .lt-ticks{display:flex;flex-wrap:wrap;gap:2px 18px}
 .lt-mode .lt-ctop{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.lt-card.lt-mode h3{font-size:30px;font-weight:800;margin:0}
+.lt-card.lt-mode h3{font-size:27px;font-weight:800;margin:0}
 .lt-mode .lt-sub{font-family:var(--hf);font-weight:600;font-size:17px;line-height:1.3;color:var(--t);margin:0 0 10px!important}
 .lt-mode .lt-bar{display:block;width:84px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--cc) 30%,#fff));margin:14px 0}
 .lt-ticks li{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:15.5px;line-height:1.35;color:var(--n)}
 .lt-ticks svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--cc);color:#fff;flex:none;stroke-width:3.2}
-.lt-del__r{display:grid;grid-auto-rows:1fr;gap:18px}
+.lt-del__r{display:grid;grid-auto-rows:1fr;gap:16px}
 
 /* 8 CUSTOMISE */
 .lt-opts{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;position:relative}
@@ -384,7 +389,7 @@ CSS = r"""
 .lt-cta .lt-intro{color:#D6ECEF}
 .lt-cta .lt-head{margin:0 0 22px}
 /* the photo runs the full height of the band, the benefit strip lies across its foot (Tweaks 1) */
-.lt-cta__ph{grid-column:2;grid-row:1/3;position:relative;margin:calc(-1*var(--pad)) calc(-1*var(--gut)) 0 0;min-height:360px}
+.lt-cta__ph{grid-column:2;grid-row:1/3;position:relative;margin:calc(-1*var(--pad)) calc(-1*var(--gut)) 0 -36px;min-height:360px}
 .lt-cta .lt-btn--link{border:0;background:none;color:#fff!important;padding:0 6px;text-decoration:underline!important;text-underline-offset:5px}
 .lt-cta .lt-btn--link:hover{color:#7FD9D4!important}
 .lt-cben{grid-column:1/-1;grid-row:2;position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(-1*var(--gut))!important;padding:20px var(--gut)!important;background:rgba(2,36,48,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.14)}
@@ -408,7 +413,7 @@ CSS = r"""
 .lt-faq__a a{color:var(--t);font-weight:600;text-decoration:underline!important}
 
 /* 13 CONTACT */
-.lt-ct{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.lt-ct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}
 .lt-form{padding:0;overflow:hidden}
 .lt-form__top{display:flex;align-items:center;gap:16px;padding:20px 26px;background:linear-gradient(120deg,#DFF2F1,#F2FAF9)}
 .lt-form__top .lt-ic{width:62px;height:62px}
@@ -417,24 +422,25 @@ CSS = r"""
 .lt-card .lt-form__top h3{font-size:27px;margin:0 0 2px}
 .lt-form__top p{font-size:15px;margin:0}
 .lt-form__body{padding:22px 26px 24px}
-.lt-side{display:flex;flex-direction:column;gap:16px}
-.lt-why{background:linear-gradient(180deg,#EAF6F4,#F6FBFA)}
-.lt-card.lt-why h3,.lt-direct h3{font-size:24px;margin:0 0 4px}
-.lt-why>p{font-size:15.5px;margin-bottom:12px!important}
-.lt-prom li{display:flex;gap:14px;align-items:center;padding:11px 0;border-top:1px solid #D7E9E6;font-size:15px;line-height:1.35}
+.lt-side{display:flex;flex-direction:column;gap:22px}
+.lt-why{background:linear-gradient(180deg,#EAF6F4,#F6FBFA);padding:30px 30px 28px}
+.lt-card.lt-why h3,.lt-direct h3{font-size:25px;margin:0 0 6px}
+.lt-why>p{font-size:16px;line-height:1.5;margin-bottom:8px!important}
+.lt-prom li{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid #D7E9E6;font-size:15.5px;line-height:1.45}
+.lt-prom .lt-ic{width:50px;height:50px}
 .lt-prom li:first-of-type{border-top:0}
-.lt-prom b{display:block;font-family:var(--hf);font-size:19px;line-height:1.2;color:var(--n);margin-bottom:2px}
-.lt-hlp{margin-top:10px;padding-top:12px;border-top:1px solid #D7E9E6}
-.lt-hlp h4{font-size:17px;margin:0 0 8px}
-.lt-hlp ul{display:grid;gap:6px}
-.lt-hlp li{display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.3}
+.lt-prom b{display:block;font-family:var(--hf);font-size:18.5px;line-height:1.25;color:var(--n);margin-bottom:4px}
+.lt-hlp{margin-top:8px;padding:20px 22px;background:#fff;border-radius:16px;box-shadow:0 10px 24px -20px rgba(3,54,72,.6)}
+.lt-hlp h4{font-size:17.5px;margin:0 0 12px}
+.lt-hlp ul{display:grid;gap:12px}
+.lt-hlp li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
 .lt-hlp svg{width:22px;height:22px;color:var(--t);flex:none}
 .lt-hlp b{color:var(--n)}
-.lt-direct{background:#DFF2F1;border-color:#C3E4E1}
-.lt-direct>p{font-size:15px;margin-bottom:12px!important}
-.lt-dir{display:grid;gap:10px}
+.lt-direct{background:#DFF2F1;border-color:#C3E4E1;padding:28px 30px}
+.lt-direct>p{font-size:15.5px;margin-bottom:18px!important}
+.lt-dir{display:grid;gap:16px}
 .lt-dir li{display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.3;color:var(--n);font-weight:600}
-.lt-dir a{display:inline-block;margin-top:4px;background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:16px;color:var(--t);overflow-wrap:anywhere;box-shadow:0 4px 10px -8px rgba(3,54,72,.6)}
+.lt-dir a{display:inline-block;margin-top:6px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;color:var(--t);overflow-wrap:anywhere;box-shadow:0 4px 10px -8px rgba(3,54,72,.6)}
 .lt-dir a:hover{color:var(--c2)}
 .lt-privacy{font-size:14px;color:var(--mut);margin:14px 0 0!important;display:flex;gap:10px;align-items:flex-start}
 .lt-privacy svg{width:19px;height:19px;color:var(--t);flex:none}
@@ -471,7 +477,7 @@ CSS = r"""
 .lt-form .forminator-ui .forminator-button-submit::after{content:"\2192";margin-left:12px;font-size:20px}
 .lt-form .forminator-module-edit-link{display:none!important}
 .lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
-@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-cph,.lt-cta__ph,.lt-hero__ph{display:none!important}.lt-mtxt{width:auto!important}}
+@media (max-width:767px){.lt-lowhide,.lt-wp__photo,.lt-del__ph,.lt-cta__ph,.lt-hero__ph{display:none!important}}
 
 /* RESPONSIVE (container queries: left side header) */
 @container lt (max-width:1200px){
@@ -487,8 +493,9 @@ CSS = r"""
 .lt-facts .lt-ic{width:34px;height:34px}
 .lt-facts .lt-ic svg{width:18px;height:18px}
 .lt-wp__cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lt-del{grid-template-columns:minmax(0,1fr)}
-.lt-del__r{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+.lt-del{grid-template-columns:minmax(0,1fr)!important}
+.lt-del__ph{flex:none;aspect-ratio:16/7;min-height:0;margin-bottom:6px}
+.lt-del__r{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lt-ct{grid-template-columns:minmax(0,1fr)}
 .lt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-steps{gap:30px 26px}
@@ -523,13 +530,16 @@ CSS = r"""
 .lt-head .lt-hand,.lt-head .lt-wire{display:none}
 .lt-hero__grid,.lt-cta__grid,.lt-wp,.lt-loc{grid-template-columns:minmax(0,1fr)}
 .lt-hero__text{padding-bottom:24px}
-.lt-hero__ph{margin:0 0 24px;aspect-ratio:16/9;min-height:0}
+.lt-hero__ph{aspect-ratio:16/9;min-height:0}
 .lt-cta__text{padding-bottom:24px}
-.lt-cta__ph{grid-column:auto;grid-row:auto;margin:0 0 28px;aspect-ratio:16/9;min-height:0}
+.lt-cta__ph{grid-column:auto;grid-row:auto;aspect-ratio:16/9;min-height:0}
 .lt-cben{grid-row:auto}
-.lt-wp__photo{margin:22px 0 0;aspect-ratio:16/9;min-height:0}
-:is(.lt-hero__ph,.lt-cta__ph,.lt-wp__photo) .lt-img{clip-path:none;border-radius:20px;overflow:hidden}
-:is(.lt-hero__ph,.lt-cta__ph,.lt-wp__photo) .lt-img::after,:is(.lt-hero__ph,.lt-cta__ph,.lt-wp__photo) :is(.lt-edge,.lt-dot){display:none}
+.lt-wp__photo{margin-bottom:-90px}
+.lt-del__l>.lt-hand{display:none}
+.lt-bens{right:16px;bottom:16px}
+:is(.lt-hero__ph,.lt-cta__ph) .lt-img{-webkit-mask-image:none;mask-image:none;border-radius:20px;overflow:hidden}
+.lt-hero__ph{margin:0 0 24px}
+.lt-cta__ph{margin:0 0 28px}
 .lt-faqs{grid-template-columns:minmax(0,1fr)}
 .lt-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -537,6 +547,7 @@ CSS = r"""
 .lt-band{flex-wrap:wrap}
 .lt-band__txt{flex:1 1 60%}
 .lt-del__r,.lt-side{grid-template-columns:minmax(0,1fr)}
+.lt-wp__cards{padding:0 16px}
 .lt-rels{grid-template-columns:minmax(0,1fr)}
 }
 @container lt (max-width:600px){
@@ -561,8 +572,7 @@ CSS = r"""
 .lt-form__top,.lt-form__body{padding-left:16px;padding-right:16px}
 .lt-card.lt-mode h3{font-size:26px}
 .lt-card.lt-mode{padding:22px 18px}
-.lt-cph{display:none}
-.lt-mtxt,.lt-del__r .lt-mtxt{width:auto}
+.lt-wp__cards{padding:0 12px}
 .lt-rel{padding:18px 16px}
 .lt-go{display:none}
 .lt-faq__a{padding-left:18px}
@@ -607,10 +617,9 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-hero"><div class="lt-wra
 <p class="lt-eyebrow"><i class="lt-lead"></i>Lunch Talk</p>
 <h1>10 Ways to Overcome a Fear of <span class="lt-acc">Networking</span> Lunch Talk in Belize</h1>
 <p class="lt-hero__desc">A practical lunch talk that helps your people in Belize start conversations, build rapport and follow up professionally.</p>
-<ul class="lt-bens">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in bens)}</ul>
 {BTNS}
 </div>
-<div class="lt-hero__ph">{photo("IMG-01", "fade", "50% 30%", hero=True)}</div>
+<div class="lt-hero__ph">{photo("IMG-01", "fade", "50% 30%", hero=True)}<ul class="lt-bens">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in bens)}</ul></div>
 <ul class="lt-facts">{"".join(f'<li><span class="lt-gl">{I(i)}</span><span>{t}</span></li>' for i, c, t in facts)}</ul></div>
 </div></section>''')
 
@@ -644,7 +653,7 @@ steps = [("bulb", "Know Why Networking Matters", "See how new connections open d
          ("mail", "Follow Up and Maintain Relationships", "Send a thoughtful note and keep in touch over time."),
          ("trophy", "Celebrate Success and Progress", "Notice each step forward and keep building.")]
 H.append(f'''<section id="lt-framework" class="lt-section lt-s2"><div class="lt-wrap">
-{head("Our framework", f"The 10-Step {acc('Networking Confidence Framework')}", "Ten practical steps, from preparing before an event to following up after it, built on the talk's objectives.", WIRE)}
+{head("Our framework", f"The 10-Step {acc('Networking Confidence Framework')}", "Ten practical steps, from preparing before an event to following up after it, built on the talk's objectives.")}
 <ol class="lt-steps">{"".join(f'<li class="lt-card lt-hover lt-step c-{ROT[i % 5]}"><span class="lt-num">{i + 1}</span><span class="lt-gl">{I(n)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(steps))}</ol>
 </div></section>''')
 
@@ -684,11 +693,12 @@ sits = [("podium", "c", f"Industry Events {A} Conferences", "Start and sustain m
         ("building", "g", "New Role or Organisation", "Meet new colleagues and quickly feel more at ease."),
         ("users", "c", "Professional Associations", "Expand your network and get involved in your industry."),
         ("mail", "bl", "Follow-Up Conversations", "Keep the momentum going and turn first chats into opportunities.")]
-H.append(f'''<section id="lt-workplace" class="lt-section lt-s1"><div class="lt-wrap"><div class="lt-wp"><div class="lt-wp__main">
+H.append(f'''<section id="lt-workplace" class="lt-section lt-s1"><div class="lt-wrap">
 {head("Workplace application", f"From Lunch Talk to {acc('Real Conversations')}", "The skills and techniques from this session apply in many workplace situations in Belize, helping your people turn everyday interactions into valuable, lasting connections.")}
+<div class="lt-wp"><div class="lt-wp__photo">{photo("IMG-02", "plain", "50% 35%")}</div>
 <div class="lt-wp__cards">{"".join(f'<div class="lt-card lt-tint lt-hover lt-sit c-{c}"><span class="lt-gl">{I(n)}</span><h3>{t}</h3><p>{d}</p></div>' for n, c, t, d in sits)}</div>
-{band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}</div>
-<div class="lt-wp__photo">{photo("IMG-02", "wave", "50% 35%")}</div></div>
+</div>
+{band("bulb", "a", "Want Real Workplace Examples?", "We build the practice around situations your team actually meets.", "See How We Tailor It", "#lt-customise")}
 </div></section>''')
 
 # 7 DELIVERY
@@ -698,13 +708,14 @@ def mode(icon, c, title, sub, text, ticks, cls=""):
     return (f'<div class="lt-mtxt"><div class="lt-ctop">{ic(icon, "lt-ic--lg")}<h3>{title}</h3></div><p class="lt-sub">{sub}</p><p>{text}</p>'
             f'<i class="lt-bar"></i>{tk}</div>')
 H.append(f'''<section id="lt-delivery" class="lt-section lt-s2"><div class="lt-wrap">
-{head("Delivery options", f"Choose How {acc('Your Team Joins')}", "We offer flexible delivery options, so you can choose the format that works best for your team, your location and your goals.", hand("Practical Confidence.", "Real Conversations."))}
-<div class="lt-del">
-<div class="lt-card lt-tint lt-hover lt-mode lt-onsite c-c">{mode("users", "c", "Onsite", "Delivered at your workplace or arranged venue.", "We come to you and deliver the lunch talk in person, at your office, workplace or a suitable venue of your choice.", ["Engaging face-to-face sessions", "Ideal for team building", "Minimal setup required"])}
-<div class="lt-cph">{photo("IMG-03", "wave", "50% 40%")}</div></div>
+<div class="lt-del"><div class="lt-del__l">
+{head("Delivery options", f"Choose How {acc('Your Team Joins')}", "We offer flexible delivery options, so you can choose the format that works best for your team, your location and your goals.")}
+{hand("Practical Confidence.", "Real Conversations.")}
+<div class="lt-del__ph">{photo("IMG-03", "plain", "50% 40%")}</div></div>
 <div class="lt-del__r">
-<div class="lt-card lt-tint lt-hover lt-mode c-bl">{mode("laptop", "bl", "Virtual", "Delivered live online for distributed teams.", "Join from anywhere in Belize or around the world with an interactive online session.", None)}<div class="lt-cph">{photo("IMG-04", "wave", "50% 40%")}</div></div>
-<div class="lt-card lt-tint lt-hover lt-mode c-a">{mode("screen", "a", "Hybrid", "Combines onsite and remote participation.", "Bring people together in the same room while others join live online.", None)}<div class="lt-cph">{photo("IMG-05", "wave", "50% 40%")}</div></div>
+<div class="lt-card lt-tint lt-hover lt-mode c-c">{mode("users", "c", "Onsite", "Delivered at your workplace or arranged venue.", "We come to you and deliver the lunch talk in person, at your office, workplace or a suitable venue of your choice.", ["Engaging face-to-face sessions", "Ideal for team building", "Minimal setup required"])}</div>
+<div class="lt-card lt-tint lt-hover lt-mode c-bl">{mode("laptop", "bl", "Virtual", "Delivered live online for distributed teams.", "Join from anywhere in Belize or around the world with an interactive online session.", ["Live, interactive session", "Easy for distributed teams"])}</div>
+<div class="lt-card lt-tint lt-hover lt-mode c-a">{mode("screen", "a", "Hybrid", "Combines onsite and remote participation.", "Bring people together in the same room while others join live online.", ["In-room and online participants", "One connected experience"])}</div>
 </div></div>
 </div></section>''')
 
@@ -752,7 +763,7 @@ H.append(f'''<section id="lt-cta" class="lt-section lt-cta"><div class="lt-wrap"
 <div class="lt-cta__grid"><div class="lt-cta__text">
 {head("Take the next step", f"Help Your People Network {acc('With More Confidence')}", "Give your organisation in Belize practical strategies for starting conversations, building rapport and creating stronger professional relationships.")}
 <div class="lt-btns"><a class="lt-btn lt-btn--solid" href="#lt-contact">Request This Lunch Talk {I("arrow")}</a>{ext(HUB, "Browse Lunch Talk Topics " + I("arrow"), "lt-btn lt-btn--link")}</div></div>
-<div class="lt-cta__ph">{photo("IMG-06", "fade", "60% 30%")}</div>
+<div class="lt-cta__ph">{photo("IMG-04", "fade", "60% 30%")}</div>
 <ul class="lt-cben">{"".join(f'<li class="c-{c}">{ic(n)}<span>{t}</span></li>' for n, c, t in cben)}</ul></div>
 </div></section>''')
 
