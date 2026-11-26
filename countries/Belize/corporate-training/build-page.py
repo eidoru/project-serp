@@ -57,7 +57,6 @@ LOCATIONS = {"heading": "Training across Belize",
 EVIDENCE = {"heading": "Experience your organisation can build on",      # section map, Q9
             "intro": "What stands behind the course when you bring it to your people in Belize."}
 PREREQ_BIG = ["None", "All levels", "1–25"]   # fixed-content prereq points, said short
-PREREQ_BRING = ["Your experience", "An open mind", "A willingness to learn"]   # from the fixed prereq intro
 PREREQ_NOTE = ("How the course adapts to your team", "Facilitators adapt the discussions, examples and activities to your participants' experience, so everyone leaves with relevant ideas, practical tools and next steps for work.")
 LEARN_BAND = ("Learning shaped around your team", "Tell us about your people and we'll adapt the examples and activities to them.")
 CUSTOM_BAND = ("Let's design the right solution for you", "Tell us about your people, priorities and workplace, and we'll shape the course around them.", "Ask about customisation")
@@ -313,24 +312,15 @@ CSS = r"""
 /* ---- 12 prereq, strips */
 .ctc-page .ctc-pre .ctc-ic{background:#fff;color:var(--cc)}
 .ctc-page .ctc-pq{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.ctc-page .ctc-pqc{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:18px;background:var(--ct);overflow:hidden;min-width:0;box-shadow:0 10px 26px -14px color-mix(in srgb,var(--cc) 70%,transparent)}
+.ctc-page .ctc-pqc{position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 24px 24px;border-radius:18px;background:var(--ct);overflow:hidden;min-width:0;box-shadow:0 10px 26px -14px color-mix(in srgb,var(--cc) 70%,transparent)}
+.ctc-page .ctc-pqc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cc)}
 .ctc-page .ctc-pqc::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:var(--cc);opacity:.13;pointer-events:none}
 .ctc-page .ctc-pqc>*{position:relative;z-index:1}
-.ctc-page .ctc-pqc .ctc-fc__ic{margin:0 0 10px}
-.ctc-page .ctc-pqc .ctc-pqc__v{font-size:clamp(30px,3.2cqw,38px)!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--n)!important}
-.ctc-page .ctc-pqc p{font-size:15px;line-height:1.45;color:var(--ink);margin:0 0 6px}
-.ctc-page .ctc-pqc__x{margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--cc) 25%,transparent)}
-.ctc-page .ctc-tags{display:flex;flex-wrap:wrap;gap:6px}
-.ctc-page .ctc-tags li{padding:5px 12px;border-radius:999px;background:#fff;font:600 13.5px/1.25 var(--bf);color:var(--ck)}
-.ctc-page .ctc-meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.ctc-page .ctc-meter i{height:10px;border-radius:6px;background:var(--cc)}
-.ctc-page .ctc-meter i:nth-child(1){opacity:.45}.ctc-page .ctc-meter i:nth-child(2){opacity:.65}.ctc-page .ctc-meter i:nth-child(3){opacity:.82}
-.ctc-page .ctc-meter span{grid-column:span 2;font:600 12.5px/1.3 var(--bf);color:var(--ck);margin-top:6px}
-.ctc-page .ctc-meter span+span{text-align:right}
-.ctc-page .ctc-ppl{display:flex;align-items:flex-end;gap:2px;color:var(--cc)}
-.ctc-page .ctc-ppl svg{flex:none;width:24px;height:24px}
-.ctc-page .ctc-ppl svg:nth-child(odd){width:20px;height:20px;opacity:.7}
-.ctc-page .ctc-ppl span{margin-left:auto;font:600 12.5px/1.3 var(--bf);color:var(--ck)}
+.ctc-page .ctc-pqc__t{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ctc-page .ctc-pqc__t .ctc-fc__ic{margin:0}
+.ctc-page .ctc-pqc__t h3{font-size:14px!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--ck)!important}
+.ctc-page .ctc-pqc b{display:block;font:800 clamp(30px,3.2cqw,38px)/1.05 var(--hf);letter-spacing:-.02em;color:var(--n)}
+.ctc-page .ctc-pqc p{font-size:15px;line-height:1.45;color:var(--ink);margin:0}
 .ctc-page .ctc-strip{display:flex;align-items:center;gap:18px;margin-top:16px;padding:18px 22px;border-radius:14px;border-left:5px solid var(--cc);background:#fff;box-shadow:0 10px 26px -12px rgba(9,28,42,.2)}
 .ctc-page .ctc-cream .ctc-strip{background:var(--ct);box-shadow:none}
 .ctc-page .ctc-strip p{font-size:15px;line-height:1.45;color:var(--ink);margin:3px 0 0}
@@ -727,11 +717,8 @@ sec("audience", "ctc-cream", f'''{head("Who should attend", au["heading"], R(au[
 
 # ---------------------------------------------------------------- 12 prereq
 pr = F["prereq"]
-prx = ['<ul class="ctc-tags">' + "".join(f"<li>{t}</li>" for t in PREREQ_BRING) + "</ul>",
-       '<div class="ctc-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><span>Early career</span><span>Senior leaders</span></div>',
-       '<div class="ctc-ppl" aria-hidden="true">' + I("person") * 6 + "<span>1 to 25 per group</span></div>"]
 sec("prereq", "ctc-sea", f'''{head("Prerequisites and experience level", pr["heading"], pr["intro"])}
-<div class="ctc-pq">{"".join(f'<div class="ctc-pqc ctc-hover c-{k}"><span class="ctc-fc__ic">{I(n)}</span><h3 class="ctc-pqc__v">{big}</h3><p>{x["line"]}</p><div class="ctc-pqc__x">{xtra}</div></div>' for x, n, k, big, xtra in zip(pr["points"], ["tick", "cap", "users"], ["c", "g", "gr"], PREREQ_BIG, prx))}</div>
+<div class="ctc-pq">{"".join(f'<div class="ctc-pqc ctc-hover c-{k}"><div class="ctc-pqc__t"><span class="ctc-fc__ic">{I(n)}</span><h3>{x["title"]}</h3></div><b>{big}</b><p>{x["line"]}</p></div>' for x, n, k, big in zip(pr["points"], ["tick", "cap", "users"], ["c", "g", "gr"], PREREQ_BIG))}</div>
 <div class="ctc-strip c-t">{ic("gear")}<div><h3>{PREREQ_NOTE[0]}</h3><p>{PREREQ_NOTE[1]}</p></div></div>''')
 
 # ---------------------------------------------------------------- 13 assess

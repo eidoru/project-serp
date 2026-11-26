@@ -58,7 +58,7 @@ Built 2026-11-26: below the white hero the sections alternate **pale sea / cream
 | 9 | Scenarios | cream; photo left, 2×2 tinted cards |
 | 10 | Why choose | pale sea; 2×3 white icon cards left, photo right |
 | 11 | Audience | cream; tinted cards, photo right, card band |
-| 12 | Prerequisites | pale sea; 3 tinted cards (coral, amber, green): icon tile, big value as the heading, tags / level meter / people row; strip with a colour edge |
+| 12 | Prerequisites | pale sea; 3 tinted cards (coral, amber, green) with a colour bar: icon tile + small label, big value, one line; strip with a colour edge |
 | 13 | Assessment | cream; 4 numbered cards beside the photo |
 | 14 | Local | pale sea; photo + white panel of 4 icon cards |
 | 15 | Customisation | cream; white panel of 6 icon items with dividers; banner |

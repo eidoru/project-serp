@@ -1,6 +1,6 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
-## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha 1a513ecfd90ef3cd)
+## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha d72814302a0897d9)
 
 **The list (user):** hero: drop the handwritten tagline, facts strip closer · redo *Course at a glance* · redo the *Where
 skills show up* cards (too simple) · redo the prerequisites cards (monotone, corporate) · resources: one dark card among
@@ -37,6 +37,11 @@ gradient column heads in §4, solid city pills in §9, audience boxes with colou
 a rainbow edge on the §15 panel, agenda days and the district list with colour tops, price headers washed with their
 colour, tinted bands, FAQ rows with a colour edge. Saved whole (`kti.saveHtml`, cc2e1e26 → **1a513ecfd90ef3cd** = the
 builder); `kti.report` clean at 5 widths (tinyText 1 = the footer logo line).
+
+**Follow-up 2 (user: "I don't want the pills under Open to diverse learners… remove the bar… remove the person icons"):**
+the "subheaders" were the extras under each card, not the labels. Tags, level meter and people row removed; the labels
+(Prerequisites · Experience level · Team participation) are back beside the icon tiles; the cards now carry the page's
+colour bar. Saved whole → **d72814302a0897d9** (= the builder); `kti.report` clean at 5 widths.
 
 **Learned (written down):** one style per card set, colour only as the accent → `shared/rules/design-rules.md` U25 ·
 step arrows on a rail between the stops, never over a card → U26 · a review logo shown at most half its file width →

@@ -11,3 +11,4 @@
 | 7 | 2026-11-26 | 3 | Tweaks 1: hero, glance, apply, prereq, resources, reviews (Mitsubishi → SUSS), top 6, process, enquire panel + livelier base look; builder output saved whole over the unchanged build (`kti.saveHtml`, 5a565c4a → 9700449c) | live |
 | 8 | 2026-11-26 | 3 | Tweaks 1: `kti.edit` course tag 11.5 → 12 px (e8a7d1e6), review label dropped (testimonial format) → sha `cc2e1e264502f182` (= the builder); `kti.report` clean at 5 widths | live |
 | 9 | 2026-11-26 | 3 | Tweaks 1 follow-up: course chips and prereq labels out, the new card style page-wide; saved whole (`kti.saveHtml`) → sha `1a513ecfd90ef3cd` (= the builder); `kti.report` clean at 5 widths | live |
+| 10 | 2026-11-26 | 3 | Tweaks 1 follow-up 2: prereq cards without tags / meter / people row, labels back; saved whole → sha `d72814302a0897d9` (= the builder); `kti.report` clean at 5 widths | live |
