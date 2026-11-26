@@ -652,13 +652,6 @@ body:has(.ctc-page) .avada-page-titlebar-wrapper,body:has(.ctc-page) .fusion-pag
 .ctc-page .ctc-g5>*{grid-column:span 2;flex-direction:column!important;align-items:flex-start!important}
 .ctc-page .ctc-g5>:nth-child(n+4),.ctc-page .ctc-g5>:last-child:nth-child(odd){grid-column:span 3}
 }
-/* ---- photo-backdrop bands BG-04…08: on wide screens the content spans the whole band (Tweaks 5, 2026-11-26; §3 out since its backdrop went, Tweaks 5 follow-up) */
-@container ctc (min-width:1300px){
-.ctc-page :is(.ctc-s-framework,.ctc-s-learn,.ctc-s-pricing,.ctc-s-faq) .ctc-wrap{max-width:none;padding:0 clamp(44px,4cqi,72px)}
-.ctc-page .ctc-fw,.ctc-page .ctc-steps,.ctc-page .ctc-prices{column-gap:clamp(14px,1.5cqi,24px)}
-.ctc-page .ctc-faqs{column-gap:clamp(16px,2cqi,32px)}
-.ctc-page .ctc-fw .ctc-card,.ctc-page .ctc-steps>.ctc-card{padding:28px clamp(16px,1.6cqi,26px)}
-}
 /* ---- phones */
 .ctc-page .ctc-lowhide{display:block}
 @media (max-width:767px){.ctc-page .ctc-bd,.ctc-page .ctc-lowhide,.ctc-page .ctc-hero__photo{display:none!important}}
