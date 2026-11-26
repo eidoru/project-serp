@@ -1,5 +1,7 @@
 # Section map: 10 Ways to Overcome a Fear of Networking Lunch Talk in Belize
 
+Approved: 2026-11-26 (user: "Approve, use defaults"; all 7 open questions use their default)
+
 Stage 1, 2026-11-26. Staging page **82619**, saved content backed up as `live-page.html` (12,682 bytes, sha
 `9b82536bd8cf9bb0`). Look: `DESIGN.md`. Mock-ups: `templates/`, one slice per section in `templates/sections/`
 (`template-1-s01` … `template-5-s01`). Spelling: UK (the mock-ups and the site: customisable, organisation, practise).

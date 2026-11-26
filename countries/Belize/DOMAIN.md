@@ -126,7 +126,7 @@ note any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | section map written 2026-11-26 (not approved) · Stage 0 done 2026-11-26 |
+| Status | section map approved 2026-11-26 |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize |
 | Staging page URL | https://belize.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-belize/ |
 | Staging post ID | **82619** (a *page*; publish, template default (not 100% Width yet), no featured image, modified 2024-03-12, 8 revisions, raw 12 682 bytes, 2026-11-26) |
@@ -140,5 +140,8 @@ other answer here with its date.
 - 2026-11-26 (user: "Approve defaults"): all 11 defaults. The product folder (lost from disk after commit 1933db3) was
   re-created this day from the five mock-ups in `~/Downloads/Belize/lunch-talk`. The mock-ups show this same talk
   (Fear of Networking), so their section headings fit the topic.
+- 2026-11-26 (user: "Approve, use defaults"): section map approved; its 7 open questions use their defaults (mock-up
+  headings, new intro, no fees, the staging page's 10 objectives, §8 button → form until the Customized page is
+  published, the 9 map places, Outfit + Inter + Caveat).
 
 ---
