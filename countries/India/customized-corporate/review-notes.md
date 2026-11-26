@@ -159,3 +159,18 @@ testimonials" (read as this page's `ct-testimonials`).
 Saves: a005aab89394b8ba after 22d804802c32032b and 19cfba9ad57c98ff (list layout and label size tried in the page first). `kti.report`
 at 320 / 375 / 768 / 1440 / 1920 clean; 375 map and 1440 sections looked at. Builder output now goes to the bridge folder (no `page-copy.html`).
 
+## Tweaks 4 (2026-11-26; live sha a005aab89394b8ba → 7b6269bcdd874102)
+User list: **What does your team need to strengthen?:** "Redo the course cards. They look too bland and makes the section look soulless." ·
+**General:** "Incorporate more background/backdrop images (subtle) to some of the sections … spaced out between sections so it does not look odd."
+1. **Topic cards:** colour band (light → deep in the topic's colour) with a big serif number, the icon on a white badge over the band's edge,
+   the name in Newsreader, one line on what the area covers (new copy, plain description, no claims), "Explore courses →". Sales blue instead
+   of navy (it sat above the navy See all). See all: a navy card with a gold badge, "See all courses". The mock-up's photo tiles stay out
+   (checklist 8: icons, not photos). Section about 100px taller at 1440 (cards 286 / 262px).
+2. **Backdrops:** two more, both line art already in the Media Library (no new images to make): **BG-08** the course page's floral corner
+   (82444) at the top right of topics · **BG-09** the hero mandala (82418) right of the reviews heading. Placed where no neighbour's backdrop
+   is near: fit and the top of reviews sit right under a foot skyline (approach, locations), so fit got none and BG-09 sits 14px down on the
+   right. Rhythm now: why R-top · enquiry panel · approach foot · journey R-top · topics R-top · locations foot · reviews R · FAQ foot.
+   Tried and dropped: fit top left (behind the photo, touched approach's skyline), reviews bottom right (behind the cards).
+Builder updated first; the old → new builder diff became 20 exact `kti.edit` pairs (each found once), and the saved sha matched the expected
+page. The builder's full output differs from the page only in the shared starter CSS changed since (not pasted, on purpose).
+

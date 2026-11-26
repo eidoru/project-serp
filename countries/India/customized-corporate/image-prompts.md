@@ -90,6 +90,9 @@ in order, one per block, each as a **.webp** file with the exact file name and p
 
 # Backdrops (BG-01 to BG-07)
 
+> **Tweaks 4 (2026-11-26):** BG-08 (topics) and BG-09 (reviews) reuse line art already in the Media Library (82444, the course page's floral
+> corner; 82418, BG-01 below), so they have no prompt here. A dedicated image later would get its own block and file name.
+
 > **After tweaks 2 (2026-11-25, U24):** no slot has a height of its own any more. The skylines (BG-04, 06, 07) lie behind the content at the section's foot, so cards cover
 > most of them and only about the lowest 48px, the gutters and the fade show. The images were kept; nothing needs generating again.
 

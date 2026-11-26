@@ -43,7 +43,11 @@ BACKDROPS = {"BG-01": ("2026/11/customized-corporate-training-india-bg-01-hero.w
              "BG-04": ("2026/11/customized-corporate-training-india-bg-04-approach.webp", 82415, 2400, 800),
              "BG-05": ("2026/11/customized-corporate-training-india-bg-05-journey.webp", 82414, 1600, 1000),
              "BG-06": ("2026/11/customized-corporate-training-india-bg-06-locations.webp", 82413, 2400, 800),
-             "BG-07": ("2026/11/customized-corporate-training-india-bg-07-faq.webp", 82412, 2400, 800)}
+             "BG-07": ("2026/11/customized-corporate-training-india-bg-07-faq.webp", 82412, 2400, 800),
+             # Tweaks 4 (user, 2026-11-26: "more backdrop images (subtle) … spaced out"): line art already in the library, white on black,
+             # turned into blue-grey lines in CSS. BG-08 = the course page's floral corner, BG-09 = this page's hero mandala.
+             "BG-08": ("2026/11/course-india-bg-01-cta.webp", 82444, 1600, 1000),
+             "BG-09": ("2026/11/customized-corporate-training-india-bg-01-hero.webp", 82418, 1000, 1000)}
 
 # ---------------------------------------------------------------- icons (24x24)
 LINE = {
@@ -122,6 +126,15 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-bd--enq.is-empty{width:auto;height:110px;aspect-ratio:auto;background:linear-gradient(0deg,rgba(143,176,207,.16),transparent)}
 .ct-page .ct-bd--strip.is-empty{aspect-ratio:auto;height:72px;background:linear-gradient(0deg,rgba(0,38,65,.07),transparent)}
 .ct-page .ct-wrap:has(.ct-bd--mon){z-index:auto;--mw:clamp(190px,25cqi,310px)}
+/* BG-08 topics (floral corner, top right) · BG-09 reviews (mandala, right of the heading): placed away from the skylines at the foot of the
+   sections above them (Tweaks 4). White-on-black art: inverted, then a blue-grey screened over it, so the lines match the other backdrops */
+.ct-page #ct-topics,.ct-page #ct-testimonials{position:relative;overflow:clip}
+.ct-page .ct-bd--corner,.ct-page .ct-bd--ring{isolation:isolate}
+.ct-page .ct-bd--corner::after,.ct-page .ct-bd--ring::after{content:"";position:absolute;inset:0;background:#2F5675;mix-blend-mode:screen}
+.ct-page .ct-bd--corner img,.ct-page .ct-bd--ring img{filter:invert(1)}
+.ct-page .ct-bd--corner{right:0;top:0;width:clamp(280px,36cqi,440px);aspect-ratio:16/10;opacity:.55;-webkit-mask-image:linear-gradient(200deg,#000 35%,transparent 78%);mask-image:linear-gradient(200deg,#000 35%,transparent 78%)}
+.ct-page .ct-bd--corner img{transform:rotate(180deg);object-position:0 100%}
+.ct-page .ct-bd--ring{right:-150px;top:14px;width:clamp(300px,34cqi,420px);aspect-ratio:1;opacity:.3;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
 .ct-page .ct-headrow{position:relative;margin-bottom:30px}
 .ct-page .ct-headrow .ct-head{position:relative;z-index:1;margin-bottom:0;padding-bottom:4px}
 /* buttons */
@@ -272,20 +285,29 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-step h3{font-size:21.5px;margin-bottom:6px}
 .ct-page .ct-step p{font-size:16.5px;max-width:250px;margin:0 auto}
 
-/* 8 TOPICS */
-.ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.ct-page .ct-topic{position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--n)!important}
-.ct-page .ct-topic__art{height:100px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 12%,#fff)}
-.ct-page .ct-topic__ic{width:78px;height:78px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;--hole:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.ct-page .ct-topic__ic svg{width:42px;height:42px}
-.ct-page .ct-topic:hover .ct-topic__ic{transform:scale(1.06)}
-.ct-page .ct-topic__body{display:flex;align-items:center;gap:12px;flex:1;min-height:72px;padding:12px 18px}
-.ct-page .ct-topic h3{flex:1;min-width:0;font-family:var(--bf)!important;font-size:17px;font-weight:600;letter-spacing:0;line-height:1.25}
-.ct-page .ct-topic__go{flex:0 0 18px;width:18px;height:18px;color:var(--c);transition:transform .25s}
-.ct-page .ct-topic:hover .ct-topic__go{transform:translateX(3px)}
-.ct-page .ct-topic--all{background:#FBE6EE}
-.ct-page .ct-topic--all .ct-topic__art{background:var(--n)}
-.ct-page .ct-topic--all .ct-topic__ic{background:rgba(255,255,255,.12);color:#F2A72B}
+/* 8 TOPICS (Tweaks 4, user: "too bland … soulless"): a colour band with a big serif number, the icon on a white badge over its edge,
+   then the name, one line and "Explore courses"; See all is the navy card */
+.ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ct-page .ct-topic{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-color:color-mix(in srgb,var(--c) 22%,var(--line));color:var(--n)!important}
+.ct-page .ct-topic:hover{transform:translateY(-5px);box-shadow:0 20px 38px -20px color-mix(in srgb,var(--c) 70%,transparent)}
+.ct-page .ct-topic__art{position:relative;display:block;height:92px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 84%,#000))}
+.ct-page .ct-topic__art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% -10%,rgba(255,255,255,.3),transparent 60%)}
+.ct-page .ct-topic__no{position:absolute;right:16px;top:10px;z-index:1;font-family:var(--hf);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.34)}
+.ct-page .ct-topic__ic{position:absolute;left:18px;bottom:-30px;z-index:2;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;--hole:#fff;box-shadow:0 0 0 4px #fff,0 10px 20px -10px rgba(0,38,65,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ct-page .ct-topic__ic svg{width:34px;height:34px}
+.ct-page .ct-topic:hover .ct-topic__ic{transform:scale(1.08) rotate(-4deg)}
+.ct-page .ct-topic__body{display:flex;flex-direction:column;gap:6px;flex:1;padding:42px 18px 16px}
+.ct-page .ct-topic h3{font-family:var(--hf)!important;font-size:20.5px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;color:var(--n)}
+.ct-page .ct-topic__txt{font-size:15.2px;line-height:1.45;color:var(--mut)}
+.ct-page .ct-topic__go{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;font-size:14.5px;font-weight:600;color:var(--c)}
+.ct-page .ct-topic__go svg{width:16px;height:16px;transition:transform .25s}
+.ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(4px)}
+.ct-page .ct-topic--all{background:var(--n);border-color:var(--n)}
+.ct-page .ct-topic--all .ct-topic__art{background:linear-gradient(135deg,#0E4A70,#0A3352 60%,#062238);box-shadow:inset 0 -1px rgba(255,255,255,.12)}
+.ct-page .ct-topic--all .ct-topic__ic{background:#F2A72B;color:var(--n);--hole:#F2A72B;box-shadow:0 0 0 4px var(--n)}
+.ct-page .ct-topic--all h3{color:#fff}
+.ct-page .ct-topic--all .ct-topic__txt{color:rgba(255,255,255,.78)}
+.ct-page .ct-topic--all .ct-topic__go{color:#F2A72B}
 
 /* 9 LOCATIONS */
 .ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr);gap:26px;align-items:center}
@@ -377,6 +399,8 @@ body:has(.ct-page) #main{padding:0!important}
 @container ct (max-width:960px){
  .ct-page .ct-hero{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-bd--mon{opacity:.22}
+ .ct-page .ct-bd--corner{opacity:.4}
+ .ct-page .ct-bd--ring{opacity:.22}
  .ct-page .ct-faq summary{min-height:74px}
  .ct-page .ct-hero__panel{padding:48px 32px 44px}
  .ct-page .ct-hero__photo{min-height:0;aspect-ratio:16/9}
@@ -424,10 +448,15 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-step::after,.ct-page .ct-step::before{display:none!important}
  .ct-page .ct-topicgrid{gap:12px}
  .ct-page .ct-topic{flex-direction:row}
- .ct-page .ct-topic__art{flex:0 0 84px;height:auto;min-height:76px}
- .ct-page .ct-topic__ic{width:54px;height:54px}
- .ct-page .ct-topic__ic svg{width:29px;height:29px}
- .ct-page .ct-topic__body{padding:10px 16px}
+ .ct-page .ct-topic__art{flex:0 0 84px;height:auto;min-height:92px;display:flex;align-items:center;justify-content:center}
+ .ct-page .ct-topic__no{display:none}
+ .ct-page .ct-topic__ic{position:relative;left:auto;bottom:auto;width:52px;height:52px;box-shadow:none}
+ .ct-page .ct-topic--all .ct-topic__ic{box-shadow:none}
+ .ct-page .ct-topic__ic svg{width:28px;height:28px}
+ .ct-page .ct-topic__body{padding:12px 16px;gap:2px}
+ .ct-page .ct-topic h3{font-size:18.5px}
+ .ct-page .ct-topic__txt{font-size:14.5px}
+ .ct-page .ct-topic__go{padding-top:4px;font-size:13.5px}
  .ct-page .ct-enq__panel{padding:36px 22px;border-radius:12px}
  .ct-page .ct-formcard{padding:22px 18px;border-radius:12px}
  .ct-page .ct-head--mid .ct-eyebrow{gap:12px}
@@ -550,20 +579,24 @@ sec("journey", wrap(
 # ---------------------------------------------------------------- 8 TOPICS (pages and hub tabs with content, section-map.md §8)
 HUB = lambda tab: COURSES + S.tab(tab)
 LEAD = SITE + "/leadership-training-courses-in-india/"
-topics = [("team", "m", "Leadership", LEAD),
-          ("talk", "t", "Corporate Communication", HUB("Communication")),
-          ("meet", "g", "Interpersonal Communication", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-india/"),
-          ("bars", "n", "Sales", HUB("Sales")),
-          ("head", "t", "Customer Service", HUB("Customer Service")),
-          ("leaf", "g", "Soft Skills", HUB("Career")),            # no Soft Skills tab on the hub: closest match, open question
-          ("rise", "m", "Personal Development", HUB("Personal Development"))]
-def tile(i, c, t, u, cls=""):
+# Tweaks 4 (2026-11-26): a number, one line on what the area covers, "Explore courses"; Sales blue (was navy, next to the navy See all)
+topics = [("team", "m", "Leadership", LEAD, "Lead, coach and make decisions with confidence."),
+          ("talk", "t", "Corporate Communication", HUB("Communication"), "Clear messages, meetings and presentations."),
+          ("meet", "g", "Interpersonal Communication", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-india/", "Listening, feedback and stronger working relationships."),
+          ("bars", "b", "Sales", HUB("Sales"), "Prospecting, negotiation and closing skills."),
+          ("head", "t", "Customer Service", HUB("Customer Service"), "Service standards, complaints and customer care."),
+          ("leaf", "g", "Soft Skills", HUB("Career"), "Problem solving, time management and teamwork."),   # no Soft Skills tab on the hub: closest match
+          ("rise", "m", "Personal Development", HUB("Personal Development"), "Confidence, resilience and personal growth.")]
+def tile(i, c, t, u, txt, n=None, cls=""):
     st = ' style="--c:var(--g2)"' if c == "g" else ""
-    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}"{st} href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art"><span class="ct-topic__ic">{I(i)}</span></span>'
-            f'<span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__go">{I("arrow")}</span></span></a>')
-sec("topics", wrap(
+    no = f'<span class="ct-topic__no">{n:02d}</span>' if n else ""
+    go = "See all courses" if cls else "Explore courses"
+    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}"{st} href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art">{no}<span class="ct-topic__ic">{I(i)}</span></span>'
+            f'<span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__txt">{txt}</span><span class="ct-topic__go">{go} {I("arrow")}</span></span></a>')
+sec("topics", bd("BG-08", "corner") + wrap(
     head("Training topics", "What does your team need to strengthen?", "Any of these areas can be customized for your organization, or combined into a longer pathway.")
-    + '<div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("grid", "n", "See all", COURSES, " ct-topic--all") + "</div>"), "ct-blue")
+    + '<div class="ct-topicgrid">' + "".join(tile(*t, n=k + 1) for k, t in enumerate(topics))
+    + tile("grid", "n", "See all", COURSES, f"Every corporate training course we run in {COUNTRY}.", cls=" ct-topic--all") + "</div>"), "ct-blue")
 
 # ---------------------------------------------------------------- 9 LOCATIONS (the country's one map: ../../map/map-config.json → page,
 # the Lunch Talk's 16 cities in 5 regions, state borders: user, Tweaks 3, 2026-11-26)
@@ -589,7 +622,7 @@ tests = [("The trainer is open to engaging participants on a work level to discu
           "Critical Thinking Course", "FrieslandCampina Development Centre AMEA Pte Ltd", "2023/05/Friesland.png", 200, 132),
          ("Sharing of the experience as a mentor and mentee and being able to discuss how I could design the mentoring programme.",
           "Mentoring Course", "Eu Yan Sang", "2023/05/Eu-Yan-Sang2-200x32-1.png", 200, 32)]
-sec("testimonials", wrap(
+sec("testimonials", bd("BG-09", "ring") + wrap(
     head("Client reviews", "What clients say", "Post-course feedback from organizations we have trained, published word for word on our reviews page.")
     + '<div class="ct-tests">' + "".join(
         f'<figure class="ct-test ct-card ct-hover"><div class="ct-test__q">{I("quote")}<blockquote>{q}</blockquote></div>'
