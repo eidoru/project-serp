@@ -109,9 +109,6 @@ def photo(slot, cut, pos="center", hero=False):
             f'<source media="(max-width:767px)" srcset="{kb.GIF}"><img src="{UP}{src}" {tag} width="{w}" height="{h}" {load} '
             f'decoding="async" style="object-position:{pos}"></picture></figure>{edge(cut) if CUT[cut][1] else ""}</div>')
 
-# the signature motif: a thin teal connector line with ringed dots (beside a heading, DESIGN.md)
-WIRE = ('<svg class="lt-wire" viewBox="0 0 260 44" aria-hidden="true"><path d="M2 34C46 34 58 10 104 12S168 40 212 26S246 8 258 6"/>'
-        '<circle cx="104" cy="12" r="6"/><circle cx="212" cy="26" r="6"/><circle class="i" cx="104" cy="12" r="2.2"/><circle class="i" cx="212" cy="26" r="2.2"/></svg>')
 
 def hand(*lines):
     return f'<p class="lt-hand" aria-hidden="true">' + "<br>".join(lines) + "</p>"
@@ -174,10 +171,6 @@ CSS = r"""
 .lt-hand{font-family:'Caveat','Segoe Script',cursive!important;font-weight:700;font-size:31px!important;line-height:1.02!important;color:var(--d);transform:rotate(-6deg);margin:0 10px 6px 0!important;white-space:nowrap;position:relative}
 .lt-head>.lt-hand{align-self:start;margin-top:-10px!important}
 .lt-hand::after{content:"";display:block;width:64px;height:0;margin:8px 0 0 auto;border-top:2.5px solid var(--b);border-radius:2px;transform:rotate(-4deg)}
-.lt-wire{width:240px;height:44px;overflow:visible;margin:0 0 10px}
-.lt-wire path{fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round}
-.lt-wire circle{fill:#fff;stroke:var(--b);stroke-width:2.2}
-.lt-wire circle.i{fill:var(--b);stroke:none}
 /* icons */
 .lt-ic{width:52px;height:52px;border-radius:50%;background:var(--cc,var(--t));color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .lt-ic svg{width:26px;height:26px}
@@ -235,11 +228,6 @@ CSS = r"""
 .lt-hero h1{font-size:clamp(34px,4.5cqi,58px)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.04!important;margin:0 0 16px!important;color:#fff!important;text-wrap:balance}
 .lt-hero h1 .lt-acc{color:var(--a)}
 .lt-hero__desc{font-size:18px;line-height:1.5;max-width:600px;margin:0 0 28px!important;color:#D6ECEF}
-/* the 3 benefits: white chips on the photo, lower right (Tweaks 1 follow-up: not above the buttons) */
-.lt-bens{position:absolute;right:calc(var(--gut) + 4px);bottom:calc(var(--fh) + 30px);z-index:2;display:grid;justify-items:end;gap:10px;margin:0!important}
-.lt-bens li{display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:40px;background:rgba(255,255,255,.95);box-shadow:0 12px 26px -12px rgba(0,0,0,.55);font-weight:700;font-size:15px;line-height:1.2;color:var(--n);white-space:nowrap}
-.lt-bens .lt-ic{width:36px;height:36px}
-.lt-bens .lt-ic svg{width:19px;height:19px}
 /* the photo runs from the top of the band to the middle of the fact strip, full-bleed to the right edge (Tweaks 1) */
 .lt-hero__ph{position:relative;margin:calc(-1*var(--pad)) calc(-1*var(--gut)) calc(-1*var(--fh)) -36px;min-height:440px}
 .lt-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;min-height:76px;background:#E4F4F2;border-radius:18px;padding:12px 6px;margin:0!important;position:relative;z-index:3;box-shadow:0 20px 36px -22px rgba(0,0,0,.55)}
@@ -320,23 +308,22 @@ CSS = r"""
 
 
 /* 7 DELIVERY */
-.lt-del{display:grid}
-/* Tweaks 1 follow-up: left = heading, tagline and one photo filling the rest of the column; right = the 3 cards */
-.lt-del{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;gap:32px!important;align-items:stretch}
-.lt-del__l{display:flex;flex-direction:column;min-width:0}
-.lt-del__l .lt-head{margin-bottom:6px}
-.lt-del__l>.lt-hand{align-self:flex-end;margin:0 14px 22px 0!important}
-.lt-del__ph{position:relative;flex:1 1 auto;min-height:260px;border-radius:24px;overflow:hidden;box-shadow:0 22px 40px -28px rgba(3,54,72,.6)}
+/* Tweaks 1 follow-up 2: heading + tagline left, one wide rounded photo right; the 3 modes as equal cards in a row below */
+.lt-del__top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:stretch;margin:0 0 28px}
+.lt-del__txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.lt-del__txt .lt-head{margin:0 0 6px}
+.lt-del__txt>.lt-hand{align-self:flex-start;margin:6px 0 0 4px!important}
+.lt-del__txt>.lt-hand::after{margin-left:0}
+.lt-del__ph{position:relative;min-height:270px;border-radius:24px;overflow:hidden;box-shadow:0 22px 40px -28px rgba(3,54,72,.6)}
 .lt-del__ph .lt-img{position:relative;height:100%}
-.lt-card.lt-mode{padding:22px 26px}
-.lt-mode .lt-ticks{display:flex;flex-wrap:wrap;gap:2px 18px}
+.lt-del__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lt-card.lt-mode{padding:26px 26px 24px}
 .lt-mode .lt-ctop{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.lt-card.lt-mode h3{font-size:27px;font-weight:800;margin:0}
+.lt-card.lt-mode h3{font-size:28px;font-weight:800;margin:0}
 .lt-mode .lt-sub{font-family:var(--hf);font-weight:600;font-size:17px;line-height:1.3;color:var(--t);margin:0 0 10px!important}
 .lt-mode .lt-bar{display:block;width:84px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--cc) 30%,#fff));margin:14px 0}
 .lt-ticks li{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:15.5px;line-height:1.35;color:var(--n)}
 .lt-ticks svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--cc);color:#fff;flex:none;stroke-width:3.2}
-.lt-del__r{display:grid;grid-auto-rows:1fr;gap:16px}
 
 /* 8 CUSTOMISE */
 .lt-opts{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;position:relative}
@@ -482,20 +469,17 @@ CSS = r"""
 /* RESPONSIVE (container queries: left side header) */
 @container lt (max-width:1200px){
 .lt-hero .lt-btn,.lt-cta .lt-btn{padding:0 18px}
-.lt-bens li{font-size:15px}
 .lt-cta__grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 }
 @container lt (max-width:1060px){
 .lt-wrap{--gp:36px}
 .lt-hero__grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
-.lt-bens{grid-template-columns:minmax(0,1fr);gap:8px}
 .lt-facts li{font-size:14.5px;gap:8px;padding:4px 6px}
 .lt-facts .lt-ic{width:34px;height:34px}
 .lt-facts .lt-ic svg{width:18px;height:18px}
 .lt-wp__cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lt-del{grid-template-columns:minmax(0,1fr)!important}
-.lt-del__ph{flex:none;aspect-ratio:16/7;min-height:0;margin-bottom:6px}
-.lt-del__r{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lt-del__cards{gap:14px}
+.lt-card.lt-mode{padding:22px 20px}
 .lt-ct{grid-template-columns:minmax(0,1fr)}
 .lt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lt-steps{gap:30px 26px}
@@ -527,7 +511,7 @@ CSS = r"""
 }
 @container lt (max-width:920px){
 .lt-head{grid-template-columns:minmax(0,1fr)}
-.lt-head .lt-hand,.lt-head .lt-wire{display:none}
+.lt-head .lt-hand{display:none}
 .lt-hero__grid,.lt-cta__grid,.lt-wp,.lt-loc{grid-template-columns:minmax(0,1fr)}
 .lt-hero__text{padding-bottom:24px}
 .lt-hero__ph{aspect-ratio:16/9;min-height:0}
@@ -535,8 +519,9 @@ CSS = r"""
 .lt-cta__ph{grid-column:auto;grid-row:auto;aspect-ratio:16/9;min-height:0}
 .lt-cben{grid-row:auto}
 .lt-wp__photo{margin-bottom:-90px}
-.lt-del__l>.lt-hand{display:none}
-.lt-bens{right:16px;bottom:16px}
+.lt-del__top{grid-template-columns:minmax(0,1fr);gap:22px}
+.lt-del__ph{min-height:0;aspect-ratio:16/7}
+.lt-del__txt>.lt-hand{display:none}
 :is(.lt-hero__ph,.lt-cta__ph) .lt-img{-webkit-mask-image:none;mask-image:none;border-radius:20px;overflow:hidden}
 .lt-hero__ph{margin:0 0 24px}
 .lt-cta__ph{margin:0 0 28px}
@@ -546,7 +531,7 @@ CSS = r"""
 @container lt (max-width:720px){
 .lt-band{flex-wrap:wrap}
 .lt-band__txt{flex:1 1 60%}
-.lt-del__r,.lt-side{grid-template-columns:minmax(0,1fr)}
+.lt-del__cards,.lt-side{grid-template-columns:minmax(0,1fr)}
 .lt-wp__cards{padding:0 16px}
 .lt-rels{grid-template-columns:minmax(0,1fr)}
 }
@@ -609,7 +594,6 @@ CSS = RAW.strip() + "\n" + CSS + MAP_CSS + ks.footer_css(X, "var(--t)", "var(--d
 H = [DEFS]
 
 # 1 HERO
-bens = [("chat", "c", "Start conversations naturally"), ("users", "b", "Build rapport more easily"), ("chart", "a", "Follow up with confidence")]
 facts = [("clock", "c", "30–120 Minutes"), ("laptop", "b", "Onsite / Virtual / Hybrid"), ("users", "a", "All Employee Levels"),
          ("gear", "g", "Customisable"), ("pin", "bl", "Delivered Across Belize")]
 H.append(f'''<section id="lt-hero" class="lt-section lt-hero"><div class="lt-wrap">
@@ -619,7 +603,7 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-hero"><div class="lt-wra
 <p class="lt-hero__desc">A practical lunch talk that helps your people in Belize start conversations, build rapport and follow up professionally.</p>
 {BTNS}
 </div>
-<div class="lt-hero__ph">{photo("IMG-01", "fade", "50% 30%", hero=True)}<ul class="lt-bens">{"".join(f'<li class="c-{c}">{ic(i)}<span>{t}</span></li>' for i, c, t in bens)}</ul></div>
+<div class="lt-hero__ph">{photo("IMG-01", "fade", "50% 30%", hero=True)}</div>
 <ul class="lt-facts">{"".join(f'<li><span class="lt-gl">{I(i)}</span><span>{t}</span></li>' for i, c, t in facts)}</ul></div>
 </div></section>''')
 
@@ -708,15 +692,15 @@ def mode(icon, c, title, sub, text, ticks, cls=""):
     return (f'<div class="lt-mtxt"><div class="lt-ctop">{ic(icon, "lt-ic--lg")}<h3>{title}</h3></div><p class="lt-sub">{sub}</p><p>{text}</p>'
             f'<i class="lt-bar"></i>{tk}</div>')
 H.append(f'''<section id="lt-delivery" class="lt-section lt-s2"><div class="lt-wrap">
-<div class="lt-del"><div class="lt-del__l">
+<div class="lt-del__top"><div class="lt-del__txt">
 {head("Delivery options", f"Choose How {acc('Your Team Joins')}", "We offer flexible delivery options, so you can choose the format that works best for your team, your location and your goals.")}
-{hand("Practical Confidence.", "Real Conversations.")}
+{hand("Practical Confidence.", "Real Conversations.")}</div>
 <div class="lt-del__ph">{photo("IMG-03", "plain", "50% 40%")}</div></div>
-<div class="lt-del__r">
+<div class="lt-del__cards">
 <div class="lt-card lt-tint lt-hover lt-mode c-c">{mode("users", "c", "Onsite", "Delivered at your workplace or arranged venue.", "We come to you and deliver the lunch talk in person, at your office, workplace or a suitable venue of your choice.", ["Engaging face-to-face sessions", "Ideal for team building", "Minimal setup required"])}</div>
-<div class="lt-card lt-tint lt-hover lt-mode c-bl">{mode("laptop", "bl", "Virtual", "Delivered live online for distributed teams.", "Join from anywhere in Belize or around the world with an interactive online session.", ["Live, interactive session", "Easy for distributed teams"])}</div>
-<div class="lt-card lt-tint lt-hover lt-mode c-a">{mode("screen", "a", "Hybrid", "Combines onsite and remote participation.", "Bring people together in the same room while others join live online.", ["In-room and online participants", "One connected experience"])}</div>
-</div></div>
+<div class="lt-card lt-tint lt-hover lt-mode c-bl">{mode("laptop", "bl", "Virtual", "Delivered live online for distributed teams.", "Join from anywhere in Belize or around the world with an interactive online session.", ["Live, interactive session", "Join from anywhere in Belize", "Easy for distributed teams"])}</div>
+<div class="lt-card lt-tint lt-hover lt-mode c-a">{mode("screen", "a", "Hybrid", "Combines onsite and remote participation.", "Bring people together in the same room while others join live online.", ["In-room and online participants", "One connected experience", "Flexible for mixed teams"])}</div>
+</div>
 </div></section>''')
 
 # 8 CUSTOMISE (button → the form until the Customized page is published: section-map question 5)
@@ -726,7 +710,7 @@ opts = [("target", "c", "Your Goals", "Focus on the business outcomes that matte
         ("doc", "a", "Your Scenarios", "Practice built on real workplace situations your team can relate to.", "58%"),
         ("clock", "p", f"Your Timing {A} Interaction", "From 30 to 120 minutes, from a focused talk to a hands-on workshop.", "66%")]
 H.append(f'''<section id="lt-customise" class="lt-section lt-s1"><div class="lt-wrap">
-{head("Customisable for you", f"Built Around Your People {acc('and Context')}", "We tailor each lunch talk to your team's needs, your industry and the real situations your people meet at work.", WIRE)}
+{head("Customisable for you", f"Built Around Your People {acc('and Context')}", "We tailor each lunch talk to your team's needs, your industry and the real situations your people meet at work.")}
 <div class="lt-opts"><div class="lt-grid lt-g5">{"".join(f'<div class="lt-card lt-tint lt-hover lt-opt c-{c}">{ic(n)}<h3>{t}</h3><p>{d}</p><i class="lt-slider" style="--v:{v}"></i></div>' for n, c, t, d, v in opts)}</div>
 {band("chat", "b", "Need something more extensive?", "Ask us about customised corporate training for your organisation.", "Explore Customised Training", CUSTOM or "#lt-contact", external=bool(CUSTOM))}</div>
 </div></section>''')

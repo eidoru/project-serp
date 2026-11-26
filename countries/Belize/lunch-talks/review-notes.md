@@ -58,3 +58,12 @@ Only small text: the shared footer's logo subtitle (known). Stage 4 now has **6 
 
 Photo slots back to **4** (IMG-03 = the §7 photo, IMG-04 = CTA). Builder output was checked equal to the live page (423250f600c4fda7)
 before the re-paste. `kti.report`: clean at 320 / 375 / 768 / 1440 / 1920.
+
+## Tweaks 1, follow-up 2 · 2026-11-26 (sha 447010f7908b0aba → d29db49749757443, live)
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Hero: remove the benefit tags after all | removed (the checklist's "3 benefit phrases" in the hero: **differs on purpose**, user) |
+| 2 | Delivery: redo it | heading and tagline left, one wide rounded photo right; the 3 modes as equal cards in a row below, 3 ticks each |
+| 3 | Customise: remove the curvy line at the heading's top right | removed (no heading lines left on the page) |
+
+The India course-page item in the same message went to its own session ("India course page: cards span the backdrop bands").
