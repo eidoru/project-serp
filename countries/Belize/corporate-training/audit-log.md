@@ -1,0 +1,6 @@
+# Audit log: Belize · Corporate Training Courses
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-11-26 | 0 | `add-product courses` (8 mock-ups from ~/Downloads/Belize/corporate-training). Course page found: **84390** (live, slug `21st-century-skills-in-the-workplace-course-belize`, Default template, 3 revisions). Prices: page 84390's SGD set (default 8); other course pages show two USD sets (not used). Top 6 = Leadership + Communication pages, 4 hub tabs. Horizon 2030 and 4 sectors from public sources. Form 84932 (found, not a faithful copy) not used; Customized 84933's export (sha d2839498e7c22236) localised as a course copy, check-form OK, imported → **84935**; re-export equals the import field for field. Helpers 2026-11-26c already installed; the bridge was already running (another chat's server) | form 84935 imported (live, not on any page) |
+| 2 | 2026-11-26 | 1 | Backup `live-page.html` (sha `bad9fc237c0890e7`, 93,032 bytes; commit 66b9b72). 12 slices. section-map.md (28 sections, course facts: 10 modules = agenda, 3 real reviews; check-seo --early OK, meta 133) + DESIGN.md (palette from pick-colours + tile samples). 12 open questions with defaults; waiting for the user's approval | — (page unchanged, sha `bad9fc237c0890e7`) |

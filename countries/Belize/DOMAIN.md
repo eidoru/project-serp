@@ -85,14 +85,15 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 | Map | `map/belize-map.json` (geoBoundaries ADM0 + ADM1 6 districts + OSM Nominatim, 2026-11-26; Placencia set by hand to the village, Nominatim's pick was Placencia Caye) + `map/map-config.json` (its `page` block: projection, 9 cities by district, the Customized palette) |
 | Map borders approved | **2026-11-26** (user: section map approved with defaults: geoBoundaries' six districts, as drawn) |
 | Contact details | Email **contact@knowlesti.sg** only: the Contact Us page shows no phone, office or hours (2026-11-26) → not shown; ask before courses |
-| National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
-| Key sectors | (3–5) |
+| National goal or vision | **Horizon 2030** (*Horizon 2030: National Development Framework for Belize 2010–2030*; four pillars: democratic governance, education, economic resilience, healthy citizens and environment), carried out through the **#planBelize Medium-Term Development Strategy 2022–2026**. Sources: https://observatorioplanificacion.cepal.org/en/plans/horizon-2030-national-development-framework-belize · https://hlpf.un.org/countries/belize/voluntary-national-reviews-2024 (2026-11-26, courses Stage 0; no KTI page shows one) |
+| Key sectors | Tourism · agriculture (sugar, citrus, bananas) · fisheries and aquaculture · business process outsourcing (BPO). Source: https://trade.gov/country-commercial-guides/belize-market-opportunities (2026-11-26, courses Stage 0) |
 | Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
 | Stand-in images | **84401** `2024/06/Leadership-Training-Courses-in-Belize.png` (meeting, 2000×1167) · **83583** `2024/03/Corporate-Courses-in-Belize.png` (classroom, 300×200) · **82458** `2024/02/Corporate-Lunch-Time-Lunch-and-Learn-Talks-in-Belize.png` (audience, 300×200) · **82464** `2024/02/Lunch-and-Learn-Belize-1.png` (lunch, 1152×672, has text). The 2021 course images are text banners, not photos (2026-11-26) |
 
 ## Notes for this site
 - **Form 84932 "Course Enquiry (Belize)"** already exists in Forminator (published, never submitted; found 2026-11-26,
-  not made by a recorded job). The courses job should check it against `shared/rules/forms.md` before using it.
+  not made by a recorded job). Checked by the courses job 2026-11-26: not a faithful course copy, **not used**; the course
+  page uses **84935**. Deleting 84932 needs the user's OK.
 - A Belize Lunch Talk Stage 0 ran earlier on 2026-11-26 (commit 1933db3: staging post 82619, form localised, not
   imported); its folder was no longer on disk when this Customized job started, so the country part was redone here.
 
@@ -145,3 +146,24 @@ other answer here with its date.
   published, the 9 map places, Outfit + Inter + Caveat).
 
 ---
+
+---
+
+# Corporate Training Courses
+| Field | Value |
+|---|---|
+| Status | Stage 1: section map written 2026-11-26, waiting for approval · Stage 0 done 2026-11-26 (form 84935 imported) |
+| Course staging page title | 21'st Century Skills In The Workplace Training Course in Belize (as saved; the H1 of the rebuild drops the stray apostrophe) |
+| Course staging page URL | https://belize.knowlesti.com/21st-century-skills-in-the-workplace-course-belize/ (**slug differs** from the usual `…-training-course-in-belize`: never change it) |
+| Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26) |
+| Course staging edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=84390&action=edit |
+| Course form ID | **84935** "Course Enquiry (Belize)" (slug `course-enquiry-belize`) = the Customized form 84933 exported, localised and imported 2026-11-26 ("Change all recipients…" unticked): subject `Corporate Training Course Enquiry (Belize): {embed_title}`, email heading *Course Enquiry*, rows *Course Page* `{embed_title}` and *Page Link* `{embed_url}`, Training needs placeholder from `shared/rules/forms.md`; unchanged: phone `bz` "622 1234", to contact@knowlesti.sg, from Knowles Training Institute Belize · clyde@ssgc.group, "Send My Enquiry". `check-form.py` OK; the re-export equals the imported JSON field for field. The older form **84932** (same name, not a faithful copy: no "Send My Enquiry", no phone placeholder, no 1000-character limit) is **not** used and left as it is |
+| Currency | **SGD** (as page 84390 shows; default 8, user: "Approve defaults", 2026-11-26) |
+| Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for…" (page 84390, 2026-11-26). Not used: **USD 679.97 · 259.97 · 419.97 · 569.97** (Time Management, Customer Service, Sales, Strategic Thinking, Emotional Intelligence, Team Building pages) and **USD 1,019.96 · 389.96 · 629.96 · 854.96** (Project Management, HR, Agile PM, Digital Storytelling pages) — the same choice as India, Pakistan and New Zealand |
+| Top 6 course categories | Leadership `/leadership-training-courses-in-belize/` (84099) · Communication Skills `/interpersonal-communication-skills-training-courses-workshops-in-belize/` (82470) · Customer Service `/corporate-training-courses-in-belize/#tab-71c77aff1ee6eda6508` · Sales `…#tab-2e8a1b482ba5be537cb` · Problem Solving & Decision Making `…#tab-00648c0cedb1c9c94d5` · Teamwork and Collaboration `…#tab-2a50de5ad2da7f3d9cf` (the other category pages are empty; Pakistan's pattern; 2026-11-26) |
+| Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 4 (`products/corporate-training/rules/course-checklist.md` → Images) |
+
+Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unless a job command says otherwise; note
+any other answer here with its date.
+- 2026-11-26 (user: "Approve defaults"): all 8 defaults; prices = page 84390's SGD set; form = a new course copy of
+  84933 (84935); contact panel (§28) shows the email only, as the Contact Us page has no phone, office or hours.
