@@ -181,7 +181,7 @@ Other course pages used in topic cards: HR `/human-resource-management-training-
 
 | Field | Value |
 |---|---|
-| Status | done 2026-11-21 · **Live** (template 100% Width, featured image 84445); last Update 2026-11-26 (Tweaks 1, sha `8711b31cf079edb0`) |
+| Status | done 2026-11-21 · **Live** (template 100% Width, featured image 84445); last Update 2026-11-26 (Tweaks 1 + follow-up, sha `25e6201684ce33b8`) |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Pakistan (the old title has a typo: "21'st Century Skills In The Workplace…"; corrected in the editor, saved with the user's Update) |
 | Course staging page URL | https://pakistan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-pakistan/ |
 | Course staging post ID | **83811** (old content: 15 Avada containers, 0 Code Blocks, template Site Width, last modified 2025-04-07; backup in commit 691afca) |

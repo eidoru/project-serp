@@ -46,6 +46,9 @@ photos hidden on phones (≤767 px), one H1, form 84425 with its CAPTCHA. Rounds
    Customized grouping (Punjab · Sindh · Islamabad Capital Territory · Khyber Pakhtunkhwa · Balochistan); chips "7 cities";
    legend dot amber; FAQ "where" answer names the same 7 cities. Was 10 teal dots on deep province fills (round 5).
 Checked live (logged out) at 320 / 375 / 768 / 1440 / 1920: no side scroll, rows even, 7 pins, 3 reviews, form 84425.
+6. **Follow-up (user):** the *Course at a glance* band has **two buttons, not three**: "See agenda" removed (the
+   curriculum band already leads to the agenda), "See curriculum" + gold "Request training" kept; its line now reads
+   "See the ten modules, or ask us about your team." Live, sha `25e6201684ce33b8`, clean at 5 widths.
 
 ## Review rounds 1–10 (history, moved from `DESIGN.md` on 2026-11-21)
 `DESIGN.md` → *Current look* holds the result. Paths below are as they were on 2026-11-20.
