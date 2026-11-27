@@ -1,7 +1,7 @@
 # Belize design system (belize.knowlesti.com) · Customized Corporate Training
 
 Written at Stage 1, 2026-11-26, from this site's own mock-ups (`templates/template-1…4.png`). The current look only
-(updated Tweaks 1–6, 2026-11-27).
+(updated Tweaks 1–7, 2026-11-27).
 
 ## Feel
 Caribbean and calm: cream and pale-sea sections alternating, deep navy serif headings, coral buttons, teal and amber
@@ -46,7 +46,7 @@ icons; 8-level groups, 2026-11-26).
 ## Sections
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | cream panel, height from its content (min 440–500px) so the strip starts about 34px under the buttons (Tweaks 5); photo fills the right, its left edge cut **concave** by the panel's big ellipse (template-1); H1 in 3 lines (max 9.1em) and the photo starts after it; coral + outlined (aqua `#52B5BD` border) buttons |
+| 1 | Hero | cream panel, height from its content (min 440–500px) so the strip starts about 34px under the buttons (Tweaks 5); photo fills the right, its left side **fading softly into the cream** (mask: see-through at its left edge, solid from 44% of its width; tablets: the top 30% fades) (Tweaks 7; was a concave cut); H1 in 3 lines (max 9.1em) and the photo starts after it (never under the H1 box); coral + outlined buttons, the outline navy like its text (Tweaks 7) |
 | 2 | Formats | deep-navy band (Tweaks 5), 5 facts: icon tile + one title line + one short line (no wrap, so all the same height); 3+2 below a 1060px column |
 | 3 | Why | cream; the template's layout (Tweaks 2): heading + intro, a row of 4 flat pastel statement cards in quotes (blue, amber, mint, pink; 2×2 below 1060), a row of 3 white promise cards with the solid icon left (stacked below 960); no shadows or effects |
 | 4 | Enquiry | image-led: BG-02 (the template's beach and pier) full bleed under a deep-teal wash, strongest left; the text left straight on the wash, no card (Tweaks 4), centred beside the white form card: heading, intro, 3 points between hairlines, the email line; form unchanged |

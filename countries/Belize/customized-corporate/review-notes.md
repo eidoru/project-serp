@@ -1,5 +1,18 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 7, 2026-11-27 (sha 2c4b87e890047f1c → f9b4eaae77130615, live)
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Change the hero image (new prompt); make it fade into the solid background | The concave ellipse cut became a soft left fade into the cream page (mask: see-through at the photo's left edge, solid from 44% of its width); stacked (≤960) a top fade over 30% instead of the top curve. A 6cqi wider photo was tried and undone: the H1 box overlapped it at 1440/1920. New prompt **IMG-01 v2** (`…-hero-v2.webp`): the people in 50–84% across, the left half bright and empty so it fades cleanly. Waiting for the image |
+| 2 | "Browse Corporate Courses" border = its font colour | `.ct-btn--o` border `#52B5BD` → `var(--n)` (navy, the text colour; the class is used only in the hero) |
+| 3 | Change the fit image (new prompt) | New prompt **IMG-02 v2** (`…-fit-v2.webp`): two people (team leader + trainer) chest-up instead of four around a laptop; same slot. Waiting for the image |
+
+Logged-out report: content check clean; layout clean at 320/375/768 and (after undoing the wider photo) at 1024/1440/1920.
+Old local files `…-hero.webp` and `…-fit.webp` removed (git keeps them); Media 84997 and 84995 stay on the page until
+the v2 photos replace them.
+Written down: `DESIGN.md` (hero fade and the navy outline). Unsure, kept one-off: "a photo that fades into the page gets
+an empty, light side in its prompt" (say "rule" to put it in `shared/rules/image-prompts.md`).
+
 ## Stage 4 photos, 2026-11-27 (sha f146ad7d6e958b17 → 2c4b87e890047f1c, Draft)
 - Slots measured signed in (draft), prompts in `image-prompts.md` (16:9 · 3:2 · 1:1 · 2:1). The user generated and uploaded
   the 4 images; `check-photos.py` OK.

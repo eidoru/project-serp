@@ -20,3 +20,5 @@
 | 16 | 2026-11-27 | 4 | Fixed with this page's list (key `bzcustom-images`): 4 photos 84994–84997 in, alt text, featured 84997, final lint OK (sha 2c4b87e890047f1c); featured set again so Yoast's og:image = hero | draft saved |
 | 17 | 2026-11-27 | 4 | Final check signed in (draft): clean at 5 widths; only the own-slug 404 (until published) and the signed-in form edit link; Status → done (draft) | — |
 | 18 | 2026-11-27 | 4 | Published on the user's word ("Publish it"): https://belize.knowlesti.com/customized-corporate-training-in-belize/, sha 2c4b87e890047f1c; `kti.report` logged out clean at 5 widths, 0 bad links, ogIsHero; Status → done (live) | live |
+| 19 | 2026-11-27 | 3 | Tweaks 7: hero photo fades into the cream (left mask; top on tablets) + outlined button border navy; first try (photo 6cqi wider) flagged H1 over photo at 1440/1920 → undone; sha f9b4eaae77130615; report clean | live |
+| 20 | 2026-11-27 | 3 | Tweaks 7: new prompts IMG-01 v2 (hero, people right, left half empty) and IMG-02 v2 (fit, two people); old local files removed; images pending | — |
