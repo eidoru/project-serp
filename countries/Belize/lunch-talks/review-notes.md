@@ -1,5 +1,7 @@
 # Review notes: Belize · Lunch Talks
 
+Signed off: 2026-11-27 (user: "I signed off the layout. Please proceed with stage 3.")
+
 ## Stage 2 · 2026-11-26 (page 82619, sha b49cf1a006d94b51, live)
 Built from `build-page.py` (starter + India techniques), saved with `kti.put` (first paste over `live-page.html`,
 9b82536bd8cf9bb0), then once more before any tweak (Onsite photo moved to the top of its card). Template 100% Width;

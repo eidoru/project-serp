@@ -87,7 +87,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 | Contact details | Email **contact@knowlesti.sg** only: the Contact Us page shows no phone, office or hours (2026-11-26) → not shown; ask before courses |
 | National goal or vision | **Horizon 2030** (*Horizon 2030: National Development Framework for Belize 2010–2030*; four pillars: democratic governance, education, economic resilience, healthy citizens and environment), carried out through the **#planBelize Medium-Term Development Strategy 2022–2026**. Sources: https://observatorioplanificacion.cepal.org/en/plans/horizon-2030-national-development-framework-belize · https://hlpf.un.org/countries/belize/voluntary-national-reviews-2024 (2026-11-26, courses Stage 0; no KTI page shows one) |
 | Key sectors | Tourism · agriculture (sugar, citrus, bananas) · fisheries and aquaculture · business process outsourcing (BPO). Source: https://trade.gov/country-commercial-guides/belize-market-opportunities (2026-11-26, courses Stage 0) |
-| Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
+| Photo style (people, dress, places) | Lunch Talk Stage 4, 2026-11-27: bright tropical daylight in open shade, sea-teal / palm-green / cream grade; Belizeans of mixed backgrounds (Creole, Mestizo, Garifuna, Maya) in light smart-business clothes (blazers over open collars, pale-blue shirts, a white guayabera), plain teal lanyards with blank cards; seaside terraces, palm-shaded verandas, bright training rooms with white tables and black mesh chairs, turquoise sea behind. Recurring woman: Creole, mid-thirties, voluminous curly hair, gold hoops, beige blazer (from the mock-ups) |
 | Stand-in images | **84401** `2024/06/Leadership-Training-Courses-in-Belize.png` (meeting, 2000×1167) · **83583** `2024/03/Corporate-Courses-in-Belize.png` (classroom, 300×200) · **82458** `2024/02/Corporate-Lunch-Time-Lunch-and-Learn-Talks-in-Belize.png` (audience, 300×200) · **82464** `2024/02/Lunch-and-Learn-Belize-1.png` (lunch, 1152×672, has text). The 2021 course images are text banners, not photos (2026-11-26) |
 
 ## Notes for this site
@@ -132,7 +132,7 @@ note any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | built 2026-11-26 (live) |
+| Status | signed off 2026-11-27 |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize |
 | Staging page URL | https://belize.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-belize/ |
 | Staging post ID | **82619** (a *page*; publish; before the job: template default, 8 revisions, raw 12 682 bytes. Stage 2, 2026-11-26: 100% Width, Code Block encoded, page column 1095px at a 1440px window) |
