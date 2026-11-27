@@ -46,6 +46,10 @@ every fix under *Corrections*:
   no date** on the card (they stay in the page's notes as the record of the source). Cards in a row share their rows
   (logo · quote · name line up), with even padding and no empty space left at the foot. Wins over a mock-up and over
   older product rules; pages already live keep their format until the user asks.
+- **Pick reviews of similar length** (user, Belize Customized 2026-11-27: "three genuine testimonials of similar length, so one
+  long quote doesn't make the cards uneven or leave excessive whitespace in the others"): the cards in a row hold quotes
+  within about 20% of each other's length (e.g. 100–120 characters each). A long review is never trimmed to fit: choose
+  another real one.
 - **Review logos must look sharp** (user, Belize course page 2026-11-26: "the Mitsubishi logo is low quality"): pick
   reviews whose logo file is at least about twice the width it is shown at (check `naturalWidth`; prefer the full-size
   upload over a `-200x…` thumbnail of the same logo). A small or blurry logo → choose another real review.

@@ -1,5 +1,30 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 1, 2026-11-27 (sha a3651850544e319d → c70ca88f9f15cdb4, Draft)
+The saved page still equalled the builder's output, so the round was made in `build-page.py` and saved whole (`kti.put`,
+expectSha); the builder = the page again. Report on the preview clean at 320/375/768/1440/1920.
+
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Hero and strip closer to the template; image shape; typography; no handwritten tagline; second button border | "the second template" read as template-1 (the only one with a hero and strip). Photo's left edge now concave (the panel's big ellipse cuts into it, as in the mock-up); headings Fraunces 700 page-wide (H1 3 lines, like the mock-up); Caveat tagline removed; outlined button border aqua `#52B5BD` (sampled from the mock-up) |
+| 2 | Strip: same height; new icons | 5 facts as icon tile + one title line + one short line, no wrapping (3+2 below a 1060px column); new duotone icons (office, live screen, overlap circles, books, sliders); texts shortened: at your workplace · in person + online · to run or customize |
+| 3 | "Start with what you see at work" redesign | heading + 3 promises in one white card (left); a "Sound familiar?" board with the 4 examples as staggered pastel speech bubbles (right). Content kept; the board label is new |
+| 4 | Enquiry: image-led, template image, clear boundary, form untouched | new slot **BG-02** (the template's beach and pier, Stage 4 photo; stand-in 84401 for now) full bleed under a deep-teal wash; glass text panel; the form card and form 84933 unchanged. Dark and photographic between two pale sections |
+| 5 | Fit: image card aligned | photo card moved inside the content column, rounded, same gap as the cards, exactly as tall as the grid (U13) |
+| 6 | Topics: polished cards, better SVG icons | white cards: duotone icon tile, title, "Explore →" (hover bar in the tone); new icons (summit flag, two bubbles, two people, headset, growth, target, heart); See all in the same style (it was a navy card: U25) |
+| 7 | Cards, checklist and button connected | goals card under the tiles: the 8 ticks in 2 columns + a white panel holding the coral "Request a Customized Training Plan" button (new line: "One plan for several goals…") |
+| 8 | "Planning for several teams or sites?" redesign | heading, "9 locations across 5 districts" and the district list left, the map in a white card right; the 4 delivery options as a row of icon cards below |
+| 9 | "What clients say" redesign | warm sand band; reviews link beside the heading; white cards with a coloured quote badge, Fraunces quotes, logo plate + name |
+| 10 | Three genuine quotes of similar length | Alexandra Hospital (104 characters) · Global PSA Singapore (114) · Eu Yan Sang (118), word for word from the reviews page; records in `section-map.md` §10 |
+| 11 | CTA: bottom strip; compact checklist within the buttons' width | benefits shortened to Tailored to your goals · Practical learning · Support across Belize · Results that matter, in a box as wide as the two buttons; darker strip at the foot: reply within 1 working day · contact@knowlesti.sg · in-house and live online across Belize |
+
+Written down: `DESIGN.md` (fonts, icon set, sections 1–4, 6, 8–10, 12) · `section-map.md` (Photos 5: BG-02; §4; §10) ·
+`shared/rules/content-rules.md` (reviews of similar length, a rule) · one-off (say "rule" to make it one): no handwritten
+line where the template has none; a CTA checklist no wider than its buttons.
+Checks: the H1's box first overlapped the photo's box at 1440/1920 (masked, but flagged): the photo now starts after the H1
+(`--split` follows the H1 size). Known, not from this round: the footer logo's 11px line (tinyText 1), the logged-in-only
+Forminator edit link (404 for the checker).
+
 ## Stage 2 build, 2026-11-26 (sha a3651850544e319d, Draft)
 Each section against its mock-up slice (`templates/sections/`). Stand-in photos everywhere (Stage 4 replaces them).
 

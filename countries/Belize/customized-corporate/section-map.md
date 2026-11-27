@@ -37,13 +37,14 @@ Stage 1, 2026-11-26.
 | Two FAQ sets (20 questions) incl. "in Spanish?", "investment?" | exactly 10 from the checklist topics, two columns of 5 |
 | "organisation", "customised", © 2024, own footer | US spelling, global footer, © 2026–2027 |
 
-## Photos: 4
+## Photos: 5 (BG-02 added in Tweaks 1, 2026-11-27)
 | Slot | Section | Ratio (measured at Stage 4) | Scene from the mock-up | Stand-in |
 |---|---|---|---|---|
 | IMG-01 | Hero | 1:1 to start | facilitator with three colleagues at a table, Belize flag on the wall, plants | 84401 |
 | IMG-02 | Fit | 1:1 to start | four colleagues around a laptop, bright office, plants | 83583 |
 | IMG-03 | CTA background | 12:5 to start | thatched palapa on a wooden pier over turquoise water | 82458 |
 | IMG-04 | Locations backdrop (optional, Q3; slot **BG-01** on the page, Stage 2) | 12:5, behind the panel | turquoise sea with palms at the sides | 84401 |
+| BG-02 | Enquiry section background, full bleed, image-led (user, Tweaks 1 2026-11-27: "using the image from the template") | about 16:10, covers the section; text and form sit over it, the left half under a deep-teal wash | template-1 §3: thatched palapa on a wooden pier over clear turquoise shallows, palms at the left edge, bright sky; the right half calm water and sky (the form card covers it) | 84401 |
 
 ---
 
@@ -78,8 +79,9 @@ Stage 1, 2026-11-26.
   back to you with ideas, options or a custom recommendation, with no obligation."
 - Panel list (from that intro): Ideas for your team · Program options · A custom recommendation. Form 84933 (button
   "Send My Enquiry") + privacy note with link to `/privacy-policy/`.
-- **Keep:** white form card with the lock line under the button. **Simplify:** the beach photo → solid deep-teal panel
-  (Nigeria layout, decision 7). **Add:** privacy link.
+- **Keep:** white form card with the lock line under the button. ~~**Simplify:** the beach photo → solid deep-teal panel
+  (Nigeria layout, decision 7).~~ **Tweaks 1 (2026-11-27):** image-led again: the template's beach and pier as the section
+  background (slot BG-02), a glass text panel beside the unchanged form card. **Add:** privacy link.
 
 ## 5 Three ways to build the right program `#ct-approach` ← template-2 §1 · fixed
 - Eyebrow: PROGRAM OPTIONS · H2 "Three ways to build the right program" · intro (new): "Start from what fits: a proven
@@ -135,13 +137,13 @@ Stage 1, 2026-11-26.
 - Eyebrow: CLIENT REVIEWS · H2 "What clients say" (mock-up: "What participants tell us") · intro: "Feedback from
   organizations we have trained." · 3 reviews from the Belize reviews page (Singapore clients), word for word, card =
   logo + quote + name:
-  1. "Good if can also tailor to the level of participants in the workshop (similar to how it was conducted today). The
-     trainer is very flexible!" — Singapore Institute of Management Group Limited · `2023/05/Singapore-Institute-of-Management-Group-Limited-200x96-1.png`
-     (record: Balanced Scorecard Course, April 06, 2021)
-  2. "It's a great session with Karan, really appreciate the well-planned training materials and his facilitating
-     skills" — Global PSA Singapore · `2023/05/Global-PSA-Singapore.png` (record: Resilience in Business Course, December 11, 2020)
-  3. "The Trainer has been an excellent Coach who brought life to his training… I was totally engaged in his training"
-     — FrieslandCampina Development Centre AMEA Pte Ltd · `2023/05/Friesland.png` (record: Critical Thinking Course, January 05, 2021)
+  **Tweaks 1 (2026-11-27): three of similar length** (user), word for word:
+  1. "Yes, it is a very good course to understand how to handle customers and hope to have good service skills" — Alexandra
+     Hospital · `2023/05/Alexandra-Hospital-200x75-1.png` (record: Customer Service Skills Course, February 11, 2021)
+  2. "It’s a great session with Karan, really appreciate the well-planned training materials and his facilitating skills"
+     — Global PSA Singapore · `2023/05/Global-PSA-Singapore.png` (record: Resilience in Business Course, December 11, 2020)
+  3. "Sharing of the experience as a mentor and mentee and being able to discuss how I could design the mentoring
+     programme." — Eu Yan Sang · `2023/05/Eu-Yan-Sang2-200x32-1.png` (record: Mentoring Course, March 18, 2021)
 - **Keep:** three white cards, serif quotes. **Simplify:** no stars.
 
 ## 11 FAQ `#ct-faq` ← template-3 §4 + template-4 §2 · fixed answers, Belize cities

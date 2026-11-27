@@ -107,7 +107,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` ¬
 | Status | built 2026-11-26 (draft) |
 | Page title (= H1) | Customized Corporate Training in Belize |
 | Page slug | customized-corporate-training-in-belize |
-| Page post ID | **84936** (Draft, created 2026-11-26 by `kti.create`; template 100% Width; saved sha `a3651850544e319d`) |
+| Page post ID | **84936** (Draft, created 2026-11-26 by `kti.create`; template 100% Width; saved sha `c70ca88f9f15cdb4`, Tweaks 1 2026-11-27) |
 | Page edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=84936&action=edit |
 | Preview URL | https://belize.knowlesti.com/?page_id=84936&preview=true |
 | Live URL | ‚Üê filled in when the page is published (on the user's word) |

@@ -9,6 +9,8 @@ Look: DESIGN.md (palette from its Build values). Site facts: ../DOMAIN.md. Techn
 the reference Customized builder (CUSTOMIZED-PAGE.md): container queries, subgrid cards, D11 photo hiding, the enquiry panel,
 the two-column FAQ, the backdrop figure. After the first save the website is the only copy: never re-paste this over a
 page that has had tweaks (shared/PIPELINE.md → Saving).
+Tweaks 1 (2026-11-27) was made here and saved whole (the saved page still equalled this file's output, sha a3651850544e319d),
+so this file = the page after Tweaks 1. Any later round: kti.edit on the saved page, unless its sha is still this output's.
 """
 import os, sys
 
@@ -34,7 +36,9 @@ ext = kb.ext
 PHOTOS = {"IMG-01": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
           "IMG-02": ("2024/03/Corporate-Courses-in-Belize.png", 83583, 300, 200, ""),
           "IMG-03": ("2024/02/Corporate-Lunch-Time-Lunch-and-Learn-Talks-in-Belize.png", 82458, 300, 200, ""),
-          "BG-01": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, "")}
+          "BG-01": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, ""),
+          # Tweaks 1 (user, 2026-11-27): the enquiry section is image-led, with template-1 §3's beach and pier (Stage 4 photo)
+          "BG-02": ("2024/06/Leadership-Training-Courses-in-Belize.png", 84401, 2000, 1167, "")}
 
 # ---------------------------------------------------------------- icons (24x24)
 LINE = {
@@ -47,7 +51,34 @@ LINE = {
  "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
  "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
  "route": '<circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><circle cx="12" cy="12.5" r="1.7"/><path d="M12 7.6v3.2M10.6 13.6l-3.6 2.8M13.4 13.6l3.6 2.8"/>',
+ "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 }
+# Duotone set (Tweaks 1, 2026-11-27): one line weight, a 20% tint of the same tone inside, solid accents. Strip, why, enquiry,
+# topics and planning icons all come from here, so the page reads as one set.
+_D = 'fill="currentColor" stroke="none" opacity=".2"'
+_S = 'fill="currentColor" stroke="none"'
+LINE.update({
+ "office": f'<path {_D} d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21z"/><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21M15 9.5h3.5A1.5 1.5 0 0 1 20 11v10M2.5 21h19M7.5 8h1M10.5 8h1M7.5 11.5h1M10.5 11.5h1M8.3 21v-4.5h2.4V21"/>',
+ "live": f'<rect {_D} x="3" y="4" width="18" height="12.5" rx="2"/><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M12 16.5V20M8 20.5h8"/><path {_S} d="M10.3 7.6v5.3l4.6-2.65z"/>',
+ "blend": f'<circle {_D} cx="9" cy="12" r="6.5"/><circle {_D} cx="15" cy="12" r="6.5"/><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/><path {_S} opacity=".55" d="M12 6.23a6.5 6.5 0 0 1 0 11.54a6.5 6.5 0 0 1 0-11.54z"/>',
+ "books": f'<rect {_D} x="5" y="9.5" width="15" height="5" rx="1.2"/><rect x="3" y="15" width="18" height="5" rx="1.2"/><rect x="5" y="9.5" width="15" height="5" rx="1.2"/><rect x="4" y="4" width="14" height="5" rx="1.2"/><path d="M6.5 17.5h4M8.5 12h4M7.5 6.5h3"/>',
+ "sliders": f'<path d="M6 4v16M12 4v16M18 4v16"/><circle {_S} cx="6" cy="14.5" r="2.7"/><circle {_S} cx="12" cy="8" r="2.7"/><circle {_S} cx="18" cy="16" r="2.7"/><g fill="var(--hole,#fff)" stroke="none"><circle cx="6" cy="14.5" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="18" cy="16" r="1"/></g>',
+ "summit": f'<path {_D} d="M2.5 20l6.5-10 3.8 5.6 2.4-3.3L21.5 20z"/><path d="M2.5 20l6.5-10 3.8 5.6 2.4-3.3L21.5 20zM9 10V3.5"/><path {_S} d="M9 3.5l5 1.8-5 1.9z"/>',
+ "chat2": f'<path {_D} d="M5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9.5L6 16v-3h-.5A1.5 1.5 0 0 1 4 11.5v-6A1.5 1.5 0 0 1 5.5 4z"/><path d="M5.5 4h9A1.5 1.5 0 0 1 16 5.5v6a1.5 1.5 0 0 1-1.5 1.5H9.5L6 16v-3h-.5A1.5 1.5 0 0 1 4 11.5v-6A1.5 1.5 0 0 1 5.5 4zM18.5 8.5A1.5 1.5 0 0 1 20 10v5.5a1.5 1.5 0 0 1-1.5 1.5H18v3l-3.5-3H11a1.5 1.5 0 0 1-1.5-1.5"/><g {_S}><circle cx="7.6" cy="8.5" r="1"/><circle cx="10" cy="8.5" r="1"/><circle cx="12.4" cy="8.5" r="1"/></g>',
+ "pair": f'<path {_D} d="M2.5 20c0-3.3 2-5.5 4.8-5.5s4.8 2.2 4.8 5.5zM11.9 20c0-3.3 2-5.5 4.8-5.5s4.8 2.2 4.8 5.5z"/><circle cx="7.3" cy="8.5" r="2.8"/><circle cx="16.7" cy="8.5" r="2.8"/><path d="M2.5 20c0-3.3 2-5.5 4.8-5.5s4.8 2.2 4.8 5.5M11.9 20c0-3.3 2-5.5 4.8-5.5s4.8 2.2 4.8 5.5M10.4 5.3q1.6-1.5 3.2 0"/>',
+ "headset": f'<path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5M19 18.5c0 1.7-2 2.7-5 2.7"/><rect {_D} x="3" y="12.5" width="4.5" height="6.5" rx="1.6"/><rect {_D} x="16.5" y="12.5" width="4.5" height="6.5" rx="1.6"/><rect x="3" y="12.5" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="12.5" width="4.5" height="6.5" rx="1.6"/><circle {_S} cx="13" cy="21.2" r="1.3"/>',
+ "growth": f'<path {_D} d="M3 20v-6l5-4 4 3 7.5-7.5V20z"/><path d="M3 14l5-4 4 3 7.5-7.5M15 5.5h4.5V10M3 20h18"/>',
+ "focus": f'<circle {_D} cx="11" cy="13" r="8.5"/><circle cx="11" cy="13" r="8.5"/><circle cx="11" cy="13" r="4.6"/><circle {_S} cx="11" cy="13" r="1.6"/><path d="M11 13l8.5-8.5M16 4.5h3.5V8"/>',
+ "heart": f'<path {_D} d="M12 20s-7.5-4.6-7.5-10A4.1 4.1 0 0 1 12 7.6 4.1 4.1 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M12 20s-7.5-4.6-7.5-10A4.1 4.1 0 0 1 12 7.6 4.1 4.1 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10zM12 2.8v1.6M6.2 4.3l1 1.1M17.8 4.3l-1 1.1"/>',
+ "tiles": f'<rect {_S} x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect {_D} x="13.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+ "pins": f'<path {_D} d="M7.5 14s-4.5-4.2-4.5-7.5a4.5 4.5 0 0 1 9 0C12 9.8 7.5 14 7.5 14z"/><path d="M7.5 14s-4.5-4.2-4.5-7.5a4.5 4.5 0 0 1 9 0C12 9.8 7.5 14 7.5 14zM16.5 21s-4-3.8-4-6.8a4 4 0 0 1 8 0c0 3-4 6.8-4 6.8z"/><circle {_S} cx="7.5" cy="6.5" r="1.5"/><circle {_S} cx="16.5" cy="14.2" r="1.3"/>',
+ "layers": f'<path {_D} d="M12 3.5l9 4.5-9 4.5-9-4.5z"/><path d="M12 3.5l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16l9 4.5 9-4.5"/>',
+ "sprout": f'<path {_D} d="M12 13.5c0-4.6-3-7.3-8-7.3 0 4.6 3 7.3 8 7.3zM12 11c0-3.6 2.6-6.2 7.5-6.2 0 3.6-2.6 6.2-7.5 6.2z"/><path d="M12 13.5c0-4.6-3-7.3-8-7.3 0 4.6 3 7.3 8 7.3zM12 11c0-3.6 2.6-6.2 7.5-6.2 0 3.6-2.6 6.2-7.5 6.2zM12 21V11M7.5 21h9"/>',
+ "note": f'<path {_D} d="M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M8.5 12.5h7M8.5 16h4.5"/>',
+ "clockd": f'<circle {_D} cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ "chatd": f'<path {_D} d="M12 3c5 0 9 3.3 9 7.5S17 18 12 18c-.9 0-1.7-.1-2.5-.3L5 20.5l.8-4C4 15 3 12.9 3 10.5 3 6.3 7 3 12 3z"/><path d="M12 3c5 0 9 3.3 9 7.5S17 18 12 18c-.9 0-1.7-.1-2.5-.3L5 20.5l.8-4C4 15 3 12.9 3 10.5 3 6.3 7 3 12 3z"/><g {_S}><circle cx="8.2" cy="10.5" r="1.1"/><circle cx="12" cy="10.5" r="1.1"/><circle cx="15.8" cy="10.5" r="1.1"/></g>',
+ "bulbd": f'<path {_D} d="M12 3a6 6 0 0 1 3.6 10.8c-.7.5-1.1 1.3-1.1 2.1v.6h-5v-.6c0-.8-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.5-1.1 1.3-1.1 2.1v.6h-5v-.6c0-.8-.4-1.6-1.1-2.1A6 6 0 0 1 12 3zM9.5 19.5h5M10.5 22h3"/>',
+})
 FILL = {   # solid icons, as the mock-up's
  "doc": '<path fill="currentColor" d="M6.5 2h8l5 5v13.5a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2z"/><path d="M14.5 2v5h5" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M8 11.5h8M8 14.5h8M8 17.5h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>',
  "clockf": '<circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="7.3" fill="var(--hole,#fff)"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
@@ -71,7 +102,7 @@ I = kb.icons(LINE, FILL)
 # ---------------------------------------------------------------- CSS (on top of kti_starter's base; every rule is .ct-page …)
 CSS = r"""
 .ct-page{--c2:#D9461A;--c3:#E4501F;--g2:#A86F00;--b:#2F80D1;--gr:#2E9E5B;--pu:#7B4FD6;--or:#F08A24;--line:#E3E8E6;--mut:#56677A;--pad:60px;
- --hf:'Source Serif 4',Georgia,'Times New Roman',serif;--gut:max(32px,calc((100cqi - 1200px)/2 + 32px));
+ --hf:'Fraunces',Georgia,'Times New Roman',serif;--gut:max(32px,calc((100cqi - 1200px)/2 + 32px));
  container:ct / inline-size;background:var(--cr);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html:has(.ct-page){scroll-behavior:smooth}
 body:has(.ct-page) .fusion-footer{display:none!important}
@@ -88,10 +119,11 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page p{text-wrap:pretty}
 .ct-page .ct-intro{font-size:18px;max-width:800px;margin:12px 0 0}
 .ct-page .c-c{--tone:var(--c)}.ct-page .c-t2{--tone:var(--t2)}.ct-page .c-g{--tone:var(--g)}.ct-page .c-n{--tone:var(--n)}
-.ct-page .c-b{--tone:var(--b)}.ct-page .c-gr{--tone:var(--gr)}.ct-page .c-pu{--tone:var(--pu)}.ct-page .c-or{--tone:var(--or)}
+.ct-page .c-b{--tone:var(--b)}.ct-page .c-gr{--tone:var(--gr)}.ct-page .c-pu{--tone:var(--pu)}.ct-page .c-or{--tone:var(--or)}.ct-page .c-t{--tone:var(--t)}
 .ct-page .ct-ic{color:var(--tone)}
 .ct-page .ct-ic svg{width:100%;height:100%}
-.ct-page .ct-hand{font-family:'Caveat',cursive;font-weight:600;font-size:clamp(27px,2.7cqi,32px);line-height:1.1;color:var(--t2);margin:24px 0 0!important;transform:rotate(-2deg);transform-origin:left center}
+/* the tinted icon tile shared by the why, planning, topics and goal cards */
+.ct-page .ct-tile{flex:none;display:flex;align-items:center;justify-content:center;border-radius:13px;color:var(--tone);background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 17%,#fff),color-mix(in srgb,var(--tone) 6%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 16%,transparent);--hole:#fff}
 /* backdrop photo (IMG-04): behind the content, faint, no height of its own (U24); hidden and not downloaded on phones */
 .ct-page .ct-bd{position:absolute!important;inset:0;margin:0!important;pointer-events:none;overflow:hidden}
 .ct-page .ct-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;opacity:.22}
@@ -103,7 +135,7 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-btn:hover{transform:translateY(-2px)}
 .ct-page .ct-btn--c{background:var(--c3);color:#fff!important}
 .ct-page .ct-btn--c:hover{background:var(--c2)}
-.ct-page .ct-btn--o{background:#fff;color:var(--n)!important;border-color:var(--t)}
+.ct-page .ct-btn--o{background:#fff;color:var(--n)!important;border-color:#52B5BD}
 .ct-page .ct-btn--o:hover{background:var(--sea)}
 .ct-page .ct-btn--line{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.85)}
 .ct-page .ct-btn--line:hover{background:rgba(255,255,255,.14)}
@@ -113,39 +145,53 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--tk,var(--t2));color:#fff;display:flex;align-items:center;justify-content:center}
 .ct-page .ct-tick svg{width:14px;height:14px;stroke-width:2.8}
 
-/* 1 HERO: cream panel, photo with a curved edge */
-.ct-page #ct-hero{padding:0;background:linear-gradient(180deg,#FBF8F0,var(--cr))}
-.ct-page .ct-hero{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:stretch}
-.ct-page .ct-hero__panel{position:relative;padding:64px 36px 58px var(--gut)}
-.ct-page .ct-hero h1{font-size:clamp(40px,5.2cqi,64px)!important;line-height:1.04;margin-bottom:18px}
-.ct-page .ct-hero__sub{color:var(--n);font-size:clamp(18.5px,1.9cqi,21px);line-height:1.45;max-width:560px;margin:0 0 12px}
-.ct-page .ct-hero__lead{color:var(--ink);font-size:17px;max-width:540px;margin:0 0 28px}
-.ct-page .ct-hero__photo{position:relative;min-height:100%}
-.ct-page .ct-hero__photo .ct-img{position:absolute;inset:0;border-radius:0;clip-path:ellipse(100% 125% at 100% 50%)}
-/* 2 FORMATS STRIP */
-.ct-page #ct-formats{background:var(--sea);padding:0}
-.ct-page .ct-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:24px 0}
-.ct-page .ct-strip li{display:flex;align-items:center;gap:13px;padding:2px 16px;border-left:1px solid #B9D9DE;color:var(--ink);font-size:15px;line-height:1.3}
+/* 1 HERO (template-1 §1): cream panel; the photo fills the right side, its left edge cut by the panel's big curve */
+.ct-page #ct-hero{padding:0;background:radial-gradient(120% 95% at 0% 0%,#FFFDF7 0%,#FBF6EA 55%,var(--cr) 100%)}
+.ct-page .ct-hero{--f:clamp(40px,5.6cqi,68px);--split:max(44%,calc(var(--gut) + var(--f)*9.1 + 6px));position:relative;display:flex;align-items:center;min-height:clamp(480px,46cqi,600px)}
+.ct-page .ct-hero__panel{position:relative;z-index:1;width:var(--split);padding:60px 0 58px var(--gut)}
+.ct-page .ct-hero h1{font-size:var(--f)!important;line-height:1.02;letter-spacing:-.028em;max-width:9.1em;margin-bottom:20px}
+.ct-page .ct-hero__sub{color:var(--n);font-size:clamp(18.5px,1.9cqi,21.5px);line-height:1.45;max-width:540px;margin:0 0 12px}
+.ct-page .ct-hero__lead{color:var(--ink);font-size:17px;max-width:500px;margin:0 0 30px}
+.ct-page .ct-hero__photo{position:absolute;top:0;right:0;bottom:0;left:var(--split)}
+.ct-page .ct-hero__photo .ct-img{position:absolute;inset:0;-webkit-mask-image:radial-gradient(90% 118% at -72% 54%,transparent 99.4%,#000 100%);mask-image:radial-gradient(90% 118% at -72% 54%,transparent 99.4%,#000 100%)}
+/* 2 FORMATS STRIP: five facts, each an icon tile + a title line + one short line (all the same height) */
+.ct-page #ct-formats{background:linear-gradient(180deg,#E6F5F2,#EEF8F5);padding:0;border-bottom:1px solid #D3EAE5}
+.ct-page .ct-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:22px 0}
+.ct-page .ct-strip li{display:flex;align-items:center;gap:12px;min-width:0;padding:3px 14px;border-left:1px solid #A9D6D8}
 .ct-page .ct-strip li:first-child{border-left:0;padding-left:0}
 .ct-page .ct-strip li:last-child{padding-right:0}
-.ct-page .ct-strip strong{display:block;color:var(--n);font-weight:600;font-size:16px}
-.ct-page .ct-strip .ct-ic{flex:0 0 36px;width:36px;height:36px;--hole:var(--sea)}
+.ct-page .ct-strip .ct-tile{width:46px;height:46px;background:#fff;box-shadow:0 8px 16px -12px color-mix(in srgb,var(--tone) 80%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--tone) 24%,transparent)}
+.ct-page .ct-strip .ct-tile svg{width:26px;height:26px}
+.ct-page .ct-strip b{display:block;white-space:nowrap;color:var(--n);font-weight:600;font-size:15.5px;line-height:1.3}
+.ct-page .ct-strip small{display:block;white-space:nowrap;color:var(--ink);font-size:14px;line-height:1.35}
 
-/* 3 WHY: pastel quote cards, then three white promise cards */
-.ct-page .ct-quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:22px}
-.ct-page .ct-quote{border-radius:12px;background:var(--bg);border:1px solid color-mix(in srgb,var(--tone) 22%,transparent);padding:22px 20px 22px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-content:start}
-.ct-page .ct-quote>svg{width:20px;height:20px;margin-top:3px;color:var(--tone)}
-.ct-page .ct-quote blockquote{font-size:17px;line-height:1.5;color:var(--n);font-weight:500}
-.ct-page .ct-promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ct-page .ct-promise{background:#fff;display:flex;gap:18px;align-items:flex-start;padding:22px 22px 20px}
-.ct-page .ct-promise .ct-ic{flex:0 0 46px;width:46px;height:46px}
-.ct-page .ct-promise h3{font-size:20px;margin-bottom:4px}
-.ct-page .ct-promise p{font-size:16px}
+/* 3 WHY: heading and the three promises left; a board of four example statements (speech bubbles) right */
+.ct-page .ct-why{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:44px;align-items:center}
+.ct-page .ct-why .ct-head{margin-bottom:26px}
+.ct-page .ct-promises{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 24px;box-shadow:0 18px 36px -30px rgba(7,40,79,.5)}
+.ct-page .ct-promise{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;padding:17px 0}
+.ct-page .ct-promise+.ct-promise{border-top:1px dashed #D8E2E0}
+.ct-page .ct-promise .ct-tile{width:46px;height:46px}
+.ct-page .ct-promise .ct-tile svg{width:25px;height:25px}
+.ct-page .ct-promise h3{font-size:19px;margin:1px 0 3px}
+.ct-page .ct-promise p{font-size:15.8px;line-height:1.5}
+.ct-page .ct-board{position:relative;overflow:hidden;border-radius:24px;padding:26px 26px 52px;background:radial-gradient(90% 70% at 100% 0%,#E2F2F3 0%,rgba(226,242,243,0) 70%),radial-gradient(80% 60% at 0% 100%,#FBF0DA 0%,rgba(251,240,218,0) 70%),#fff;border:1px solid #DCEAE8;box-shadow:0 22px 44px -34px rgba(7,40,79,.55)}
+.ct-page .ct-board__label{position:relative;display:flex;align-items:center;gap:14px;font-family:var(--hf);font-weight:700;font-size:22px;letter-spacing:-.015em;line-height:1.2;color:var(--n);margin:0 0 20px!important}
+.ct-page .ct-board__label::after{content:"";flex:1;height:1px;background:#CFE3E2}
+.ct-page .ct-quotes{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+.ct-page .ct-quote{position:relative;margin:0;border-radius:16px 16px 16px 4px;background:var(--bg);padding:18px 18px 19px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-content:start;box-shadow:0 14px 26px -22px rgba(7,40,79,.5)}
+.ct-page .ct-quote::after{content:"";position:absolute;left:0;bottom:-11px;width:18px;height:12px;background:var(--bg);clip-path:polygon(0 0,100% 0,0 100%)}
+.ct-page .ct-quote:nth-child(even){transform:translateY(26px)}
+.ct-page .ct-quote>svg{width:22px;height:22px;margin-top:2px;color:var(--tone)}
+.ct-page .ct-quote blockquote{font-family:var(--hf);font-size:17.5px;line-height:1.42;font-weight:600;letter-spacing:-.005em;color:var(--n)}
 
-/* 4 ENQUIRY: deep-teal panel beside the white form card */
-.ct-page .ct-enq{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.ct-page .ct-enq__panel{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,#023F52 0%,var(--t) 55%,#0A6A78 100%);color:#fff;padding:48px 40px;display:flex;align-items:center}
-.ct-page .ct-enq__panel>div{position:relative;z-index:1}
+/* 4 ENQUIRY: image-led (BG-02: the template's beach and pier at Stage 4) under a deep-teal wash; a glass text panel beside
+   the white form card (the form itself unchanged). Dark and photographic, so it never blends into its pale neighbours. */
+.ct-page #ct-enquire{background:linear-gradient(135deg,#02394A 0%,var(--t) 60%,#0A6A78 100%);padding:calc(var(--pad) + 26px) 0;overflow:hidden}
+.ct-page .ct-bd--photo img{opacity:1}
+.ct-page .ct-bd--photo::after{background:linear-gradient(90deg,rgba(2,50,66,.9) 0%,rgba(3,62,82,.7) 40%,rgba(3,77,100,.3) 72%,rgba(3,77,100,.16) 100%),linear-gradient(0deg,rgba(2,50,66,.35),rgba(2,50,66,0) 45%)}
+.ct-page .ct-enq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:36px;align-items:center}
+.ct-page .ct-enq__panel{position:relative;border-radius:20px;padding:40px 36px;color:#fff;background:rgba(2,44,58,.45);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 26px 50px -32px rgba(0,0,0,.7)}
 .ct-page .ct-enq__panel .ct-eyebrow{color:#FFC74D}
 .ct-page .ct-enq__panel .ct-h2{color:#fff;font-size:clamp(30px,3.7cqi,42px)!important}
 .ct-page .ct-enq__panel .ct-intro{color:rgba(255,255,255,.92);font-size:17.5px}
@@ -157,7 +203,7 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-enq__mail{display:flex;gap:10px;align-items:center;margin:22px 0 0!important;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-size:16px;color:rgba(255,255,255,.88)}
 .ct-page .ct-enq__mail svg{flex:none;width:20px;height:20px;color:#FFC74D}
 .ct-page .ct-enq__mail a{color:#fff!important;font-weight:600;border-bottom:1px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
-.ct-page .ct-formcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -30px rgba(7,40,79,.55);padding:30px 32px}
+.ct-page .ct-formcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,20,30,.65);padding:30px 32px}
 .ct-page .ct-formhead{margin-bottom:18px}
 .ct-page .ct-formlabel{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--t);margin:0 0 8px}
 .ct-page .ct-formlabel::before{content:"";width:28px;height:2px;background:var(--c)}
@@ -209,10 +255,11 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-band p{flex:1 1 260px;margin:0;font-size:16.5px;line-height:1.4}
 .ct-page .ct-band strong{display:block;font-family:var(--hf);font-size:21px;letter-spacing:-.015em;color:var(--n)}
 
-/* 6 FIT: the photo bleeds to the page edge and is exactly as tall as the cards (U13) */
-.ct-page .ct-fit{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:20px;align-items:stretch;padding-right:var(--gut)}
-.ct-page .ct-fit__photo{position:relative;min-height:100%}
-.ct-page .ct-fit__photo .ct-img{position:absolute;inset:0;border-radius:0 14px 14px 0}
+/* 6 FIT: the photo card sits in the content column (same left edge as the heading, the grid's gap) and is exactly as tall
+   as the cards (U13; Tweaks 1: no bleed to the page edge) */
+.ct-page .ct-fit{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:14px;align-items:stretch}
+.ct-page .ct-fit__photo{position:relative;min-height:100%;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px -22px rgba(7,40,79,.45)}
+.ct-page .ct-fit__photo .ct-img{position:absolute;inset:0}
 .ct-page .ct-fitgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
 .ct-page .ct-fitcard{background:#fff;padding:20px 18px}
 .ct-page .ct-fitcard__top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
@@ -230,53 +277,66 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-step h3{font-size:21px;margin-bottom:6px}
 .ct-page .ct-step p{font-size:16.5px;max-width:250px;margin:0 auto}
 
-/* 8 TOPICS: 4×2 icon tiles + the coral tick list */
-.ct-page .ct-topics{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:30px;align-items:start}
+/* 8 TOPICS: 4×2 icon cards (one style, U25), then the goals card with the plan button at its end (D8 card band) */
 .ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ct-page .ct-topic{background:#fff;display:flex;flex-direction:column;overflow:hidden;color:var(--n)!important}
-.ct-page .ct-topic__art{height:96px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tone) 13%,#fff)}
-.ct-page .ct-topic__ic{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--tone);display:flex;align-items:center;justify-content:center;--hole:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.ct-page .ct-topic__ic svg{width:38px;height:38px}
-.ct-page .ct-topic:hover .ct-topic__ic{transform:scale(1.06)}
-.ct-page .ct-topic h3{display:flex;align-items:center;justify-content:center;flex:1;min-height:66px;padding:10px 12px;font-size:17px;line-height:1.25;text-align:center}
-.ct-page .ct-topic--all{background:var(--n)}
-.ct-page .ct-topic--all .ct-topic__art{background:rgba(255,255,255,.08)}
-.ct-page .ct-topic--all .ct-topic__ic{background:rgba(255,255,255,.12);color:#FFC74D}
-.ct-page .ct-topic--all h3{color:#fff}
-.ct-page .ct-goals{display:grid;gap:11px}
-.ct-page .ct-goals li{display:flex;gap:11px;align-items:flex-start;font-size:16px;line-height:1.4;color:var(--n)}
-.ct-page .ct-goals .ct-tick{--tk:var(--c3);flex-basis:22px;width:22px;height:22px;margin-top:1px}
+.ct-page .ct-topic{position:relative;background:#fff;border-radius:16px;padding:20px 20px 17px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;overflow:hidden;color:var(--n)!important}
+.ct-page .ct-topic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tone);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ct-page .ct-topic:hover::after{transform:scaleX(1)}
+.ct-page .ct-topic .ct-tile{width:56px;height:56px;border-radius:16px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ct-page .ct-topic .ct-tile svg{width:31px;height:31px}
+.ct-page .ct-topic:hover .ct-tile{transform:rotate(-4deg) scale(1.05)}
+.ct-page .ct-topic h3{flex:1;font-size:18.5px;line-height:1.22}
+.ct-page .ct-topic__go{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.2;color:var(--mut)}
+.ct-page .ct-topic__go svg{width:16px;height:16px;color:var(--tone);transition:transform .3s}
+.ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(4px)}
+.ct-page .ct-goalcard{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;align-items:stretch;margin-top:18px;padding:24px 24px 24px 28px;border-radius:20px;background:linear-gradient(120deg,#E3F3F4 0%,#F1F8F4 58%,#FBF1DC 100%);border:1px solid #D3E8E6}
+.ct-page .ct-goalcard__title{font-family:var(--hf);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.2;color:var(--n);margin:2px 0 16px!important}
+.ct-page .ct-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 26px}
+.ct-page .ct-goals li{display:flex;gap:11px;align-items:flex-start;font-size:15.8px;line-height:1.4;color:var(--n)}
+.ct-page .ct-goals .ct-tick{--tk:var(--c3);flex-basis:22px;width:22px;height:22px;margin-top:0}
 .ct-page .ct-goals .ct-tick svg{width:13px;height:13px}
-.ct-page .ct-topics__side .ct-btn{margin-top:22px;width:100%;white-space:normal;text-align:center;font-size:15.5px}
-.ct-page .ct-topics__side .ct-btn svg{color:var(--t2)}
+.ct-page .ct-goalcard__cta{background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px;box-shadow:0 16px 30px -24px rgba(7,40,79,.5)}
+.ct-page .ct-goalcard__cta .ct-tile{width:46px;height:46px}
+.ct-page .ct-goalcard__cta .ct-tile svg{width:25px;height:25px}
+.ct-page .ct-goalcard__cta p{font-size:15.8px;line-height:1.45;margin:0}
+.ct-page .ct-goalcard__cta strong{display:block;font-family:var(--hf);font-size:19px;letter-spacing:-.01em;color:var(--n);margin-bottom:3px}
+.ct-page .ct-goalcard__cta .ct-btn{width:100%;white-space:normal;text-align:center;font-size:15.5px;line-height:1.25}
 
-/* 9 LOCATIONS: text · map · tick card, on pale sea with the IMG-04 backdrop */
+/* 9 LOCATIONS: heading, count and districts left, the map card right; the four delivery options in one row below */
 .ct-page #ct-locations{background:var(--sea);overflow:hidden}
-.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center}
-.ct-page .ct-loc .ct-head{margin-bottom:18px}
-.ct-page .ct-loc .ct-h2{font-size:clamp(28px,3.1cqi,38px)!important}
-.ct-page .ct-loc__count{display:block;font-family:var(--hf);font-weight:700;font-size:24px;line-height:1.15;letter-spacing:-.015em;color:var(--n);margin:0 0 10px}
-.ct-page .ct-loclist{border-top:1px solid #BCD8DC}
-.ct-page .ct-loclist li{display:grid;gap:1px;padding:7px 0 6px;border-bottom:1px solid #CFE3E6;font-size:15.5px;line-height:1.35}
+.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ct-page .ct-loc .ct-head{margin-bottom:22px}
+.ct-page .ct-loc__count{display:flex;align-items:baseline;gap:10px;font-family:var(--hf);font-weight:700;font-size:23px;line-height:1.15;letter-spacing:-.015em;color:var(--n);margin:0 0 12px!important}
+.ct-page .ct-loc__count b{font-size:44px;line-height:.9;color:var(--c2)}
+.ct-page .ct-loclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-top:1px solid #BCD8DC}
+.ct-page .ct-loclist li{display:grid;gap:1px;padding:9px 0 8px;border-bottom:1px solid #CFE3E6;font-size:15px;line-height:1.35}
 .ct-page .ct-loclist b{font-weight:600;color:var(--n)}
 .ct-page .ct-loclist b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin:0 8px 1px 0}
-.ct-page .ct-map .kti-map{max-width:400px}
-.ct-page .ct-plans{background:#fff;border-radius:14px;padding:22px 22px;display:grid;gap:16px;box-shadow:0 18px 40px -30px rgba(7,40,79,.55)}
-.ct-page .ct-plan{display:flex;gap:13px;align-items:flex-start}
-.ct-page .ct-plan h3{font-size:18.5px;margin:0 0 2px}
-.ct-page .ct-plan p{font-size:15.5px;line-height:1.45}
+.ct-page .ct-loclist span{color:var(--mut);padding-left:17px}
+.ct-page .ct-mapcard{background:linear-gradient(180deg,#fff 0%,#F7FBFB 100%);border:1px solid #D2E6E8;border-radius:24px;padding:20px 22px;box-shadow:0 26px 50px -36px rgba(7,40,79,.6)}
+.ct-page .ct-map .kti-map{max-width:460px}
+.ct-page .ct-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.ct-page .ct-plan{background:#fff;border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.ct-page .ct-plan .ct-tile{width:46px;height:46px}
+.ct-page .ct-plan .ct-tile svg{width:25px;height:25px}
+.ct-page .ct-plan h3{font-size:18px;line-height:1.25;margin:0 0 4px}
+.ct-page .ct-plan p{font-size:15.3px;line-height:1.45}
 
-/* 10 REVIEWS: quote / logo rows shared by the three cards (subgrid) */
-.ct-page .ct-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ct-page .ct-test{background:#fff;padding:26px 26px 22px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;--tone:var(--t2)}
+/* 10 REVIEWS: warm sand band; a coloured quote badge on each card, logo plate + name rows shared by the cards (subgrid) */
+.ct-page #ct-testimonials{background:linear-gradient(180deg,#FCF3E1 0%,#FBF8F1 100%)}
+.ct-page .ct-testhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;margin-bottom:48px}
+.ct-page .ct-testhead .ct-head{margin-bottom:0;max-width:700px}
+.ct-page .ct-testlink{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:16px;line-height:1.3;color:var(--t)!important;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.ct-page .ct-testlink svg{width:16px;height:16px}
+.ct-page .ct-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
+.ct-page .ct-test{position:relative;margin:0;background:#fff;border:1px solid #EEE4CF;border-radius:18px;padding:40px 26px 22px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:20px;align-content:start;box-shadow:0 24px 44px -34px rgba(7,40,79,.55)}
 @supports (grid-template-rows:subgrid){.ct-page .ct-test{grid-row:span 2;grid-template-rows:subgrid}}
-.ct-page .ct-test__q{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.ct-page .ct-test__q>svg{width:34px;height:34px;color:#BFE3E8}
-.ct-page .ct-test blockquote{font-family:var(--hf);font-size:18px;line-height:1.5;color:var(--n)}
-.ct-page .ct-test cite{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding-top:16px;border-top:1px solid #DCE5E7;font-size:15px;font-weight:600;line-height:1.35;color:var(--n)}
-.ct-page .ct-test cite img{max-width:104px;max-height:58px;width:auto;height:auto;object-fit:contain;justify-self:start}
-.ct-page .ct-srcnote{font-size:15px;color:var(--ink);margin:18px 0 0}
-.ct-page .ct-srcnote a{color:var(--t)!important;border-bottom:1px solid currentColor}
+.ct-page .ct-test__mark{position:absolute;top:-23px;left:24px;width:46px;height:46px;border-radius:50%;background:var(--tone);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #FCF4E3}
+.ct-page .ct-test__mark svg{width:21px;height:21px}
+.ct-page .ct-test blockquote{font-family:var(--hf);font-weight:400;font-size:19.5px;line-height:1.5;color:var(--n)}
+.ct-page .ct-test cite{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding-top:18px;border-top:1px solid #EFE8DA;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--n)}
+.ct-page .ct-test__logo{height:58px;border-radius:10px;border:1px solid #E6ECEB;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px 10px}
+.ct-page .ct-test__logo img{max-width:100%;max-height:40px;width:auto;height:auto;object-fit:contain}
 
 /* 11 FAQ: two columns of five (user, 2026-11-25); every closed row has the same height */
 .ct-page .ct-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;align-items:start}
@@ -289,72 +349,71 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-faq__a{padding:0 54px 18px 20px;font-size:16.5px}
 .ct-page .ct-faq__a a{color:var(--t)!important;font-weight:600}
 
-/* 12 CTA: deep-teal band, IMG-03 fading in from the right */
+/* 12 CTA: deep-teal band, IMG-03 fading in from the right; the benefits stay within the buttons' width; a quiet strip at its foot */
 .ct-page #ct-cta{padding:0;overflow:hidden;background:var(--t)}
+.ct-page .ct-cta__main{position:relative}
+.ct-page .ct-cta__main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--t) 0%,var(--t) 46%,rgba(3,77,100,.78) 62%,rgba(3,77,100,.12) 100%)}
 .ct-page .ct-cta__bg{position:absolute;top:0;bottom:0;right:0;width:52%}
 .ct-page .ct-cta__bg .ct-img{height:100%;border-radius:0}
-.ct-page #ct-cta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--t) 0%,var(--t) 46%,rgba(3,77,100,.78) 62%,rgba(3,77,100,.12) 100%)}
-.ct-page .ct-cta{position:relative;z-index:1;padding:66px 32px 66px var(--gut);max-width:calc(var(--gut) + 680px)}
+.ct-page .ct-cta{position:relative;z-index:1;padding:66px 32px 60px var(--gut);max-width:calc(var(--gut) + 680px)}
 .ct-page .ct-cta .ct-eyebrow{color:#FFC74D}
 .ct-page .ct-cta .ct-h2{color:#fff;font-size:clamp(31px,4.2cqi,48px)!important;margin-bottom:14px}
-.ct-page .ct-cta__lead{color:rgba(255,255,255,.94);font-size:18.5px;max-width:560px;margin:0 0 22px}
-.ct-page .ct-cta__ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0 0 30px}
-.ct-page .ct-cta__ben li{display:flex;gap:11px;align-items:center;font-weight:500;font-size:16.8px;line-height:1.3;color:#fff}
+.ct-page .ct-cta__lead{color:rgba(255,255,255,.94);font-size:18.5px;max-width:560px;margin:0 0 24px}
+.ct-page .ct-cta__act{display:grid;width:max-content;max-width:100%;gap:26px}
+.ct-page .ct-cta__ben{width:0;min-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 18px}
+.ct-page .ct-cta__ben li{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;line-height:1.3;color:#fff}
 .ct-page .ct-cta__ben .ct-tick{--tk:#fff;color:var(--t)}
+.ct-page .ct-cta__strip{position:relative;z-index:1;background:#023A4B;border-top:1px solid rgba(255,255,255,.12)}
+.ct-page .ct-cta__strip ul{display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px;padding:16px 32px 16px var(--gut)}
+.ct-page .ct-cta__strip li{display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.35;color:rgba(255,255,255,.86)}
+.ct-page .ct-cta__strip svg{flex:none;width:18px;height:18px;color:#FFC74D}
+.ct-page .ct-cta__strip a{color:#fff!important;font-weight:600}
 
 /* ---------- container breakpoints (side header: the page column is narrower than the window) ---------- */
 @container ct (max-width:1150px){
- .ct-page .ct-hero__panel{padding-right:22px}
- .ct-page .ct-strip li{padding:2px 12px;gap:11px;font-size:14.5px}
- .ct-page .ct-strip strong{font-size:15.5px}
- .ct-page .ct-strip .ct-ic{flex-basis:32px;width:32px;height:32px}
  .ct-page .ct-btn{font-size:16px;padding:2px 18px 0}
- .ct-page .ct-promise{padding:20px 18px;gap:14px}
- .ct-page .ct-promise h3{font-size:19px}
- .ct-page .ct-topics{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-topics__side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 30px;align-items:end}
- .ct-page .ct-goals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
- .ct-page .ct-topics__side .ct-btn{width:auto;margin-top:0}
  .ct-page .ct-fitgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ct-page .ct-why{gap:32px}
+ .ct-page .ct-board{padding:24px 20px 50px}
 }
-@container ct (max-width:960px){
- .ct-page .ct-loc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .ct-page .ct-loc__text{grid-column:1/-1}
- .ct-page .ct-loc__text .ct-loclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
- .ct-page .ct-hero{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-hero__panel{padding:48px 32px 44px}
- .ct-page .ct-hero__photo{min-height:0;aspect-ratio:16/9}
- .ct-page .ct-hero__photo .ct-img{clip-path:ellipse(120% 100% at 50% 100%)}
- .ct-page .ct-faq summary{min-height:74px}
+@container ct (max-width:1060px){
  .ct-page .ct-strip{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}
  .ct-page .ct-strip li{grid-column:span 2}
  .ct-page .ct-strip li:nth-child(n+4){grid-column:span 3}
  .ct-page .ct-strip li:nth-child(4){border-left:0;padding-left:0}
- .ct-page .ct-quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ct-page .ct-promises{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ct-page .ct-strip li:nth-child(3){padding-right:0}
+ .ct-page .ct-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container ct (max-width:960px){
+ .ct-page .ct-hero{display:block;min-height:0}
+ .ct-page .ct-hero__panel{width:auto;padding:48px 32px 40px}
+ .ct-page .ct-hero__photo{position:relative;left:auto;aspect-ratio:16/9}
+ .ct-page .ct-hero__photo .ct-img{-webkit-mask-image:radial-gradient(75% 55% at 50% -28%,transparent 99.4%,#000 100%);mask-image:radial-gradient(75% 55% at 50% -28%,transparent 99.4%,#000 100%)}
+ .ct-page .ct-faq summary{min-height:74px}
+ .ct-page .ct-why,.ct-page .ct-loc{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-mapcard{max-width:520px;width:100%;justify-self:center}
  .ct-page .ct-enq,.ct-page .ct-ways,.ct-page .ct-tests{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-way,.ct-page .ct-test{grid-row:auto;grid-template-rows:auto}
- .ct-page .ct-fit{grid-template-columns:minmax(0,1fr);padding:0 32px}
+ .ct-page .ct-fit{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-fit__photo{min-height:0;aspect-ratio:16/9}
- .ct-page .ct-fit__photo .ct-img{border-radius:14px}
  .ct-page .ct-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
  .ct-page .ct-steps::before{display:none}
  .ct-page .ct-step{grid-row:auto;grid-template-rows:auto}
  .ct-page .ct-step__n{box-shadow:none}
  .ct-page .ct-topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ct-page .ct-goalcard{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-cta__bg{width:100%;opacity:.35}
- .ct-page #ct-cta::after{background:linear-gradient(90deg,var(--t) 0%,rgba(3,77,100,.92) 60%,rgba(3,77,100,.75) 100%)}
+ .ct-page .ct-cta__main::after{background:linear-gradient(90deg,var(--t) 0%,rgba(3,77,100,.92) 60%,rgba(3,77,100,.75) 100%)}
  .ct-page .ct-cta{padding:56px 32px;max-width:760px}
+ .ct-page .ct-cta__strip ul{padding:16px 32px}
 }
 @container ct (max-width:719px){
- .ct-page .ct-faqs{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-loc,.ct-page .ct-loc__text .ct-loclist,.ct-page .ct-goals,.ct-page .ct-topics__side{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-topics__side .ct-btn{width:100%}
+ .ct-page .ct-faqs,.ct-page .ct-goals,.ct-page .ct-loclist{grid-template-columns:minmax(0,1fr)}
 }
 @container ct (max-width:640px){
  .ct-page{--pad:40px}
  .ct-page .ct-section{--pad:40px}
- .ct-page .ct-wrap,.ct-page .ct-fit{padding:0 18px}
+ .ct-page .ct-wrap{padding:0 18px}
  .ct-page .ct-intro{font-size:17px}
  .ct-page .ct-hero__panel{padding:40px 18px 36px}
  .ct-page .ct-btns{flex-direction:column;align-items:stretch}
@@ -362,34 +421,41 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-strip{grid-template-columns:minmax(0,1fr);padding:8px 0;row-gap:0}
  .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;border-left:0;border-top:1px solid #C3DEE2;padding:11px 0}
  .ct-page .ct-strip li:first-child{border-top:0}
- .ct-page .ct-quotes,.ct-page .ct-fitgrid,.ct-page .ct-steps,.ct-page .ct-cta__ben{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-quotes,.ct-page .ct-fitgrid,.ct-page .ct-steps,.ct-page .ct-plans{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-quote:nth-child(even){transform:none}
+ .ct-page .ct-board{padding:22px 16px 32px}
+ .ct-page .ct-promises{padding:2px 18px}
  .ct-page .ct-fitgrid{grid-auto-rows:auto}
  .ct-page .ct-topicgrid{gap:12px}
- .ct-page .ct-topic__art{height:80px}
- .ct-page .ct-topic__ic{width:56px;height:56px}
- .ct-page .ct-topic__ic svg{width:30px;height:30px}
- .ct-page .ct-topic h3{font-size:16px;min-height:60px;padding:8px}
- .ct-page .ct-enq__panel{padding:36px 22px;border-radius:12px}
+ .ct-page .ct-topic{padding:16px 16px 14px;gap:10px}
+ .ct-page .ct-topic .ct-tile{width:48px;height:48px;border-radius:14px}
+ .ct-page .ct-topic .ct-tile svg{width:27px;height:27px}
+ .ct-page .ct-topic h3{font-size:17px}
+ .ct-page .ct-goalcard{padding:20px 16px}
+ .ct-page .ct-enq__panel{padding:30px 20px;border-radius:14px}
  .ct-page .ct-formcard{padding:22px 18px;border-radius:12px}
  .ct-page .ct-way{padding:22px 20px;grid-template-columns:50px minmax(0,1fr);column-gap:14px}
  .ct-page .ct-way__n{width:48px;height:48px;font-size:23px}
  .ct-page .ct-way__ic{width:50px;height:50px}
  .ct-page .ct-way__ic svg{width:26px;height:26px}
  .ct-page .ct-band .ct-btn{flex:1 1 100%}
- .ct-page .ct-test{padding:22px 20px 20px}
- .ct-page .ct-test__q{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-test__q>svg{width:28px;height:28px}
+ .ct-page .ct-test{padding:36px 20px 20px}
+ .ct-page .ct-test blockquote{font-size:18px}
  .ct-page .ct-faq summary{min-height:76px;padding:12px 16px 10px;font-size:16.5px}
  .ct-page .ct-faq__a{padding:0 16px 16px}
- .ct-page .ct-cta{padding:48px 18px}
+ .ct-page .ct-mapcard{padding:14px}
+ .ct-page .ct-cta{padding:48px 18px 44px}
+ .ct-page .ct-cta__act{width:auto}
+ .ct-page .ct-cta__strip ul{padding:14px 18px;flex-direction:column;align-items:flex-start}
 }
 @container ct (max-width:400px){
  .ct-page .ct-test cite{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-test__logo{justify-self:start;width:140px}
  .ct-page .ct-hero h1{font-size:36px!important}
+ .ct-page .ct-cta__ben{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-topicgrid{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-topic{flex-direction:row}
- .ct-page .ct-topic__art{flex:0 0 80px;height:auto;min-height:64px}
- .ct-page .ct-topic h3{justify-content:flex-start;text-align:left;padding:8px 16px}
+ .ct-page .ct-topic{flex-direction:row;align-items:center;gap:14px}
+ .ct-page .ct-topic__go>span{display:none}
 }
 /* photos: hidden on phones (viewport ≤767px) only; the starter's container rule must not hide them on narrow desktops */
 @media (min-width:768px){.ct-page .ct-lowhide{display:block}}
@@ -404,55 +470,57 @@ def sec(sid, body, cls=""):
     H.append(f'<section id="{X}-{sid}" class="{X}-section{" " + cls if cls else ""}">{body}</section>')
 def wrap(body): return f'<div class="ct-wrap">{body}</div>'
 def photo(slot, hero=False, pos="center"): return ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
-def bd(slot):
+def bd(slot, cls=""):
     """A photo behind a section's content (U24): never read out, hidden and not downloaded on phones."""
     src, mid, w, h, _ = PHOTOS[slot]
-    return (f'<figure class="ct-bd" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
+    return (f'<figure class="ct-bd{" " + cls if cls else ""}" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
             f'<img src="{UP}{src}" alt="" data-standin="{mid}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture></figure>')
 def ask(cls="ct-btn--c"): return f'<a class="ct-btn {cls}" href="#ct-enquire">Get a Custom Proposal {I("arrow")}</a>'
 def browse(cls): return ext(COURSES, f'Browse Corporate Courses {I("arrow")}', f"ct-btn {cls}")
+def tl(i): return f'<span class="ct-tile">{I(i)}</span>'
 
-# ---------------------------------------------------------------- 1 HERO (no eyebrow, U23)
+# ---------------------------------------------------------------- 1 HERO (no eyebrow, U23; no handwritten line: not in the template, Tweaks 1)
 sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">
 <h1>Customized Corporate Training in {COUNTRY}</h1>
 <p class="ct-hero__sub">Practical, relevant training that helps your team grow, perform and make a bigger impact.</p>
 <p class="ct-hero__lead">Knowles helps organizations run existing courses, customize proven programs or build bespoke learning.</p>
 <div class="ct-btns">{ask()}{browse("ct-btn--o")}</div>
-<p class="ct-hand">Stronger people, brighter {COUNTRY}</p>
 </div><div class="ct-hero__photo">{photo("IMG-01", hero=True, pos="60% 40%")}</div></div>''')
 
-# ---------------------------------------------------------------- 2 FORMATS STRIP
-strip = [("team", "c", "In-house training", f"at your office in {COUNTRY}"), ("laptop", "t2", "Live online", f"anywhere in {COUNTRY}"),
-         ("team", "g", "Blended learning", "in person and online"), ("gear", "n", "1,500+ courses", "to choose from or customize"),
-         ("target", "c", "Tailored", "to your team and goals")]
+# ---------------------------------------------------------------- 2 FORMATS STRIP (two short lines each, so every fact is the same height)
+strip = [("office", "c", "In-house training", "at your workplace"), ("live", "t2", "Live online", f"anywhere in {COUNTRY}"),
+         ("blend", "g", "Blended learning", "in person + online"), ("books", "n", "1,500+ courses", "to run or customize"),
+         ("sliders", "t", "Tailored", "to your team and goals")]
 sec("formats", wrap('<ul class="ct-strip" aria-label="Training formats">' + "".join(
-    f'<li><span class="ct-ic c-{c}">{I(i)}</span><span><strong>{t}</strong>{d}</span></li>' for i, c, t, d in strip) + "</ul>"))
+    f'<li class="c-{c}">{tl(i)}<span><b>{t}</b><small>{d}</small></span></li>' for i, c, t, d in strip) + "</ul>"))
 
 # ---------------------------------------------------------------- 3 WHY (example statements, not testimonials: no names or companies)
 quotes = [("b", "#E6F1FB", "Our new supervisors were promoted for their technical skills, not for leading people."),
           ("g", "#FDF3DA", "Our front-line staff need more confidence with difficult customers."),
           ("t2", "#DFF3F1", "Our teams in different districts don’t communicate well with each other."),
           ("c", "#FDE8E3", "We want training our people can use at work the next day.")]
-promises = [("doc", "c", "No training brief needed", "Just tell us what you’re looking for in a few lines. We’ll take it from there."),
-            ("clockf", "b", "We reply within one working day", "Your enquiry goes straight to our training consultants."),
-            ("chat", "t2", "Ask before you commit", "Discuss with our team, get your questions answered, and explore options. No obligation.")]
-sec("why", wrap(
-    head("Why customized training", "Start with what you see at work",
-         "Tell us what’s getting in the way and we’ll help you find the right training or a program design that fits your team, your goals and your budget. You don’t need to diagnose the training need yourself.")
-    + '<div class="ct-quotes">' + "".join(f'<figure class="ct-quote c-{c}" style="--bg:{bg}">{I("quote")}<blockquote>{q}</blockquote></figure>' for c, bg, q in quotes) + "</div>"
-    + '<div class="ct-promises">' + "".join(f'<div class="ct-promise ct-card ct-hover c-{c}"><span class="ct-ic">{I(i)}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, c, t, d in promises) + "</div>"))
+promises = [("note", "c", "No training brief needed", "Just tell us what you’re looking for in a few lines. We’ll take it from there."),
+            ("clockd", "b", "We reply within one working day", "Your enquiry goes straight to our training consultants."),
+            ("chatd", "t2", "Ask before you commit", "Discuss with our team, get your questions answered, and explore options. No obligation.")]
+sec("why", wrap('<div class="ct-why"><div class="ct-why__lead">'
+    + head("Why customized training", "Start with what you see at work",
+           "Tell us what’s getting in the way and we’ll help you find the right training or a program design that fits your team, your goals and your budget. You don’t need to diagnose the training need yourself.")
+    + '<ul class="ct-promises">' + "".join(f'<li class="ct-promise c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in promises) + "</ul></div>"
+    + '<div class="ct-board"><p class="ct-board__label">Sound familiar?</p><div class="ct-quotes">'
+    + "".join(f'<figure class="ct-quote c-{c}" style="--bg:{bg}">{I("quote")}<blockquote>{q}</blockquote></figure>' for c, bg, q in quotes)
+    + "</div></div></div>"))
 
-# ---------------------------------------------------------------- 4 ENQUIRY (the reference layout: a solid panel beside the form card; the panel copy from the mock-up)
+# ---------------------------------------------------------------- 4 ENQUIRY (image-led, Tweaks 1: BG-02 under a teal wash; the glass panel's copy from the mock-up; form unchanged)
 MAIL = '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'
-needs = [("bulb", "Ideas for your team"), ("grid", "Program options"), ("target", "A custom recommendation")]
-sec("enquire", wrap(f'''<div class="ct-enq"><div class="ct-enq__panel"><div>
+needs = [("bulbd", "Ideas for your team"), ("tiles", "Program options"), ("focus", "A custom recommendation")]
+sec("enquire", bd("BG-02", "ct-bd--photo") + wrap(f'''<div class="ct-enq"><div class="ct-enq__panel">
 {head("Enquire", "What would you like your team to achieve?", "Share a few details and we’ll get back to you with ideas, options or a custom recommendation, with no obligation.")}
 <ul class="ct-enq__list">{"".join(f'<li><i>{I(i)}</i><span>{t}</span></li>' for i, t in needs)}</ul>
 <p class="ct-enq__mail">{I("mail")}<span>Prefer email? {MAIL}</span></p>
-</div></div>
+</div>
 <div class="ct-formcard"><div class="ct-formhead"><p class="ct-formlabel">Enquiry form</p><h3>Tell us your training requirements.</h3><p>We reply within one working day.</p></div>
 <div class="ct-form">[forminator_form id="{FORM_ID}"]</div>
-<p class="ct-formnote">{I("lock")}<span>We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</span></p></div></div>'''), "ct-sea")
+<p class="ct-formnote">{I("lock")}<span>We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</span></p></div></div>'''))
 
 # ---------------------------------------------------------------- 5 APPROACH
 ways = [("1", "var(--n)", "var(--t)", "#E6F1FB", "var(--b)", "Ready to use", "Run an existing course", "doc", "Choose from 1,500+ proven courses, ready to deliver."),
@@ -473,10 +541,10 @@ fit = [("target", "c", "Objectives and content", "Focus on the outcomes that mat
        ("person", "g", "Roles and experience levels", "Adapt for different roles and seniority levels."),
        ("clock", "pu", "Duration and format", "Choose the right length and delivery mode."),
        ("route", "or", "Sequence and pathways", "Build a journey across multiple topics.")]
-sec("fit", wrap(head("Who it’s for", "What we can fit to your team", f"Every program is designed and delivered with {COUNTRY} in mind."))
+sec("fit", wrap(head("Who it’s for", "What we can fit to your team", f"Every program is designed and delivered with {COUNTRY} in mind.")
     + f'<div class="ct-fit"><div class="ct-fit__photo">{photo("IMG-02", pos="50% 35%")}</div><div class="ct-fitgrid">'
     + "".join(f'<div class="ct-fitcard ct-card ct-hover c-{c}"><div class="ct-fitcard__top"><span class="ct-ic">{I(i)}</span><h3>{t}</h3></div><p>{d}</p></div>' for i, c, t, d in fit)
-    + "</div></div>")
+    + "</div></div>"))
 
 # ---------------------------------------------------------------- 7 JOURNEY
 steps = [("t2", "Tell us your priorities", "Talk to us about your goals, team and context."),
@@ -489,52 +557,55 @@ sec("journey", wrap(
 
 # ---------------------------------------------------------------- 8 TOPICS (pages and hub tabs with content, section-map.md §8; never the empty category pages)
 HUB = lambda tab: COURSES + S.tab(tab)
-topics = [("team", "c", "Leadership", SITE + "/leadership-training-courses-in-belize/"),
-          ("talk", "t2", "Communication", HUB("Communication Skills")),
-          ("meet", "g", "Interpersonal Communication", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-belize/"),
-          ("head", "n", "Customer Service", HUB("Customer Service")),
-          ("rise", "c", "Sales &amp; Business Development", HUB("Sales")),
-          ("person", "t2", "Personal Effectiveness", HUB("Personal Development")),
-          ("leaf", "g", "Soft Skills", HUB("Career Skills"))]          # no Soft Skills tab on the hub: Career Skills (Q2, approved)
-def tile(i, c, t, u, cls=""):
-    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}" href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art"><span class="ct-topic__ic">{I(i)}</span></span>'
-            f'<h3>{t}</h3></a>')
+topics = [("summit", "c", "Leadership", SITE + "/leadership-training-courses-in-belize/"),
+          ("chat2", "t2", "Communication", HUB("Communication Skills")),
+          ("pair", "g", "Interpersonal Communication", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-belize/"),
+          ("headset", "n", "Customer Service", HUB("Customer Service")),
+          ("growth", "c", "Sales &amp; Business Development", HUB("Sales")),
+          ("focus", "t2", "Personal Effectiveness", HUB("Personal Development")),
+          ("heart", "g", "Soft Skills", HUB("Career Skills"))]          # no Soft Skills tab on the hub: Career Skills (Q2, approved)
+def tile(i, c, t, u, go="Explore"):
+    return (f'<a class="ct-topic ct-card ct-hover c-{c}" href="{u}" target="_blank" rel="noopener">{tl(i)}<h3>{t}</h3>'
+            f'<span class="ct-topic__go"><span>{go}</span>{I("arrow")}</span></a>')
 goals = ["Build a high-performing team", "Improve service and client satisfaction", "Strengthen leadership, communication and collaboration",
          "Increase productivity and accountability", "Support change and innovation", "Develop future leaders",
          "Create a positive workplace culture", f"Address industry-specific needs in {COUNTRY}"]
 sec("topics", wrap(
     head("Training topics", "What does your team need to strengthen?", f"Pick a starting point. Every topic can be tailored to your team in {COUNTRY}.")
-    + '<div class="ct-topics"><div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("grid", "n", "See all courses", COURSES, " ct-topic--all") + "</div>"
-    + '<div class="ct-topics__side"><ul class="ct-goals">' + "".join(f'<li><span class="ct-tick">{I("check")}</span><span>{g}</span></li>' for g in goals) + "</ul>"
-    + f'<a class="ct-btn ct-btn--o" href="#ct-enquire">{I("doc")}Request a Customized Training Plan</a></div></div>'))
+    + '<div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("tiles", "t", "See all courses", COURSES, "Course hub") + "</div>"
+    + '<div class="ct-goalcard"><div><p class="ct-goalcard__title">Goals we can build your program around</p><ul class="ct-goals">'
+    + "".join(f'<li><span class="ct-tick">{I("check")}</span><span>{g}</span></li>' for g in goals) + "</ul></div>"
+    + f'<div class="ct-goalcard__cta c-c">{tl("note")}<p><strong>One plan for several goals</strong>Tell us which goals matter most and we’ll map the right topics to them.</p>'
+    + f'<a class="ct-btn ct-btn--c" href="#ct-enquire">Request a Customized Training Plan {I("arrow")}</a></div></div>'))
 
 # ---------------------------------------------------------------- 9 LOCATIONS (the country's one map: ../map/map-config.json → page, 9 cities in 5 districts)
 M = kb.country_map(os.path.join(HERE, ".."))
-plans = [(f"Multi-site delivery across {COUNTRY}", "One program, delivered at your offices in different towns."),
-         ("Multiple cohorts and phased rollouts", "Several groups across training dates, or a rollout in phases."),
-         ("Pilot sessions", "Start with one session before committing to the full program."),
-         ("In-person, virtual or blended", "Choose the mix that suits each team and location.")]
+plans = [("pins", "c", f"Multi-site delivery across {COUNTRY}", "One program, delivered at your offices in different towns."),
+         ("layers", "t2", "Multiple cohorts and phased rollouts", "Several groups across training dates, or a rollout in phases."),
+         ("sprout", "g", "Pilot sessions", "Start with one session before committing to the full program."),
+         ("blend", "n", "In-person, virtual or blended", "Choose the mix that suits each team and location.")]
 sec("locations", bd("BG-01") + wrap(
     f'''<div class="ct-loc"><div class="ct-loc__text">{head(f"Across {COUNTRY}", "Planning for several teams or sites?", f"We can design a multi-site rollout across {COUNTRY}. Whether your teams are in Belize City, San Pedro, Belmopan, Dangriga or Punta Gorda, we’ll tailor the program to your structure, schedule and goals.")}
-<p class="ct-loc__count">{len(M.cities)} locations across {len(M.regions)} districts</p><ul class="ct-loclist">{"".join(f'<li><b>{r}</b><span>{" · ".join(c)}</span></li>' for r, c in M.regions)}</ul></div>
-<div class="ct-map">{M.svg()}</div>
-<ul class="ct-plans">{"".join(f'<li class="ct-plan"><span class="ct-tick">{I("check")}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for t, d in plans)}</ul></div>'''))
+<p class="ct-loc__count"><b>{len(M.cities)}</b><span>locations across {len(M.regions)} districts</span></p><ul class="ct-loclist">{"".join(f'<li><b>{r}</b><span>{" · ".join(c)}</span></li>' for r, c in M.regions)}</ul></div>
+<div class="ct-mapcard"><div class="ct-map">{M.svg()}</div></div></div>
+<ul class="ct-plans">{"".join(f'<li class="ct-plan ct-card c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in plans)}</ul>'''))
 
-# ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page 72688, read 2026-11-26; Singapore clients, Q1 approved;
-# cards show logo, quote and name, no course, no date: shared/rules/content-rules.md → Testimonial card format)
-tests = [("Good if can also tailor to the level of participants in the workshop (similar to how it was conducted today). The trainer is very flexible!",
-          "Singapore Institute of Management Group Limited", "2023/05/Singapore-Institute-of-Management-Group-Limited-200x96-1.png", 200, 96),
-         ("It’s a great session with Karan, really appreciate the well-planned training materials and his facilitating skills",
+# ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page 72688; Tweaks 1, 2026-11-27: three of similar
+# length. Records: Customer Service Skills Course, February 11, 2021 · Resilience in Business Course, December 11, 2020 · Mentoring
+# Course, March 18, 2021. Cards show logo, quote and name only: shared/rules/content-rules.md → Testimonial card format)
+tests = [("c", "Yes, it is a very good course to understand how to handle customers and hope to have good service skills",
+          "Alexandra Hospital", "2023/05/Alexandra-Hospital-200x75-1.png", 200, 75),
+         ("t2", "It’s a great session with Karan, really appreciate the well-planned training materials and his facilitating skills",
           "Global PSA Singapore", "2023/05/Global-PSA-Singapore.png", 168, 81),
-         ("The Trainer has been an excellent Coach who brought life to his training … I was totally engaged in his training and was able to pick up the theoretical information from his excellent communication skill.",
-          "FrieslandCampina Development Centre AMEA Pte Ltd", "2023/05/Friesland.png", 200, 132)]
+         ("g", "Sharing of the experience as a mentor and mentee and being able to discuss how I could design the mentoring programme.",
+          "Eu Yan Sang", "2023/05/Eu-Yan-Sang2-200x32-1.png", 200, 32)]
 sec("testimonials", wrap(
-    head("Client reviews", "What clients say", "Feedback from organizations we have trained, published word for word on our reviews page.")
+    '<div class="ct-testhead">' + head("Client reviews", "What clients say", "Feedback from organizations we have trained, published word for word on our reviews page.")
+    + ext(REVIEWS, f'Read more client reviews {I("arrow")}', "ct-testlink") + "</div>"
     + '<div class="ct-tests">' + "".join(
-        f'<figure class="ct-test ct-card ct-hover"><div class="ct-test__q">{I("quote")}<blockquote>{q}</blockquote></div>'
-        f'<cite><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{org}</span></cite></figure>'
-        for q, org, logo, w, h in tests) + "</div>"
-    + f'<p class="ct-srcnote">Read more on our {ext(REVIEWS, "client reviews page")}.</p>'), "ct-white")
+        f'<figure class="ct-test ct-hover c-{c}"><span class="ct-test__mark">{I("quote")}</span><blockquote>{q}</blockquote>'
+        f'<cite><span class="ct-test__logo"><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async"></span><span>{org}</span></cite></figure>'
+        for c, q, org, logo, w, h in tests) + "</div>"))
 
 # ---------------------------------------------------------------- 11 FAQ (answers from KTI's published information: section-map.md → Facts)
 FAQS = [
@@ -555,13 +626,16 @@ sec("faq", wrap(
     head("FAQ", "Questions we are asked most", f"Quick answers about customizing, delivering and booking corporate training in {COUNTRY}. Something not covered here? Add it to your enquiry.")
     + '<div class="ct-faqs">' + "".join('<div class="ct-faqcol">' + "".join(faq(q, a) for q, a in part) + "</div>" for part in (FAQS[:5], FAQS[5:])) + "</div>"))
 
-# ---------------------------------------------------------------- 12 CLOSING CTA (buttons = the hero's; no handwritten line: U21 spacing, and it would sit by the photo)
-bens = ["Tailored to your goals", "Practical and relevant learning", f"Support for teams across {COUNTRY}", "Results that make a difference"]
-sec("cta", f'''<div class="ct-cta__bg">{photo("IMG-03", pos="center")}</div><div class="ct-cta">
+# ---------------------------------------------------------------- 12 CLOSING CTA (buttons = the hero's; no handwritten line). Tweaks 1: the benefits shortened to stay
+# within the two buttons' width (user: "shorten it or remove items if needed"); a quiet strip at the foot (published facts only)
+bens = ["Tailored to your goals", "Practical learning", f"Support across {COUNTRY}", "Results that matter"]
+facts = [("clock", "We reply within 1 working day"), ("mail", MAIL), ("pin", f"In-house and live online across {COUNTRY}")]
+sec("cta", f'''<div class="ct-cta__main"><div class="ct-cta__bg">{photo("IMG-03", pos="center")}</div><div class="ct-cta">
 <p class="ct-eyebrow">Next step</p><h2 class="ct-h2">Let us help you take your next step</h2>
 <p class="ct-cta__lead">Talk to our team about your goals. We’re ready to design a training solution that makes a real difference in {COUNTRY}.</p>
-<ul class="ct-cta__ben">{"".join(f'<li><span class="ct-tick">{I("check")}</span><span>{b}</span></li>' for b in bens)}</ul>
-<div class="ct-btns">{ask()}{browse("ct-btn--line")}</div></div>''')
+<div class="ct-cta__act"><ul class="ct-cta__ben">{"".join(f'<li><span class="ct-tick">{I("check")}</span><span>{b}</span></li>' for b in bens)}</ul>
+<div class="ct-btns">{ask()}{browse("ct-btn--line")}</div></div></div></div>
+<div class="ct-cta__strip"><ul>{"".join(f'<li>{I(i)}<span>{t}</span></li>' for i, t in facts)}</ul></div>''')
 
 # ---------------------------------------------------------------- GLOBAL FOOTER (shared/rules/footer.md): category links = pages or hub tabs with content
 CATS = [("Leadership Training", SITE + "/leadership-training-courses-in-belize/"),
@@ -571,13 +645,13 @@ CATS = [("Leadership Training", SITE + "/leadership-training-courses-in-belize/"
         ("Personal Development", HUB("Personal Development")), ("Conflict Resolution", HUB("Conflict Resolution and Mediation"))]
 H.append(ks.site_footer(X, S, CATS, spelling="US"))
 
-# U21: handwritten lines 2–3 sections apart (only the hero has one here)
+# U21: handwritten lines 2–3 sections apart (none on this page since Tweaks 1)
 _at = [i for i, x in enumerate(H) if "ct-hand" in x]
 assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"U21: handwritten lines at sections {_at}"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">\n')
-CSS = (ks.base_css(X, D["VARS"], D["ROT"], fonts=("Inter", "Source Serif 4")) + CSS
+         '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
+CSS = (ks.base_css(X, D["VARS"], D["ROT"], fonts=("Inter", "Fraunces")) + CSS
        + ks.map_css(X, D["ROT"], style=M.page.get("style")) + ks.footer_css(X, "var(--t)"))
 n = ks.write_page(OUT, X, CSS, H, ks.base_js(X), FONTS)
 print(f"{OUT}: {n} bytes")
