@@ -11,7 +11,8 @@ the two-column FAQ, the backdrop figure. After the first save the website is the
 page that has had tweaks (shared/PIPELINE.md → Saving).
 Tweaks 1 (2026-11-27) was made here and saved whole (the saved page still equalled this file's output, sha a3651850544e319d),
 so this file = the page after Tweaks 1. Tweaks 2 (2026-11-27) the same way (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4) and
-Tweaks 3 (→ 6a9cd1674bdc1e61) and Tweaks 4 (→ 18f3126efa5b1d3b = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
+Tweaks 3 (→ 6a9cd1674bdc1e61), Tweaks 4 (→ 18f3126efa5b1d3b)
+and Tweaks 5 (→ 88783c4c105a4472 = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
 """
 import os, sys
 
@@ -148,8 +149,8 @@ body:has(.ct-page) #main{padding:0!important}
 
 /* 1 HERO (template-1 §1): cream panel; the photo fills the right side, its left edge cut by the panel's big curve */
 .ct-page #ct-hero{padding:0;background:radial-gradient(120% 95% at 0% 0%,#FFFDF7 0%,#FBF6EA 55%,var(--cr) 100%)}
-.ct-page .ct-hero{--f:clamp(40px,5.6cqi,68px);--split:max(44%,calc(var(--gut) + var(--f)*9.1 + 6px));position:relative;display:flex;align-items:center;min-height:clamp(480px,46cqi,600px)}
-.ct-page .ct-hero__panel{position:relative;z-index:1;width:var(--split);padding:60px 0 58px var(--gut)}
+.ct-page .ct-hero{--f:clamp(40px,5.6cqi,68px);--split:max(44%,calc(var(--gut) + var(--f)*9.1 + 6px));position:relative;display:flex;align-items:center;min-height:clamp(440px,38cqi,500px)}
+.ct-page .ct-hero__panel{position:relative;z-index:1;width:var(--split);padding:52px 0 34px var(--gut)}
 .ct-page .ct-hero h1{font-size:var(--f)!important;line-height:1.06;letter-spacing:-.012em;max-width:9.1em;margin-bottom:20px}
 .ct-page .ct-hero h1 span{display:block}
 .ct-page .ct-hero__sub{color:var(--n);font-size:clamp(18.5px,1.9cqi,21.5px);line-height:1.45;max-width:540px;margin:0 0 12px}
@@ -157,18 +158,18 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-hero__photo{position:absolute;top:0;right:0;bottom:0;left:var(--split)}
 .ct-page .ct-hero__photo .ct-img{position:absolute;inset:0;-webkit-mask-image:radial-gradient(90% 118% at -72% 54%,transparent 99.4%,#000 100%);mask-image:radial-gradient(90% 118% at -72% 54%,transparent 99.4%,#000 100%)}
 /* 2 FORMATS STRIP: five facts, each an icon tile + a title line + one short line (all the same height) */
-.ct-page #ct-formats{background:#CFE8E3;padding:0;border-top:1px solid #B9DCD5;border-bottom:1px solid #B9DCD5}
+/* the fact strips' palette (Tweaks 5): @@STRIP */
+.ct-page #ct-formats{background:var(--sb);padding:0;border-top:1px solid var(--sbd);border-bottom:1px solid var(--sbd)}
 .ct-page .ct-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:22px 0}
-.ct-page .ct-strip li{display:flex;align-items:center;gap:12px;min-width:0;padding:3px 14px;border-left:1px solid #9CCBC3}
+.ct-page .ct-strip li{display:flex;align-items:center;gap:12px;min-width:0;padding:3px 14px;border-left:1px solid var(--sl)}
 .ct-page .ct-strip li:first-child{border-left:0;padding-left:0}
 .ct-page .ct-strip li:last-child{padding-right:0}
-.ct-page .ct-strip .ct-tile{width:46px;height:46px;background:#fff;box-shadow:none}
+.ct-page .ct-strip .ct-tile{width:46px;height:46px;background:var(--stb);box-shadow:none;--hole:var(--sb)}
 .ct-page .ct-strip .ct-tile svg{width:26px;height:26px}
-.ct-page .ct-strip b{display:block;white-space:nowrap;color:var(--n);font-weight:600;font-size:15.5px;line-height:1.3}
-.ct-page .ct-strip small{display:block;white-space:nowrap;color:var(--ink);font-size:14px;line-height:1.35}
-.ct-page .ct-strip small a{color:var(--t)!important;font-weight:600}
-.ct-page .ct-ctastrip{position:relative;z-index:1;background:#FBEBC8;border-top:1px solid #EED6A2}
-.ct-page .ct-ctastrip .ct-strip li{border-left-color:#E5CB92}
+.ct-page .ct-strip b{display:block;white-space:nowrap;color:var(--st);font-weight:600;font-size:15.5px;line-height:1.3}
+.ct-page .ct-strip small{display:block;white-space:nowrap;color:var(--ss);font-size:14px;line-height:1.35}
+.ct-page .ct-strip small a{color:var(--sa)!important;font-weight:600}
+.ct-page .ct-ctastrip{position:relative;z-index:1;background:var(--sb);border-top:1px solid var(--sbd)}
 .ct-page .ct-strip.ct-strip--cta{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ct-page .ct-strip--cta li{justify-content:center}
 .ct-page .ct-strip--cta li:first-child{padding-left:14px}
@@ -299,17 +300,15 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-topic:hover .ct-topic__go{background:var(--tone);color:#fff}
 .ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(2px)}
 
-/* 9 LOCATIONS (Tweaks 2: no backdrop photo; Tweaks 4: a bigger map, a smaller side card): the map card left (map, then the
-   count and the districts at its foot); heading, intro and a compact card of the four planning options right */
+/* 9 LOCATIONS (Tweaks 2: no backdrop photo; Tweaks 4: a bigger map, a smaller side card; Tweaks 5: heading back on top, the
+   options card and, under it, the count + districts card left; the map card right) */
 .ct-page #ct-locations{background:var(--sea)}
-.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center}
-.ct-page .ct-loc__text{grid-column:2;grid-row:1}
-.ct-page .ct-loc .ct-mapcard{grid-column:1;grid-row:1}
-.ct-page .ct-loc .ct-head{margin-bottom:24px}
+.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:stretch}
+.ct-page .ct-loc__side{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .ct-page .ct-mapcard{display:flex;flex-direction:column;background:#fff;border:1px solid #D2E6E8;border-radius:18px;overflow:hidden;box-shadow:0 22px 44px -36px rgba(7,40,79,.6)}
 .ct-page .ct-map{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 28px 14px}
 .ct-page .ct-map .kti-map{width:100%;max-width:560px}
-.ct-page .ct-mapfoot{padding:18px 24px 14px;background:#F2F8F8;border-top:1px solid #DCEBEC}
+.ct-page .ct-mapfoot{padding:18px 20px 10px;background:#fff;border:1px solid #D2E6E8;border-radius:16px;box-shadow:0 18px 36px -30px rgba(7,40,79,.55)}
 .ct-page .ct-loc__count{display:flex;align-items:center;gap:26px;margin:0 0 10px!important}
 .ct-page .ct-loc__count span{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .ct-page .ct-loc__count b{font-family:var(--hf);font-size:32px;font-weight:700;line-height:1;letter-spacing:0;color:var(--c2);font-size-adjust:none}
@@ -390,13 +389,12 @@ body:has(.ct-page) #main{padding:0!important}
 }
 @container ct (max-width:960px){
  .ct-page .ct-hero{display:block;min-height:0}
- .ct-page .ct-hero__panel{width:auto;padding:48px 32px 40px}
+ .ct-page .ct-hero__panel{width:auto;padding:44px 32px 32px}
  .ct-page .ct-hero__photo{position:relative;left:auto;aspect-ratio:16/9}
  .ct-page .ct-hero__photo .ct-img{-webkit-mask-image:radial-gradient(75% 55% at 50% -28%,transparent 99.4%,#000 100%);mask-image:radial-gradient(75% 55% at 50% -28%,transparent 99.4%,#000 100%)}
  .ct-page .ct-faq summary{min-height:74px}
  .ct-page .ct-loc,.ct-page .ct-promises{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-loc{gap:24px}
- .ct-page .ct-loc__text,.ct-page .ct-loc .ct-mapcard{grid-column:auto;grid-row:auto}
+ .ct-page .ct-loc{gap:20px}
  .ct-page .ct-promise{grid-template-columns:50px minmax(0,1fr);gap:16px}
  .ct-page .ct-enq,.ct-page .ct-ways,.ct-page .ct-tests{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-way,.ct-page .ct-test{grid-row:auto;grid-template-rows:auto}
@@ -415,11 +413,11 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-section{--pad:40px}
  .ct-page .ct-wrap{padding:0 18px}
  .ct-page .ct-intro{font-size:17px}
- .ct-page .ct-hero__panel{padding:40px 18px 36px}
+ .ct-page .ct-hero__panel{padding:36px 18px 28px}
  .ct-page .ct-btns{flex-direction:column;align-items:stretch}
  .ct-page .ct-btn{white-space:normal;text-align:center}
  .ct-page .ct-strip{grid-template-columns:minmax(0,1fr);padding:8px 0;row-gap:0}
- .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;border-left:0;border-top:1px solid #C3DEE2;padding:11px 0}
+ .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;border-left:0;border-top:1px solid var(--sl);padding:11px 0}
  .ct-page .ct-strip li:first-child{border-top:0}
  .ct-page .ct-examples,.ct-page .ct-fitgrid,.ct-page .ct-steps,.ct-page .ct-loclist{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-strip.ct-strip--cta{grid-template-columns:minmax(0,1fr)}
@@ -439,7 +437,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-topic__sub{font-size:14px}
  .ct-page .ct-plans{padding:2px 18px}
  .ct-page .ct-map{padding:16px 14px 6px}
- .ct-page .ct-mapfoot{padding:14px 16px 16px}
+ .ct-page .ct-mapfoot{padding:14px 16px 8px}
  .ct-page .ct-formcard{padding:22px 18px;border-radius:12px}
  .ct-page .ct-way__head{padding:18px 18px;grid-template-columns:46px minmax(0,1fr);gap:14px}
  .ct-page .ct-way__n{width:46px;height:46px;font-size:21px}
@@ -586,13 +584,12 @@ plans = [("pins", "c", f"Multi-site delivery across {COUNTRY}", "One program, de
          ("layers", "t2", "Multiple cohorts and phased rollouts", "Several groups across training dates, or a rollout in phases."),
          ("sprout", "g", "Pilot sessions", "Start with one session before committing to the full program."),
          ("blend", "n", "In-person, virtual or blended", "Choose the mix that suits each team and location.")]
-# Tweaks 2 (2026-11-27): no backdrop photo. Tweaks 4: the map card bigger (left); heading, intro and a compact options card right
+# Tweaks 2 (2026-11-27): no backdrop photo. Tweaks 4: a bigger map, a compact options card. Tweaks 5: heading on top, options left, map right
 sec("locations", wrap(
-    '<div class="ct-loc"><div class="ct-loc__text">'
-    + head(f"Across {COUNTRY}", "Planning for several teams or sites?", f"We can design a multi-site rollout across {COUNTRY}. Whether your teams are in Belize City, San Pedro, Belmopan, Dangriga or Punta Gorda, we’ll tailor the program to your structure, schedule and goals.")
-    + f'''<ul class="ct-plans">{"".join(f'<li class="ct-plan c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in plans)}</ul></div>
-<div class="ct-mapcard"><div class="ct-map">{M.svg()}</div>
+    head(f"Across {COUNTRY}", "Planning for several teams or sites?", f"We can design a multi-site rollout across {COUNTRY}. Whether your teams are in Belize City, San Pedro, Belmopan, Dangriga or Punta Gorda, we’ll tailor the program to your structure, schedule and goals.")
+    + f'''<div class="ct-loc"><div class="ct-loc__side"><ul class="ct-plans">{"".join(f'<li class="ct-plan c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in plans)}</ul>
 <div class="ct-mapfoot"><p class="ct-loc__count"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>districts</span></p><ul class="ct-loclist">{"".join(f'<li><b>{r}</b><span>{", ".join(c)}</span></li>' for r, c in M.regions)}</ul></div></div>
+<div class="ct-mapcard"><div class="ct-map">{M.svg()}</div></div>
 </div>'''))
 
 # ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page 72688; Tweaks 1, 2026-11-27: three of similar
@@ -654,6 +651,24 @@ H.append(ks.site_footer(X, S, CATS, spelling="US"))
 # U21: handwritten lines 2–3 sections apart (none on this page since Tweaks 1)
 _at = [i for i, x in enumerate(H) if "ct-hand" in x]
 assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"U21: handwritten lines at sections {_at}"
+
+# The fact strips' palette (Tweaks 5): hero strip and CTA strip, each sb band · sbd edge · sl dividers · stb icon tile · st title ·
+# ss small line · sa link; `light` = icon tones brightened for a dark band
+_DARK = dict(sl="rgba(255,255,255,.16)", stb="rgba(255,255,255,.1)", st="#fff", ss="rgba(255,255,255,.76)", sa="#FFC74D", light=True)
+_WHITE = dict(sl="#E3E8E6", stb="tint", st="var(--n)", ss="var(--ink)", sa="var(--t)", light=False)
+STRIPS = {"navy": ({**_DARK, "sb": "#07284F", "sbd": "#07284F"}, {**_DARK, "sb": "#07284F", "sbd": "#07284F"}),
+          "teal": ({**_DARK, "sb": "#034D64", "sbd": "#034D64"}, {**_DARK, "sb": "#022F3E", "sbd": "#022F3E"}),
+          "white": ({**_WHITE, "sb": "#fff", "sbd": "#E3E8E6"}, {**_WHITE, "sb": "#fff", "sbd": "#E3E8E6"})}
+STRIP = "navy"                    # the user's pick for both strips (Tweaks 5, from A navy · B teal · C white)
+def _strip_css(sel, v):
+    out = f'{sel}{{{";".join(f"--{k}:{x}" for k, x in v.items() if k != "light" and x != "tint")}}}'
+    if v["stb"] == "tint":                       # the tile takes its own tone (a variable set on the band could not)
+        out += f"\n{sel} .ct-tile{{background:color-mix(in srgb,var(--tone) 13%,#fff)}}"
+    if v["light"]:
+        out += f"\n{sel} .c-n,{sel} .c-t{{--tone:#8FD8E0}}\n{sel} .c-t2{{--tone:#4FC6D3}}\n{sel} .c-c{{--tone:#FF8A5E}}"
+    return out
+CSS = CSS.replace("/* the fact strips' palette (Tweaks 5): @@STRIP */",
+                  f"/* the fact strips' palette (Tweaks 5): {STRIP} */\n" + _strip_css(".ct-page #ct-formats", STRIPS[STRIP][0]) + "\n" + _strip_css(".ct-page .ct-ctastrip", STRIPS[STRIP][1]))
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wght@18..144,400;18..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">\n')

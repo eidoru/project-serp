@@ -1,5 +1,18 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 5, 2026-11-27 (sha 18f3126efa5b1d3b → 88783c4c105a4472, Draft)
+Same session (made in `build-page.py`, saved whole with the bridge key `bzcustom`). Report on the preview clean at
+320/375/768/1440/1920.
+
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Hero strip: another palette; closer to the two buttons | three palettes rendered side by side (navy · teal · white); the user picked **deep navy** for both strips. The hero's height now follows its content (min 440–500px, less padding under the buttons): the strip starts 34px under them at 1440 (was about 90) |
+| 2 | Map: heading and intro back on top, the map right, the multi-site card left | heading on top; left the options card with, under it, the count + district table in its own card (moved out of the map card so the two columns end level, 632px each at 1440); right the map card (map 511px wide) |
+| 3 | CTA strip: redo the colour | deep navy, the same as the hero strip (user's pick) |
+
+Written down: `DESIGN.md` (fact strip, sections 1, 2, 9, 12) · `DOMAIN.md` (sha). One-off: the district table moved
+under the options card (my call, to balance the columns; say if you want it back under the map).
+
 ## Tweaks 4, 2026-11-27 (sha 6a9cd1674bdc1e61 → 18f3126efa5b1d3b, Draft)
 Same session (made in `build-page.py`, saved whole). The browser had been signed out of the site (its cookies and storage
 cleared); the user signed in again and the save went through. Report on the preview clean at 320/375/768/1440/1920.
