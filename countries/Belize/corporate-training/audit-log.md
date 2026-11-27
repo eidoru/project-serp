@@ -22,3 +22,4 @@
 | 18 | 2026-11-27 | 3 | Tweaks 4 follow-up 3: headings Sora (was Bricolage Grotesque), body DM Sans; saved whole → sha `fda8e437d6fd8869` (= the builder); `kti.report` clean at 5 widths | live |
 | 19 | 2026-11-27 | 3 | Tweaks 4 follow-up 4: fonts matched to the mock-ups (U31): Onest 700 + Instrument Sans (were Sora + DM Sans); saved whole → sha `51449e55391454cc` (= the builder); `kti.report` clean at 5 widths | live |
 | 20 | 2026-11-27 | 4 | Layout signed off (user: "start the next stage"); page sha `51449e55391454cc` unchanged; slots measured at 8 widths (`kti.slotsAt`); `image-prompts.md` written: 11 images (IMG-01…11), check-photos parses all 11 | nothing |
+| 21 | 2026-11-27 | 4 | Final photos: 11 swapped by `kti.finalPhotos` (Media 84983–84993), alt text + featured image (84993) set → sha `8531dae6ca5b15f8`; `kti.report` clean at 5 widths (footer Customized link 404, expected); Status done | live |

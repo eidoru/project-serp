@@ -157,7 +157,7 @@ other answer here with its date.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | signed off 2026-11-27 |
+| Status | done 2026-11-27 |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in Belize (as saved; the H1 of the rebuild drops the stray apostrophe) |
 | Course staging page URL | https://belize.knowlesti.com/21st-century-skills-in-the-workplace-course-belize/ (**slug differs** from the usual `…-training-course-in-belize`: never change it) |
 | Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26). **Stage 2, 2026-11-26:** one Code Block (encoded), 100% Width, title bar / footer widgets / copyright / first featured image off, Yoast set; page column 1009px at a 1024px window; saved sha `5a565c4a9c991f17` |
@@ -166,7 +166,7 @@ other answer here with its date.
 | Currency | **SGD** (as page 84390 shows; default 8, user: "Approve defaults", 2026-11-26) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for…" (page 84390, 2026-11-26). Not used: **USD 679.97 · 259.97 · 419.97 · 569.97** (Time Management, Customer Service, Sales, Strategic Thinking, Emotional Intelligence, Team Building pages) and **USD 1,019.96 · 389.96 · 629.96 · 854.96** (Project Management, HR, Agile PM, Digital Storytelling pages) — the same choice as India, Pakistan and New Zealand |
 | Top 6 course categories | Leadership `/leadership-training-courses-in-belize/` (84099) · Communication Skills `/interpersonal-communication-skills-training-courses-workshops-in-belize/` (82470) · Customer Service `/corporate-training-courses-in-belize/#tab-71c77aff1ee6eda6508` · Sales `…#tab-2e8a1b482ba5be537cb` · Problem Solving & Decision Making `…#tab-00648c0cedb1c9c94d5` · Teamwork and Collaboration `…#tab-2a50de5ad2da7f3d9cf` (the other category pages are empty; Pakistan's pattern; 2026-11-26) |
-| Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 4 (`products/corporate-training/rules/course-checklist.md` → Images) |
+| Image library | **IMG-01** 84993 hero · **02** 84992 apply · **03** 84991 scenarios · **04** 84990 Swing Bridge · **05** 84989 audience · **06** 84988 assess · **07** 84987 local · **08** 84986 formats · **09** 84985 resources · **10** 84984 Fort George · **11** 84983 palapa (CTA); files `course-belize-img-<nn>-<slot>.webp` (`corporate-training/images/`), alt text set in the Media Library; IMG-12/13 not used (2026-11-27). Reuse them on every course page of this domain |
 
 Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unless a job command says otherwise; note
 any other answer here with its date.

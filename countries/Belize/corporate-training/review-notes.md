@@ -2,6 +2,16 @@
 
 Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 4 follow-up 4, sha 51449e55391454cc)
 
+## Stage 4 · Photos · 2026-11-27 · saved live (sha 8531dae6ca5b15f8)
+
+11 photos (`image-prompts.md`, slots measured at 8 widths) uploaded by the user as Media IDs 84983–84993; `kti.finalPhotos`
+swapped all 11 (no `todo`), set their Media Library alt text and the featured image (IMG-01, 84993). Final check
+(`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): no layout problems, no stand-ins or placeholders, `ogIsHero`,
+1 H1, 10 FAQs closed, form 84935 + reCAPTCHA, only contact@knowlesti.sg, meta 133. One bad link, expected: the footer's
+Customized Training link (404 until the Customized draft is published). Hero and CTA looked at 1440: faces clear of the fade.
+The slot list came through the bridge wrapped twice (the Belize Customized session sent through the same `images` key
+at the same time); unwrapped in the page and its 11 file names checked against the saved slots.
+
 ## Round 5 · Tweaks 4 · 2026-11-27 · saved live (sha 8ad67db908f344d4)
 
 **The list (user):** 1. hero fact strip: the last fact wraps and breaks the alignment · 2. *Course at a Glance* redesigned
