@@ -10,8 +10,8 @@ the reference Customized builder (CUSTOMIZED-PAGE.md): container queries, subgri
 the two-column FAQ, the backdrop figure. After the first save the website is the only copy: never re-paste this over a
 page that has had tweaks (shared/PIPELINE.md → Saving).
 Tweaks 1 (2026-11-27) was made here and saved whole (the saved page still equalled this file's output, sha a3651850544e319d),
-so this file = the page after Tweaks 1. Tweaks 2 (2026-11-27) the same way (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4 = this
-file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
+so this file = the page after Tweaks 1. Tweaks 2 (2026-11-27) the same way (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4) and
+Tweaks 3 (→ 6a9cd1674bdc1e61 = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
 """
 import os, sys
 
@@ -167,7 +167,11 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-strip b{display:block;white-space:nowrap;color:var(--n);font-weight:600;font-size:15.5px;line-height:1.3}
 .ct-page .ct-strip small{display:block;white-space:nowrap;color:var(--ink);font-size:14px;line-height:1.35}
 .ct-page .ct-strip small a{color:var(--t)!important;font-weight:600}
-.ct-page .ct-strip.ct-strip--cta{grid-template-columns:repeat(3,auto);margin:30px 0 0;padding:18px 20px;border-radius:14px;background:#CFE8E3;border:1px solid #B9DCD5}
+.ct-page .ct-ctastrip{position:relative;z-index:1;background:#CFE8E3;border-top:1px solid #B9DCD5}
+.ct-page .ct-strip.ct-strip--cta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ct-page .ct-strip--cta li{justify-content:center}
+.ct-page .ct-strip--cta li:first-child{padding-left:14px}
+.ct-page .ct-strip--cta li:last-child{padding-right:14px}
 
 /* 3 WHY (template-1 §3; Tweaks 2: no board, bubbles or shadows): heading; a row of four flat pastel statements; a row of
    three white promise cards, a solid icon at their left */
@@ -185,17 +189,18 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page #ct-enquire{background:linear-gradient(135deg,#02394A 0%,var(--t) 60%,#0A6A78 100%);padding:calc(var(--pad) + 26px) 0;overflow:hidden}
 .ct-page .ct-bd--photo img{opacity:1}
 .ct-page .ct-bd--photo::after{background:linear-gradient(90deg,rgba(2,50,66,.9) 0%,rgba(3,62,82,.7) 40%,rgba(3,77,100,.3) 72%,rgba(3,77,100,.16) 100%),linear-gradient(0deg,rgba(2,50,66,.35),rgba(2,50,66,0) 45%)}
-.ct-page .ct-enq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:36px;align-items:center}
-.ct-page .ct-enq__panel{position:relative;border-radius:20px;padding:40px 36px;color:#fff;background:rgba(2,44,58,.45);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 26px 50px -32px rgba(0,0,0,.7)}
+.ct-page .ct-enq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:36px;align-items:stretch}
+.ct-page .ct-enq__panel{position:relative;display:flex;flex-direction:column;border-radius:20px;padding:40px 36px 32px;color:#fff;background:rgba(2,44,58,.45);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 26px 50px -32px rgba(0,0,0,.7)}
 .ct-page .ct-enq__panel .ct-eyebrow{color:#FFC74D}
 .ct-page .ct-enq__panel .ct-h2{color:#fff;font-size:clamp(30px,3.7cqi,42px)!important}
 .ct-page .ct-enq__panel .ct-intro{color:rgba(255,255,255,.92);font-size:17.5px}
 .ct-page .ct-enq__panel .ct-head{margin-bottom:24px}
-.ct-page .ct-enq__list{display:grid;gap:14px}
-.ct-page .ct-enq__list li{display:flex;gap:14px;align-items:center;font-size:17px;font-weight:500;line-height:1.3;color:#fff}
-.ct-page .ct-enq__list i{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.13);color:#FFC74D;display:flex;align-items:center;justify-content:center;--hole:#1f5f6e}
-.ct-page .ct-enq__list i svg{width:21px;height:21px}
-.ct-page .ct-enq__mail{display:flex;gap:10px;align-items:center;margin:22px 0 0!important;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-size:16px;color:rgba(255,255,255,.88)}
+.ct-page .ct-enq__list{flex:1;display:flex;flex-direction:column;justify-content:center}
+.ct-page .ct-enq__list li{display:flex;gap:16px;align-items:center;padding:16px 0;font-size:18px;font-weight:500;line-height:1.3;color:#fff}
+.ct-page .ct-enq__list li+li{border-top:1px solid rgba(255,255,255,.16)}
+.ct-page .ct-enq__list i{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.13);color:#FFC74D;display:flex;align-items:center;justify-content:center;--hole:#1f5f6e}
+.ct-page .ct-enq__list i svg{width:23px;height:23px}
+.ct-page .ct-enq__mail{display:flex;gap:10px;align-items:center;margin:18px 0 0!important;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-size:16px;color:rgba(255,255,255,.88)}
 .ct-page .ct-enq__mail svg{flex:none;width:20px;height:20px;color:#FFC74D}
 .ct-page .ct-enq__mail a{color:#fff!important;font-weight:600;border-bottom:1px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
 .ct-page .ct-formcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,20,30,.65);padding:30px 32px}
@@ -278,17 +283,19 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-19px;width:10px;height:10px;border-top:2.5px solid var(--n);border-right:2.5px solid var(--n);transform:translateY(-50%) rotate(45deg);opacity:.4}
 
 /* 8 TOPICS (Tweaks 2): 4 × 2 cards, each a tinted art area filled by the topic's icon (no pattern or scenery: checklist 8),
-   then the title and "Explore"; See all in the same style (U25). The plan button sits in a card band below (no goals list) */
+   then the title, a short line and a round arrow button (Tweaks 3); See all in the same style (U25). The plan button sits in a card band below (no goals list) */
 .ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .ct-page .ct-topic{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;color:var(--n)!important}
 .ct-page .ct-topic__art{flex:none;display:flex;align-items:center;justify-content:center;height:124px;color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,#fff);border-bottom:1px solid color-mix(in srgb,var(--tone) 18%,#fff);--hole:color-mix(in srgb,var(--tone) 13%,#fff)}
 .ct-page .ct-topic__art svg{width:64px;height:64px;stroke-width:1.5;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .ct-page .ct-topic:hover .ct-topic__art svg{transform:scale(1.08)}
-.ct-page .ct-topic__body{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 16px 17px;text-align:center}
-.ct-page .ct-topic h3{flex:1;display:flex;align-items:center;font-size:18px;line-height:1.25}
-.ct-page .ct-topic__go{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;line-height:1.2;color:var(--mut)}
-.ct-page .ct-topic__go svg{width:16px;height:16px;color:var(--tone);transition:transform .3s}
-.ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(4px)}
+.ct-page .ct-topic__body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:4px 12px;align-items:center;padding:16px 16px 18px 18px}
+.ct-page .ct-topic h3{font-size:18px;line-height:1.25}
+.ct-page .ct-topic__sub{grid-column:1;font-size:15px;line-height:1.4;color:var(--mut)}
+.ct-page .ct-topic__go{grid-column:2;grid-row:1/3;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tone) 13%,#fff);color:var(--tone);transition:background .3s,color .3s}
+.ct-page .ct-topic__go svg{width:17px;height:17px;transition:transform .3s}
+.ct-page .ct-topic:hover .ct-topic__go{background:var(--tone);color:#fff}
+.ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(2px)}
 
 /* 9 LOCATIONS (Tweaks 2: no backdrop photo): heading on top; the map card (map, then the count and the districts at its foot)
    beside one white card holding the four planning options as rows; both cards the same height */
@@ -297,13 +304,16 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-mapcard{display:flex;flex-direction:column;background:#fff;border:1px solid #D2E6E8;border-radius:18px;overflow:hidden;box-shadow:0 22px 44px -36px rgba(7,40,79,.6)}
 .ct-page .ct-map{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 24px 10px}
 .ct-page .ct-map .kti-map{width:100%;max-width:400px}
-.ct-page .ct-mapfoot{padding:16px 24px 18px;background:#F2F8F8;border-top:1px solid #DCEBEC}
-.ct-page .ct-loc__count{display:flex;align-items:baseline;gap:9px;font-family:var(--hf);font-weight:700;font-size:18px;line-height:1.2;color:var(--n);margin:0 0 10px!important;font-size-adjust:none}
-.ct-page .ct-loc__count b{font-size:30px;line-height:.9;color:var(--c2)}
-.ct-page .ct-loclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
-.ct-page .ct-loclist li{font-size:15px;line-height:1.4;color:var(--mut)}
-.ct-page .ct-loclist b{font-weight:600;color:var(--n)}
-.ct-page .ct-loclist b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin:0 7px 1px 0}
+.ct-page .ct-mapfoot{padding:18px 24px 14px;background:#F2F8F8;border-top:1px solid #DCEBEC}
+.ct-page .ct-loc__count{display:flex;align-items:center;gap:26px;margin:0 0 10px!important}
+.ct-page .ct-loc__count span{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ct-page .ct-loc__count b{font-family:var(--hf);font-size:32px;font-weight:700;line-height:1;letter-spacing:0;color:var(--c2);font-size-adjust:none}
+.ct-page .ct-loc__count span+span{padding-left:26px;border-left:1px solid #CFE0E1}
+.ct-page .ct-loclist{display:grid;grid-template-columns:minmax(0,1fr)}
+.ct-page .ct-loclist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-top:1px solid #DCEBEC;font-size:15.5px;line-height:1.35}
+.ct-page .ct-loclist b{flex:none;display:flex;align-items:center;gap:9px;font-weight:600;color:var(--n)}
+.ct-page .ct-loclist b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ct-page .ct-loclist span{text-align:right;color:var(--mut)}
 .ct-page .ct-plans{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;background:#fff;border:1px solid #D2E6E8;border-radius:18px;padding:4px 26px;box-shadow:0 22px 44px -36px rgba(7,40,79,.6)}
 .ct-page .ct-plan{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0}
 .ct-page .ct-plan+.ct-plan{border-top:1px solid var(--line)}
@@ -346,7 +356,7 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-cta__main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--t) 0%,var(--t) 46%,rgba(3,77,100,.78) 62%,rgba(3,77,100,.12) 100%)}
 .ct-page .ct-cta__bg{position:absolute;top:0;bottom:0;right:0;width:52%}
 .ct-page .ct-cta__bg .ct-img{height:100%;border-radius:0}
-.ct-page .ct-cta{position:relative;z-index:1;padding:66px 32px 64px var(--gut);max-width:calc(var(--gut) + 700px)}
+.ct-page .ct-cta{position:relative;z-index:1;padding:66px 32px 40px var(--gut);max-width:calc(var(--gut) + 700px)}
 .ct-page .ct-cta .ct-eyebrow{color:#FFC74D}
 .ct-page .ct-cta .ct-h2{color:#fff;font-size:clamp(31px,4.2cqi,48px)!important;margin-bottom:14px}
 .ct-page .ct-cta__lead{color:rgba(255,255,255,.94);font-size:18.5px;max-width:560px;margin:0 0 24px}
@@ -366,7 +376,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-strip li:nth-child(n+4){grid-column:span 3}
  .ct-page .ct-strip li:nth-child(4){border-left:0;padding-left:0}
  .ct-page .ct-strip li:nth-child(3){padding-right:0}
- .ct-page .ct-strip.ct-strip--cta{grid-template-columns:repeat(3,auto)}
+ .ct-page .ct-strip.ct-strip--cta{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ct-page .ct-strip.ct-strip--cta li{grid-column:auto}
  .ct-page .ct-examples{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ct-page .ct-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
@@ -388,7 +398,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ct-page .ct-cta__bg{width:100%;opacity:.35}
  .ct-page .ct-cta__main::after{background:linear-gradient(90deg,var(--t) 0%,rgba(3,77,100,.92) 60%,rgba(3,77,100,.75) 100%)}
- .ct-page .ct-cta{padding:56px 32px;max-width:760px}
+ .ct-page .ct-cta{padding:56px 32px 36px;max-width:760px}
 }
 @container ct (max-width:719px){
  .ct-page .ct-faqs{grid-template-columns:minmax(0,1fr)}
@@ -405,7 +415,9 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;border-left:0;border-top:1px solid #C3DEE2;padding:11px 0}
  .ct-page .ct-strip li:first-child{border-top:0}
  .ct-page .ct-examples,.ct-page .ct-fitgrid,.ct-page .ct-steps,.ct-page .ct-loclist{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-strip.ct-strip--cta{grid-template-columns:minmax(0,1fr);padding:4px 16px}
+ .ct-page .ct-strip.ct-strip--cta{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-strip--cta li{justify-content:flex-start}
+ .ct-page .ct-strip--cta li:first-child,.ct-page .ct-strip--cta li:last-child{padding-left:0;padding-right:0}
  .ct-page .ct-promise{padding:18px 16px}
  .ct-page .ct-fitgrid{grid-auto-rows:auto}
  .ct-page .ct-fititem{padding:18px 16px}
@@ -414,8 +426,10 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-topicgrid{gap:12px}
  .ct-page .ct-topic__art{height:96px}
  .ct-page .ct-topic__art svg{width:52px;height:52px}
- .ct-page .ct-topic__body{padding:14px 12px 15px}
+ .ct-page .ct-topic__body{padding:13px 12px 14px 14px;grid-template-columns:minmax(0,1fr) 32px;column-gap:8px}
+ .ct-page .ct-topic__go{width:32px;height:32px}
  .ct-page .ct-topic h3{font-size:16.5px}
+ .ct-page .ct-topic__sub{font-size:14px}
  .ct-page .ct-plans{padding:2px 18px}
  .ct-page .ct-map{padding:16px 14px 6px}
  .ct-page .ct-mapfoot{padding:14px 16px 16px}
@@ -429,7 +443,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-test blockquote{font-size:18px}
  .ct-page .ct-faq summary{min-height:76px;padding:12px 16px 10px;font-size:16.5px}
  .ct-page .ct-faq__a{padding:0 16px 16px}
- .ct-page .ct-cta{padding:48px 18px 44px}
+ .ct-page .ct-cta{padding:48px 18px 32px}
  .ct-page .ct-cta__act{width:auto}
 }
 @container ct (max-width:400px){
@@ -441,8 +455,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-topic{flex-direction:row}
  .ct-page .ct-topic__art{width:84px;height:auto;min-height:76px;border-bottom:0;border-right:1px solid color-mix(in srgb,var(--tone) 18%,#fff)}
  .ct-page .ct-topic__art svg{width:42px;height:42px}
- .ct-page .ct-topic__body{flex-direction:row;justify-content:space-between;text-align:left;padding:12px 16px}
- .ct-page .ct-topic__go>span{display:none}
+ .ct-page .ct-topic__body{padding:12px 14px 12px 16px}
 }
 /* photos: hidden on phones (viewport ≤767px) only; the starter's container rule must not hide them on narrow desktops */
 @media (min-width:768px){.ct-page .ct-lowhide{display:block}}
@@ -543,20 +556,21 @@ sec("journey", wrap(
 
 # ---------------------------------------------------------------- 8 TOPICS (pages and hub tabs with content, section-map.md §8; never the empty category pages)
 HUB = lambda tab: COURSES + S.tab(tab)
-topics = [("summit", "c", "Leadership", SITE + "/leadership-training-courses-in-belize/"),
-          ("chat2", "t2", "Communication", HUB("Communication Skills")),
-          ("pair", "g", "Interpersonal Communication", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-belize/"),
-          ("headset", "n", "Customer Service", HUB("Customer Service")),
-          ("growth", "c", "Sales &amp; Business Development", HUB("Sales")),
-          ("focus", "t2", "Personal Effectiveness", HUB("Personal Development")),
-          ("heart", "g", "Soft Skills", HUB("Career Skills"))]          # no Soft Skills tab on the hub: Career Skills (Q2, approved)
-def tile(i, c, t, u, go="Explore"):
+# Tweaks 3 (2026-11-27): a short line under each title (what the topic covers); a round arrow button, no "Explore" label
+topics = [("summit", "c", "Leadership", "Lead people, decisions and change", SITE + "/leadership-training-courses-in-belize/"),
+          ("chat2", "t2", "Communication", "Speak, write and present clearly", HUB("Communication Skills")),
+          ("pair", "g", "Interpersonal Communication", "Build trust in working relationships", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-belize/"),
+          ("headset", "n", "Customer Service", "Listen, serve and resolve issues", HUB("Customer Service")),
+          ("growth", "c", "Sales &amp; Business Development", "Win clients and grow accounts", HUB("Sales")),
+          ("focus", "t2", "Personal Effectiveness", "Time, focus and personal impact", HUB("Personal Development")),
+          ("heart", "g", "Soft Skills", "Everyday skills for work and career", HUB("Career Skills"))]          # no Soft Skills tab on the hub: Career Skills (Q2, approved)
+def tile(i, c, t, sub, u):
     return (f'<a class="ct-topic ct-card ct-hover c-{c}" href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art">{I(i)}</span>'
-            f'<span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__go"><span>{go}</span>{I("arrow")}</span></span></a>')
+            f'<span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__sub">{sub}</span><span class="ct-topic__go" aria-hidden="true">{I("arrow")}</span></span></a>')
 # Tweaks 2 (2026-11-27): no goals checklist; the plan button in a card band (as the approach section's)
 sec("topics", wrap(
     head("Training topics", "What does your team need to strengthen?", f"Pick a starting point. Every topic can be tailored to your team in {COUNTRY}.")
-    + '<div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("tiles", "t", "See all courses", COURSES, "Course hub") + "</div>"
+    + '<div class="ct-topicgrid">' + "".join(tile(*t) for t in topics) + tile("tiles", "t", "See all courses", "1,500+ courses on our course hub", COURSES) + "</div>"
     + f'<div class="ct-band c-c"><span class="ct-ic">{I("note")}</span><p><strong>One plan for several goals</strong>Tell us which goals matter most and we’ll map the right topics to them.</p>'
     + f'<a class="ct-btn ct-btn--c" href="#ct-enquire">Request a Customized Training Plan {I("arrow")}</a></div>'))
 
@@ -570,7 +584,7 @@ plans = [("pins", "c", f"Multi-site delivery across {COUNTRY}", "One program, de
 sec("locations", wrap(
     head(f"Across {COUNTRY}", "Planning for several teams or sites?", f"We can design a multi-site rollout across {COUNTRY}. Whether your teams are in Belize City, San Pedro, Belmopan, Dangriga or Punta Gorda, we’ll tailor the program to your structure, schedule and goals.")
     + f'''<div class="ct-loc"><div class="ct-mapcard"><div class="ct-map">{M.svg()}</div>
-<div class="ct-mapfoot"><p class="ct-loc__count"><b>{len(M.cities)}</b><span>locations across {len(M.regions)} districts</span></p><ul class="ct-loclist">{"".join(f'<li><b>{r}</b> · {", ".join(c)}</li>' for r, c in M.regions)}</ul></div></div>
+<div class="ct-mapfoot"><p class="ct-loc__count"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>districts</span></p><ul class="ct-loclist">{"".join(f'<li><b>{r}</b><span>{", ".join(c)}</span></li>' for r, c in M.regions)}</ul></div></div>
 <ul class="ct-plans">{"".join(f'<li class="ct-plan c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in plans)}</ul></div>'''))
 
 # ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page 72688; Tweaks 1, 2026-11-27: three of similar
@@ -612,14 +626,14 @@ sec("faq", wrap(
 # ---------------------------------------------------------------- 12 CLOSING CTA (buttons = the hero's; no handwritten line). Tweaks 1: the benefits shortened to stay
 # within the two buttons' width (user: "shorten it or remove items if needed"); a quiet strip at the foot (published facts only)
 bens = ["Tailored to your goals", "Practical learning", f"Support across {COUNTRY}", "Results that matter"]
-# Tweaks 2 (2026-11-27): the strip looks like the hero's fact strip and sits right under the buttons
+# Tweaks 2 (2026-11-27): the strip looks like the hero's fact strip; Tweaks 3: it is the section's full-width foot band, right under the buttons
 facts = [("clockd", "c", "Quick reply", "within 1 working day"), ("mail", "t2", "Email us", MAIL), ("pins", "g", f"Across {COUNTRY}", "in-house + live online")]
 sec("cta", f'''<div class="ct-cta__main"><div class="ct-cta__bg">{photo("IMG-03", pos="center")}</div><div class="ct-cta">
 <p class="ct-eyebrow">Next step</p><h2 class="ct-h2">Let us help you take your next step</h2>
 <p class="ct-cta__lead">Talk to our team about your goals. We’re ready to design a training solution that makes a real difference in {COUNTRY}.</p>
 <div class="ct-cta__act"><ul class="ct-cta__ben">{"".join(f'<li><span class="ct-tick">{I("check")}</span><span>{b}</span></li>' for b in bens)}</ul>
-<div class="ct-btns">{ask()}{browse("ct-btn--line")}</div></div>
-<ul class="ct-strip ct-strip--cta" aria-label="How to reach us">{"".join(f'<li class="c-{c}">{tl(i)}<span><b>{t}</b><small>{d}</small></span></li>' for i, c, t, d in facts)}</ul></div></div>''')
+<div class="ct-btns">{ask()}{browse("ct-btn--line")}</div></div></div></div>
+<div class="ct-ctastrip">{wrap('<ul class="ct-strip ct-strip--cta" aria-label="How to reach us">' + "".join(f'<li class="c-{c}">{tl(i)}<span><b>{t}</b><small>{d}</small></span></li>' for i, c, t, d in facts) + "</ul>")}</div>''')
 
 # ---------------------------------------------------------------- GLOBAL FOOTER (shared/rules/footer.md): category links = pages or hub tabs with content
 CATS = [("Leadership Training", SITE + "/leadership-training-courses-in-belize/"),

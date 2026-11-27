@@ -1,5 +1,19 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 3, 2026-11-27 (sha 7c8cb11350c633c4 → 6a9cd1674bdc1e61, Draft)
+Same session as Tweaks 2 (user: "Do it here"); made in `build-page.py` and saved whole (`kti.put`, expectSha). Report on
+the preview clean at 320/375/768/1440/1920 (known items only).
+
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Enquiry: the side card as tall as the form, even if details go | the panel stretches to the form card (867 = 867 px at 1440, was 535); nothing removed: its 3 points spread down the middle between hairlines, the email line at the foot |
+| 2 | Map: "9 locations across 5 districts" below the map cluttered | a stat line (9 LOCATIONS · 5 DISTRICTS, numbers in coral serif) and a hairline table: district left, its towns right-aligned, one row each |
+| 3 | CTA strip: full width, three facts even, at the bottom close to the buttons, no space below | the strip is the section's full-width foot band (mint, as the hero's), three equal columns with centred facts, 40px under the buttons, the section ends with it |
+| 4 | Topics: no "Explore →" label, just the arrow button; less bland text | round arrow button in the card's tone (fills on hover); title left with a new short line under it (e.g. Leadership: "Lead people, decisions and change"; See all: "1,500+ courses on our course hub") |
+
+Written down: `DESIGN.md` (sections 4, 8, 9, 12, fact strip) · `DOMAIN.md` (sha). One-off: the topic lines are new
+copy (a gap filler, no proof).
+
 ## Tweaks 2, 2026-11-27 (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4, Draft)
 The saved page still equalled the builder's output, so the round was made in `build-page.py` and saved whole (`kti.put`,
 expectSha). Report on the preview clean at 320/375/768/1440/1920 (known: the footer logo's small line, the logged-in-only
