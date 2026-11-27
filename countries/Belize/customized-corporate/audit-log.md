@@ -19,3 +19,4 @@
 | 15 | 2026-11-27 | 4 | `kti.finalPhotos` with the shared key `images` took the course session's list: course photos in IMG-01…03, featured 84993, alt text set on course media 84983–84993 (sha 03ed8c9f50db31ba) | draft saved |
 | 16 | 2026-11-27 | 4 | Fixed with this page's list (key `bzcustom-images`): 4 photos 84994–84997 in, alt text, featured 84997, final lint OK (sha 2c4b87e890047f1c); featured set again so Yoast's og:image = hero | draft saved |
 | 17 | 2026-11-27 | 4 | Final check signed in (draft): clean at 5 widths; only the own-slug 404 (until published) and the signed-in form edit link; Status → done (draft) | — |
+| 18 | 2026-11-27 | 4 | Published on the user's word ("Publish it"): https://belize.knowlesti.com/customized-corporate-training-in-belize/, sha 2c4b87e890047f1c; `kti.report` logged out clean at 5 widths, 0 bad links, ogIsHero; Status → done (live) | live |
