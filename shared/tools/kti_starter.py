@@ -146,10 +146,11 @@ FOOT_CATEGORIES = ["Leadership Training", "Communication Skills", "Customer Serv
                    "Teamwork and Collaboration", "Personal Development", "Conflict Resolution"]   # footer.md, column 3
 
 
-def site_footer(x, S, cats, spelling="UK"):
+def site_footer(x, S, cats, spelling="UK", customized=None):
     """footer() filled from DOMAIN.md (kti_build.site): hubs, Customized page (left out while it isn't published),
     contact and about, logo, social links, domain text. cats: [(name, url)] for FOOT_CATEGORIES, each URL a page with
-    content or a hub tab (DOMAIN.md → Category pages and hub tabs)."""
+    content or a hub tab (DOMAIN.md → Category pages and hub tabs). customized: a URL to link "Customized Training" to
+    anyway (the user asked for it before the page is published, Belize course page 2026-11-27)."""
     import re as _re
     site = S.url_site
     country = S.product_dir_country
@@ -158,11 +159,14 @@ def site_footer(x, S, cats, spelling="UK"):
     contact, about = (pair + [site + "/contact-us/", site + "/about-us/"][len(pair):])[:2]
     quick = [("Home", site + "/"), ("Corporate Training Courses", S.url("corporate training courses hub")),
              ("Lunch Talks", S.url("lunch talks hub"))]
-    try:
+    if customized:
+        quick.append(("Customized Training", customized))
+    else:
+      try:
         cust = S.field("customized page")
         if urls(cust) and not _re.search(r"draft|not published|missing", cust, _re.I):
             quick.append(("Customized Training", urls(cust)[0]))
-    except KeyError:
+      except KeyError:
         pass
     quick += [("About Us", about), ("Contact Us", contact)]
     logo = S.field("site logo")

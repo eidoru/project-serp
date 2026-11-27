@@ -24,6 +24,9 @@ change per domain (marked 🌐 below; the values go in `countries/<Country>/DOMA
 Home · Corporate Training Courses · Lunch Talks · Customized Training · About Us · Contact Us
 (🌐 all link to pages on the current domain)
 
+Customized Training is left out by `kti_starter.site_footer` while that page is unpublished; a builder can link it anyway
+with `site_footer(..., customized=URL)` when the user asks (Belize course page, 2026-11-27: a 404 until published).
+
 ## Column 3 — Course Categories
 Leadership Training · Communication Skills · Customer Service · Soft Skills · Problem Solving ·
 Teamwork and Collaboration · Personal Development · Conflict Resolution

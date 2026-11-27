@@ -10,20 +10,21 @@ with soft shadows. The mock-ups use turquoise sea, palms and a thatched pier as 
 **Clean and consistent** (user, Tweaks 3, 2026-11-27): one white card everywhere; colour lives in icon tiles, chips,
 badges and buttons. No decorative line accents on cards or card bands (no top bars, colour edges, foot bands), no circular
 arc decorations (no ring patterns), no fades into white; card bands one solid deep-teal treatment. No colour blocks behind
-photos.
+photos. **No decorations except the dot and grid patterns** (user, Tweaks 3 follow-up, same date): no eyebrow lines,
+underlines, stripes, waves, rings, compass, connector rails or big quote marks.
 **No glow effects anywhere on this page** (user, Tweaks 2, 2026-11-27): no soft radial glows, no coloured shadows, no halo
 rings. Shadows are neutral navy only. **Each section distinct** (same date): flat palette backgrounds (cream, pale sea,
-white, light peach, deep teal) each with one crisp pattern (dots, grid, diagonal stripes or waves; rings dropped in Tweaks 3),
-plain photos (offset frames dropped in Tweaks 3), framework all deep teal, pricing deep teal with its cards half on cream.
+white, light peach, deep teal) each with dots, a grid or nothing (stripes, waves and rings dropped in Tweaks 3), plain
+photos, framework and pricing all deep teal.
 
 ## Fonts (Google Fonts, loaded by the page)
 - Headings: **Figtree** 700/800 (geometric sans, tight tracking, near-black navy).
 - Body and labels: **Inter** 400/500/600; eyebrows small, letter-spaced uppercase.
-- Handwritten lines: **Caveat** 600 in deep teal with a short amber underline (as the Belize Customized page), U21 spacing:
+- Handwritten lines: **Caveat** 600 in deep teal, no underline (Tweaks 3) (as the Belize Customized page), U21 spacing:
   §5, 8, 11, 14, 18, 22 (none in the hero, Tweaks 1, or the CTA, Tweaks 2).
 
 ## Motifs
-- Eyebrow: small letter-spaced uppercase label with a short amber → coral line after it (no section numbers, D1).
+- Eyebrow: small letter-spaced uppercase label, nothing after it (no section numbers, D1; line dropped in Tweaks 3).
   Hero eyebrow (Tweaks 3): plain teal letter-spaced text, nothing else; no line before the hero subtitle.
 - **Every card** (Tweaks 3): white, rounded 16–20 px, 1 px hairline `--cl`, neutral soft shadow `--sh`, no colour bar,
   rounded-square solid icon tiles (framework stops and number badges stay round). Outcomes and Learn use it too.
@@ -59,31 +60,31 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a long eased fade (0 → 46%); gradient facts strip with solid colour icon tiles, 36 px under the buttons; no hand line |
-| 2 | Glance | plain cream, no pattern; one white card (T1 §02): flat pale-sea "In short" answer strip, then 4 + 3 facts with pale icon circles and 1 px dividers |
-| 3 | Why | white, amber stripes; text left, 2×2 point cards right |
+| 2 | Glance | plain cream; centred heading + intro, three white fact cards (Focus · Designed for · Outcomes, solid icon tiles), the direct answer as one centred "In short:" line |
+| 3 | Why | white, amber dots; text left, 2×2 point cards right |
 | 4 | Challenges | pale sea, teal grid; three-column white table, coloured column heads, arrows |
-| 5 | Outcomes | cream, amber stripes bottom-left; 3×2 white cards, one style |
-| 6 | Apply | white, coral dots; heading beside the photo, then 8 feature cards 4×2 |
-| 7 | Framework | all deep teal with white dots; 5 white cards, icon circles linked by an amber line |
+| 5 | Outcomes | cream, amber dots bottom-left; 3×2 white cards, one style |
+| 6 | Apply | white, coral grid; heading beside the photo, then 8 feature cards 4×2 |
+| 7 | Framework | all deep teal with white dots; 5 white cards with round solid icon tiles |
 | 8 | Curriculum | cream, teal grid; 5×2 numbered white cards with icon tiles; deep-teal agenda band |
 | 9 | Scenarios | pale sea, green dots; photo left, 2×2 cards with city chips |
-| 10 | Why choose | light peach, coral stripes; 2×3 icon cards left, photo right |
+| 10 | Why choose | light peach, coral grid; 2×3 icon cards left, photo right |
 | 11 | Audience | plain white; two white boxes with pale rows, photo right, deep-teal band |
 | 12 | Prerequisites | pale sea, navy grid; 3 white cards: solid icon tile + grey label, big value, divider, line; white note strip |
 | 13 | Assessment | cream, coral dots; 4 numbered cards beside the photo |
 | 14 | Local | pale sea, teal grid; photo + 4 icon cards |
-| 15 | Customisation | white, teal stripes; white panel of 6 icon items with dividers; deep-teal band |
-| 16 | Formats | pale sea, amber dots; 4 white cards beside the photo |
-| 17 | Learn | light peach, coral stripes; 5 white cards in a row; deep-teal band |
+| 15 | Customisation | white, teal dots; white panel of 6 icon items with dividers; deep-teal band |
+| 16 | Formats | pale sea, amber grid; 4 white cards beside the photo |
+| 17 | Learn | light peach, coral dots; 5 white cards in a row; deep-teal band |
 | 18 | Agenda | pale sea, teal grid; two white timetables (no top edge), deep-teal / green day chips, sky table heads, tinted break rows |
 | 19 | Resources | cream, green dots; 5 feature cards (3 + 2) beside the photo |
-| 20 | Pricing | deep teal, price cards half on cream; 4 white cards, solid icon tiles; deep-teal discount band |
-| 21 | Evidence | white, amber stripes; photo + 2×2 cards |
-| 22 | Reviews | pale sea, coral dots; 3 cards: flat tinted top with quote badge + logo plate, quote, company; faint closing mark |
+| 20 | Pricing | all deep teal; 4 white cards, solid icon tiles; discount band a lighter glass band on the teal |
+| 21 | Evidence | white, amber grid; photo + 2×2 cards |
+| 22 | Reviews | pale sea, coral dots; 3 cards: flat tinted top with quote badge + logo plate, quote, company |
 | 23 | FAQ | cream, navy grid; two columns of 5 white rows, coloured number chips |
-| 24 | Top 6 | white, coral dots; 3×2 course cards + deep-teal band |
-| 25 | Locations | pale sea, amber stripes (T7 §21): the country map on a white ringed disc with a compass, left; heading + district card (2 columns, coloured pin tiles, "live online" note) right |
+| 24 | Top 6 | white, coral dots; 3×2 white course cards (icon tile, title, line, "View courses"; no pill or art band) + deep-teal band |
+| 25 | Locations | pale sea, amber grid (T7 §21): the country map, left (no disc or compass); heading + district card (2 columns, coloured pin tiles, "live online" note) right |
 | 26 | CTA | deep-teal panel, IMG-11 fading in from the right, coral button; no hand line; points strip 34 px under the buttons |
-| 27 | Process | white, waves; 5 feature cards joined by coral arrows, a five-colour rail with markers ending in an arrowhead; no numbers (vertical with down arrows on narrow) |
-| 28 | Enquire | cream, amber dots; white form card + two white side cards (no bars): "trusted partner" promises, "Helpful to include" list with the contact links; from 1000 px the side cards together are exactly the form card's height, below that side by side under the form |
-| — | Footer | global KTI footer, teal accent |
+| 27 | Process | white, teal grid; 5 feature cards joined by coral arrows; no numbers, no rail (vertical with down arrows on narrow) |
+| 28 | Enquire | cream, amber dots; white form card + two white side cards: "trusted partner" promises, "Helpful to include" list (rows share the spare height) with the contact links; from 1000 px the side cards together are exactly the form card's height, below that side by side under the form |
+| — | Footer | global KTI footer, teal accent; Quick Links include Customized Training (user, 2026-11-27; 404 until that draft is published) |

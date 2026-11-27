@@ -38,6 +38,24 @@ section · the amber underline of the handwritten lines.
 **Learned (written down):** this round's look → `DESIGN.md`. Not made a rule: say "rule" to make "cards and bands: no
 line accents, no arcs, no fade-to-white bands" a rule for every page (`shared/rules/design-rules.md`).
 
+### Follow-up · 2026-11-27 · saved live (sha cb06f95e40312353)
+
+**The list (user):** remove the decorations except the dotted grid and gridlines · the Customized Training link in the
+global footer · *Course at a Glance* still too dense: redesign it entirely · Top 6: no "COURSE CATEGORY" pill · enquiry:
+use the whitespace in "Helpful to include".
+
+| # | Section | Change |
+|---|---|---|
+| 1 | All | out: the line after every eyebrow, the hand lines' amber underline (the words stay, U21), stripe and wave patterns (→ dots or grid, no two neighbours alike), the map's ringed disc and compass, the reviews' big closing quote mark, the framework connector line, the process rail and markers (the coral arrows stay), pricing's cream half-panel (all deep teal; its discount band a lighter glass band so it reads on teal) |
+| 2 | Glance | redesigned: centred heading and intro, three white fact cards (Focus · Designed for · Outcomes) with solid icon tiles, the direct answer as one centred "In short:" line; the duration / modules / class size / delivery facts dropped (the hero strip has them) |
+| 3 | Top 6 | the "Course category" pill and the coloured art band with its faded icon out: plain white cards, icon tile, title, line, "View courses" |
+| 4 | Enquire | the "Helpful to include" rows share the card's spare height evenly (47 px each at 1440), so no gap above "Contact us" |
+| 5 | Footer | Quick Links: Home · Corporate Training Courses · Lunch Talks · **Customized Training** (`/customized-corporate-training-in-belize/`) · About Us · Contact Us. `kti_starter.site_footer(customized=URL)` added for it |
+
+**Check:** `kti.report` at 5 widths: no layout problems; 28 sections, 10 modules, 14 sessions, 6 breaks, 4 prices, 3
+reviews, 9 pins, form 84935 + reCAPTCHA. **One bad link, expected:** the footer's Customized Training link is 404 until the
+Customized page (84936, draft) is published.
+
 ## Round 3 · Tweaks 2 · 2026-11-27 · saved live (sha 46f22aadcd231922)
 
 **The list (user):** no glow effects anywhere on the page · redo *Course at a Glance* from the template, course facts
