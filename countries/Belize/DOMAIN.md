@@ -132,7 +132,7 @@ note any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | signed off 2026-11-27 |
+| Status | done 2026-11-27 |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize |
 | Staging page URL | https://belize.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-belize/ |
 | Staging post ID | **82619** (a *page*; publish; before the job: template default, 8 revisions, raw 12 682 bytes. Stage 2, 2026-11-26: 100% Width, Code Block encoded, page column 1095px at a 1440px window) |

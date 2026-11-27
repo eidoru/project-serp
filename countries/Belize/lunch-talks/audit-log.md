@@ -11,3 +11,4 @@
 | 7 | 2026-11-26 | 3 | Tweaks 1 follow-up 2: hero benefit chips removed, §7 redone (photo beside the heading, 3 cards in a row), §8 heading line removed; sha d29db49749757443 | live |
 | 8 | 2026-11-27 | 3 | Tweaks 2: §6 photo out + cards band-wide; §7 tagline out, photo left + 3 stacked cards; §10 taller designed cards; §13 side = form height; slip (extra </div>) fixed; sha 8f2bf949b7bc8008; report clean at 5 widths | live |
 | 9 | 2026-11-27 | 3→4 | Layout signed off (user); slots measured (sha 8f2bf949b7bc8008 unchanged): IMG-01 hero 0.85–2.17, IMG-02 delivery 0.45–2.29, IMG-03 CTA 0.79–2.25; image-prompts.md written (3 photos) | nothing |
+| 10 | 2026-11-27 | 4 | Wrapper data-lint-allow="U21" (user removed §7 tagline; helpers 2026-11-27a) sha be8a5e07b58d5f34; finalPhotos 3 slots + alt + featured 84967, sha 2966beb169e705c8; report clean at 5 widths; done | live |

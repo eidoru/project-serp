@@ -13,7 +13,9 @@ Claude Code reads this file at the start of every session. The project's rules a
   viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it).
 - **The bridge** (`shared/PIPELINE.md` → The bridge): `preview_start` with the name **`kti-bridge`** (`.claude/launch.json`),
   then `navigate` a tab to the `/send/<key>` URL that `bridge.py send` prints. The pane cannot fetch a local server from a
-  site's page, but it can open one, and a site's page can open it back (tested 2026-11-24 and 2026-11-26).
+  site's page, but it can open one, and a site's page can open it back (tested 2026-11-24 and 2026-11-26). If `preview_start` refuses (5 dev servers per folder,
+  held by other chats), check `curl -s http://127.0.0.1:8765/`: a bridge another chat started serves the same folder,
+  so `navigate` straight to its `/send/<key>` URL (worked 2026-11-27).
 - **Batch:** read the files `job.py` lists in one message of parallel `Read` calls; put browser steps that follow each
   other into one `browser_batch` or one `javascript_exec`.
 - **Sessions in the Claude app** (user, 2026-11-21 and -24):

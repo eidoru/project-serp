@@ -85,3 +85,13 @@ The India course-page item in the same message went to its own session ("India c
   `kti.report` passed. Fixed with one edit (8f2bf949…); 13/13 sections inside `.lt-page`; report clean at 5 widths.
   Tool idea 36.
 - `build-page.py` not updated (the saved page is the only copy; the builder is first-paste only).
+
+## Stage 4 · Photos · 2026-11-27 (sha 8f2bf949b7bc8008 → be8a5e07b58d5f34 → 2966beb169e705c8, live)
+- Slots measured with `kti.slotsAt` (IMG-01 hero 0.85–2.17, IMG-02 delivery 0.45–2.29, IMG-03 CTA 0.79–2.25);
+  `image-prompts.md` written; ChatGPT made 3 `.webp` (2400×1350, 1200×1600, 2400×1350; 126–168 KB); `check-photos.py` OK.
+- The final save refused on U21 (§4 and §10 taglines, gaps 6: the user removed §7's in Tweaks 2). The page wrapper now
+  carries `data-lint-allow="U21"` (one edit, be8a5e…), helpers 2026-11-27a read it; rule in `design-rules.md` U21.
+- `kti.finalPhotos`: 3 swapped (media 84967 hero · 84968 delivery · 84969 CTA), Media Library alt text set, featured
+  image = 84967, 0 stand-ins left (2966beb1…).
+- `kti.report`: clean at 320 / 375 / 768 / 1440 / 1920; 10 FAQs closed, form 84934 with reCAPTCHA, og image = hero, no
+  slideshow, title bar hidden, title = H1, meta 131, only contact@knowlesti.sg. Photos looked at 1440: fades clean.

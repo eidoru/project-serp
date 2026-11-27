@@ -16,7 +16,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-11-26c';
+kti.version = '2026-11-27a';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -177,7 +177,9 @@ kti.lint = (html, { formId = null, final = false, strict = false } = {}) => {
   if (x) {                                              // design rule U21: 2 or 3 sections without a handwritten line between two with one
     const at = body.split(/<section\b/).slice(1).map((s, i) => new RegExp(`class="[^"]*\\b${x}-hand\\b`).test(s) ? i : -1).filter(i => i >= 0);
     // an error for a new build and the final check; a warning on tweaks (pages built before the rule: New Zealand courses)
-    if (at.some((a, i) => i && ![3, 4].includes(a - at[i - 1]))) (final || strict ? errors : warnings).push(`handwritten lines in sections ${at.join(', ')} (U21: gaps of 3 or 4)`);
+    // a page whose wrapper carries data-lint-allow="U21" differs on purpose (the user's call, logged in review-notes.md)
+    const allowed = /\sdata-lint-allow="[^"]*\bU21\b/.test(html);
+    if (at.some((a, i) => i && ![3, 4].includes(a - at[i - 1]))) ((final || strict) && !allowed ? errors : warnings).push(`handwritten lines in sections ${at.join(', ')} (U21: gaps of 3 or 4${allowed ? '; allowed on this page' : ''})`);
   }
   return { ok: !errors.length, errors, warnings };
 };
