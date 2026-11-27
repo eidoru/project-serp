@@ -67,3 +67,19 @@ before the re-paste. `kti.report`: clean at 320 / 375 / 768 / 1440 / 1920.
 | 3 | Customise: remove the curvy line at the heading's top right | removed (no heading lines left on the page) |
 
 The India course-page item in the same message went to its own session ("India course page: cards span the backdrop bands").
+
+## Tweaks 2 · 2026-11-27 (sha d29db49749757443 → f370e8c90286294e → 8f2bf949b7bc8008, live)
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Workplace: card grid as wide as the card band, below the image, or drop the image | photo (IMG-02) dropped; the 3×2 cards span the band's width (no side padding), standard card shadow |
+| 2 | Delivery: handwritten tagline out; redo the 3 cards and the photo, fix alignment | tagline out; standard heading; photo left (≈40%, full height of the stack), Onsite / Virtual / Hybrid stacked right as equal-height horizontal cards (icon, title, teal sub-line, text, 3 tick chips in a 2-column grid); the coloured bar dropped |
+| 3 | Top 6 talks: cards too short, read like an info strip; taller, some design | cards 292–316px (were 185): tinted top with a corner circle, ring and dot patch, "Lunch Talk" tag, the icon disc on its edge; title + line; dashed footer "View this talk" + arrow |
+| 4 | Get in touch: side cards as tall as the form, drop info if needed | the "We're here to help" list dropped; side stretched to the form (784 = 784 at 1440, 741 = 741 at 1920); the promises spread in the first card. ≤1060px column: stacked under the form as before |
+
+- Photo slots now 3: IMG-02 = Delivery (was IMG-03), IMG-03 = CTA (was IMG-04); `section-map.md` updated.
+- U21 now flags §4 → §10 (5 sections without a tagline): **differs on purpose** (user removed the §7 tagline).
+- My mistake, fixed in the same round: the first save (f370e8…) had one extra `</div>` in §7, which closed the page
+  wrapper, so §8–§13 lost their styles for a few minutes. The DOM trial swapped parsed sections in and hid it;
+  `kti.report` passed. Fixed with one edit (8f2bf949…); 13/13 sections inside `.lt-page`; report clean at 5 widths.
+  Tool idea 36.
+- `build-page.py` not updated (the saved page is the only copy; the builder is first-paste only).

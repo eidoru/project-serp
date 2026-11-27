@@ -29,15 +29,14 @@ Zealand, India), localised to Belize.
 | 60 minutes only · ~~$1299.97~~ USD 661.00 | 30–120 minutes · fees dropped (question 3) |
 | "fill out the registration form below" (no form on the page) | the enquiry form §13 |
 
-**Photos: 4** (`fidelity.md`). The mock-ups use one scene three times (hero, §6, CTA): Stage 4 varies it. The §2 and §13
+**Photos: 3** (`fidelity.md`; Tweaks 2: the §6 Workplace photo dropped). The mock-ups use one scene three times (hero, §6, CTA): Stage 4 varies it. The §2 and §13
 pier pictures, the Virtual and Hybrid photos and the 6 related-talk photos become icons or are dropped.
 
 | Slot | Section | Ratio (estimate; measured at Stage 4) | Scene (as the mock-up's own photo) |
 |---|---|---|---|
 | IMG-01 | 1 Hero | wide, full height of the band, fading out on its left (Tweaks 1) | template-1: colleagues with lanyards talking over coffee on a seaside terrace |
-| IMG-02 | 6 Workplace | wide rounded panel (about 3:1) under the heading, the 6 cards over its lower part: keep faces in the top half (Tweaks 1) | template-2: the same kind of networking conversation, closer |
-| IMG-03 | 7 Delivery | rounded panel under the heading, left column (about 4:3) (Tweaks 1) | template-3 *Onsite*: the mock-up's room is empty → a lunch talk in progress, a facilitator with seated colleagues |
-| IMG-04 | 11 CTA | wide, full height of the band, fading out on its left (Tweaks 1) | template-4: a smiling woman in conversation at a networking event |
+| IMG-02 | 7 Delivery | rounded panel left of the 3 stacked mode cards, as tall as them: portrait, about 5:9 at 1440 (Tweaks 2; was IMG-03) | template-3 *Onsite*: the mock-up's room is empty → a lunch talk in progress, a facilitator with seated colleagues |
+| IMG-03 | 11 CTA | wide, full height of the band, fading out on its left (Tweaks 1) | template-4: a smiling woman in conversation at a networking event |
 
 Stand-ins at Stage 2 (`../DOMAIN.md`): 84401 (meeting, large) · 83583 (classroom) · 82458 (audience). Not 82464 (text).
 

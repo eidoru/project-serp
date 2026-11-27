@@ -52,7 +52,8 @@ References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk
 - Under the button: "We use your details only to respond to this enquiry. See our privacy policy." (link to the privacy
   page; leave the link out while the site has none).
 - **Lunch Talks** (§13): label "Enquiry Form" + "Tell us about your lunch talk." · the "We're here to help" panel
-  (delivery format, scheduling, customisation) and "Get in touch directly" (email + website) beside it · the Message box
+  (delivery format, scheduling, customisation; the first thing dropped when the side outgrows the form, `design-rules.md`
+  U28) and "Get in touch directly" (email + website) beside it · the Message box
   at least 140px tall, not stretched to fill the card · the reCAPTCHA above the full-width Send button, never beside it
   (user, India, 2026-11-25).
 - **Customized** (§4): inside the white card: small label ENQUIRY FORM (short accent line before it) · H3 "Tell us your

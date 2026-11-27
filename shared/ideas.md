@@ -27,6 +27,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | 31 | The agent could upload the final images itself (the bridge carries them; REST `media` upload), so the user only generates them | pipeline audit, 2026-11-26 | **open**: only if the user wants it (today the user uploads) |
 | 34 | Parallel sessions on one country commit each other's files (India 2026-11-27: the course-page session's commit 68639bb took the Customized and Lunch Talk Stage 4 changes too, `DOMAIN.md` included). Each session should `git add` only its own `P/` files and its own `DOMAIN.md` lines (`git apply --cached` of its hunks) | India Customized, 2026-11-27 | **open** |
 | 35 | When a parallel session's bridge holds port 8765, `preview_start` "kti-bridge" moves to another port (8769 on 2026-11-27) but `bridge.py send` still prints `127.0.0.1:8765/send/<key>`: open `/send/<key>` on the port preview_start reports (both serve the same `.bridge` folder). Could print the port from a lock file | Belize Customized Tweaks 2, 2026-11-27 | **open** |
+| 36 | `kti.lint` should parse the saved HTML and refuse a save where a `<section>` ends up outside the page wrapper (an extra `</div>` closes `.lt-page`: Belize Lunch Talk 2026-11-27, §8–§13 unstyled until the next edit; `kti.report` passed). A DOM trial that swaps parsed sections in hides it: trial the whole new HTML instead | Belize Lunch Talk Tweaks 2, 2026-11-27 | **open** |
 
 ## Done or dropped
 | # | Idea | Status |
