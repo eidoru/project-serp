@@ -25,6 +25,12 @@ Customized Training link (404 until the Customized draft 84936 is published).
 `shared/rules/design-rules.md`; glance label never repeats the heading, no "In short:" → `course-checklist.md` row 2;
 this round's look → `DESIGN.md`. Say "one-off" for any that should not be a rule.
 
+### Follow-up 3 · 2026-11-27 · saved live (sha fda8e437d6fd8869)
+
+**The list (user):** try Sora + DM Sans. Headings Bricolage Grotesque → **Sora** (DM Sans and Caveat kept). The hero H1 now
+takes 4 lines at 1440 (3 with Bricolage); buttons still on one row. `kti.report` at 5 widths: no layout problems; counts as
+above; footer Customized link 404 (expected). `DESIGN.md` updated.
+
 ### Follow-up 2 · 2026-11-27 · saved live (sha 8bd099bcf18b5b55)
 
 **The list (user):** remove the icon beside "You may also consider this course if you want to" · find a different typography.

@@ -19,3 +19,4 @@
 | 15 | 2026-11-27 | 3 | Tweaks 4: hero facts top-aligned, glance redesigned (question heading, text + fact sheet with skill chips), customisation tray, Top 6 cards with tinted headers; saved whole → sha `8ad67db908f344d4` (= the builder); `kti.report` clean at 5 widths | live |
 | 16 | 2026-11-27 | 3 | Tweaks 4 follow-up: glance rows one format (chips out), amber underline back under the hand lines, audience = role cards row + photo beside a goals panel; saved whole → sha `6e3662567bdcce6e` (= the builder); `kti.report` clean at 5 widths | live |
 | 17 | 2026-11-27 | 3 | Tweaks 4 follow-up 2: goals panel icon out, fonts Bricolage Grotesque + DM Sans (were Figtree + Inter); saved whole → sha `8bd099bcf18b5b55` (= the builder); `kti.report` clean at 5 widths | live |
+| 18 | 2026-11-27 | 3 | Tweaks 4 follow-up 3: headings Sora (was Bricolage Grotesque), body DM Sans; saved whole → sha `fda8e437d6fd8869` (= the builder); `kti.report` clean at 5 widths | live |

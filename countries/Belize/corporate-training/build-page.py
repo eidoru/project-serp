@@ -7,7 +7,7 @@ Usage:  python3 -I countries/Belize/corporate-training/build-page.py [out.html]
 Words: fixed = products/corporate-training/fixed-content.json · per country = DOMAIN.md + the constants below ·
 per course = the *Course facts* JSON block of section-map.md. Map: the country's one map (countries/Belize/map/).
 Look: this site's own course mock-ups (DESIGN.md; palette VARS, ROT): soft white and pale-sea sections, deep teal-navy
-bands, coral buttons, white cards with solid colour icon tiles, Bricolage Grotesque + DM Sans + Caveat (Tweaks 4 follow-up 2). Base CSS, theme fixes, footer and script:
+bands, coral buttons, white cards with solid colour icon tiles, Sora + DM Sans + Caveat (Tweaks 4 follow-up 3). Base CSS, theme fixes, footer and script:
 shared/tools/kti_starter.py. Techniques (never the look) from the reference course builder. Spelling: UK.
 Markup contract: shared/tools/kti-browser.js → kti.check. Written 2026-11-26 (Stage 2)."""
 import json, os, re, sys
@@ -870,8 +870,8 @@ assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines i
 assert [i + 1 for i in _at] == [5, 8, 11, 14, 18, 22], [i + 1 for i in _at]   # none in the hero (user, Tweaks 1) or the CTA (Tweaks 2)
 H = [re.sub(r">[^<]*", lambda m: m.group(0).replace("'", "’"), x) for x in H]   # typographic apostrophes in text only
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">\n')
-CSS = (ks.base_css(X, D["VARS"], ROT, ("DM Sans", "Bricolage Grotesque")) + CSS
+         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">\n')
+CSS = (ks.base_css(X, D["VARS"], ROT, ("DM Sans", "Sora")) + CSS
        + ks.map_css(X, ROT, style=M.page.get("style")) + ks.footer_css(X, "var(--t)"))
 n = ks.write_page(OUT, X, re.sub(r"\n+", "\n", CSS), H, ks.base_js(X), FONTS)
 print(f"{OUT}: {n} bytes")
