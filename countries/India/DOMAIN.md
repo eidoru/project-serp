@@ -74,7 +74,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | **Live, checked 2026-11-25** (Update 17:36 by the agent on the user's instruction, sha 28063c31c924c098: final photos, backdrops, SEO, 100% Width, featured 82441) · Tweaks 3 live 2026-11-26 (sha 1bda092c6adf95c7: photo tags out, Lunch Talk cities) · open for the user: form test, map border (Survey of India) |
+| Status | done 2026-11-27 (Stage 4 final check again after Tweaks 3–5: sha b9bf3f5cb17fd16a, report clean at 5 widths) · first Live, checked 2026-11-25 (Update 17:36, sha 28063c31c924c098: final photos, backdrops, SEO, 100% Width, featured 82441) · Tweaks 3–5 live 2026-11-26 · open for the user: form test, map border (Survey of India) |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in India (the live title has the typo; corrected = 21st Century Skills in the Workplace Training Course in India) |
 | Course staging page URL | https://india.knowlesti.com/21st-century-skills-in-the-workplace-in-india/ (user, 2026-11-25; **not** the usual slug, which is 404 here; the slug is never changed) |
 | Course staging post ID | **81923** (user, 2026-11-25; publish, template default, 17 containers, no Code Block, no featured image, modified 2024-06-07, no autosave; REST 2026-11-25) |
@@ -83,7 +83,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Currency | **SGD** (as page 81923 shows; user, 2026-11-25) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for more than 2 participants" (page 81923; user, 2026-11-25). Not used: USD 679.97 · 259.97 · 419.97 · 569.97, shown on five other India course pages |
 | Top 6 course categories | Leadership `/leadership-training-courses-in-india/` (81760) · Communication `/corporate-training-courses-in-india/#tab-8cc442b847d03d94cc4` · Customer Service `/corporate-training-courses-in-india/#tab-71c77aff1ee6eda6508` · Sales `/corporate-training-courses-in-india/#tab-2e8a1b482ba5be537cb` · Personal Development `/corporate-training-courses-in-india/#tab-f932085f08a537d2624` · Teamwork `/corporate-training-courses-in-india/#tab-2a50de5ad2da7f3d9cf` (user, 2026-11-25; the other category pages are blank) |
-| Image library | `2026/11/course-india-<slot>.webp` (2026-11-25, served files = `images/`): IMG-01 hero **82441** · 02 apply 82440 · 03 scenarios 82438 · 04 choose 82439 · 05 audience 82436 · 06 assess 82437 · 07 local 82435 · 08 formats 82434 · 09 resources 82433 · 10 evidence 82431 · 11 cta 82432 (12, 13 not used) · backdrops BG-01 82444, BG-02 82443, BG-03 82442 (empty alt) |
+| Image library | `2026/11/course-india-<slot>.webp` (2026-11-25, served files = `images/`): IMG-01 hero **82441** · 02 apply 82440 · 03 scenarios 82438 · 04 choose 82439 · 05 audience 82436 · 06 assess 82437 · 07 local 82435 · 08 formats 82434 · 09 resources 82433 · 10 evidence 82431 · 11 cta 82432 (12, 13 not used) · backdrops BG-01 82444, BG-02 82443, BG-03 82442 · photo backdrops BG-04 82461 (unused since Tweaks 5), BG-05 82460, BG-06 82459, BG-07 82458, BG-08 82457 (2026-11-26; all backdrops empty alt) |
 
 ## First-page decisions (ask once, in one message, on the domain's first course page)
 | # | Decision | Options (default first) | Notes |
@@ -115,7 +115,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | **Draft 82397 saved** (first build, 2026-11-25, sha 49868994cab68c3e); **layout signed off** 2026-11-25 (user); published by the user 2026-11-25 15:20 · **Live, checked 2026-11-25** (Update 17:15, Tweaks 1 + 2 and 7 backdrops, sha cee477bcb745bc4c); map borders OK (user, 2026-11-25); Tweaks 3 live 2026-11-26 (a005aab89394b8ba) · Tweaks 4 live 2026-11-26 (sha 7b6269bcdd874102: topic cards, BG-08 / BG-09) |
+| Status | **done 2026-11-27** (final check, live sha 0c4ed5ec686a9714). History: draft 2026-11-25, layout signed off and published by the user 2026-11-25 15:20, photos + SEO 2026-11-25, Tweaks 1–5 2026-11-25…27 (`customized-corporate/audit-log.md`) |
 | Page title (= H1) | Customized Corporate Training in India |
 | Page slug | customized-corporate-training-in-india |
 | Page post ID | **82397** (published 2026-11-25 15:20; template 100% Width, title bar No, footer widgets/copyright No, Show First Featured Image No) |
@@ -124,7 +124,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 | Live URL | https://india.knowlesti.com/customized-corporate-training-in-india/ |
 | Topic tile links | see `customized-corporate/section-map.md` §8 (checked 2026-11-25) |
 | Customized form ID | **82395** "Customized Training Enquiry (India)" (slug `customized-training-enquiry-india`) = Pakistan 84407 localised, imported 2026-11-25 with the user's OK ("Change all recipients…" unticked): phone `in`, to contact@knowlesti.sg, subject "Customized Corporate Training Enquiry (India)", from Knowles Training Institute India · clyde@ssgc.group, button "Send My Enquiry", reCAPTCHA v2. Re-exported: identical to the JSON imported (0 differences). Email heading US "Customized", colours from the mock-ups |
-| Final images | hero **82405** · fit **82406** · CTA background **82404** (`2026/11/customized-corporate-training-india-….webp`, 2026-11-25, served files = `images/`) · backdrops BG-01…07 **82418, 82417, 82416, 82415, 82414, 82413, 82412** (`2026/11/customized-corporate-training-india-bg-….webp`, empty alt) |
+| Final images | hero **82405** · fit **82406** · CTA background **82404** (`2026/11/customized-corporate-training-india-….webp`, 2026-11-25, served files = `images/`) · backdrops BG-01…07 **82418, 82417, 82416, 82415, 82414, 82413, 82412** (`2026/11/customized-corporate-training-india-bg-….webp`, empty alt) · from the library (Tweaks 4): BG-08 topics = course image **82444**, BG-09 reviews = **82418** again |
 | Featured image · Yoast | **Live and checked 2026-11-25:** featured, Facebook and X image = hero 82405 · SEO title and breadcrumb = "Customized Corporate Training in India" · keyphrase "customized corporate training in India" · meta "Customized corporate training in India, built around your team's goals, challenges and real work situations, delivered onsite or online." (136) · Media Library alt text set on 82404 / 82405 / 82406 |
 
 ## First-page decisions (ask once, in one message, before the section map is approved)
@@ -159,7 +159,7 @@ Checked 200 **and filled** on 2026-11-25, all `/<slug>-training-course-in-india/
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | **Live, checked 2026-11-25** (final images, sha 87fddc2b3b71324f, Update 17:36; 100% Width, featured image 82430, Yoast set). Form test: the user's, independent of the stages, not reported |
+| Status | **done 2026-11-27** (final check at sha ae117517ea555367, after Tweaks 4–5; final images since 2026-11-25, 100% Width, featured image 82430, Yoast set). Form test: the user's, independent of the stages, not reported |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in India |
 | Staging page URL | https://india.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-india/ |
 | Staging post ID | **79787** (a *page*; publish, template default = Site Width, no featured image, modified 2025-04-16, public REST 2026-11-25) |

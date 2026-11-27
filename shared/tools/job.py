@@ -99,7 +99,9 @@ def audit_rows(path, n=3):
     rows = [l for l in p.read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\s*\|", l)]
     sha = None
     for l in reversed(rows):
-        m = re.findall(r"sha\W{0,4}([0-9a-f]{16})", l) or re.findall(r"\b([0-9a-f]{16})\b", l)
+        after = l.rsplit("→", 1)[1] if "→" in l else ""    # "Saved <old> → **<new>**": the new sha (2026-11-27)
+        m = (re.findall(r"\b([0-9a-f]{16})\b", after) or re.findall(r"sha\W{0,4}([0-9a-f]{16})", l)
+             or re.findall(r"\b([0-9a-f]{16})\b", l))
         if m:
             sha = m[0]                                 # the page sha comes first; a "raw …" sha (shortcodes) follows
             break
@@ -159,7 +161,7 @@ def main():
             signed = rn.exists() and re.search(r"^Signed off:", rn.read_text(encoding="utf-8"), re.M)
             built = rn.exists() or re.search(r"\b(built|live|draft|preview)\b", status)
             # older pages: "Live, checked <date>" or plain "Live …" (not "… preview only") also mean done
-            done = (status.startswith("done") or "live, checked" in status
+            done = (re.match(r"\W*done\b", status) or "live, checked" in status   # "**done …" too
                     or (re.match(r"\W*live\b", status) and "preview" not in status))
             if mine:
                 res.update(stage=0, state="setup open", next=f"finish Stage 0: {res['issues'][0]}")

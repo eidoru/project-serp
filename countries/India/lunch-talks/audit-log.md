@@ -30,3 +30,4 @@
 | 26 | 2026-11-26 | 3 | Tweaks 5: follow-up (user: tints "ugly", the "?" too): corner tints and the §12 "?" removed; dot patches, rails, §6 frame kept. Saved d38e5ec89780ce29 → **e75de88d0264000f**; report clean, 5 widths | **live** |
 | 27 | 2026-11-26 | 3 | Tweaks 5: follow-up 2 (user: no grid patches): dot patches in §5 · §6 · §7 removed; rails and §6 frame kept. Saved e75de88d0264000f → **12f89998d571cca8**; report clean, 5 widths | **live** |
 | 28 | 2026-11-26 | 3 | Tweaks 5: follow-up 3 (user): FAQ and map taglines moved up, level with the heading (column ≥921px). Saved 12f89998d571cca8 → **ae117517ea555367**; report clean, 5 widths | **live** |
+| 29 | 2026-11-27 | 4 | Final check after Tweaks 4–5 (sha ae117517ea555367 = row 28): logged out 200, 1 H1, 10 FAQs closed, form 82394 + reCAPTCHA, 0 stand-ins/bad links/images, ogIsHero, meta 133; layout clean at 5 widths; featured 82430, 4 photo alts set. Status → done | **live** (unchanged) |
