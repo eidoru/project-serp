@@ -8,8 +8,9 @@
 | 3 | Change the fit image (new prompt) | New prompt **IMG-02 v2** (`…-fit-v2.webp`): two people (team leader + trainer) chest-up instead of four around a laptop; same slot. Waiting for the image |
 
 Logged-out report: content check clean; layout clean at 320/375/768 and (after undoing the wider photo) at 1024/1440/1920.
-Old local files `…-hero.webp` and `…-fit.webp` removed (git keeps them); Media 84997 and 84995 stay on the page until
-the v2 photos replace them.
+Old local files `…-hero.webp` and `…-fit.webp` removed (git keeps them). Photos in 2026-11-27: hero v2 **85006** (featured,
+og:image), fit v2 **85005** (sha f9a152960d375050). Old Media 84997 and 84995 deleted 2026-11-28 on the user's word, after
+a check that nothing else on the site used them.
 Written down: `DESIGN.md` (hero fade and the navy outline). Unsure, kept one-off: "a photo that fades into the page gets
 an empty, light side in its prompt" (say "rule" to put it in `shared/rules/image-prompts.md`).
 

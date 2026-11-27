@@ -23,3 +23,4 @@
 | 19 | 2026-11-27 | 3 | Tweaks 7: hero photo fades into the cream (left mask; top on tablets) + outlined button border navy; first try (photo 6cqi wider) flagged H1 over photo at 1440/1920 → undone; sha f9b4eaae77130615; report clean | live |
 | 20 | 2026-11-27 | 3 | Tweaks 7: new prompts IMG-01 v2 (hero, people right, left half empty) and IMG-02 v2 (fit, two people); old local files removed; images pending | — |
 | 21 | 2026-11-27 | 4 | Tweaks 7 photos: v2 hero 85006 (featured, og:image re-read) + v2 fit 85005 in, alt text set; `check-photos.py` OK; sha f9a152960d375050 | live |
+| 22 | 2026-11-28 | 4 | Media 84997 (old hero) + 84995 (old fit) permanently deleted on the user's word ("Yes, delete both"), after checking no post, page or portfolio item used them (742 scanned); page 200, no broken images at 320/768/1440 | live (media only) |
