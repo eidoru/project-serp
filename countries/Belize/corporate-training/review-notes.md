@@ -2,6 +2,25 @@
 
 Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 4 follow-up 4, sha 51449e55391454cc)
 
+## Round 6 · Tweaks 5 · 2026-11-27 · saved live (sha 9785d24b983441d0)
+
+**The list (user):** 1. change the image prompts for ctc-audience, ctc-assess, ctc-local · 2. hero facts strip: don't wrap
+the description of *Delivered across Belize*, make the heights equal · 3. a line still separates the hero photo from the
+solid background: make it seamless.
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Audience, Assess, Local | new prompts **IMG-05 v2, IMG-06 v2, IMG-07 v2** (`…-audience-v2` / `-assess-v2` / `-local-v2.webp`), same slots and safe areas. Why: the old three repeated the library (Woman A from the hero in 05, the white-guayabera senior in 05 and 07, the box-braids woman from the hero in 07, 07's pier and palapa = the CTA photo; 06 three heads crowded together). Now: 05 three colleagues of different levels standing by a window; 06 a one-to-one feedback moment, two people; 07 a workshop for hotel managers in a resort's open-air meeting room (wood, shutters, garden). Old local files taken out of `images/` (in git). Waiting for the images |
+| 2 | Hero facts | titles and lines on one line (`nowrap`); four across only from a 1080 px column (`repeat(4,auto)`), 2×2 from 660 px, one column below (tile 44 px under 420 px). Equal heights everywhere: 64 px (320, 375) · 70 (768, 1024, 1280) · 66 (1440, 1920); the strip at 1440 is 98 px (was 132) |
+| 3 | Hero photo | the fade mask is now a smootherstep S-curve in 14 stops (transparent → solid at 56% of the photo), was 6 stops to 46% whose fast first ramp left a grey band at the photo's left edge; compared side by side at 1440 in the page tab |
+
+**Check:** `kti.report` logged out at 320 / 375 / 768 / 1440 / 1920: no layout problems, no heading over a photo; 1 H1,
+10 FAQs closed, form 84935 + reCAPTCHA, `ogIsHero`, no bad links (the footer's Customized link works now: that page is
+published).
+
+**Learned (written down):** U27 (fades: a kink-free S-curve, not the six stops) and U30 (facts on one line, 4 → 2×2 → 1)
+→ `shared/rules/design-rules.md`; the hero row → `DESIGN.md`. Say "one-off" to take either rule back out.
+
 ## Stage 4 · Photos · 2026-11-27 · saved live (sha 8531dae6ca5b15f8)
 
 11 photos (`image-prompts.md`, slots measured at 8 widths) uploaded by the user as Media IDs 84983–84993; `kti.finalPhotos`

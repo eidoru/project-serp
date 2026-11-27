@@ -66,7 +66,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a long eased fade (0 → 46%); gradient facts strip with solid colour icon tiles, 36 px under the buttons, facts top-aligned so tiles and titles share one line when text wraps (Tweaks 4, U30); no hand line |
+| 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a smootherstep fade (transparent → solid at 56%, 14 stops, Tweaks 5, U27); gradient facts strip with solid colour icon tiles, 36 px under the buttons, every title and line on one line (Tweaks 5, U30): 4 across from a 1080 px column, 2×2 from 660, 1 column below; no hand line |
 | 2 | Glance | plain pale sea (Tweaks 4); left: label "Course at a glance" + H2 "What is the … Training Course?" + intro and answer as two plain paragraphs; right: one white fact sheet (hairline teal border), three rows in one format (solid icon tile, coloured label, one plain line; no chips, Tweaks 4 follow-up) and dividers: Focus · Designed for · Outcomes |
 | 3 | Why | white, amber dots; text left, 2×2 point cards right |
 | 4 | Challenges | pale sea, teal grid; three-column white table, coloured column heads, arrows |
