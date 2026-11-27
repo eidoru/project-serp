@@ -14,6 +14,11 @@ a check that nothing else on the site used them.
 Written down: `DESIGN.md` (hero fade and the navy outline). Unsure, kept one-off: "a photo that fades into the page gets
 an empty, light side in its prompt" (say "rule" to put it in `shared/rules/image-prompts.md`).
 
+**Follow-up 2026-11-28** (user: "Redo the hero image. It should look similar to the hero image on the template"):
+IMG-01 v3 prompt points ChatGPT at `templates/sections/template-1-s01.png` and asks it to recreate that photo (same four
+people, clothes, big Belize flag, plants; no whiteboard or writing), with the group placed for the fade (40–86% across,
+left third bright window). v2 (85006) stays on the page until v3 is uploaded.
+
 ## Stage 4 photos, 2026-11-27 (sha f146ad7d6e958b17 → 2c4b87e890047f1c, Draft)
 - Slots measured signed in (draft), prompts in `image-prompts.md` (16:9 · 3:2 · 1:1 · 2:1). The user generated and uploaded
   the 4 images; `check-photos.py` OK.

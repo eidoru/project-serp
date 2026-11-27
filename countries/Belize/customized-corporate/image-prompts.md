@@ -1,8 +1,8 @@
 # Image Prompts: Customized Corporate Training in Belize
 
 **Where to run:** ChatGPT → Codex · project **"KTI - Belize"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. **Tweaks 7 (2026-11-27): generate only the two blocks marked v2 (IMG-01 Hero v2,
-IMG-02 Fit v2)**; the other two images are final and already on the site. Each as a **.webp** file with the exact file
+Paste this whole file in one message. **2026-11-28: generate only IMG-01 Hero v3** (look at the template slice it
+names first); the other three images are final and already on the site. Save it as a **.webp** file with the exact file
 name and pixel size given.
 
 ## Saving (read this before generating)
@@ -33,37 +33,43 @@ name and pixel size given.
 
 ---
 
-### IMG-01: Hero (v2, Tweaks 7: new photo; the left side fades into the page)
-- **File name:** customized-corporate-training-belize-hero-v2.webp
+### IMG-01: Hero (v3, 2026-11-28: like the template's hero photo; the left side fades into the page)
+- **File name:** customized-corporate-training-belize-hero-v3.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
-- **Replaces:** Media ID 84997 (customized-corporate-training-belize-hero.webp)
-- **Alt text:** A Belizean facilitator guiding two colleagues through a customized training plan in a bright office
+- **Replaces:** Media ID 85006 (customized-corporate-training-belize-hero-v2.webp)
+- **Alt text:** A facilitator leading a customized training session with three colleagues at a table in a bright Belize office
+- **Reference, open it first:** `countries/Belize/customized-corporate/templates/sections/template-1-s01.png`, the photo
+  on its right half. **Recreate that photo:** the same four people, poses, clothes, expressions, room, flag, plants and
+  warm daylight, as a real photograph. Leave out only its whiteboard and the writing on it (no text anywhere).
 - **Placement:** Hero, right of a cream text panel, the full height of the hero. The photo's **left side fades softly
-  into the cream page** (fully see-through at its left edge, solid from about 45% across): a 1440 px screen shows about
-  **27–82% across**, faint up to about 45% and solid from about 50%; big screens show 13–91%. Tablets show the whole
-  image with the **top 30% fading** into the cream. So: the people sit in **50–84% across**, every face between **36% and
-  62% down**; the left half is only bright, nearly empty room.
-- **Prompt:** Candid, close photo of a small customized training conversation in a bright, airy office in Belize City,
-  shot at seated eye level. **The left half of the frame is calm and light:** a softly blurred white wall washed with
-  daylight from a tall window, a pale sheer curtain and the soft green of a potted palm, all in white, cream and pale
-  green tones, with no people and no dark objects, so it can fade into a cream page. **The people are all in the right
-  half**, filling its height:
-  1. **Standing, centre right**, sharp and the focus: a Garifuna Belizean facilitator in her early forties, natural hair
-     in a neat short afro, small silver earrings, a crisp white blouse with sleeves rolled to the elbow, leaning slightly
-     towards the table with one hand open as she explains, smiling warmly. Face at about **62% across and 38% down** (the
-     top of her head no higher than 30%).
-  2. **Seated, left of her**, sharp: a Maya Belizean man in his late twenties with short black hair, a pale-blue
-     button-down shirt, forearms on the table, listening and nodding, a small smile. Face at about **53% across and 56%
-     down**, three-quarter view facing right.
-  3. **Seated right**, sharp: a Creole Belizean woman in her fifties with short grey-streaked curls and reading glasses
-     pushed up on her head, a navy cardigan over a plain top, laughing as she turns towards the facilitator. Face at
-     about **78% across and 54% down**.
-  On the light-wood table in front of them: a closed laptop, two plain white mugs, a short stack of blank cards. Behind
-  the group, softly blurred: a big window onto palm trees and a glimpse of turquoise sea. The table runs across the
-  bottom of the right half; the seated people are cut at the waist by the bottom edge.
-- **Avoid:** people or dark furniture in the left half, a wide or full-length view, small figures, a whiteboard or
-  flipchart, any text or writing, readable screens, logos, people looking at the camera, distorted hands or extra
-  fingers, the composition of the first hero (a standing man between three seated people).
+  into the cream page** (see-through at its left edge, solid from about 50% across on a 1440 px screen, which shows about
+  **27–82% across**; big screens show 13–91%). Tablets show the whole image with the **top 25% fading**. So the group
+  sits in **40–86% across** (the foreground woman's back may run into the fade, as the template's curve cuts her), every
+  face between **30% and 62% down**, and the left 0–38% is only bright window and plants.
+- **Prompt:** Candid, close photo of a small customized training session in a bright office in Belize City, shot at
+  seated eye level, exactly like the reference: the people **fill the height of the frame**; the seated people are cut
+  at the waist by the bottom edge, the standing facilitator at the thighs. Faces large.
+  1. **Left foreground**, three-quarter back view, slightly soft: a Mestiza woman in her thirties, dark hair in a low
+     bun, thin dark-rimmed glasses, a caramel blouse, turned towards the facilitator. Face at about **46% across and
+     58% down**; her shoulder and back run left to about 38%.
+  2. **Seated, centre**, sharp: a Mestizo man in his thirties, short black hair, black-rimmed glasses, a navy polo shirt,
+     arms on the table, looking up at the facilitator, listening. Face at about **56% across and 56% down**.
+  3. **Standing, centre right**, sharp and the focus: a Creole Belizean facilitator in his late thirties, short black
+     hair, trimmed beard, broad warm smile, a light-blue long-sleeved shirt tucked into dark trousers with a black belt,
+     both hands open in front of him as he explains. Face at about **66% across and 32% down** (the top of his head no
+     higher than 24%).
+  4. **Seated right**, sharp: a Creole Belizean woman in her early thirties, long dark wavy hair over her shoulders, a
+     **tan short-sleeved blouse**, smiling at the facilitator, hands on the table by an open silver laptop (back of the
+     lid only) and a steel tumbler. Face at about **80% across and 54% down**.
+  Behind them: **the flag of Belize hanging large on the wall** behind the facilitator's left shoulder and the woman on
+  the right, from the top edge down to about 50%, at about **68–84% across** (royal blue with a red stripe along the
+  top and bottom and a white disc in the middle), slightly soft so the coat of arms is a green and white blur with no
+  readable letters; a leafy potted palm below it. On the left, softly blurred and **light**: a tall window onto bright
+  sky and palm trees and a potted palm, in white, pale blue and soft green, with no people and no dark objects. At the
+  far right edge, the edge of a framed painting of teal tropical leaves. A light-wood table runs across the bottom with
+  the laptops' backs on it.
+- **Avoid:** a whiteboard, flipchart or any text or writing, small or distant figures, people or dark objects in the
+  left third, readable screens, logos, people looking at the camera, distorted hands or extra fingers.
 
 ### BG-02: Enquiry section background
 - **File name:** customized-corporate-training-belize-enquiry.webp

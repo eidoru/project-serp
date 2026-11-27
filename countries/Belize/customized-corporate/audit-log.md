@@ -24,3 +24,4 @@
 | 20 | 2026-11-27 | 3 | Tweaks 7: new prompts IMG-01 v2 (hero, people right, left half empty) and IMG-02 v2 (fit, two people); old local files removed; images pending | — |
 | 21 | 2026-11-27 | 4 | Tweaks 7 photos: v2 hero 85006 (featured, og:image re-read) + v2 fit 85005 in, alt text set; `check-photos.py` OK; sha f9a152960d375050 | live |
 | 22 | 2026-11-28 | 4 | Media 84997 (old hero) + 84995 (old fit) permanently deleted on the user's word ("Yes, delete both"), after checking no post, page or portfolio item used them (742 scanned); page 200, no broken images at 320/768/1440 | live (media only) |
+| 23 | 2026-11-28 | 3 | User: hero should look like the template's → IMG-01 v3 prompt (recreate template-1-s01's photo, group in 40–86% across for the fade); old local hero-v2 file removed; site unchanged, sha f9a152960d375050 | — |
