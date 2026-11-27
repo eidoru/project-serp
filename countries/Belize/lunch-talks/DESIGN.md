@@ -45,7 +45,7 @@ Tweaks 1, 2026-11-26 (user: "find a better font"): Outfit + Inter replaced.
 | 7 | Delivery | heading (no tagline); below: photo left (≈40%), Onsite, Virtual and Hybrid stacked right as equal-height horizontal cards in a **flat** tint (no gradient, Tweaks 2 follow-up): solid icon circle, title, teal sub-line, text, 3 tick chips in a 2-column grid (Tweaks 2) |
 | 8 | Customise | 5 tinted cards on a connector line, icon, title, line, a slider bar at the foot; mint card band with a chat icon |
 | 9 | Locations | text and map left on a pale-sea backdrop; white "Our Delivery Locations" list right (coloured pin, place, one line) |
-| 10 | Related | 3×2 tall white cards (≈300px, Tweaks 2): tinted top with a corner circle, ring and dot patch and a "Lunch Talk" tag, the icon disc on its lower edge; title, line; dashed footer "View this talk" + round arrow (no photos); card band with the coral button |
+| 10 | Related | 3×2 tall white cards (≈300px, Tweaks 2): tinted top with a corner circle, ring and dot patch (no tag: Tweaks 2 follow-up), the icon disc on its lower edge; title, line; dashed footer "View this talk" + round arrow (no photos); card band with the coral button |
 | 11 | CTA | deep-teal band, full-height faded photo right, coral button + text link; 4 benefit items in a translucent dark strip across the foot (over the photo) |
 | 12 | FAQ | 2 columns of white rows, pale-mint number circles with teal numbers, chevrons |
 | 13 | Get in touch |  white form card left (a coral mail icon in the header); right: "Why enquire with us?" (3 promises in solid circles) and a mint "reach out directly" panel (website, email); 1.3fr / 1fr; **the side column exactly as tall as the form** (Tweaks 2: stretched, the promises spread; the help list dropped) |
