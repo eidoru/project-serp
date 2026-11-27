@@ -104,7 +104,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` Â
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | built 2026-11-26 (draft) |
+| Status | signed off 2026-11-27 |
 | Page title (= H1) | Customized Corporate Training in Belize |
 | Page slug | customized-corporate-training-in-belize |
 | Page post ID | **84936** (Draft, created 2026-11-26 by `kti.create`; template 100% Width; saved sha `f146ad7d6e958b17`, Tweaks 6 2026-11-27) |

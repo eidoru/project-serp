@@ -173,7 +173,9 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
 ## Stage 4 · Photos (last)
 1. **Measure the slots** in one call: `kti.slotsAt('<page path>')` (820 / 880 / 920 / 1024 / 1280 / 1440 / 1920 / 2560
    px: a side-header site's column is narrowest between the round widths, and a 1280 px laptop gets the stacked layout).
-   Ratios and safe areas come from these numbers.
+   Ratios and safe areas come from these numbers. A **draft** (Customized) returns `{}` logged out: use the preview link
+   with `{loggedOut: false}`. The 8 widths take about 2 minutes, longer than one script call: start it as
+   `kti.slotsAt(…).then(r => window._slots = r)` and read `window._slots` in a later call (Belize, 2026-11-27).
 2. **`P/image-prompts.md`**, one file, one block per slot in page order (`shared/rules/image-prompt-rules.md`). Its top
    block is the **saving instruction** for ChatGPT, word for word from that file. Commit. Checkpoint: the user generates
    the images (ChatGPT saves them as `.webp` straight into `P/images/`), uploads them to the Media Library, and starts the

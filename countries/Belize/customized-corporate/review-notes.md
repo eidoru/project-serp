@@ -1,5 +1,7 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 6; sha f146ad7d6e958b17, Draft)
+
 ## Tweaks 6, 2026-11-27 (sha 88783c4c105a4472 → f146ad7d6e958b17, Draft)
 | # | Tweak (user) | Done |
 |---|---|---|
