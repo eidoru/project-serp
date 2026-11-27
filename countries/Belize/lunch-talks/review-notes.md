@@ -110,3 +110,8 @@ Saved on top of the Stage 4 photos (`Lunch Talk · 3 Photos`, rows 10–11), whi
 | 1 | Framework: less space between the cards | gap 30px → 16px (all widths; the room had been kept for the connectors removed in Tweaks 1) |
 | 2 | Delivery: no gradient on the cards | flat tint of each card's colour |
 | 3 | Top 6: remove the "LUNCH TALK" pill | removed from the 6 cards (and its CSS) |
+
+## Tweaks 2, follow-up 2 · 2026-11-27 (sha a48b11f4156025a9 → 585b063462de7dba, live)
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Footer: include the Customized Training link | Quick Links: Home · Corporate Training Courses · Lunch Talks · **Customized Training** (`/customized-corporate-training-in-belize/`, new tab) · About Us · Contact Us, as on the course page. The Customized page (84936) is still a **draft**, so the link is a 404 until it is published |
