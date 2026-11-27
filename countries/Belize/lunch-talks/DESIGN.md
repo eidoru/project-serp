@@ -38,11 +38,11 @@ Tweaks 1, 2026-11-26 (user: "find a better font"): Outfit + Inter replaced.
 |---|---|---|
 | 1 | Hero | deep-teal band: text left (label, H1 with the accent word in amber, 1 sentence, 2 buttons), full-height faded photo right **no benefit items** (user, Tweaks 1 follow-ups: not above the buttons, then not at all); pale-mint 5-fact strip (teal line icons) straddling the band's foot, half on cream |
 | 2 | About | heading + "What is this lunch talk about?" left; "Commonly known as" row of 5 tinted pills; **3 cards** with a tinted header strip and an icon list (mock-up: 2) |
-| 3 | Framework | pale-mint section; 10 white cards 5×2, solid number circles top left, coloured icon, title, 1 line; no connectors, no heading line |
+| 3 | Framework | pale-mint section; 10 white cards 5×2, 16px apart (Tweaks 2 follow-up), solid number circles top left, coloured icon, title, 1 line; no connectors, no heading line |
 | 4 | Formats | 5 tinted flow cards with number circles and round chevrons between; a timeline with 5 ringed dots over 5 tinted duration tiles; a deep-teal "Choose the right duration" tab at the left; 60 min badge |
 | 5 | Audience | 5 tinted cards, centred icon, title, line, coloured bottom bar |
 | 6 | Workplace | heading; 3×2 tinted icon cards exactly as wide as the card band under them (no photo: Tweaks 2); the card band |
-| 7 | Delivery | heading (no tagline); below: photo left (≈40%), Onsite, Virtual and Hybrid stacked right as equal-height horizontal tinted cards: solid icon circle, title, teal sub-line, text, 3 tick chips in a 2-column grid (Tweaks 2) |
+| 7 | Delivery | heading (no tagline); below: photo left (≈40%), Onsite, Virtual and Hybrid stacked right as equal-height horizontal cards in a **flat** tint (no gradient, Tweaks 2 follow-up): solid icon circle, title, teal sub-line, text, 3 tick chips in a 2-column grid (Tweaks 2) |
 | 8 | Customise | 5 tinted cards on a connector line, icon, title, line, a slider bar at the foot; mint card band with a chat icon |
 | 9 | Locations | text and map left on a pale-sea backdrop; white "Our Delivery Locations" list right (coloured pin, place, one line) |
 | 10 | Related | 3×2 tall white cards (≈300px, Tweaks 2): tinted top with a corner circle, ring and dot patch and a "Lunch Talk" tag, the icon disc on its lower edge; title, line; dashed footer "View this talk" + round arrow (no photos); card band with the coral button |

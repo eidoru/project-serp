@@ -102,3 +102,11 @@ The India course-page item in the same message went to its own session ("India c
 | 1 | Hero image doesn't look like the template's; follow it | IMG-01 prompt rewritten from a 2× crop of the mock-up's photo: waist-up, 4 people filling the height, faces placed as in the mock-up inside the 18–82% band a 1440 px screen shows; new file name `…-hero-v2.webp` (no deletion needed); the old local file removed (git keeps it); Media 84967 stays in the library |
 - My mistake: the first prompt named the people but not the shot size, and "keep the left 40% calm" pushed them small.
   Rule: `image-prompt-rules.md` → *Copy the mock-up photo's framing in numbers*.
+
+## Tweaks 2, follow-up · 2026-11-27 (sha 2966beb169e705c8 → a48b11f4156025a9, live)
+Saved on top of the Stage 4 photos (`Lunch Talk · 3 Photos`, rows 10–11), which had changed the page since 8f2bf949.
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Framework: less space between the cards | gap 30px → 16px (all widths; the room had been kept for the connectors removed in Tweaks 1) |
+| 2 | Delivery: no gradient on the cards | flat tint of each card's colour |
+| 3 | Top 6: remove the "LUNCH TALK" pill | removed from the 6 cards (and its CSS) |
