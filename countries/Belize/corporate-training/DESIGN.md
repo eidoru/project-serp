@@ -21,9 +21,11 @@ photos, framework and pricing all deep teal.
 Tweaks 4 follow-up 2, 2026-11-27 (user: "find a different typography"): Figtree + Inter replaced. Picked from three pairs shown
 side by side (Sora + DM Sans · **Bricolage Grotesque + DM Sans** · Lexend + Nunito Sans), apart from the Belize Lunch Talk
 (Plus Jakarta Sans + Figtree) and Customized page (Merriweather + Source Sans 3). Bricolage first; **Sora** on the user's word
-(follow-up 3, same date): wider, so the hero H1 takes 4 lines at 1440 (buttons still one row).
-- Headings: **Sora** 700/800 (clean geometric sans, tight tracking, near-black navy).
-- Body and labels: **DM Sans** 400/500/600/700; eyebrows small, letter-spaced uppercase.
+(follow-up 3). Both rejected; **follow-up 4** (user: "similar to the template"): matched to the mock-ups by U31 (crops of T1's H1
+and T4's H2 + body beside 30 fonts at equal ink height; Onest closest in ratio, weight and glyphs, Instrument Sans for the
+body's straight-tailed y and single-storey g).
+- Headings: **Onest** 700 (h1 −.025em, h2 −.02em; 800 only for numbers and day titles), near-black navy.
+- Body and labels: **Instrument Sans** 400/500/600/700; eyebrows small, letter-spaced uppercase.
 - Handwritten lines: **Caveat** 600 in deep teal with the short amber underline (out in Tweaks 3, back by the user in Tweaks 4
   follow-up, 2026-11-27, on every handwritten line) (as the Belize Customized page), U21 spacing:
   §5, 8, 11, 14, 18, 22 (none in the hero, Tweaks 1, or the CTA, Tweaks 2).

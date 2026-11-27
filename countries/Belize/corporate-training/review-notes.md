@@ -25,6 +25,15 @@ Customized Training link (404 until the Customized draft 84936 is published).
 `shared/rules/design-rules.md`; glance label never repeats the heading, no "In short:" → `course-checklist.md` row 2;
 this round's look → `DESIGN.md`. Say "one-off" for any that should not be a rule.
 
+### Follow-up 4 · 2026-11-27 · saved live (sha 51449e55391454cc)
+
+**The list (user):** neither Bricolage nor Sora; find more, similar to the template. Matched by measurement (U31): crops of
+T1's H1 and T4's H2 + body line beside 30 Google Fonts at the same ink height, ranked by the ink width/height ratio (H2 14.17:
+Onest 14.40, Manrope 14.41, Figtree 14.49), then the glyphs: **Onest 700** headings (h1 and h2 800 → 700, a little less
+tracking), **Instrument Sans** body (straight y, single-storey g, tall x-height like the mock-up). Hero H1 back on 3 lines.
+`kti.report` at 5 widths: no layout problems; footer Customized link 404 (expected).
+**Learned:** U31 (fonts matched to the mock-ups by measurement) → `shared/rules/design-rules.md`; a font-match helper → idea 37.
+
 ### Follow-up 3 · 2026-11-27 · saved live (sha fda8e437d6fd8869)
 
 **The list (user):** try Sora + DM Sans. Headings Bricolage Grotesque → **Sora** (DM Sans and Caveat kept). The hero H1 now

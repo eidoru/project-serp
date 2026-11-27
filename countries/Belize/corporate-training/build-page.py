@@ -7,7 +7,7 @@ Usage:  python3 -I countries/Belize/corporate-training/build-page.py [out.html]
 Words: fixed = products/corporate-training/fixed-content.json · per country = DOMAIN.md + the constants below ·
 per course = the *Course facts* JSON block of section-map.md. Map: the country's one map (countries/Belize/map/).
 Look: this site's own course mock-ups (DESIGN.md; palette VARS, ROT): soft white and pale-sea sections, deep teal-navy
-bands, coral buttons, white cards with solid colour icon tiles, Sora + DM Sans + Caveat (Tweaks 4 follow-up 3). Base CSS, theme fixes, footer and script:
+bands, coral buttons, white cards with solid colour icon tiles, Onest + Instrument Sans + Caveat, matched to the mock-ups (Tweaks 4 follow-up 4). Base CSS, theme fixes, footer and script:
 shared/tools/kti_starter.py. Techniques (never the look) from the reference course builder. Spelling: UK.
 Markup contract: shared/tools/kti-browser.js → kti.check. Written 2026-11-26 (Stage 2)."""
 import json, os, re, sys
@@ -201,7 +201,7 @@ CSS = r"""
 .ctc-page .ctc-top{display:flex;align-items:center;justify-content:space-between;gap:16px 36px;margin-bottom:28px}
 .ctc-page .ctc-head{flex:1 1 auto;min-width:0}
 .ctc-page .ctc-eyebrow{display:flex;align-items:center;gap:14px;font:600 12.5px/1.4 var(--bf);letter-spacing:.2em;text-transform:uppercase;color:var(--d);margin:0}
-.ctc-page .ctc-h2{font-size:clamp(28px,3.5cqw,42px)!important;line-height:1.12!important;font-weight:800!important;letter-spacing:-.025em!important;color:var(--n)!important;margin:10px 0 0!important;text-wrap:balance}
+.ctc-page .ctc-h2{font-size:clamp(28px,3.5cqw,42px)!important;line-height:1.12!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--n)!important;margin:10px 0 0!important;text-wrap:balance}
 .ctc-page .ctc-intro{font-size:17px;line-height:1.5;color:var(--ink);margin:10px 0 0;max-width:780px}
 .ctc-page .ctc-intro a{color:var(--t);text-decoration:underline}
 .ctc-page .ctc-hand{display:none;flex:none;margin:0 10px 0 0;transform:rotate(-7deg);font:600 27px/1.12 Caveat,cursive!important;color:var(--d);text-align:center}
@@ -250,7 +250,7 @@ CSS = r"""
 .ctc-page .ctc-hero h1 span{color:var(--t)}
 .ctc-page .ctc-hero__grid{display:grid;grid-template-columns:minmax(0,1fr)}
 .ctc-page .ctc-hero__copy{position:relative;z-index:2;padding:40px var(--gut)}
-.ctc-page .ctc-hero h1{font-size:clamp(34px,4.4cqw,56px)!important;line-height:1.06!important;font-weight:800!important;letter-spacing:-.03em!important;color:var(--n)!important;margin:14px 0 14px!important;text-wrap:balance}
+.ctc-page .ctc-hero h1{font-size:clamp(34px,4.4cqw,56px)!important;line-height:1.06!important;font-weight:700!important;letter-spacing:-.025em!important;color:var(--n)!important;margin:14px 0 14px!important;text-wrap:balance}
 .ctc-page .ctc-hero__sub{font:700 clamp(18px,1.8cqw,21px)/1.3 var(--hf)!important;color:var(--n);margin:0 0 10px!important}
 .ctc-page .ctc-hero__lead{font-size:clamp(16px,1.6cqw,19px);line-height:1.5;color:var(--ink);max-width:600px;margin:0 0 26px!important}
 .ctc-page .ctc-hero__photo{position:relative;min-height:300px}
@@ -870,8 +870,8 @@ assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines i
 assert [i + 1 for i in _at] == [5, 8, 11, 14, 18, 22], [i + 1 for i in _at]   # none in the hero (user, Tweaks 1) or the CTA (Tweaks 2)
 H = [re.sub(r">[^<]*", lambda m: m.group(0).replace("'", "’"), x) for x in H]   # typographic apostrophes in text only
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">\n')
-CSS = (ks.base_css(X, D["VARS"], ROT, ("DM Sans", "Sora")) + CSS
+         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Onest:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
+CSS = (ks.base_css(X, D["VARS"], ROT, ("Instrument Sans", "Onest")) + CSS
        + ks.map_css(X, ROT, style=M.page.get("style")) + ks.footer_css(X, "var(--t)"))
 n = ks.write_page(OUT, X, re.sub(r"\n+", "\n", CSS), H, ks.base_js(X), FONTS)
 print(f"{OUT}: {n} bytes")
