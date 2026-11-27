@@ -1,5 +1,43 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
+## Round 4 · Tweaks 3 · 2026-11-27 · saved live (sha 0a254fc212f0fddc)
+
+**The list (user):** a cleaner, more consistent style · hero eyebrow plain text, no line beside "Essential skills for a
+brighter tomorrow" · *Course at a Glance* simpler, no decoration · *Learning Outcomes* cards one design and font colour ·
+*Framework* one background · no orange block behind the *Where skills show up* photo, no blue one behind *Scenarios*, no
+solid blocks behind the *Why choose*, *Assessment* and *Adapting* photos · *Prerequisites*: three main cards redone without a
+primary-colour background · *Who should attend*: the bottom decoration out · everywhere: no decorative line accents on
+cards and card bands, no circular arcs, bands that don't fade into white but have one clear treatment · enquiry: the side
+card as tall as the form.
+
+**Saved:** live was the builder's output (46f22aad), so the builder was changed, previewed in the page tab (DOM only, the
+live form kept) and saved whole (`kti.saveHtml`, expectSha) → **0a254fc212f0fddc** (= the builder).
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Hero | eyebrow = plain teal letter-spaced text (cap tile and three-colour bar out); the amber line before the subtitle out |
+| 2 | Glance | wave band, dot pattern, amber dash and the answer strip's fade out: one white card (hairline border) on cream, flat pale-sea "In short" strip, the 4 + 3 facts with pale icon circles and dividers kept |
+| 3 | Outcomes, Learn | solid / pale checkered tiles out: the same white card as every other, solid colour icon tile, navy title, ink text |
+| 4 | Framework | the cream half-panel out: all deep teal; the halo ring round the icon circles out |
+| 5 | Photos | the offset colour blocks out on every photo (apply, scenarios, choose, assess, local and also formats, resources, evidence, so all photos match) |
+| 6 | Prerequisites | white cards (no tint, colour bar or corner circle): solid icon tile + grey label, big navy value, a divider, the line; the note strip white |
+| 7 | Audience | the waves at the bottom out; boxes white, list rows pale grey-blue |
+| 8 | All cards | one card: white, 1 px hairline, neutral shadow; no 4 px colour bars (cards, feature cards, boxes, side cards, customisation panel, district card), no colour edges (strips, FAQ rows, day timetables), no price foot bands, no review top rule or caption bar; colour lives in the icon tiles, chips and badges |
+| 9 | Arcs | the ring patterns (outcomes, curriculum, local, learn, courses, enquire) → stripes, grid or dots, no two neighbours alike |
+| 10 | Bands | every card band (curriculum, audience, customisation, learn, courses, pricing discounts) one solid deep-teal band, white text and icon tile, coral + white-outline buttons; no fades |
+| 11 | Enquire | from 1000 px the form card sets the row height and the two side cards fill exactly that (size containment, a little tighter spacing): 824 px at 1024, 804 at 1440 / 1920, nothing cut off; 560–999 px the side cards sit side by side under the form |
+
+**Check:** `kti.report` logged out at 320 / 375 / 768 / 1440 / 1920: no sideways scroll, nothing too wide, even rows, one
+H1, 10 FAQs closed, no broken images, no heading over a photo; 28 sections, 10 modules, 14 sessions, 6 breaks, 4 prices,
+3 reviews, 9 pins, form 84935 + reCAPTCHA. Looked at 1440: hero, glance, outcomes, framework, audience, prereq, enquire.
+
+**Kept (say if they should go too):** the short amber → coral line after every section eyebrow · the ringed white disc
+behind the map (from T7 §21) · pricing's cream half-panel under the price cards · the waves at the foot of the process
+section · the amber underline of the handwritten lines.
+
+**Learned (written down):** this round's look → `DESIGN.md`. Not made a rule: say "rule" to make "cards and bands: no
+line accents, no arcs, no fade-to-white bands" a rule for every page (`shared/rules/design-rules.md`).
+
 ## Round 3 · Tweaks 2 · 2026-11-27 · saved live (sha 46f22aadcd231922)
 
 **The list (user):** no glow effects anywhere on the page · redo *Course at a Glance* from the template, course facts
