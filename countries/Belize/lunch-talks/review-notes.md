@@ -95,3 +95,10 @@ The India course-page item in the same message went to its own session ("India c
   image = 84967, 0 stand-ins left (2966beb1…).
 - `kti.report`: clean at 320 / 375 / 768 / 1440 / 1920; 10 FAQs closed, form 84934 with reCAPTCHA, og image = hero, no
   slideshow, title bar hidden, title = H1, meta 131, only contact@knowlesti.sg. Photos looked at 1440: fades clean.
+
+## After Stage 4 · hero photo · 2026-11-27 (no website change)
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Hero image doesn't look like the template's; follow it | IMG-01 prompt rewritten from a 2× crop of the mock-up's photo: waist-up, 4 people filling the height, faces placed as in the mock-up inside the 18–82% band a 1440 px screen shows; new file name `…-hero-v2.webp` (no deletion needed); the old local file removed (git keeps it); Media 84967 stays in the library |
+- My mistake: the first prompt named the people but not the shot size, and "keep the left 40% calm" pushed them small.
+  Rule: `image-prompt-rules.md` → *Copy the mock-up photo's framing in numbers*.

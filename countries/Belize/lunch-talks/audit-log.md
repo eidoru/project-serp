@@ -13,3 +13,4 @@
 | 9 | 2026-11-27 | 3→4 | Layout signed off (user); slots measured (sha 8f2bf949b7bc8008 unchanged): IMG-01 hero 0.85–2.17, IMG-02 delivery 0.45–2.29, IMG-03 CTA 0.79–2.25; image-prompts.md written (3 photos) | nothing |
 | 10 | 2026-11-27 | 4 | Wrapper data-lint-allow="U21" (user removed the §7 tagline; helpers 2026-11-27a) so the final lint passes; sha be8a5e07b58d5f34 | live |
 | 11 | 2026-11-27 | 4 | finalPhotos: 3 slots + Media alt text + featured 84967; sha 2966beb169e705c8; report clean at 5 widths; done | live |
+| 12 | 2026-11-27 | 4 | User: hero photo unlike the template → IMG-01 prompt rewritten (waist-up, framed as the mock-up), file …-hero-v2.webp; site unchanged, sha 2966beb169e705c8 | nothing |

@@ -69,6 +69,11 @@ those labels exactly.
   gets the ratio that crops well across the range, and a safe area that avoids the overlaps. **Placement** says where the
   image sits and what overlaps it, so ChatGPT leaves that space clear.
 - **Frame people close:** a medium shot, the group fills about 70% of the frame width, faces large (Pakistan, 2026-11-19).
+- **Copy the mock-up photo's framing in numbers** (Belize, 2026-11-27, user: the hero "doesn't look similar to the one on
+  the template"): the shot size (e.g. waist-up, the people filling the full height), each person's face as % across and
+  down, and an "Avoid: a wide or full-length view, small figures, empty floor". Put the mock-up's composition, at its own
+  shape, into the part of the frame a 1440 px screen shows, and fill only the extra width with background. Never shrink
+  the people to clear a safe area: a faded or overlapped side may hold a foreground person, as the mock-up's does.
 - Every photo is **set in the domain's country**: local people, offices, landmarks. Image content matches the checklist
   description for its section (e.g. Lunch Talks §7 "a lunch talk in progress, never an empty room").
 - **No text, logos, UI, writing on boards** in generated images (no exceptions for new countries, user 2026-11-21 and
