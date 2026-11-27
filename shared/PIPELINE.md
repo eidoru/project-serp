@@ -180,10 +180,13 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
    block is the **saving instruction** for ChatGPT, word for word from that file. Commit. Checkpoint: the user generates
    the images (ChatGPT saves them as `.webp` straight into `P/images/`), uploads them to the Media Library, and starts the
    next session with "images uploaded".
-3. **When the images are in:** `python3 -I shared/tools/check-photos.py P --map shared/tools/.bridge/out/images.json`
+3. **When the images are in:** `python3 -I shared/tools/check-photos.py P --map shared/tools/.bridge/out/<k>.json`
    (names, `.webp`, exact sizes, weight; it also fails while a stray image folder exists; `--map` writes the slot list) →
-   `bridge.py send shared/tools/.bridge/out/images.json --key images --site …` → `kti.receive()` → **one call:**
-   `kti.finalPhotos(ID, 'kti:images', {expectSha, formId})` finds
+   `bridge.py send shared/tools/.bridge/out/<k>.json --key <k> --site …` → `kti.receive()` → **one call:**
+   `kti.finalPhotos(ID, 'kti:<k>', {expectSha, formId})` finds
+   (**`<k>` = `<country>-<product>-images`**, e.g. `belize-customized-corporate-images`, never plain `images`: two photo
+   sessions on one site share the file and the browser's storage, and Belize Customized saved the course page's photos
+   that way, 2026-11-27; check the received list's file names before the save)
    each upload by file name, swaps it into its slot (src, size, alt; `data-standin` → `data-media`), sets the **Media
    Library alt text** (user, 2026-11-26: automatic, no question) and the **featured image** = IMG-01 (Yoast uses it as the
    Facebook / X image). Slots it lists as `todo` (backdrops drawn in CSS) → one `kti.edit`. No `data-standin` or

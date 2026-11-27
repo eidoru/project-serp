@@ -1,5 +1,22 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Stage 4 photos, 2026-11-27 (sha f146ad7d6e958b17 → 2c4b87e890047f1c, Draft)
+- Slots measured signed in (draft), prompts in `image-prompts.md` (16:9 · 3:2 · 1:1 · 2:1). The user generated and uploaded
+  the 4 images; `check-photos.py` OK.
+- **First save went wrong:** the slot list was sent from `shared/tools/.bridge/out/images.json` under the key `images`,
+  which the course page's photo session (running at the same time) had just overwritten with its own 11-image list. So
+  `kti.finalPhotos` put the course photos into IMG-01…03 (sha 03ed8c9f50db31ba), made 84993 (course hero) featured, and
+  set the alt text of course media 84983–84993 to the course list's own alt texts. The course page itself was untouched
+  (read-only check: sha 8531dae6ca5b15f8, its 11 photos, none of ours).
+- **Fixed** one minute later: this page's list under its own file and key (`bzcustom-images`, file names checked before
+  the save) → all 4 swapped, no stand-ins, final lint passed, featured 84997 (sha 2c4b87e890047f1c). Yoast still gave the
+  course hero as og:image; setting the featured image again made it re-read (both og:image tags = our hero).
+- Final check (signed in, the page is a draft): 200, 1 H1 = title, 10 FAQs closed, form 84933 + reCAPTCHA, only
+  contact@knowlesti.sg, meta 133, no stand-ins or placeholders; layout clean at 320/375/768/1440/1920, all images load.
+  Two links flagged, both expected: the page's own slug (404 until published) and Forminator's "Edit form" link (shown
+  only when signed in).
+- Written down: per-job bridge key in `shared/PIPELINE.md` Stage 4 and `check-photos.py`'s hint; `shared/ideas.md` 38.
+
 Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 6; sha f146ad7d6e958b17, Draft)
 
 ## Tweaks 6, 2026-11-27 (sha 88783c4c105a4472 → f146ad7d6e958b17, Draft)

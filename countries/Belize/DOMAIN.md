@@ -104,16 +104,16 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | signed off 2026-11-27 |
+| Status | done 2026-11-27 (draft: published only on the user's word) |
 | Page title (= H1) | Customized Corporate Training in Belize |
 | Page slug | customized-corporate-training-in-belize |
-| Page post ID | **84936** (Draft, created 2026-11-26 by `kti.create`; template 100% Width; saved sha `f146ad7d6e958b17`, Tweaks 6 2026-11-27) |
+| Page post ID | **84936** (Draft, created 2026-11-26 by `kti.create`; template 100% Width; saved sha `2c4b87e890047f1c`, Stage 4 final photos 2026-11-27) |
 | Page edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=84936&action=edit |
 | Preview URL | https://belize.knowlesti.com/?page_id=84936&preview=true |
 | Live URL | ← filled in when the page is published (on the user's word) |
 | Customized form ID | **84933** "Customized Training Enquiry (Belize)" (imported 2026-11-26 from Pakistan 84407, localised: `bz` "622 1234", subject *Customized Corporate Training Enquiry (Belize)*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#034D64`, heading "Customized Training Enquiry"; `check-form.py` OK; the re-export's sha `d2839498e7c22236` = the imported file) |
-| Final images | |
-| Featured image · Yoast | |
+| Final images | 2026-11-27: IMG-01 hero **84997** · BG-02 enquiry **84996** · IMG-02 fit **84995** · IMG-03 CTA **84994** (`customized-corporate-training-belize-*.webp`, alt text set) |
+| Featured image · Yoast | **84997** (the hero); og:image = the hero (Yoast re-read it after a second `kti.settings`, 2026-11-27) |
 
 Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` hold unless a job command says otherwise;
 note any other answer here with its date.

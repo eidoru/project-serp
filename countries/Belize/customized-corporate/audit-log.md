@@ -16,3 +16,6 @@
 | 12 | 2026-11-27 | 3 | Tweaks 6: footer Quick Links + Customized Training → /customized-corporate-training-in-belize/ (404 until published); builder → `kti.put` (sha f146ad7d6e958b17 = builder output); report clean at 5 widths | draft saved |
 | 13 | 2026-11-27 | 3 | Layout signed off (user: "start the next stage"); Status → signed off | — |
 | 14 | 2026-11-27 | 4 | Slots measured signed in (draft; `slotsAt` loggedOut:false, 8 widths): IMG-01 0.94–1.99 → 16:9, IMG-02 0.61–1.78 → 1:1, IMG-03 1.15–2.45 → 2:1, BG-02 0.55–2.23 → 3:2; image-prompts.md (4 blocks, check-photos reads them); sha f146ad7d6e958b17 unchanged | — |
+| 15 | 2026-11-27 | 4 | `kti.finalPhotos` with the shared key `images` took the course session's list: course photos in IMG-01…03, featured 84993, alt text set on course media 84983–84993 (sha 03ed8c9f50db31ba) | draft saved |
+| 16 | 2026-11-27 | 4 | Fixed with this page's list (key `bzcustom-images`): 4 photos 84994–84997 in, alt text, featured 84997, final lint OK (sha 2c4b87e890047f1c); featured set again so Yoast's og:image = hero | draft saved |
+| 17 | 2026-11-27 | 4 | Final check signed in (draft): clean at 5 widths; only the own-slug 404 (until published) and the signed-in form edit link; Status → done (draft) | — |

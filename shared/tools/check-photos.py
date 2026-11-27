@@ -13,7 +13,7 @@ and checks every file in `images/`:
 --map FILE writes [{slot, file, alt}] from image-prompts.md for kti.finalPhotos (send it with the bridge, key images).
 Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4); --map and the stray check 2026-11-26.
 """
-import json, os, re, shutil, subprocess, sys
+import json, pathlib, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kti_images import image_size
@@ -128,7 +128,8 @@ def main():
     if "--map" in sys.argv:
         dest = sys.argv[sys.argv.index("--map") + 1]
         json.dump(slot_map(pdir), open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        warnings.append(f"wrote {dest}: bridge.py send {dest} --key images --site <site>, then kti.finalPhotos(ID, 'kti:images', …)")
+        k = "-".join(pathlib.Path(pdir).resolve().parts[-2:]).lower() + "-images"   # per job: parallel sessions share the file and the browser
+        warnings.append(f"wrote {dest}: bridge.py send {dest} --key {k} --site <site>, then kti.finalPhotos(ID, 'kti:{k}', …) (a per-job file name too: out/{k}.json)")
     res = {"ok": not errors, "exit": 1 if errors else 0, "folder": pdir, "prompted": len(want), "files": rows,
            "errors": errors, "warnings": warnings}
     if "--json" in sys.argv:
