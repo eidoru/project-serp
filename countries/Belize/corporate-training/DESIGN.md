@@ -11,7 +11,7 @@ with soft shadows. The mock-ups use turquoise sea, palms and a thatched pier as 
 badges and buttons. No decorative line accents on cards or card bands (no top bars, colour edges, foot bands), no circular
 arc decorations (no ring patterns), no fades into white; card bands one solid deep-teal treatment. No colour blocks behind
 photos. **No decorations except the dot and grid patterns** (user, Tweaks 3 follow-up, same date): no eyebrow lines,
-underlines, stripes, waves, rings, compass, connector rails or big quote marks.
+stripes, waves, rings, compass, connector rails or big quote marks.
 **No glow effects anywhere on this page** (user, Tweaks 2, 2026-11-27): no soft radial glows, no coloured shadows, no halo
 rings. Shadows are neutral navy only. **Each section distinct** (same date): flat palette backgrounds (cream, pale sea,
 white, light peach, deep teal) each with dots, a grid or nothing (stripes, waves and rings dropped in Tweaks 3), plain
@@ -20,7 +20,8 @@ photos, framework and pricing all deep teal.
 ## Fonts (Google Fonts, loaded by the page)
 - Headings: **Figtree** 700/800 (geometric sans, tight tracking, near-black navy).
 - Body and labels: **Inter** 400/500/600; eyebrows small, letter-spaced uppercase.
-- Handwritten lines: **Caveat** 600 in deep teal, no underline (Tweaks 3) (as the Belize Customized page), U21 spacing:
+- Handwritten lines: **Caveat** 600 in deep teal with the short amber underline (out in Tweaks 3, back by the user in Tweaks 4
+  follow-up, 2026-11-27, on every handwritten line) (as the Belize Customized page), U21 spacing:
   §5, 8, 11, 14, 18, 22 (none in the hero, Tweaks 1, or the CTA, Tweaks 2).
 
 ## Motifs
@@ -60,7 +61,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a long eased fade (0 → 46%); gradient facts strip with solid colour icon tiles, 36 px under the buttons, facts top-aligned so tiles and titles share one line when text wraps (Tweaks 4, U30); no hand line |
-| 2 | Glance | plain pale sea (Tweaks 4); left: label "Course at a glance" + H2 "What is the … Training Course?" + intro and answer as two plain paragraphs; right: one white fact sheet (hairline teal border), three rows with solid icon tiles and dividers: Focus (the five skills as solid colour chips) · Designed for · Outcomes |
+| 2 | Glance | plain pale sea (Tweaks 4); left: label "Course at a glance" + H2 "What is the … Training Course?" + intro and answer as two plain paragraphs; right: one white fact sheet (hairline teal border), three rows in one format (solid icon tile, coloured label, one plain line; no chips, Tweaks 4 follow-up) and dividers: Focus · Designed for · Outcomes |
 | 3 | Why | white, amber dots; text left, 2×2 point cards right |
 | 4 | Challenges | pale sea, teal grid; three-column white table, coloured column heads, arrows |
 | 5 | Outcomes | cream, amber dots bottom-left; 3×2 white cards, one style |
@@ -69,7 +70,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | 8 | Curriculum | cream, teal grid; 5×2 numbered white cards with icon tiles; deep-teal agenda band |
 | 9 | Scenarios | pale sea, green dots; photo left, 2×2 cards with city chips |
 | 10 | Why choose | light peach, coral grid; 2×3 icon cards left, photo right |
-| 11 | Audience | plain white; two white boxes with pale rows, photo right, deep-teal band |
+| 11 | Audience | plain white (Tweaks 4 follow-up, guide T4 §11): five "Ideal for" role cards in a row (tinted header, centred solid icon tile on a white ring, role name; 3 + 2 centred below 1000 px); then the photo left, as tall as a pale-sea goals panel right (white rows with solid icon tiles); deep-teal band |
 | 12 | Prerequisites | pale sea, navy grid; 3 white cards: solid icon tile + grey label, big value, divider, line; white note strip |
 | 13 | Assessment | cream, coral dots; 4 numbered cards beside the photo |
 | 14 | Local | pale sea, teal grid; photo + 4 icon cards |

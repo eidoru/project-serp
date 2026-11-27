@@ -25,6 +25,23 @@ Customized Training link (404 until the Customized draft 84936 is published).
 `shared/rules/design-rules.md`; glance label never repeats the heading, no "In short:" → `course-checklist.md` row 2;
 this round's look → `DESIGN.md`. Say "one-off" for any that should not be a rule.
 
+### Follow-up · 2026-11-27 · saved live (sha 6e3662567bdcce6e)
+
+**The list (user):** the glance card's Focus row is inconsistent (chips vs plain text in the other two) · bring back the
+yellow line under every tagline · change the layout of *Who should attend*.
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Glance | Focus is one plain line like Designed for and Outcomes (the five skill chips out): three rows in one format |
+| 2 | All hand lines | the short amber underline back under all 6 handwritten lines (the SVG stroke removed in Tweaks 3 follow-up) |
+| 3 | Audience | guide T4 §11: the five "Ideal for" roles as a row of cards (tinted header, centred solid icon tile on a white ring, role name; 3 + 2 centred below 1000 px, one column on phones), then the photo left beside a pale-sea goals panel ("You may also consider…", five white rows with solid icon tiles); photo = panel height (462 px at 1440); the two white boxes out |
+
+**Check:** `kti.report` logged out at 5 widths: no layout problems; the same counts as above; the footer's Customized
+Training link still 404 (expected).
+
+**Learned:** this page's look → `DESIGN.md` only (one-offs: say "rule" for the hand-line underline to be the default on
+every course page).
+
 ## Round 4 · Tweaks 3 · 2026-11-27 · saved live (sha 0a254fc212f0fddc)
 
 **The list (user):** a cleaner, more consistent style · hero eyebrow plain text, no line beside "Essential skills for a

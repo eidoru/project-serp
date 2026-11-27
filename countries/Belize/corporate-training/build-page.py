@@ -75,7 +75,7 @@ def R(s):
 def rot(i): return "c-" + CARDS[i % len(CARDS)]
 def hand(*words, cls=""):
     return (f'<p class="ctc-hand {cls}" aria-hidden="true">' + " ".join(f"<span>{w}</span>" for w in words)
-            + '</p>')
+            + '<svg viewBox="0 0 90 10"><path d="M3 8C28 4 58 2 87 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></p>')
 def head(label, h2, intro=None, note=""):
     s = f'<p class="ctc-eyebrow">{label}</p><h2 class="ctc-h2">{h2}</h2>' + (f'<p class="ctc-intro">{intro}</p>' if intro else "")
     return f'<div class="ctc-top"><div class="ctc-head">{s}</div>{note}</div>'
@@ -206,6 +206,7 @@ CSS = r"""
 .ctc-page .ctc-intro a{color:var(--t);text-decoration:underline}
 .ctc-page .ctc-hand{display:none;flex:none;margin:0 10px 0 0;transform:rotate(-7deg);font:600 27px/1.12 Caveat,cursive!important;color:var(--d);text-align:center}
 .ctc-page .ctc-hand span{display:block}
+.ctc-page .ctc-hand svg{width:96px;height:11px;margin:5px 0 0 auto;color:var(--g)}
 /* ---- shared parts */
 .ctc-page .ctc-ic{flex:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cc);color:#fff}
 .ctc-page .ctc-card .ctc-ic,.ctc-page .ctc-opt .ctc-ic,.ctc-page .ctc-strip .ctc-ic,.ctc-page .ctc-band .ctc-ic,.ctc-page .ctc-disc .ctc-ic,.ctc-page .ctc-price__h .ctc-ic,.ctc-page .ctc-day__b .ctc-ic{border-radius:16px}
@@ -274,10 +275,6 @@ CSS = r"""
 .ctc-page .ctc-glx__row>div{min-width:0}
 .ctc-page .ctc-glx__row small{display:block;font:700 12.5px/1.2 var(--bf);letter-spacing:.12em;text-transform:uppercase;color:var(--ck);margin:2px 0 7px}
 .ctc-page .ctc-glx__row p{font:600 17px/1.45 var(--bf);color:var(--n);margin:0}
-.ctc-page .ctc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.ctc-page .ctc-chips li{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 8px;border-radius:999px;background:var(--cc);font:600 14.5px/1.25 var(--bf);color:#fff}
-.ctc-page .ctc-chips li.c-g{color:#2B2205}
-.ctc-page .ctc-chips li svg{flex:none;width:18px;height:18px}
 /* ---- 4 challenges: one white table, three coloured column heads */
 .ctc-page .ctc-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 16px 40px -18px rgba(9,28,42,.3)}
 .ctc-page .ctc-ccol{display:flex;flex-direction:column;min-width:0}
@@ -315,14 +312,25 @@ CSS = r"""
 .ctc-page .ctc-scen h3{font-size:18px!important;margin-top:12px!important}
 .ctc-page .ctc-scen__s{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px!important;padding-top:12px;border-top:1px solid var(--line);font-weight:600;font-size:14px!important;color:var(--ck)!important}
 .ctc-page .ctc-scen__s svg{flex:none;width:18px;height:18px}
-/* ---- 11 audience */
-.ctc-page .ctc-aud{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.ctc-page .ctc-box{position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:18px;padding:22px 20px 20px;background:#fff;border:1px solid var(--cl);min-width:0;box-shadow:var(--sh)}
-.ctc-page .ctc-box>h3{display:flex;align-items:center;gap:12px;font-size:18px!important;margin:0 0 12px!important;min-height:46px}
-.ctc-page .ctc-box>h3 .ctc-ic{width:44px;height:44px;border-radius:12px}
-.ctc-page .ctc-box ul{display:grid;gap:8px;flex:1;grid-auto-rows:1fr}
-.ctc-page .ctc-box li{display:flex;align-items:center;gap:12px;background:#F2F7F8;border-radius:8px;padding:8px 14px;min-height:54px;font-size:15px;line-height:1.3;color:var(--n)}
-.ctc-page .ctc-box li svg{flex:none;width:22px;height:22px;color:var(--cc)}
+/* ---- 11 audience (Tweaks 4 follow-up): five role cards in a row (T4 §11), then the photo beside a pale-sea goals panel */
+.ctc-page .ctc-roles{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px;padding:0;list-style:none}
+.ctc-page .ctc-role{display:flex;flex-direction:column;border:1px solid var(--cl);border-radius:16px;background:#fff;overflow:hidden;box-shadow:var(--sh);min-width:0}
+.ctc-page .ctc-role__top{position:relative;flex:none;height:56px;background:var(--ct)}
+.ctc-page .ctc-role__top>span{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--cc);color:#fff;box-shadow:0 0 0 5px #fff}
+.ctc-page .ctc-role__top svg{width:27px;height:27px}
+.ctc-page .ctc-role b{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:38px 14px 20px;font:700 16.5px/1.3 var(--hf);color:var(--n);text-wrap:balance}
+.ctc-page .ctc-aud2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.ctc-page .ctc-aud2>.ctc-img{aspect-ratio:5/2}
+.ctc-page .ctc-goals{background:var(--sea);border:1px solid #C9E0E5;border-radius:20px;padding:22px;min-width:0}
+.ctc-page .ctc-goals>h3{display:flex;align-items:center;gap:12px;font-size:18.5px!important;margin:0 0 14px!important}
+.ctc-page .ctc-goals>h3 .ctc-ic{width:46px;height:46px;border-radius:13px}
+.ctc-page .ctc-goals ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ctc-page .ctc-goals li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D3E5E9;border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.35;color:var(--n)}
+.ctc-page .ctc-goals li>span{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--cc);color:#fff}
+.ctc-page .ctc-goals li svg{width:19px;height:19px}
+@container ctc (min-width:560px){.ctc-page .ctc-roles{grid-template-columns:repeat(6,minmax(0,1fr))}.ctc-page .ctc-role{grid-column:span 2}.ctc-page .ctc-role:nth-child(4){grid-column:2/span 2}}
+@container ctc (min-width:900px){.ctc-page .ctc-aud2{grid-template-columns:40fr 60fr}.ctc-page .ctc-aud2>.ctc-img{aspect-ratio:auto;height:100%}}
+@container ctc (min-width:1000px){.ctc-page .ctc-roles{grid-template-columns:repeat(5,minmax(0,1fr))}.ctc-page .ctc-role,.ctc-page .ctc-role:nth-child(4){grid-column:auto}}
 /* ---- 12 prereq, strips */
 .ctc-page .ctc-pq{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .ctc-page .ctc-pqc{position:relative;display:flex;flex-direction:column;padding:24px;border-radius:18px;background:#fff;border:1px solid var(--cl);overflow:hidden;min-width:0;box-shadow:var(--sh)}
@@ -538,8 +546,6 @@ CSS = r"""
 }
 @container ctc (min-width:700px){
 .ctc-page .ctc-pq{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ctc-page .ctc-aud{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ctc-page .ctc-aud>.ctc-img{grid-column:1/-1;aspect-ratio:5/2}
 .ctc-page .ctc-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ctc-page .ctc-pts>div{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctc-page .ctc-pt+.ctc-pt{padding-left:18px;border-left:1px solid rgba(255,255,255,.3)}
@@ -606,8 +612,6 @@ CSS = r"""
 .ctc-page .ctc-proc__arr{left:100%;top:50%;width:36px;transform:translateY(-50%)}
 }
 @container ctc (min-width:1060px){
-.ctc-page .ctc-aud{grid-template-columns:31fr 35fr 34fr}
-.ctc-page .ctc-aud>.ctc-img{grid-column:auto;aspect-ratio:auto;height:100%}
 .ctc-page .ctc-fw .ctc-card,.ctc-page .ctc-step .ctc-card{padding:24px 16px}
 .ctc-page .ctc-fw .ctc-card p,.ctc-page .ctc-step .ctc-card p{font-size:15px}
 .ctc-page .ctc-g5{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -656,10 +660,7 @@ H.append(f'''<section id="ctc-hero" class="ctc-hero"><div class="ctc-hero__grid"
 
 # ---------------------------------------------------------------- 2 glance
 g = c["glance"]
-FOCUS = re.split(r", | and ", g["facts"]["focus"])       # the five skills, as chips
-FOCUS_IC = ["bulb", "chat", "users", "refresh", "monitor"]
-assert len(FOCUS) == len(FOCUS_IC), FOCUS
-GLR = [("target", F["glance"]["fact_names"][0], '<ul class="ctc-chips">' + "".join(f'<li class="{rot(k)}">{I(n)}{E(t[0].upper() + t[1:])}</li>' for k, (n, t) in enumerate(zip(FOCUS_IC, FOCUS))) + "</ul>"),
+GLR = [("target", F["glance"]["fact_names"][0], f'<p>{E(g["facts"]["focus"])}</p>'),
        ("network", F["glance"]["fact_names"][1], f'<p>{E(g["facts"]["designed_for"])}</p>'),
        ("chart", F["glance"]["fact_names"][2], f'<p>{E(g["facts"]["outcomes"])}</p>')]
 sec("glance", "ctc-sea", f'''<div class="ctc-glx">{head(F["glance"]["label"], E(R(g["heading"])), E(g["intro"]) + '</p><p class="ctc-intro">' + E(g["answer"]))}
@@ -715,9 +716,8 @@ sec("choose", "ctc-peach bg-grid pk-c", f'''{head("Why choose this course", R(ch
 # ---------------------------------------------------------------- 11 audience
 au = F["audience"]
 sec("audience", "ctc-white", f'''{head("Who should attend", au["heading"], R(au["intro"]), hand("People, potential,", "progress"))}
-<div class="ctc-aud"><div class="ctc-box c-t"><h3>{ic("tick")}Ideal for</h3><ul>{"".join(f"<li>{I(n)}{E(t)}</li>" for t, n in zip(au["ideal_for"], ["network", "person", "star", "cap", "users"]))}</ul></div>
-<div class="ctc-box c-c"><h3>{ic("target")}{au["consider_label"]}</h3><ul>{"".join(f"<li>{I(n)}{E(t)}</li>" for t, n in zip(c["audience"]["goals"], ["chat", "layers", "users", "sprout", "arrows"]))}</ul></div>
-{photo("IMG-05", pos="50% 20%")}</div>
+<ul class="ctc-roles" aria-label="Ideal for">{"".join(f'<li class="ctc-role {rot(i)}"><div class="ctc-role__top"><span>{I(n)}</span></div><b>{E(t)}</b></li>' for i, (t, n) in enumerate(zip(au["ideal_for"], ["network", "person", "star", "cap", "users"])))}</ul>
+<div class="ctc-aud2">{photo("IMG-05", pos="50% 20%")}<div class="ctc-goals c-c"><h3>{ic("target")}{au["consider_label"]}</h3><ul>{"".join(f'<li class="{rot(i + 1)}"><span>{I(n)}</span>{E(t)}</li>' for i, (t, n) in enumerate(zip(c["audience"]["goals"], ["chat", "layers", "users", "sprout", "arrows"])))}</ul></div></div>
 {band("question", au["band"]["heading"], au["band"]["line"], btn("#ctc-enquire", au["band"]["help"]) + btn(HUB, au["band"]["hub"], "out", False), "g")}''')
 
 # ---------------------------------------------------------------- 12 prereq
