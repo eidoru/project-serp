@@ -1,5 +1,30 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
+## Round 5 · Tweaks 4 · 2026-11-27 · saved live (sha 8ad67db908f344d4)
+
+**The list (user):** 1. hero fact strip: the last fact wraps and breaks the alignment · 2. *Course at a Glance* redesigned
+entirely: eyebrow and heading say the same, the "In short:" block disliked; the mock-ups as a guide, not a copy · 3.
+customisation: the big card blends in (shadow only) · 4. Top 6: white cards on white, shadow only; colour and design as the
+"Workplace Connections" (Belize Lunch Talk Top 6) cards: coloured header, icon.
+
+**Saved:** live was the builder's output (cb06f95e), so the builder was changed, previewed in the page tab (DOM only) and
+saved whole (`kti.saveHtml`, expectSha) → **8ad67db908f344d4** (= the builder).
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Hero | facts top-aligned (tile and title on one line, text 4 px down): tiles at 8 px and titles at 12 px in all four facts at 1440 (were titles at 27 / 27 / 18 / 8 px) |
+| 2 | Glance | guide T1 §02 (white fact card with icons and dividers) + §03 ("What is the course?" and the five skill tiles): pale-sea section; left the label "Course at a glance" + H2 "What is the 21st Century Skills in the Workplace Training Course?" (the checklist's other heading) + intro and answer as two plain paragraphs; right one white fact sheet: Focus (the five skills as solid colour chips, split from the course facts' focus line), Designed for, Outcomes. Course facts `glance.heading` changed in `section-map.md` |
+| 3 | Customisation | the white shadow panel → a pale-sea tray with a teal hairline holding six white option cards (dividers out) |
+| 4 | Top 6 | the Lunch Talk's card: tinted header in the card colour with a dot block, solid icon tile on a white ring overlapping the header, title, line, "View courses" with a tinted arrow circle (solid on hover), hairline border; no pill (out since Tweaks 3 follow-up), no ring arc (no arcs on this page) |
+
+**Check:** `kti.report` logged out at 320 / 375 / 768 / 1440 / 1920: no layout problems; 1 H1, 10 FAQs closed, 10 modules,
+14 sessions, 6 breaks, 4 prices, 3 reviews, 9 pins, form 84935 + reCAPTCHA. One bad link, expected: the footer's
+Customized Training link (404 until the Customized draft 84936 is published).
+
+**Learned (written down):** U29 (a card never stands out by its shadow alone) and U30 (facts strips top-aligned) →
+`shared/rules/design-rules.md`; glance label never repeats the heading, no "In short:" → `course-checklist.md` row 2;
+this round's look → `DESIGN.md`. Say "one-off" for any that should not be a rule.
+
 ## Round 4 · Tweaks 3 · 2026-11-27 · saved live (sha 0a254fc212f0fddc)
 
 **The list (user):** a cleaner, more consistent style · hero eyebrow plain text, no line beside "Essential skills for a

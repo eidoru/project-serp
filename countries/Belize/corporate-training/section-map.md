@@ -112,8 +112,8 @@ Keep it valid JSON; change it here, then rebuild.
     "description": "A practical two-day course that develops critical thinking, communication, collaboration, adaptability and digital fluency for today's changing, technology-enabled workplace."
   },
   "glance": {
-    "heading_style": "glance",
-    "heading": "Course at a Glance",
+    "heading_style": "question",
+    "heading": "What is the [Course] Training Course?",
     "intro": "A practical two-day course that helps individuals and teams build the essential skills needed to thrive in modern, changing work environments.",
     "answer": "Through discussion, real-world activities and practical tools, participants strengthen how they think, communicate, work with others, adapt to change and use technology to solve problems and deliver greater value.",
     "facts": {

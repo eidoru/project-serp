@@ -7,7 +7,7 @@ Bright and Caribbean: soft white and pale-sea sections, near-black navy sans hea
 buttons, with teal, green and amber as accents. Colour-blocked icon tiles (solid and pale, alternating), white cards
 with soft shadows. The mock-ups use turquoise sea, palms and a thatched pier as backdrops.
 **Lively, not monotone** (user, Tweaks 1, 2026-11-26): solid icon tiles, bright colours first.
-**Clean and consistent** (user, Tweaks 3, 2026-11-27): one white card everywhere; colour lives in icon tiles, chips,
+**Clean and consistent** (user, Tweaks 3, 2026-11-27): one white card everywhere (Tweaks 4: never shadow-only on a white or cream background, U29); colour lives in icon tiles, chips,
 badges and buttons. No decorative line accents on cards or card bands (no top bars, colour edges, foot bands), no circular
 arc decorations (no ring patterns), no fades into white; card bands one solid deep-teal treatment. No colour blocks behind
 photos. **No decorations except the dot and grid patterns** (user, Tweaks 3 follow-up, same date): no eyebrow lines,
@@ -59,8 +59,8 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a long eased fade (0 → 46%); gradient facts strip with solid colour icon tiles, 36 px under the buttons; no hand line |
-| 2 | Glance | plain cream; centred heading + intro, three white fact cards (Focus · Designed for · Outcomes, solid icon tiles), the direct answer as one centred "In short:" line |
+| 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a long eased fade (0 → 46%); gradient facts strip with solid colour icon tiles, 36 px under the buttons, facts top-aligned so tiles and titles share one line when text wraps (Tweaks 4, U30); no hand line |
+| 2 | Glance | plain pale sea (Tweaks 4); left: label "Course at a glance" + H2 "What is the … Training Course?" + intro and answer as two plain paragraphs; right: one white fact sheet (hairline teal border), three rows with solid icon tiles and dividers: Focus (the five skills as solid colour chips) · Designed for · Outcomes |
 | 3 | Why | white, amber dots; text left, 2×2 point cards right |
 | 4 | Challenges | pale sea, teal grid; three-column white table, coloured column heads, arrows |
 | 5 | Outcomes | cream, amber dots bottom-left; 3×2 white cards, one style |
@@ -73,7 +73,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | 12 | Prerequisites | pale sea, navy grid; 3 white cards: solid icon tile + grey label, big value, divider, line; white note strip |
 | 13 | Assessment | cream, coral dots; 4 numbered cards beside the photo |
 | 14 | Local | pale sea, teal grid; photo + 4 icon cards |
-| 15 | Customisation | white, teal dots; white panel of 6 icon items with dividers; deep-teal band |
+| 15 | Customisation | white, teal dots; a pale-sea tray (teal hairline) holding 6 white option cards with solid icon tiles (Tweaks 4, U29); deep-teal band |
 | 16 | Formats | pale sea, amber grid; 4 white cards beside the photo |
 | 17 | Learn | light peach, coral dots; 5 white cards in a row; deep-teal band |
 | 18 | Agenda | pale sea, teal grid; two white timetables (no top edge), deep-teal / green day chips, sky table heads, tinted break rows |
@@ -82,7 +82,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | 21 | Evidence | white, amber grid; photo + 2×2 cards |
 | 22 | Reviews | pale sea, coral dots; 3 cards: flat tinted top with quote badge + logo plate, quote, company |
 | 23 | FAQ | cream, navy grid; two columns of 5 white rows, coloured number chips |
-| 24 | Top 6 | white, coral dots; 3×2 white course cards (icon tile, title, line, "View courses"; no pill or art band) + deep-teal band |
+| 24 | Top 6 | white, coral dots; 3×2 course cards (Tweaks 4, as the Belize Lunch Talk's Top 6): tinted header in the card colour with a dot block, solid icon tile on a white ring overlapping it, title, line, "View courses" + tinted arrow circle (solid on hover); hairline border; no pill + deep-teal band |
 | 25 | Locations | pale sea, amber grid (T7 §21): the country map, left (no disc or compass); heading + district card (2 columns, coloured pin tiles, "live online" note) right |
 | 26 | CTA | deep-teal panel, IMG-11 fading in from the right, coral button; no hand line; points strip 34 px under the buttons |
 | 27 | Process | white, teal grid; 5 feature cards joined by coral arrows; no numbers, no rail (vertical with down arrows on narrow) |
