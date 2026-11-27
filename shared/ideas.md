@@ -26,6 +26,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | 32 | `kti.options()`: on Avada 7.17 (Belize) the footer options are `_fusion[footer_widgets]` / `_fusion[footer_copyright]` (hidden inputs, `yes`/`no`), not `display_footer` / `display_copyright`: try both names, so they need no hand setting | Belize course + Customized pages, 2026-11-26 | **open** |
 | 31 | The agent could upload the final images itself (the bridge carries them; REST `media` upload), so the user only generates them | pipeline audit, 2026-11-26 | **open**: only if the user wants it (today the user uploads) |
 | 34 | Parallel sessions on one country commit each other's files (India 2026-11-27: the course-page session's commit 68639bb took the Customized and Lunch Talk Stage 4 changes too, `DOMAIN.md` included). Each session should `git add` only its own `P/` files and its own `DOMAIN.md` lines (`git apply --cached` of its hunks) | India Customized, 2026-11-27 | **open** |
+| 35 | When a parallel session's bridge holds port 8765, `preview_start` "kti-bridge" moves to another port (8769 on 2026-11-27) but `bridge.py send` still prints `127.0.0.1:8765/send/<key>`: open `/send/<key>` on the port preview_start reports (both serve the same `.bridge` folder). Could print the port from a lock file | Belize Customized Tweaks 2, 2026-11-27 | **open** |
 
 ## Done or dropped
 | # | Idea | Status |

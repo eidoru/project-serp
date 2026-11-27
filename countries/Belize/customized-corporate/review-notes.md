@@ -1,5 +1,27 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 2, 2026-11-27 (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4, Draft)
+The saved page still equalled the builder's output, so the round was made in `build-page.py` and saved whole (`kti.put`,
+expectSha). Report on the preview clean at 320/375/768/1440/1920 (known: the footer logo's small line, the logged-in-only
+Forminator edit link).
+
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Hero facts strip too light; remove the glow on the icons | band `#CFE8E3` (was `#E6F5F2`→`#EEF8F5`) with darker hairlines above and below; white icon tiles flat, no shadow |
+| 2 | Why customized training: not the layout or the effects | the template's layout: heading + intro, a row of 4 flat pastel statement cards, a row of 3 white promise cards with the template's solid icons (doc, clock, chat). No board, bubbles, stagger, gradients or shadows |
+| 3 | Program options: redesign the 3 cards, no second icon in the description | each card: a head tinted in its tone (number circle, tag, title) over a white body with the description; the icons beside the descriptions are gone |
+| 4 | Who it's for: grid empty, bleak, not aligned | one white panel, 2 × 3 cells with hairlines, each icon tile + title + line centred in its cell, every cell the same height, beside the photo (40%) |
+| 5 | How it works: redesign | four white step cards: big numeral in the step's tone + icon tile over a tinted rule, title, line (aligned across cards); chevrons between the cards. The circles-on-a-line are gone |
+| 6 | Training topics: no checklist; button card → a card band; better course cards | goals checklist removed; "Request a Customized Training Plan" in a card band (as in Program options); cards with a tinted art area filled by a 64px icon, centred title, "Explore →" |
+| 7 | Map section: backdrop too distracting, layout weird | backdrop BG-01 removed (slot dropped from the Photos list); heading on top, then the map card (map; count + districts at its foot) beside one card of the 4 planning options, same height |
+| 8 | CTA strip too small; like the hero strip, closer to the buttons | the hero's fact strip as a mint panel right under the buttons: Quick reply · Email us · Across Belize (icon tile + title + line, same sizes as the hero's) |
+| 9 | Typography closer to the templates | ten serifs rendered beside the template's H1/H2: **Merriweather** 700 (optical size 72) for headings; body **Source Sans 3** (the template's narrow sans), `font-size-adjust` keeps the sizes. Fraunces and Inter no longer loaded |
+
+Written down: `DESIGN.md` (fonts, motifs, sections 2, 3, 5–9, 12) · `section-map.md` (Photos: 4, IMG-04 dropped) ·
+`DOMAIN.md` (sha) · `shared/ideas.md` 35 (the bridge port when a parallel session holds 8765). One-off (say "rule" to make
+it one): no backdrop photo behind a content section; choose a page's fonts by rendering candidates beside the template's
+headline; a CTA's contact strip uses the hero strip's look, right under the buttons.
+
 ## Tweaks 1, 2026-11-27 (sha a3651850544e319d → c70ca88f9f15cdb4, Draft)
 The saved page still equalled the builder's output, so the round was made in `build-page.py` and saved whole (`kti.put`,
 expectSha); the builder = the page again. Report on the preview clean at 320/375/768/1440/1920.

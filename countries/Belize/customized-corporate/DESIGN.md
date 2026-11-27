@@ -1,23 +1,33 @@
 # Belize design system (belize.knowlesti.com) · Customized Corporate Training
 
 Written at Stage 1, 2026-11-26, from this site's own mock-ups (`templates/template-1…4.png`). The current look only
-(updated Tweaks 1, 2026-11-27).
+(updated Tweaks 1 and Tweaks 2, 2026-11-27).
 
 ## Feel
 Caribbean and calm: cream and pale-sea sections alternating, deep navy serif headings, coral buttons, teal and amber
 accents. Light, airy cards with soft shadows. The mock-ups lean on turquoise sea, palms and a thatched pier.
 
 ## Fonts (Google Fonts, loaded by the page)
-- Headings: **Fraunces** 700 (heavy, soft display serif closest to the template's H1; 400 for review quotes, 600 for the
-  example bubbles), navy, tight tracking (H1 −.028em). Tweaks 1: replaced Source Serif 4.
-- Body and labels: **Inter** 400/500/600.
+- Headings: **Merriweather** 700 at optical size 72 (`font-variation-settings:'opsz' 72`; the condensed, wedge-serif bold
+  of the template's headlines; 400 for review quotes), navy, tracking −.008em (H1 −.012em). Tweaks 2: replaced Fraunces,
+  picked by rendering ten serifs beside the template's H1 and H2 (Merriweather and Newsreader closest; Merriweather's
+  narrower letters won).
+- Body and labels: **Source Sans 3** 400/500/600/700 (the template's narrow body sans), sized up with
+  `font-size-adjust: ex-height .53` on the page so the existing pixel sizes read as before (headings `none`). Tweaks 2:
+  replaced Inter.
 - No handwritten line anywhere (Tweaks 1: the template has none; Caveat no longer loaded).
 
 ## Motifs
 - Eyebrow: small letter-spaced uppercase label in navy (no section numbers, D1).
 - **Duotone icon set** (Tweaks 1): 1.8 line + a 20% tint of the same tone + solid accents, in rounded-square tiles
-  (`.ct-tile`, tone gradient 17%→6%; white tiles in the strip). Tones rotate coral · teal · amber · navy (+ deep teal).
-- Dropped: palm fronds and leaf corners (U22). The sea lives in the photos (IMG-03, IMG-04).
+  (`.ct-tile`, tone gradient 17%→6%; white tiles in the fact strips, flat, no glow: Tweaks 2). The why promises keep the
+  template's solid icons (doc, clock, chat). Tones rotate coral · teal · amber · navy (+ deep teal).
+- **Fact strip** (`.ct-strip`): icon tile + one title line + one short line, hairline dividers, on mint `#CFE8E3`
+  (Tweaks 2: darker so it stands off the cream hero). The CTA repeats it as a rounded panel under its buttons.
+- **Card band** (`.ct-band`): a white row with an icon, a bold line + one sentence and a coral button (approach, topics).
+- No backdrop photos behind content sections (Tweaks 2: the locations one was "too distracting"); only the enquiry
+  section is image-led (BG-02).
+- Dropped: palm fronds and leaf corners (U22). The sea lives in the photos (IMG-03, BG-02).
 
 ## Build values (read by `build-page.py`)
 From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-11-26).
@@ -36,15 +46,15 @@ icons; 8-level groups, 2026-11-26).
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero | cream panel; photo fills the right, its left edge cut **concave** by the panel's big ellipse (template-1); H1 in 3 lines (max 9.1em) and the photo starts after it; coral + outlined (aqua `#52B5BD` border) buttons |
-| 2 | Formats | mint band, 5 facts: white icon tile + one title line + one short line (no wrap, so all the same height); 3+2 below a 1060px column |
-| 3 | Why | cream; heading + the 3 promises in one white card (left) · "Sound familiar?" board with the 4 examples as pastel speech bubbles, 2×2 staggered (right) |
+| 2 | Formats | mint band `#CFE8E3` with a darker hairline above and below, 5 facts: flat white icon tile + one title line + one short line (no wrap, so all the same height); 3+2 below a 1060px column |
+| 3 | Why | cream; the template's layout (Tweaks 2): heading + intro, a row of 4 flat pastel statement cards in quotes (blue, amber, mint, pink; 2×2 below 1060), a row of 3 white promise cards with the solid icon left (stacked below 960); no shadows or effects |
 | 4 | Enquiry | image-led: BG-02 (the template's beach and pier) full bleed under a deep-teal wash, strongest left; glass text panel left, white form card right (form unchanged) |
-| 5 | Approach | pale sea; 3 white cards with number circles (navy, amber, coral), coloured tags |
-| 6 | Fit | cream; photo card inside the content column (rounded, the grid's 14px gap, as tall as the grid), 3×2 white icon cards (2×3 below 1150) |
-| 7 | Journey | pale sea; 4 numbered circles on a colour-changing line |
-| 8 | Topics | cream; 4×2 white cards (icon tile, title, "Explore →"; See all in the same style), then the goals card: ticks in 2 columns + a white panel with the coral plan button |
-| 9 | Locations | sea backdrop BG-01 faded; heading, "9 locations across 5 districts" and the district list left, the map in a white card right; the 4 delivery options as one row of icon cards below |
+| 5 | Approach | pale sea; 3 cards, each a head tinted in its tone (number circle navy / amber / coral, coloured tag, title) over a white body with the description, no icon there (Tweaks 2); heads and bodies line up (subgrid); card band below |
+| 6 | Fit | cream; photo card (40%) beside one white panel of the 6 elements, 2 columns × 3 rows with hairlines, each icon tile + title + line, centred in its cell (Tweaks 2) |
+| 7 | Journey | pale sea; 4 white step cards: big Merriweather numeral in the step's tone + icon tile over a tinted rule, title, line; a chevron in each gap (2×2 below 1060) (Tweaks 2) |
+| 8 | Topics | cream; 4×2 cards: a tinted art area filled by the 64px icon, centred title, "Explore →" (See all in the same style); a card band with the coral "Request a Customized Training Plan" button below; no goals list (Tweaks 2) |
+| 9 | Locations | pale sea, no backdrop (Tweaks 2); heading on top; the map card (map, then "9 locations across 5 districts" and the districts at its foot) beside one white card of the 4 planning options as rows; both the same height |
 | 10 | Testimonials | warm sand band; heading with the reviews link at its right; 3 white cards with a coloured quote badge on the top edge, Fraunces quote, logo plate + name |
 | 11 | FAQ | cream; two columns of 5 outlined rows, navy chevrons |
-| 12 | CTA | deep-teal band, IMG-03 fading in from the right; 4 short benefits no wider than the two buttons; coral + outlined white buttons; a darker strip at the foot (reply time · email · delivery) |
+| 12 | CTA | deep-teal band, IMG-03 fading in from the right; 4 short benefits no wider than the two buttons; coral + outlined white buttons; right under them the hero's fact strip as a mint panel (Quick reply · Email us · Across Belize) (Tweaks 2) |
 | — | Footer | global KTI footer, teal accent |

@@ -37,13 +37,13 @@ Stage 1, 2026-11-26.
 | Two FAQ sets (20 questions) incl. "in Spanish?", "investment?" | exactly 10 from the checklist topics, two columns of 5 |
 | "organisation", "customised", © 2024, own footer | US spelling, global footer, © 2026–2027 |
 
-## Photos: 5 (BG-02 added in Tweaks 1, 2026-11-27)
+## Photos: 4 (BG-02 added in Tweaks 1, IMG-04 / BG-01 dropped in Tweaks 2, 2026-11-27)
 | Slot | Section | Ratio (measured at Stage 4) | Scene from the mock-up | Stand-in |
 |---|---|---|---|---|
 | IMG-01 | Hero | 1:1 to start | facilitator with three colleagues at a table, Belize flag on the wall, plants | 84401 |
 | IMG-02 | Fit | 1:1 to start | four colleagues around a laptop, bright office, plants | 83583 |
 | IMG-03 | CTA background | 12:5 to start | thatched palapa on a wooden pier over turquoise water | 82458 |
-| IMG-04 | Locations backdrop (optional, Q3; slot **BG-01** on the page, Stage 2) | 12:5, behind the panel | turquoise sea with palms at the sides | 84401 |
+| ~~IMG-04~~ | **Dropped** (user, Tweaks 2 2026-11-27: "the background image is too distracting"); was the locations backdrop, slot BG-01 | 12:5, behind the panel | turquoise sea with palms at the sides | 84401 |
 | BG-02 | Enquiry section background, full bleed, image-led (user, Tweaks 1 2026-11-27: "using the image from the template") | about 16:10, covers the section; text and form sit over it, the left half under a deep-teal wash | template-1 §3: thatched palapa on a wooden pier over clear turquoise shallows, palms at the left edge, bright sky; the right half calm water and sky (the form card covers it) | 84401 |
 
 ---
