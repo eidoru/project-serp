@@ -157,7 +157,7 @@ other answer here with its date.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | built 2026-11-26 (live) |
+| Status | signed off 2026-11-27 |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in Belize (as saved; the H1 of the rebuild drops the stray apostrophe) |
 | Course staging page URL | https://belize.knowlesti.com/21st-century-skills-in-the-workplace-course-belize/ (**slug differs** from the usual `…-training-course-in-belize`: never change it) |
 | Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26). **Stage 2, 2026-11-26:** one Code Block (encoded), 100% Width, title bar / footer widgets / copyright / first featured image off, Yoast set; page column 1009px at a 1024px window; saved sha `5a565c4a9c991f17` |

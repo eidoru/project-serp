@@ -88,7 +88,11 @@ def last_round(path):
     heads = [i for i, l in enumerate(lines) if l.startswith("## ")]
     if not heads:
         return f"{path} lines 1-{min(len(lines), 60)}"
-    return f"{path} lines {heads[-1] + 1}-{len(lines)} (the last round)"
+    # the highest "## Round N" wins (some files put the newest round first, 2026-11-27); else the last block
+    num = {i: int(m.group(1)) for i in heads if (m := re.match(r"## Round (\d+)", lines[i]))}
+    h = max(num, key=num.get) if num else heads[-1]
+    end = next((j for j in num if j > h), len(lines))   # up to the next round, so later notes blocks come too
+    return f"{path} lines {h + 1}-{end} (the last round)"
 
 
 def audit_rows(path, n=3):

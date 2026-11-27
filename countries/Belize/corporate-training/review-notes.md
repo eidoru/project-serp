@@ -1,5 +1,7 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
+Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 4 follow-up 4, sha 51449e55391454cc)
+
 ## Round 5 · Tweaks 4 · 2026-11-27 · saved live (sha 8ad67db908f344d4)
 
 **The list (user):** 1. hero fact strip: the last fact wraps and breaks the alignment · 2. *Course at a Glance* redesigned
