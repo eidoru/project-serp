@@ -7,7 +7,7 @@ Usage:  python3 -I countries/Belize/corporate-training/build-page.py [out.html]
 Words: fixed = products/corporate-training/fixed-content.json · per country = DOMAIN.md + the constants below ·
 per course = the *Course facts* JSON block of section-map.md. Map: the country's one map (countries/Belize/map/).
 Look: this site's own course mock-ups (DESIGN.md; palette VARS, ROT): soft white and pale-sea sections, deep teal-navy
-bands, coral buttons, white cards with solid colour icon tiles, Figtree + Inter + Caveat. Base CSS, theme fixes, footer and script:
+bands, coral buttons, white cards with solid colour icon tiles, Bricolage Grotesque + DM Sans + Caveat (Tweaks 4 follow-up 2). Base CSS, theme fixes, footer and script:
 shared/tools/kti_starter.py. Techniques (never the look) from the reference course builder. Spelling: UK.
 Markup contract: shared/tools/kti-browser.js → kti.check. Written 2026-11-26 (Stage 2)."""
 import json, os, re, sys
@@ -322,8 +322,7 @@ CSS = r"""
 .ctc-page .ctc-aud2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .ctc-page .ctc-aud2>.ctc-img{aspect-ratio:5/2}
 .ctc-page .ctc-goals{background:var(--sea);border:1px solid #C9E0E5;border-radius:20px;padding:22px;min-width:0}
-.ctc-page .ctc-goals>h3{display:flex;align-items:center;gap:12px;font-size:18.5px!important;margin:0 0 14px!important}
-.ctc-page .ctc-goals>h3 .ctc-ic{width:46px;height:46px;border-radius:13px}
+.ctc-page .ctc-goals>h3{font-size:19px!important;margin:4px 2px 14px!important}
 .ctc-page .ctc-goals ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .ctc-page .ctc-goals li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D3E5E9;border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.35;color:var(--n)}
 .ctc-page .ctc-goals li>span{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--cc);color:#fff}
@@ -717,7 +716,7 @@ sec("choose", "ctc-peach bg-grid pk-c", f'''{head("Why choose this course", R(ch
 au = F["audience"]
 sec("audience", "ctc-white", f'''{head("Who should attend", au["heading"], R(au["intro"]), hand("People, potential,", "progress"))}
 <ul class="ctc-roles" aria-label="Ideal for">{"".join(f'<li class="ctc-role {rot(i)}"><div class="ctc-role__top"><span>{I(n)}</span></div><b>{E(t)}</b></li>' for i, (t, n) in enumerate(zip(au["ideal_for"], ["network", "person", "star", "cap", "users"])))}</ul>
-<div class="ctc-aud2">{photo("IMG-05", pos="50% 20%")}<div class="ctc-goals c-c"><h3>{ic("target")}{au["consider_label"]}</h3><ul>{"".join(f'<li class="{rot(i + 1)}"><span>{I(n)}</span>{E(t)}</li>' for i, (t, n) in enumerate(zip(c["audience"]["goals"], ["chat", "layers", "users", "sprout", "arrows"])))}</ul></div></div>
+<div class="ctc-aud2">{photo("IMG-05", pos="50% 20%")}<div class="ctc-goals"><h3>{au["consider_label"]}</h3><ul>{"".join(f'<li class="{rot(i + 1)}"><span>{I(n)}</span>{E(t)}</li>' for i, (t, n) in enumerate(zip(c["audience"]["goals"], ["chat", "layers", "users", "sprout", "arrows"])))}</ul></div></div>
 {band("question", au["band"]["heading"], au["band"]["line"], btn("#ctc-enquire", au["band"]["help"]) + btn(HUB, au["band"]["hub"], "out", False), "g")}''')
 
 # ---------------------------------------------------------------- 12 prereq
@@ -871,8 +870,8 @@ assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines i
 assert [i + 1 for i in _at] == [5, 8, 11, 14, 18, 22], [i + 1 for i in _at]   # none in the hero (user, Tweaks 1) or the CTA (Tweaks 2)
 H = [re.sub(r">[^<]*", lambda m: m.group(0).replace("'", "’"), x) for x in H]   # typographic apostrophes in text only
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
-CSS = (ks.base_css(X, D["VARS"], ROT, ("Inter", "Figtree")) + CSS
+         '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">\n')
+CSS = (ks.base_css(X, D["VARS"], ROT, ("DM Sans", "Bricolage Grotesque")) + CSS
        + ks.map_css(X, ROT, style=M.page.get("style")) + ks.footer_css(X, "var(--t)"))
 n = ks.write_page(OUT, X, re.sub(r"\n+", "\n", CSS), H, ks.base_js(X), FONTS)
 print(f"{OUT}: {n} bytes")

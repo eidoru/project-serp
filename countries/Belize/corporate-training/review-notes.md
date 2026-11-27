@@ -25,6 +25,18 @@ Customized Training link (404 until the Customized draft 84936 is published).
 `shared/rules/design-rules.md`; glance label never repeats the heading, no "In short:" → `course-checklist.md` row 2;
 this round's look → `DESIGN.md`. Say "one-off" for any that should not be a rule.
 
+### Follow-up 2 · 2026-11-27 · saved live (sha 8bd099bcf18b5b55)
+
+**The list (user):** remove the icon beside "You may also consider this course if you want to" · find a different typography.
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Audience | the goals panel heading is plain text (the coral target tile out) |
+| 2 | All | Figtree + Inter → **Bricolage Grotesque** (headings) + **DM Sans** (body); Caveat kept for the handwritten lines. Three pairs compared side by side in the page tab: Sora + DM Sans, Bricolage Grotesque + DM Sans, Lexend + Nunito Sans; Bricolage picked: the most distinct from the Lunch Talk and Customized pages and the narrowest (H1 on 3 lines) |
+
+**Check:** `kti.report` logged out at 5 widths: no layout problems; counts as above; footer Customized link 404 (expected).
+**Learned:** `DESIGN.md` only (this page's look).
+
 ### Follow-up · 2026-11-27 · saved live (sha 6e3662567bdcce6e)
 
 **The list (user):** the glance card's Focus row is inconsistent (chips vs plain text in the other two) · bring back the

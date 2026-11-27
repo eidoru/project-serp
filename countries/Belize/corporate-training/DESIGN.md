@@ -18,8 +18,11 @@ white, light peach, deep teal) each with dots, a grid or nothing (stripes, waves
 photos, framework and pricing all deep teal.
 
 ## Fonts (Google Fonts, loaded by the page)
-- Headings: **Figtree** 700/800 (geometric sans, tight tracking, near-black navy).
-- Body and labels: **Inter** 400/500/600; eyebrows small, letter-spaced uppercase.
+Tweaks 4 follow-up 2, 2026-11-27 (user: "find a different typography"): Figtree + Inter replaced. Picked from three pairs shown
+side by side (Sora + DM Sans · **Bricolage Grotesque + DM Sans** · Lexend + Nunito Sans), apart from the Belize Lunch Talk
+(Plus Jakarta Sans + Figtree) and Customized page (Merriweather + Source Sans 3); the narrowest, so the H1 keeps 3 lines.
+- Headings: **Bricolage Grotesque** 700/800, optical size auto (characterful grotesque, tight tracking, near-black navy).
+- Body and labels: **DM Sans** 400/500/600/700; eyebrows small, letter-spaced uppercase.
 - Handwritten lines: **Caveat** 600 in deep teal with the short amber underline (out in Tweaks 3, back by the user in Tweaks 4
   follow-up, 2026-11-27, on every handwritten line) (as the Belize Customized page), U21 spacing:
   §5, 8, 11, 14, 18, 22 (none in the hero, Tweaks 1, or the CTA, Tweaks 2).
@@ -70,7 +73,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | 8 | Curriculum | cream, teal grid; 5×2 numbered white cards with icon tiles; deep-teal agenda band |
 | 9 | Scenarios | pale sea, green dots; photo left, 2×2 cards with city chips |
 | 10 | Why choose | light peach, coral grid; 2×3 icon cards left, photo right |
-| 11 | Audience | plain white (Tweaks 4 follow-up, guide T4 §11): five "Ideal for" role cards in a row (tinted header, centred solid icon tile on a white ring, role name; 3 + 2 centred below 1000 px); then the photo left, as tall as a pale-sea goals panel right (white rows with solid icon tiles); deep-teal band |
+| 11 | Audience | plain white (Tweaks 4 follow-up, guide T4 §11): five "Ideal for" role cards in a row (tinted header, centred solid icon tile on a white ring, role name; 3 + 2 centred below 1000 px); then the photo left, as tall as a pale-sea goals panel right (plain heading without an icon, follow-up 2; white rows with solid icon tiles); deep-teal band |
 | 12 | Prerequisites | pale sea, navy grid; 3 white cards: solid icon tile + grey label, big value, divider, line; white note strip |
 | 13 | Assessment | cream, coral dots; 4 numbered cards beside the photo |
 | 14 | Local | pale sea, teal grid; photo + 4 icon cards |
