@@ -1,5 +1,40 @@
 # Review notes: Belize · Corporate Training Course page (84390)
 
+## Round 3 · Tweaks 2 · 2026-11-27 · saved live (sha 46f22aadcd231922)
+
+**The list (user):** no glow effects anywhere on the page · redo *Course at a Glance* from the template, course facts
+intact · redo *Training across Belize* around the same map and markers · there: drop the handwritten tagline and the
+curved yellow line, bring the bottom strip closer to the buttons · redo the process: no numbered circles, a clear
+left-to-right cue, same five steps · enquiry: redo the two side cards to match the page and the form, form unchanged ·
+more variety between sections (layouts, backgrounds, details), same palette · hero eyebrow without the pill and red dot.
+
+**Saved:** live was still the builder's output (2ce705cc = a fresh build), so the builder was changed, previewed in the
+page tab (DOM only, the live form kept) and saved whole (`kti.saveHtml`, expectSha) → **46f22aadcd231922** (= the builder).
+
+| # | Section | Change |
+|---|---|---|
+| 1 | All | glows out: section radial gradients, hero glows, the glance panel's and promise panel's radial blobs, every coloured shadow (icon tiles, column heads, tiles, boxes, prereq cards, quote badges, hero button, hover) and the eyebrow dot halo; shadows are neutral navy; card hover lifts 3 px |
+| 2 | Glance | T1 §02 layout: one white card over a sea band with wave lines, an "In short" strip with the answer, then 4 facts (Duration 2 days · Curriculum 10 modules · Class size 1–25 participants · Delivery in-person or virtual) and 3 facts (Focus · Designed for · Outcomes), pale icon circles, 1 px dividers; same words as before |
+| 3 | Locations | T7 §21 layout: the same map (pins, labels) on a white ringed disc with a compass, heading and a two-column district card beside it (coloured pin tiles, rainbow top edge, "live online" note strip) |
+| 4 | CTA | the hand line "Skills for a brighter tomorrow" and its amber curve removed; points strip 34 px under the buttons (was ~150 with the hand line), 28 px on phones |
+| 5 | Process | numbered circles and the dashed rail gone; the five feature cards joined by coral arrows in the gaps and a five-colour rail under them with a marker per card, ending in an arrowhead; down arrows between stacked cards below 1000 px |
+| 6 | Enquire | two white side cards like the form card (radius 14, its shadow) with the page's colour bar: teal "A trusted training partner" (3 promises, solid tiles, dividers) · coral "Helpful to include" (tinted checklist rows) with "Contact us" link rows at its foot; the form card and the form untouched |
+| 7 | Variety | each section its own base (cream, sea, white, light peach, two deep-teal ones: framework and pricing, their cards half on cream) and one crisp pattern (dots, rings, grid, stripes, waves); photos framed by a solid offset colour block; no two neighbours alike (`DESIGN.md` → Sections) |
+| 8 | Hero eyebrow | no pill or red dot: solid teal cap tile + "Corporate Training Course" in teal + a three-segment teal · coral · amber bar |
+
+**Reading of item 3:** the handwritten tagline, the curved yellow line and the bottom strip with buttons are in the CTA
+band right under the map (*Build a more capable, adaptable team in Belize*); the map section itself has none, so the
+change went there. Say so if you meant something else.
+
+**Check:** `kti.report` logged out at 320 / 375 / 768 / 1440 / 1920: no sideways scroll, nothing too wide, even rows, one
+H1, 10 FAQs closed, no broken images, no heading over a photo; 28 sections, 10 modules, 14 sessions, 6 breaks, 4 prices,
+3 reviews, 9 pins, form 84935 + reCAPTCHA. tinyText 1 = the global footer's logo line. Looked at: 1440 (hero, glance,
+framework, choose, pricing, locations, CTA, process, enquire) and 375 (glance, process, locations).
+
+**Learned (written down):** no glows, distinct section backgrounds, the hero eyebrow and the process cue → this page's
+`DESIGN.md` (look on this site). Not made rules: say "rule" to make "no glow effects" or "no numbered circles above step
+cards" a rule for every page (`shared/rules/design-rules.md`).
+
 ## Round 2 · Tweaks 1 · 2026-11-26 · saved live (sha 2ce705cc36b2f1cf)
 
 **The list (user):** hero: drop the handwritten tagline, facts strip closer · redo *Course at a glance* · redo the *Where

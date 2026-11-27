@@ -13,3 +13,4 @@
 | 9 | 2026-11-26 | 3 | Tweaks 1 follow-up: course chips and prereq labels out, the new card style page-wide; saved whole (`kti.saveHtml`) → sha `1a513ecfd90ef3cd` (= the builder); `kti.report` clean at 5 widths | live |
 | 10 | 2026-11-26 | 3 | Tweaks 1 follow-up 2: prereq cards without tags / meter / people row, labels back; saved whole → sha `d72814302a0897d9` (= the builder); `kti.report` clean at 5 widths | live |
 | 11 | 2026-11-26 | 3 | Tweaks 1 follow-up 3: hero (long eased photo fade, glows, eyebrow pill, teal "in Belize", buttons one row via 620 px column, facts tiles); saved whole → sha `2ce705cc36b2f1cf` (= the builder); `kti.report` clean at 5 widths | live |
+| 12 | 2026-11-27 | 3 | Tweaks 2: glows out, glance + locations + process + enquiry side cards redone, CTA hand line out, section backgrounds, hero eyebrow; saved whole → sha `46f22aadcd231922` (= the builder); `kti.report` clean at 5 widths | live |
