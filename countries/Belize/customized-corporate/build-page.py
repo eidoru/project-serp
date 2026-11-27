@@ -12,7 +12,7 @@ page that has had tweaks (shared/PIPELINE.md → Saving).
 Tweaks 1 (2026-11-27) was made here and saved whole (the saved page still equalled this file's output, sha a3651850544e319d),
 so this file = the page after Tweaks 1. Tweaks 2 (2026-11-27) the same way (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4) and
 Tweaks 3 (→ 6a9cd1674bdc1e61), Tweaks 4 (→ 18f3126efa5b1d3b)
-and Tweaks 5 (→ 88783c4c105a4472 = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
+Tweaks 5 (→ 88783c4c105a4472) and Tweaks 6 (→ f146ad7d6e958b17 = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
 """
 import os, sys
 
@@ -646,7 +646,9 @@ CATS = [("Leadership Training", SITE + "/leadership-training-courses-in-belize/"
         ("Customer Service", HUB("Customer Service")), ("Soft Skills", HUB("Career Skills")),
         ("Problem Solving", HUB("Problem Solving & Decision Making")), ("Teamwork and Collaboration", HUB("Teamwork and Collaboration")),
         ("Personal Development", HUB("Personal Development")), ("Conflict Resolution", HUB("Conflict Resolution and Mediation"))]
-H.append(ks.site_footer(X, S, CATS, spelling="US"))
+# Tweaks 6 (user, 2026-11-27): "Customized Training" in Quick Links even while this page is a draft (its slug, DOMAIN.md;
+# a 404 for visitors until it is published, as on the Belize course page)
+H.append(ks.site_footer(X, S, CATS, spelling="US", customized=SITE + "/" + S.field("page slug", "product").strip("` ") + "/"))
 
 # U21: handwritten lines 2–3 sections apart (none on this page since Tweaks 1)
 _at = [i for i, x in enumerate(H) if "ct-hand" in x]

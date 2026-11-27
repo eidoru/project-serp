@@ -1,5 +1,12 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 6, 2026-11-27 (sha 88783c4c105a4472 → f146ad7d6e958b17, Draft)
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Include the Customized Training link in the footer | Quick Links: Home · Corporate Training Courses · Lunch Talks · **Customized Training** · About Us · Contact Us, linked to `/customized-corporate-training-in-belize/` (`site_footer(..., customized=…)`, slug from `DOMAIN.md`). It is a 404 until the page is published (the report lists it); publishing fixes it |
+
+Report on the preview clean at 320/375/768/1440/1920.
+
 ## Tweaks 5, 2026-11-27 (sha 18f3126efa5b1d3b → 88783c4c105a4472, Draft)
 Same session (made in `build-page.py`, saved whole with the bridge key `bzcustom`). Report on the preview clean at
 320/375/768/1440/1920.

@@ -1,7 +1,7 @@
 # Belize design system (belize.knowlesti.com) · Customized Corporate Training
 
 Written at Stage 1, 2026-11-26, from this site's own mock-ups (`templates/template-1…4.png`). The current look only
-(updated Tweaks 1–5, 2026-11-27).
+(updated Tweaks 1–6, 2026-11-27).
 
 ## Feel
 Caribbean and calm: cream and pale-sea sections alternating, deep navy serif headings, coral buttons, teal and amber
@@ -58,4 +58,4 @@ icons; 8-level groups, 2026-11-26).
 | 10 | Testimonials | warm sand band; heading with the reviews link at its right; 3 white cards with a coloured quote badge on the top edge, Fraunces quote, logo plate + name |
 | 11 | FAQ | cream; two columns of 5 outlined rows, navy chevrons |
 | 12 | CTA | deep-teal band, IMG-03 fading in from the right; 4 short benefits no wider than the two buttons; coral + outlined white buttons; 40px under them the fact strip as the section's full-width foot band in deep navy (Tweaks 5), three equal centred columns (Quick reply · Email us · Across Belize), nothing below it (Tweaks 3) |
-| — | Footer | global KTI footer, teal accent |
+| — | Footer | global KTI footer, teal accent; Quick Links include Customized Training (Tweaks 6: linked to this page's slug even as a draft) |
