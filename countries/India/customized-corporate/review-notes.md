@@ -191,4 +191,7 @@ polished and cohesive, same text, logos, attributions.
    rows shared (subgrid). Text, logos and names unchanged.
 Tried first in the page tab (DOM only). Builder updated; old → new builder output gave 33 exact pairs, all found once on the live page; one
 `kti.edit`. `kti.report` at 320 / 375 / 768 / 1440 / 1920 clean; 375 topics and reviews, 1440 topics / reviews / backdrops looked at.
-
+**Follow-up (same day; 8e1a356942192f56 → 0c4ed5ec686a9714):** user: "restore the gradient overlay on the backdrop, but keep it subtle so the
+image remains clearly visible." Fades back, about halfway between before and Tweaks 5: skylines 40%, full for 70px, gone by 190px (was 28% /
+40 / 118, then 46% / 120 / 250); India Gate / Charminar 46%; Taj 28%; hero 16%; floral 64% (fade 42 → 86%); reviews mandala 36% (from 76%);
+≤960px 30 / 48 / 28%. 1 `kti.edit` (5 pairs), report clean at 5 widths.

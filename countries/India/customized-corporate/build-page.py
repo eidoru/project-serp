@@ -111,15 +111,15 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .c-b{--c:var(--b)}
 .ct-page .ct-ic{color:var(--c)}
 .ct-page .ct-ic svg{width:100%;height:100%}
-/* backdrop images (BG-01…09): behind the content, no height of their own (U24); Tweaks 5 (user, 2026-11-27): less fade, the art shows clearly; .is-empty = a faint wash until the image arrives (U22) */
+/* backdrop images (BG-01…09): behind the content, no height of their own (U24); Tweaks 5 (user, 2026-11-27): the fades are back but light, the art stays clearly visible; .is-empty = a faint wash until the image arrives (U22) */
 .ct-page .ct-bd{position:absolute!important;margin:0!important;pointer-events:none;mix-blend-mode:multiply}
 .ct-page .ct-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
-.ct-page .ct-bd--hero{right:-70px;top:-110px;width:340px;height:340px;mix-blend-mode:screen;opacity:.18}
-.ct-page .ct-bd--mon{right:0;bottom:-34px;width:var(--mw);aspect-ratio:16/10;opacity:.52}
+.ct-page .ct-bd--hero{right:-70px;top:-110px;width:340px;height:340px;mix-blend-mode:screen;opacity:.16}
+.ct-page .ct-bd--mon{right:0;bottom:-34px;width:var(--mw);aspect-ratio:16/10;opacity:.46}
 .ct-page #ct-journey .ct-bd--mon{bottom:-14px}
-.ct-page .ct-bd--enq{left:0;right:0;bottom:0;width:min(100%,480px);margin:0 auto!important;aspect-ratio:2/1;mix-blend-mode:screen;opacity:.32;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-/* skyline strip: anchored at the section's foot behind the content; full strength for its bottom 120px, then fades out upwards by 250px */
-.ct-page .ct-bd--strip{left:0;right:0;bottom:0;aspect-ratio:3/1;opacity:.46;-webkit-mask-image:linear-gradient(0deg,#000 120px,transparent 250px);mask-image:linear-gradient(0deg,#000 120px,transparent 250px)}
+.ct-page .ct-bd--enq{left:0;right:0;bottom:0;width:min(100%,480px);margin:0 auto!important;aspect-ratio:2/1;mix-blend-mode:screen;opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* skyline strip: anchored at the section's foot behind the content; full strength for its bottom 70px, then fades out upwards by 190px */
+.ct-page .ct-bd--strip{left:0;right:0;bottom:0;aspect-ratio:3/1;opacity:.4;-webkit-mask-image:linear-gradient(0deg,#000 70px,transparent 190px);mask-image:linear-gradient(0deg,#000 70px,transparent 190px)}
 .ct-page .ct-bd.is-empty{mix-blend-mode:normal;opacity:1;-webkit-mask-image:none;mask-image:none}
 .ct-page .ct-bd--hero.is-empty{background:radial-gradient(closest-side,rgba(143,176,207,.16),transparent)}
 .ct-page .ct-bd--mon.is-empty{background:radial-gradient(closest-side,rgba(8,150,152,.1),transparent)}
@@ -132,9 +132,9 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-bd--corner,.ct-page .ct-bd--ring{isolation:isolate}
 .ct-page .ct-bd--corner::after,.ct-page .ct-bd--ring::after{content:"";position:absolute;inset:0;background:#2F5675;mix-blend-mode:screen}
 .ct-page .ct-bd--corner img,.ct-page .ct-bd--ring img{filter:invert(1)}
-.ct-page .ct-bd--corner{right:0;top:0;width:clamp(280px,36cqi,440px);aspect-ratio:16/10;opacity:.72;-webkit-mask-image:linear-gradient(200deg,#000 50%,transparent 92%);mask-image:linear-gradient(200deg,#000 50%,transparent 92%)}
+.ct-page .ct-bd--corner{right:0;top:0;width:clamp(280px,36cqi,440px);aspect-ratio:16/10;opacity:.64;-webkit-mask-image:linear-gradient(200deg,#000 42%,transparent 86%);mask-image:linear-gradient(200deg,#000 42%,transparent 86%)}
 .ct-page .ct-bd--corner img{transform:rotate(180deg);object-position:0 100%}
-.ct-page .ct-bd--ring{right:-150px;top:14px;width:clamp(300px,34cqi,420px);aspect-ratio:1;opacity:.42;-webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent);mask-image:radial-gradient(closest-side,#000 84%,transparent)}
+.ct-page .ct-bd--ring{right:-150px;top:14px;width:clamp(300px,34cqi,420px);aspect-ratio:1;opacity:.36;-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent);mask-image:radial-gradient(closest-side,#000 76%,transparent)}
 .ct-page .ct-headrow{position:relative;margin-bottom:30px}
 .ct-page .ct-headrow .ct-head{position:relative;z-index:1;margin-bottom:0;padding-bottom:4px}
 /* buttons */
@@ -412,9 +412,9 @@ body:has(.ct-page) #main{padding:0!important}
 }
 @container ct (max-width:960px){
  .ct-page .ct-hero{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-bd--mon{opacity:.34}
- .ct-page .ct-bd--corner{opacity:.55}
- .ct-page .ct-bd--ring{opacity:.32}
+ .ct-page .ct-bd--mon{opacity:.3}
+ .ct-page .ct-bd--corner{opacity:.48}
+ .ct-page .ct-bd--ring{opacity:.28}
  .ct-page .ct-faq summary{min-height:74px}
  .ct-page .ct-hero__panel{padding:48px 32px 44px}
  .ct-page .ct-hero__photo{min-height:0;aspect-ratio:16/9}
