@@ -1,5 +1,17 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 4, 2026-11-27 (sha 6a9cd1674bdc1e61 → 18f3126efa5b1d3b, Draft)
+Same session (made in `build-page.py`, saved whole). The browser had been signed out of the site (its cookies and storage
+cleared); the user signed in again and the save went through. Report on the preview clean at 320/375/768/1440/1920.
+
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | Enquiry: no frosted card, keep the text | the panel's background, border, blur, shadow and padding are gone; the text sits on the photo's teal wash, centred beside the form card |
+| 2 | Map: bigger map, smaller side card | map card left at 1.3 : 1 (map 500px wide at 1440, was 400); heading and intro moved right, above a compact options card (40px tiles, smaller text); phones: heading, options, then the map |
+| 3 | CTA strip: another colour | warm sand `#FBEBC8` (was the hero's mint), sand dividers; icons and text unchanged |
+
+Written down: `DESIGN.md` (sections 4, 9, 12, fact strip) · `DOMAIN.md` (sha) · `shared/ideas.md` 35 (bridge keys).
+
 ## Tweaks 3, 2026-11-27 (sha 7c8cb11350c633c4 → 6a9cd1674bdc1e61, Draft)
 Same session as Tweaks 2 (user: "Do it here"); made in `build-page.py` and saved whole (`kti.put`, expectSha). Report on
 the preview clean at 320/375/768/1440/1920 (known items only).

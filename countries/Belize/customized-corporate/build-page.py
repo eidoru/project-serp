@@ -11,7 +11,7 @@ the two-column FAQ, the backdrop figure. After the first save the website is the
 page that has had tweaks (shared/PIPELINE.md → Saving).
 Tweaks 1 (2026-11-27) was made here and saved whole (the saved page still equalled this file's output, sha a3651850544e319d),
 so this file = the page after Tweaks 1. Tweaks 2 (2026-11-27) the same way (sha c70ca88f9f15cdb4 → 7c8cb11350c633c4) and
-Tweaks 3 (→ 6a9cd1674bdc1e61 = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
+Tweaks 3 (→ 6a9cd1674bdc1e61) and Tweaks 4 (→ 18f3126efa5b1d3b = this file's output). Any later round: kti.edit on the saved page, unless its sha is still this output's.
 """
 import os, sys
 
@@ -167,7 +167,8 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-strip b{display:block;white-space:nowrap;color:var(--n);font-weight:600;font-size:15.5px;line-height:1.3}
 .ct-page .ct-strip small{display:block;white-space:nowrap;color:var(--ink);font-size:14px;line-height:1.35}
 .ct-page .ct-strip small a{color:var(--t)!important;font-weight:600}
-.ct-page .ct-ctastrip{position:relative;z-index:1;background:#CFE8E3;border-top:1px solid #B9DCD5}
+.ct-page .ct-ctastrip{position:relative;z-index:1;background:#FBEBC8;border-top:1px solid #EED6A2}
+.ct-page .ct-ctastrip .ct-strip li{border-left-color:#E5CB92}
 .ct-page .ct-strip.ct-strip--cta{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ct-page .ct-strip--cta li{justify-content:center}
 .ct-page .ct-strip--cta li:first-child{padding-left:14px}
@@ -184,23 +185,24 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-promise h3{font-size:18.5px;line-height:1.25;margin:2px 0 5px}
 .ct-page .ct-promise p{font-size:16px;line-height:1.5}
 
-/* 4 ENQUIRY: image-led (BG-02: the template's beach and pier at Stage 4) under a deep-teal wash; a glass text panel beside
+/* 4 ENQUIRY: image-led (BG-02: the template's beach and pier at Stage 4) under a deep-teal wash; the text straight on the wash
+   (Tweaks 4: no frosted card) beside
    the white form card (the form itself unchanged). Dark and photographic, so it never blends into its pale neighbours. */
 .ct-page #ct-enquire{background:linear-gradient(135deg,#02394A 0%,var(--t) 60%,#0A6A78 100%);padding:calc(var(--pad) + 26px) 0;overflow:hidden}
 .ct-page .ct-bd--photo img{opacity:1}
 .ct-page .ct-bd--photo::after{background:linear-gradient(90deg,rgba(2,50,66,.9) 0%,rgba(3,62,82,.7) 40%,rgba(3,77,100,.3) 72%,rgba(3,77,100,.16) 100%),linear-gradient(0deg,rgba(2,50,66,.35),rgba(2,50,66,0) 45%)}
 .ct-page .ct-enq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:36px;align-items:stretch}
-.ct-page .ct-enq__panel{position:relative;display:flex;flex-direction:column;border-radius:20px;padding:40px 36px 32px;color:#fff;background:rgba(2,44,58,.45);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 26px 50px -32px rgba(0,0,0,.7)}
+.ct-page .ct-enq__panel{position:relative;align-self:center;max-width:520px;color:#fff}
 .ct-page .ct-enq__panel .ct-eyebrow{color:#FFC74D}
 .ct-page .ct-enq__panel .ct-h2{color:#fff;font-size:clamp(30px,3.7cqi,42px)!important}
 .ct-page .ct-enq__panel .ct-intro{color:rgba(255,255,255,.92);font-size:17.5px}
 .ct-page .ct-enq__panel .ct-head{margin-bottom:24px}
-.ct-page .ct-enq__list{flex:1;display:flex;flex-direction:column;justify-content:center}
+.ct-page .ct-enq__list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
 .ct-page .ct-enq__list li{display:flex;gap:16px;align-items:center;padding:16px 0;font-size:18px;font-weight:500;line-height:1.3;color:#fff}
-.ct-page .ct-enq__list li+li{border-top:1px solid rgba(255,255,255,.16)}
+.ct-page .ct-enq__list li+li{border-top:1px solid rgba(255,255,255,.14)}
 .ct-page .ct-enq__list i{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.13);color:#FFC74D;display:flex;align-items:center;justify-content:center;--hole:#1f5f6e}
 .ct-page .ct-enq__list i svg{width:23px;height:23px}
-.ct-page .ct-enq__mail{display:flex;gap:10px;align-items:center;margin:18px 0 0!important;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-size:16px;color:rgba(255,255,255,.88)}
+.ct-page .ct-enq__mail{display:flex;gap:10px;align-items:center;margin:20px 0 0!important;font-size:16px;color:rgba(255,255,255,.88)}
 .ct-page .ct-enq__mail svg{flex:none;width:20px;height:20px;color:#FFC74D}
 .ct-page .ct-enq__mail a{color:#fff!important;font-weight:600;border-bottom:1px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
 .ct-page .ct-formcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,20,30,.65);padding:30px 32px}
@@ -297,13 +299,16 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-topic:hover .ct-topic__go{background:var(--tone);color:#fff}
 .ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(2px)}
 
-/* 9 LOCATIONS (Tweaks 2: no backdrop photo): heading on top; the map card (map, then the count and the districts at its foot)
-   beside one white card holding the four planning options as rows; both cards the same height */
+/* 9 LOCATIONS (Tweaks 2: no backdrop photo; Tweaks 4: a bigger map, a smaller side card): the map card left (map, then the
+   count and the districts at its foot); heading, intro and a compact card of the four planning options right */
 .ct-page #ct-locations{background:var(--sea)}
-.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center}
+.ct-page .ct-loc__text{grid-column:2;grid-row:1}
+.ct-page .ct-loc .ct-mapcard{grid-column:1;grid-row:1}
+.ct-page .ct-loc .ct-head{margin-bottom:24px}
 .ct-page .ct-mapcard{display:flex;flex-direction:column;background:#fff;border:1px solid #D2E6E8;border-radius:18px;overflow:hidden;box-shadow:0 22px 44px -36px rgba(7,40,79,.6)}
-.ct-page .ct-map{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 24px 10px}
-.ct-page .ct-map .kti-map{width:100%;max-width:400px}
+.ct-page .ct-map{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 28px 14px}
+.ct-page .ct-map .kti-map{width:100%;max-width:560px}
 .ct-page .ct-mapfoot{padding:18px 24px 14px;background:#F2F8F8;border-top:1px solid #DCEBEC}
 .ct-page .ct-loc__count{display:flex;align-items:center;gap:26px;margin:0 0 10px!important}
 .ct-page .ct-loc__count span{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -314,13 +319,13 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-loclist b{flex:none;display:flex;align-items:center;gap:9px;font-weight:600;color:var(--n)}
 .ct-page .ct-loclist b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .ct-page .ct-loclist span{text-align:right;color:var(--mut)}
-.ct-page .ct-plans{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;background:#fff;border:1px solid #D2E6E8;border-radius:18px;padding:4px 26px;box-shadow:0 22px 44px -36px rgba(7,40,79,.6)}
-.ct-page .ct-plan{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0}
+.ct-page .ct-plans{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border:1px solid #D2E6E8;border-radius:16px;padding:2px 20px;box-shadow:0 18px 36px -30px rgba(7,40,79,.55)}
+.ct-page .ct-plan{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0}
 .ct-page .ct-plan+.ct-plan{border-top:1px solid var(--line)}
-.ct-page .ct-plan .ct-tile{width:50px;height:50px}
-.ct-page .ct-plan .ct-tile svg{width:27px;height:27px}
-.ct-page .ct-plan h3{font-size:18.5px;line-height:1.25;margin:0 0 3px}
-.ct-page .ct-plan p{font-size:16px;line-height:1.45}
+.ct-page .ct-plan .ct-tile{width:40px;height:40px;border-radius:11px}
+.ct-page .ct-plan .ct-tile svg{width:22px;height:22px}
+.ct-page .ct-plan h3{font-size:16.5px;line-height:1.25;margin:0 0 2px}
+.ct-page .ct-plan p{font-size:15px;line-height:1.4}
 
 /* 10 REVIEWS: warm sand band; a coloured quote badge on each card, logo plate + name rows shared by the cards (subgrid) */
 .ct-page #ct-testimonials{background:linear-gradient(180deg,#FCF3E1 0%,#FBF8F1 100%)}
@@ -390,6 +395,8 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-hero__photo .ct-img{-webkit-mask-image:radial-gradient(75% 55% at 50% -28%,transparent 99.4%,#000 100%);mask-image:radial-gradient(75% 55% at 50% -28%,transparent 99.4%,#000 100%)}
  .ct-page .ct-faq summary{min-height:74px}
  .ct-page .ct-loc,.ct-page .ct-promises{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-loc{gap:24px}
+ .ct-page .ct-loc__text,.ct-page .ct-loc .ct-mapcard{grid-column:auto;grid-row:auto}
  .ct-page .ct-promise{grid-template-columns:50px minmax(0,1fr);gap:16px}
  .ct-page .ct-enq,.ct-page .ct-ways,.ct-page .ct-tests{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-way,.ct-page .ct-test{grid-row:auto;grid-template-rows:auto}
@@ -433,7 +440,6 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-plans{padding:2px 18px}
  .ct-page .ct-map{padding:16px 14px 6px}
  .ct-page .ct-mapfoot{padding:14px 16px 16px}
- .ct-page .ct-enq__panel{padding:30px 20px;border-radius:14px}
  .ct-page .ct-formcard{padding:22px 18px;border-radius:12px}
  .ct-page .ct-way__head{padding:18px 18px;grid-template-columns:46px minmax(0,1fr);gap:14px}
  .ct-page .ct-way__n{width:46px;height:46px;font-size:21px}
@@ -580,12 +586,14 @@ plans = [("pins", "c", f"Multi-site delivery across {COUNTRY}", "One program, de
          ("layers", "t2", "Multiple cohorts and phased rollouts", "Several groups across training dates, or a rollout in phases."),
          ("sprout", "g", "Pilot sessions", "Start with one session before committing to the full program."),
          ("blend", "n", "In-person, virtual or blended", "Choose the mix that suits each team and location.")]
-# Tweaks 2 (2026-11-27): no backdrop photo; heading on top, the map card (count + districts at its foot) beside the options card
+# Tweaks 2 (2026-11-27): no backdrop photo. Tweaks 4: the map card bigger (left); heading, intro and a compact options card right
 sec("locations", wrap(
-    head(f"Across {COUNTRY}", "Planning for several teams or sites?", f"We can design a multi-site rollout across {COUNTRY}. Whether your teams are in Belize City, San Pedro, Belmopan, Dangriga or Punta Gorda, we’ll tailor the program to your structure, schedule and goals.")
-    + f'''<div class="ct-loc"><div class="ct-mapcard"><div class="ct-map">{M.svg()}</div>
+    '<div class="ct-loc"><div class="ct-loc__text">'
+    + head(f"Across {COUNTRY}", "Planning for several teams or sites?", f"We can design a multi-site rollout across {COUNTRY}. Whether your teams are in Belize City, San Pedro, Belmopan, Dangriga or Punta Gorda, we’ll tailor the program to your structure, schedule and goals.")
+    + f'''<ul class="ct-plans">{"".join(f'<li class="ct-plan c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in plans)}</ul></div>
+<div class="ct-mapcard"><div class="ct-map">{M.svg()}</div>
 <div class="ct-mapfoot"><p class="ct-loc__count"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>districts</span></p><ul class="ct-loclist">{"".join(f'<li><b>{r}</b><span>{", ".join(c)}</span></li>' for r, c in M.regions)}</ul></div></div>
-<ul class="ct-plans">{"".join(f'<li class="ct-plan c-{c}">{tl(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, c, t, d in plans)}</ul></div>'''))
+</div>'''))
 
 # ---------------------------------------------------------------- 10 REVIEWS (word for word from this site's reviews page 72688; Tweaks 1, 2026-11-27: three of similar
 # length. Records: Customer Service Skills Course, February 11, 2021 · Resilience in Business Course, December 11, 2020 · Mentoring
