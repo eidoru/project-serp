@@ -112,8 +112,8 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 | Preview URL | https://belize.knowlesti.com/?page_id=84936&preview=true |
 | Live URL | https://belize.knowlesti.com/customized-corporate-training-in-belize/ (published 2026-11-27, user: "Publish it") |
 | Customized form ID | **84933** "Customized Training Enquiry (Belize)" (imported 2026-11-26 from Pakistan 84407, localised: `bz` "622 1234", subject *Customized Corporate Training Enquiry (Belize)*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#034D64`, heading "Customized Training Enquiry"; `check-form.py` OK; the re-export's sha `d2839498e7c22236` = the imported file) |
-| Final images | 2026-11-27: IMG-01 hero **84997** · BG-02 enquiry **84996** · IMG-02 fit **84995** · IMG-03 CTA **84994** (`customized-corporate-training-belize-*.webp`, alt text set) |
-| Featured image · Yoast | **84997** (the hero); og:image = the hero (Yoast re-read it after a second `kti.settings`, 2026-11-27) |
+| Final images | 2026-11-27: IMG-01 hero **85006** (v2) · BG-02 enquiry **84996** · IMG-02 fit **85005** (v2) · IMG-03 CTA **84994** (`customized-corporate-training-belize-*.webp`; hero and fit `-v2`, Tweaks 7; alt text set) |
+| Featured image · Yoast | **85006** (the v2 hero, Tweaks 7); og:image = the hero (Yoast re-read it after a second `kti.settings`, 2026-11-27) |
 
 Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` hold unless a job command says otherwise;
 note any other answer here with its date.

@@ -22,3 +22,4 @@
 | 18 | 2026-11-27 | 4 | Published on the user's word ("Publish it"): https://belize.knowlesti.com/customized-corporate-training-in-belize/, sha 2c4b87e890047f1c; `kti.report` logged out clean at 5 widths, 0 bad links, ogIsHero; Status → done (live) | live |
 | 19 | 2026-11-27 | 3 | Tweaks 7: hero photo fades into the cream (left mask; top on tablets) + outlined button border navy; first try (photo 6cqi wider) flagged H1 over photo at 1440/1920 → undone; sha f9b4eaae77130615; report clean | live |
 | 20 | 2026-11-27 | 3 | Tweaks 7: new prompts IMG-01 v2 (hero, people right, left half empty) and IMG-02 v2 (fit, two people); old local files removed; images pending | — |
+| 21 | 2026-11-27 | 4 | Tweaks 7 photos: v2 hero 85006 (featured, og:image re-read) + v2 fit 85005 in, alt text set; `check-photos.py` OK; sha f9a152960d375050 | live |
