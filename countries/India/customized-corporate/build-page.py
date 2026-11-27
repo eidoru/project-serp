@@ -111,15 +111,15 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .c-b{--c:var(--b)}
 .ct-page .ct-ic{color:var(--c)}
 .ct-page .ct-ic svg{width:100%;height:100%}
-/* backdrop images (BG-01…07): behind the content, faint, no height of their own (U24); .is-empty = a faint wash until the image arrives (U22) */
+/* backdrop images (BG-01…09): behind the content, no height of their own (U24); Tweaks 5 (user, 2026-11-27): less fade, the art shows clearly; .is-empty = a faint wash until the image arrives (U22) */
 .ct-page .ct-bd{position:absolute!important;margin:0!important;pointer-events:none;mix-blend-mode:multiply}
 .ct-page .ct-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
-.ct-page .ct-bd--hero{right:-70px;top:-110px;width:340px;height:340px;mix-blend-mode:screen;opacity:.12}
-.ct-page .ct-bd--mon{right:0;bottom:-34px;width:var(--mw);aspect-ratio:16/10;opacity:.36}
+.ct-page .ct-bd--hero{right:-70px;top:-110px;width:340px;height:340px;mix-blend-mode:screen;opacity:.18}
+.ct-page .ct-bd--mon{right:0;bottom:-34px;width:var(--mw);aspect-ratio:16/10;opacity:.52}
 .ct-page #ct-journey .ct-bd--mon{bottom:-14px}
-.ct-page .ct-bd--enq{left:0;right:0;bottom:0;width:min(100%,480px);margin:0 auto!important;aspect-ratio:2/1;mix-blend-mode:screen;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-/* skyline strip: anchored at the section's foot behind the content; fades out upwards, so no dome shows between cards */
-.ct-page .ct-bd--strip{left:0;right:0;bottom:0;aspect-ratio:3/1;opacity:.28;-webkit-mask-image:linear-gradient(0deg,#000 40px,transparent 118px);mask-image:linear-gradient(0deg,#000 40px,transparent 118px)}
+.ct-page .ct-bd--enq{left:0;right:0;bottom:0;width:min(100%,480px);margin:0 auto!important;aspect-ratio:2/1;mix-blend-mode:screen;opacity:.32;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* skyline strip: anchored at the section's foot behind the content; full strength for its bottom 120px, then fades out upwards by 250px */
+.ct-page .ct-bd--strip{left:0;right:0;bottom:0;aspect-ratio:3/1;opacity:.46;-webkit-mask-image:linear-gradient(0deg,#000 120px,transparent 250px);mask-image:linear-gradient(0deg,#000 120px,transparent 250px)}
 .ct-page .ct-bd.is-empty{mix-blend-mode:normal;opacity:1;-webkit-mask-image:none;mask-image:none}
 .ct-page .ct-bd--hero.is-empty{background:radial-gradient(closest-side,rgba(143,176,207,.16),transparent)}
 .ct-page .ct-bd--mon.is-empty{background:radial-gradient(closest-side,rgba(8,150,152,.1),transparent)}
@@ -132,9 +132,9 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-bd--corner,.ct-page .ct-bd--ring{isolation:isolate}
 .ct-page .ct-bd--corner::after,.ct-page .ct-bd--ring::after{content:"";position:absolute;inset:0;background:#2F5675;mix-blend-mode:screen}
 .ct-page .ct-bd--corner img,.ct-page .ct-bd--ring img{filter:invert(1)}
-.ct-page .ct-bd--corner{right:0;top:0;width:clamp(280px,36cqi,440px);aspect-ratio:16/10;opacity:.55;-webkit-mask-image:linear-gradient(200deg,#000 35%,transparent 78%);mask-image:linear-gradient(200deg,#000 35%,transparent 78%)}
+.ct-page .ct-bd--corner{right:0;top:0;width:clamp(280px,36cqi,440px);aspect-ratio:16/10;opacity:.72;-webkit-mask-image:linear-gradient(200deg,#000 50%,transparent 92%);mask-image:linear-gradient(200deg,#000 50%,transparent 92%)}
 .ct-page .ct-bd--corner img{transform:rotate(180deg);object-position:0 100%}
-.ct-page .ct-bd--ring{right:-150px;top:14px;width:clamp(300px,34cqi,420px);aspect-ratio:1;opacity:.3;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.ct-page .ct-bd--ring{right:-150px;top:14px;width:clamp(300px,34cqi,420px);aspect-ratio:1;opacity:.42;-webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent);mask-image:radial-gradient(closest-side,#000 84%,transparent)}
 .ct-page .ct-headrow{position:relative;margin-bottom:30px}
 .ct-page .ct-headrow .ct-head{position:relative;z-index:1;margin-bottom:0;padding-bottom:4px}
 /* buttons */
@@ -285,29 +285,39 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-step h3{font-size:21.5px;margin-bottom:6px}
 .ct-page .ct-step p{font-size:16.5px;max-width:250px;margin:0 auto}
 
-/* 8 TOPICS (Tweaks 4, user: "too bland … soulless"): a colour band with a big serif number, the icon on a white badge over its edge,
-   then the name, one line and "Explore courses"; See all is the navy card */
+/* 8 TOPICS (Tweaks 5, user 2026-11-27: redesign, an arrow instead of "Explore courses"): white card, a top rule in the topic's colour,
+   a soft circle top right, the icon on a colour tile, name and one line, then the number, a hairline and a round arrow button that fills
+   on hover / focus. The whole card is the link (aria-label names it); See all is the navy card with gold */
 .ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.ct-page .ct-topic{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-color:color-mix(in srgb,var(--c) 22%,var(--line));color:var(--n)!important}
-.ct-page .ct-topic:hover{transform:translateY(-5px);box-shadow:0 20px 38px -20px color-mix(in srgb,var(--c) 70%,transparent)}
-.ct-page .ct-topic__art{position:relative;display:block;height:92px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 84%,#000))}
-.ct-page .ct-topic__art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% -10%,rgba(255,255,255,.3),transparent 60%)}
-.ct-page .ct-topic__no{position:absolute;right:16px;top:10px;z-index:1;font-family:var(--hf);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.34)}
-.ct-page .ct-topic__ic{position:absolute;left:18px;bottom:-30px;z-index:2;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;--hole:#fff;box-shadow:0 0 0 4px #fff,0 10px 20px -10px rgba(0,38,65,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.ct-page .ct-topic__ic svg{width:34px;height:34px}
-.ct-page .ct-topic:hover .ct-topic__ic{transform:scale(1.08) rotate(-4deg)}
-.ct-page .ct-topic__body{display:flex;flex-direction:column;gap:6px;flex:1;padding:42px 18px 16px}
-.ct-page .ct-topic h3{font-family:var(--hf)!important;font-size:20.5px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;color:var(--n)}
+.ct-page .ct-topic{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-color:color-mix(in srgb,var(--c) 22%,var(--line));border-radius:14px;padding:24px 22px 18px;color:var(--n)!important;box-shadow:0 14px 30px -26px rgba(0,38,65,.5)}
+.ct-page .ct-topic::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.ct-page .ct-topic::after{content:"";position:absolute;right:-56px;top:-56px;width:160px;height:160px;border-radius:50%;background:color-mix(in srgb,var(--c) 8%,transparent);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ct-page .ct-topic>*{position:relative;z-index:1}
+.ct-page .ct-topic:hover{transform:translateY(-5px);box-shadow:0 22px 40px -22px color-mix(in srgb,var(--c) 65%,transparent)}
+.ct-page .ct-topic:hover::after{transform:scale(1.3)}
+.ct-page .ct-topic:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.ct-page .ct-topic__ic{width:56px;height:56px;border-radius:14px;background:var(--c);color:#fff;--hole:var(--c);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 12px 22px -14px var(--c);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ct-page .ct-topic__ic svg{width:30px;height:30px}
+.ct-page .ct-topic:hover .ct-topic__ic{transform:rotate(-5deg) scale(1.05)}
+.ct-page .ct-topic h3{font-family:var(--hf)!important;font-size:20.5px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0 0 6px;color:var(--n)}
 .ct-page .ct-topic__txt{font-size:15.2px;line-height:1.45;color:var(--mut)}
-.ct-page .ct-topic__go{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;font-size:14.5px;font-weight:600;color:var(--c)}
-.ct-page .ct-topic__go svg{width:16px;height:16px;transition:transform .25s}
-.ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(4px)}
-.ct-page .ct-topic--all{background:var(--n);border-color:var(--n)}
-.ct-page .ct-topic--all .ct-topic__art{background:linear-gradient(135deg,#0E4A70,#0A3352 60%,#062238);box-shadow:inset 0 -1px rgba(255,255,255,.12)}
-.ct-page .ct-topic--all .ct-topic__ic{background:#F2A72B;color:var(--n);--hole:#F2A72B;box-shadow:0 0 0 4px var(--n)}
+.ct-page .ct-topic__foot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px}
+.ct-page .ct-topic__foot::before{content:"";order:1;flex:1;height:1px;background:color-mix(in srgb,var(--c) 25%,var(--line))}
+.ct-page .ct-topic__no{font-family:var(--hf);font-weight:700;font-size:17px;line-height:1;letter-spacing:.02em;color:var(--c)}
+.ct-page .ct-topic__go{order:2;flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 50%,#fff);color:var(--c);display:flex;align-items:center;justify-content:center;transition:background .25s,border-color .25s,color .25s}
+.ct-page .ct-topic__go svg{width:19px;height:19px;transition:transform .25s}
+.ct-page .ct-topic:hover .ct-topic__go,.ct-page .ct-topic:focus-visible .ct-topic__go{background:var(--c);border-color:var(--c);color:#fff}
+.ct-page .ct-topic:hover .ct-topic__go svg{transform:translateX(3px)}
+.ct-page .ct-topic--all{background:linear-gradient(160deg,#0A3352,#002641);border-color:var(--n)}
+.ct-page .ct-topic--all::before{background:#F2A72B}
+.ct-page .ct-topic--all::after{background:rgba(255,255,255,.06)}
+.ct-page .ct-topic--all .ct-topic__ic{background:#F2A72B;color:var(--n);--hole:#F2A72B;box-shadow:none}
 .ct-page .ct-topic--all h3{color:#fff}
 .ct-page .ct-topic--all .ct-topic__txt{color:rgba(255,255,255,.78)}
-.ct-page .ct-topic--all .ct-topic__go{color:#F2A72B}
+.ct-page .ct-topic--all .ct-topic__no{font-family:inherit;font-size:14.5px;font-weight:600;letter-spacing:0;color:#F2A72B}
+.ct-page .ct-topic--all .ct-topic__foot::before{background:rgba(255,255,255,.2)}
+.ct-page .ct-topic--all .ct-topic__go{border-color:#F2A72B;color:#F2A72B}
+.ct-page .ct-topic--all:hover .ct-topic__go,.ct-page .ct-topic--all:focus-visible .ct-topic__go{background:#F2A72B;color:var(--n)}
 
 /* 9 LOCATIONS */
 .ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr);gap:26px;align-items:center}
@@ -322,15 +332,19 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-plan h3{font-size:19px;margin:0 0 3px}
 .ct-page .ct-plan p{font-size:15.8px;line-height:1.5}
 
-/* 10 REVIEWS: quote / logo rows are shared by the three cards (subgrid) */
-.ct-page .ct-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ct-page .ct-test{padding:26px 26px 22px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;--c:#00264199}
-@supports (grid-template-rows:subgrid){.ct-page .ct-test{grid-row:span 2;grid-template-rows:subgrid}}
-.ct-page .ct-test__q{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
-.ct-page .ct-test__q>svg{width:40px;height:40px;color:#CBD9E2}
-.ct-page .ct-test blockquote{font-size:16.8px;line-height:1.55;color:var(--n)}
-.ct-page .ct-test cite{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding-top:16px;border-top:1px solid #D7DEE3;font-size:15px;line-height:1.35;color:var(--n)}
-.ct-page .ct-test cite img{max-width:104px;max-height:58px;width:auto;height:auto;object-fit:contain;justify-self:start}
+/* 10 REVIEWS (Tweaks 5, user 2026-11-27: "more polished and cohesive"): white cards with a top rule in the rotation colour; logo with a
+   round quote mark, the quote, then the name under a hairline with a short colour dash. Logo / quote / name rows shared by the three (subgrid) */
+.ct-page .ct-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ct-page .ct-test{position:relative;overflow:hidden;background:#fff;border:1px solid #D6E1E9;border-radius:16px;padding:28px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:20px;align-content:start;box-shadow:0 22px 44px -34px rgba(0,38,65,.55)}
+@supports (grid-template-rows:subgrid){.ct-page .ct-test{grid-row:span 3;grid-template-rows:subgrid}}
+.ct-page .ct-test::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.ct-page .ct-test:hover{transform:translateY(-4px);box-shadow:0 26px 46px -30px rgba(0,38,65,.6)}
+.ct-page .ct-test__top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.ct-page .ct-test__top img{max-width:128px;max-height:56px;width:auto;height:auto;object-fit:contain}
+.ct-page .ct-test__top svg{flex:none;width:46px;height:46px;padding:12px;border-radius:50%;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--c)}
+.ct-page .ct-test blockquote{font-size:17.2px;line-height:1.6;color:var(--ink);margin:0}
+.ct-page .ct-test cite{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #E3E9EE;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--n)}
+.ct-page .ct-test cite::before{content:"";flex:none;width:22px;height:3px;border-radius:2px;background:var(--c)}
 .ct-page .ct-srcnote{font-size:15px;color:var(--ink);margin:18px 0 0}
 .ct-page .ct-srcnote a{color:var(--m)!important;border-bottom:1px solid currentColor}
 
@@ -398,9 +412,9 @@ body:has(.ct-page) #main{padding:0!important}
 }
 @container ct (max-width:960px){
  .ct-page .ct-hero{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-bd--mon{opacity:.22}
- .ct-page .ct-bd--corner{opacity:.4}
- .ct-page .ct-bd--ring{opacity:.22}
+ .ct-page .ct-bd--mon{opacity:.34}
+ .ct-page .ct-bd--corner{opacity:.55}
+ .ct-page .ct-bd--ring{opacity:.32}
  .ct-page .ct-faq summary{min-height:74px}
  .ct-page .ct-hero__panel{padding:48px 32px 44px}
  .ct-page .ct-hero__photo{min-height:0;aspect-ratio:16/9}
@@ -447,16 +461,14 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-quotes{margin-bottom:38px;gap:32px}
  .ct-page .ct-step::after,.ct-page .ct-step::before{display:none!important}
  .ct-page .ct-topicgrid{gap:12px}
- .ct-page .ct-topic{flex-direction:row}
- .ct-page .ct-topic__art{flex:0 0 84px;height:auto;min-height:92px;display:flex;align-items:center;justify-content:center}
- .ct-page .ct-topic__no{display:none}
- .ct-page .ct-topic__ic{position:relative;left:auto;bottom:auto;width:52px;height:52px;box-shadow:none}
- .ct-page .ct-topic--all .ct-topic__ic{box-shadow:none}
- .ct-page .ct-topic__ic svg{width:28px;height:28px}
- .ct-page .ct-topic__body{padding:12px 16px;gap:2px}
- .ct-page .ct-topic h3{font-size:18.5px}
- .ct-page .ct-topic__txt{font-size:14.5px}
- .ct-page .ct-topic__go{padding-top:4px;font-size:13.5px}
+ .ct-page .ct-topic{display:grid;grid-template-columns:48px minmax(0,1fr) 40px;column-gap:14px;align-items:center;padding:18px 16px 16px}
+ .ct-page .ct-topic__ic{grid-column:1;grid-row:1/3;width:48px;height:48px;border-radius:12px;margin:0}
+ .ct-page .ct-topic__ic svg{width:26px;height:26px}
+ .ct-page .ct-topic h3{grid-column:2;font-size:18.5px;margin:0 0 2px;align-self:end}
+ .ct-page .ct-topic__txt{grid-column:2;font-size:14.5px;align-self:start}
+ .ct-page .ct-topic__foot{grid-column:3;grid-row:1/3;padding:0;margin:0}
+ .ct-page .ct-topic__foot::before,.ct-page .ct-topic__no{display:none}
+ .ct-page .ct-topic__go{width:40px;height:40px}
  .ct-page .ct-enq__panel{padding:36px 22px;border-radius:12px}
  .ct-page .ct-formcard{padding:22px 18px;border-radius:12px}
  .ct-page .ct-head--mid .ct-eyebrow{gap:12px}
@@ -464,9 +476,8 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-way{padding:22px 20px 20px}
  .ct-page .ct-way__n{font-size:52px}
  .ct-page .ct-band .ct-btn{flex:1 1 100%}
- .ct-page .ct-test{padding:22px 20px 20px}
- .ct-page .ct-test__q{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-test__q>svg{width:32px;height:32px}
+ .ct-page .ct-test{padding:24px 20px 20px;row-gap:16px}
+ .ct-page .ct-test__top svg{width:40px;height:40px;padding:10px}
  .ct-page .ct-faq summary{min-height:76px;padding:12px 16px 10px;font-size:17px}
  .ct-page .ct-faq__a{padding:0 16px 16px}
  .ct-page .ct-cta{padding:48px 18px}
@@ -475,7 +486,6 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-fbar{padding:16px 18px 18px}
 }
 @container ct (max-width:400px){
- .ct-page .ct-test cite{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-hero h1{font-size:35px!important}
 }
 /* photos: hidden on phones (viewport ≤767px) only; the starter's container rule must not hide them on narrow desktops */
@@ -523,7 +533,7 @@ quotes = [("m", "#FCE0E7", "Our new supervisors need more confidence to lead the
           ("n", "#DFF1E3", "We’re looking for training that fits our industry and real work situations.")]
 promises = [("doc", "m", "No training brief needed", "Just tell us what you’re looking for in a few lines. We’ll take it from there."),
             ("bolt", "t", "Reply within one working day", "Get a tailored proposal with relevant program options."),
-            ("chat", "g", "Ask before you commit", "Discuss with our team, get your questions answered, and explore options. No obligation.")]
+            ("chat", "g", "Ask before you commit", "Talk it through with our team first. No obligation.")]
 sec("why", wrap(
     '<div class="ct-headrow">' + head("Why customized training", "Start with what you see at work",
          "You don’t need to diagnose the training need yourself. From day-to-day challenges to bigger goals, we design training that fits your team’s reality.")
@@ -579,7 +589,8 @@ sec("journey", wrap(
 # ---------------------------------------------------------------- 8 TOPICS (pages and hub tabs with content, section-map.md §8)
 HUB = lambda tab: COURSES + S.tab(tab)
 LEAD = SITE + "/leadership-training-courses-in-india/"
-# Tweaks 4 (2026-11-26): a number, one line on what the area covers, "Explore courses"; Sales blue (was navy, next to the navy See all)
+# Tweaks 4 (2026-11-26): a number, one line on what the area covers; Sales blue (was navy, next to the navy See all).
+# Tweaks 5 (2026-11-27): a round arrow button instead of "Explore courses"; the link's aria-label says where it goes
 topics = [("team", "m", "Leadership", LEAD, "Lead, coach and make decisions with confidence."),
           ("talk", "t", "Corporate Communication", HUB("Communication"), "Clear messages, meetings and presentations."),
           ("meet", "g", "Interpersonal Communication", SITE + "/interpersonal-communication-skills-training-courses-workshops-in-india/", "Listening, feedback and stronger working relationships."),
@@ -589,10 +600,11 @@ topics = [("team", "m", "Leadership", LEAD, "Lead, coach and make decisions with
           ("rise", "m", "Personal Development", HUB("Personal Development"), "Confidence, resilience and personal growth.")]
 def tile(i, c, t, u, txt, n=None, cls=""):
     st = ' style="--c:var(--g2)"' if c == "g" else ""
-    no = f'<span class="ct-topic__no">{n:02d}</span>' if n else ""
-    go = "See all courses" if cls else "Explore courses"
-    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}"{st} href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art">{no}<span class="ct-topic__ic">{I(i)}</span></span>'
-            f'<span class="ct-topic__body"><h3>{t}</h3><span class="ct-topic__txt">{txt}</span><span class="ct-topic__go">{go} {I("arrow")}</span></span></a>')
+    no = f"{n:02d}" if n else "All courses"
+    lab = "See all courses" if cls else f"Explore {t} courses"
+    return (f'<a class="ct-topic ct-card ct-hover c-{c}{cls}"{st} href="{u}" target="_blank" rel="noopener" aria-label="{lab} (opens in a new tab)">'
+            f'<span class="ct-topic__ic">{I(i)}</span><h3>{t}</h3><span class="ct-topic__txt">{txt}</span>'
+            f'<span class="ct-topic__foot"><span class="ct-topic__no">{no}</span><span class="ct-topic__go" aria-hidden="true">{I("arrow")}</span></span></a>')
 sec("topics", bd("BG-08", "corner") + wrap(
     head("Training topics", "What does your team need to strengthen?", "Any of these areas can be customized for your organization, or combined into a longer pathway.")
     + '<div class="ct-topicgrid">' + "".join(tile(*t, n=k + 1) for k, t in enumerate(topics))
@@ -625,9 +637,9 @@ tests = [("The trainer is open to engaging participants on a work level to discu
 sec("testimonials", bd("BG-09", "ring") + wrap(
     head("Client reviews", "What clients say", "Post-course feedback from organizations we have trained, published word for word on our reviews page.")
     + '<div class="ct-tests">' + "".join(
-        f'<figure class="ct-test ct-card ct-hover"><div class="ct-test__q">{I("quote")}<blockquote>{q}</blockquote></div>'
-        f'<cite><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{org}</span></cite></figure>'
-        for q, course, org, logo, w, h in tests) + "</div>"
+        f'<figure class="ct-test ct-card ct-hover" style="--c:{c}"><div class="ct-test__top"><img src="{UP}{logo}" alt="{org} logo" width="{w}" height="{h}" loading="lazy" decoding="async">{I("quote")}</div>'
+        f'<blockquote>{q}</blockquote><cite>{org}</cite></figure>'
+        for (q, course, org, logo, w, h), c in zip(tests, ("var(--m)", "var(--t2)", "var(--g2)"))) + "</div>"
     + f'<p class="ct-srcnote">Read more on our {ext(REVIEWS, "client reviews page")}.</p>'), "ct-blue")
 
 # ---------------------------------------------------------------- 11 FAQ (answers from KTI's published information)

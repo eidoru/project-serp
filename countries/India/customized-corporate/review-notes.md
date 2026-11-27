@@ -174,3 +174,21 @@ User list: **What does your team need to strengthen?:** "Redo the course cards. 
 Builder updated first; the old → new builder diff became 20 exact `kti.edit` pairs (each found once), and the saved sha matched the expected
 page. The builder's full output differs from the page only in the shared starter CSS changed since (not pasted, on purpose).
 
+## Tweaks 5 (2026-11-27; live sha 7b6269bcdd874102 → 8e1a356942192f56)
+User list: **Backdrops:** "reduce the white gradient overlay … so more of the illustration shows through clearly, especially along the bottom" ·
+**Start with what you see at work:** shorten "Ask before you commit" to two lines · **What does your team need to strengthen:** redesign the
+cards, an arrow or other cue instead of "Explore courses", obvious and accessible · **Testimonials:** "not happy with the current look" → more
+polished and cohesive, same text, logos, attributions.
+1. **Backdrops:** every one stronger with shorter fades: skylines 28% → 46%, full for the bottom 120px (was 40px), gone by 250px (was 118px);
+   India Gate / Charminar 36 → 52%; Taj 22 → 32%; hero mandala 12 → 18%; topics floral 55 → 72% (fade 50 → 92%); reviews mandala 30 → 42%
+   (round fade from 84%); the ≤960px values up in step.
+2. **Ask before you commit:** "Talk it through with our team first. No obligation." (2 lines at 1440 and 1920). Note: "No training brief
+   needed" still takes 3 lines at 1440 (2 at 1920); not on the list, left as is.
+3. **Topic cards:** white card, top rule + soft circle in the topic's colour, icon on a colour tile, name, line, then number · hairline · round
+   arrow button (fills on hover and on keyboard focus; focus ring on the card). Each link has `aria-label` "Explore <topic> courses (opens in a
+   new tab)". Phones: icon, text and arrow in one row. Cards 297 / 275px at 1440 (were 286 / 262).
+4. **Reviews:** logo with a round quote mark on top, the quote, then the company under a hairline with a colour dash; top rule m · t · g;
+   rows shared (subgrid). Text, logos and names unchanged.
+Tried first in the page tab (DOM only). Builder updated; old → new builder output gave 33 exact pairs, all found once on the live page; one
+`kti.edit`. `kti.report` at 320 / 375 / 768 / 1440 / 1920 clean; 375 topics and reviews, 1440 topics / reviews / backdrops looked at.
+

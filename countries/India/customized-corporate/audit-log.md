@@ -30,3 +30,4 @@
 | 26 | 2026-11-25 | 7 | User: "Map borders are OK and I'll test the forms later." Map signed off; form test still open | none |
 | 27 | 2026-11-26 | 3 | Tweaks 3: map = the country's one map (Lunch Talk's 16 cities, `map-config.json` → page) + region list + FAQ cities; reviews without course. 3 `kti.edit` saves cee477bcb745bc4c → **a005aab89394b8ba**, report clean at 5 widths | live |
 | 28 | 2026-11-26 | 3 | Tweaks 4: topic cards redone (colour band, number, badge, one line, Explore courses; Sales blue) + 2 backdrops from the library (BG-08 topics, BG-09 reviews). 1 `kti.edit` (20 pairs from the builder diff) a005aab89394b8ba → **7b6269bcdd874102**, report clean at 5 widths | live |
+| 29 | 2026-11-27 | 3 | Tweaks 5: backdrops stronger (less fade), "Ask before you commit" 2 lines, topic cards redone with round arrow + aria-label, review cards redone. 1 `kti.edit` (33 pairs) 7b6269bcdd874102 → **8e1a356942192f56**, report clean at 5 widths | live |
