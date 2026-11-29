@@ -25,3 +25,10 @@ shared/tools/.bridge/
 
 # Image tools' own output folders: final images go only to countries/<Country>/<product>/images/ (user, 2026-11-26)
 generated_images/
+
+# Country images (photos, mock-ups, renders): kept on disk and on the live sites, not on GitHub (user, 2026-11-29)
+countries/**/*.png
+countries/**/*.webp
+countries/**/*.jpg
+countries/**/*.jpeg
+countries/**/*.gif
