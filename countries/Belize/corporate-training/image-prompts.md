@@ -1,9 +1,10 @@
-# Image Prompts: Corporate Training Courses in Belize (course image library)
+# Image Prompts: 21st Century Skills in the Workplace Training Course in Belize
 
 **Where to run:** ChatGPT → Codex · project **"KTI - Belize"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. **Tweaks 6 (2026-11-30): generate only the two blocks marked v3 (IMG-05
-Audience v3, IMG-06 Assessment v3)**; every other image is final (IMG-07 v2 is the new local photo). Each as a **.webp**
-file with the exact file name and pixel size given.
+Paste this whole file in one message. It has 11 photos (IMG-01 to IMG-11): the Belize course image library, used by
+every course page on belize.knowlesti.com.
+Generate them in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
+Percentages run from the left edge (across) and from the top edge (down).
 
 ## Saving (read this before generating)
 - Save each finished image **only** as a `.webp` file, with the exact file name and pixel size in its block, in
@@ -17,245 +18,240 @@ file with the exact file name and pixel size given.
 
 ---
 
-This is the **one image library for every course page on belize.knowlesti.com**, so the photos show training and work
-in general, never one course's topic. Slots measured on page 84390 on 2026-11-27 at 820 / 880 / 920 / 1024 / 1280 /
-1440 / 1920 / 2560 px. Most slots change shape with the screen width, so each ratio is the one that crops well across the
-whole range, and each **safe area** is the part that stays visible at every width. Percentages run from the left edge
-(across) and the top edge (down) of the whole image.
-
-## Style (applies to every image)
-- Photorealistic, candid corporate photography, **set in Belize**. Shot with an 85mm lens at f/2.2: the main people
-  sharp, the people nearest the camera large, cropped by the frame and softly blurred.
-- People photos: bright, airy modern offices and training rooms in Belize City and Belmopan: white walls, big windows
-  with soft daylight, white tables, black mesh chairs, potted tropical plants (monstera, areca palms) and, where a window
-  shows, palms and a glimpse of turquoise sea. Blank pale-grey wall panels: no posters or words on them.
-- Bright tropical daylight, gentle shadows, a fresh and warm grade: sea teal, palm green, cream, navy and warm skin
-  tones (page palette deep teal `#0C4154`, teal `#017D8F`, green `#326D5A`, coral `#DC694B`, amber `#E0AA36`). Never
-  orange or oversaturated. One consistent look across the library.
-- Belizean professionals of mixed backgrounds (Creole, Mestizo, Garifuna, Maya) in light smart-business clothes:
-  short-sleeved shirts, pale-blue shirts with rolled sleeves, plain blouses in deep green, white or coral, a white
-  guayabera. Real skin texture, natural hair, genuine warm expressions. Nobody looks at the camera.
+## Style for every photo (IMG-01 to IMG-11)
+- Photorealistic editorial corporate photography, as if shot on a full-frame camera with a 35–50mm lens, natural depth
+  of field. One consistent look across all 11 photos.
+- **Set in Belize.** Bright tropical daylight in open shade. Bright training rooms and offices with white tables, black
+  mesh chairs, pale walls, light wood, large windows; outside the glass, palm leaves, green trees and a pale blue sky,
+  softly out of focus. Seaside places: palm-shaded wooden verandas and turquoise Caribbean water.
+- **People:** Belizeans of mixed backgrounds (Creole, Mestizo, Garifuna, Maya, East Indian), men and women from their
+  early 20s to their 60s, natural hair and real skin texture, warm and genuine expressions. Light smart-business
+  clothes: blazers over open collars, plain shirts and blouses, a linen jacket, a guayabera. They look at each other or
+  at their work, never at the camera.
+- **Nobody appears in more than one photo.** Each block describes its own people (age, face, hair, clothes); never
+  reuse a face, hairstyle or outfit from another block.
 - **Frame people close:** medium shots (waist or chest up), the group fills about 70% of the frame width, faces large
-  and clearly visible, the people filling the full height of the frame; little empty floor or ceiling.
-- **Nobody in the v3 photos appears in any other photo** (`shared/rules/image-prompt-rules.md`, 2026-11-30): each v3
-  block describes its own people. People who recur in the final photos already on the site (from the mock-ups):
-  - **Woman A** (IMG-01 only): mid-thirties, Belizean of mixed Creole and Mestizo background, warm light-brown skin,
-    dark hair pulled back into a low bun, a few loose strands, small gold hoop earrings, a deep bottle-green short-sleeved
-    blouse.
-  - **Woman B** (IMG-01, IMG-03): early thirties, Creole Belizean, dark-brown skin, long black box braids, black
-    rectangular glasses, small gold hoops and a thin gold necklace.
-  - **Man D** (IMG-01, IMG-03): mid-thirties, Mestizo Belizean, light-brown skin, short dark hair, trimmed beard,
-    black-rimmed glasses, a pale-blue shirt.
-- Laptops show only their plain silver lid to the camera (no logo); cups and tumblers are plain, with no words.
-- The full rectangle is photo: no curves, frames or borders. **No text, letters, numbers, handwriting, logos,
-  watermarks, signs, boat names or brand names anywhere, and no whiteboards, flipcharts or posters in the frame.** Papers
-  and books show no readable words.
-- Avoid everywhere: distorted hands, extra fingers, warped faces, duplicated people, plastic skin, oversaturation.
+  and clear, little empty floor or ceiling. The landmark photos (IMG-04, IMG-10, IMG-11) have no people.
+- **Light and colour:** clean, bright, slightly warm; a sea-teal, palm-green and cream grade, with small accents of
+  coral and amber.
+- The full rectangle is photo: no frames, borders, fades, coloured shapes or overlays.
+- **No text, handwriting, letters, numbers, logos, watermarks, signs, flags, lanyards, badges or printed mugs or
+  tumblers, and no whiteboards or flipcharts.** Laptop and tablet screens face away from the camera; papers are blank.
+- The training is general: nothing shows one subject.
+- Avoid: distorted hands, extra fingers, warped or repeated faces, plastic skin, over-saturated colours.
 - **Output: .webp**, at the exact pixel size of each block, under about 400 KB.
 
 ---
 
-### IMG-01: Hero
+### IMG-01 — Hero
 - **File name:** course-belize-img-01-hero.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
-- **Replaces:** stand-in Media ID 84401
-- **Alt text:** A facilitator and three colleagues in a bright Belize City office smiling and talking around a laptop
-- **Placement:** Hero, right half of the first screen, beside the headline. The page fades the left side of what it
-  shows into white, so the person on the left is faint, as in the mock-up. A 1440 px screen shows about 19–87% across
-  and the full height; 1920 px shows 4–97% across; 2560 px shows the full width and 5–81% down; small laptops show only
-  33–78% across. **Safe area for the three main faces: 40–85% across, 10–55% down.**
-- **Prompt:** Photorealistic waist-up photo in a bright, modern Belize City office, the four people filling the full
-  height of the frame. Seated at a white table, **Woman A** turns to her left, smiling broadly and explaining something,
-  her right hand open mid-gesture over the table; her face sits 50% across and 38% down. Standing just behind her and
-  leaning in with a big warm smile, a Creole Belizean facilitator in his early forties, dark-brown skin, short black hair,
-  trimmed beard, broad build, in a plain navy short-sleeved shirt (no writing on it); his face sits 61% across and 16% down,
-  the top of his head about 6% below the top edge. On the right, **Woman B** in a plain white blouse, seated, laughing
-  as she listens, face 81% across and 37% down, her right shoulder cut by the right edge. In the left foreground, **Man D**
-  seen from behind in three-quarter view, the back of his head and his glasses' arm at 28% across and 40% down, large and
-  softly blurred, his shoulder and arm running out of the bottom-left of the frame. A laptop stands open on the table
-  with its plain silver lid towards the camera (about 55–75% across, the bottom quarter), an open notebook with blank
-  pages and a plain matte-black tumbler at the bottom right. Behind them: a big window with soft daylight on the far
-  left, potted monstera and areca palms, a blank pale-grey wall panel on the right. The 0–19% and 87–100% strips hold
-  only office background.
-- **Avoid:** text on shirts, tumblers or walls, logos, a wide or full-length view, small figures, empty floor or
-  ceiling, faces in the left 35%, whiteboards, posters.
+- **Replaces:** the empty hero slot
+- **Alt text:** Four colleagues around a laptop in a bright training room in Belize City, laughing as they work through an exercise
+- **Placement:** Hero, right column, full-bleed to the top, right and bottom edges, beside the white panel with the
+  heading. From 920 px screens the photo's left part fades in from transparent (solid from 56% of the shown width), and
+  the slot changes shape: 0.7:1 at 920 px, about 1:1 at 1440 px, 1.4:1 at 1920 px, 2:1 at 2560 px. What shows: **1440
+  px 19–87% across**, 1280 px 31–80%, 920 px 33–78% (full height each); 2560 px the full width, 5–81% down. On tablets
+  (820–880 px) the whole photo shows, without the fade. Hidden on phones. **Every person inside 22–84% across; heads
+  below 8% down, faces above 75% down. 0–19% and 87–100% across: background only.**
+- **Prompt:** Medium close shot of four colleagues around a white table in a bright training room in Belize City, seen
+  from seated eye level, waist-up, the group filling the full height of the frame, as close and large as an editorial
+  photo. **Left foreground**, seen from behind his left shoulder in three-quarter profile and turned towards the woman in
+  the middle: an East Indian Belizean man in his late thirties, short black hair, black rectangular glasses, a short
+  trimmed beard, a pale-grey checked shirt; his head at about 31% across and 40% down, his shoulder running from about
+  22% to 42% across and off the bottom edge. **Centre**, seated: a Creole woman in her early thirties, hair pulled back in
+  a low bun, small gold hoop earrings, a dark green blouse; she laughs warmly while explaining, her right hand open in
+  front of her at about 55% across and 62% down; her face at about 49% across and 44% down. **Behind her**, standing and
+  leaning in with one hand on the back of her chair: a Black Belizean man in his mid-forties, shaved head, a short greying
+  beard, a plain navy short-sleeved shirt, smiling broadly down at the laptop; his face at about 60% across and 20% down,
+  the top of his head no higher than 9% down. **Right**, seated: a Garifuna woman in her late twenties, long box braids
+  over one shoulder, round tortoiseshell glasses, a white blouse, smiling at the woman in the centre; her face at about
+  76% across and 40% down, her hair and shoulder ending by 84% across. On the table: an open laptop with its back to
+  the camera at about 58–74% across and 72–100% down, a plain notebook and a pen. Background, softly out of focus: on the
+  left (0–25% across) a large window with palm leaves and bright sky; on the right (84–100% across) a plain white wall
+  and a potted monstera, no person.
+- **Avoid:** a wide or full-length view, small figures, empty floor, a fifth person, anyone in the right 16% or the left
+  20% except the foreground man's shoulder, words on walls, cups or shirts, lanyards, the laptop screen.
 
-### IMG-02: Where the skills show up at work
+### IMG-02 — Where these skills show up at work
 - **File name:** course-belize-img-02-apply.webp
-- **Dimensions:** 1920×1080 px · **Ratio:** 16:9 · **Format:** .webp
-- **Replaces:** stand-in Media ID 83583
-- **Alt text:** A team leader in Belize explaining an idea to two colleagues at a meeting table
-- **Placement:** "Where Skills Show Up" section, right of the heading, above eight small cards. Always 16:9 (459×258 at
-  1440 px, a full-width band on tablets). Nothing overlaps it. **Safe area: 20–85% across, 8–80% down.** Hidden on phones.
-- **Prompt:** Photorealistic photo in a bright Belize office with white walls, a window and potted palms. A Creole
-  Belizean team leader in his early thirties stands at the head of a white table, seen from the waist up to mid-thigh:
-  short black hair, trimmed beard, rectangular glasses, a light-blue long-sleeved shirt tucked into dark trousers with a
-  black belt, a wristwatch. He smiles and explains, both hands open in front of his chest; his face sits 55% across and
-  22% down. Seated on the left in three-quarter back view, a woman with dark hair in a low bun and thin glasses, in a
-  deep-green top, looking up at him, her face in profile at 32% across and 48% down, an open laptop (plain lid) in front
-  of her. In the right foreground, a man seen from behind, the back of his head and his pale-blue shirt at 80% across and
-  45% down, large and softly blurred; a palm leaf softly blurred across the bottom-right corner. The extra width on the
-  far left and right is only the office: window light, plants, a blank pale wall panel.
-- **Avoid:** text, logos, screens facing the camera, whiteboards, small figures, a wide view of the room.
-
-### IMG-03: Workplace scenarios
-- **File name:** course-belize-img-03-scenarios.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** stand-in Media ID 82458
-- **Alt text:** Colleagues in Belize working through a business problem together at a table
-- **Placement:** "Workplace scenarios" section, left of four city cards. Tall on small laptops (0.54:1 at 920 px),
-  0.75–0.92:1 on desktops, a 16:9 band on tablets. **Safe area: 25–75% across, 15–65% down.** Hidden on phones.
-- **Prompt:** Photorealistic photo across a white meeting table in a bright Belize office. **Woman B**, in a deep-green
-  short-sleeved blouse, sits facing the camera on the far side of the table, smiling warmly as she talks, both hands open
-  in front of her mid-gesture; her face sits 50% across and 32% down, about a fifth of the frame high. In the left
-  foreground, **Man D** in three-quarter back view, his head at 18% across and 52% down, large and softly blurred,
-  turned towards her. In the right foreground, a woman in three-quarter back view: dark hair in a low bun, a small gold
-  hoop, a deep-green top, her head at 84% across and 45% down, softly blurred. On the table: an open notebook with blank
-  pages, a pen, a plain matte-black tumbler, a closed laptop. Behind: a white wall, a potted palm, window light.
-- **Avoid:** text, writing on the tumbler or notebook, logos, whiteboards, a wide view, small figures.
-
-### IMG-04: Why organisations choose us (Belize City landmark)
-- **File name:** course-belize-img-04-swing-bridge.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** stand-in Media ID 84401
-- **Alt text:** The Swing Bridge over Haulover Creek in Belize City on a bright day
-- **Placement:** "Why organisations work with Knowles" section, right of six reason cards. Very tall on small laptops
-  (0.46:1 at 920 px), 0.77–0.99:1 on desktops, a 16:9 band on tablets. **Safe area: 27–73% across, 18–74% down.**
+- **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
+- **Replaces:** the empty "skills at work" slot
+- **Alt text:** A team leader in a sky-blue shirt talks with colleagues in a bright office in Belize
+- **Placement:** Section "Where These Skills Show Up at Work", beside the heading, rounded corners. The slot is 16:9 at
+  every width, so the **whole photo shows**; nothing overlaps it. Keep faces inside 10–90% across and 10–75% down.
   Hidden on phones.
-- **Prompt:** Photorealistic travel photo of Belize City's Swing Bridge, the low steel truss road bridge painted pale
-  grey, crossing Haulover Creek in the city centre, seen from the creek bank at eye level. The bridge spans the middle of
-  the frame, centred at 50% across and 50% down. Along both banks, two- and three-storey wooden colonial buildings with
-  verandas and louvred shutters in soft white, pale yellow and sea green; a few small open boats moored at the water's
-  edge in the foreground; tall palms. Calm teal water with soft reflections, a clear blue sky with a few white clouds,
-  bright late-morning light.
-- **Avoid:** text, signs, shop names, boat names, logos, cars with readable plates, people close to the camera,
-  oversaturation.
+- **Prompt:** Medium shot in a bright open-plan office in Belize, seen from seated height. **Right of centre**, standing,
+  a team leader speaks to his colleagues with both hands open at chest height and a warm, confident smile: a Mestizo man
+  in his early forties, wavy black hair combed back, clean-shaven, a sky-blue shirt with the sleeves rolled to the
+  forearm, dark trousers, a steel watch; his face at about 58% across and 24% down, framed from the hips up and filling
+  from about 12% down to the bottom edge. **Left foreground**, seated at the table and seen from behind in three-quarter
+  profile, looking up at him: a woman in her fifties with short grey-streaked hair and a coral cardigan; her head at about
+  30% across and 55% down. **At the right edge**, softly out of focus: the back of the head and the shoulder of a young
+  man with close-cropped hair in a white shirt, 86–100% across. On the table: a closed laptop, plain notebooks. Behind
+  them: a large window with palm leaves and pale sky, potted plants, a plain pale wall.
+- **Avoid:** words on the wall or windows, a whiteboard, a screen facing the camera, small figures, empty floor.
 
-### IMG-05: Who will benefit most (v3, Tweaks 6: new photo)
-- **File name:** course-belize-img-05-audience-v3.webp
+### IMG-03 — Learning by doing: scenarios
+- **File name:** course-belize-img-03-scenarios.webp
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty scenarios slot
+- **Alt text:** A team in Belize works through a business problem together around a table
+- **Placement:** Section "Learning by Doing", photo on the left of the cards, rounded corners, nothing overlapping. Its
+  shape changes: tall on 920–1440 px screens (0.54:1 to 0.76:1), 16:9 on tablets. What shows: 1440 px 22–78% across,
+  920 px 30–70% across (full height); tablets the full width, 7–83% down. **Keep all three people inside 28–72% across,
+  faces 12–70% down.** Hidden on phones.
+- **Prompt:** Medium close shot across a white table in a bright meeting room in Belize, seen from seated eye level.
+  **Centre**, facing the camera's direction but looking at her colleagues: a Creole woman in her late twenties with a
+  short natural afro, small silver stud earrings and a teal wrap blouse, smiling as she explains an idea with both hands
+  in front of her; her face at about 50% across and 32% down, her hands at about 44–58% across and 55% down. **Left
+  foreground**, seen from behind his right shoulder: a Mestizo man in his thirties with a buzz cut and a full dark beard, a
+  charcoal polo shirt; his head at about 33% across and 52% down. **Right foreground**, seen in three-quarter back view:
+  a woman in her forties with long straight black hair in a low ponytail and a burgundy blouse; her head at about 67%
+  across and 50% down. On the table: plain notebooks, pens, a glass of water. Background: a window with palm leaves,
+  soft daylight, a potted plant.
+- **Avoid:** printed tumblers or mugs, words anywhere, glasses on the centre woman, small figures, a wide view.
+
+### IMG-04 — Why choose us: Belize City landmark
+- **File name:** course-belize-img-04-choose.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** Media ID 84989 (course-belize-img-05-audience.webp, the photo on the site now)
-- **Alt text:** A smiling Belizean professional thinking over an idea at her desk by a bright office window
-- **Placement:** "Who should attend" section, left of the goals panel. 0.74–1.09:1 on laptops and desktops, a wide
-  2.5:1 band on tablets (shows only 12–52% down). **Safe area: 15–85% across, 12–52% down; the face between 22% and
-  42% down.** Hidden on phones.
-- **Prompt:** Photorealistic chest-up photo in the pose of the page's mock-up (template 2, section 04): a professional
-  seated at a white desk by a big window in a bright Belize City office, her chin resting lightly on her left hand, a
-  black pen held loosely between her fingers, smiling broadly as she thinks over an idea, her gaze off to the left of the
-  frame. She is a **Maya Belizean woman in her early thirties**: straight black shoulder-length hair worn loose with a
-  side part, small pearl stud earrings, a mustard-yellow short-sleeved blouse with a soft round neck. Her face sits 46%
-  across and 32% down, about a quarter of the frame high, the top of her head about 15% down; her shoulders, arm and hand
-  fill the lower half. On the right edge, an open laptop seen side-on, its plain silver lid towards the edge (about
-  80–100% across, 55–85% down). In the left foreground, a colleague's shoulder in a charcoal shirt, large and softly
-  blurred, cut by the left edge (0–14% across, 55–100% down). Behind her, softly out of focus: the window with palms and
-  a strip of turquoise sea on the left, a white wall and a tall areca palm on the right. Soft daylight from the left on
-  her face.
-- **Avoid:** text, logos, screen content, anyone looking at the camera, a wide view, empty space above her head, a
-  second face in focus, and the looks of the other photos' people: a deep-green blouse, gold hoops, a bun, a ponytail,
-  curls, box braids, glasses.
+- **Replaces:** the empty "why choose" slot
+- **Alt text:** The Swing Bridge over Haulover Creek in Belize City
+- **Placement:** Section "Why Organisations Work With Knowles", photo on the right of the cards, rounded corners, nothing
+  overlapping. Its shape changes: tall on 920–1440 px screens (0.46:1 to 0.77:1), 16:9 on tablets. What shows: 1440 px
+  11–89% across, 920 px 27–73% across (full height); tablets the full width, 17–74% down. **Keep the bridge's main span
+  inside 30–70% across and 20–72% down.** Hidden on phones.
+- **Prompt:** A bright daytime photo of the **Belize Swing Bridge** over Haulover Creek in the centre of Belize City, seen
+  from the creek bank: the low steel truss swing bridge crossing the calm green-blue water in the middle of the picture,
+  with colourful wooden boats moored along both banks below it and two- and three-storey colonial wooden and painted
+  concrete buildings, balconies and palm trees on the far bank. The bridge sits across the centre, about 30–70% across
+  and 35–60% down; the water fills the lower part; tall palms and buildings rise on both sides; clear blue sky with a few
+  soft clouds at the top. Calm, clean, late-morning light, no people in focus.
+- **Avoid:** shop signs, readable text, flags, cars in the foreground, crowds, a different bridge.
 
-### IMG-06: Assessment and progress (v3, Tweaks 6: new photo)
-- **File name:** course-belize-img-06-assess-v3.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** Media ID 84988 (course-belize-img-06-assess.webp, the photo on the site now)
-- **Alt text:** A facilitator in Belize going through a participant's progress with him at a training table
-- **Placement:** "Assessment" section, left of four step cards. 0.65–1.23:1 on laptops and desktops, a 16:9 band on
-  tablets. **Safe area: 14–79% across, 13–69% down; both faces between 25% and 45% down.** Hidden on phones.
-- **Prompt:** Photorealistic, candid chest-up photo of a one-to-one progress check at the corner of a white training
-  table in a bright Belize training room, shot across the table at eye level, the two people filling the frame from
-  about 15% down to the bottom edge. **Left:** the facilitator, an **East Indian Belizean man in his mid-fifties**: short
-  salt-and-pepper hair, a neat grey moustache, thin rimless glasses, a charcoal-grey short-sleeved shirt; he leans in
-  with an encouraging smile, one open hand over an open workbook as he points out a page; face 34% across and 36% down,
-  three-quarter view facing right. **Right:** the participant, a **young Creole Belizean man in his mid-twenties**:
-  close-cropped fade, clean-shaven, a sage-green short-sleeved shirt; he sits forward, smiling with quiet pride as he
-  listens, both hands resting on the workbook's blank pages; face 63% across and 33% down, three-quarter view facing
-  left. Each face about a fifth of the frame high, a clear gap between their heads. On the table: a plain white cup and
-  a pen. In the bottom-left corner, a monstera leaf, large and softly blurred. Behind them, softly out of focus: a white
-  wall, black mesh chairs, a window with palms on the right and soft daylight.
-- **Avoid:** text, numbers, charts, ticks, grades or writing on any page, screens, laptops, tumblers, whiteboards, more
-  than two people, heads touching, empty wall in the upper half, a wide view, small figures, anyone looking at the
-  camera, a blue shirt, a green blouse, a white guayabera.
+### IMG-05 — Who will benefit most
+- **File name:** course-belize-img-05-audience.webp
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty audience slot
+- **Alt text:** A smiling team leader with a pen at her desk, colleagues of different ages working behind her in a Belize office
+- **Placement:** Section "Who Will Benefit Most", photo on the left beside the goals panel, rounded corners, nothing
+  overlapping. Its shape changes: about 0.75:1 to 1.1:1 on 920–1920 px screens (1440 px shows 16–84% across, 920 px
+  22–78%), but a **wide 2.5:1 strip on tablets that shows only 9–63% down**. **Keep her face and hand inside 30–70%
+  across and 14–55% down.** Hidden on phones.
+- **Prompt:** Medium close shot of a team leader at her desk in a bright Belize office, seen from slightly to her left
+  at eye level. A Maya woman in her early thirties with long straight black hair worn loose past her shoulders, small
+  pearl studs and a mustard-yellow blouse, leaning on her elbow with her chin resting lightly on her hand, a pen between
+  her fingers, smiling warmly as she listens to someone off to the right; her face at about 48% across and 30% down, her
+  hand at about 45% across and 42% down; she fills from about 10% down to the bottom edge. At the right, 74–100% across
+  and 50–100% down, the side of an open laptop turned away from the camera. **Behind her on the left**, softly out of
+  focus at a table about four metres away, two colleagues talking over plain papers: a man in his sixties with white
+  hair and a beige linen jacket (about 20% across, 28% down) and a young woman in her early twenties with a curly
+  ponytail and a mint-green top (about 31% across, 30% down). Background: large windows with palm leaves and soft
+  daylight.
+- **Avoid:** her looking at the camera, a wide view, small figures, readable screens or papers.
 
-### IMG-07: Adapting the course for Belize (v2, Tweaks 5: new photo)
-- **File name:** course-belize-img-07-local-v2.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** Media ID 84987 (course-belize-img-07-local.webp)
-- **Alt text:** A facilitator running a workshop for hotel managers in an open-air meeting room at a resort in Belize
-- **Placement:** "Adapting for Belize" section, left of four cards. 0.62–1.31:1 on laptops and desktops, a 16:9 band on
-  tablets. **Safe area: 19–81% across, 18–74% down; every face between 25% and 50% down.** Hidden on phones.
-- **Prompt:** Photorealistic waist-up photo of a small workshop in the open-air meeting room of a Belize resort: a
-  polished wooden floor, dark hardwood posts and beams, a slow ceiling fan, white louvred shutters folded open onto lush
-  tropical garden greenery (no sea, no pier, no palapa). **Standing on the right:** a Mestiza Belizean facilitator in her
-  early forties, shoulder-length dark wavy hair, a white linen blouse and a thin gold bracelet, explaining with one hand
-  open and a warm smile; face 68% across and 30% down, seen from the hips up. **Seated in the foreground on the left,
-  turned towards her:** three hotel managers in smart plain uniforms with no badges or logos, large and filling the lower
-  left: a Creole man in his thirties in a navy short-sleeved shirt, three-quarter back view, his head at 22% across and
-  52% down, softly blurred; a Garifuna woman in her forties with a short natural afro and a cream blouse, smiling, face
-  40% across and 42% down in profile; a young Mestizo man in a pale-grey shirt with rolled sleeves, nodding, face 52%
-  across and 47% down. Open notebooks with blank pages and plain glasses of water on a light wooden table. Bright, soft
-  tropical daylight, a fresh green and wood-warm grade.
-- **Avoid:** text, logos, badges, name tags, signs, menus, screens, flipcharts, a beach, pier or palapa, a white
-  guayabera, box braids, a wide view of the room, small figures, anyone looking at the camera.
+### IMG-06 — Assessment and progress
+- **File name:** course-belize-img-06-assess.webp
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty assessment slot
+- **Alt text:** A facilitator reviews progress with two participants at a training table in Belize
+- **Placement:** Section "Assessment", photo on the left of the four step cards, rounded corners, nothing overlapping.
+  Its shape changes: 0.65:1 to 1.2:1 on 920–1920 px screens (1440 px shows 12–82% across, 920 px 21–69%), 16:9 on
+  tablets (7–83% down). **Keep all three people inside 24–68% across, faces 12–70% down.** Hidden on phones.
+- **Prompt:** Medium close shot of a short review at the end of a training exercise, around one corner of a white table
+  in a bright training room in Belize, seen at seated eye level. **Right of centre**, leaning in: a Garifuna facilitator in
+  his fifties with close-cropped grey hair and reading glasses pushed up on his head, in a white guayabera, pointing with
+  a pen at a blank sheet on the table and smiling encouragingly; his face at about 58% across and 30% down. **Centre
+  left**, seated and nodding as she listens: a Mestizo woman in her mid-twenties with shoulder-length curly brown hair and
+  a pale-pink blouse; her face at about 42% across and 38% down. **Left foreground**, seen in three-quarter back view:
+  a Creole man in his thirties with locs tied back and an olive shirt; his head at about 29% across and 48% down. On the
+  table: blank sheets, a plain notebook, pens. Background: a window with palms, soft daylight.
+- **Avoid:** writing on the sheets, charts with text, a screen facing the camera, faces crowded together, a wide view.
 
-### IMG-08: Training formats
+### IMG-07 — Adapting for Belize
+- **File name:** course-belize-img-07-local.webp
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty "local" slot
+- **Alt text:** Two Belizean hotel managers talk on a resort veranda by the Caribbean Sea
+- **Placement:** Section "Adapting for Belize", photo on the left of the four cards, rounded corners, nothing
+  overlapping. Its shape changes: 0.6:1 to 1.3:1 on 920–1920 px screens (1440 px shows 10–90% across, 920 px 27–73%),
+  16:9 on tablets (10–85% down). **Keep both people inside 30–70% across, faces 14–70% down.** Hidden on phones.
+- **Prompt:** Medium shot, waist-up, of two hotel managers talking on the shaded wooden veranda of a seaside resort in
+  Belize, seen at eye level. **Left of centre**: a Mestizo woman in her forties with a straight chin-length bob, small
+  turquoise earrings and a cream linen blazer over a white top, explaining something with one hand open; her face at
+  about 42% across and 32% down. **Right of centre**, a little taller and turned towards her, holding a closed leather
+  folder: a Creole man in his thirties, slim, with a thin moustache and short hair, in a sand-coloured linen shirt; his
+  face at about 59% across and 26% down. Behind them: white-painted wooden railings and louvred shutters, potted palms,
+  and beyond the railing the turquoise Caribbean Sea with a pale horizon at about 45% down. Bright open-shade light.
+- **Avoid:** a thatched palapa or pier (another photo shows one), guests in swimwear, signs, a wide view, small figures.
+
+### IMG-08 — Delivery formats
 - **File name:** course-belize-img-08-formats.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** stand-in Media ID 83583
-- **Alt text:** A facilitator delivering a training session to a team at a client's office in Belize
-- **Placement:** "Training formats" section, right of four format cards. 0.64–1.07:1 on laptops and desktops, a 16:9
-  band on tablets. **Safe area: 18–82% across, 13–69% down.** Hidden on phones.
-- **Prompt:** Photorealistic photo of a training session at a client's office in Belize: a bright room with white
-  tables, black mesh chairs and big windows. A Creole Belizean facilitator in her forties, natural short curly hair, a
-  deep-teal blazer over a cream top, stands on the right side of the frame and talks to the group with an open hand, her
-  face 66% across and 24% down, seen from the hips up. In the foreground, four participants sit at the tables in
-  three-quarter back view, turned towards her, large and filling the lower half: a Maya man in a pale-blue shirt, a
-  Mestizo woman with a ponytail, a Garifuna man in a white shirt, a woman in a coral blouse; their heads at about
-  20–55% across and 45–60% down, the nearest softly blurred. Open notebooks with blank pages on the tables.
-- **Avoid:** text, whiteboards, flipcharts, screens, projectors, a wide view of the room, small figures, empty floor.
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty formats slot
+- **Alt text:** A facilitator leads a training session for a team at a client's office in Belize
+- **Placement:** Section "Designed Around Your Organisation", photo on the right of the four format cards, rounded
+  corners, nothing overlapping. Its shape changes: 0.64:1 to 1.07:1 on 920–1920 px screens (1440 px shows 15–85% across,
+  920 px 26–74%), 16:9 on tablets (7–83% down). **Keep the facilitator inside 40–70% across, faces 12–70% down.**
+  Hidden on phones.
+- **Prompt:** Medium shot of training being delivered in a client's bright meeting room in Belize, seen from just behind
+  the seated participants. **Standing, right of centre**, facing the group: a Creole facilitator in her fifties with short
+  grey natural hair, red-framed glasses and a navy blazer over a white top, gesturing with one open hand as she speaks,
+  smiling; her face at about 57% across and 24% down, framed from the hips up. **In the foreground**, seated at white
+  tables in black mesh chairs and seen from behind or in profile, looking at her: a bald older man in a white shirt (head
+  at about 32% across, 62% down), a young woman with a high top-knot bun and a yellow top (about 45% across, 64% down),
+  and, partly cut by the right edge, a young man with short curly hair and a grey polo shirt (about 74% across, 60% down).
+  Behind the facilitator: a plain pale wall and a large window with palms and soft daylight.
+- **Avoid:** a whiteboard, flipchart, projector screen or slides, a wide view of the room, small figures, empty floor.
 
-### IMG-09: Learning resources
+### IMG-09 — Learning resources
 - **File name:** course-belize-img-09-resources.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** stand-in Media ID 82458
-- **Alt text:** A participant in Belize writing notes in a course workbook during a training session
-- **Placement:** "What every participant takes away" section, right of five resource cards. Tall on small laptops (0.54:1
-  at 920 px), 0.92–1.13:1 on desktops, a 16:9 band on tablets. **Safe area: 23–77% across, 13–69% down.** Hidden on
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty resources slot
+- **Alt text:** A participant writes in his course workbook at a desk in Belize
+- **Placement:** Section "What Every Participant Takes Away", photo on the right of the resource cards, rounded corners,
+  nothing overlapping. Its shape changes: 0.54:1 to 1.13:1 on 920–1920 px screens (1440 px shows 15–85% across, 920 px
+  30–70%), 16:9 on tablets (7–83% down). **Keep his face, hands and the workbook inside 32–68% across and 12–80% down.**
+  Hidden on phones.
+- **Prompt:** Medium close shot of a participant applying what he learned, at a white desk in a bright training room in
+  Belize, seen from slightly above eye level across the desk. A Maya man in his mid-twenties with short black hair in a
+  neat side part and a lavender shirt, focused and quietly smiling, writing with a pen in an open spiral workbook whose
+  pages are blank; his face at about 50% across and 30% down, his hands and the workbook at about 40–62% across and
+  60–78% down. Beside the workbook: a closed ring binder, a few blank printed handout sheets, a plain white cup. Background,
+  softly out of focus: other empty desks, a window with palm leaves.
+- **Avoid:** readable writing or printing, logos on the binder, a laptop screen, a wide view.
+
+### IMG-10 — Evidence: Belize City view
+- **File name:** course-belize-img-10-evidence.webp
+- **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
+- **Replaces:** the empty evidence slot
+- **Alt text:** The Fort George Lighthouse on the Belize City seafront
+- **Placement:** Section "Experience Your Organisation Can Build On", photo on the left of the four cards, rounded
+  corners, nothing overlapping. Its shape changes: 0.65:1 to 1.4:1 on 920–1920 px screens (1440 px shows 7–93% across,
+  920 px 26–74%), 16:9 on tablets (10–85% down). **Keep the lighthouse inside 38–62% across and 14–80% down.** Hidden on
   phones.
-- **Prompt:** Photorealistic chest-up photo of a Mestizo Belizean woman in her late twenties, dark hair in a loose
-  ponytail, in a pale-blue blouse, seated at a white training table and writing in an open spiral workbook with blank
-  lined pages, a slight smile of concentration. Her face sits 48% across and 30% down, looking down at the page; her
-  hands and the workbook fill the lower middle of the frame (45–75% down). A closed ring binder in teal, a yellow
-  highlighter and a plain cup beside it. On the left edge, a colleague's arm and shoulder, softly blurred. Window light
-  from the left, a potted palm behind.
-- **Avoid:** readable text on any page, logos, a wide view, small figures, screens.
+- **Prompt:** A bright daytime photo of the **Fort George Lighthouse** at the tip of the Fort George district in Belize
+  City: the slender white lighthouse tower on its stone base by the seawall, standing in the middle of the picture (about
+  44–56% across, its top at about 16% down, its base at about 72% down), with tall coconut palms and low painted colonial
+  houses beside it, the calm turquoise-grey Caribbean Sea at the left and right, and a clear blue sky with soft clouds.
+  Clean late-morning light, no people in focus.
+- **Avoid:** signs or plaques with text, flags, cars in the foreground, crowds, a different lighthouse.
 
-### IMG-10: Evidence (Belize City view)
-- **File name:** course-belize-img-10-city.webp
-- **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
-- **Replaces:** stand-in Media ID 84401
-- **Alt text:** The Fort George lighthouse and seafront in Belize City
-- **Placement:** "Evidence" section, left of four proof cards. 0.65–1.42:1 on laptops and desktops, a 16:9 band on
-  tablets. **Safe area: 18–82% across, 18–74% down.** Hidden on phones.
-- **Prompt:** Photorealistic travel photo of Belize City's Fort George seafront: the tall white Fort George lighthouse
-  with its small red lantern top beside the sea wall at the tip of the peninsula, centred at 50% across, its top about
-  22% down. Coconut palms on both sides, a strip of green lawn, pale wooden colonial houses with verandas in the
-  background, calm teal-green sea along the bottom of the frame. Clear blue sky with soft white clouds, bright
-  late-morning light.
-- **Avoid:** text, plaques, signs, logos, people close to the camera, cars with readable plates, oversaturation.
-
-### IMG-11: Call to action (background)
+### IMG-11 — Call to action backdrop
 - **File name:** course-belize-img-11-cta.webp
-- **Dimensions:** 2400×1200 px · **Ratio:** 2:1 · **Format:** .webp
-- **Replaces:** stand-in Media ID 84401
-- **Alt text:** A thatched palapa at the end of a wooden pier over turquoise water in Belize
-- **Placement:** Background of the deep-teal "Build a More Capable, Adaptable Team" panel, its right 56%. The page fades
-  the left quarter of what it shows into the deep teal. A 1440 px screen shows 17–88% across and the full height; 2560
-  px shows the full width and 6–78% down; small laptops 32–78% across. **Safe area for the palapa: 45–75% across,
-  20–65% down.**
-- **Prompt:** Photorealistic wide travel photo of a Belize shoreline in the mock-up's look: a round thatched palapa on
-  stilts at the end of a long weathered wooden pier, standing over clear shallow turquoise water, the palapa at 60%
-  across with its roof peak about 25% down, the pier running in from the right edge. A low green shoreline with small
-  white buildings far behind on the horizon (about 48% down), a bright blue sky with soft white clouds. Tropical plants
-  and palm leaves softly blurred in the bottom-right corner. Calm, clean, bright late-morning light. The scene runs the
-  full width of the image, edge to edge; the fade on the left is done by the page.
-- **Avoid:** text, signs, wooden signposts, boats with names, people, logos, oversaturation.
+- **Dimensions:** 2560×1440 px · **Ratio:** 16:9 · **Format:** .webp
+- **Replaces:** the empty call-to-action backdrop
+- **Alt text:** A thatched palapa on a wooden pier over the turquoise Caribbean Sea in Belize
+- **Placement:** Background of the right 56% of the deep-teal call-to-action panel; its **left quarter fades in from
+  transparent** over the deep teal, and the heading and button sit to the left of it. Its shape changes: about 1:1 to
+  1.4:1 on 820–1440 px screens (1440 px shows 12–92% across, 920 px 25–83%, full height), 2:1 at 1920 px and 2.8:1 at
+  2560 px (full width, 7–71% down). Hidden below 700 px. **Keep the palapa and pier inside 42–80% across and 12–66%
+  down; the left 35% is open sea and sky only.**
+- **Prompt:** A bright Caribbean seascape in Belize: a **thatched palapa** (a round hut with a tall, steep palm-thatch
+  roof on wooden posts) at the end of a long wooden pier standing over clear, turquoise shallow water. The palapa stands
+  at about 58–74% across, its roof peak at about 16% down and its floor at about 52% down; the pier runs in from the
+  right edge at about 50–58% down. A thin, low, green line of distant cayes and mangroves along the horizon at about 46%
+  down; above it a pale blue sky with soft white clouds. In the foreground the water shades from pale turquoise to deep
+  teal, with gentle ripples and the sandy bottom showing through. The left 35% of the picture is open water and sky, calm
+  and simple. Late-morning sun, crisp and clean.
+- **Avoid:** people, boats in the foreground, signposts or wooden signs, text, a second palapa, dark storm clouds.
