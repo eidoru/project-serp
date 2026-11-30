@@ -229,7 +229,8 @@ def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", hal
     decided on one fixed look (Pakistan only, user 2026-11-26); None = this page's palette."""
     st = {"land": land, "edge": edge, "edge_w": 1.3, "borders": "#fff", "borders_w": 1.1, "borders_op": .85,
           "pin": None, "pin_stroke_w": 1.3, "label": text, "label_size": 17, "label_weight": 600, "halo": halo,
-          "halo_w": 4.5, "font": "var(--bf)", "shadow": "#0A3442", "shadow_op": .26, "depth": None, **(style or {})}
+          "halo_w": 4.5, "font": "var(--bf)", "shadow": "#0A3442", "shadow_op": .26, "depth": None,
+          "land2": None, "reef": "#5CC6CF", "reef_w": 14, "reef_op": .35, "dists": [], **(style or {})}
     if st["pin"]:
         regions = f".{x}-page .kti-map{{--km:{st['pin']}}}"
     else:
@@ -237,7 +238,12 @@ def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", hal
     phone = "" if style else f"@container (max-width:480px){{.{x}-page .kti-map .km-label{{font-size:22px}}}}\n"
     return f"""
 .{x}-page .kti-map{{width:100%;height:auto;max-width:560px;margin:0 auto;overflow:visible}}
-.{x}-page .kti-map .km-land{{fill:{st['land']};stroke:{st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
+.{x}-page .kti-map .km-land{{fill:{"url(#km-grad)" if st['land2'] else st['land']};stroke:{st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
+.{x}-page .kti-map .km-g1{{stop-color:{st['land']}}}
+.{x}-page .kti-map .km-g2{{stop-color:{st['land2'] or st['land']}}}
+.{x}-page .kti-map .km-reef{{fill:none;stroke:{st['reef']};stroke-width:{st['reef_w']};stroke-linejoin:round;opacity:{st['reef_op']}}}
+.{x}-page .kti-map .km-dists path{{stroke:{st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
+{"".join(f".{x}-page .kti-map .km-d{i}{{fill:{c}}}" for i, c in enumerate(st['dists'], 1))}
 .{x}-page .kti-map .km-shadow{{fill:{st['shadow']};opacity:{st['shadow_op']}}}
 .{x}-page .kti-map .km-depth{{fill:{st['depth'] or st['edge']};stroke:{st['depth'] or st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
 .{x}-page .kti-map .km-borders{{fill:none;stroke:{st['borders']};stroke-width:{st['borders_w']};stroke-linejoin:round;opacity:{st['borders_op']}}}

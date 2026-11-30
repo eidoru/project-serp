@@ -118,11 +118,11 @@
       -8
     ],
     "style": {
-      "land": "#D6E8C7",
-      "edge": "#8DB89A",
+      "land": "#E9EFE4",
+      "edge": "#9CB8AE",
       "edge_w": 1.4,
       "borders": "#fff",
-      "borders_w": 1.1,
+      "borders_w": 1.8,
       "borders_op": 0.9,
       "pin": "#FD6235",
       "pin_stroke_w": 1.5,
@@ -131,9 +131,20 @@
       "label_weight": 700,
       "halo": "#fff",
       "halo_w": 4,
-      "depth": "#7FA98A",
+      "depth": "#8AA79C",
       "shadow": "#0A3442",
-      "shadow_op": 0.26
+      "shadow_op": 0.26,
+      "reef": "#4FC3CC",
+      "reef_w": 12,
+      "reef_op": 0.25,
+      "dists": [
+        "#FBEFC8",
+        "#FCE0D2",
+        "#CFEDEF",
+        "#DCEBCF",
+        "#E4DFF5",
+        "#CDEADF"
+      ]
     },
     "float": {
       "dx": 6,
@@ -141,7 +152,12 @@
       "blur": 9,
       "depth": 5
     },
+    "reef": {
+      "blur": 5
+    },
+    "districts": true,
     "approved": "2026-11-26 (user: section map approved with defaults; borders as drawn)",
-    "float_note": "2026-11-30 (user, All pages · Tweaks 1: 'Generate a floating/transparent map. Apply the changes on all pages.')"
+    "float_note": "2026-11-30 (user, All pages · Tweaks 1: 'Generate a floating/transparent map'; then 'make the map look better' → option B: district colours + reef glow)",
+    "dists_order": "Orange Walk · Corozal · Belize · Cayo · Stann Creek · Toledo (the data's order): sand · peach · sea · sage · lilac · mint"
   }
 }

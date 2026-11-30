@@ -137,12 +137,13 @@ images". A new `image-prompts.md` written without the old prompts, from the mock
 - Next: preview each generated photo cropped and faded as its slot does at 1280 and 1440 px (rule *Fit the whole group
   inside the window*) **before** the upload; then upload, then the photos swap (`kti.finalPhotos`, featured = IMG-01).
 
-## Round · All pages · Tweaks 1 · 2026-11-30 · saved live (sha a0be05a2b2a244b3 → 5d8214a2406cbb4a)
+## Round · All pages · Tweaks 1 · 2026-11-30 · saved live (sha a0be05a2b2a244b3 → 5d8214a2406cbb4a → 0c8c0e5ccead75e5 after the map follow-up)
 **The list (user, `/all-pages Belize tweaks`):** change the map, a floating / transparent map, on all pages · the CTA must not be a copy of the hero with a facts strip at its foot; follow the course page CTA (a strip, but not facts) · no arrows in the hero and CTA buttons.
 | # | Item | What changed |
 |---|---|---|
 | 1 | Map | the floating map; `.lt-mapcard` lost its pale-sea gradient (no card behind the map) |
 | 2 | CTA | the foot strip now holds 4 points, not one-line benefits with solid colour circles: amber line icon, bold title, one short line (Conversation skills · Connected teams · More confidence · Inclusive culture); titles shortened after the first save so each sits on one line in the 1095 px column |
 | 3 | Buttons | arrows removed from both hero buttons and both CTA buttons |
+| 4 | Map, follow-up ("make the map look better") | three styles shown side by side in the page tab (A reef glow + lit green · B district colours · C teal relief); user picked **B**: each district its own pastel (Orange Walk sand · Corozal peach · Belize sea · Cayo sage · Stann Creek lilac · Toledo mint), white district lines 1.8, a faint turquoise reef glow round the coast and cayes, plus the shadow and raised edge. `map-config.json` → `reef`, `districts`, `style.dists`; new `kti_build` / `map_css` options. Map SVG sha 4bf35ba65715c863 |
 
 Map (all three pages): `map-config.json` → `page.float` (new in `kti_build`): a blurred shadow under the land (6, 18 px, 26% `#0A3442`) and a 5 px raised edge in `#7FA98A`; viewBox 440×496; the SVG on each page = the module output (sha c9f58df45e5e8b25). Learned → `shared/rules/design-rules.md` U32 (no arrows in hero / CTA buttons) and U33 (the CTA is not a copy of the hero; the course CTA is the model); the floating map is a Belize decision (`layout-rules.md` → maps; say "rule" to make every country's map float). Report: clean at 5 widths (known: footer logo tinyText 1, ogIsHero false from `?v=`).

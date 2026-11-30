@@ -31,3 +31,4 @@
 | 27 | 2026-11-30 | 4 | Photos swapped in (`kti.finalPhotos`): 85035 hero · 85037 enquiry · 85034 fit · 85036 cta (the page still had the deleted hero-v2 / fit-v2 = 404), alt text set, featured 85035; src `?v=20261130`. Report clean at 5 widths (ogIsHero false only from the `?v=`); plain URL serves it; sha 583d395dbb75fc2f | live |
 | 28 | 2026-11-30 | 3 | Tweaks 9: CTA photo fade made seamless (photo masked at its left edge, eased overlay; tablets unchanged); report clean at 5 widths; sha 1ad92e0f4cb62c6b | live |
 | 29 | 2026-11-30 | 3 | All pages · Tweaks 1: floating map (no card), CTA facts strip → points strip in darker teal, tick list dropped (U33), no arrows in hero / CTA buttons (U32); sha 47ee75914f9fd96f | live |
+| 30 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: map "look better" → user picked B of 3 (district pastels, reef glow, shadow + raised edge); sha 0871255ebd68a77f | live |

@@ -68,7 +68,10 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
   - **Floating map** (Belize, user 2026-11-30: "Generate a floating/transparent map. Apply the changes on all pages."):
     `map-config.json` → `page.float` adds a soft shadow and a thin raised edge under the land (`km-shadow`, `km-depth`;
     colours in `page.style` → `shadow`, `shadow_op`, `depth`), and the pages show the map with no card or backdrop behind
-    it. A country decision like `style`, not a default (say "rule" to make it every country's).
+    it. Also `page.reef` (a turquoise glow round the coast) · `page.gradient` (land lit from the top left,
+    `style.land` → `land2`) · `page.districts` (one pastel per region, `style.dists` in the data's order). Belize uses
+    float + reef + districts (user picked from three styles shown side by side, 2026-11-30). A country decision like
+    `style`, not a default (say "rule" to make it every country's).
 
 -check the SVG locally with `rsvg-convert` before pasting.
 
