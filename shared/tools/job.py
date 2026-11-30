@@ -3,6 +3,7 @@
 
   python3 -I shared/tools/job.py <product> <Country> [--tweaks | --audit | --stage N] [--json]
   products: lunch-talks (lt) · customized (ct, customized-corporate) · courses (ctc, corporate-training)
+            · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
 
 It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
 next step, and the exact files and line ranges to read, all in one go, so a session needs no searching. Read-only.
@@ -30,7 +31,7 @@ PRODUCTS = {
 }
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
            "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
-           "customized-page": "customized"}
+           "customized-page": "customized", "all-pages": "all", "every": "all"}
 STAGES = {0: "set up country", 1: "read mock-ups", 2: "build and save", 3: "review and tweaks", 4: "photos (last)"}
 
 
@@ -125,8 +126,52 @@ def main():
     ap.add_argument("--stage", type=int, choices=range(5)); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     key = ALIASES.get(a.product.lower(), a.product.lower())
+    if key == "all":
+        return all_products(a)
     if key not in PRODUCTS:
-        print(f"unknown product {a.product!r}: lunch-talks, customized or courses"); sys.exit(2)
+        print(f"unknown product {a.product!r}: lunch-talks, customized, courses or all"); sys.exit(2)
+    one(key, a)
+
+
+def all_products(a):
+    """`all`: the three products of one country in one go (the /all-pages job, 2026-11-30). One merged read list (the
+    shared PIPELINE.md part once), then per product its stage, facts, last audit row and its own files."""
+    a.all_pages = True
+    out = [one(k, a, show=False) for k in PRODUCTS]
+    if a.json:
+        print(json.dumps(out, ensure_ascii=False, indent=1)); return
+    print(f"{out[0]['country']} · all three products" + (" · tweak session" if a.tweaks else "")
+          + (" · audit (read-only)" if a.audit else ""))
+    reads, seen = [], set()
+    for r in out:
+        if r["stage"] < 3 and not a.audit:              # still being built: its own job, not this round
+            continue
+        for x in r["read"]:
+            if x not in seen:
+                seen.add(x); reads.append(x)
+    for r in out:
+        f = r["facts"]
+        print(f"- {r['product']}: Stage {r['stage']} · {r['state']} · "
+              + " · ".join(f"{k} {v}" for k, v in f.items() if v and k != "site"))
+        if r["issues"]:
+            print("    open setup items: " + "; ".join(r["issues"][:4]))
+        if r["audit"]:
+            print("    last audit row: " + r["audit"][-1])
+    site = next((r["facts"].get("site") for r in out if r["facts"].get("site")), None)
+    if site:
+        print(f"Site: {site} (one site, one browser tab for all three pages)")
+    print("Read now, in ONE batch of parallel reads:\n  " + "\n  ".join(reads))
+    notes = []
+    for r in out:
+        for w in r["warnings"]:
+            if w not in notes:
+                notes.append(w)
+    print("Notes:\n  " + "\n  ".join(notes))
+    print("A product that is not at Stage 3 (or done) is left out of the round: say so, and give its own job command.")
+    print(f"End of the session: commit; per page the website state and the sha; the next command (/all-pages {out[0]['country']} …).")
+
+
+def one(key, a, show=True):
     P = PRODUCTS[key]
     nc = load_nc()
     cname = " ".join(a.country)
@@ -208,6 +253,8 @@ def main():
                   3: ["Stage 3", "The audit log", "Token rules"], 4: ["Stage 4", "The audit log", "Token rules"]}[st]
     if a.audit:
         pipe_secs += ["Audit"]
+    if getattr(a, "all_pages", False):
+        pipe_secs += ["All three pages at once"]
     reads.append(ranges(PIPE, pipe_secs))
     guide_secs = ["About"] + (["Defaults", "What differs", "Where the words live"] if st <= 2 else []) + [f"Stage {st}"]
     if st in (0, 1):
@@ -278,8 +325,10 @@ def main():
     res["warnings"].append("first browser step: eval(localStorage.ktiTools); kti.version  (≠ "
                            + (re.search(r"kti\.version = '([^']+)'", (TOOLS / "kti-browser.js").read_text(encoding="utf-8")) or [0, "?"])[1]
                            + " → install it with the bridge)")
+    if not show:
+        return res
     if a.json:
-        print(json.dumps(res, ensure_ascii=False, indent=1)); return
+        print(json.dumps(res, ensure_ascii=False, indent=1)); return res
     f = res["facts"]
     print(f"{country} · {P['title']} — Stage {st} ({STAGES[st]}) · {res['state']}")
     if f:
@@ -292,6 +341,7 @@ def main():
         print("Last audit rows:\n  " + "\n  ".join(res["audit"]))
     print("Notes:\n  " + "\n  ".join(res["warnings"]))
     print(f"End of the session: commit; tell the user the website state, the sha, and the next command ({P['cmd']} {country} …).")
+    return res
 
 
 if __name__ == "__main__":

@@ -170,6 +170,26 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
 - A sign-off (any message or command that says so): `Signed off: <date> (user)` at the top of `review-notes.md`,
   Status row `signed off <date>`. A tweak session never starts Stage 4.
 
+## All three pages at once
+One list of changes for every page of a country (`/all-pages <Country>`, any agent: `All pages job: <Country> …`;
+user, 2026-11-30: "There should be a skill that does changes to all three products"). Read-only modes: `status`, `audit`.
+- **Start:** `python3 -I shared/tools/job.py all <Country> --tweaks`: each product's stage, page ID, last sha and last
+  audit row, and one merged read list. A product that is not built yet (below Stage 3) is **left out**: say so in one line
+  with its own job command. Name the session `All pages · Tweaks <n>` (`CLAUDE.md`), filed in the country's section.
+- **Scope of an item:** all three pages unless it starts `LT:` / `CT:` / `CTC:`. An item that does not fit a page (the
+  section does not exist there) is skipped on that page and listed at the end, never invented.
+- **The round** is Stage 3's, per page, in one site tab: `kti.page` on each ID (each sha = its last audit row) →
+  `kti.grep` the part on each page (the three pages use different class prefixes, e.g. `lt-` / `ct-` / `ctc-`: never reuse
+  one page's find strings on another) → try it in the DOM of one page first → **one `kti.edit` per page** with every item
+  for that page (its own `expectSha` and `formId`) → `kti.report` per page (quick or full as Stage 3 says).
+- **Logs, per product:** each `P/review-notes.md` gets its own next `## Round <n>` (its own numbering) with the items that
+  touched it; each `P/audit-log.md` one row starting `All pages · Tweaks <n>:` with its new sha. One commit for all.
+- **Learn:** the same item on all three pages is usually *every product* → `shared/rules/` (and each starter default),
+  but only when the user said "always" / "never" or it corrects a rule; otherwise one-off per page, as Stage 3 says.
+  A look change that is right for one site's three pages → each `P/DESIGN.md`.
+- **Never** a stage other than tweaks here: building, publishing a draft and photos stay in each product's own job.
+- **End:** commit; one line per page: live / draft saved / nothing, and its sha; the next command.
+
 ## Stage 4 · Photos (last)
 1. **Measure the slots** in one call: `kti.slotsAt('<page path>')` (820 / 880 / 920 / 1024 / 1280 / 1440 / 1920 / 2560
    px: a side-header site's column is narrowest between the round widths, and a 1280 px laptop gets the stacked layout).

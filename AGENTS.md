@@ -10,6 +10,7 @@ root, and every path in every file is written from here.**
 | Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| status \| audit] [answers]` | `/lunch-talk <Country> …` |
 | Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> […]` | `/customized-page <Country> …` |
 | Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> […]` | `/course-page <Country> …` |
+| **All three pages of a country** (one change list) | `shared/PIPELINE.md` → All three pages at once | `All pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-pages <Country> …` |
 
 Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
 finds the stage from the files and lists what to read. Kickoff prompts that give every answer up front (so the agent asks

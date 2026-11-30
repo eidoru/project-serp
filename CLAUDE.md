@@ -7,7 +7,8 @@ Claude Code reads this file at the start of every session. The project's rules a
 
 ## Claude-specific notes
 - **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page` or `/course-page`
-  `<Country> [stage | tweaks | status | audit] [answers]` (the skills in `.claude/skills/`).
+  `<Country> [stage | tweaks | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
+  a country: `/all-pages <Country> [tweaks | status | audit] [list]`.
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
   user signs in. Page JavaScript: `javascript_tool` (`javascript_exec`). A hidden pane: `innerWidth` reads 0 → set a
   viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it).
