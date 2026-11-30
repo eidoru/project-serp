@@ -32,7 +32,7 @@ The same rule is in `AGENTS.md` (rule 11), which ChatGPT/Codex reads by itself w
 ## File structure
 1. **Where to run** (above) and the **saving instruction**.
 2. **Style header** (applies to every image): photographic style, lighting, colour grade, "set in [Country]", the
-   people who recur across photos, no text/logos, output `.webp`.
+   line "nobody appears in more than one photo", no text/logos, output `.webp`.
 3. One block per image slot, in page order, with the page's `IMG-xx` (and `BG-xx`) IDs:
 
 ```markdown
@@ -52,10 +52,13 @@ those labels exactly.
 
 ## Rules
 - **Start from the mock-up's own photo** (user, 2026-11-24, every page and product): crop and study the photo the mock-up
-  shows in that slot, and describe it as it is: who is in it, how they are framed, the camera angle, the expressions, the
-  clothes, the setting, the light. Change only what the rules require: the country (`C/DOMAIN.md` → *Photo style*), no
-  text, handwriting, badges or screen content, and the slot's size and safe area. Don't invent a new scene. A slot whose
-  mock-up shows no photo gets a scene in the same look as the page's other photos.
+  shows in that slot, and describe it as it is: how many people and where, how they are framed, the camera angle, the
+  expressions, the setting, the light. Change only what the rules require: the country (`C/DOMAIN.md` → *Photo style*),
+  no text, handwriting, badges or screen content, the slot's size and safe area, and the people (next rule). Don't invent
+  a new scene. A slot whose mock-up shows no photo gets a scene in the same look as the page's other photos.
+- **Each photo has its own people** (user, India 2026-11-30: the live photos were "the same woman"): mock-ups often
+  repeat one person in every slot; never copy that. Describe a different person (age, face, hair, clothes) in each block,
+  and never shoot two slots as the same scene with the same people.
 - **Expect about 4 photos per page**: hero, workplace application, delivery, CTA (`fidelity.md`). Decorative scenery and
   collages are not prompted, **except backdrops the user asked for** (India, 2026-11-25): one prompt per backdrop slot
   (`BG-01…`, so the photos keep IMG-01…), in the mock-up's own style; line art on plain black (`mix-blend-mode:screen`)
@@ -78,7 +81,7 @@ those labels exactly.
   description for its section (e.g. Lunch Talks §7 "a lunch talk in progress, never an empty room").
 - **No text, logos, UI, writing on boards** in generated images (no exceptions for new countries, user 2026-11-21 and
   2026-11-25; Pakistan Customized's PNG hero is the only kept exception). Real text stays in the HTML.
-- One consistent look across the page (same lighting, grade, style; recurring people described once in the style header).
+- One consistent look across the page (same lighting, grade, style).
 - File names: lowercase words joined by hyphens, as the product's pattern (`shared/PIPELINE.md` → Products at a glance).
 - **Never keep a mock-up crop as a final photo** (user, 2026-11-24): a final photo is at least twice as wide as its slot
   on a 1440 px screen; say its size first.

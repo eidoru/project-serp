@@ -164,3 +164,15 @@ heading block, level with the H2 (`align-self:start` + 20px), not at its base: F
 54 → 8px (1440). Two-column headings only (column ≥921px); below that the heading is one column as before. Hero and
 Audience taglines unchanged. 12f89998d571cca8 → ae117517ea555367 (the save call timed out in the hidden pane; sha read
 back, one copy of the rule); `kti.report` clean at 5 widths.
+
+## Tweaks 6 (2026-11-30) · website unchanged, sha `ae117517ea555367`
+User: "Can you regenerate new images? I noticed that the images used for the live webpage is the same woman. Please
+follow the template's images as your inspiration." Cause: the mock-up itself shows one woman (printed kurta) in all four
+photo slots, and the Stage 4 prompts copied her into every photo; hero and workplace were also near-identical shots of
+the same three people. Rewrote IMG-01 to IMG-04 in `image-prompts.md`: each photo keeps its mock-up scene, framing, face
+positions and light, but has its own people and nobody repeats (hero: woman in a teal kurta, older man in a charcoal
+blazer · workplace: a different event, woman in a rust kurta and a Sikh man in a grey jacket · delivery: speaker in her
+forties in a green handloom sari · CTA: young man in a sky-blue shirt and beige blazer). New file names end `-2` so the
+old uploads stay until the swap. Backdrops BG-01 to BG-08 unchanged (no people). Nothing saved to the website: the user
+generates the photos in ChatGPT, uploads them, then the swap is `kti.finalPhotos` (`check-photos.py --map`).
+Written down: `shared/rules/image-prompt-rules.md` (each photo its own people). Say "one-off" to keep it to India.
