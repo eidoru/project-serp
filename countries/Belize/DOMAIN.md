@@ -105,7 +105,7 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | done 2026-11-27 (live) |
+| Status | done 2026-11-30 (live) |
 | Page title (= H1) | Customized Corporate Training in Belize |
 | Page slug | customized-corporate-training-in-belize |
 | Page post ID | **84936** (published 2026-11-27 on the user's word; created 2026-11-26 by `kti.create`; template 100% Width; saved sha `2c4b87e890047f1c`, Stage 4 final photos 2026-11-27) |
@@ -113,8 +113,8 @@ Other course pages: HR `/human-resource-management-training-course-in-belize/` �
 | Preview URL | https://belize.knowlesti.com/?page_id=84936&preview=true |
 | Live URL | https://belize.knowlesti.com/customized-corporate-training-in-belize/ (published 2026-11-27, user: "Publish it") |
 | Customized form ID | **84933** "Customized Training Enquiry (Belize)" (imported 2026-11-26 from Pakistan 84407, localised: `bz` "622 1234", subject *Customized Corporate Training Enquiry (Belize)*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#034D64`, heading "Customized Training Enquiry"; `check-form.py` OK; the re-export's sha `d2839498e7c22236` = the imported file) |
-| Final images | 2026-11-27: IMG-01 hero **85006** (v2) · BG-02 enquiry **84996** · IMG-02 fit **85005** (v2) · IMG-03 CTA **84994** (`customized-corporate-training-belize-*.webp`; hero and fit `-v2`, Tweaks 7; alt text set) |
-| Featured image · Yoast | **85006** (the v2 hero, Tweaks 7); og:image = the hero (Yoast re-read it after a second `kti.settings`, 2026-11-27) |
+| Final images | 2026-11-30 (re-upload after the user's deletion): IMG-01 hero **85035** · BG-02 enquiry **85037** · IMG-02 fit **85034** · IMG-03 CTA **85036** (`customized-corporate-training-belize-*.webp`, no `-v2` names any more; src `?v=20261130`; alt text set) |
+| Featured image · Yoast | **85035** (the hero, 2026-11-30); og:image = the hero |
 
 Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` hold unless a job command says otherwise;
 note any other answer here with its date.
@@ -158,7 +158,7 @@ other answer here with its date.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | done 2026-11-27 |
+| Status | done 2026-11-30 |
 | Course staging page title | 21'st Century Skills In The Workplace Training Course in Belize (as saved; the H1 of the rebuild drops the stray apostrophe) |
 | Course staging page URL | https://belize.knowlesti.com/21st-century-skills-in-the-workplace-course-belize/ (**slug differs** from the usual `…-training-course-in-belize`: never change it) |
 | Course staging post ID | **84390** (publish, modified 2024-06-11; template *Default* (`""`), not 100% Width; no Code Block (old Avada builder content, 93 KB raw, raw sha `bad9fc237c0890e7`); revisions on (3); two WPForms shortcodes 84487, 84468 in the old content; 2026-11-26). **Stage 2, 2026-11-26:** one Code Block (encoded), 100% Width, title bar / footer widgets / copyright / first featured image off, Yoast set; page column 1009px at a 1024px window; saved sha `5a565c4a9c991f17` |
@@ -167,7 +167,7 @@ other answer here with its date.
 | Currency | **SGD** (as page 84390 shows; default 8, user: "Approve defaults", 2026-11-26) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | Lunch Talk 60 min **SGD 889.97** per session · Half Day **SGD 389.97** · 1 Day **SGD 589.97** · 2 Days **SGD 789.97** per participant; "Discounts available for…" (page 84390, 2026-11-26). Not used: **USD 679.97 · 259.97 · 419.97 · 569.97** (Time Management, Customer Service, Sales, Strategic Thinking, Emotional Intelligence, Team Building pages) and **USD 1,019.96 · 389.96 · 629.96 · 854.96** (Project Management, HR, Agile PM, Digital Storytelling pages) — the same choice as India, Pakistan and New Zealand |
 | Top 6 course categories | Leadership `/leadership-training-courses-in-belize/` (84099) · Communication Skills `/interpersonal-communication-skills-training-courses-workshops-in-belize/` (82470) · Customer Service `/corporate-training-courses-in-belize/#tab-71c77aff1ee6eda6508` · Sales `…#tab-2e8a1b482ba5be537cb` · Problem Solving & Decision Making `…#tab-00648c0cedb1c9c94d5` · Teamwork and Collaboration `…#tab-2a50de5ad2da7f3d9cf` (the other category pages are empty; Pakistan's pattern; 2026-11-26) |
-| Image library | **None on the site** (2026-11-30): the user deleted the 2026-11-27 library (84983–84993) and its prompts, and asked for new images as if there had never been any. New `image-prompts.md` written 2026-11-30 (11 photos, `course-belize-img-<nn>-<slot>.webp`, `corporate-training/images/`); the new Media IDs go here after the upload. IMG-12/13 not used. Reuse them on every course page of this domain |
+| Image library | 2026-11-30 (new library after the user's deletion of 84983–84993): IMG-01 hero **85033** · 02 apply **85032** · 03 scenarios **85031** · 04 choose **85030** · 05 audience **85029** · 06 assess **85028** · 07 local **85027** · 08 formats **85026** · 09 resources **85025** · 10 evidence **85024** · 11 CTA **85023** (`course-belize-img-<nn>-<slot>.webp`; src `?v=20261130`; alt text set; featured = 85033). IMG-12/13 not used. Reuse them on every course page of this domain |
 
 Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unless a job command says otherwise; note
 any other answer here with its date.
