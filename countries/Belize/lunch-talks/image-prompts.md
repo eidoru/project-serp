@@ -1,8 +1,9 @@
 # Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in Belize
 
 **Where to run:** ChatGPT → Codex · project **"KTI - Belize"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. Generate the 3 images in order, one per block, each as a **.webp** file with the
-exact file name and pixel size given.
+Paste this whole file in one message. **2026-11-30: generate only IMG-01 Hero v3** (open the template slice it names
+first); IMG-02 and IMG-03 are final and already on the site. Save it as a **.webp** file with the exact file name and
+pixel size given.
 
 ## Saving (read this before generating)
 - Save each finished image **only** as a `.webp` file, with the exact file name and pixel size in its block, in
@@ -25,44 +26,58 @@ exact file name and pixel size given.
   blazers over open-collar shirts, pale-blue shirts with rolled sleeves, plain blouses. Some wear plain teal lanyards with
   blank cards.
 - Real skin texture, natural hair, genuine warm expressions. Nobody looks at the camera.
-- IMG-01 and IMG-03 show the **same woman**: mid-thirties, Creole Belizean, dark-brown skin, shoulder-length
-  voluminous dark curly hair, small gold hoop earrings, beige blazer over a plain white top.
+- **Each photo has its own people** (rule, 2026-11-30): IMG-03 (final) shows a Creole woman in a beige blazer with
+  voluminous curly hair and gold hoops, a Maya man in a white guayabera and a young man in a pale-blue shirt with a teal
+  lanyard. **None of them appears in IMG-01**, and IMG-01's people look clearly different from them.
 - The full rectangle is photo: no curves, frames or borders. No text, handwriting, logos, watermarks or brand names.
 - **Output: .webp**, at the exact pixel size of each block, under about 400 KB.
 
 ---
 
-### IMG-01: Hero
-- **File name:** fear-of-networking-lunch-talk-belize-hero-v2.webp
+### IMG-01: Hero (v3, 2026-11-30: like the template's hero photo, the whole group inside what a laptop shows)
+- **File name:** fear-of-networking-lunch-talk-belize-hero-v3.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
-- **Replaces:** Media ID 84967 (fear-of-networking-lunch-talk-belize-hero.webp, too wide a view; user, 2026-11-27)
-- **Alt text:** Colleagues in Belize smiling and talking over coffee at a networking break on a seaside terrace
-- **Placement:** Hero, right side of a deep-teal band, the full height of the band. The page fades the left half of what
-  shows into the band (as the mock-up's headline overlaps its foreground man). A 1440 px screen shows the middle 64% of
-  the width (18–82% across); big screens show the full width with the top and bottom 9% cut. So: the whole group sits in
-  **18–82% across**, every head between **10% and 60% down**, and the outer 18% on each side is only more of the same
-  blurred terrace.
+- **Replaces:** Media ID 84967 (fear-of-networking-lunch-talk-belize-hero.webp, the first, too-wide photo still on the
+  site; v2 was never uploaded)
+- **Alt text:** Colleagues in Belize laughing and talking over coffee at a networking break on a seaside terrace
+- **Reference, open it first:** `countries/Belize/lunch-talks/templates/sections/template-1-s01.png`, the photo on its
+  right half. **Recreate that scene:** four colleagues talking over coffee close to the camera on a seaside terrace, the
+  same poses, camera angle, shot size, expressions and light, as a real photograph, **with the people below**, not the
+  mock-up's. Leave out its lines, dots and handwriting (no text anywhere).
+- **Why v3 (measured 2026-11-30):** the hero slot is about square on laptops, so a 1280 px screen shows only **26–74%
+  across** of this image (1024 px: 25–75%, 1440 px: 18–82%), its left half fading into the deep-teal band. v2 put the
+  left man at 11–43% and the right woman at 62–90% across, so both were cut in half. **The whole group must fit inside
+  28–72% across.**
+- **Placement:** Hero, right of the deep-teal text panel, the full height of the band. Shown at 1024–1280 px: 25–75%
+  across, the full height (fading from see-through at its left edge to solid at about 50% across); 1440 px: 18–82%;
+  1920 px: 7–93%; 2560 px: the full width, 5–87% down. Tablets show the whole image as a rounded 16:9 block; phones hide
+  it. So: **all four people sit inside 28–72% across**, standing close together in a small huddle; every face between
+  **28% and 56% down**; **0–27% across** is only the blurred terrace (glass doors, a white column, plants); **73–100%
+  across** is only palms, beach and sea (no person, no part of a person).
 - **Prompt:** Close, candid **waist-up** photo of four colleagues at a networking coffee break on an open seaside terrace in
-  Belize City, shot at eye level with an 85mm lens: the people **fill the full height of the frame**, cut at the waist
-  by the bottom edge, faces large. Everyone holds a white coffee cup.
-  1. **Left foreground**, from 18% to about 42% across, close to the camera and sharp: a Creole Belizean man in his
-     thirties in profile facing right, towards the woman: short black hair, trimmed beard, black-rimmed glasses, navy
-     suit over a light-blue shirt, a white cup low in his hand. His head runs from about 10% to 45% down; his face is at
-     about 33% across.
-  2. **Centre**, sharp and the focus: the woman in the beige blazer and white top, small gold hoops, voluminous curly hair,
-     smiling broadly at him with her teeth showing, her left hand open in a natural gesture, a white cup in her right
-     hand at chest height. Her face is at about 49% across and 38% down; her shoulders fill about 40–60% across.
-  3. **Right, a step behind**, slightly soft: a Mestizo man in a pale-blue shirt with a teal lanyard and a blank badge,
-     smiling as he listens, a cup in his hand. Face at about 66% across and 42% down.
-  4. **Right foreground**, close to the camera and blurred: a woman in profile facing left, towards the group: dark hair
-     tied back, gold hoop earring, black blazer, a cup low in front of her. Face at about 76% across and 55% down; her
-     shoulder runs to about 84%.
-  Behind them, softly blurred: a woman in navy further back between the two men, the dark steel frames of tall glass
-  doors and white columns along the top, palm trees, and on the right a bright turquoise Caribbean Sea with a pale beach
-  under a light-blue sky. Bright daylight in open shade. The outer 18% on each side continues this blurred terrace,
-  palms and sea, with no faces.
-- **Avoid:** a wide or full-length view, small figures, empty floor in the lower half, text, handwriting, logos, readable
-  badges, people looking at the camera, distorted hands.
+  Belize City, shot at eye level with an 85mm lens. The people **fill the full height of the frame**, cut at the waist by
+  the bottom edge, faces large, and stand close together in the **middle of the picture**, overlapping a little. Everyone
+  holds a white coffee cup.
+  1. **Left foreground**, close to the camera and sharp: a Creole Belizean man in his late thirties in profile facing
+     right, towards the woman: short black hair, trimmed beard, black-rimmed glasses, navy suit over a light-blue shirt, a
+     white cup low in his hand. Face at about **36% across and 30% down**; his head from about 14% to 46% down; his back
+     and shoulder run left to about **29% across, no further**.
+  2. **Centre**, sharp and the focus: a Garifuna Belizean woman in her late twenties, deep-brown skin, shoulder-length
+     slim box braids, small silver stud earrings, an **ivory linen blazer over a soft pale-teal top**, laughing warmly at
+     him with her teeth showing, one hand open in a natural gesture, a white cup in the other at chest height. Face at
+     about **49% across and 36% down**; her shoulders fill about 42–57% across.
+  3. **Right, a step behind**, slightly soft: a Mestizo man in his late forties, short salt-and-pepper hair, clean-shaven,
+     a light-grey blazer over a white open-collar shirt, a plain teal lanyard with a blank card, smiling as he listens,
+     a cup in his hand. Face at about **59% across and 40% down**.
+  4. **Right foreground**, close to the camera and softly blurred: a Mestiza woman in her forties in profile facing left,
+     towards the group: dark hair in a low bun, a small pearl stud, a black blazer, a cup low in front of her. Face at
+     about **65% across and 52% down**; her bun and shoulder end by **71% across**.
+  Behind them, softly blurred: **on the left (0–27% across)** the dark steel frames of tall glass doors, a white column
+  and potted plants; **on the right (73–100% across)** palm trees and a bright turquoise Caribbean Sea with a pale beach
+  under a light-blue sky. Bright daylight in open shade, the same light and grade as the CTA photo.
+- **Avoid:** anyone outside 28–72% across or cut by the left or right edge, a wide or full-length view, small figures,
+  empty floor in the lower half, a woman in a beige blazer with curly hair and gold hoops (that is the CTA photo), a white
+  guayabera, text, handwriting, logos, readable badges, people looking at the camera, distorted hands or extra fingers.
 
 ### IMG-02: Delivery (Onsite lunch talk in progress)
 - **File name:** fear-of-networking-lunch-talk-belize-delivery.webp

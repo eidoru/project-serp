@@ -115,3 +115,10 @@ Saved on top of the Stage 4 photos (`Lunch Talk · 3 Photos`, rows 10–11), whi
 | # | The user's item | Change |
 |---|---|---|
 | 1 | Footer: include the Customized Training link | Quick Links: Home · Corporate Training Courses · Lunch Talks · **Customized Training** (`/customized-corporate-training-in-belize/`, new tab) · About Us · Contact Us, as on the course page. The Customized page (84936) is still a **draft**, so the link is a 404 until it is published |
+
+## Tweaks 3 · 2026-11-30 (sha 585b063462de7dba, no website change)
+| # | The user's item | Change |
+|---|---|---|
+| 1 | Regenerate the lt-hero image | IMG-01 **v3** prompt (`…-hero-v3.webp`). Measured with `kti.slotsAt`: the hero slot is 0.85–1.12:1 at 1024–1440 px, so a 1280 px laptop shows only 26–74% across of the 16:9 photo (left half fading). v2 (made 2026-11-27, never uploaded; on disk as `…-hero.webp`) put its left man at 11–43% and right woman at 62–90%: both cut in half. v3 keeps all four people inside 28–72% across, faces 28–56% down, and gives the hero its own people (the CTA's woman in the beige blazer is out: rule *Each photo has its own people*). Media 84967 (v1) is still in the slot |
+- Nothing new to learn: the 2026-11-30 rule *Fit the whole group inside the window…* already covers it (this page had
+  been prompted before it was written).
