@@ -2,6 +2,16 @@
 
 Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 4 follow-up 4, sha 51449e55391454cc)
 
+## Round 8 · All pages · Tweaks 1 · 2026-11-30 · saved live (sha 4dffd249e404a8eb → b8d406520750d522)
+**The list (user, `/all-pages Belize tweaks`):** change the map, a floating / transparent map, on all pages · the CTA must not be a copy of the hero with a facts strip at its foot; follow the course page CTA (a strip, but not facts) · no arrows in the hero and CTA buttons.
+| # | Item | What changed |
+|---|---|---|
+| 1 | Map | the floating map (it had no card already) |
+| 2 | CTA | unchanged: it is the model (U33) |
+| 3 | Buttons | the arrow removed from "Enquire about this course" in the hero and the CTA |
+
+Map (all three pages): `map-config.json` → `page.float` (new in `kti_build`): a blurred shadow under the land (6, 18 px, 26% `#0A3442`) and a 5 px raised edge in `#7FA98A`; viewBox 440×496; the SVG on each page = the module output (sha c9f58df45e5e8b25). Learned → `shared/rules/design-rules.md` U32 (no arrows in hero / CTA buttons) and U33 (the CTA is not a copy of the hero; the course CTA is the model); the floating map is a Belize decision (`layout-rules.md` → maps; say "rule" to make every country's map float).
+
 ## Round 7 · Tweaks 6 · 2026-11-30 · website unchanged (sha 9785d24b983441d0)
 
 **The list (user):** regenerate the images ctc-audience and ctc-assess.

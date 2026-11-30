@@ -65,6 +65,10 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
   - The SVG uses classes (`km-land`, `km-borders`, `km-pin`, `km-label`, `km-r1`…): each page's CSS colours them with
     its palette. No sea or neighbouring-country labels.
   - The user's yes to the borders is asked once per country (Stage 0), never per page.
+  - **Floating map** (Belize, user 2026-11-30: "Generate a floating/transparent map. Apply the changes on all pages."):
+    `map-config.json` → `page.float` adds a soft shadow and a thin raised edge under the land (`km-shadow`, `km-depth`;
+    colours in `page.style` → `shadow`, `shadow_op`, `depth`), and the pages show the map with no card or backdrop behind
+    it. A country decision like `style`, not a default (say "rule" to make it every country's).
 
 -check the SVG locally with `rsvg-convert` before pasting.
 

@@ -229,7 +229,7 @@ def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", hal
     decided on one fixed look (Pakistan only, user 2026-11-26); None = this page's palette."""
     st = {"land": land, "edge": edge, "edge_w": 1.3, "borders": "#fff", "borders_w": 1.1, "borders_op": .85,
           "pin": None, "pin_stroke_w": 1.3, "label": text, "label_size": 17, "label_weight": 600, "halo": halo,
-          "halo_w": 4.5, "font": "var(--bf)", **(style or {})}
+          "halo_w": 4.5, "font": "var(--bf)", "shadow": "#0A3442", "shadow_op": .26, "depth": None, **(style or {})}
     if st["pin"]:
         regions = f".{x}-page .kti-map{{--km:{st['pin']}}}"
     else:
@@ -238,6 +238,8 @@ def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", hal
     return f"""
 .{x}-page .kti-map{{width:100%;height:auto;max-width:560px;margin:0 auto;overflow:visible}}
 .{x}-page .kti-map .km-land{{fill:{st['land']};stroke:{st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
+.{x}-page .kti-map .km-shadow{{fill:{st['shadow']};opacity:{st['shadow_op']}}}
+.{x}-page .kti-map .km-depth{{fill:{st['depth'] or st['edge']};stroke:{st['depth'] or st['edge']};stroke-width:{st['edge_w']};stroke-linejoin:round}}
 .{x}-page .kti-map .km-borders{{fill:none;stroke:{st['borders']};stroke-width:{st['borders_w']};stroke-linejoin:round;opacity:{st['borders_op']}}}
 .{x}-page .kti-map .km-pin,.{x}-page .kti-map .km-dot{{fill:var(--km);stroke:#fff;stroke-width:{st['pin_stroke_w']}}}
 .{x}-page .kti-map .km-eye{{fill:#fff}}

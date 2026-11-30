@@ -66,7 +66,7 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a smootherstep fade (transparent → solid at 56%, 14 stops, Tweaks 5, U27); gradient facts strip with solid colour icon tiles, 36 px under the buttons, every title and line on one line (Tweaks 5, U30): 4 across from a 1080 px column, 2×2 from 660, 1 column below; no hand line |
+| 1 | Hero | white with a teal dot grid bottom-left; plain teal eyebrow, "in Belize" teal; text column ≥ 620 px (buttons on one row); photo right with a smootherstep fade (transparent → solid at 56%, 14 stops, Tweaks 5, U27); gradient facts strip with solid colour icon tiles, 36 px under the buttons, every title and line on one line (Tweaks 5, U30): 4 across from a 1080 px column, 2×2 from 660, 1 column below; no hand line; no arrows in the buttons (U32, 2026-11-30) |
 | 2 | Glance | plain pale sea (Tweaks 4); left: label "Course at a glance" + H2 "What is the … Training Course?" + intro and answer as two plain paragraphs; right: one white fact sheet (hairline teal border), three rows in one format (solid icon tile, coloured label, one plain line; no chips, Tweaks 4 follow-up) and dividers: Focus · Designed for · Outcomes |
 | 3 | Why | white, amber dots; text left, 2×2 point cards right |
 | 4 | Challenges | pale sea, teal grid; three-column white table, coloured column heads, arrows |
@@ -90,8 +90,8 @@ No two neighbours share a look. Cards are white everywhere (Tweaks 3).
 | 22 | Reviews | pale sea, coral dots; 3 cards: flat tinted top with quote badge + logo plate, quote, company |
 | 23 | FAQ | cream, navy grid; two columns of 5 white rows, coloured number chips |
 | 24 | Top 6 | white, coral dots; 3×2 course cards (Tweaks 4, as the Belize Lunch Talk's Top 6): tinted header in the card colour with a dot block, solid icon tile on a white ring overlapping it, title, line, "View courses" + tinted arrow circle (solid on hover); hairline border; no pill + deep-teal band |
-| 25 | Locations | pale sea, amber grid (T7 §21): the country map, left (no disc or compass); heading + district card (2 columns, coloured pin tiles, "live online" note) right |
-| 26 | CTA | deep-teal panel, IMG-11 fading in from the right, coral button; no hand line; points strip 34 px under the buttons |
+| 25 | Locations | pale sea, amber grid (T7 §21): the country map, left, **floating** (no disc, compass or card; its own shadow and raised edge, All pages · Tweaks 1, 2026-11-30); heading + district card (2 columns, coloured pin tiles, "live online" note) right |
+| 26 | CTA | deep-teal panel, IMG-11 fading in from the right, coral button (no arrow, U32); no hand line; points strip 34 px under the buttons: the **model CTA** for every product (U33) |
 | 27 | Process | white, teal grid; 5 feature cards joined by coral arrows; no numbers, no rail (vertical with down arrows on narrow) |
 | 28 | Enquire | cream, amber dots; white form card + two white side cards: "trusted partner" promises, "Helpful to include" list (rows share the spare height) with the contact links; from 1000 px the side cards together are exactly the form card's height, below that side by side under the form |
 | — | Footer | global KTI footer, teal accent; Quick Links include Customized Training (user, 2026-11-27; 404 until that draft is published) |

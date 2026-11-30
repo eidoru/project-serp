@@ -130,8 +130,18 @@
       "label_size": 15,
       "label_weight": 700,
       "halo": "#fff",
-      "halo_w": 4
+      "halo_w": 4,
+      "depth": "#7FA98A",
+      "shadow": "#0A3442",
+      "shadow_op": 0.26
     },
-    "approved": "2026-11-26 (user: section map approved with defaults; borders as drawn)"
+    "float": {
+      "dx": 6,
+      "dy": 18,
+      "blur": 9,
+      "depth": 5
+    },
+    "approved": "2026-11-26 (user: section map approved with defaults; borders as drawn)",
+    "float_note": "2026-11-30 (user, All pages · Tweaks 1: 'Generate a floating/transparent map. Apply the changes on all pages.')"
   }
 }

@@ -1,5 +1,15 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## All pages · Tweaks 1, 2026-11-30 (sha 1ad92e0f4cb62c6b → 47ee75914f9fd96f, live)
+**The list (user, `/all-pages Belize tweaks`):** change the map, a floating / transparent map, on all pages · the CTA must not be a copy of the hero with a facts strip at its foot; follow the course page CTA (a strip, but not facts) · no arrows in the hero and CTA buttons.
+| # | Item | What changed |
+|---|---|---|
+| 1 | Map | the floating map; `.ct-mapcard` lost its white card, border and shadow |
+| 2 | CTA | the navy facts strip (Quick reply · Email us · Across Belize, the same strip as the hero's formats band) became a points strip in darker teal `#022F3E`: Tailored to your goals · Practical learning · Support across Belize · Results that matter, each an amber line icon, title and one line; the 4 tick benefits above the buttons dropped (they are the strip's titles now). The email stays in the enquiry section and the footer |
+| 3 | Buttons | arrows removed from the hero and CTA buttons |
+
+Map (all three pages): `map-config.json` → `page.float` (new in `kti_build`): a blurred shadow under the land (6, 18 px, 26% `#0A3442`) and a 5 px raised edge in `#7FA98A`; viewBox 440×496; the SVG on each page = the module output (sha c9f58df45e5e8b25). Learned → `shared/rules/design-rules.md` U32 (no arrows in hero / CTA buttons) and U33 (the CTA is not a copy of the hero; the course CTA is the model); the floating map is a Belize decision (`layout-rules.md` → maps; say "rule" to make every country's map float).
+
 ## Tweaks 9, 2026-11-30 (sha 583d395dbb75fc2f → 1ad92e0f4cb62c6b, live)
 | # | Tweak | What changed |
 |---|---|---|

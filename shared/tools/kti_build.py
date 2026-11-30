@@ -165,6 +165,7 @@ def projection(lon0, lat0, k, lat_c):
 #     "leaders": {"Noida": [78, -22]},                             a dense cluster: the label at dx, dy on a thin line
 #     "pin_r": 7, "label_off": [13, -8],                          optional: pin head radius (default 8) · label dx, dy
 #     "style": {"land": "#D3E5DD", "edge": "#7FAE9D", "pin": "#D9961A", …},   optional: one fixed look (below)
+#     "float": {"dx": 6, "dy": 18, "blur": 9, "depth": 5},       optional: a floating map (shadow + raised edge, no card)
 #     "approved": "2026-11-25 (user: borders as drawn)"
 #   }
 # The SVG has classes only (kti-map, km-land, km-borders, km-r1…, km-pin, km-dot, km-ld, km-label): each page's CSS
@@ -241,7 +242,16 @@ class CountryMap:
             pts = [xy(*q) for r in self.data["country"] for q in r]
             x0, y0 = min(q[0] for q in pts), min(q[1] for q in pts)
             vb = [round(x0) - 12, round(y0) - 12, round(max(q[0] for q in pts) - x0) + 24, round(max(q[1] for q in pts) - y0) + 24]
-        parts = [f'<path class="km-land" d="{land}"/>']
+        parts = []
+        fl = p.get("float")
+        if fl:     # a floating map (user, Belize 2026-11-30): no card behind it; a soft shadow below and a thin raised edge
+            fl = {"dx": 6, "dy": 18, "blur": 9, "depth": 5, **(fl if isinstance(fl, dict) else {})}
+            vb = [vb[0], vb[1], vb[2], vb[3] + fl["dy"] + 2 * fl["blur"]]
+            parts += [f'<defs><filter id="km-blur" x="-15%" y="-15%" width="130%" height="130%">'
+                      f'<feGaussianBlur stdDeviation="{fl["blur"]}"/></filter></defs>',
+                      f'<path class="km-shadow" d="{land}" transform="translate({fl["dx"]} {fl["dy"]})" filter="url(#km-blur)"/>',
+                      f'<path class="km-depth" d="{land}" transform="translate(0 {fl["depth"]})"/>']
+        parts.append(f'<path class="km-land" d="{land}"/>')
         if p.get("borders"):
             rings = [r for m in self.data.get("municipalities", self.data.get("provinces", [])) for r in m["rings"]]
             parts.append(f'<path class="km-borders" d="{_path(rings, xy, simp["borders"], simp["min_ring"])}"/>')
