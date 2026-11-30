@@ -2,6 +2,22 @@
 
 Signed off: 2026-11-27 (user: "start the next stage", after Tweaks 4 follow-up 4, sha 51449e55391454cc)
 
+## Round 7 · Tweaks 6 · 2026-11-30 · website unchanged (sha 9785d24b983441d0)
+
+**The list (user):** regenerate the images ctc-audience and ctc-assess.
+
+| # | Section | Change |
+|---|---|---|
+| 1 | Audience | new prompt **IMG-05 v3** (`…-audience-v3.webp`), same slot and safe area. The v2 photo (three colleagues standing in a row) left the mock-up's scene and its people echoed others (the white-shirt man ≈ IMG-07's, curls ≈ IMG-08's facilitator). v3 goes back to the mock-up's photo (T2 §04: one professional, chin on hand with a pen, smiling, laptop at the edge, window) with her own person: a Maya woman in a mustard blouse, hair loose, pearl studs, a blurred colleague's shoulder in front for the library's depth |
+| 2 | Assessment | new prompt **IMG-06 v3** (`…-assess-v3.webp`). The v2 photo was flat (no foreground, empty wall over the upper half) and its people looked like others (ponytail woman ≈ IMG-08/09). v3: a tighter, candid progress check across the table corner: an East Indian Belizean facilitator in his fifties (moustache, rimless glasses, charcoal shirt) and a young Creole participant (sage shirt), a blurred monstera leaf in front |
+
+Style header: Woman A now IMG-01 only, and the v3 people appear in no other photo (the 2026-11-30 shared rule). Nothing
+saved to the website: the v1 photos (Media 84989 / 84988) stay until the user uploads the v3 files; then the swap is
+`kti.finalPhotos` (`check-photos.py --map`). The v2 files stay in `images/` (unprompted, flagged by the checker; also in
+git at 40a6994) until the swap. Not changed: IMG-01 and IMG-03 still share Woman B and Man D (final photos).
+
+**Learned:** nothing new: the 2026-11-30 rules (mock-up's photo first, each photo its own people) already cover it.
+
 ## Round 6 · Tweaks 5 · 2026-11-27 · saved live (sha 9785d24b983441d0)
 
 **The list (user):** 1. change the image prompts for ctc-audience, ctc-assess, ctc-local · 2. hero facts strip: don't wrap

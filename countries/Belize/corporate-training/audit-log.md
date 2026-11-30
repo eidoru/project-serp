@@ -24,3 +24,4 @@
 | 20 | 2026-11-27 | 4 | Layout signed off (user: "start the next stage"); page sha `51449e55391454cc` unchanged; slots measured at 8 widths (`kti.slotsAt`); `image-prompts.md` written: 11 images (IMG-01…11), check-photos parses all 11 | nothing |
 | 21 | 2026-11-27 | 4 | Final photos: 11 swapped by `kti.finalPhotos` (Media 84983–84993), alt text + featured image (84993) set → sha `8531dae6ca5b15f8`; `kti.report` clean at 5 widths (footer Customized link 404, expected); Status done | live |
 | 22 | 2026-11-27 | 3 | Tweaks 5: hero facts on one line (4 → 2×2 → 1), hero fade smootherstep to 56%; `kti.edit` → sha `9785d24b983441d0`; `kti.report` clean at 5 widths; new prompts IMG-05/06/07 v2, images pending | live |
+| 23 | 2026-11-30 | 3 | Tweaks 6: new prompts IMG-05 v3 (mock-up pose, own person) and IMG-06 v3 (closer one-to-one check, own people); check-photos parses 11; images pending | nothing |
