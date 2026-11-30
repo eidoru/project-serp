@@ -32,7 +32,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Form "From" | **Knowles Training Institute Belize · clyde@ssgc.group** (= the WP Mail SMTP sender and name, 2026-11-26) |
 | Phone default | Belize `bz` +501 (placeholder "622 1234") |
 | Server stable? | Yes: 49 page requests and every REST call answered 200 on 2026-11-26 |
-| Caching | Cloudflare in front: uploads cached 186 days (`max-age=16070400`). Pages `cf-cache-status: DYNAMIC`, yet the plain URL of 82619 served a copy from before the 2026-11-30 save (no cache plugin active, so a host cache); a query string gets the saved page (2026-11-30) |
+| Caching | Cloudflare in front: uploads cached 186 days (`max-age=16070400`). Pages `cf-cache-status: DYNAMIC`, yet the plain URL of 82619 served a copy from before the 2026-11-30 save (no cache plugin active, so a host cache); it expired by itself about 3 minutes after the save. A query string gets the saved page at once (2026-11-30) |
 | Access confirmed on | 2026-11-26 — Claude (Opus 5.5), the Claude app's built-in browser, the user already signed in |
 
 ## URLs
