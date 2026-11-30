@@ -32,3 +32,4 @@
 | 28 | 2026-11-30 | 3 | All pages · Tweaks 1: floating map, no arrows in hero / CTA buttons (U32); CTA unchanged (the model, U33); sha b8d406520750d522 | live |
 | 29 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: map "look better" → user picked B of 3 (district pastels, reef glow, shadow + raised edge); sha deb786d7af027140 | live |
 | 30 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: CTA trust strip → one quiet line under the buttons (user picked C of 3; U33 rewritten); 2 saves; report clean at 5 widths; sha df0d45c8f5050a69 | live |
+| 31 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: CTA strip back at the foot, each page its own design (LT chips · CT spaced-capitals line · CTC numbers 01–03); U33 rewritten; sha 51f2779a5961fefc | live |

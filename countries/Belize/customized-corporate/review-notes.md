@@ -1,6 +1,6 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
-## All pages · Tweaks 1, 2026-11-30 (sha 1ad92e0f4cb62c6b → 47ee75914f9fd96f → 0871255ebd68a77f after the map follow-up → e72d41ec900111d6 after the CTA follow-up, live)
+## All pages · Tweaks 1, 2026-11-30 (sha 1ad92e0f4cb62c6b → 47ee75914f9fd96f → 0871255ebd68a77f after the map follow-up → e72d41ec900111d6 after the CTA follow-up → 89108ff81c13f36b after the strips follow-up, live)
 **The list (user, `/all-pages Belize tweaks`):** change the map, a floating / transparent map, on all pages · the CTA must not be a copy of the hero with a facts strip at its foot; follow the course page CTA (a strip, but not facts) · no arrows in the hero and CTA buttons.
 | # | Item | What changed |
 |---|---|---|
@@ -9,6 +9,7 @@
 | 3 | Buttons | arrows removed from the hero and CTA buttons |
 | 4 | Map, follow-up ("make the map look better") | three styles shown side by side in the page tab (A reef glow + lit green · B district colours · C teal relief); user picked **B**: each district its own pastel (Orange Walk sand · Corozal peach · Belize sea · Cayo sage · Stann Creek lilac · Toledo mint), white district lines 1.8, a faint turquoise reef glow round the coast and cayes, plus the shadow and raised edge. `map-config.json` → `reef`, `districts`, `style.dists`; new `kti_build` / `map_css` options. Map SVG sha 4bf35ba65715c863 |
 | 5 | CTA trust points, follow-up ("find a different way… it looks similar to the facts strip in the Hero section") | three treatments shown side by side on the Customized CTA (A chips under the buttons · B white card over the photo · C one quiet line); user picked **C**: the bottom strip removed, the titles in one line under the buttons with a hairline above and amber dots between (no icons; the short lines dropped); a wrapped row never starts with a dot. U33 rewritten |
+| 6 | CTA strips, follow-up ("vary the styles for each web page … not too radically different … keep the same structure as before but the strips at the bottom edge should be a different design") | a centred-layout / inset-card draft was shown and turned down; final: each CTA back to its band + photo + buttons + strip at the bottom edge, the trust line under the buttons removed, and each page its own strip: Lunch Talk ticked chips on the translucent strip · Customized a light band with one spaced-capitals line · course page outlined numbers 01–03 with title and line. U33 rewritten |
 
 Map (all three pages): `map-config.json` → `page.float` (new in `kti_build`): a blurred shadow under the land (6, 18 px, 26% `#0A3442`) and a 5 px raised edge in `#7FA98A`; viewBox 440×496; the SVG on each page = the module output (sha c9f58df45e5e8b25). Learned → `shared/rules/design-rules.md` U32 (no arrows in hero / CTA buttons) and U33 (the CTA is not a copy of the hero; the course CTA is the model); the floating map is a Belize decision (`layout-rules.md` → maps; say "rule" to make every country's map float).
 
