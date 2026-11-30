@@ -1,6 +1,6 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
-## All pages · Tweaks 1, 2026-11-30 (sha 1ad92e0f4cb62c6b → 47ee75914f9fd96f, live)
+## All pages · Tweaks 1, 2026-11-30 (sha 1ad92e0f4cb62c6b → 47ee75914f9fd96f → 0871255ebd68a77f after the map follow-up → e72d41ec900111d6 after the CTA follow-up, live)
 **The list (user, `/all-pages Belize tweaks`):** change the map, a floating / transparent map, on all pages · the CTA must not be a copy of the hero with a facts strip at its foot; follow the course page CTA (a strip, but not facts) · no arrows in the hero and CTA buttons.
 | # | Item | What changed |
 |---|---|---|
