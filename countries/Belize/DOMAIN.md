@@ -32,6 +32,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Form "From" | **Knowles Training Institute Belize · clyde@ssgc.group** (= the WP Mail SMTP sender and name, 2026-11-26) |
 | Phone default | Belize `bz` +501 (placeholder "622 1234") |
 | Server stable? | Yes: 49 page requests and every REST call answered 200 on 2026-11-26 |
+| Caching | Cloudflare in front: uploads cached 186 days (`max-age=16070400`). Pages `cf-cache-status: DYNAMIC`, yet the plain URL of 82619 served a copy from before the 2026-11-30 save (no cache plugin active, so a host cache); a query string gets the saved page (2026-11-30) |
 | Access confirmed on | 2026-11-26 — Claude (Opus 5.5), the Claude app's built-in browser, the user already signed in |
 
 ## URLs
@@ -132,13 +133,13 @@ note any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | done 2026-11-27 |
+| Status | done 2026-11-30 |
 | Staging page title | 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize |
 | Staging page URL | https://belize.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-belize/ |
 | Staging post ID | **82619** (a *page*; publish; before the job: template default, 8 revisions, raw 12 682 bytes. Stage 2, 2026-11-26: 100% Width, Code Block encoded, page column 1095px at a 1440px window) |
 | Staging edit URL | https://belize.knowlesti.com/wp-admin/post.php?post=82619&action=edit |
 | Lunch Talk form ID | **84934** "Lunch Talks Enquiry in Belize" (imported 2026-11-26 from Qatar 90291, localised: `bz`, subject *New Lunch Talks Enquiry in Belize*, From *Knowles Training Institute Belize · clyde@ssgc.group*, to contact@knowlesti.sg, email in deep teal `#033648` / teal `#0A6370` / coral `#F76249` on cream; `check-form.py` OK; the re-export's sha `13b68599fd4d270f` = the imported file). Reuse it on every talk of this domain |
-| Final images | |
+| Final images | 2026-11-30 (re-upload after the user's deletion): IMG-01 hero **85020** · IMG-02 delivery **85018** · IMG-03 CTA **85019** (`fear-of-networking-lunch-talk-belize-*.webp`, src `?v=20261130` because the names were reused; alt text set). Featured image · Yoast = **85020** |
 | Brand accent colour | coral `#F35C46` (buttons, numbers; `#F76249` averaged, used in the form email) with deep teal `#033648` (hero, CTA band, footer) and teal `#0A6370` (heading accents) on cream `#F8F9F6`; the full palette is in `lunch-talks/DESIGN.md` |
 
 Decisions: the defaults in `products/lunch-talks/LUNCH-TALK.md` hold unless a job command says otherwise; note any
