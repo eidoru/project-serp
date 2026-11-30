@@ -1,5 +1,14 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 8, 2026-11-30 (sha f9a152960d375050, live, unchanged)
+| # | Tweak (user) | Done |
+|---|---|---|
+| 1 | "Regenerate the image for the ct-hero" | The v3 photo (generated 2026-11-28, never uploaded) was checked against the live slot: at 1024–1440 px the slot is about square (499×510 at 1440), so a 16:9 photo at `object-position:60% 40%` shows only **27–82% across**, solid from about 51%; 1920 shows 14–91%, 2560 the full width (4–94% down); 1280 and tablets the whole image with the top 30% fading. A preview of v3 cropped and faded at 1440 cut the right-hand woman in half and the flag, with the front woman in the fade. New prompt **IMG-01 v4** (`…-hero-v4.webp`): the same template scene with the four people **inside 44–80% across**, 0–40% window, 80–100% wall. v2 (85006) stays on the page until v4 is uploaded |
+
+The local `…-hero-v3.webp` stays in `images/` (not tracked by git) until the user says to remove it.
+Written down: `shared/rules/image-prompt-rules.md` (check a hero's visible window per width, keep the group in it with a
+margin, preview the generated photo cropped before the upload).
+
 ## Tweaks 7, 2026-11-27 (sha 2c4b87e890047f1c → f9b4eaae77130615, live)
 | # | Tweak (user) | Done |
 |---|---|---|

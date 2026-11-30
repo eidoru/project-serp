@@ -77,6 +77,12 @@ those labels exactly.
   down, and an "Avoid: a wide or full-length view, small figures, empty floor". Put the mock-up's composition, at its own
   shape, into the part of the frame a 1440 px screen shows, and fill only the extra width with background. Never shrink
   the people to clear a safe area: a faded or overlapped side may hold a foreground person, as the mock-up's does.
+- **Fit the whole group inside the window a 1440 px screen shows, with a margin** (Belize, 2026-11-30): a hero slot that
+  is about square at 1024–1440 px shows only about 55% of a 16:9 photo's width (Belize: 27–82% across). Work the window
+  out per width from the slot size and `object-position`, keep every person (hair and shoulders too, not only the face)
+  at least 2% inside it, and say in the prompt what fills the parts only big screens show ("80–100%: wall only, no
+  person"). Before the upload, preview the generated photo cropped and faded as the slot does at 1440 px (`ffmpeg` crop +
+  `geq` fade) and look at it: Belize's v3 hero passed its own numbers but cut the right-hand woman in half.
 - Every photo is **set in the domain's country**: local people, offices, landmarks. Image content matches the checklist
   description for its section (e.g. Lunch Talks §7 "a lunch talk in progress, never an empty room").
 - **No text, logos, UI, writing on boards** in generated images (no exceptions for new countries, user 2026-11-21 and
