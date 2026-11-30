@@ -1,9 +1,7 @@
-# Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in Belize
+# Image prompts · 10 Ways To Overcome A Fear Of Networking Lunch Talk in Belize
 
-**Where to run:** ChatGPT → Codex · project **"KTI - Belize"** · model **GPT-6.1 Sol** · thinking effort **High**.
-Paste this whole file in one message. **2026-11-30: generate only IMG-01 Hero v3** (open the template slice it names
-first); IMG-02 and IMG-03 are final and already on the site. Save it as a **.webp** file with the exact file name and
-pixel size given.
+**Where to run:** ChatGPT → Codex, project **"KTI - Belize"**, model **GPT-6.1 Sol**, thinking effort **High**.
+Give it this whole file in one go. 3 images.
 
 ## Saving (read this before generating)
 - Save each finished image **only** as a `.webp` file, with the exact file name and pixel size in its block, in
@@ -15,106 +13,94 @@ pixel size given.
   wrote, folder included.
 - Don't change, rename or delete any other file.
 
----
+## Style (every image)
+- Photorealistic editorial photography, as if shot on a full-frame camera with a 50–85 mm lens, shallow depth of field.
+- **Set in Belize:** bright tropical daylight in open shade, a fresh sea-teal / palm-green / warm-cream colour grade,
+  natural skin tones, gentle contrast. Belizean professionals of mixed backgrounds (Creole, Mestizo, Garifuna, Maya,
+  East Indian, Chinese-Belizean) in light smart-business clothes.
+- Warm, relaxed, genuine expressions: people mid-conversation, never posing for the camera.
+- **Nobody appears in more than one photo.** Each block describes its own people; never reuse a face, hairstyle or
+  outfit from another block.
+- **No text anywhere:** no logos, signs, writing, name badges with words, screens with content, brand marks or
+  watermarks. Lanyard cards are plain and blank.
+- Every number below ("% across", "% down") is measured from the left edge and the top edge of the image.
 
-## Style (applies to every image)
-- Photorealistic, candid corporate photography, **set in Belize**. Shot with an 85mm lens at f/2: the main person sharp,
-  the people nearest the camera large, cropped by the frame and softly blurred.
-- Bright tropical daylight in open shade, gentle shadows, a fresh and warm grade: sea teal, turquoise, palm green,
-  cream, navy and warm skin tones. Never orange or oversaturated.
-- Belizean professionals of mixed backgrounds (Creole, Mestizo, Garifuna, Maya) in light smart-business clothes:
-  blazers over open-collar shirts, pale-blue shirts with rolled sleeves, plain blouses. Some wear plain teal lanyards with
-  blank cards.
-- Real skin texture, natural hair, genuine warm expressions. Nobody looks at the camera.
-- **Each photo has its own people** (rule, 2026-11-30): IMG-03 (final) shows a Creole woman in a beige blazer with
-  voluminous curly hair and gold hoops, a Maya man in a white guayabera and a young man in a pale-blue shirt with a teal
-  lanyard. **None of them appears in IMG-01**, and IMG-01's people look clearly different from them.
-- The full rectangle is photo: no curves, frames or borders. No text, handwriting, logos, watermarks or brand names.
-- **Output: .webp**, at the exact pixel size of each block, under about 400 KB.
-
----
-
-### IMG-01: Hero (v3, 2026-11-30: like the template's hero photo, the whole group inside what a laptop shows)
-- **File name:** fear-of-networking-lunch-talk-belize-hero-v3.webp
+### IMG-01 — Hero
+- **File name:** fear-of-networking-lunch-talk-belize-hero.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
-- **Replaces:** Media ID 84967 (fear-of-networking-lunch-talk-belize-hero.webp, the first, too-wide photo still on the
-  site; v2 was never uploaded)
-- **Alt text:** Colleagues in Belize laughing and talking over coffee at a networking break on a seaside terrace
-- **Reference, open it first:** `countries/Belize/lunch-talks/templates/sections/template-1-s01.png`, the photo on its
-  right half. **Recreate that scene:** four colleagues talking over coffee close to the camera on a seaside terrace, the
-  same poses, camera angle, shot size, expressions and light, as a real photograph, **with the people below**, not the
-  mock-up's. Leave out its lines, dots and handwriting (no text anywhere).
-- **Why v3 (measured 2026-11-30):** the hero slot is about square on laptops, so a 1280 px screen shows only **26–74%
-  across** of this image (1024 px: 25–75%, 1440 px: 18–82%), its left half fading into the deep-teal band. v2 put the
-  left man at 11–43% and the right woman at 62–90% across, so both were cut in half. **The whole group must fit inside
-  28–72% across.**
-- **Placement:** Hero, right of the deep-teal text panel, the full height of the band. Shown at 1024–1280 px: 25–75%
-  across, the full height (fading from see-through at its left edge to solid at about 50% across); 1440 px: 18–82%;
-  1920 px: 7–93%; 2560 px: the full width, 5–87% down. Tablets show the whole image as a rounded 16:9 block; phones hide
-  it. So: **all four people sit inside 28–72% across**, standing close together in a small huddle; every face between
-  **28% and 56% down**; **0–27% across** is only the blurred terrace (glass doors, a white column, plants); **73–100%
-  across** is only palms, beach and sea (no person, no part of a person).
-- **Prompt:** Close, candid **waist-up** photo of four colleagues at a networking coffee break on an open seaside terrace in
-  Belize City, shot at eye level with an 85mm lens. The people **fill the full height of the frame**, cut at the waist by
-  the bottom edge, faces large, and stand close together in the **middle of the picture**, overlapping a little. Everyone
-  holds a white coffee cup.
-  1. **Left foreground**, close to the camera and sharp: a Creole Belizean man in his late thirties in profile facing
-     right, towards the woman: short black hair, trimmed beard, black-rimmed glasses, navy suit over a light-blue shirt, a
-     white cup low in his hand. Face at about **36% across and 30% down**; his head from about 14% to 46% down; his back
-     and shoulder run left to about **29% across, no further**.
-  2. **Centre**, sharp and the focus: a Garifuna Belizean woman in her late twenties, deep-brown skin, shoulder-length
-     slim box braids, small silver stud earrings, an **ivory linen blazer over a soft pale-teal top**, laughing warmly at
-     him with her teeth showing, one hand open in a natural gesture, a white cup in the other at chest height. Face at
-     about **49% across and 36% down**; her shoulders fill about 42–57% across.
-  3. **Right, a step behind**, slightly soft: a Mestizo man in his late forties, short salt-and-pepper hair, clean-shaven,
-     a light-grey blazer over a white open-collar shirt, a plain teal lanyard with a blank card, smiling as he listens,
-     a cup in his hand. Face at about **59% across and 40% down**.
-  4. **Right foreground**, close to the camera and softly blurred: a Mestiza woman in her forties in profile facing left,
-     towards the group: dark hair in a low bun, a small pearl stud, a black blazer, a cup low in front of her. Face at
-     about **65% across and 52% down**; her bun and shoulder end by **71% across**.
-  Behind them, softly blurred: **on the left (0–27% across)** the dark steel frames of tall glass doors, a white column
-  and potted plants; **on the right (73–100% across)** palm trees and a bright turquoise Caribbean Sea with a pale beach
-  under a light-blue sky. Bright daylight in open shade, the same light and grade as the CTA photo.
-- **Avoid:** anyone outside 28–72% across or cut by the left or right edge, a wide or full-length view, small figures,
-  empty floor in the lower half, a woman in a beige blazer with curly hair and gold hoops (that is the CTA photo), a white
-  guayabera, text, handwriting, logos, readable badges, people looking at the camera, distorted hands or extra fingers.
+- **Replaces:** the hero photo slot (its old Media item 84967 was deleted)
+- **Alt text:** Colleagues in Belize talking over coffee at a networking break on a seaside terrace
+- **Placement:** Hero band, right side, the full height of the band. The photo fades out towards its left and is
+  cropped to a nearly square window on laptops: a 1280 px screen shows only **26–74% across**, a 1440 px screen 18–82%,
+  wider screens show more, a 2560 px screen shows the full width but crops 5% off the top and 13% off the bottom. So:
+  **all three people, hair, shoulders and arms included, stay inside 29–71% across**; 0–29% and 71–100% across hold
+  terrace and sea only, **no person and no part of a person**. Heads start below 9% down. Nothing important below 85%
+  down (a fact strip overlaps the foot of the band).
+- **Prompt:** Photorealistic waist-up photo of three Belizean colleagues talking over coffee during a networking break
+  on a bright seaside terrace, a close, friendly group that fills the full height of the frame between 29% and 71%
+  across. **Left person (29–44% across):** a Creole man in his forties, black-rimmed glasses, short neat beard, navy
+  suit jacket over a light-blue open-collar shirt, seen from behind at a three-quarter angle, turned towards the woman,
+  his head at about 36% across and 20% down, holding a white coffee cup low. **Centre person (42–57% across):** a Creole
+  woman in her mid-thirties with voluminous natural curly hair, small gold hoop earrings, a beige blazer over a white
+  top, laughing warmly as she speaks, one open hand gesturing, the other holding a white coffee cup; her face at about
+  49% across and 32% down, facing the camera three-quarters. **Right person (56–71% across), a step behind:** a Mestizo
+  man in his early thirties, short black hair, pale-blue shirt with sleeves rolled, a plain teal lanyard with a blank
+  card, smiling as he listens, coffee cup in hand; his face at about 63% across and 27% down. Faces large and sharp, the
+  group as close as in a real conversation. Behind them, softly out of focus: white terrace columns, a wooden railing,
+  coconut palms and a turquoise Caribbean sea under a pale sky, which also fill the left and right ends of the frame.
+  Bright open shade, soft daylight on the faces, a calm, optimistic mood. Camera at eye level, 85 mm, f/2.
+- **Avoid:** a wide or full-length view, small figures, empty floor, any person or part of a person outside 29–71%
+  across, a fourth person, people looking at the camera, text, logos, badges with words, watermarks, distorted hands,
+  extra fingers.
 
-### IMG-02: Delivery (Onsite lunch talk in progress)
+### IMG-02 — Delivery (Onsite)
 - **File name:** fear-of-networking-lunch-talk-belize-delivery.webp
-- **Dimensions:** 1200×1600 px · **Ratio:** 3:4 · **Format:** .webp
-- **Replaces:** stand-in Media ID 84401 (Leadership-Training-Courses-in-Belize.png)
+- **Dimensions:** 1500×2000 px · **Ratio:** 3:4 · **Format:** .webp
+- **Replaces:** the delivery photo slot (its old Media item 84968 was deleted)
 - **Alt text:** A facilitator leading a lunch talk on networking for seated colleagues in a bright Belize training room
-- **Placement:** Delivery section, a tall panel with rounded corners left of three stacked cards. On laptops and big
-  screens it shows as a tall portrait (only the middle 60–75% of the width shows); on tablets it becomes a wide strip
-  (only the middle third of the height shows, 34–66% down). Keep every face inside 22–78% across and 34–66% down.
-- **Prompt:** Candid photo of a lunch talk in progress in a bright training room in Belize City, taken from the back of the
-  room at seated eye level. In the middle, sharp, a Mestizo facilitator in his early forties with short black hair and a
-  trimmed beard, light-blue shirt with rolled sleeves, stands beside the front table and explains something with one
-  open hand, smiling; his face is at about 50% across and 40% down. In the foreground, close to the camera and blurred,
-  four colleagues seated at white tables in black mesh chairs, seen from behind and in three-quarter profile, their
-  heads at about 55–64% down: a Garifuna woman with short natural hair, a man in a navy blazer, a Maya woman with a long
-  dark braid, a young man in a white shirt. On the tables: neat lunch boxes, glasses of water and small notebooks. Behind
-  the facilitator: large windows with white frames, tall potted plants, palm leaves outside, and a projector screen
-  showing only a plain soft teal colour. Clean, calm, daylight-filled room, every seat in view taken.
-- **Avoid:** text, handwriting, logos, words or charts on the screen, an empty room, people looking at the camera,
-  distorted hands.
+- **Placement:** Delivery section, a rounded panel left of three stacked cards. Its shape changes a lot with the screen:
+  a tall narrow strip on laptops (a 1280 px screen shows only **17–77% across**, the full height) and a wide letterbox on
+  small tablets (only **27–60% down**, the full width). So: **every person stays inside 19–75% across**, and **every
+  face sits between 32% and 56% down**, with the standing facilitator's head no higher than 30% down. 0–28% down: bright
+  wall, windows and ceiling only. 60–100% down: tables, lunch, chairs and torsos only.
+- **Prompt:** Photorealistic photo of a lunch talk in progress in a bright modern training room in Belize City, taken
+  from the side of the room at seated eye level, so the facilitator and the listeners' faces sit at almost the same
+  height in the middle band of the frame. **Facilitator (standing, 22–42% across):** a Garifuna man in his late
+  forties with close-cropped, grey-flecked hair, a crisp white guayabera, speaking with an open-handed gesture and a warm
+  smile; his face at about 32% across and 37% down. **Listeners, seated at white tables in the foreground and middle
+  ground (40–75% across):** a young Maya woman in her twenties with long black hair in a low bun and a mint blouse,
+  smiling and nodding, her face at about 50% across and 50% down; a Mestiza woman in her fifties with a short silver bob
+  and a navy cardigan, laughing, her face at about 63% across and 47% down; and in the nearest foreground, seen from
+  behind at a three-quarter angle, an East Indian-Belizean man in his thirties in a light-grey polo shirt, his head at
+  about 71% across and 54% down. On the white tables: open lunch boxes with salads and wraps, glasses of water and a
+  jug, blank notebooks and pens. Black mesh chairs, a potted palm, large windows on the back wall with blurred green palms
+  outside, soft daylight from the windows. Shallow depth of field on the background, faces sharp, an engaged, friendly
+  mood. 50 mm, f/2.8.
+- **Avoid:** an empty room, a projector screen or TV with anything on it, whiteboards or flip charts with writing, a
+  high or overhead angle, small figures, faces below 56% or above 30% down, people outside 19–75% across, anyone looking
+  at the camera, text, logos, watermarks, distorted hands, extra fingers.
 
-### IMG-03: CTA
+### IMG-03 — CTA
 - **File name:** fear-of-networking-lunch-talk-belize-cta.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
-- **Replaces:** stand-in Media ID 84401 (Leadership-Training-Courses-in-Belize.png)
+- **Replaces:** the CTA photo slot (its old Media item 84969 was deleted)
 - **Alt text:** A smiling professional meeting a new contact at a lunch networking event in Belize
-- **Placement:** CTA, right side of a deep-teal band, the full height of the band. The page fades the **left half** of
-  the photo into the band, a translucent dark strip covers the **bottom 20%**, and it is cropped from a tall 0.8:1 (only
-  the middle 45% of the width shows, on laptops) to a wide 2.25:1 (the top and bottom 10% are cut, on big screens). Keep
-  both faces and the handshake inside 50–74% across and 18–62% down; keep the left 40% calm.
-- **Prompt:** Candid photo at a lunch networking event on a palm-shaded veranda in Belize. Sharp, in the middle right, the
-  woman in the beige blazer laughs warmly as she shakes hands with a new contact; her face is at about 62% across and 33%
-  down. Facing her at about 50–56% across, in three-quarter profile and slightly soft, a Maya Belizean man in his fifties
-  with short grey-black hair in a crisp white guayabera-style shirt, smiling back. At about 74–82% across, further back
-  and blurred, a young Creole man in a pale-blue shirt with a teal lanyard holds a small plate and watches them with a
-  smile. Behind them: a long table with simple lunch plates and glasses, wooden veranda posts, potted palms, and a
-  glimpse of turquoise sea through the palms, softly blurred. The left part of the frame shows only the blurred veranda
-  and greenery. Same light and grade as the hero.
-- **Avoid:** text, handwriting, logos, readable badges, people looking at the camera, a copy of the hero's composition,
-  distorted hands.
+- **Placement:** CTA band, right side, the full height of the band, fading out towards its left; a dark translucent
+  strip with four benefits covers the bottom of the band. The window is set right of centre: a 1280 px screen shows only
+  **33–78% across**, a 1440 px screen 26–83%, a 2560 px screen the full width with 6% off the top and 15% off the bottom.
+  So: **all people, hair and shoulders included, stay inside 36–76% across**, 0–36% and 76–100% across hold venue only,
+  **no person and no part of a person**. Heads start below 9% down; nothing important below 72% down.
+- **Prompt:** Photorealistic waist-up photo of a warm first meeting at a lunchtime networking event on a palm-shaded
+  veranda in Belize. **Main subject (57–75% across):** a Mestiza woman in her late twenties with long straight
+  dark-brown hair over one shoulder, small pearl studs, a sage-green blouse under a light-grey blazer, smiling broadly as
+  she shakes hands; her face at about 66% across and 32% down, turned three-quarters towards the left, sharp and large.
+  **Her new contact (36–53% across), in the foreground:** a Chinese-Belizean man in his thirties with short black hair,
+  a white shirt with rolled sleeves, seen from behind at a three-quarter angle, his hand meeting hers in the middle of
+  the frame; his head at about 44% across and 25% down. **Between and behind them (52–60% across), softly out of
+  focus:** a Creole woman in her fifties with short grey natural hair and a coral scarf, smiling as she watches, her
+  face at about 56% across and 30% down. Behind them: a bright veranda with wooden posts, a buffet table with fruit
+  plates far in the background, palms and a glimpse of turquoise sea, all softly blurred, filling the left and right
+  ends of the frame. Soft open-shade daylight, a friendly, confident mood. Camera at eye level, 85 mm, f/2.
+- **Avoid:** a wide or full-length view, small figures, empty floor, any person or part of a person outside 36–76%
+  across, a fourth person, people looking at the camera, text, logos, badges with words, watermarks, distorted hands,
+  extra fingers.

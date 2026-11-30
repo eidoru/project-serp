@@ -122,3 +122,17 @@ Saved on top of the Stage 4 photos (`Lunch Talk · 3 Photos`, rows 10–11), whi
 | 1 | Regenerate the lt-hero image | IMG-01 **v3** prompt (`…-hero-v3.webp`). Measured with `kti.slotsAt`: the hero slot is 0.85–1.12:1 at 1024–1440 px, so a 1280 px laptop shows only 26–74% across of the 16:9 photo (left half fading). v2 (made 2026-11-27, never uploaded; on disk as `…-hero.webp`) put its left man at 11–43% and right woman at 62–90%: both cut in half. v3 keeps all four people inside 28–72% across, faces 28–56% down, and gives the hero its own people (the CTA's woman in the beige blazer is out: rule *Each photo has its own people*). Media 84967 (v1) is still in the slot |
 - Nothing new to learn: the 2026-11-30 rule *Fit the whole group inside the window…* already covers it (this page had
   been prompted before it was written).
+
+## Photos from scratch · 2026-11-30 (sha 585b063462de7dba, no website change)
+User: image-prompts.md and every image deleted; "treat this as if we never had those images… generate the needed
+images". A new `image-prompts.md` written without the old prompts, from the mock-ups and slots measured today
+(`kti.slotsAt`, 8 widths). The agent cannot generate images: ChatGPT does (rule 11).
+| Slot | File | Size | Window it must fit |
+|---|---|---|---|
+| IMG-01 hero | `…-belize-hero.webp` | 2400×1350 | slot 0.85–2.17:1, object-position 50% 30% → 1280 px shows 26–74% across; people in 29–71%, 3 people (the mock-up's 4 don't fit the window whole) |
+| IMG-02 delivery | `…-belize-delivery.webp` | 1500×2000 | slot 0.45–2.29:1, 42% 40% → 1280 px 17–77% across, 768–920 px 27–60% down; people in 19–75%, faces 32–56% down |
+| IMG-03 CTA | `…-belize-cta.webp` | 2400×1350 | slot 0.79–2.25:1, 60% 30% → 1280 px 33–78% across; people in 36–76%, nothing below 72% (benefit strip) |
+- Each photo has its own people (the mock-ups' beige-blazer woman only in the hero); `DOMAIN.md` → Photo style updated.
+- Same file names as the deleted uploads: if they land in `uploads/2026/11/` again, add `?v=2` (`PIPELINE.md`).
+- Next: preview each generated photo cropped and faded as its slot does at 1280 and 1440 px (rule *Fit the whole group
+  inside the window*) **before** the upload; then upload, then the photos swap (`kti.finalPhotos`, featured = IMG-01).
