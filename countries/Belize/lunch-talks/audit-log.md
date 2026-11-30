@@ -27,3 +27,4 @@
 | 23 | 2026-11-30 | 4 | Check: the plain page URL serves the new page since 14:37 (host cache, about 3 min). Cloudflare still has the 13:30 hero at the plain URL used by og:image until purged | live |
 | 24 | 2026-11-30 | 3 | All pages · Tweaks 1: floating map (no card), CTA strip = 4 points not facts (U33), no arrows in hero / CTA buttons (U32); 3 saves; report clean at 5 widths; sha 5d8214a2406cbb4a | live |
 | 25 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: map "look better" → user picked B of 3 (district pastels, reef glow, shadow + raised edge); sha 0c8c0e5ccead75e5 | live |
+| 26 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: CTA trust strip → one quiet line under the buttons (user picked C of 3; U33 rewritten); 2 saves; report clean at 5 widths; sha 5d71cf356f8e2c9f | live |

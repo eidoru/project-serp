@@ -32,3 +32,4 @@
 | 28 | 2026-11-30 | 3 | Tweaks 9: CTA photo fade made seamless (photo masked at its left edge, eased overlay; tablets unchanged); report clean at 5 widths; sha 1ad92e0f4cb62c6b | live |
 | 29 | 2026-11-30 | 3 | All pages · Tweaks 1: floating map (no card), CTA facts strip → points strip in darker teal, tick list dropped (U33), no arrows in hero / CTA buttons (U32); sha 47ee75914f9fd96f | live |
 | 30 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: map "look better" → user picked B of 3 (district pastels, reef glow, shadow + raised edge); sha 0871255ebd68a77f | live |
+| 31 | 2026-11-30 | 3 | All pages · Tweaks 1 follow-up: CTA trust strip → one quiet line under the buttons (user picked C of 3; U33 rewritten); 2 saves; report clean at 5 widths; sha e72d41ec900111d6 | live |
