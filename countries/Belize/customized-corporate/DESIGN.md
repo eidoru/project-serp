@@ -1,7 +1,7 @@
 # Belize design system (belize.knowlesti.com) · Customized Corporate Training
 
 Written at Stage 1, 2026-11-26, from this site's own mock-ups (`templates/template-1…4.png`). The current look only
-(updated Tweaks 1–7, 2026-11-27).
+(updated Tweaks 1–7, 2026-11-27; Tweaks 9, 2026-11-30).
 
 ## Feel
 Caribbean and calm: cream and pale-sea sections alternating, deep navy serif headings, coral buttons, teal and amber
@@ -57,5 +57,5 @@ icons; 8-level groups, 2026-11-26).
 | 9 | Locations | pale sea, no backdrop (Tweaks 2); heading and intro on top; left: the compact card of the 4 planning options (40px tiles) over a white card with the stat line "9 LOCATIONS | 5 DISTRICTS" and a hairline table (district left, its towns right); right: the bigger map card (1 : 1.3, map ~510px at 1440); both columns the same height (Tweaks 5) |
 | 10 | Testimonials | warm sand band; heading with the reviews link at its right; 3 white cards with a coloured quote badge on the top edge, Fraunces quote, logo plate + name |
 | 11 | FAQ | cream; two columns of 5 outlined rows, navy chevrons |
-| 12 | CTA | deep-teal band, IMG-03 fading in from the right; 4 short benefits no wider than the two buttons; coral + outlined white buttons; 40px under them the fact strip as the section's full-width foot band in deep navy (Tweaks 5), three equal centred columns (Quick reply · Email us · Across Belize), nothing below it (Tweaks 3) |
+| 12 | CTA | deep-teal band, IMG-03 fading in from the right with no visible edge: the photo has its own mask (see-through at its left edge, solid from 70% of its width) under an eased teal overlay (solid to 44%, 12% at the right) (Tweaks 9; tablets: no mask, the faint full-width photo); 4 short benefits no wider than the two buttons; coral + outlined white buttons; 40px under them the fact strip as the section's full-width foot band in deep navy (Tweaks 5), three equal centred columns (Quick reply · Email us · Across Belize), nothing below it (Tweaks 3) |
 | — | Footer | global KTI footer, teal accent; Quick Links include Customized Training (Tweaks 6: linked to this page's slug even as a draft) |

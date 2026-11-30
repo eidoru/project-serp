@@ -1,5 +1,13 @@
 # Review notes: Belize · Customized Corporate Training (page 84936)
 
+## Tweaks 9, 2026-11-30 (sha 583d395dbb75fc2f → 1ad92e0f4cb62c6b, live)
+| # | Tweak | What changed |
+|---|---|---|
+| 1 | CTA image: "I can discern the image border. Make the fade seamless." | The photo (52% wide, bright sky ~rgb 130,175,200) started where the teal overlay was still ~97%, so its hard left edge showed as a 3-level step. Now the photo carries its own eased mask (see-through at its left edge, solid from 70% of its width) and the overlay eases out in 8 stops (solid to 44%, 12% at the right as before): largest step 0.3 level, photo as strong as before from 80% across. Tablets (full-width faint photo, no inner edge): mask off |
+
+Checks: `kti.report` at 375 · 768 · 1024 · 1440 · 1920, no problems (known: footer logo tinyText 1, ogIsHero false from `?v=`). The pane was hidden, so the fade was checked by numbers (the composite profile), not a screenshot.
+Written down: `DESIGN.md` §12 and the Belize builder (this site's look). One-off (say "rule" to make it one): a photo that fades into a flat colour gets its own mask, never an overlay alone over a hard edge.
+
 ## Tweaks 8, 2026-11-30 (sha f9a152960d375050, live, unchanged)
 | # | Tweak (user) | Done |
 |---|---|---|

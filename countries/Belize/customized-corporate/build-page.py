@@ -357,8 +357,9 @@ body:has(.ct-page) #main{padding:0!important}
    right under the buttons (Tweaks 2) */
 .ct-page #ct-cta{padding:0;overflow:hidden;background:var(--t)}
 .ct-page .ct-cta__main{position:relative}
-.ct-page .ct-cta__main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--t) 0%,var(--t) 46%,rgba(3,77,100,.78) 62%,rgba(3,77,100,.12) 100%)}
-.ct-page .ct-cta__bg{position:absolute;top:0;bottom:0;right:0;width:52%}
+.ct-page .ct-cta__main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--t) 0%,var(--t) 44%,rgba(3,77,100,.975) 50%,rgba(3,77,100,.92) 56%,rgba(3,77,100,.84) 62%,rgba(3,77,100,.72) 69%,rgba(3,77,100,.55) 77%,rgba(3,77,100,.34) 86%,rgba(3,77,100,.12) 100%)}
+/* the photo fades out by its own mask: an overlay alone left its hard left edge showing (Tweaks 9) */
+.ct-page .ct-cta__bg{position:absolute;top:0;bottom:0;right:0;width:52%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.03) 6%,rgba(0,0,0,.1) 13%,rgba(0,0,0,.22) 21%,rgba(0,0,0,.38) 29%,rgba(0,0,0,.56) 37%,rgba(0,0,0,.73) 45%,rgba(0,0,0,.87) 53%,rgba(0,0,0,.96) 61%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.03) 6%,rgba(0,0,0,.1) 13%,rgba(0,0,0,.22) 21%,rgba(0,0,0,.38) 29%,rgba(0,0,0,.56) 37%,rgba(0,0,0,.73) 45%,rgba(0,0,0,.87) 53%,rgba(0,0,0,.96) 61%,#000 70%)}
 .ct-page .ct-cta__bg .ct-img{height:100%;border-radius:0}
 .ct-page .ct-cta{position:relative;z-index:1;padding:66px 32px 40px var(--gut);max-width:calc(var(--gut) + 700px)}
 .ct-page .ct-cta .ct-eyebrow{color:#FFC74D}
@@ -401,7 +402,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-fit{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-fit__photo{min-height:0;aspect-ratio:16/9}
  .ct-page .ct-topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ct-page .ct-cta__bg{width:100%;opacity:.35}
+ .ct-page .ct-cta__bg{width:100%;opacity:.35;-webkit-mask-image:none;mask-image:none}
  .ct-page .ct-cta__main::after{background:linear-gradient(90deg,var(--t) 0%,rgba(3,77,100,.92) 60%,rgba(3,77,100,.75) 100%)}
  .ct-page .ct-cta{padding:56px 32px 36px;max-width:760px}
 }
