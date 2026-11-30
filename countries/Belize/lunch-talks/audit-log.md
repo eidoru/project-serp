@@ -17,3 +17,4 @@
 | 13 | 2026-11-27 | 3 | Tweaks 2 follow-up: §3 card gap 16px, §7 cards flat tint, §10 "Lunch Talk" pill out; on top of the Stage 4 photos; sha a48b11f4156025a9; report clean at 5 widths | live |
 | 14 | 2026-11-27 | 3 | Tweaks 2 follow-up 2: footer Quick Links + Customized Training (/customized-corporate-training-in-belize/, 404 until 84936 is published); sha 585b063462de7dba; layout clean at 5 widths, link check: that one 404 | live |
 | 15 | 2026-11-30 | 3 | Tweaks 3: IMG-01 v3 hero prompt (all 4 people inside 28–72% across, the 1280 px window; own people, not the CTA woman), file …-hero-v3.webp; site unchanged, sha 585b063462de7dba | nothing |
+| 16 | 2026-11-30 | 4 | User deleted every Lunch Talk image in the Media Library; check: the live page's 3 photos (hero, delivery, cta) all 404. To re-upload: delivery + cta (same files) + hero v3 (to generate); then a photos session swaps them in, featured + alt | live (images broken) |
