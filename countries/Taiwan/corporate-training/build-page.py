@@ -388,6 +388,8 @@ CSS = r"""
 .ctc-page .ctc-form .forminator-ui input.forminator-input:focus,.ctc-page .ctc-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--t)!important;box-shadow:0 0 0 3px rgba(29,122,108,.15)!important;outline:0!important}
 .ctc-page .ctc-form .forminator-ui .iti{display:block!important;width:100%!important}
 .ctc-page .ctc-form .forminator-ui .iti input.forminator-input{padding-left:92px!important}
+.ctc-page .ctc-form .forminator-ui .iti input.forminator-input{height:44px!important;min-height:44px;padding-top:0!important;padding-bottom:0!important;line-height:42px!important}
+.ctc-page .ctc-form .forminator-ui .iti__selected-dial-code{font:400 15px/42px var(--bf)!important;color:var(--n)!important}
 .ctc-page .ctc-form .forminator-ui .forminator-checkbox-box{border-color:var(--t)!important}
 .ctc-page .ctc-form .forminator-ui .forminator-description:has(>span[data-limit]:only-child),.ctc-page .ctc-form .forminator-ui .forminator-description>span[data-limit]{display:none!important}
 .ctc-page .ctc-form .forminator-ui .forminator-error-message{margin-top:4px!important;padding:0!important;background:none!important;font-size:13px!important;color:#B23A1F!important}
