@@ -171,3 +171,17 @@ no bad links, form 82723 + reCAPTCHA, og:image = the hero file. Status → done.
 1440 / 1920 (photos shown: 0 on phones, 4 from 768). The builder no longer equals the page (edits since the sign-off).
 **Learned:** item 1 → `DESIGN.md` and the section map (one-off for this page; say "rule" to hide hero photos on phones on
 every Customized page); the Raleway quotes → `shared/ideas.md` (the starter's blockquote reset leaves the theme's font).
+
+## Round 7 · Tweaks 7 (2026-12-01, live 82690)
+1. "If I resize my browser, the hero image and the CTA image just breaks the whole layout." → measured at 768–1920 px:
+   the side menu appears from a ~1150 px window, so a 1180–1280 px window has an 850–950 px column, and the tablet layout
+   (`≤960px`) stacked the hero photo under the text (480–530 px tall) and the CTA photo under the copy (CTA ~1,000 px tall).
+   Now both stay side by side down to 768 px (hero text 62 % / photo from 46 %; CTA text ≤ 52 % / photo 52 %, benefits in one
+   column), and stack only on phones, where both photos are hidden. The CTA text also stops where its photo starts fading
+   in at every width (it ran ~200 px into the photo at 1366).
+   Measured after: side by side at 768 / 900 / 1024 / 1100 / 1180 / 1280 / 1366 / 1920, no sideways scroll; hero 400–493 px,
+   CTA 544–681 px tall.
+
+`kti.edit` on 82690 (7b3faaa8e0bdfa0e → **f336c5a9a340252f**, live). `kti.report` logged out: clean at 320 / 375 / 768 /
+1440 / 1920. **Learned:** a rule for every side-header page → `shared/rules/layout-rules.md` → Responsive; the check
+widths → `shared/ideas.md`.

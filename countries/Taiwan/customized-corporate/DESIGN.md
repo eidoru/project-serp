@@ -56,7 +56,7 @@ One row per section (the section map has the words):
 
 | # | Section | Look (mock-up) |
 |---|---|---|
-| 1 | Hero | text left (H1 2 lines, intro, red + deep-teal-outline buttons), photo right fading into the page on its left edge (mask), hidden and not downloaded on phones (Tweaks 6); the facts strip as a slim full-width band under it |
+| 1 | Hero | text left (H1 2 lines, intro, red + deep-teal-outline buttons), photo right fading into the page on its left edge (mask); side by side down to 768 px (Tweaks 7), the photo hidden and not downloaded on phones (Tweaks 6); the facts strip as a slim full-width band under it |
 | 3 | Start with what you see at work | 4 pastel speech-bubble quote cards (4 in a row ≥1024px, 2×2 below), then 3 promise rows as tinted cards with solid round icons (T1 §02 left) |
 | 4 | Enquiry | BG-01 (the Taipei riverside photo, 42 %, fading at the band's edges) behind; white form card left (heading + intro inside the card) + the deep-teal panel: the live consultant photo on top filling the spare height (U28), "Talk to our training consultants" and the 4 live items below (Tweaks 1, 2) |
 | 5 | Three ways | 3 white cards with a coloured top edge, a solid icon circle and a large pale number (01–03), title and line aligned across the cards (Tweaks 1) |
@@ -66,5 +66,5 @@ One row per section (the section map has the words):
 | 9 | Locations | left: heading, two mint stat tiles (17 locations · 5 regions) and the 5 regions as white cards in two columns (coloured left edge and pin = the map's region colour, a count badge, the places); right: the floating map (440 px), centred on the left column; then the 4 planning options as white cards in a row; "How we deliver" as one slim mint row, icons beside the words (Tweaks 1–5) |
 | 10 | Testimonials | 3 white cards, teal quote mark, the quote in Inter (not the theme's blockquote font), logo box + name (no stars, course or date); on phones the logo sits beside the name (Tweaks 6) |
 | 11 | FAQ | white rounded rows with a `+`, 2 columns of 5 (T4 §01; the checklist's 10) |
-| 12 | CTA | deep teal, the dusk photo fading in from the right (mask, no overlay over it), copy left, the hero's buttons (red + white outline), the 4 benefits as ticks in 2 columns (Tweaks 1, the live page's look) |
+| 12 | CTA | deep teal, the dusk photo fading in from the right (mask, no overlay over it), copy left (at most 52 % wide, ending where the photo fades in), the hero's buttons (red + white outline), the 4 benefits as ticks in 2 columns (1 below 960 px); side by side down to 768 px, the photo hidden on phones (Tweaks 1, 7) |
 | — | Footer | the global KTI footer in teal (`shared/rules/footer.md`) |

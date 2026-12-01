@@ -84,3 +84,9 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
 ## Responsive
 - Must work from **320px to 1920px** with no sideways scroll, nothing cut off and even card rows.
   Check at 320 / 375 / 768 / 1440 / 1920 in one call (`kti.layoutAt`).
+- **Side-header sites: the column jumps** (Taiwan Customized, user 2026-12-01: "if I resize my browser, the hero image and the
+  CTA image just breaks the whole layout"). The side menu appears from a ~1150 px window, so a 1180–1280 px window leaves an
+  850–950 px column, narrower than a 1100 px window without it. A stacked photo layout written for tablets (`@container
+  (max-width:960px)`: photo under the text) then shows on ordinary laptops as a huge photo band. **Hero and CTA photo
+  layouts stay side by side down to the phone breakpoint** (stack only ≤767px, where their photos are hidden anyway), and
+  the report also runs at **1180 and 1280** on a side-header site: `kti.layoutAt(url, [320, 375, 768, 1180, 1280, 1440, 1920])`.
