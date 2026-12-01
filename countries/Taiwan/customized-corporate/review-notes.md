@@ -159,3 +159,15 @@ then `kti.finalPhotos` IMG-01 82684 · IMG-02 82689 · IMG-03 82687 · IMG-04 82
 written with the live page; set again, all ok), featured 82684 → sha **359405597b00f3ff**, the final lint passed (no
 stand-ins). `kti.report` on the live URL, logged out: clean at 320 / 375 / 768 / 1440 / 1920, standins 0, placeholders 0,
 no bad links, form 82723 + reCAPTCHA, og:image = the hero file. Status → done.
+
+## Round 6 · Tweaks 6 (2026-12-01, on the live page 82690)
+1. "Do not display the hero image in mobile." → the hero photo is hidden on phones (≤767 px) and not downloaded: a
+   `<picture>` with the 1×1 source, as every other photo (D11); the phone hero is the copy, the buttons and the strip.
+2. "Fix the testimonial card layout for mobile." → on phones the logo box (104 px) sits beside the name instead of a 150 px
+   box above it, smaller quote mark and padding: the cards are 230–255 px tall (were 310–337). The quotes also showed in the
+   theme's Raleway (Avada styles `blockquote`): now Inter at every width.
+
+`kti.edit` on 82690 (359405597b00f3ff → **7b3faaa8e0bdfa0e**, live). `kti.report` logged out: clean at 320 / 375 / 768 /
+1440 / 1920 (photos shown: 0 on phones, 4 from 768). The builder no longer equals the page (edits since the sign-off).
+**Learned:** item 1 → `DESIGN.md` and the section map (one-off for this page; say "rule" to hide hero photos on phones on
+every Customized page); the Raleway quotes → `shared/ideas.md` (the starter's blockquote reset leaves the theme's font).

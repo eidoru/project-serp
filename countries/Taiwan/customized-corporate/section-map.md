@@ -56,7 +56,7 @@ Code Block; the build extracts the lists from it), **new** = written now. ✍ = 
 | BG-01 | Enquiry backdrop | 82686 `region-taipei.webp` (Tweaks 2, 2026-12-01: "add a background image") | the whole enquiry band, behind the cards, 42 %, edges faded |
 
 Not shown in the new layout (Q6): 82685 region-kaohsiung (the consultant 82689 came back at Tweaks 1, region-taipei 82686 at Tweaks 2). Photos are
-hidden on phones ≤767px except the hero (default 6). Stage 4 checks the kept photos fit their slots; new photos only where
+hidden on phones ≤767px, the hero too since Tweaks 6 (user, 2026-12-01: "Do not display the hero image in mobile"). Stage 4 checks the kept photos fit their slots; new photos only where
 an approved change needs one.
 
 ## Open questions (each with the default the build will use)
