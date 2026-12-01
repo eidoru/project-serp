@@ -1,0 +1,16 @@
+{
+  "iso3": "TWN",
+  "iso2": "tw",
+  "out": "taiwan-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {},
+  "places": {},
+  "reuse": {
+    "from": "the live course page 82163 (sha 9c6ea94de4271348, built 2026-11-30 outside this project), section 'Nationwide coverage with local insight'",
+    "note": "user, 2026-12-01: 'If possible, let's reuse the existing Taiwan map on the web page.' No geoBoundaries data or drawn `page` block: every Taiwan product shows these SVGs. The fan map labels 10 cities; the dot map (phones) marks 13; the list beside it names 17 locations in 5 regions (DOMAIN.md → Cities).",
+    "svg": ["taiwan-map-fan.svg", "taiwan-map-dot.svg"],
+    "css": "taiwan-map.css",
+    "section": "taiwan-map-section.html"
+  }
+}

@@ -253,9 +253,21 @@ def check_result(folder):
     # N7 map: the data, and the one drawn map every product uses
     cfg = folder / "map" / "map-config.json"
     maps = [m for m in (folder / "map").glob("*-map.json")] if (folder / "map").exists() else []
+    # A reused map (user, Taiwan 2026-12-01: "reuse the existing Taiwan map on the web page"): map-config.json →
+    # "reuse": {"svg": [files in map/], "css": file, "from": source} replaces the drawn map and its data.
+    try:
+        reuse = json.loads(cfg.read_text(encoding="utf-8")).get("reuse") if cfg.exists() else None
+    except ValueError:
+        reuse = None
     if not cfg.exists():
         issues.append({"part": "country", "step": "N7", "msg": "map/map-config.json is missing"})
-    if not maps:
+    if reuse:
+        missing = [f for f in (reuse.get("svg") or []) + [reuse.get("css")] if f and not (folder / "map" / f).exists()]
+        if missing or not reuse.get("svg"):
+            issues.append({"part": "country", "step": "N7", "msg": f"reused map files missing: {missing or 'svg'}"})
+        else:
+            info.append(f"map: reused from {reuse.get('from', '?')} ({', '.join(reuse['svg'])})")
+    elif not maps:
         issues.append({"part": "country", "step": "N7", "msg": "no map/<country>-map.json yet: run shared/tools/make-map-data.py"})
     else:
         try:
@@ -272,7 +284,7 @@ def check_result(folder):
         except ValueError:
             page = None
             issues.append({"part": "country", "step": "N7", "msg": "map/map-config.json is not valid JSON"})
-        if not page:
+        if not page and not reuse:
             warn.append("map: no shared `page` block in map-config.json yet (the drawn map every product uses): "
                         "add it before the next page that shows the map (shared/NEW-COUNTRY.md → N7)")
     for key in present:

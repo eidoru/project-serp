@@ -83,6 +83,9 @@ If the country already has a map, check its cities match the *Cities* row and yo
    country draws exactly this map; the first page's build may fine-tune the labels here, never in a builder.
 4. The borders' yes from the user, once per country: an *Open question* (default: as drawn) in the first checkpoint
    report; the answer goes in the *Map borders approved* row.
+5. **Reusing a map already on the site** (user, Taiwan 2026-12-01: "reuse the existing Taiwan map on the web page"): save
+   its SVG(s) and CSS into `map/` and add a `reuse` block to `map-config.json` (`svg`, `css`, `from`); `check` then needs no
+   geoBoundaries data and no `page` block, and every product of the country shows that map.
 
 ---
 
