@@ -5,7 +5,7 @@
   (default out: shared/tools/.bridge/out/taiwan-customized-corporate.html: the first paste only, never the repo)
 
 Tweaks 1 (2026-12-01) was made here and saved whole (the saved page still equalled this file's output, f8c98da50d27a11b),
-so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2). Any later round: kti.edit on the saved page, unless its sha is still this output's.
+so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2 the same way. Any later round: kti.edit on the saved page, unless its sha is still this output's.
 Started from products/customized-corporate/tools/starter-build.py. Words: the live page 82690 (live-page.html, word for word,
 UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723). Look: DESIGN.md (palette
 from its Build values; Inter 800 headings in deep teal, pastel cards, white and pale-mint bands). Site facts: ../DOMAIN.md. Techniques (not
@@ -39,7 +39,8 @@ MAPROT = ["t", "sr", "p", "gr", "o"]                               # the map's 5
 PHOTOS = {"IMG-01": ("2026/11/customized-corporate-training-taiwan-hero.webp", 82684, 1344, 896, ""),
           "IMG-02": ("2026/11/training-enquiry-consultant-taiwan.webp", 82689, 663, 994, ""),   # Tweaks 1: the enquiry aside
           "IMG-03": ("2026/11/tailored-training-planning-taiwan.webp", 82687, 663, 994, ""),
-          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, "")}
+          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, ""),
+          "BG-01": ("2026/11/region-taipei.webp", 82686, 1344, 896, "")}           # Tweaks 2: behind the enquiry section (U24)
 
 # ---------------------------------------------------------------- icons (24x24)
 _D = 'fill="currentColor" stroke="none" opacity=".2"'
@@ -72,6 +73,7 @@ LINE = {
  "pins": f'<path {_D} d="M7.5 14s-4.5-4.2-4.5-7.5a4.5 4.5 0 0 1 9 0C12 9.8 7.5 14 7.5 14z"/><path d="M7.5 14s-4.5-4.2-4.5-7.5a4.5 4.5 0 0 1 9 0C12 9.8 7.5 14 7.5 14zM16.5 21s-4-3.8-4-6.8a4 4 0 0 1 8 0c0 3-4 6.8-4 6.8z"/><circle {_S} cx="7.5" cy="6.5" r="1.5"/><circle {_S} cx="16.5" cy="14.2" r="1.3"/>',
  "layers": f'<path {_D} d="M12 3.5l9 4.5-9 4.5-9-4.5z"/><path d="M12 3.5l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16l9 4.5 9-4.5"/>',
  "flag": f'<path {_D} d="M5 4h11l-2 4 2 4H5z"/><path d="M5 21V4h11l-2 4 2 4H5"/>',
+ "award": f'<circle {_D} cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.6 5 2.6-1.5-7.2M10 9l1.5 1.5L14.5 7.5"/>',
 }
 FILL = {   # solid icons, as the mock-up's (white glyphs on a filled circle, or glyphs in the card's colour)
  "doc": '<path fill="currentColor" d="M6.5 2h8l5 5v13.5a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2z"/><path d="M14.5 2v5h5" fill="none" stroke="var(--hole,#fff)" stroke-width="1.2"/><path d="M8 11.5h8M8 14.5h8M8 17.5h5" stroke="var(--hole,#fff)" stroke-width="1.5" stroke-linecap="round"/>',
@@ -131,14 +133,14 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page #ct-hero{padding:0;background:radial-gradient(70% 90% at 0% 0%,#fff 0%,transparent 70%),var(--wash),var(--bg)}
 .ct-page .ct-hero{--f:clamp(38px,4.3cqi,60px);position:relative;display:flex;align-items:center;min-height:clamp(460px,40cqi,580px)}
 .ct-page .ct-hero__panel{position:relative;z-index:1;width:58%;padding:60px 0 64px var(--gut)}
-.ct-page .ct-hero h1{font-size:var(--f)!important;max-width:11em;margin-bottom:18px;text-wrap:balance}
+.ct-page .ct-hero h1{font-size:var(--f)!important;max-width:11em;margin:0 0 22px -.035em;text-wrap:balance;text-box:trim-both cap alphabetic}
 .ct-page .ct-hero__sub{color:var(--n);font-weight:600;font-size:clamp(18.5px,1.8cqi,21px);line-height:1.4;max-width:560px;margin:0 0 10px}
 .ct-page .ct-hero__lead{font-size:17.5px;max-width:540px;margin:0 0 30px}
 .ct-page .ct-hero__photo{position:absolute;top:0;right:0;bottom:0;left:42%;-webkit-mask-image:@@FADE;mask-image:@@FADE}
 .ct-page .ct-hero__photo .ct-img{height:100%;border-radius:0}
-/* 2 FORMATS (Tweaks 1 #2): a full-width band along the hero's foot, edge to edge; five equal columns, icon over a centred line */
+/* 2 FORMATS (Tweaks 1 #2, Tweaks 2 #2): a full-width band along the hero's foot; its five equal columns inside the content width */
 .ct-page #ct-formats{padding:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 18px 36px -34px rgba(18,64,60,.5)}
-.ct-page .ct-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 32px}
+.ct-page .ct-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .ct-page .ct-strip li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:24px 16px 22px;border-left:1px solid var(--line);text-align:center;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--n)}
 .ct-page .ct-strip li:first-child{border-left:0}
 .ct-page .ct-strip .ct-dot{width:50px;height:50px;flex:none}
@@ -178,6 +180,11 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-formnote{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--mut);margin:16px 0 0}
 .ct-page .ct-formnote svg{flex:0 0 16px;width:16px;height:16px;margin-top:2px;color:var(--t)}
 .ct-page .ct-formnote a{color:var(--t)!important;border-bottom:1px solid currentColor}
+/* the enquiry backdrop BG-01 (Tweaks 2 #3): behind the cards, no height of its own (U24), fading out at the top and bottom
+   edges into the neighbouring bands; hidden and not downloaded on phones */
+.ct-page #ct-enquire{overflow:hidden}
+.ct-page .ct-bd{position:absolute!important;inset:0;margin:0!important;pointer-events:none;overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+.ct-page .ct-bd img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 60%;opacity:.42}
 /* Forminator (our Customized form) */
 .ct-page .ct-form{container:ctf / inline-size}
 .ct-page .ct-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
@@ -236,25 +243,28 @@ body:has(.ct-page) #main{padding:0!important}
 /* 8 TOPICS (Tweaks 1 #6): 4 × 2 compact cards (icon tile + arrow, title, line), no art band; the other topics and the
    course-hub link in one full-width band below (no side column, no empty space) */
 .ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ct-page .ct-topic{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;color:var(--n)!important}
-.ct-page .ct-topic__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.ct-page .ct-topic__ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#fff)}
+.ct-page .ct-topic{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--n)!important}
+.ct-page .ct-topic__hd{position:relative;height:84px;flex:none;color:var(--tone);background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 14%,#fff),color-mix(in srgb,var(--tone) 5%,#fff))}
+.ct-page .ct-topic__hd svg{position:absolute;inset:0;width:100%;height:100%}
+.ct-page .ct-topic__go{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--tone);box-shadow:0 4px 10px -6px rgba(18,64,60,.5);transition:background .3s,color .3s}
+.ct-page .ct-topic__go svg{position:static;width:16px;height:16px}
+.ct-page .ct-topic:hover .ct-topic__go{background:var(--tone);color:#fff}
+.ct-page .ct-topic__body{flex:1;display:flex;flex-direction:column;gap:6px;padding:0 20px 22px}
+.ct-page .ct-topic__ic{width:54px;height:54px;margin:-27px 0 10px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--tone);background:#fff;border:1px solid color-mix(in srgb,var(--tone) 22%,#fff);box-shadow:0 8px 16px -10px rgba(18,64,60,.45);position:relative}
 .ct-page .ct-topic__ic svg{width:28px;height:28px}
-.ct-page .ct-topic__go{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--tone);transition:background .3s,color .3s,border-color .3s}
-.ct-page .ct-topic__go svg{width:16px;height:16px}
-.ct-page .ct-topic:hover .ct-topic__go{background:var(--tone);border-color:var(--tone);color:#fff}
 .ct-page .ct-topic h3{font-size:17.5px;line-height:1.25}
-.ct-page .ct-topic>span:last-child{font-size:15px;line-height:1.45;color:var(--mut)}
-.ct-page .ct-more{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.ct-page .ct-topic__body>span:last-child{font-size:15px;line-height:1.45;color:var(--mut)}
+.ct-page .ct-more{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
 .ct-page .ct-more>b{font-size:16.5px;color:var(--n)}
-.ct-page .ct-more ul{flex:1 1 360px;display:flex;flex-wrap:wrap;gap:8px}
-.ct-page .ct-more li a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 9px;border-radius:999px;background:var(--mint);font-size:15px;color:var(--n)!important;transition:background .25s}
-.ct-page .ct-more li a:hover{background:color-mix(in srgb,var(--t) 16%,#fff)}
-.ct-page .ct-more li svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--t);color:#fff;stroke-width:3}
+.ct-page .ct-more ul{flex:1 1 360px;display:flex;flex-wrap:wrap;align-items:center;row-gap:6px}
+.ct-page .ct-more li{display:flex;align-items:center;font-size:15.5px}
+.ct-page .ct-more li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--t) 45%,#fff);margin:0 14px}
+.ct-page .ct-more li a{color:var(--t)!important;font-weight:600;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.ct-page .ct-more li a:hover{border-bottom-color:currentColor}
 .ct-page .ct-more .ct-btn{min-height:48px;font-size:16px}
 /* 9 LOCATIONS (Tweaks 1 #7): heading on top; the region list and the floating map side by side; the four planning
    options in a row below, with the delivery chips under them (room to breathe) */
-.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 48px;align-items:start}
 .ct-page .ct-count{display:flex;gap:28px;margin:0 0 14px!important}
 .ct-page .ct-count span{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .ct-page .ct-count b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--t)}
@@ -266,17 +276,18 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-regions li svg{width:24px;height:24px;color:var(--tone);grid-row:span 2}
 .ct-page .ct-regions b{color:var(--n);font-weight:700;font-size:16.5px;line-height:1.3}
 .ct-page .ct-regions span{color:var(--ink);font-size:15.5px;line-height:1.45}
-.ct-page .ct-map .kti-map{width:100%;max-width:540px;margin:0 auto}
+.ct-page .ct-map .kti-map{width:100%;max-width:400px;margin:0 auto}
 .ct-page .ct-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .ct-page .ct-plan{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--t);border-radius:14px;padding:18px 18px;box-shadow:0 18px 36px -32px rgba(18,64,60,.55)}
 .ct-page .ct-plan svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:var(--mint);color:var(--t)}
 .ct-page .ct-plan b{display:block;font-size:16.5px;line-height:1.25;color:var(--n)}
 .ct-page .ct-plan span span{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
-.ct-page .ct-how{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:22px}
-.ct-page .ct-how h3{font-size:16px;margin:0}
-.ct-page .ct-how ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.ct-page .ct-how li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--mint);font-size:14.5px;line-height:1.3;color:var(--n)}
-.ct-page .ct-how li svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--t);color:#fff;stroke-width:3}
+.ct-page .ct-how{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px 28px;align-items:center;margin-top:18px;padding:22px 26px;border-radius:14px;background:var(--mint);border:1px solid color-mix(in srgb,var(--t) 14%,transparent)}
+.ct-page .ct-how h3{font-size:18px;line-height:1.3}
+.ct-page .ct-how ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ct-page .ct-how li{display:flex;flex-direction:column;gap:10px;padding:2px 18px;border-left:1px solid color-mix(in srgb,var(--t) 20%,transparent);font-size:15px;font-weight:500;line-height:1.4;color:var(--n)}
+.ct-page .ct-how li:first-child{border-left:0;padding-left:0}
+.ct-page .ct-how li svg{width:28px;height:28px;color:var(--t)}
 /* 10 TESTIMONIALS (T3 §03): three white cards, a teal quote mark, the quote, logo + name (no stars, course or date) */
 .ct-page .ct-testhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;margin-bottom:34px}
 .ct-page .ct-testhead .ct-head{margin-bottom:0;max-width:760px}
@@ -320,6 +331,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-fitgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .ct-page .ct-topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ct-page .ct-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ct-page .ct-how{grid-template-columns:minmax(0,1fr)}
 }
 @container ct (max-width:960px){
  .ct-page .ct-hero{display:block;min-height:0}
@@ -337,7 +349,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-fit__photo{min-height:0;aspect-ratio:16/9}
  .ct-page .ct-fitgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ct-page .ct-map{order:-1}
- .ct-page .ct-map .kti-map{max-width:460px}
+ .ct-page .ct-map .kti-map{max-width:400px}
  .ct-page #ct-cta{display:flex;flex-direction:column}
  .ct-page .ct-cta{max-width:none;padding:56px 32px 30px}
  .ct-page .ct-cta__bg{position:relative;order:2;width:100%;aspect-ratio:16/7;-webkit-mask-image:@@FADEUP;mask-image:@@FADEUP}
@@ -345,6 +357,8 @@ body:has(.ct-page) #main{padding:0!important}
 @container ct (max-width:760px){
  .ct-page .ct-faqs{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-panel{display:flex}
+ .ct-page .ct-how ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
+ .ct-page .ct-how li:nth-child(odd){border-left:0;padding-left:0}
 }
 @container ct (max-width:640px){
  .ct-page{--pad:44px}
@@ -353,7 +367,7 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-hero__panel{padding:36px 18px 30px}
  .ct-page .ct-btns{flex-direction:column;align-items:stretch}
  .ct-page .ct-btn{white-space:normal;text-align:center}
- .ct-page .ct-strip{grid-template-columns:minmax(0,1fr);padding:6px 18px}
+ .ct-page .ct-strip{grid-template-columns:minmax(0,1fr);padding:6px 0}
  .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;flex-direction:row;text-align:left;gap:14px;border-left:0;border-top:1px solid var(--line);padding:12px 0}
  .ct-page .ct-strip li:first-child{border-top:0}
  .ct-page .ct-strip .ct-dot{width:42px;height:42px}
@@ -366,6 +380,9 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-cta{padding:48px 18px 30px}
  .ct-page .ct-cta__ben{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-more{padding:16px}
+ .ct-page .ct-how{padding:18px 16px}
+ .ct-page .ct-how ul{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-how li{flex-direction:row;align-items:center;border-left:0;padding:0}
  .ct-page .ct-more .ct-btn{flex:1 1 100%}
 }
 @container ct (max-width:420px){
@@ -380,7 +397,7 @@ body:has(.ct-page) #main{padding:0!important}
 }
 /* photos: hidden on phones (viewport ≤767px), except the hero (section map → Images); the starter's container rule must not hide them on narrow desktops */
 @media (min-width:768px){.ct-page .ct-lowhide{display:block}}
-@media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg,.ct-page .ct-panel__photo{display:none!important}}
+@media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg,.ct-page .ct-panel__photo,.ct-page .ct-bd{display:none!important}}
 @media (prefers-reduced-motion:reduce){.ct-page *{transition:none!important}html:has(.ct-page){scroll-behavior:auto}}
 """
 CSS = (CSS.replace("@@TONES", "".join(f".ct-page .c-{k}{{--tone:var(--{k})}}" for k in TONES))
@@ -391,7 +408,12 @@ def head(label, h2, intro=None, cls=""):
     return f'<div class="ct-head{cls}">{ks.head(X, label, h2, intro)}</div>'
 def sec(sid, body, cls=""):
     H.append(f'<section id="{X}-{sid}" class="{X}-section{" " + cls if cls else ""}">{body}</section>')
-def wrap(body): return f'<div class="ct-wrap">{body}</div>'
+def wrap(body, before=""): return f'{before}<div class="ct-wrap">{body}</div>'
+def bd(slot):
+    """A photo behind a section's content (U24): never read out, hidden and not downloaded on phones."""
+    src, mid, w, h, _ = PHOTOS[slot]
+    return (f'<figure class="ct-bd" data-img="{slot}" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
+            f'<img src="{UP}{src}" alt="" data-standin="{mid}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture></figure>')
 def photo(slot, hero=False, pos="center"): return ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
 def hero_photo(slot, pos):
     """The hero photo shows on phones too (section map → Images): no 1×1 source, no ct-lowhide."""
@@ -413,7 +435,7 @@ sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">
 # ---------------------------------------------------------------- 2 FORMATS STRIP (the live 5 facts; Tweaks 1: a full-width band, five equal columns)
 strip = [("office", "In-house at your office"), ("live", f"Live online anywhere in {COUNTRY}"), ("blend", "Blended learning"),
          ("books", "1,500+ courses to draw from"), ("tune", "Tailored to your team and goals")]
-sec("formats", '<ul class="ct-strip" aria-label="Training formats">' + "".join(f'<li>{dot(i, "t")}<span>{t}</span></li>' for i, t in strip) + "</ul>")
+sec("formats", wrap('<ul class="ct-strip" aria-label="Training formats">' + "".join(f'<li>{dot(i, "t")}<span>{t}</span></li>' for i, t in strip) + "</ul>"))
 
 # ---------------------------------------------------------------- 3 WHY (the live quotes and promises; example statements, not testimonials)
 quotes = [("pink", "r", "Our teams struggle with unclear communication between departments."),
@@ -439,7 +461,7 @@ sec("enquire", wrap(f'''<div class="ct-enq"><div class="ct-formcard">
 <div class="ct-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="ct-formnote">{I("lock")}<span>We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</span></p></div>
 <aside class="ct-panel"><div class="ct-panel__photo">{photo("IMG-02", pos="50% 22%")}</div><div class="ct-panel__body"><h3>Talk to our training consultants</h3>
-<ul>{"".join(f'<li><i>{I(i)}</i><div><h4>{t}</h4><p>{d}</p></div></li>' for i, t, d in panel)}</ul></div></aside></div>'''), "ct-mint")
+<ul>{"".join(f'<li><i>{I(i)}</i><div><h4>{t}</h4><p>{d}</p></div></li>' for i, t, d in panel)}</ul></div></aside></div>''', bd("BG-01")), "ct-mint")
 
 # ---------------------------------------------------------------- 5 APPROACH (Tweaks 1: no handwritten line; white cards with a coloured top edge)
 ways = [("mint", "t", "book", "Run an existing course", "Choose from our library of 1,500+ proven courses across key topics, with optional adjustments to fit your context."),
@@ -488,26 +510,28 @@ topics = [("summit", "t", "Leadership", "Lead teams with confidence, clarity and
 other = [("Change Management", P("change-management-skills")), ("Time Management", P("time-management")),
          ("Emotional Intelligence", P("emotional-intelligence")), ("Critical Thinking", P("critical-thinking-skills")),
          ("Public Speaking", P("public-speaking-skill"))]
+# Tweaks 2 (2026-12-01): an abstract SVG header on every card (shapes in the card's colour; no scenery, U22); the other topics as plain links
+HD = '<svg viewBox="0 0 320 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="292" cy="6" r="62" fill="currentColor" opacity=".13"/><circle cx="292" cy="6" r="40" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".3"/><path d="M0 64C54 50 104 80 160 66S262 48 320 60V84H0z" fill="currentColor" opacity=".12"/><path d="M0 72C60 60 110 86 168 74S270 58 320 68" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><circle cx="150" cy="16" r="1.8" fill="currentColor" opacity=".38"/><circle cx="162" cy="16" r="1.8" fill="currentColor" opacity=".38"/><circle cx="174" cy="16" r="1.8" fill="currentColor" opacity=".38"/><circle cx="186" cy="16" r="1.8" fill="currentColor" opacity=".38"/><circle cx="198" cy="16" r="1.8" fill="currentColor" opacity=".38"/><circle cx="150" cy="27" r="1.8" fill="currentColor" opacity=".38"/><circle cx="162" cy="27" r="1.8" fill="currentColor" opacity=".38"/><circle cx="174" cy="27" r="1.8" fill="currentColor" opacity=".38"/><circle cx="186" cy="27" r="1.8" fill="currentColor" opacity=".38"/><circle cx="198" cy="27" r="1.8" fill="currentColor" opacity=".38"/><circle cx="150" cy="38" r="1.8" fill="currentColor" opacity=".38"/><circle cx="162" cy="38" r="1.8" fill="currentColor" opacity=".38"/><circle cx="174" cy="38" r="1.8" fill="currentColor" opacity=".38"/><circle cx="186" cy="38" r="1.8" fill="currentColor" opacity=".38"/><circle cx="198" cy="38" r="1.8" fill="currentColor" opacity=".38"/></svg>'
 sec("topics", wrap(
     head("Training topics", "What does your team need to strengthen?", "Any of these can be customised for your organisation, or combined into a longer pathway.")
     + '<div class="ct-topicgrid">' + "".join(
-        f'<a class="ct-topic ct-hover c-{c}" href="{u}" target="_blank" rel="noopener"><span class="ct-topic__top"><span class="ct-topic__ic">{I(i)}</span>'
-        f'<span class="ct-topic__go" aria-hidden="true">{I("arrow")}</span></span><h3>{t}</h3><span>{d}</span></a>' for i, c, t, d, u in topics) + "</div>"
-    + '<div class="ct-more"><b>Other popular topics include:</b><ul>' + "".join(f'<li>{ext(u, I("plus") + t)}</li>' for t, u in other) + "</ul>"
+        f'<a class="ct-topic ct-hover c-{c}" href="{u}" target="_blank" rel="noopener"><span class="ct-topic__hd">{HD}<span class="ct-topic__go" aria-hidden="true">{I("arrow")}</span></span>'
+        f'<span class="ct-topic__body"><span class="ct-topic__ic">{I(i)}</span><h3>{t}</h3><span>{d}</span></span></a>' for i, c, t, d, u in topics) + "</div>"
+    + '<div class="ct-more"><b>Other popular topics include:</b><ul>' + "".join(f'<li>{ext(u, t)}</li>' for t, u in other) + "</ul>"
     + browse("Browse all 1,500+ courses", "ct-btn--c") + "</div>"), "ct-mint")
 
 # ---------------------------------------------------------------- 9 LOCATIONS (the country's one map: ../map/map-config.json → page, 17 places in 5 regions)
 M = kb.country_map(os.path.join(HERE, ".."))
 plans = [("pins", "Multi-site delivery", f"across {COUNTRY}"), ("layers", "Multiple cohorts", "and phased rollouts"),
          ("flag", "Pilot sessions", "before a full rollout"), ("blend", "In-person, virtual", "or blended delivery")]
-how = ["In-house at your offices", "At an arranged venue", "Live online for distributed teams", "The same quality at every location",
-       "One coordinated programme across your sites"]
+how = [("office", "In-house at your offices"), ("pins", "At an arranged venue"), ("live", "Live online for distributed teams"),
+       ("award", "The same quality at every location"), ("layers", "One coordinated programme across your sites")]   # Tweaks 2: icons, no check pills
 sec("locations", wrap(head("Multi-site solutions", "Planning for several teams or sites?", f"We can deliver training in-house at your offices across {COUNTRY}, or live online for distributed teams, and help you plan the sequencing, group sizes and delivery mix.")
     + f'''<div class="ct-loc"><div class="ct-regions"><p class="ct-count"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>regions</span></p>
 <h3>Our training locations in {COUNTRY}</h3><ul>{"".join(f'<li class="c-{MAPROT[k]}">{I("pin")}<b>{r}</b><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div>
 <div class="ct-map">{M.svg()}</div></div>
 <ul class="ct-plans">{"".join(f'<li class="ct-plan">{I(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in plans)}</ul>
-<div class="ct-how"><h3>How we deliver across {COUNTRY}:</h3><ul>{"".join(f'<li>{I("check")}{t}</li>' for t in how)}</ul></div>'''), "ct-white")
+<div class="ct-how"><h3>How we deliver across {COUNTRY}</h3><ul>{"".join(f'<li>{I(i)}<span>{t}</span></li>' for i, t in how)}</ul></div>'''), "ct-white")
 
 # ---------------------------------------------------------------- 10 TESTIMONIALS (word for word, as the live page; logo + name only)
 tests = [("Yes, it is a very good course to understand how to handle customers and hope to have good service skills",

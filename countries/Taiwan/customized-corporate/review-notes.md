@@ -74,3 +74,28 @@ rows, no broken images).
 **Learned (where written):** the look → `DESIGN.md` (Build values, motifs, sections). One-off: items 1–7 and 9 (this page's
 taste), item 8 (my mistake: the rule existed). Say "rule" to make any of them a rule (e.g. "no handwritten lines on
 Customized pages", "facts strips as full-width bands").
+
+## Round 2 · Tweaks 2 (2026-12-01)
+The user's list (numbered here):
+1. "The hero header … seems to have a slight padding. Fix that." → no CSS padding on the H1 (measured); the visible gap is
+   the font's own space above the capitals at 60 px and the C sitting ~2 px right of the text edge. Now trimmed:
+   `text-box: trim-both cap alphabetic` (no space above the capitals) and a −0.035em optical nudge.
+2. "The ct-strip contents … should be constrained within the content width, not the full page width." → the band stays
+   full width; its five equal columns sit inside the 1200 px content column.
+3. "In the get started, add a background image" → **BG-01**: the live Taipei riverside photo (82686, unused so far) behind
+   the form and the panel, at 42 % on the mint band, fading out at the top and bottom edges; behind the cards with no height
+   of its own (U24); hidden and not downloaded on phones. A stand-in: Stage 4 keeps it or gives it its own prompt.
+4. "Drop the pills in the ct-more … Add an SVG header design on the course cards." → the other topics are plain teal
+   links with dot separators; every topic card has an abstract SVG header in its colour (circles, a wave, a dot grid;
+   no scenery, U22) with the icon tile overlapping its edge and the arrow on it.
+5. "Huge gap … between the description and the 17 locations 5 regions … Reduce the size of the map" → the map is
+   400 px wide (was 540) and the region list starts right under the description (top-aligned, not centred on the map).
+6. "Fix the look of How we deliver across Taiwan. I don't like the check pills." → a mint card: the heading left, the 5
+   ways in five columns, each with its own teal line icon (office · venue · live online · quality · one programme) and
+   dividers; 2 columns on tablets, a list on phones.
+
+Saved over the builder's output (52dbaefc720eeff2 → **b00b58baaa525875** = the builder's output). `kti.report` (preview, signed in): clean at
+320 / 375 / 768 / 1440 / 1920.
+
+**Learned (where written):** the look → `DESIGN.md`; slots → section map → Images (BG-01). All one-off (this page's taste);
+say "rule" for any (e.g. "facts strips inside the content width", "no pill chips").

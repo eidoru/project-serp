@@ -27,8 +27,8 @@ bridges, red flowering branches) are drawn scenery: dropped (U22, open question 
    cards have a speech-bubble tail and a big coloured opening quote mark (`“`) in the card's colour.
 3. **Solid round icons:** white glyph on a filled circle (teal in the facts strip; teal / orange / red on the promise
    rows; teal / orange / purple / green numbered steps). Line icons in the card colour on the option cards.
-4. **Facts strip:** a full-width white band along the hero's foot, edge to edge, 5 equal columns, a teal circle icon over
-   a centred line, thin dividers (Tweaks 1).
+4. **Facts strip:** a full-width white band along the hero's foot; its 5 equal columns inside the content width, a teal
+   circle icon over a centred line, thin dividers (Tweaks 1, 2).
 5. **Step rail:** numbered circles on a thin rail above the journey's white step cards (Tweaks 1, U26).
 6. Dropped (Tweaks 1: also the handwritten lines): the watercolour scenery and the sun discs (U22), the stars/course/date lines of the review cards (content
    rules), the header logo bar and the mock-up footer (the global footer replaces it).
@@ -58,12 +58,12 @@ One row per section (the section map has the words):
 |---|---|---|
 | 1 | Hero | text left (H1 2 lines, intro, red + deep-teal-outline buttons), photo right fading into the page on its left edge (mask); the facts strip as a full-width band under it |
 | 3 | Start with what you see at work | 4 pastel speech-bubble quote cards (4 in a row ≥1024px, 2×2 below), then 3 promise rows as tinted cards with solid round icons (T1 §02 left) |
-| 4 | Enquiry | white form card left (heading + intro inside the card) + the deep-teal panel: the live consultant photo on top filling the spare height (U28), "Talk to our training consultants" and the 4 live items below (Tweaks 1) |
+| 4 | Enquiry | BG-01 (the Taipei riverside photo, 42 %, fading at the band's edges) behind; white form card left (heading + intro inside the card) + the deep-teal panel: the live consultant photo on top filling the spare height (U28), "Talk to our training consultants" and the 4 live items below (Tweaks 1, 2) |
 | 5 | Three ways | 3 white cards with a coloured top edge, a solid icon circle and a large pale number (01–03), title and line aligned across the cards (Tweaks 1) |
 | 6 | Fit | rounded photo left (~45%), 6 white cards 2×3 with coloured icons right (T2 §02) |
 | 7 | Journey | 4 numbered circles (teal · orange · purple · green) on a thin rail above 4 white step cards (short colour rule, STEP 0n, name, line) (Tweaks 1) |
-| 8 | Topics | 4 × 2 compact white cards (tinted icon tile + round arrow, title, line) + one full-width band: "Other popular topics include:" as chips and a "Browse all 1,500+ courses" button (Tweaks 1) |
-| 9 | Locations | heading on top; the location count, the 5 regions with region-coloured pins left and the floating map right; the 4 planning options as white cards in a row below, the delivery chips under them (Tweaks 1) |
+| 8 | Topics | 4 × 2 white cards, each with an abstract SVG header in its colour (circles, wave, dot grid) carrying the arrow, the icon tile overlapping its edge, title, line; one full-width band: "Other popular topics include:" as plain teal links with dots + a "Browse all 1,500+ courses" button (Tweaks 1, 2) |
+| 9 | Locations | heading on top; the location count and the 5 regions (top-aligned) left, the floating map (400 px) right; the 4 planning options as white cards in a row; "How we deliver" as a mint card, 5 columns with teal line icons (Tweaks 1, 2) |
 | 10 | Testimonials | 3 white cards, teal quote mark, quote, logo + name (T3 §03, no stars, course or date) |
 | 11 | FAQ | white rounded rows with a `+`, 2 columns of 5 (T4 §01; the checklist's 10) |
 | 12 | CTA | deep teal, the dusk photo fading in from the right (mask, no overlay over it), copy left, the hero's buttons (red + white outline), the 4 benefits as ticks in 2 columns (Tweaks 1, the live page's look) |
