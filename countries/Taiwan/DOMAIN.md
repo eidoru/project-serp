@@ -74,7 +74,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Stand-in images | the 11 live photos are kept (user, 2026-12-01: "The 11 live photos are to be kept. If there are any changes to the design, depending on my decision, we will use new photos whenever necessary"): hero 82695 · team-meeting 82696 · team-solving-problem 82697 · region-taipei 82686 · team-leader 82698 · assessment 82699 · region-tainan 82700 · session 82701 · resources 82702 · region-kaohsiung 82685 · taipei-101-dusk 82688 · region-taichung 82703 (course page IMG-12 on the contact card since Tweaks 2, 2026-12-01) |
 
 ## Notes for this site
--
+- **Lazy loading (Avada, site-wide), 2026-12-01:** for logged-out visitors every `<img>` is served with a placeholder `src="data:image/svg+xml…"` and the real file in `data-orig-src` (class `lazyload`), loaded by script when it scrolls into view, the hero included. So `kti.check` logged out counts `images: 0` and reports `ogIsHero: false` (it cannot read the hero's `src`), while the photos do load (checked in a logged-out frame, Customized 82690). Signed in (previews) the `src` is normal
 
 ---
 
@@ -128,15 +128,15 @@ other answer here with its date.
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | built 2026-12-01 (draft) |
+| Status | signed off 2026-12-01 |
 | Special run (user, 2026-12-01) | A Customized page already exists (live, built 2026-11-27/30 outside this project, `.twc`, 11 sections). User: "Special run, test draft", as the course page: the live page's words, facts and photos stay, the 4 mock-ups (`~/Downloads/Taiwan/customized-corporate/` → `templates/`) give the new look, and **every save goes to a new draft test page**; 82690 is not edited in this run |
 | Page title (= H1) | live: *Customised Corporate Training in Taiwan* (UK spelling; the slug is US) |
 | Page slug | customized-corporate-training-in-taiwan (taken by 82690) |
-| Page post ID | **82690** (live, `100-width.php`, featured 82684, 3 revisions, saved sha fa6a1fec78af4a4c / raw 2625d78e01723f60, 2026-12-01). **Not edited in this run:** every save (tweaks, photos) goes to the test draft **82727** below, whatever `job.py` prints |
+| Page post ID | **82690** (live, `100-width.php`, featured 82684). **Signed off and pushed live 2026-12-01** (user: "Push this immediately to the live page before we proceed with the next stages"): the draft 82727's signed-off HTML saved over it (sha **e65e44281c80e8ab**, revision 4; the old page is in WordPress revisions and `live-page.html`, raw 2625d78e01723f60), options + SEO set, form **82723** now on it. From here on (Stage 4 photos and any later change) every save goes to **82690**, an Update that is live at once |
 | Page edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=82690&action=edit |
 | Live URL | https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ |
-| Test draft page (special run) | **82727** (draft, created 2026-12-01 by `kti.create`, `100-width.php`, form 82723; never published unless the user says so) · title *Customised Corporate Training in Taiwan* · slug `customized-corporate-training-in-taiwan-test` · edit https://taiwan.knowlesti.com/wp-admin/post.php?post=82727&action=edit · every Stage 2–4 save of this run goes here, never to 82690 |
-| Preview URL | https://taiwan.knowlesti.com/?page_id=82727&preview=true (signed in; `kti.report(…, widths, {loggedOut: false})`) |
+| Test draft page (special run) | **82727** (draft, created 2026-12-01 by `kti.create`, slug `customized-corporate-training-in-taiwan-test`, form 82723; never published) · edit https://taiwan.knowlesti.com/wp-admin/post.php?post=82727&action=edit · held every save of Stages 2–3 (Tweaks 1–5); since the push on 2026-12-01 it is a snapshot of the signed-off page (sha e65e44281c80e8ab), no longer saved to. Deleting it needs the user's OK |
+| Preview URL | (the draft 82727: https://taiwan.knowlesti.com/?page_id=82727&preview=true, signed in) · the page itself is live: https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ |
 | Customized form ID | **82723** "Customised Training Enquiry (Taiwan)" (imported 2026-12-01 from Pakistan 84407, export sha 39588ef83b27b231; user: "Change the forms to use ours"): localised `tw` "912 345 678", subject *Customised Corporate Training Enquiry (Taiwan)* (UK, as the page), From *Knowles Training Institute Taiwan · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#047E81`; `check-form.py` OK; the re-export's sha `366cfcbcbb7813fe` = the imported file. The test page uses it. The older **82683** "Taiwan: Customised Training Enquiry" (not the reference: no Company / participants, plain-text phone, From it@ssgc.group) stays on the live page 82690, unchanged |
 | Final images | live photos (2026/11 uploads): hero, training-enquiry-consultant, region-taipei, tailored-training-planning, region-kaohsiung, taipei-101-dusk + 3 client logos |
 | Featured image · Yoast | featured 82684 (live) |

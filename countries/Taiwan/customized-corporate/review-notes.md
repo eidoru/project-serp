@@ -1,4 +1,6 @@
-# Review notes — Customised Corporate Training in Taiwan (test draft 82727)
+# Review notes — Customised Corporate Training in Taiwan (test draft 82727 → live 82690)
+
+Signed off: 2026-12-01 (user: "signed off. Push this immediately to the live page before we proceed with the next stages.")
 
 Special run (user, 2026-12-01): the live page 82690's words, facts and photos, the mock-ups' look, saved to the **draft test
 page 82727** (`customized-corporate-training-in-taiwan-test`, form 82723). 82690 is not touched (sha fa6a1fec78af4a4c).
@@ -139,3 +141,13 @@ signed in): clean at 320 / 375 / 768 / 1440 / 1920. One-off (this page's layout)
 
 Saved over the builder's output (e832988a6e4a19a3 → **e65e44281c80e8ab** = the builder's output). `kti.report` (preview,
 signed in): clean at 320 / 375 / 768 / 1440 / 1920. One-off → `DESIGN.md`.
+
+## Sign-off and push live (2026-12-01)
+The signed-off HTML of the draft 82727 (e65e44281c80e8ab) saved over the live page **82690** (`kti.put` wrap; the saved
+content was still the backed-up raw 2625d78e01723f60, sha fa6a1fec78af4a4c, so nobody had changed it). Editor once on 82690:
+title bar off, first featured image off, footer widgets and copyright `no`, Yoast title / meta / keyphrase
+"customised corporate training in Taiwan" (was "customised corporate training") / breadcrumb = the H1; featured 82684 kept.
+`kti.report` on the live URL, **logged out**: clean at 320 / 375 / 768 / 1440 / 1920, no bad links, form 82723 with its
+reCAPTCHA, one H1, 10 FAQs closed, meta 137. The form 82683 is no longer on any page (kept in Forminator). The site's Avada
+lazy loading hides the image URLs from the checker (`DOMAIN.md` → Notes for this site); all 5 photos load for a visitor.
+From now on every save (Stage 4 photos) goes to 82690.

@@ -5,7 +5,8 @@
   (default out: shared/tools/.bridge/out/taiwan-customized-corporate.html: the first paste only, never the repo)
 
 Tweaks 1 (2026-12-01) was made here and saved whole (the saved page still equalled this file's output, f8c98da50d27a11b),
-so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2–5 the same way. Any later round: kti.edit on the saved page, unless its sha is still this output's.
+so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2–5 the same way. Signed off 2026-12-01 and saved over the live page 82690 (same sha);
+from then on: kti.edit on 82690, never a re-paste of this file. Any later round: kti.edit on the saved page, unless its sha is still this output's.
 Started from products/customized-corporate/tools/starter-build.py. Words: the live page 82690 (live-page.html, word for word,
 UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723). Look: DESIGN.md (palette
 from its Build values; Inter 800 headings in deep teal, pastel cards, white and pale-mint bands). Site facts: ../DOMAIN.md. Techniques (not
