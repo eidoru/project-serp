@@ -394,8 +394,13 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         },
         {
           "start": "10:45",
-          "end": "12:15",
+          "end": "11:30",
           "name": "Effective communication"
+        },
+        {
+          "start": "11:30",
+          "end": "12:15",
+          "name": "Scenario practice: managing a difficult conversation"
         },
         {
           "start": "13:15",
@@ -404,11 +409,16 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         },
         {
           "start": "15:00",
-          "end": "16:30",
+          "end": "16:00",
           "name": "Critical thinking and problem solving"
         },
         {
-          "start": "16:30",
+          "start": "16:00",
+          "end": "16:45",
+          "name": "Scenario practice: solving a business challenge"
+        },
+        {
+          "start": "16:45",
           "end": "17:00",
           "name": "Day 1 wrap-up and reflections"
         }
@@ -459,7 +469,8 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         }
       ]
     },
-    "foot": "Small groups. Bigger impact. Minimum 1 participant, maximum 25 participants. Delivered at your premises or a venue of your choice in Taiwan."
+    "foot": "Small groups. Bigger impact. Minimum 1 participant, maximum 25 participants. Delivered at your premises or a venue of your choice in Taiwan.",
+    "_day1_note": "Tweaks 3 (user, 2026-12-01: 'Edit the scheduling of day 1. It should match day 2's amount of agendas'): 8 items on day 1 on day 2's time grid; module 2 and module 4 shortened, two scenario practices added (the §9 scenarios 'Managing a difficult conversation' and 'Solving a business challenge')."
   },
   "faq": {
     "heading": "Your questions, clearly answered",

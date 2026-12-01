@@ -3,6 +3,31 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 3 · Tweaks 3 · 2026-12-01 · draft saved (sha 0dee3828d5da1dcd → 59991351e1a27342 → 480ccb6a882bc827)
+**The list (user), numbered here:** 1 hero facts held to the content width · 2 redesign the course snapshot (heading wraps too
+much) · 3 redesign Why it matters (no header and description inside a card) · 4 redesign challenges → outcomes (not a card
+grid) · 5 redesign Where these skills make a difference (too dense) · 6 redesign the framework (no solid green) ·
+7 prerequisites: "Foundation to intermediate" wraps and the descriptions sit unevenly · 8 day 1 as many agenda items as
+day 2 · 9 redesign the course cards, three per row · 10 lower CTA strip.
+
+| # | What changed |
+|---|---|
+| 1 | the list already sat in the 1240px content column; it spread as a 2×2 across it below 1250px. Now one row of 4 inside the content width from a 900px column (text may wrap, top-aligned; U30's no-wrap rule set aside here), 2×2 below |
+| 2 | the H2 runs full width (2 lines), the two paragraphs side by side under it, then the fact sheet |
+| 3 | a plain header; the 4 points as open columns under a colour rule (icon tile, faint number, title, line), no boxes |
+| 4 | one comparison: a red challenge column and a green result column, row by row, the capability pill between them with arrows; stacked red → pill → green on phones |
+| 5 | photo left; one white list of the 8 situations (icon, situation, the skills it calls on); the example outcomes dropped |
+| 6 | five tinted steps rising left to right (each 30px taller), a colour top rule, icon tile, faint number, title, line |
+| 7 | the large answer keeps a two-line box from a 760px column, so the three descriptions start level |
+| 8 | day 1 now has 8 items on day 2's time grid: module 2 10:45–11:30, "Scenario practice: managing a difficult conversation" 11:30–12:15, module 4 15:00–16:00, "Scenario practice: solving a business challenge" 16:00–16:45, wrap-up 16:45–17:00 (the two practices are the §9 scenarios). Course facts updated in `section-map.md` |
+| 9 | 3 per row from a 760px column; the mock-up's card body: icon tile overlapping the tinted header, title + line, round arrow at the right |
+| 10 | the cause of rounds 1–3: the CTA's `.ctc-wrap` padding (64 / 48px) also hit the strip's list (it is a `.ctc-wrap` too): now `.ctc-s-cta>.ctc-wrap`. Strip 139 → 45px; titles only (the short lines dropped) |
+
+`kti.report` (preview, signed in, 5 widths): clean after both saves; 1 H1, 10 FAQs closed, form 82707, 10 modules in the
+agenda (16 sessions), 4 prices, 3 reviews, 15 pins. **Learned:** one-off (this page's layout); the CTA strip bug was my own.
+Open, with its default: the CTA strip shows the titles only; say "strip lines back" to restore the short lines (it would
+stay under about 60px now that the padding bug is gone).
+
 ## Round 2 · Tweaks 2 · 2026-12-01 · draft saved (sha c15bc467b8d19f2f → 0dee3828d5da1dcd)
 (Tweaks 1 and 2 both ran in the session "Course Page · Tweaks 2".) **The list (user), numbered here:** 0 keep Merriweather ·
 1 hero: blank white bar at the top, lower hero, strip closer to the buttons · 2 remove the taglines in all sections ·
