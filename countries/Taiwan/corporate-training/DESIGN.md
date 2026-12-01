@@ -44,8 +44,8 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: 4 facts in one row inside the content width, each a small icon tile beside its title with the line under both, nothing wrapping (from a 1060px column; 2×2 below) (Tweaks 5) |
-| 2 | Glance | mint; label + H2 full width, the intro as a 19px lead, the answer as one sentence with its five skills as inline colour pills, then the "Course at a glance" sheet (Tweaks 5) |
+| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: 4 facts in one row inside the content width, each a small icon tile beside its title with the line under both, nothing wrapping, equal gaps between them (from a 1060px column; 2×2 below) (Tweaks 5) |
+| 2 | Glance | mint; label + H2 full width, the intro and the answer as one 19px lead paragraph, then the "Course at a glance" sheet (Tweaks 5) |
 | 3 | Why | white; a plain header left, the 4 points right as a divided list with round colour icons (Tweaks 4) |
 | 4 | Challenges | mint; one comparison panel: red challenge column → (arrow · capability pill · arrow at fixed places) → green result column (Tweaks 4) |
 | 5 | Outcomes | white; 6 centred cards (3×2); the banner line as a centred serif statement between two teal hairlines (no band, U34) |

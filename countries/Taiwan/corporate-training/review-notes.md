@@ -3,6 +3,13 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 5b · Tweaks 5 follow-up · 2026-12-01 · draft saved (sha 4878ecf33ff57830 → adb23cd1445d081d)
+**The list (user):** the hero facts equally distant · redesign the snapshot's answer sentence ("Participants practise…").
+| # | What changed |
+|---|---|
+| 1 | from a 1060px column the 4 facts sit with equal gaps between them (space-between, the dividers and their uneven padding removed) |
+| 2 | the pills are gone: the answer joins the intro as one lead paragraph |
+
 ## Round 5 · Tweaks 5 · 2026-12-01 · draft saved (sha 9bce485e306a1b5c → 4878ecf33ff57830)
 **The list (user):** 1 hero facts: "Onsite, live virtual or at an arranged venue" must not wrap · 2 redesign the takeaway line
 (`ctc-lead__a`) in the course snapshot · 3 no borders on the CTA strip boxes.

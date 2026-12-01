@@ -629,6 +629,7 @@ CSS = r"""
 }
 @container ctc (min-width:1060px){
 .ctc-page .ctc-facts ul{grid-template-columns:repeat(4,auto);justify-content:space-between}
+.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{padding:8px 0;border-left:0}
 .ctc-page .ctc-fact b,.ctc-page .ctc-fact>span{white-space:nowrap}
 }
 @container ctc (min-width:1090px){.ctc-page .ctc-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -656,7 +657,7 @@ g = c["glance"]
 ROWS = [("target", "Focus", g["facts"]["focus"], "c-r"), ("users", "Designed for", g["facts"]["designed_for"], "c-p"), ("chart", "Outcomes", g["facts"]["outcomes"], "c-gr")]
 CHIPS = [("cal", L["hero_facts"][0][0]), ("users", L["hero_facts"][1][0]), ("pin", L["hero_facts"][3][0])]
 sec("glance", "mint", f'''{head(g["label"], R(g["heading"]))}
-<div class="ctc-lead"><p class="ctc-lead__p">{E(g["intro"])}</p><p class="ctc-lead__a">{SKILL_PILLS(E(g["answer"]))}</p></div>
+<div class="ctc-lead"><p class="ctc-lead__p">{E(g["intro"])} {E(g["answer"])}</p></div>
 <div class="ctc-sheet"><div class="ctc-sheet__h">{ti("clipboard")}<h3 class="ctc-sf">Course at a glance</h3><div class="ctc-sheet__f">{"".join(f"<span>{I(n)}{E(t)}</span>" for n, t in CHIPS)}</div></div>
 <ul class="ctc-sheet__c">{"".join(f'<li class="{k}">{ti(n)}<div><small>{t}</small><p>{E(x)}</p></div></li>' for n, t, x, k in ROWS)}</ul></div>''')
 
