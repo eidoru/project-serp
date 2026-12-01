@@ -3,6 +3,18 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 6 · Tweaks 6 · 2026-12-01 · draft saved (sha adb23cd1445d081d → a05b04b055ac8ac1)
+**The list (user):** 1 hero facts equally sized, wrapping allowed but aligned · 2 redesign the whole course snapshot ·
+3 redesign Why it matters · 4 the CTA strip not in cards.
+| # | What changed |
+|---|---|
+| 1 | 4 equal columns from a 900px column; each fact's title and line on shared rows (subgrid), so the lines start level when a title wraps (measured: 230px each, line tops equal at 1440) |
+| 2 | label, H2 and the lead paragraph left; one white card right: the 3 fact chips on a pale top bar, then Focus · Designed for · Outcomes rows |
+| 3 | a centred header; the 4 points in one white panel of 4 columns with dividers (round icon, title, line) |
+| 4 | no boxes: amber numbers, title and line in three columns divided by thin lines on the dark strip |
+
+`kti.report` (preview, signed in, 5 widths): clean. Learned: one-off.
+
 ## Round 5b · Tweaks 5 follow-up · 2026-12-01 · draft saved (sha 4878ecf33ff57830 → adb23cd1445d081d)
 **The list (user):** the hero facts equally distant · redesign the snapshot's answer sentence ("Participants practise…").
 | # | What changed |

@@ -13,3 +13,4 @@
 | 9 | 2026-12-01 | 3 | Tweaks 4: 11 items on draft 82720 (one-line facts, snapshot lead, why list, fixed arrows, situation cards, framework road, no agenda wraps, reviews intro, subgrid course cards, CTA boxes with lines); 4 saves; report clean at 5 widths; sha 9bce485e306a1b5c; 82163 untouched | draft saved |
 | 10 | 2026-12-01 | 3 | Tweaks 5: 3 items on draft 82720 (one-line hero facts, skill pills in the snapshot takeaway, CTA boxes without borders); 1 save; report clean at 5 widths; sha 4878ecf33ff57830; 82163 untouched | draft saved |
 | 11 | 2026-12-01 | 3 | Tweaks 5 follow-up: hero facts with equal gaps; snapshot answer joined to the lead paragraph; 1 save; sha adb23cd1445d081d; 82163 untouched | draft saved |
+| 12 | 2026-12-01 | 3 | Tweaks 6: equal hero facts on shared rows, snapshot and why redesigned, open CTA strip; 1 save; report clean at 5 widths; sha a05b04b055ac8ac1; 82163 untouched | draft saved |
