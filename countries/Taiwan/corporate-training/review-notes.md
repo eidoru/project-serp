@@ -2,6 +2,19 @@
 
 Signed off: 2026-12-01 (user: "layout signed off. Please push this to the live web. Afterwards, delete the draft page.") — the final draft (sha d04101072cfe9e01) saved over the live page 82163 (first paste, `kti.put … {wrap: true, expectRaw: 8961758331bc55bb}`); live check logged out clean (HTTP 200, 1 H1, 0 bad links, 10 FAQs closed, form 82707 + reCAPTCHA, SEO title = H1, layout clean at 5 widths); draft 82720 moved to the trash.
 
+## After the sign-off · 2026-12-01 · live (sha d04101072cfe9e01 → 9a080e9cfa7701a1 → bb7d47cced90e03a → 3d2c3d6a547d99c2 → 4733e9e0cb5aef34)
+- **Form** (user: "You forgot to include the country specific contact prefix in the Contact Number form field", then "use the
+  other forms from our different Corporate domains? I don't like that it brought back the Training Interest form field", then
+  "use the enquiry form that I used in India? Just import the form details"): now **82780** = India's course form 82396
+  exported, localised (Taiwan, `tw`, +886, subject, From) and imported; `check-form.py` OK. Stopgaps 82775 (82707 with a phone
+  field) and 82778 (course copy of 82723) were live briefly; they and 82707 are off the page, left in Forminator.
+- **Hero facts**: "Delivered across Taiwan" back in full; title 14.5px, tile 40px, padding 12px; 4 across from a 1080px column
+  (2×2 below); measured: no overflow at 1440.
+- **Why it matters**: point 1 line → "Build the transferable skills Taiwan's organisations need as technology changes."; point 4
+  line → "Invest in your people and strengthen your organisation for the years ahead." (3 lines each); point 4 title →
+  "Creating lasting impact for your team" (2 lines, like the others). Measured at 1440.
+- Live report logged out after each save: HTTP 200, 1 H1, form + reCAPTCHA, no bad links, layout clean at 5 widths.
+
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 

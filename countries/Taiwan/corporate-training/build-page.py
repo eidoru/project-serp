@@ -666,13 +666,13 @@ CSS = r"""
    dividers; titles and lines on shared rows so a wrapped title never pushes its line out of line */
 .ctc-page .ctc-facts{background:linear-gradient(100deg,#1A5650 0,var(--d) 45%,#0D332F 100%);border:0}
 .ctc-page .ctc-facts ul{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;padding-top:16px;padding-bottom:16px}
-.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:start;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none}
-.ctc-page .ctc-facts .ctc-fact>.ctc-ti{grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:14px;background:var(--cc);color:#fff}
-.ctc-page .ctc-fact>.ctc-ti svg{width:23px;height:23px}
-.ctc-page .ctc-fact b{display:block;align-self:end;font:700 15px/1.3 var(--bf);color:#fff;white-space:nowrap}
+.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:start;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none}
+.ctc-page .ctc-facts .ctc-fact>.ctc-ti{grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:14px;background:var(--cc);color:#fff}
+.ctc-page .ctc-fact>.ctc-ti svg{width:21px;height:21px}
+.ctc-page .ctc-fact b{display:block;align-self:end;font:700 14.5px/1.3 var(--bf);color:#fff;white-space:nowrap}
 .ctc-page .ctc-facts .ctc-fact>span:not(.ctc-ti){display:block;padding-left:0;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);white-space:nowrap}
 @container ctc (min-width:560px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container ctc (min-width:900px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{grid-row:span 2;grid-template-rows:subgrid;row-gap:2px;padding:8px 18px}.ctc-page .ctc-facts .ctc-fact:first-child{padding-left:0}.ctc-page .ctc-facts .ctc-fact+.ctc-fact{border-left:1px solid rgba(255,255,255,.2)}}
+@container ctc (min-width:1080px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{grid-row:span 2;grid-template-rows:subgrid;row-gap:2px;padding:8px 12px}.ctc-page .ctc-facts .ctc-fact:first-child{padding-left:0}.ctc-page .ctc-facts .ctc-fact+.ctc-fact{border-left:1px solid rgba(255,255,255,.2)}}
 @media (prefers-reduced-motion:reduce){.ctc-page .ctc-hover,.ctc-page .ctc-btn{transition:none}.ctc-page .ctc-btn:hover{transform:none}}
 """.replace("@@FADE_HERO", smoother(10, 56)).replace("@@FADE_BLUR", smoother(0, 32)).replace("@@FADE_CTA", smoother(0, 55)).replace("@@HERO", HERO_URL)
 

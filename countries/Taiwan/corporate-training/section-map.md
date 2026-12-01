@@ -132,7 +132,7 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
       {
         "icon": "flag",
         "title": "Supporting a changing economy",
-        "line": "Build the transferable skills Taiwan's organisations need as technology, advanced manufacturing and new ways of working change.",
+        "line": "Build the transferable skills Taiwan's organisations need as technology changes.",
         "national_goal": false
       },
       {
@@ -149,12 +149,13 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
       },
       {
         "icon": "trend",
-        "title": "Creating lasting impact",
-        "line": "Invest in your people. Strengthen your tomorrow.",
+        "title": "Creating lasting impact for your team",
+        "line": "Invest in your people and strengthen your organisation for the years ahead.",
         "national_goal": false
       }
     ],
-    "_note": "No named national goal (user, 2026-12-01: 'No need to add national goals… So skip it.')"
+    "_note": "No named national goal (user, 2026-12-01: 'No need to add national goals… So skip it.')",
+    "_lines_note": "2026-12-01 (user, after sign-off): points 1 and 4 reworded to run to 3 lines each, and point 4's title lengthened to 2 lines like the others (measured at 1440 and 1920)."
   },
   "challenges": {
     "label": "From challenges to business outcomes",
@@ -1142,7 +1143,7 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         "Applied from day one"
       ],
       [
-        "Across Taiwan",
+        "Delivered across Taiwan",
         "Onsite, virtual or a venue"
       ]
     ],

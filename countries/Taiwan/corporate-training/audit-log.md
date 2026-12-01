@@ -55,3 +55,4 @@ sits in `@container ctc (min-width:900px)` and the CTA photo is hidden by `@cont
    nine 770×481 photo bands (the page grows by ~4,500 px at 1180).
 4. At 950 px columns the two-column sections already grow (apply 858 → 1066, CTA 468 → 562, scenarios photo 598 tall);
    after items 1–3, check 1180 and 1280 again and cap photo heights where a section grows more than ~20 %.
+| 18 | 2026-12-01 | 3 | After sign-off: form → 82780 (India's 82396 localised; stopgaps 82775, 82778 off the page), full "Delivered across Taiwan" fact, why lines/title reworded; 4 live saves; live report clean at 5 widths; sha 4733e9e0cb5aef34 | live |
