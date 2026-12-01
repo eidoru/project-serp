@@ -13,7 +13,8 @@ Techniques (never the look) from countries/Taiwan/corporate-training/build-page.
 Spelling: UK. Written 2026-12-01 (Stage 2); Tweaks 1 (2026-12-01): hero photo full height with a blur, sections 2, 4–9
 redesigned, related cards in the live page's art palette, CTA trust strip, contact aside as tall as the form;
 Tweaks 2: aka chip bar, popular card, reassurance card, §8 simplified, §9 note moved, slimmer trust strip;
-Tweaks 3: aka list, two-line duration notes, Session Length card, shorter map.
+Tweaks 3: aka list, two-line duration notes, Session Length card, shorter map;
+Tweaks 4: aka panel in place of the chat, the Team Size select styled like the inputs.
 After Tweaks 1 the site is the only copy: later changes are kti.edit rounds, never a re-paste of this file."""
 import os, re, sys
 
@@ -213,25 +214,16 @@ CSS = r"""
 .lt-page .lt-fact{display:flex;align-items:center;gap:12px;padding:10px 0;min-width:0;font:600 15.5px/1.3 var(--bf);color:#fff}
 .lt-page .lt-fact .lt-gi{width:28px;height:28px;color:var(--g)}
 .lt-page .lt-fact .lt-gi svg .f{fill-opacity:.3}
-/* ---- 2 about: definition + pills left; the worries as chat bubbles, each answered by its reframe; 3 columns below */
+/* ---- 2 about: the definition left; the names it is commonly known as in a panel right (Tweaks 4, in place of the
+   worry → reframe chat); 3 columns below */
 .lt-page .lt-about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 52px;margin-bottom:24px;align-items:center}
 .lt-page .lt-about .lt-top{margin-bottom:0}
-.lt-page .lt-aka{margin-top:26px}
-.lt-page .lt-aka__h{display:flex;align-items:center;gap:14px;margin:0 0 8px;font:600 12px/1.4 var(--bf);letter-spacing:.2em;text-transform:uppercase;color:var(--t)}
-.lt-page .lt-aka__h::after{content:"";flex:1;height:1px;background:#BFD8D4}
-.lt-page .lt-aka ul{columns:2;column-gap:28px}
-.lt-page .lt-aka li{break-inside:avoid;display:flex;align-items:center;gap:12px;padding:7px 0;font:500 15px/1.35 var(--bf);color:var(--n)}
-.lt-page .lt-aka li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--tl);box-shadow:0 0 0 3px #CFE6E3}
-.lt-page .lt-chat{display:flex;flex-direction:column;gap:18px;padding:24px}
-.lt-page .lt-pair{display:flex;flex-direction:column;gap:8px}
-.lt-page .lt-bub{display:flex;align-items:center;gap:12px;margin:0;max-width:88%;padding:12px 18px 12px 12px;border-radius:20px}
-.lt-page .lt-bub--w{align-self:flex-start;background:var(--ct);border-bottom-left-radius:5px}
-.lt-page .lt-bub--w .lt-gi{width:32px;height:32px}
-.lt-page .lt-bub--w q{font:500 16px/1.35 var(--bf);color:var(--n)}
-.lt-page .lt-bub--r{align-self:flex-end;background:var(--d);border-bottom-right-radius:5px}
-.lt-page .lt-bub--r .lt-gi{width:30px;height:30px;color:#9FDCD5}
-.lt-page .lt-bub--r .lt-gi svg .f{fill-opacity:.3}
-.lt-page .lt-bub--r b{font:600 15.5px/1.35 var(--bf);color:#fff}
+.lt-page .lt-aka{padding:20px 24px}
+.lt-page .lt-aka__h{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:600 12px/1.4 var(--bf);letter-spacing:.2em;text-transform:uppercase;color:var(--t)}
+.lt-page .lt-aka__h .lt-gi{width:22px;height:22px;color:var(--t)}
+.lt-page .lt-aka li{display:flex;align-items:center;gap:14px;min-width:0;padding:11px 0;border-top:1px solid var(--line);font:600 17px/1.3 var(--hf);color:var(--n)}
+.lt-page .lt-aka li:first-child{border-top:0}
+.lt-page .lt-aka .lt-ri{width:42px;height:42px}
 .lt-page .lt-p3{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
 .lt-page .lt-p3>div{padding:24px 26px;border-top:1px solid var(--line);box-shadow:inset 0 4px 0 var(--cc)}
 .lt-page .lt-p3>div:first-child{border-top:0}
@@ -410,6 +402,12 @@ CSS = r"""
 .lt-page .lt-form .forminator-ui input.forminator-input:focus,.lt-page .lt-form .forminator-ui textarea.forminator-textarea:focus{border-color:var(--t)!important;box-shadow:0 0 0 3px rgba(12,87,87,.15)!important;outline:0!important}
 .lt-page .lt-form .forminator-ui .iti{display:block!important;width:100%!important}
 .lt-page .lt-form .forminator-ui .iti input.forminator-input{padding-left:92px!important}
+.lt-page .lt-form .forminator-ui .select2-container{display:block!important;width:100%!important}
+.lt-page .lt-form .forminator-ui .select2-selection{position:relative!important;display:flex!important;align-items:center!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid #CBD6D8!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
+.lt-page .lt-form .forminator-ui .select2-selection__rendered{flex:1;min-width:0;padding:0 38px 0 14px!important;font:400 15px/42px var(--bf)!important;color:var(--ink)!important;background:none!important}
+.lt-page .lt-form .forminator-ui .select2-selection__placeholder{color:#757575!important}
+.lt-page .lt-form .forminator-ui .select2-selection__arrow{position:absolute!important;right:12px!important;top:50%!important;height:auto!important;transform:translateY(-50%)}
+.lt-page .lt-form .forminator-ui .select2-container--open .select2-selection,.lt-page .lt-form .forminator-ui .select2-selection:focus{border-color:var(--t)!important;box-shadow:0 0 0 3px rgba(12,87,87,.15)!important;outline:0!important}
 .lt-page .lt-form .forminator-ui .forminator-checkbox-box{border-color:var(--t)!important}
 .lt-page .lt-form .forminator-ui .forminator-description:has(>span[data-limit]:only-child),.lt-page .lt-form .forminator-ui .forminator-description>span[data-limit]{display:none!important}
 .lt-page .lt-form .forminator-ui .forminator-error-message{margin-top:4px!important;padding:0!important;background:none!important;font-size:13px!important;color:#B23A1F!important}
@@ -499,15 +497,13 @@ CSS = r"""
 .lt-page .lt-s-hero{padding:40px 0 32px}
 .lt-page .lt-s-cta>.lt-wrap{padding-top:40px;padding-bottom:36px}
 .lt-page .lt-fcard{padding:22px 16px}
-.lt-page .lt-chat,.lt-page .lt-flow{padding:18px 16px}
+.lt-page .lt-aka,.lt-page .lt-flow{padding:18px 16px}
 .lt-page .lt-p3>div{padding:20px 18px}
 }
 @container lt (max-width:559px){
 .lt-page .lt-btns .lt-btn{width:100%}
 .lt-page .lt-band .lt-btns{flex:1 1 100%}
 .lt-page .lt-faq__a{padding-left:20px}
-.lt-page .lt-aka ul{columns:1}
-.lt-page .lt-bub{max-width:96%}
 .lt-page .lt-row{padding:14px 16px;gap:14px}
 }
 @media (prefers-reduced-motion:reduce){.lt-page .lt-hover,.lt-page .lt-btn,.lt-page .lt-go{transition:none}.lt-page .lt-btn:hover{transform:none}}
@@ -525,9 +521,7 @@ H.append(f'''<section id="lt-hero" class="lt-section lt-s-hero lt-cream"><div cl
 <div class="lt-facts"><ul>{"".join(f'<li class="lt-fact">{gi(n)}<span>{E(t)}</span></li>' for n, t in FACTS)}</ul></div></div></section>''')
 
 # ---------------------------------------------------------------- 2 about: live words + the mock-up's reframes (as a conversation) and aka pills
-REFR = [("I don’t know what to say.", "bulb", "Use simple conversation openers", "c-r"),
-        ("I don’t want to sound salesy.", "users", "Focus on curiosity and genuine connection", "c-p"),
-        ("I’m worried about awkward silence.", "chat", "Use questions and listening to keep momentum", "c-g")]
+AKA_ICONS = ["star", "sprout", "network", "users", "handshake"]   # Tweaks 4: the worry → reframe chat removed (user)
 AKA = ["Networking Confidence", "Overcoming Networking Anxiety", "Professional Networking Skills",
        "Building Confidence at Networking Events", "Business Networking Skills"]
 PTS = [("star", "Why it matters", ["Builds professional relationships that last beyond the event", "Makes it easier to work with other teams and departments",
@@ -537,9 +531,8 @@ PTS = [("star", "Why it matters", ["Builds professional relationships that last 
        ("tickc", "Participants leave able to", ["Introduce themselves clearly and concisely", "Start conversations naturally and keep them flowing",
                                                 "Exit conversations gracefully", "Follow up and stay connected"])]
 sec("about", "sea", f'''<div class="lt-about"><div>{head("What is this Lunch Talk about?", "Network with confidence and cultural awareness.",
-    f"This Lunch Talk explores practical ways to overcome the fear of networking, especially in professional and cross-cultural settings. Participants learn confidence-building strategies, effective communication tips and culturally aware approaches, so people in workplaces across {COUNTRY} can build meaningful professional relationships with greater ease.")}
-<div class="lt-aka"><p class="lt-aka__h">Commonly known as</p><ul>{"".join(f"<li>{E(x)}</li>" for x in AKA)}</ul></div></div>
-<div class="lt-chat lt-panel">{"".join(f'<div class="lt-pair"><p class="lt-bub lt-bub--w {k}">{gi("sad")}<q>{E(w)}</q></p><p class="lt-bub lt-bub--r">{gi(n)}<b>{E(b)}</b></p></div>' for w, n, b, k in REFR)}</div></div>
+    f"This Lunch Talk explores practical ways to overcome the fear of networking, especially in professional and cross-cultural settings. Participants learn confidence-building strategies, effective communication tips and culturally aware approaches, so people in workplaces across {COUNTRY} can build meaningful professional relationships with greater ease.")}</div>
+<div class="lt-aka lt-panel"><p class="lt-aka__h">{gi("tag")}Commonly known as</p><ul>{"".join(f'<li class="{col(i, ["t", "p", "r", "g", "b"])}">{ri(n)}<span>{E(x)}</span></li>' for i, (x, n) in enumerate(zip(AKA, AKA_ICONS)))}</ul></div></div>
 <div class="lt-p3 lt-panel">{"".join(f'<div class="{col(i, ["t", "r", "gr"])}"><h3>{ri(n)}{E(h)}</h3>{ticks(L)}</div>' for i, (n, h, L) in enumerate(PTS))}</div>''')
 
 # ---------------------------------------------------------------- 3 framework: the live 10 ways (Q4 default), the mock-up's cards

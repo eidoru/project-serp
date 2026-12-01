@@ -110,3 +110,16 @@ sha check → a21138b6712aae5e; then one `kti.edit` (trust padding) → 49c8a95f
 Saves: rebuilt page saved whole with the sha check (49c8a95fdd79bbfa → 74c59dfce8f245b4), then 2 `kti.edit` rounds
 (notes, chips → a496c0c9eeb24e8e; first note, 3-line range → bcb136b714015308). Report clean at 5 widths. Written down:
 `DESIGN.md` rows 2, 4, 8, 9 and motif 6 (this page's look). Nothing for every product.
+
+## Round 4 · Tweaks 4 (2026-12-01)
+1. *Commonly known as*, still not liked → the worry → reframe chat is removed (user: "remove the chat section and have it
+   replaced") and the names take its place on the right: one white panel, a teal tag + spaced label, then the 5 names as
+   rows, each with a solid round icon (star, sprout, network, users, handshake in teal, purple, red, amber, blue) and
+   hairlines between. The left column is the H2 and definition only. The mock-up's 3 reframes are no longer on the page.
+2. Team Size looked different from the other fields → it is a select2 dropdown: its box kept a 121px inline width and
+   none of the input styling. Now 100% wide, 44px tall, the same border, radius, background, 15px text and grey
+   placeholder as the inputs (measured equal: 258 × 44 at 1440), teal focus ring, the arrow inside the right edge.
+
+Saves: rebuilt page saved whole with the sha check (bcb136b714015308 → 0fc363d3444333a4). Report clean at 5 widths.
+Written down: `DESIGN.md` (row 2, motifs 3 and 6). Item 2 was my build missing the select2 rule of
+`shared/rules/forms.md` (one-off); idea #42 in `shared/ideas.md`: a shared form-CSS helper in the starter.

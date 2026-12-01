@@ -24,13 +24,12 @@ rounded 14–16px cards, thin hairline borders.
 2. **Hero photo full height** (user, Tweaks 1, 2026-12-01): the photo fills the hero's right 52 % (the copy keeps to the left 47 %, so no heading touches it) from top to bottom,
    faded (U27) and blurred (a backdrop blur, strongest at its left edge) into the cream; no chips around it. Below a 900px
    column it is an ordinary rounded photo under the buttons.
-3. **Worries as a conversation:** each worry is a tinted speech bubble (sad-face icon, left), answered by its reframe in
-   a deep-teal bubble (right), all in one white panel (T1 §02).
+3. (Removed in Tweaks 4: the worry → reframe chat; the user asked for it to be replaced by *Commonly known as*.)
 4. **Pastel cards:** white cards with a hairline border, or tinted with their icon's colour at 10–12 %; solid glyph icons
    (inline SVG) in the card's colour. Panels: several items in one white card divided by hairlines (§2, §6, §9, §13).
 5. **Accent edges:** a coloured top border (tiles, §8), left border (rows, §5) or inset top line (columns, §2).
-6. **"Commonly known as"** as a quiet list under §2's definition: a spaced teal label with a hairline, the names in 2
-   columns with small teal dots (Tweaks 3; the chip bar of Tweaks 2 was not liked).
+6. **"Commonly known as"** as §2's right-hand panel (Tweaks 4): a teal tag + spaced label, then the names as rows with
+   solid round icons in the rotation colours, hairlines between.
 7. **Deep-teal solids** (`d`) for emphasis: the hero facts strip, the 60-minute card's head and ring, §9's planning
    panel, §13's contact card, the card bands.
 8. **Related-card art:** the live page 80126's style and palette (user, Tweaks 1: "use the same svg color palette from the
@@ -61,7 +60,7 @@ Rows marked † were redesigned at the user's request (Tweaks 1, 2026-12-01: "Re
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero † | cream; label + Outfit H1 left ("Taiwan" in teal), tagline, description, red + navy-outline buttons; the photo spans the section's height at the right (motif 2); a deep-teal facts strip (5 facts, gold icons) right under the buttons, over the photo's foot |
-| 2 | About † | sea; H2 + definition + the *Commonly known as* list left (motif 6), the 3 worries as a conversation right (motif 3); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
+| 2 | About † | sea; H2 + definition left, the *Commonly known as* panel right (motif 6); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
 | 3 | Framework | cream; 10 white cards 5×2: number top-left, big coloured icon, title, line (T1 §03) |
 | 4 | Session formats † | sea; 5 duration cards (a big number on a tinted head, icon, name, line, note at the foot), every head the same height, every note box 2 lines (3 in 1000–1079px columns) so the hairlines align; the 60-minute card with a deep-teal head and ring and a red "Most popular" badge pinned top-right; a white panel with the learning flow as a numbered stepper on a line; handwritten line |
 | 5 | Who should attend † | cream; H2 + intro left with a peach reassurance card (amber icon, its first sentence as the heading) whose bottom aligns with the last role row; 5 role rows right (round tinted icon, coloured left edge) |
