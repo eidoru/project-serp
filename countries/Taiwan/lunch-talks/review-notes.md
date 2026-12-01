@@ -35,3 +35,39 @@ Compared with the slices in `templates/sections/` (1440px, small screenshots):
 - Band lines written for D8: §8 "We also design customised corporate training for teams across Taiwan." · §10 "Browse
   every Lunch Talk we run in Taiwan." · the Digital Citizenship card line "Work safely, respectfully and responsibly online."
 - U31 font match not measured: Outfit as DESIGN.md chose (Q8 default).
+
+## Round 1 · Tweaks 1 (2026-12-01)
+The user's list (14 items) and what changed, all on the draft test page 82726 (80126 untouched):
+1. Remove the little cards around the hero image → the 4 chips are gone.
+2. Hero image to section height + seamless blur → the photo fills the hero's right 52 % top to bottom, faded (U27) and
+   blurred (backdrop blur, strongest at its left edge) into the cream; the copy keeps to the left 47 % (no heading over it).
+3. Facts strip closer to the buttons, new solid colour → 28px under the buttons, inside the column, deep teal `d` with
+   gold icons (was pale teal, like §2's band).
+4. Redesign *What is this Lunch Talk about?* → the worries as a conversation (tinted worry bubble, deep-teal reframe
+   bubble) in one white panel; the 3 lists in one 3-column panel with coloured top lines.
+5. Redesign *Flexible agenda* → 5 duration cards with a big number head, 60 minutes in deep teal with a red head and
+   "Most popular"; the learning flow as a numbered stepper.
+6. Redesign *Who should attend* → heading + a deep-teal reassurance card left, 5 role rows with coloured left edges right.
+7. Redesign *Workplace application* → photo left as tall as one white panel of the 6 situations in 2 columns (U13).
+8. Redesign *Delivery options* → 3 cards with solid coloured heads (teal, purple, amber), white body, tinted "Best when".
+9. Redesign *Customisation* → heading, note and handwritten line left; 5 tiles with coloured top edges right.
+10. Redesign *Where we can deliver* → region legend panel left (pin tiles in the map's colours), the map right, a
+    deep-teal "Planning for several teams or sites?" panel below.
+11. Top 6 cards blended with the background; use the live page's SVG palette → white cards with the live page 80126's
+    art style and palette (`#2b5cb8` · `#24203f` · `#174a85` · `#6a9fd8` on `#eef4fb`; Communication Strategies and
+    Emotional Intelligence are its own drawings, the other 4 drawn the same way), blue round arrows.
+12. CTA trust strip, no handwritten tagline, based on the live web → 3 points along the CTA's bottom edge, built like
+    the live course page's `.nx3` and Customized page's `.ben4` strips (the live Lunch Talk's CTA has none). Words new:
+    *Practical from the first session* · *Built around your team* · *Delivered across Taiwan*.
+13. Get in touch: aside as tall as the form, with the live page's aside image → the 3 promises moved to a strip above;
+    the aside is the live page's deep card (How we can help, email, website) with its Kaohsiung photo (82685, new slot
+    IMG-05) filling the foot; aside = form height (774px at 1440).
+14. Remove "People / Skills / Opportunities / Taiwan" → removed.
+
+Saves: the page was still byte-identical to the builder (sha 3637b64aa6b361bd), so the rebuilt page was saved whole with
+the sha check (→ 29b7dca2640eb6f6 → 0e429dc74a6a8757), then `kti.edit` fixes (facts strip spacing → 1632eb6fb10e95be;
+hero copy clear of the photo → 1ca95d2917d59da1). From now on the site is the only copy: later rounds are `kti.edit`.
+
+Written down: `DESIGN.md` (motifs 2, 3, 5, 7, 8, the handwritten lines and every † section row): this product's look on
+this site. One-off (say "rule" to make it a rule for every page): *a strip or panel next to a band never shares its
+colour* (item 3). Item 13's aside height was already rule U28 (my Stage 2 build missed it).

@@ -58,6 +58,7 @@ on the course page (`../DOMAIN.md` → Lunch Talks → Live photos):
 | IMG-02 | 6 Workplace | 82705 lunch-talk-networking-taiwan (handshake over coffee) | portrait-ish, as tall as the 3×2 cards |
 | IMG-03 | 7 Delivery | 82706 lunch-talk-in-progress-taiwan (facilitator at a table) | wide, header row |
 | IMG-04 | 11 CTA | 82688 taipei-101-dusk | wide, fading into the teal |
+| IMG-05 | 13 Get in touch | 82685 region-kaohsiung (added Tweaks 1: the live page's contact-card photo) | fills the deep card's foot under the contact rows, fading in from the teal |
 
 New photos only where you decide (Stage 4 prompts then follow the mock-up's own scenes, LUNCH-TALK.md).
 

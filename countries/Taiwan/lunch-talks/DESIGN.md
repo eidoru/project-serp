@@ -15,23 +15,29 @@ rounded 14–16px cards, thin hairline borders.
 |---|---|---|
 | H1, H2, card titles | **Outfit** 700 (question 8: or Source Serif 4, the course page's) | the mock-ups' heavy geometric sans, tight tracking (−0.015em), line height 1.08; U31 font match at Stage 2 |
 | Body, labels, buttons, FAQ | **Inter** 400/500/600/700 | already loaded by the live page |
-| Handwritten lines | **Caveat** 500 | §4 formats (T2 notebook), §8 customisation (T3's heading line), §11 CTA on the teal side (T4); the T5 contact-panel line dropped: §11 → §13 breaks U21 (2026-12-01, Stage 2) |
+| Handwritten lines | **Caveat** 500 | §4 formats (T2 notebook), §8 customisation (T3's heading line); none in §11 (user, Tweaks 1: "Remove the handwritten tagline") or §13 (U21) |
 
 ## Motifs
 1. **Spaced label:** small UPPERCASE label (Inter 600, 12px, letter-spacing .24em, teal `t`), then the H2 and a one-line
    intro. The hero's label is "Lunch Talk" (checklist); the mock-up's "CONFIDENCE · CONNECTION · CONVERSATION" becomes the
    3-phrase tagline in the same spaced style.
-2. **Chips over the hero photo** (signature): 4 white rounded speech-bubble cards with a solid round icon (teal, red,
-   purple, amber) and two words, floating over the photo corners; desktop only (hidden below a 900px column).
-3. **Worry → reframe rows:** a tinted card with a sad-face icon and a quoted worry, a thin arrow, a white card with a
-   coloured icon and the better habit (T1 §02).
+2. **Hero photo full height** (user, Tweaks 1, 2026-12-01): the photo fills the hero's right 52 % (the copy keeps to the left 47 %, so no heading touches it) from top to bottom,
+   faded (U27) and blurred (a backdrop blur, strongest at its left edge) into the cream; no chips around it. Below a 900px
+   column it is an ordinary rounded photo under the buttons.
+3. **Worries as a conversation:** each worry is a tinted speech bubble (sad-face icon, left), answered by its reframe in
+   a deep-teal bubble (right), all in one white panel (T1 §02).
 4. **Pastel cards:** white cards with a hairline border, or tinted with their icon's colour at 10–12 %; solid glyph icons
-   (inline SVG) in the card's colour, centred above the title on grids, in a solid round tile on rows.
-5. **Timeline rows:** ringed coloured dots on a vertical hairline, a round icon tile, text (T2 §01).
-6. **Pill chips** for "Commonly known as" (pale teal, small).
-7. Dropped (U22, drawn scenery): watercolour mountains, Taipei 101 and skyline line drawings, the bridge, cherry
+   (inline SVG) in the card's colour. Panels: several items in one white card divided by hairlines (§2, §6, §9, §13).
+5. **Accent edges:** a coloured top border (tiles, §8), left border (rows, §5) or inset top line (columns, §2).
+6. **Pill chips** for "Commonly known as" (white, teal hairline).
+7. **Deep-teal solids** (`d`) for emphasis: the hero facts strip, the 60-minute card, §5's reassurance, §9's planning
+   panel, §13's contact card, the card bands.
+8. **Related-card art:** the live page 80126's style and palette (user, Tweaks 1: "use the same svg color palette from the
+   live web"): flat two-tone drawings in `#2b5cb8` · `#24203f` · `#174a85` · `#6a9fd8` on a `#eef4fb` disc, on a
+   warm-white `#FBFAF6` head; arrows in `#2b5cb8`.
+9. Dropped (U22, drawn scenery): watercolour mountains, Taipei 101 and skyline line drawings, the bridge, cherry
    blossoms and leaves, the illustrated avatars (→ icons) and the delivery illustrations (→ icons), the logo and
-   "13 FINAL STEP" pill (D1, rule 6). The "PEOPLE / SKILLS / OPPORTUNITIES / TAIWAN" bar is kept once, in the footer strip.
+   "13 FINAL STEP" pill (D1, rule 6), the "PEOPLE / SKILLS / OPPORTUNITIES / TAIWAN" bar (user, Tweaks 1: removed).
 
 ## Build values (read by `build-page.py`)
 `pick-colours.py templates/*.png --md` (2026-12-01): `#F9FAF6` 69 % · `#E2EAE7` 7 % · `#08172A` 2.4 % · `#FBF0E1` ·
@@ -48,21 +54,22 @@ buttons, map pins) · `c` red-orange primary buttons (darker on hover) · `sea` 
 tints · `cr` page background.
 
 ## Sections
-Bands alternate cream (`cr`) and pale teal (`sea`); §11 is deep teal. One row per section (the section map has the words):
+Bands alternate cream (`cr`) and pale teal (`sea`); §11 is deep teal. One row per section (the section map has the words).
+Rows marked † were redesigned at the user's request (Tweaks 1, 2026-12-01: "Redesign …"):
 
-| # | Section | Look (mock-up) |
+| # | Section | Look |
 |---|---|---|
-| 1 | Hero | cream; label + Outfit H1 left ("Taiwan" in teal), tagline, description, red + navy-outline buttons; photo right (rounded, ~50 %) with 4 floating chips; sea facts strip with 5 icon facts and dividers (T1 §01) |
-| 2 | About | sea; H2 + definition left, 3 worry → reframe rows right, "Commonly known as" pills; 3 white cards × 4 points below (T1 §02) |
+| 1 | Hero † | cream; label + Outfit H1 left ("Taiwan" in teal), tagline, description, red + navy-outline buttons; the photo spans the section's height at the right (motif 2); a deep-teal facts strip (5 facts, gold icons) right under the buttons, over the photo's foot |
+| 2 | About † | sea; H2 + definition + aka pills left, the 3 worries as a conversation right (motif 3); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
 | 3 | Framework | cream; 10 white cards 5×2: number top-left, big coloured icon, title, line (T1 §03) |
-| 4 | Session formats | sea; timeline rows: dot · duration · round icon · name + line, "Most popular" badge on 60; white strip of the 5 flow steps with icon tiles (T2 §01 extension bar); handwritten line (T2 notebook) |
-| 5 | Who should attend | cream; 5 white cards in a row, big round tinted icon at the top (the avatars' place), title, line (T2 §02) |
-| 6 | Workplace application | sea; photo left as tall as the cards, 6 icon cards 3×2 right (T2 §03); card band → §8 |
-| 7 | Delivery options | cream; 3 tinted cards (teal, purple, amber) with a round icon, title, description, ticks and a "Best when" foot row (T3 §01); the in-progress photo in the header row right |
-| 8 | Customisation | sea; 5 white cards, round tinted icon, centred (T3 §02); band → Customized page |
-| 9 | Training across Taiwan | cream; the country's floating map left (`C/map/`), 5 region rows right with a coloured icon tile, places, info note (T3 §03) |
-| 10 | Top 6 Lunch Talks | sea; 6 cards 3×2: tinted wave header with a big icon (no photos), icon disc, title, line, round arrow (T4 §01); band → hub |
-| 11 | CTA | deep teal band, photo right fading into the teal, white Outfit H2, red + white-outline buttons, handwritten line (T4 §03) |
+| 4 | Session formats † | sea; 5 duration cards (a big number on a tinted head, icon, name, line, note at the foot), the 60-minute card deep teal with a red head and "Most popular"; a white panel with the learning flow as a numbered stepper on a line; handwritten line |
+| 5 | Who should attend † | cream; H2 + intro and a deep-teal reassurance card left; 5 role rows right (round tinted icon, coloured left edge) |
+| 6 | Workplace application † | sea; the photo left as tall as one white panel of the 6 situations in 2 columns (hairlines between); card band → §8 |
+| 7 | Delivery options † | cream; header row with the in-progress photo; 3 cards with a solid coloured head (teal, purple, amber) holding the icon, name and subline; white body; tinted "Best when" foot |
+| 8 | Customisation † | sea; H2, intro, the closing note and the handwritten line left; 5 white tiles with a coloured top edge right (2 columns, the 5th full width); band → Customized page |
+| 9 | Training across Taiwan † | cream; H2, counts and a white legend panel of the 5 regions (pin tiles in the map's region colours) left, the country's floating map right (`C/map/`); a deep-teal "Planning for several teams or sites?" panel below |
+| 10 | Top 6 Lunch Talks † | sea; 6 white cards 3×2 with the live page's art (motif 8), title, line, round arrow; band → hub |
+| 11 | CTA † | deep teal band, photo right fading into the teal, white Outfit H2, red + white-outline buttons; a trust strip of 3 points along the bottom edge, as the live course page's (`.nx3`) and Customized page's (`.ben4`) CTAs; no handwritten line |
 | 12 | FAQ | cream; two columns of 5 numbered white rows with chevrons, all closed (T4 §02) |
-| 13 | Get in touch | sea; white form card left; right: 3 tinted promise cards (teal, amber, red, T5 §02) + "Get in touch directly" rows + handwritten line |
+| 13 | Get in touch † | sea; the 3 promises in one white strip; white form card left; the aside exactly as tall as the form (U28): the live page's deep card (How we can help, email, website) with the Kaohsiung photo (IMG-05) filling its foot, fading in from the teal |
 | — | Footer | the global KTI footer, in-page |

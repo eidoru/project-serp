@@ -10,7 +10,9 @@ this run goes to a NEW DRAFT test page (DOMAIN.md → Lunch Talks → Test draft
 Section order: checklist, … Related → CTA → FAQ → Get in touch (default 3). Form: our Lunch Talk form 82724 (Q7).
 Base CSS, theme fixes, footer and script: shared/tools/kti_starter.py; the country's one map: countries/Taiwan/map/.
 Techniques (never the look) from countries/Taiwan/corporate-training/build-page.py (same site, side header).
-Spelling: UK. Written 2026-12-01 (Stage 2)."""
+Spelling: UK. Written 2026-12-01 (Stage 2); Tweaks 1 (2026-12-01): hero photo full height with a blur, sections 2, 4–9
+redesigned, related cards in the live page's art palette, CTA trust strip, contact aside as tall as the form.
+After Tweaks 1 the site is the only copy: later changes are kti.edit rounds, never a re-paste of this file."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +42,8 @@ TITLE = f"{TOPIC} Lunch Talk in {COUNTRY}"
 PHOTOS = {"IMG-01": ("2026/11/lunch-talk-taiwan-hero.webp", 82704, 1344, 896, ""),
           "IMG-02": ("2026/11/lunch-talk-networking-taiwan.webp", 82705, 1344, 896, ""),
           "IMG-03": ("2026/11/lunch-talk-in-progress-taiwan.webp", 82706, 1344, 896, ""),
-          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, "")}
+          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, ""),
+          "IMG-05": ("2026/11/region-kaohsiung.webp", 82685, 1344, 896, "")}   # Tweaks 1: the live contact card's photo
 
 # ---------------------------------------------------------------- helpers
 E = ks.esc
@@ -69,7 +72,7 @@ def band(icon, h, line, buttons):
 def photo(slot, cls="", hero=False, pos="center"):
     s = ks.img(X, UP, slot, PHOTOS[slot], None, hero, pos)
     return s.replace(f'class="{X}-img {X}-lowhide', f'class="{X}-img {X}-lowhide {cls}') if cls else s
-def ticks(items): return "<ul class=\"lt-ticks\">" + "".join(f"<li>{I('tick')}<span>{E(t)}</span></li>" for t in items) + "</ul>"
+def ticks(items, cls=""): return f"<ul class=\"lt-ticks {cls}\">" + "".join(f"<li>{I('tick')}<span>{E(t)}</span></li>" for t in items) + "</ul>"
 H = []
 def sec(sid, bg, body):
     H.append(f'<section id="{X}-{sid}" class="{X}-section {X}-s-{sid} {X}-{bg}"><div class="{X}-wrap">\n{body}\n</div></section>')
@@ -89,7 +92,6 @@ LINE = {
     'shield': '<path class="f" d="M12 2.8 4.5 5.5V11c0 5 3 8.6 7.5 10.2 4.5-1.6 7.5-5.2 7.5-10.2V5.5z"/><path d="m8.7 11.8 2.4 2.4 4.3-4.5"/>',
     'bulb': '<path class="f" d="M12 3a6.2 6.2 0 0 0-4 11c.8.7 1.2 1.5 1.2 2.2v.3h5.6v-.3c0-.7.4-1.5 1.2-2.2A6.2 6.2 0 0 0 12 3z"/><path d="M9.2 18.5h5.6M10.2 21h3.6"/>',
     'chat': '<path class="f" d="M12 4c-5 0-9 3.2-9 7.2 0 2 1 3.8 2.7 5.1L5 20l4-1.8c1 .3 2 .4 3 .4 5 0 9-3.2 9-7.2S17 4 12 4z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01" stroke-width="2.6"/>',
-    'swap': '<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/>',
     'puzzle': '<path class="f" d="M5 7h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V18h-3.5a2 2 0 1 0-4 0H5v-3.5a2 2 0 1 0 0-4z"/>',
     'share': '<circle class="f" cx="18" cy="5.5" r="2.8"/><circle class="f" cx="6" cy="12" r="2.8"/><circle class="f" cx="18" cy="18.5" r="2.8"/><path d="m8.5 10.7 7-3.9M8.5 13.3l7 3.9"/>',
     'clipboard': '<path class="f" d="M8 4.5H5.5v16h13v-16H16"/><rect x="8" y="2.8" width="8" height="3.7" rx="1"/><path d="m8.5 13.5 2.3 2.3 4.7-4.7"/>',
@@ -114,23 +116,21 @@ LINE = {
     'cup': '<path class="f" d="M4 8h12v6.5a4.5 4.5 0 0 1-4.5 4.5h-3A4.5 4.5 0 0 1 4 14.5z"/><path d="M16 9.5h1.8a2.3 2.3 0 0 1 0 4.6H16M8 2.5c-.8 1 .8 2 0 3M12 2.5c-.8 1 .8 2 0 3"/>',
     'search': '<circle class="f" cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.8 4.8"/>',
     'sad': '<circle class="f" cx="12" cy="12" r="9"/><path d="M8.3 16.2c1-1.3 2.2-1.9 3.7-1.9s2.7.6 3.7 1.9M9 9.6h.01M15 9.6h.01" stroke-width="2.4"/>',
-    'ear': '<path class="f" d="M7 9.5a5.5 5.5 0 0 1 11 0c0 2.4-1.2 3.6-2.4 4.8-1 1-1.4 1.8-1.6 3.2-.3 2-1.6 3-3.2 3-1.7 0-3-1.2-3-2.8"/><path d="M10 10a2.5 2.5 0 0 1 5 0c0 1.4-1.3 1.9-1.8 2.8"/>',
     'card': '<rect class="f" x="2.5" y="6" width="19" height="12.5" rx="2"/><circle cx="8" cy="11.2" r="1.8"/><path d="M5.5 15.5c.5-1.2 1.4-1.8 2.5-1.8s2 .6 2.5 1.8M13.5 10.5h5M13.5 13.5h3.5"/>',
-    'send': '<path class="f" d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/>',
 }
 def I(name):
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
             f'stroke-linejoin="round" aria-hidden="true">{LINE[name]}</svg>')
 
 # ---------------------------------------------------------------- CSS (this page's own look; the base CSS is in kti_starter)
-def smoother(stops=14, end=55):
+def smoother(stops=14, end=55, deg=90):
     """U27: a smootherstep fade, transparent at 0 to solid at `end`% of the photo's width, no kinks."""
     out = []
     for k in range(stops):
         t = k / (stops - 1)
         a = t ** 3 * (t * (t * 6 - 15) + 10)
         out.append(f"rgba(0,0,0,{a:.3f}) {end * t:.1f}%")
-    return "linear-gradient(90deg," + ",".join(out) + ")"
+    return f"linear-gradient({deg}deg," + ",".join(out) + ")"
 
 CSS = r"""
 /* ---- page frame */
@@ -168,14 +168,12 @@ CSS = r"""
 .lt-page .lt-ri{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cc);color:var(--cf,#fff)}
 .lt-page .lt-ri svg{width:50%;height:50%}
 .lt-page .lt-ri svg .f{fill-opacity:.28}
-.lt-page .lt-ti{flex:none;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--cc)}
-.lt-page .lt-ti svg{width:46%;height:46%}
+.lt-page .lt-ti{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--cc)}
+.lt-page .lt-ti svg{width:48%;height:48%}
 .lt-page .lt-hover{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1)}
 .lt-page .lt-hover:hover{transform:translateY(-3px);box-shadow:0 18px 32px -18px color-mix(in srgb,var(--cc,#0B1622) 60%,transparent)}
 .lt-page .lt-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.lt-page .lt-card{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:24px 22px;border-radius:16px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh)}
-.lt-page .lt-card p{font-size:15px;line-height:1.5;color:var(--ink);margin:0}
-.lt-page .lt-ctr .lt-card{align-items:center;text-align:center}
+.lt-page .lt-panel{background:#fff;border:1px solid var(--cl);border-radius:20px;box-shadow:var(--sh)}
 .lt-page .lt-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border-radius:8px;border:1.5px solid var(--c);font:600 15.5px/1.2 var(--bf)!important;background:var(--c);color:#fff!important;text-align:center;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .lt-page .lt-btn svg{flex:none;width:18px;height:18px}
 .lt-page .lt-btn:hover{background:var(--ch);border-color:var(--ch);transform:translateY(-1px)}
@@ -197,44 +195,43 @@ CSS = r"""
 .lt-page .lt-img{position:relative;border-radius:18px;min-width:0;aspect-ratio:16/10;box-shadow:0 18px 38px -22px rgba(11,22,34,.5)}
 .lt-page .lt-img picture{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden}
 .lt-page .lt-img img{display:block;max-width:none}
-/* photo beside a card grid: exactly as tall as the grid (U13) */
+/* photo beside a panel: exactly as tall as the panel (U13) */
 .lt-page .lt-split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-/* ---- 1 hero */
-.lt-page .lt-s-hero{padding-bottom:0}
-.lt-page .lt-hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
-.lt-page .lt-s-hero h1{font-size:clamp(36px,4.5cqi,58px)!important;line-height:1.06!important;font-weight:700!important;color:var(--n)!important;margin:14px 0 14px!important;text-wrap:balance}
+/* ---- 1 hero: the photo spans the section's height at the right, blurred and faded into the cream (Tweaks 1) */
+.lt-page .lt-s-hero{padding:56px 0 40px}
+.lt-page .lt-hero__copy{position:relative;z-index:2}
+.lt-page .lt-s-hero h1{font-size:clamp(36px,4.3cqi,56px)!important;line-height:1.06!important;font-weight:700!important;color:var(--n)!important;margin:14px 0 14px!important;text-wrap:balance}
 .lt-page .lt-s-hero h1 span{color:var(--t)}
 .lt-page .lt-tag{font:600 12.5px/1.5 var(--bf)!important;letter-spacing:.22em;text-transform:uppercase;color:var(--t);margin:0 0 14px!important}
-.lt-page .lt-hero__lead{font-size:clamp(16.5px,1.6cqi,19px);line-height:1.55;color:var(--ink);max-width:600px;margin:0 0 26px!important}
-.lt-page .lt-hero__photo{position:relative;min-width:0}
-.lt-page .lt-hero__photo .lt-img{aspect-ratio:4/3;border-radius:22px}
-.lt-page .lt-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.lt-page .lt-chip{display:inline-flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:14px;background:#fff;box-shadow:0 12px 26px -14px rgba(11,22,34,.4);font:600 14.5px/1.2 var(--bf);color:var(--n)}
-.lt-page .lt-chip .lt-ri{width:36px;height:36px}
-.lt-page .lt-facts{position:relative;z-index:2;margin-top:44px;background:#E4F0EE;border-top:1px solid #D2E5E2}
-.lt-page .lt-facts ul{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;padding-top:16px;padding-bottom:16px}
-.lt-page .lt-fact{display:flex;align-items:center;gap:12px;padding:8px 0;min-width:0;font:600 15.5px/1.3 var(--bf);color:var(--n)}
-.lt-page .lt-fact .lt-gi{width:30px;height:30px;color:var(--t)}
-/* ---- 2 about: H2 + definition left, worry → reframe rows right, 3 cards below */
-.lt-page .lt-about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;margin-bottom:28px;align-items:center}
+.lt-page .lt-hero__lead{font-size:clamp(16.5px,1.6cqi,19px);line-height:1.55;color:var(--ink);max-width:560px;margin:0 0 26px!important}
+.lt-page .lt-hero__bg{margin-top:28px}
+.lt-page .lt-facts{position:relative;z-index:2;margin-top:28px;padding:8px 24px;border-radius:16px;background:var(--d);box-shadow:0 18px 34px -20px rgba(7,66,68,.7)}
+.lt-page .lt-facts ul{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
+.lt-page .lt-fact{display:flex;align-items:center;gap:12px;padding:10px 0;min-width:0;font:600 15.5px/1.3 var(--bf);color:#fff}
+.lt-page .lt-fact .lt-gi{width:28px;height:28px;color:var(--g)}
+.lt-page .lt-fact .lt-gi svg .f{fill-opacity:.3}
+/* ---- 2 about: definition + pills left; the worries as chat bubbles, each answered by its reframe; 3 columns below */
+.lt-page .lt-about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 52px;margin-bottom:32px;align-items:center}
 .lt-page .lt-about .lt-top{margin-bottom:0}
 .lt-page .lt-aka{margin-top:22px}
 .lt-page .lt-aka h3{font-family:var(--bf)!important;font-size:15px!important;margin-bottom:10px!important}
 .lt-page .lt-pills{display:flex;flex-wrap:wrap;gap:8px}
-.lt-page .lt-pills li{padding:7px 14px;border-radius:999px;background:#D3E7E4;font:500 13.5px/1.3 var(--bf);color:#20484A}
-.lt-page .lt-refr{display:grid;gap:12px}
-.lt-page .lt-refr li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid #D2E5E2}
-.lt-page .lt-worry,.lt-page .lt-better{display:flex;align-items:center;gap:14px;min-width:0;padding:14px 16px;border-radius:12px}
-.lt-page .lt-worry{background:var(--ct)}
-.lt-page .lt-worry .lt-gi{width:36px;height:36px}
-.lt-page .lt-worry q{font:500 16px/1.35 var(--bf);color:var(--n)}
-.lt-page .lt-better{background:#fff}
-.lt-page .lt-better .lt-gi{width:34px;height:34px;color:var(--t)}
-.lt-page .lt-better b{font:600 15.5px/1.35 var(--bf);color:var(--n)}
-.lt-page .lt-refr__arr{display:flex;align-items:center;justify-content:center;color:var(--n)}
-.lt-page .lt-refr__arr svg{width:22px;height:22px;transform:rotate(90deg)}
-.lt-page .lt-pts .lt-card{gap:14px}
-.lt-page .lt-pts .lt-ri{width:46px;height:46px}
+.lt-page .lt-pills li{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #CFE2DF;font:500 13.5px/1.3 var(--bf);color:#20484A}
+.lt-page .lt-chat{display:flex;flex-direction:column;gap:18px;padding:24px}
+.lt-page .lt-pair{display:flex;flex-direction:column;gap:8px}
+.lt-page .lt-bub{display:flex;align-items:center;gap:12px;margin:0;max-width:88%;padding:12px 18px 12px 12px;border-radius:20px}
+.lt-page .lt-bub--w{align-self:flex-start;background:var(--ct);border-bottom-left-radius:5px}
+.lt-page .lt-bub--w .lt-gi{width:32px;height:32px}
+.lt-page .lt-bub--w q{font:500 16px/1.35 var(--bf);color:var(--n)}
+.lt-page .lt-bub--r{align-self:flex-end;background:var(--d);border-bottom-right-radius:5px}
+.lt-page .lt-bub--r .lt-gi{width:30px;height:30px;color:#9FDCD5}
+.lt-page .lt-bub--r .lt-gi svg .f{fill-opacity:.3}
+.lt-page .lt-bub--r b{font:600 15.5px/1.35 var(--bf);color:#fff}
+.lt-page .lt-p3{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.lt-page .lt-p3>div{padding:24px 26px;border-top:1px solid var(--line);box-shadow:inset 0 4px 0 var(--cc)}
+.lt-page .lt-p3>div:first-child{border-top:0}
+.lt-page .lt-p3 h3{display:flex;align-items:center;gap:12px;margin-bottom:16px!important;font-size:19px!important}
+.lt-page .lt-p3 .lt-ri{width:44px;height:44px}
 /* ---- 3 framework: 10 cards, number top-left, big coloured icon */
 .lt-page .lt-fw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .lt-page .lt-fwc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0;padding:22px 18px 22px;border-radius:16px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh)}
@@ -243,87 +240,119 @@ CSS = r"""
 .lt-page .lt-fwc .lt-gi svg .f{fill-opacity:.3}
 .lt-page .lt-fwc h3{font-size:17px!important}
 .lt-page .lt-fwc p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
-/* ---- 4 session formats: timeline rows, then the 5-step flow strip */
-.lt-page .lt-tl{position:relative;padding:8px 22px;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh)}
-.lt-page .lt-tlr{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-areas:"i w" "i t";gap:0 16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
-.lt-page .lt-tlr:first-child{border-top:0}
-.lt-page .lt-tlr .lt-ri{grid-area:i}
-.lt-page .lt-tlr>div{grid-area:t;min-width:0}
-.lt-page .lt-dot{display:none}
-.lt-page .lt-tlr time{grid-area:w;display:block;font:700 15px/1.2 var(--bf);color:var(--n);margin-bottom:4px}
-.lt-page .lt-tlr h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.lt-page .lt-tlr p{font-size:15px;line-height:1.45;color:var(--ink);margin:4px 0 0}
-.lt-page .lt-tlr small{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:3px}
-.lt-page .lt-pop{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--c);color:#fff;font:600 12px/1.4 var(--bf);letter-spacing:.02em}
-.lt-page .lt-flow{margin-top:20px;padding:22px 24px;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh)}
-.lt-page .lt-flow>h3{display:flex;align-items:center;gap:12px;font-size:20px!important;margin-bottom:18px!important}
+/* ---- 4 session formats: 5 duration cards (60 highlighted), then a numbered stepper */
+.lt-page .lt-dur{display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh);overflow:hidden}
+.lt-page .lt-dur__top{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:16px 20px 14px;background:var(--ct);color:var(--ck)}
+.lt-page .lt-dur__top b{font:700 42px/1 var(--hf);letter-spacing:-.02em}
+.lt-page .lt-dur__top span{font:600 14px/1 var(--bf)}
+.lt-page .lt-dur__b{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px}
+.lt-page .lt-dur__b .lt-gi{width:34px;height:34px}
+.lt-page .lt-dur__b p{font-size:15px;line-height:1.45;color:var(--ink);margin:0}
+.lt-page .lt-dur__b small{display:block;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--mut)}
+.lt-page .lt-dur--pop{background:var(--d);border-color:var(--d);box-shadow:0 22px 40px -22px rgba(7,66,68,.8)}
+.lt-page .lt-dur--pop .lt-dur__top{background:var(--c);color:#fff}
+.lt-page .lt-dur--pop .lt-gi{color:var(--g)}
+.lt-page .lt-dur--pop h3{color:#fff!important}
+.lt-page .lt-dur--pop p{color:rgba(255,255,255,.9)!important}
+.lt-page .lt-dur--pop small{color:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.2)}
+.lt-page .lt-pop{margin-left:auto;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c);font:700 12px/1.3 var(--bf);letter-spacing:.02em}
+.lt-page .lt-flow{margin-top:20px;padding:24px 26px}
+.lt-page .lt-flow>h3{display:flex;align-items:center;gap:12px;font-size:20px!important;margin-bottom:20px!important}
 .lt-page .lt-flow>h3 .lt-gi{width:32px;height:32px;color:var(--t)}
-.lt-page .lt-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.lt-page .lt-step{display:flex;gap:14px;align-items:flex-start;min-width:0;padding:14px;border-radius:14px;background:var(--ct)}
-.lt-page .lt-step .lt-sq{flex:none;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--cc)}
-.lt-page .lt-step .lt-sq svg{width:58%;height:58%}
-.lt-page .lt-step small{display:block;font:600 12px/1.3 var(--bf);letter-spacing:.14em;text-transform:uppercase;color:var(--ck)}
-.lt-page .lt-step h3{font-size:17px!important;margin:2px 0 4px!important}
-.lt-page .lt-step p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
-/* ---- 5 audience · 8 customise: white cards with a big round tinted icon */
-.lt-page .lt-note{margin:22px auto 0;max-width:860px;text-align:center;font:500 16.5px/1.5 var(--bf);color:var(--n)}
-/* ---- 6 workplace */
-.lt-page .lt-wk .lt-card{align-items:center;text-align:center;padding:22px 18px}
-/* ---- 7 delivery: header row with the photo, 3 tinted cards */
+.lt-page .lt-stepper{position:relative;display:grid;gap:18px}
+.lt-page .lt-stepper::before{content:"";position:absolute;left:25px;top:26px;bottom:26px;width:2px;background:var(--line)}
+.lt-page .lt-stepper li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px;align-items:start}
+.lt-page .lt-sn{grid-row:span 2;position:relative;z-index:1;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cc);color:var(--cf);font:700 17px/1 var(--hf);box-shadow:0 0 0 6px #fff}
+.lt-page .lt-stepper h3{font-size:17px!important;padding-top:4px}
+.lt-page .lt-stepper p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
+/* ---- 5 who should attend: heading and the reassurance left, 5 role rows right */
+.lt-page .lt-aud{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 52px;align-items:center}
+.lt-page .lt-aud .lt-top{margin-bottom:0}
+.lt-page .lt-quote{display:flex;gap:16px;align-items:flex-start;margin-top:24px;padding:22px 24px;border-radius:18px;background:var(--d)}
+.lt-page .lt-quote .lt-ri{width:46px;height:46px;background:#fff;color:var(--d)}
+.lt-page .lt-quote p{font:500 16.5px/1.5 var(--bf);color:#fff;margin:0}
+.lt-page .lt-rows{display:grid;gap:12px}
+.lt-page .lt-row{display:flex;align-items:center;gap:18px;min-width:0;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid var(--cl);box-shadow:0 8px 20px -14px rgba(11,22,34,.3);border-left:5px solid var(--cc)}
+.lt-page .lt-row p{font-size:15px;line-height:1.45;color:var(--ink);margin:3px 0 0}
+/* ---- 6 workplace: photo left as tall as one panel of 6 situations in 2 columns */
+.lt-page .lt-wkp{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.lt-page .lt-wkp li{display:flex;gap:16px;align-items:flex-start;min-width:0;padding:22px 24px;border-top:1px solid var(--line)}
+.lt-page .lt-wkp li:first-child{border-top:0}
+.lt-page .lt-wkp .lt-ri{width:46px;height:46px}
+.lt-page .lt-wkp p{font-size:15px;line-height:1.45;color:var(--ink);margin:4px 0 0}
+/* ---- 7 delivery: header row with the photo, 3 cards with a solid coloured head */
 .lt-page .lt-dhead{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:28px;align-items:center}
 .lt-page .lt-dhead .lt-top{margin:0}
 .lt-page .lt-dels{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.lt-page .lt-del{display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px 22px 0;border-radius:18px;background:var(--ct);border:1px solid color-mix(in srgb,var(--cc) 22%,transparent);overflow:hidden}
-.lt-page .lt-del__h{display:flex;align-items:center;gap:14px}
-.lt-page .lt-del__h h3{font-size:22px!important}
-.lt-page .lt-del__h small{display:block;font:500 14px/1.3 var(--bf);color:var(--ck);margin-top:3px}
-.lt-page .lt-del>p{font-size:15px;line-height:1.5;color:var(--ink);margin:0}
-.lt-page .lt-del .lt-ticks{flex:1}
-.lt-page .lt-best{display:flex;align-items:center;gap:12px;margin:4px -22px 0;padding:16px 22px;border-top:1px solid color-mix(in srgb,var(--cc) 22%,transparent);background:rgba(255,255,255,.55);font-size:14.5px;line-height:1.45;color:var(--ink)}
-.lt-page .lt-best .lt-gi{width:28px;height:28px}
+.lt-page .lt-del{display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh);overflow:hidden}
+.lt-page .lt-del__h{display:flex;align-items:center;gap:14px;padding:20px 22px;background:var(--cc);color:var(--cf)}
+.lt-page .lt-del__h .lt-ri{background:#fff;color:var(--cc)}
+.lt-page .lt-del__h h3{font-size:22px!important;color:var(--cf)!important}
+.lt-page .lt-del__h small{display:block;font:500 14px/1.3 var(--bf);opacity:.9;margin-top:3px}
+.lt-page .lt-del__b{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px 22px}
+.lt-page .lt-del__b>p{font-size:15px;line-height:1.5;color:var(--ink);margin:0}
+.lt-page .lt-best{display:flex;align-items:center;gap:12px;margin:0;padding:14px 22px;background:var(--ct);font-size:14.5px;line-height:1.45;color:var(--ink)}
+.lt-page .lt-best .lt-gi{width:26px;height:26px}
 .lt-page .lt-best b{color:var(--n)}
-/* ---- 9 locations: the floating map left, region rows right */
-.lt-page .lt-loc{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
-.lt-page .lt-map{width:100%;max-width:500px;margin:0 auto}
+/* ---- 8 customisation: heading, note and handwritten line left; 5 accent tiles right */
+.lt-page .lt-cus{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;align-items:center}
+.lt-page .lt-cus .lt-top{margin-bottom:0}
+.lt-page .lt-cus .lt-note{margin:18px 0 0;max-width:none;text-align:left;font-size:16px}
+.lt-page .lt-cus .lt-hand{margin:22px 0 0 34px;text-align:left}
+.lt-page .lt-cus .lt-hand svg{margin-left:36px}
+.lt-page .lt-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.lt-page .lt-tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:20px 22px;border-radius:16px;background:#fff;border:1px solid var(--cl);border-top:4px solid var(--cc);box-shadow:var(--sh)}
+.lt-page .lt-tile .lt-ri{width:44px;height:44px}
+.lt-page .lt-tile p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
+.lt-page .lt-note{margin:22px auto 0;max-width:860px;text-align:center;font:500 16.5px/1.5 var(--bf);color:var(--n)}
+/* ---- 9 locations: heading, counts and a colour legend left; the floating map right; a deep-teal planning panel */
+.lt-page .lt-loc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 40px;align-items:center}
+.lt-page .lt-loc .lt-top{margin-bottom:18px}
+.lt-page .lt-map{width:100%;max-width:560px;margin:0 auto}
 .lt-page .lt-map svg{height:auto}
 .lt-page .lt-map figcaption{text-align:center;font-size:13.5px;color:var(--mut);margin-top:6px}
-.lt-page .lt-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.lt-page .lt-stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .lt-page .lt-stats span{display:inline-flex;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--cl);font:500 14px/1.3 var(--bf);color:var(--ink)}
 .lt-page .lt-stats b{font:700 18px/1 var(--hf);color:var(--t)}
-.lt-page .lt-regs{display:grid;gap:10px}
-.lt-page .lt-reg{display:flex;align-items:center;gap:16px;min-width:0;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--cl);box-shadow:0 6px 16px -12px rgba(11,22,34,.25)}
-.lt-page .lt-reg .lt-sq{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--cc)}
-.lt-page .lt-reg .lt-sq svg{width:56%;height:56%}
-.lt-page .lt-reg h3{font-size:17px!important}
-.lt-page .lt-reg p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:2px 0 0}
+.lt-page .lt-legend{padding:4px 20px}
+.lt-page .lt-leg{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.lt-page .lt-leg:first-child{border-top:0}
+.lt-page .lt-leg .lt-ri{width:36px;height:36px}
+.lt-page .lt-leg h3{font-size:16px!important}
+.lt-page .lt-leg p{font-size:14.5px;line-height:1.4;color:var(--ink);margin:2px 0 0}
 .lt-page .lt-info{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5;color:var(--ink)}
 .lt-page .lt-info svg{flex:none;width:20px;height:20px;color:var(--b);margin-top:1px}
-.lt-page .lt-sites{margin-top:16px;padding:18px 22px;border-radius:14px;background:#E4F0EE;border:1px solid #D2E5E2}
-.lt-page .lt-sites h3{margin-bottom:10px!important}
-.lt-page .lt-sites ul{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px}
-/* ---- 10 related: wave-header cards */
-.lt-page .lt-talk{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh);overflow:hidden;color:inherit}
-.lt-page .lt-talk__top{position:relative;height:112px;background:var(--ct);display:flex;align-items:center;justify-content:flex-end;padding:0 26px 18px;color:var(--cc)}
-.lt-page .lt-talk__top>svg:first-child{width:64px;height:64px;opacity:.35}
-.lt-page .lt-wave{position:absolute;left:0;right:0;bottom:-1px;height:40px;color:#fff}
-.lt-page .lt-talk .lt-ri{position:absolute;left:22px;top:74px;z-index:2;width:58px;height:58px;box-shadow:0 0 0 5px #fff}
-.lt-page .lt-talk__b{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h a" "p a";gap:6px 14px;align-items:center;padding:30px 22px 22px}
+.lt-page .lt-plan{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 40px;margin-top:28px;padding:24px 26px;border-radius:18px;background:var(--d)}
+.lt-page .lt-plan>h3{display:flex;align-items:center;gap:14px;font-size:20px!important;color:#fff!important}
+.lt-page .lt-plan .lt-ri{background:#fff;color:var(--d)}
+.lt-page .lt-plan .lt-ticks li{color:#fff;break-inside:avoid}
+.lt-page .lt-plan .lt-ticks svg{color:var(--g)}
+/* ---- 10 related: the live page's card art (its blue palette) on a warm white head */
+.lt-page .lt-talk{--cc:#2B5CB8;position:relative;display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fff;border:1px solid #D9E2EC;box-shadow:var(--sh);overflow:hidden;color:inherit}
+.lt-page .lt-talk__art{display:block;background:#FBFAF6;border-bottom:1px solid #E6ECF2}
+.lt-page .lt-talk__art svg{display:block;width:100%;height:auto;max-height:170px}
+.lt-page .lt-talk__b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h a" "p a";gap:6px 14px;align-items:center;padding:18px 22px 22px}
 .lt-page .lt-talk__b h3{grid-area:h;font-size:20px!important}
 .lt-page .lt-talk__b p{grid-area:p;font-size:15px;line-height:1.45;color:var(--ink);margin:0}
-.lt-page .lt-go{grid-area:a;flex:none;width:42px;height:42px;padding:10px;border-radius:50%;background:var(--ct);color:var(--ck);transition:transform .3s,background .3s,color .3s}
-.lt-page .lt-talk:hover .lt-go{transform:translateX(4px);background:var(--cc);color:var(--cf)}
-/* ---- 11 cta: deep teal, the photo fading in from the right */
+.lt-page .lt-go{grid-area:a;flex:none;width:42px;height:42px;padding:10px;border-radius:50%;background:#EEF4FB;color:#2B5CB8;transition:transform .3s,background .3s,color .3s}
+.lt-page .lt-talk:hover .lt-go{transform:translateX(4px);background:#2B5CB8;color:#fff}
+/* ---- 11 cta: deep teal, the photo fading in from the right, a trust strip along the bottom (Tweaks 1) */
 .lt-page .lt-s-cta{position:relative;padding:0;background:var(--d)}
 .lt-page .lt-cta__bg{position:absolute!important;right:0;top:0;bottom:0;width:50%;border-radius:0!important;aspect-ratio:auto!important;box-shadow:none!important;-webkit-mask-image:@@FADE;mask-image:@@FADE}
 .lt-page .lt-cta__bg picture{border-radius:0!important}
-.lt-page .lt-s-cta .lt-wrap{padding-top:60px;padding-bottom:56px}
+.lt-page .lt-s-cta .lt-wrap{padding-top:60px;padding-bottom:48px}
 .lt-page .lt-cta__copy{position:relative;z-index:2}
 .lt-page .lt-s-cta .lt-eyebrow{color:#CFE6E3}
 .lt-page .lt-s-cta .lt-h2{color:#fff!important;font-size:clamp(32px,4cqi,50px)!important}
 .lt-page .lt-s-cta .lt-intro{color:rgba(255,255,255,.92);font-size:18px}
 .lt-page .lt-s-cta .lt-btns{margin-top:28px}
-.lt-page .lt-s-cta .lt-hand{margin:26px 0 0 6px;color:#fff;text-align:left}
-.lt-page .lt-s-cta .lt-hand svg{margin-left:40px}
+.lt-page .lt-trust{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);background:rgba(3,40,42,.62)}
+.lt-page .lt-trust ul{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 0;padding-top:22px;padding-bottom:22px}
+.lt-page .lt-tr{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.lt-page .lt-tr .lt-gi{width:32px;height:32px;color:var(--g)}
+.lt-page .lt-tr .lt-gi svg .f{fill-opacity:.3}
+.lt-page .lt-tr b{display:block;font:700 16.5px/1.3 var(--bf);color:#fff}
+.lt-page .lt-tr span span{display:block;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.84);margin-top:3px}
 /* ---- 12 faq: two numbered columns */
 .lt-page .lt-faqs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 18px}
 .lt-page .lt-faqcol{display:grid;gap:10px;align-content:start;min-width:0}
@@ -335,26 +364,36 @@ CSS = r"""
 .lt-page .lt-faq[open] summary>svg{transform:rotate(180deg)}
 .lt-page .lt-faq__a{padding:0 22px 18px 68px}
 .lt-page .lt-faq__a p{font-size:15.5px;line-height:1.55;color:var(--ink)}
-/* ---- 13 get in touch: form card left, promises + help + direct contact right */
+/* ---- 13 get in touch: the 3 promises in a strip; form card left; the aside exactly as tall as the form (U28): the live
+   page's deep card with the Kaohsiung photo filling its foot (Tweaks 1) */
 .lt-page .lt-enq{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.lt-page .lt-fcard{min-width:0;padding:28px;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh)}
+.lt-page .lt-fcard{min-width:0;padding:28px}
 .lt-page .lt-fcard>h3{font-size:24px!important;margin-top:8px!important}
 .lt-page .lt-fcard>p{font-size:15px;color:var(--mut);margin:4px 0 20px}
 .lt-page .lt-fcard>p.lt-eyebrow{font-size:12px;margin:0}
 .lt-page .lt-fcard>p.lt-priv{font-size:14px;margin:14px 0 0}
 .lt-page .lt-priv a{color:var(--t);text-decoration:underline}
-.lt-page .lt-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.lt-page .lt-prom{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;background:var(--ct);border:1px solid color-mix(in srgb,var(--cc) 22%,transparent)}
-.lt-page .lt-prom h3{font-size:19px!important}
-.lt-page .lt-prom p{font-size:15px;line-height:1.45;color:var(--ink);margin:3px 0 0}
-.lt-page .lt-help{padding:20px 22px;border-radius:16px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh)}
-.lt-page .lt-help>h3{font-size:19px!important;margin-bottom:12px!important}
-.lt-page .lt-help li{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.lt-page .lt-help li:first-child{border-top:0;padding-top:0}
-.lt-page .lt-help li .lt-gi{width:30px;height:30px;color:var(--t)}
-.lt-page .lt-help b{display:block;font:600 15.5px/1.3 var(--bf);color:var(--n)}
-.lt-page .lt-help span{display:block;font-size:14.5px;line-height:1.45;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
-.lt-page .lt-help a{color:var(--t);font-weight:600}
+.lt-page .lt-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lt-page .lt-proms{display:grid;grid-template-columns:minmax(0,1fr);padding:4px 22px;margin-bottom:18px}
+.lt-page .lt-prom{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.lt-page .lt-prom:first-child{border-top:0}
+.lt-page .lt-prom .lt-ri{width:44px;height:44px}
+.lt-page .lt-prom h3{font-size:17px!important}
+.lt-page .lt-prom p{font-size:14.5px;line-height:1.4;color:var(--ink);margin:2px 0 0}
+.lt-page .lt-info2{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:22px 24px 0;border-radius:20px;background:var(--d);overflow:hidden;box-shadow:var(--sh)}
+.lt-page .lt-info2 h3{color:#fff!important}
+.lt-page .lt-info2>h3{font-size:19px!important;margin-bottom:6px!important}
+.lt-page .lt-info2 li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.lt-page .lt-info2 li:first-child{border-top:0}
+.lt-page .lt-info2 .lt-ci{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);color:#fff}
+.lt-page .lt-info2 .lt-ci svg{width:52%;height:52%}
+.lt-page .lt-info2 .lt-ci svg .f{fill-opacity:.3}
+.lt-page .lt-info2 b{display:block;font:600 15.5px/1.3 var(--bf);color:#fff}
+.lt-page .lt-info2 span{display:block;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.84);margin-top:2px;overflow-wrap:anywhere}
+.lt-page .lt-info2 a{color:#fff!important;font-weight:600;text-decoration:underline}
+.lt-page .lt-info2 .lt-ct2{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.22)}
+.lt-page .lt-info2__ph{flex:1 1 0;min-height:200px;margin:16px -24px 0;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:@@VFADE;mask-image:@@VFADE}
+.lt-page .lt-info2__ph picture{border-radius:0!important}
 .lt-page .lt-form{container:ltf/inline-size}
 .lt-page .lt-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important;font-family:var(--bf)}
 .lt-page .lt-form .forminator-ui .forminator-row{display:flex!important;gap:16px;margin:0 0 14px!important}
@@ -375,101 +414,109 @@ CSS = r"""
 .lt-page .lt-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
 @container ltf (max-width:419px){.lt-page .lt-form .forminator-ui .forminator-row{flex-direction:column;gap:14px}}
 @container ltf (max-width:303px){.lt-page .lt-form .forminator-g-recaptcha{transform:scale(.8);transform-origin:0 0;width:244px!important;height:63px!important;overflow:visible!important}}
-/* ---- the mock-ups' strip, once, above the global footer */
-.lt-page .lt-tagbar{background:#fff;border-top:1px solid #E3E3E3;padding:18px 20px 0;text-align:center;font:500 12.5px/1.5 var(--bf);letter-spacing:.26em;text-transform:uppercase;color:var(--n)}
-.lt-page .lt-tagbar span{display:inline-flex;align-items:center;gap:18px}
-.lt-page .lt-tagbar span::before,.lt-page .lt-tagbar span::after{content:"";width:44px;height:1px;background:currentColor;opacity:.45}
 /* ---- wider pages */
 @container lt (min-width:480px){
-.lt-page .lt-refr li{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:4px;align-items:center}
-.lt-page .lt-refr__arr svg{transform:none}
 .lt-page .lt-fw{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container lt (min-width:560px){
-.lt-page .lt-g2,.lt-page .lt-g6,.lt-page .lt-sites ul,.lt-page .lt-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lt-page .lt-g5,.lt-page .lt-steps{grid-template-columns:repeat(6,minmax(0,1fr))}
-.lt-page .lt-g5>*,.lt-page .lt-steps>*{grid-column:span 3}
-.lt-page .lt-g5>:nth-child(-n+3),.lt-page .lt-steps>:nth-child(-n+3){grid-column:span 2}
-.lt-page .lt-steps .lt-step{flex-direction:column}
-.lt-page .lt-tlr{grid-template-columns:22px 110px 52px minmax(0,1fr);grid-template-areas:"d w i t";align-items:center}
-.lt-page .lt-tlr time{grid-area:w;margin:0}
-.lt-page .lt-dot{display:block;grid-area:d;width:22px;height:22px;border-radius:50%;background:var(--ct);position:relative;z-index:1}
-.lt-page .lt-dot::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--cc)}
-.lt-page .lt-tl::before{content:"";position:absolute;left:32px;top:40px;bottom:40px;width:1px;background:var(--line)}
+.lt-page .lt-g2,.lt-page .lt-g6,.lt-page .lt-facts ul,.lt-page .lt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lt-page .lt-tiles>:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px}
+.lt-page .lt-g5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lt-page .lt-g5>*{grid-column:span 3}
+.lt-page .lt-g5>:nth-child(-n+3){grid-column:span 2}
+.lt-page .lt-wkp{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lt-page .lt-wkp li:nth-child(2){border-top:0}
+.lt-page .lt-wkp li:nth-child(even){border-left:1px solid var(--line)}
 }
 @container lt (min-width:640px){
 .lt-page .lt-s-hero .lt-btns,.lt-page .lt-s-cta .lt-btns{flex-wrap:nowrap}
 }
 @container lt (min-width:760px){
-.lt-page .lt-g3,.lt-page .lt-dels,.lt-page .lt-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lt-page .lt-g3,.lt-page .lt-dels,.lt-page .lt-g6,.lt-page .lt-p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lt-page .lt-p3>div{border-top:0;border-left:1px solid var(--line)}
+.lt-page .lt-p3>div:first-child{border-left:0}
 .lt-page .lt-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lt-page .lt-sites ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lt-page .lt-plan .lt-ticks{columns:2;column-gap:32px}
+.lt-page .lt-plan .lt-ticks li{margin:0 0 10px}
+.lt-page .lt-trust ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lt-page .lt-proms{grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+.lt-page .lt-prom{border-top:0;border-left:1px solid var(--line);padding:18px 22px}
+.lt-page .lt-prom:first-child{border-left:0}
+.lt-page .lt-tr{padding-right:20px}
+.lt-page .lt-tr+.lt-tr{padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}
 }
-@container lt (max-width:899px){.lt-page .lt-cta__bg,.lt-page .lt-chips{display:none!important}}
+@container lt (max-width:899px){.lt-page .lt-cta__bg{display:none!important}}
 @container lt (min-width:900px) and (max-width:1079px){.lt-page .lt-s-hero .lt-btns,.lt-page .lt-s-cta .lt-btns{flex-wrap:wrap}}
 @container lt (min-width:900px){
 .lt-page .lt-hand{display:block}
-.lt-page .lt-hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.lt-page .lt-hero__photo{padding:30px 0}
-.lt-page .lt-chips{position:absolute;inset:0;pointer-events:none}
-.lt-page .lt-chip{position:absolute;padding:12px 16px 12px 12px;max-width:190px;font-size:15px}
-.lt-page .lt-chip .lt-ri{width:42px;height:42px}
-.lt-page .lt-chip:nth-child(1){left:-34px;top:2%}
-.lt-page .lt-chip:nth-child(2){right:-18px;top:6%}
-.lt-page .lt-chip:nth-child(3){left:-34px;bottom:6%}
-.lt-page .lt-chip:nth-child(4){right:-18px;bottom:16%}
+.lt-page .lt-s-hero{padding:64px 0 40px}
+.lt-page .lt-s-hero>.lt-wrap{position:static}
+.lt-page .lt-hero__copy{max-width:47%}
+.lt-page .lt-hero__bg{position:absolute!important;right:0;top:0;bottom:0;width:52%;margin:0;border-radius:0!important;aspect-ratio:auto!important;box-shadow:none!important;-webkit-mask-image:@@HFADE;mask-image:@@HFADE}
+.lt-page .lt-hero__bg picture{border-radius:0!important}
+.lt-page .lt-hero__bg::after{content:"";position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.65) 18%,rgba(0,0,0,.2) 34%,transparent 48%);mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.65) 18%,rgba(0,0,0,.2) 34%,transparent 48%)}
 .lt-page .lt-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lt-page .lt-stepper::before{left:10%;right:10%;top:26px;bottom:auto;width:auto;height:2px}
+.lt-page .lt-aud{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
 .lt-page .lt-split{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px}
 .lt-page .lt-split>.lt-img{aspect-ratio:auto;height:100%;min-height:100%}
 .lt-page .lt-dhead{grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:40px}
 .lt-page .lt-dhead .lt-img{aspect-ratio:16/9}
-.lt-page .lt-loc{grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:40px}
+.lt-page .lt-cus{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+.lt-page .lt-loc{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.lt-page .lt-plan{grid-template-columns:minmax(0,30fr) minmax(0,70fr);align-items:center}
 .lt-page .lt-cta__copy{max-width:calc(50% - 24px)}
-.lt-page .lt-enq{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.lt-page .lt-enq{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
+.lt-page .lt-side{contain:size}
+.lt-page .lt-info2__ph{min-height:0}
 }
 @container lt (min-width:1000px){
 .lt-page .lt-fw{grid-template-columns:repeat(5,minmax(0,1fr))}
-.lt-page .lt-g5,.lt-page .lt-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
-.lt-page .lt-g5>*,.lt-page .lt-g5>:nth-child(-n+3),.lt-page .lt-steps>*,.lt-page .lt-steps>:nth-child(-n+3){grid-column:auto}
-.lt-page .lt-facts ul{grid-template-columns:repeat(5,auto);justify-content:space-between}
-.lt-page .lt-fact{white-space:nowrap}
-.lt-page .lt-fact+.lt-fact{padding-left:24px;border-left:1px solid #C9DEDB}
+.lt-page .lt-g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lt-page .lt-g5>*,.lt-page .lt-g5>:nth-child(-n+3){grid-column:auto}
+.lt-page .lt-stepper{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.lt-page .lt-stepper li{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px}
+.lt-page .lt-sn{grid-row:auto;margin-bottom:6px}
+.lt-page .lt-stepper h3{padding-top:0}
 }
-@container lt (min-width:1100px){
-.lt-page .lt-wk{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container lt (min-width:1080px){
+.lt-page .lt-facts ul{grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 12px}
+.lt-page .lt-fact{white-space:nowrap;font-size:15px}
+.lt-page .lt-fact+.lt-fact{padding-left:12px;border-left:1px solid rgba(255,255,255,.2)}
 }
 /* ---- phones */
 .lt-page .lt-lowhide{display:block}
 @media (max-width:767px){.lt-page .lt-lowhide{display:none!important}}
 @container lt (max-width:767px){
 .lt-page .lt-section{--pad:36px}.lt-page .lt-wrap{--gut:20px}
-.lt-page .lt-s-hero{padding-bottom:0}
-.lt-page .lt-s-cta .lt-wrap{padding-top:40px;padding-bottom:40px}
+.lt-page .lt-s-hero{padding:40px 0 32px}
+.lt-page .lt-s-cta .lt-wrap{padding-top:40px;padding-bottom:36px}
 .lt-page .lt-fcard{padding:22px 16px}
+.lt-page .lt-chat,.lt-page .lt-flow{padding:18px 16px}
+.lt-page .lt-p3>div{padding:20px 18px}
 }
 @container lt (max-width:559px){
 .lt-page .lt-btns .lt-btn{width:100%}
 .lt-page .lt-band .lt-btns{flex:1 1 100%}
 .lt-page .lt-faq__a{padding-left:20px}
-.lt-page .lt-tl{padding:4px 16px}
+.lt-page .lt-bub{max-width:96%}
+.lt-page .lt-row{padding:14px 16px;gap:14px}
 }
 @media (prefers-reduced-motion:reduce){.lt-page .lt-hover,.lt-page .lt-btn,.lt-page .lt-go{transition:none}.lt-page .lt-btn:hover{transform:none}}
-""".replace("@@FADE", smoother())
+""".replace("@@FADE", smoother()).replace("@@HFADE", smoother(end=40)).replace("@@VFADE", smoother(stops=10, end=45, deg=180))
 
-# ---------------------------------------------------------------- 1 hero (live words; tagline and chips from the mock-up)
+# ---------------------------------------------------------------- 1 hero (live words; the photo spans the section, Tweaks 1)
 FACTS = [("clock", "30 to 120 minutes"), ("laptop", "Onsite, virtual or hybrid"), ("users", "All employee levels"),
          ("sliders", "Customisable"), ("pin", f"Delivered across {COUNTRY}")]
-CHIPS = [("chat", "Start Conversations", "c-t"), ("search", "Ask Better Questions", "c-r"),
-         ("ear", "Listen Actively", "c-p"), ("users", "Follow Up Naturally", "c-g")]
-H.append(f'''<section id="lt-hero" class="lt-section lt-s-hero lt-cream"><div class="lt-wrap"><div class="lt-hero__grid"><div class="lt-hero__copy">
+H.append(f'''<section id="lt-hero" class="lt-section lt-s-hero lt-cream"><div class="lt-wrap"><div class="lt-hero__copy">
 <p class="lt-eyebrow">Lunch Talk</p><h1>{E(TOPIC)} Lunch Talk in <span>{COUNTRY}</span></h1>
 <p class="lt-tag">Confidence · Connection · Conversation</p>
 <p class="lt-hero__lead">A practical Lunch Talk that helps people network with more confidence, cultural awareness and ease in workplace and business settings.</p>
 <div class="lt-btns">{btn("#lt-contact", "Request This Lunch Talk")}{btn(HUB, "Browse Lunch Talk Topics", "out")}</div></div>
-<div class="lt-hero__photo">{photo("IMG-01", hero=True, pos="40% 40%")}<ul class="lt-chips">{"".join(f'<li class="lt-chip {k}">{ri(n)}<span>{E(t)}</span></li>' for n, t, k in CHIPS)}</ul></div></div></div>
-<div class="lt-facts"><ul class="lt-wrap">{"".join(f'<li class="lt-fact">{gi(n)}<span>{E(t)}</span></li>' for n, t in FACTS)}</ul></div></section>''')
+{photo("IMG-01", "lt-hero__bg", hero=True, pos="62% 40%")}
+<div class="lt-facts"><ul>{"".join(f'<li class="lt-fact">{gi(n)}<span>{E(t)}</span></li>' for n, t in FACTS)}</ul></div></div></section>''')
 
-# ---------------------------------------------------------------- 2 about: live words + the mock-up's reframes and aka pills
+# ---------------------------------------------------------------- 2 about: live words + the mock-up's reframes (as a conversation) and aka pills
 REFR = [("I don’t know what to say.", "bulb", "Use simple conversation openers", "c-r"),
         ("I don’t want to sound salesy.", "users", "Focus on curiosity and genuine connection", "c-p"),
         ("I’m worried about awkward silence.", "chat", "Use questions and listening to keep momentum", "c-g")]
@@ -484,8 +531,8 @@ PTS = [("star", "Why it matters", ["Builds professional relationships that last 
 sec("about", "sea", f'''<div class="lt-about"><div>{head("What is this Lunch Talk about?", "Network with confidence and cultural awareness.",
     f"This Lunch Talk explores practical ways to overcome the fear of networking, especially in professional and cross-cultural settings. Participants learn confidence-building strategies, effective communication tips and culturally aware approaches, so people in workplaces across {COUNTRY} can build meaningful professional relationships with greater ease.")}
 <div class="lt-aka"><h3>Commonly known as:</h3><ul class="lt-pills">{"".join(f"<li>{E(x)}</li>" for x in AKA)}</ul></div></div>
-<ul class="lt-refr">{"".join(f'<li><div class="lt-worry {k}">{gi("sad")}<q>{E(w)}</q></div><span class="lt-refr__arr" aria-hidden="true">{I("arrow")}</span><div class="lt-better">{gi(n)}<b>{E(b)}</b></div></li>' for w, n, b, k in REFR)}</ul></div>
-<div class="lt-grid lt-g3 lt-pts">{"".join(f'<div class="lt-card lt-hover {col(i, ["t", "r", "gr"])}">{ri(n)}<h3>{E(h)}</h3>{ticks(L)}</div>' for i, (n, h, L) in enumerate(PTS))}</div>''')
+<div class="lt-chat lt-panel">{"".join(f'<div class="lt-pair"><p class="lt-bub lt-bub--w {k}">{gi("sad")}<q>{E(w)}</q></p><p class="lt-bub lt-bub--r">{gi(n)}<b>{E(b)}</b></p></div>' for w, n, b, k in REFR)}</div></div>
+<div class="lt-p3 lt-panel">{"".join(f'<div class="{col(i, ["t", "r", "gr"])}"><h3>{ri(n)}{E(h)}</h3>{ticks(L)}</div>' for i, (n, h, L) in enumerate(PTS))}</div>''')
 
 # ---------------------------------------------------------------- 3 framework: the live 10 ways (Q4 default), the mock-up's cards
 FW = [("globe", "Understand Cultural Norms", "Learn key cultural norms to feel more at ease."),
@@ -503,56 +550,57 @@ sec("framework", "cream", f'''{head("The framework", "A simple framework for bec
     "A 10-part framework for confident networking: practical, easy to apply and built to help people form stronger professional relationships.")}
 <ol class="lt-fw">{"".join(f'<li class="lt-fwc lt-hover c-{FW_COL[i]}"><i>{i + 1:02d}</i>{gi(n)}<h3>{E(t)}</h3><p>{E(l)}</p></li>' for i, (n, t, l) in enumerate(FW))}</ol>''')
 
-# ---------------------------------------------------------------- 4 session formats: timeline rows + the learning flow
-FMT = [("30 minutes", "spark", "Awareness Boost", "A focused introduction to the ten ways and a few practical takeaways.", "Ideal for team meetings and awareness sessions."),
-       ("45 minutes", "chat", "Explore and Discuss", "Go deeper with real networking situations and guided discussion.", "Great for building shared understanding."),
-       ("60 minutes", "users", "Apply and Practise", "Combine the framework with conversation approaches and a short scenario.", "Our most popular format for balanced learning and interaction."),
-       ("90 minutes", "trend", "Deepen and Develop", "More discussion and examples, with time for conversation practice.", "Ideal for teams who want to build lasting confidence."),
-       ("120 minutes", "layers", "Custom and Comprehensive", "The framework in depth, with additional practice, reflection and action planning.", "Best for workshops and learning events.")]
+# ---------------------------------------------------------------- 4 session formats: 5 duration cards + the learning-flow stepper
+FMT = [("30", "spark", "Awareness Boost", "A focused introduction to the ten ways and a few practical takeaways.", "Ideal for team meetings and awareness sessions."),
+       ("45", "chat", "Explore and Discuss", "Go deeper with real networking situations and guided discussion.", "Great for building shared understanding."),
+       ("60", "users", "Apply and Practise", "Combine the framework with conversation approaches and a short scenario.", "Our most popular format for balanced learning and interaction."),
+       ("90", "trend", "Deepen and Develop", "More discussion and examples, with time for conversation practice.", "Ideal for teams who want to build lasting confidence."),
+       ("120", "layers", "Custom and Comprehensive", "The framework in depth, with additional practice, reflection and action planning.", "Best for workshops and learning events.")]
 FMT_COL = ["t", "g", "p", "r", "b"]
-FLOW = [("cup", "Open", "Set the scene, share relatable examples and create a safe, friendly space."),
-        ("search", "Understand", "Explore what makes networking feel challenging and what gets in the way."),
-        ("chat", "Practise", "Try out conversation approaches and simple techniques to feel more confident."),
-        ("users", "Discuss", "Talk through real scenarios and build confidence in a supportive way."),
-        ("target", "Commit", "Turn insights into a personal action plan you can use at work.")]
+FLOW = [("Open", "Set the scene, share relatable examples and create a safe, friendly space."),
+        ("Understand", "Explore what makes networking feel challenging and what gets in the way."),
+        ("Practise", "Try out conversation approaches and simple techniques to feel more confident."),
+        ("Discuss", "Talk through real scenarios and build confidence in a supportive way."),
+        ("Commit", "Turn insights into a personal action plan you can use at work.")]
 FLOW_COL = ["r", "t", "p", "g", "b"]
 def fmt(i, x):
-    t, n, h, l, s = x
-    pop = ' <span class="lt-pop">Most popular</span>' if t.startswith("60") else ""
-    return (f'<li class="lt-tlr c-{FMT_COL[i]}"><span class="lt-dot" aria-hidden="true"></span><time>{E(t)}</time>{ri(n)}'
-            f'<div><h3>{E(h)}{pop}</h3><p>{E(l)}</p><small>{E(s)}</small></div></li>')
+    m, n, h, l, s = x
+    pop = m == "60"
+    badge = '<em class="lt-pop">Most popular</em>' if pop else ""
+    return (f'<li class="lt-dur lt-hover c-{FMT_COL[i]}{" lt-dur--pop" if pop else ""}"><p class="lt-dur__top"><b>{m}</b><span>minutes</span>{badge}</p>'
+            f'<div class="lt-dur__b">{gi(n)}<h3>{E(h)}</h3><p>{E(l)}</p><small>{E(s)}</small></div></li>')
 sec("agenda", "sea", f'''{head("Flexible agenda. Practical learning.", "One Topic. Five Ways to Run the Session.",
     "A well-structured Lunch Talk that keeps things practical, interactive and relevant from start to finish. Choose 30, 45, 60, 90 or 120 minutes to suit your team.",
     hand("Small conversations build big opportunities."))}
-<ol class="lt-tl">{"".join(fmt(i, x) for i, x in enumerate(FMT))}</ol>
-<div class="lt-flow"><h3>{gi("clock")}A consistent learning flow</h3><ol class="lt-steps">{"".join(f'<li class="lt-step c-{FLOW_COL[i]}"><span class="lt-sq">{I(n)}</span><div><small>Step {i + 1:02d}</small><h3>{E(h)}</h3><p>{E(l)}</p></div></li>' for i, (n, h, l) in enumerate(FLOW))}</ol></div>''')
+<ol class="lt-grid lt-g5">{"".join(fmt(i, x) for i, x in enumerate(FMT))}</ol>
+<div class="lt-flow lt-panel"><h3>{gi("clock")}A consistent learning flow</h3><ol class="lt-stepper">{"".join(f'<li class="c-{FLOW_COL[i]}"><span class="lt-sn">{i + 1:02d}</span><h3>{E(h)}</h3><p>{E(l)}</p></li>' for i, (h, l) in enumerate(FLOW))}</ol></div>''')
 
-# ---------------------------------------------------------------- 5 who should attend: avatars → big round tinted icons (U22)
+# ---------------------------------------------------------------- 5 who should attend: heading + the reassurance left, 5 role rows right
 AUD = [("person", "Team Members", "Build confidence in everyday interactions."),
        ("users", "People Managers", "Strengthen team connections and create a more open culture."),
        ("handshake", "Customer-Facing Staff", "Build rapport with clients and create positive experiences."),
        ("network", "Project Teams", "Work more effectively across different functions and perspectives."),
        ("flag", "Leaders and Supervisors", "Model positive networking behaviour and inspire others.")]
 AUD_COL = ["g", "t", "r", "p", "tl"]
-sec("audience", "cream", f'''{head("Who should attend?", "Useful for people who want networking to feel less forced",
+sec("audience", "cream", f'''<div class="lt-aud"><div>{head("Who should attend?", "Useful for people who want networking to feel less forced",
     "This Lunch Talk is designed for professionals at all levels who want to build more natural, confident and purposeful connections in their day-to-day work.")}
-<div class="lt-grid lt-g5 lt-ctr">{"".join(f'<div class="lt-card lt-hover c-{AUD_COL[i]}">{ti(n)}<h3>{E(t)}</h3><p>{E(l)}</p></div>' for i, (n, t, l) in enumerate(AUD))}</div>
-<p class="lt-note">You do not need to be naturally outgoing. The session uses practical techniques that work for all personality types, for all employee levels, in groups of 1 to 25 participants.</p>''')
+<div class="lt-quote">{ri("sprout")}<p>You do not need to be naturally outgoing. The session uses practical techniques that work for all personality types, for all employee levels, in groups of 1 to 25 participants.</p></div></div>
+<ul class="lt-rows">{"".join(f'<li class="lt-row lt-hover c-{AUD_COL[i]}">{ti(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></li>' for i, (n, t, l) in enumerate(AUD))}</ul></div>''')
 
-# ---------------------------------------------------------------- 6 workplace: photo left as tall as the 6 cards, band → §8
+# ---------------------------------------------------------------- 6 workplace: photo left as tall as one panel of 6 situations, band → §8
 WK = [("cal", "Meetings and Discussions", "Contribute more confidently and build constructive relationships."),
       ("network", "Cross-Team Collaboration", "Communicate more easily across teams and find common ground."),
       ("handshake", "Customer Conversations", "Create rapport, ask better questions and build longer-lasting relationships."),
       ("chat", "Feedback and Coaching", "Have more open and productive conversations, giving and receiving feedback."),
       ("puzzle", "Conflict Resolution", "Use communication strategies to stay calm, listen well and find positive solutions."),
       ("building", "Stakeholder Communication", "Build credibility and influence with a wide range of stakeholders.")]
-WK_COL = ["t", "g", "r", "p", "tl", "g"]
+WK_COL = ["t", "g", "r", "p", "tl", "b"]
 sec("workplace", "sea", f'''{head("Workplace application", "Where networking confidence shows up at work",
     "The strategies and techniques shared in this Lunch Talk can be applied immediately in a wide range of professional situations.")}
-<div class="lt-split">{photo("IMG-02", pos="45% 40%")}<div class="lt-grid lt-g2 lt-wk">{"".join(f'<div class="lt-card lt-hover c-{WK_COL[i]}">{ri(n)}<h3>{E(t)}</h3><p>{E(l)}</p></div>' for i, (n, t, l) in enumerate(WK))}</div></div>
+<div class="lt-split">{photo("IMG-02", pos="45% 40%")}<ul class="lt-wkp lt-panel">{"".join(f'<li class="c-{WK_COL[i]}">{ri(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></li>' for i, (n, t, l) in enumerate(WK))}</ul></div>
 {band("clipboard", "Want Real Workplace Examples?", "We build the session around the situations your people actually face, from client events to internal meetings.", btn("#lt-customise", "See How We Tailor It"))}''')
 
-# ---------------------------------------------------------------- 7 delivery: 3 tinted cards, the in-progress photo in the header row
+# ---------------------------------------------------------------- 7 delivery: 3 cards with a solid coloured head, the in-progress photo in the header row
 DEL = [("c-t", "users", "Onsite", f"At your office in {COUNTRY}", "We come to your workplace and deliver an engaging, interactive Lunch Talk for your team.",
         ["Face-to-face engagement", "Built around your workplace", "Ideal for internal programmes"], "building", "the group works from one main location."),
        ("c-p", "monitor", "Virtual", "For remote and distributed teams", "A live, interactive online session that brings your team together, wherever they are.",
@@ -561,60 +609,70 @@ DEL = [("c-t", "users", "Onsite", f"At your office in {COUNTRY}", "We come to yo
         ["Inclusive and flexible", "One shared experience for everyone", "Ideal for teams split across sites"], "share", "some attendees are onsite and others join online.")]
 sec("delivery", "cream", f'''<div class="lt-dhead">{head("Delivery options", "Choose the setting that works for your organisation",
     "The Lunch Talk can be delivered onsite at your office, virtually for remote teams, or in a hybrid format. Each option offers the same practical content and engaging, interactive experience.")}{photo("IMG-03", pos="50% 45%")}</div>
-<div class="lt-dels">{"".join(f'<div class="lt-del lt-hover {k}"><div class="lt-del__h">{ri(n)}<div><h3>{E(t)}</h3><small>{E(s)}</small></div></div><p>{E(d)}</p>{ticks(tk)}<p class="lt-best">{gi(bn)}<span><b>Best when:</b> {E(b)}</span></p></div>' for k, n, t, s, d, tk, bn, b in DEL)}</div>''')
+<div class="lt-dels">{"".join(f'<div class="lt-del lt-hover {k}"><div class="lt-del__h">{ri(n)}<div><h3>{E(t)}</h3><small>{E(s)}</small></div></div><div class="lt-del__b"><p>{E(d)}</p>{ticks(tk)}</div><p class="lt-best">{gi(bn)}<span><b>Best when:</b> {E(b)}</span></p></div>' for k, n, t, s, d, tk, bn, b in DEL)}</div>''')
 
-# ---------------------------------------------------------------- 8 customisation: 5 white cards, band → the Customized page
+# ---------------------------------------------------------------- 8 customisation: heading + note + handwritten line left, 5 accent tiles right
 CU = [("target", "Business Objective", "Focus on the skills and behaviours that matter most to your team."),
       ("layers", "Audience Level", "Adapted for your team's experience, from early-career professionals to senior leaders."),
       ("building", "Industry Examples", "Relevant to your sector, market and professional environment."),
       ("clipboard", "Real Workplace Scenarios", "Real-world situations tailored to your business context."),
       ("clock", "Session Length and Interaction", "Choose 30, 45, 60, 90 or 120 minutes, with practical, interactive exercises that make the learning memorable.")]
-CU_COL = ["t", "p", "r", "g", "tl"]
-sec("customise", "sea", f'''{head("Customisation", "One topic. Your people. Your context.",
-    "Every organisation is different. We tailor the Lunch Talk to your team's industry, experience level and networking goals, with practical examples and activities that are relevant to your real-world context.",
-    hand("Your workplace. Your examples. Your conversation."))}
-<div class="lt-grid lt-g5 lt-ctr">{"".join(f'<div class="lt-card lt-hover c-{CU_COL[i]}">{ti(n)}<h3>{E(t)}</h3><p>{E(l)}</p></div>' for i, (n, t, l) in enumerate(CU))}</div>
+CU_COL = ["t", "p", "r", "g", "b"]
+sec("customise", "sea", f'''<div class="lt-cus"><div>{head("Customisation", "One topic. Your people. Your context.",
+    "Every organisation is different. We tailor the Lunch Talk to your team's industry, experience level and networking goals, with practical examples and activities that are relevant to your real-world context.")}
 <p class="lt-note">We shape the Lunch Talk around your team's networking challenges. From specific situations to industry examples, we make the content practical, relevant and immediately useful in your professional context.</p>
+{hand("Your workplace. Your examples. Your conversation.")}</div>
+<div class="lt-tiles">{"".join(f'<div class="lt-tile lt-hover c-{CU_COL[i]}">{ri(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></div>' for i, (n, t, l) in enumerate(CU))}</div></div>
 {band("sliders", "Need a programme built around your team?", f"We also design customised corporate training for teams across {COUNTRY}.", btn(CUSTOMIZED, "Explore Customised Training"))}''')
 
-# ---------------------------------------------------------------- 9 locations: the country's one map + region rows
+# ---------------------------------------------------------------- 9 locations: legend left (the map's region colours), the country's one map right
 assert sum(len(p) for _, p in M.regions) == 17 and len(M.regions) == 5
-REG_ICON = ["building", "building", "building", "sprout", "globe"]
 SITES = ["Consistent training quality across all locations", "Flexible scheduling to fit your business needs",
          "Onsite, online or hybrid delivery", "Content adapted to each team's roles and context", "One coordinated programme across your sites"]
-sec("locations", "cream", f'''{head("Where we can deliver", f"Training across {COUNTRY}",
+sec("locations", "cream", f'''<div class="lt-loc"><div>{head("Where we can deliver", f"Training across {COUNTRY}",
     f"We deliver this Lunch Talk onsite at your premises, at an arranged venue or live online for teams across {COUNTRY}, so it is easy to bring this practical session to your team.")}
-<div class="lt-loc"><figure class="lt-map">{M.svg()}<figcaption>Dots mark the places where we deliver</figcaption></figure>
-<div><p class="lt-stats"><span><b>5</b>Regions</span><span><b>17</b>Locations</span></p>
-<div class="lt-regs">{"".join(f'<div class="lt-reg {col(i)}"><span class="lt-sq">{I("pin")}</span><div><h3>{E(r)}</h3><p>{E(", ".join(p))}</p></div></div>' for i, (r, p) in enumerate(M.regions))}</div>
-<p class="lt-info">{I("info")}<span>Onsite delivery is subject to dates, venue requirements and facilitator availability. Virtual delivery is also available for teams across {COUNTRY}.</span></p>
-<div class="lt-sites"><h3>Planning for several teams or sites?</h3>{ticks(SITES)}</div></div></div>''')
+<p class="lt-stats"><span><b>5</b>Regions</span><span><b>17</b>Locations</span></p>
+<ul class="lt-legend lt-panel">{"".join(f'<li class="lt-leg {col(i)}">{ri("pin")}<div><h3>{E(r)}</h3><p>{E(", ".join(p))}</p></div></li>' for i, (r, p) in enumerate(M.regions))}</ul>
+<p class="lt-info">{I("info")}<span>Onsite delivery is subject to dates, venue requirements and facilitator availability. Virtual delivery is also available for teams across {COUNTRY}.</span></p></div>
+<figure class="lt-map">{M.svg()}<figcaption>Dots mark the places where we deliver</figcaption></figure></div>
+<div class="lt-plan"><h3>{ri("network")}Planning for several teams or sites?</h3>{ticks(SITES)}</div>''')
 
-# ---------------------------------------------------------------- 10 top 6 lunch talks: the mock-up's six on this site (Q5 default)
-TALKS = [("ear", "Active Listening", "Build stronger understanding in everyday conversations.", "/active-listening-lunch-talk-in-taiwan/"),
-         ("chat", "Communication Strategies", "Help teams communicate clearly and confidently.", "/communication-strategies-lunch-talk/"),
-         ("users", "Building Rapport", "Strengthen trust and connection at work.", "/building-rapport-lunch-talk/"),
-         ("heart", "Emotional Intelligence", "Improve self-awareness and workplace relationships.", "/emotional-intelligence-lunchtime-talk/"),
-         ("bulb", "Critical Thinking", "Make better decisions with clearer reasoning.", "/critical-thinking-lunch-talk/"),
-         ("globe", "Digital Citizenship", "Work safely, respectfully and responsibly online.", "/digital-citizenship-lunch-and-learn/")]
-TALK_COL = ["t", "r", "g", "p", "tl", "b"]
-WAVE = '<svg class="lt-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V24C70 4 150 2 230 18s120 22 170 2v20z" fill="currentColor"/></svg>'
-def talk(i, x):
-    n, t, l, path = x
-    inner = (f'<span class="lt-talk__top">{I(n)}{WAVE}</span>{ri(n)}<span class="lt-talk__b"><h3>{E(t)}</h3><p>{E(l)}</p>'
-             f'<span class="lt-go">{I("arrow")}</span></span>')
-    return kb.ext(SITE + path, inner, f"lt-talk lt-hover c-{TALK_COL[i]}")
+# ---------------------------------------------------------------- 10 top 6 lunch talks: the mock-up's six on this site (Q5 default), the live page's card art
+BG = '<circle cx="120" cy="78" r="64" fill="#eef4fb"/>'
+ART = {   # the live page 80126's related-card art style and palette: #2b5cb8 · #24203f · #174a85 · #6a9fd8 on #eef4fb (user, Tweaks 1)
+    "listen": BG + '<circle cx="82" cy="72" r="13" fill="#2b5cb8"/><path d="M62 130v-26a20 20 0 0 1 40 0v26z" fill="#2b5cb8"/><circle cx="162" cy="72" r="13" fill="#24203f"/><path d="M142 130v-26a20 20 0 0 1 40 0v26z" fill="#24203f"/><path d="M134 58a18 18 0 0 0 0 28" fill="none" stroke="#6a9fd8" stroke-width="6" stroke-linecap="round"/><path d="M122 48a32 32 0 0 0 0 48" fill="none" stroke="#174a85" stroke-width="6" stroke-linecap="round" opacity=".7"/>',
+    "comm": BG + '<rect x="56" y="38" width="84" height="50" rx="17" fill="#2b5cb8"/><path d="M76 86l-8 18 22-16z" fill="#2b5cb8"/><circle cx="82" cy="63" r="5.5" fill="#fff"/><circle cx="98" cy="63" r="5.5" fill="#fff"/><circle cx="114" cy="63" r="5.5" fill="#fff"/><rect x="108" y="72" width="78" height="46" rx="16" fill="#24203f"/><path d="M168 116l10 15-24-13z" fill="#24203f"/><rect x="122" y="87" width="48" height="6" rx="3" fill="#fff"/><rect x="122" y="99" width="32" height="6" rx="3" fill="#fff" opacity=".85"/>',
+    "rapport": BG + '<circle cx="80" cy="76" r="13" fill="#2b5cb8"/><path d="M60 132v-26a20 20 0 0 1 40 0v26z" fill="#2b5cb8"/><circle cx="160" cy="76" r="13" fill="#24203f"/><path d="M140 132v-26a20 20 0 0 1 40 0v26z" fill="#24203f"/><path d="M120 62s-19-11-19-24a10 10 0 0 1 19-4.5A10 10 0 0 1 139 38c0 13-19 24-19 24z" fill="#6a9fd8"/><path d="M98 112h44" stroke="#174a85" stroke-width="8" stroke-linecap="round"/>',
+    "ei": BG + '<path d="M150 128v-18h9a6 6 0 0 0 6-6V94l7-4-7-12A42 42 0 1 0 84 104v24z" fill="#174a85"/><path d="M121 96s-20-12-20-26a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 26-20 26z" fill="#24203f"/>',
+    "think": BG + '<circle cx="120" cy="66" r="30" fill="#2b5cb8"/><path d="M107 90h26v10h-26z" fill="#2b5cb8"/><rect x="104" y="98" width="32" height="12" rx="5" fill="#24203f"/><rect x="110" y="112" width="20" height="9" rx="4.5" fill="#174a85"/><path d="M108 68l6 8 6-10 6 10 6-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 20v10M80 36l7 7M160 36l-7 7M66 66h10M164 66h10" stroke="#6a9fd8" stroke-width="6" stroke-linecap="round"/>',
+    "digital": BG + '<rect x="66" y="38" width="108" height="70" rx="8" fill="#24203f"/><rect x="74" y="46" width="92" height="54" rx="4" fill="#174a85"/><path d="M54 112h132l-10 14H64z" fill="#2b5cb8"/><circle cx="120" cy="73" r="18" fill="none" stroke="#6a9fd8" stroke-width="4"/><path d="M102 73h36M120 55c6 6 8 12 8 18s-2 12-8 18c-6-6-8-12-8-18s2-12 8-18z" fill="none" stroke="#6a9fd8" stroke-width="3.5"/>',
+}
+TALKS = [("listen", "Active Listening", "Build stronger understanding in everyday conversations.", "/active-listening-lunch-talk-in-taiwan/"),
+         ("comm", "Communication Strategies", "Help teams communicate clearly and confidently.", "/communication-strategies-lunch-talk/"),
+         ("rapport", "Building Rapport", "Strengthen trust and connection at work.", "/building-rapport-lunch-talk/"),
+         ("ei", "Emotional Intelligence", "Improve self-awareness and workplace relationships.", "/emotional-intelligence-lunchtime-talk/"),
+         ("think", "Critical Thinking", "Make better decisions with clearer reasoning.", "/critical-thinking-lunch-talk/"),
+         ("digital", "Digital Citizenship", "Work safely, respectfully and responsibly online.", "/digital-citizenship-lunch-and-learn/")]
+def talk(x):
+    a, t, l, path = x
+    inner = (f'<span class="lt-talk__art"><svg viewBox="0 0 240 150" aria-hidden="true">{ART[a]}</svg></span>'
+             f'<span class="lt-talk__b"><h3>{E(t)}</h3><p>{E(l)}</p><span class="lt-go">{I("arrow")}</span></span>')
+    return kb.ext(SITE + path, inner, "lt-talk lt-hover")
 sec("related", "sea", f'''{head(f"Top 6 Lunch Talks for {COUNTRY}", "Six Lunch Talks that complement networking confidence",
     "More Lunch Talks with practical tools, real-world examples and simple techniques that help professionals build stronger, more natural and more purposeful connections.")}
-<div class="lt-grid lt-g6">{"".join(talk(i, x) for i, x in enumerate(TALKS))}</div>
+<div class="lt-grid lt-g6">{"".join(talk(x) for x in TALKS)}</div>
 {band("chat", "Not Sure Which Topic Is Right for Your Team?", f"Browse every Lunch Talk we run in {COUNTRY}.", btn(HUB, "View All Lunch Talk Topics"))}''')
 
-# ---------------------------------------------------------------- 11 cta: deep teal, IMG-04 fading in from the right (U27)
+# ---------------------------------------------------------------- 11 cta: deep teal, IMG-04 fading in (U27); the trust strip, as the live course
+# page's (.nx3) and Customized page's (.ben4) CTAs (Tweaks 1); no handwritten line
+TRUST = [("chat", "Practical from the first session", "Simple techniques your team can use at work straight away."),
+         ("sliders", "Built around your team", "Examples, length and format shaped around your people."),
+         ("pin", f"Delivered across {COUNTRY}", "Onsite, virtual or hybrid, wherever your teams work.")]
 H.append(f'''<section id="lt-cta" class="lt-section lt-s-cta">{photo("IMG-04", "lt-cta__bg", pos="50% 40%")}<div class="lt-wrap"><div class="lt-cta__copy">
 <p class="lt-eyebrow">Take the next step</p><h2 class="lt-h2">Make networking feel more natural</h2>
 <p class="lt-intro">Give your team in {COUNTRY} practical ways to approach people, start conversations and build professional relationships with greater confidence.</p>
-<div class="lt-btns">{btn("#lt-contact", "Enquire About This Lunch Talk")}{btn(HUB, "Explore More Lunch Talks", "ghost")}</div>
-{hand("Stronger conversations, better connections.")}</div></div></section>''')
+<div class="lt-btns">{btn("#lt-contact", "Enquire About This Lunch Talk")}{btn(HUB, "Explore More Lunch Talks", "ghost")}</div></div></div>
+<div class="lt-trust"><ul class="lt-wrap">{"".join(f'<li class="lt-tr">{gi(n)}<span><b>{E(t)}</b><span>{E(l)}</span></span></li>' for n, t, l in TRUST)}</ul></div></section>''')
 
 # ---------------------------------------------------------------- 12 faq: the live 10, two numbered columns, all closed
 FAQ = [("What is the 10 Ways to Overcome a Fear of Networking Lunch Talk?", "A practical, interactive session of 30 to 120 minutes that helps employees feel more confident in networking situations, using ten approachable ways they can repeat at work."),
@@ -634,7 +692,7 @@ def faq(n, q, a):
 sec("faq", "cream", f'''{head("Frequent questions", "Questions Teams Ask Before Booking This Lunch Talk.", "Clear answers to the questions we hear most about this Lunch Talk.")}
 <div class="lt-faqs"><div class="lt-faqcol">{"".join(faq(i + 1, *FAQ[i]) for i in range(5))}</div><div class="lt-faqcol">{"".join(faq(i + 1, *FAQ[i]) for i in range(5, 10))}</div></div>''')
 
-# ---------------------------------------------------------------- 13 get in touch: our form 82724, 3 promises, the live help panel
+# ---------------------------------------------------------------- 13 get in touch: our form 82724; aside = promises + the live page's deep card with its photo
 PROM = [("c-t", "clock", "Quick Response", "We reply within 1 working day."),
         ("c-g", "shield", "No Obligation", "Ask your questions and get options before you decide."),
         ("c-r", "target", "Tailored Recommendation", "A format, length and focus matched to your team.")]
@@ -642,29 +700,29 @@ HELP = [("laptop", "Delivery Format", "Onsite, virtual or hybrid: we'll recommen
         ("cal", "Scheduling", "Flexible dates and times to fit your team's availability."),
         ("sliders", "Customisation", "We can tailor topics, examples and activities to your industry, team and objectives.")]
 DIRECT = [("mail", "Email", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'),
-          ("globe", "Website", kb.ext(SITE + "/", S.field("footer domain link text"))),
-          ("pin", COUNTRY, f"Training delivered across {COUNTRY}, onsite or online")]
+          ("globe", "Website", kb.ext(SITE + "/", S.field("footer domain link text")))]
+ci = lambda n: f'<span class="lt-ci">{I(n)}</span>'
 sec("contact", "sea", f'''{head("Get in touch", "Tell us what your team needs.",
     f"Enquire about this Lunch Talk or discuss a customised session for your team or organisation in {COUNTRY}. Share a few details about your goals and we'll get back to you with practical recommendations, options and next steps.")}
-<div class="lt-enq"><div class="lt-fcard"><p class="lt-eyebrow">Enquiry form</p><h3>Enquire About This Lunch Talk</h3><p>Share a few details about your team and we'll get back to you with a recommendation for your Lunch Talk.</p>
+<ul class="lt-proms lt-panel">{"".join(f'<li class="lt-prom {k}">{ri(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></li>' for k, n, t, l in PROM)}</ul>
+<div class="lt-enq"><div class="lt-fcard lt-panel"><p class="lt-eyebrow">Enquiry form</p><h3>Enquire About This Lunch Talk</h3><p>Share a few details about your team and we'll get back to you with a recommendation for your Lunch Talk.</p>
 <div class="lt-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="lt-priv">We use your details only to respond to this enquiry. See our {kb.ext(SITE + "/privacy-policy/", "privacy policy")}.</p></div>
-<div class="lt-side">{"".join(f'<div class="lt-prom {k}">{ri(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></div>' for k, n, t, l in PROM)}
-<div class="lt-help"><h3>How we can help</h3><ul>{"".join(f'<li>{gi(n)}<div><b>{E(t)}</b><span>{E(l)}</span></div></li>' for n, t, l in HELP)}</ul></div>
-<div class="lt-help"><h3>Get in touch directly</h3><ul>{"".join(f'<li>{gi(n)}<div><b>{E(t)}</b><span>{v}</span></div></li>' for n, t, v in DIRECT)}</ul></div></div></div>''')
+<div class="lt-side"><div class="lt-info2"><h3>How we can help</h3><ul>{"".join(f'<li>{ci(n)}<div><b>{E(t)}</b><span>{E(l)}</span></div></li>' for n, t, l in HELP)}</ul>
+<ul class="lt-ct2">{"".join(f'<li>{ci(n)}<div><b>{E(t)}</b><span>{v}</span></div></li>' for n, t, v in DIRECT)}</ul>
+{photo("IMG-05", "lt-info2__ph", pos="50% 60%")}</div></div></div>''')
 
-# ---------------------------------------------------------------- the mock-ups' strip + the global footer (shared/rules/footer.md)
+# ---------------------------------------------------------------- the global footer (shared/rules/footer.md); the mock-ups' strip removed (Tweaks 1)
 HUBT = lambda name: CHUB + S.tab(name)
 CATS = [("Leadership Training", HUBT("Leadership & Management")), ("Communication Skills", HUBT("Communication Skills")),
         ("Customer Service", HUBT("Customer Service")), ("Soft Skills", HUBT("Career Skills")),
         ("Problem Solving", HUBT("Problem Solving & Decision Making")), ("Teamwork and Collaboration", HUBT("Teamwork and Collaboration")),
         ("Personal Development", HUBT("Personal Development")), ("Conflict Resolution", HUBT("Conflict Resolution and Mediation"))]
-H.append(f'<div class="lt-tagbar" aria-hidden="true"><span>People / Skills / Opportunities / {COUNTRY}</span></div>'
-         + ks.site_footer(X, S, CATS, customized=CUSTOMIZED))
+H.append(ks.site_footer(X, S, CATS, customized=CUSTOMIZED))
 
 _at = [i for i, x in enumerate(H) if "lt-hand" in x]   # U21: 2 or 3 sections without a handwritten line between two that have one
 assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {[i + 1 for i in _at]}"
-assert [i + 1 for i in _at] == [4, 8, 11], [i + 1 for i in _at]
+assert [i + 1 for i in _at] == [4, 8], [i + 1 for i in _at]
 H = [re.sub(r">[^<]*", lambda m: m.group(0).replace("'", "’"), x) for x in H]   # typographic apostrophes in text only
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">\n')
