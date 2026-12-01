@@ -36,3 +36,41 @@ Measured: form card = panel 991 px (U28) · fit photo = grid 585 px (U13) · H1 
 2. **CTA overlay:** kept (approved section map) but lighter. *Default: as built;* say "Belize-style CTA" for a teal band
    with the photo fading in from the right and no overlay (U16).
 3. **Strip 3 + 2** instead of five in a row. *Default: as built.*
+
+## Round 1 · Tweaks 1 (2026-12-01)
+The user's list (word for word, numbered here):
+1. "Remove all handwritten taglines." → the 4 Caveat lines (§1, §5, §8, §11) and the Caveat font are gone; the builder now
+   asserts none is left.
+2. "Fix the bottom page strip for the hero section. Make sure that it spans the entire width of the page and equalize." →
+   the facts strip is a full-width white band along the hero's foot (edge to edge, no floating card), five equal columns,
+   a teal icon over a centred line; 3 + 2 below ~960 px, a list on phones.
+3. "Fix the aside bar in the enquiry section, there's too much whitespace. Consider a redesign." → the panel now opens with
+   the live page's consultant photo (82689, new slot IMG-02), which takes the spare height so the panel stays as tall as
+   the form (U28), then "Talk to our training consultants" and the 4 live items in a compact list. Photo hidden on phones.
+4. "Redesign the cards in the flexible ways to work together" → white cards, a coloured top edge, a solid icon circle and
+   a large pale number 01–03; titles and lines aligned across the cards (subgrid).
+5. "Redesign the cards in from enquiry to impact" → numbered circles on a thin colour rail above four white step cards
+   (short colour rule, STEP 0n, title, line), cards the same height (U26).
+6. "Redesign the cards in training topics, theres whitespace." → compact cards (tinted icon tile + round arrow, title,
+   line), no art band; the side column is gone: "Other popular topics include:" as chips + a "Browse all 1,500+ courses"
+   button in one full-width band under the grid (D8).
+7. "Redesign the layout for multi-site solutions. It looks too dense and cramped on the left of the map" → heading on
+   top; left only the count (17 locations · 5 regions) and the 5 regions; the map right; the 4 planning options as white
+   cards in a row below, the 5 delivery chips centred under them.
+8. "The button labels in CTA must match the labels in hero" → "Start Your Enquiry" + "Browse Corporate Courses" (already
+   the checklist's rule, `customized-checklist.md` → *Closing CTA buttons = hero buttons*; Stage 2 had kept the live
+   CTA's labels by mistake).
+9. "Make sure that the draft looks and feels like the live page … just the vibe." → the live page's palette and motifs:
+   deep-teal headings (`n` #12403C), a short teal rule over every label, rust-red buttons (`c` #B9472B), white and pale-mint
+   bands; the CTA as the live page's: deep teal, copy left, the dusk photo fading in from the right (its own mask, no
+   overlay over it: U16 now holds), the 4 benefits as ticks in two columns.
+
+Photo slots renumbered top to bottom: IMG-01 hero · IMG-02 enquiry consultant · IMG-03 fit · IMG-04 CTA (section map →
+Images). Saved over the builder's own output (f8c98da50d27a11b → 81af83f2bdd9e312), then one fix from the report (the location count was
+10 px too wide at 320 px) → **52dbaefc720eeff2** = the builder's output: the builder = the page after this round. `kti.report`
+(preview, signed in): clean at 320 / 375 / 768 / 1440 / 1920 (one H1, 10 FAQs closed, form 82723, no sideways scroll, no uneven
+rows, no broken images).
+
+**Learned (where written):** the look → `DESIGN.md` (Build values, motifs, sections). One-off: items 1–7 and 9 (this page's
+taste), item 8 (my mistake: the rule existed). Say "rule" to make any of them a rule (e.g. "no handwritten lines on
+Customized pages", "facts strips as full-width bands").

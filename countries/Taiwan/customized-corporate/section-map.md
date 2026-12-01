@@ -50,10 +50,11 @@ Code Block; the build extracts the lists from it), **new** = written now. ✍ = 
 | Slot | Section | Photo (kept, live) | Shape |
 |---|---|---|---|
 | IMG-01 | Hero | 82684 `customized-corporate-training-taiwan-hero.webp` | fills the hero's right half (measured at Stage 2) |
-| IMG-02 | Fit | 82687 `tailored-training-planning-taiwan.webp` | ~4:3, fills the left column |
-| IMG-03 | CTA background | 82688 `taipei-101-dusk.webp` | full-bleed band |
+| IMG-02 | Enquiry aside | 82689 `training-enquiry-consultant-taiwan.webp` (Tweaks 1, 2026-12-01: fills the panel's spare height) | landscape-ish, top of the deep-teal panel |
+| IMG-03 | Fit | 82687 `tailored-training-planning-taiwan.webp` | ~4:5, fills the left column |
+| IMG-04 | CTA background | 82688 `taipei-101-dusk.webp` | the CTA's right ~56%, fading in from the left |
 
-Not shown in the new layout (Q6): 82689 consultant (enquiry), 82686 region-taipei, 82685 region-kaohsiung. Photos are
+Not shown in the new layout (Q6): 82686 region-taipei, 82685 region-kaohsiung (the consultant 82689 came back at Tweaks 1). Photos are
 hidden on phones ≤767px except the hero (default 6). Stage 4 checks the kept photos fit their slots; new photos only where
 an approved change needs one.
 

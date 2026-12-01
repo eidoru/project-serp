@@ -4,9 +4,11 @@
   python3 -I countries/Taiwan/customized-corporate/build-page.py [out.html]
   (default out: shared/tools/.bridge/out/taiwan-customized-corporate.html: the first paste only, never the repo)
 
+Tweaks 1 (2026-12-01) was made here and saved whole (the saved page still equalled this file's output, f8c98da50d27a11b),
+so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2). Any later round: kti.edit on the saved page, unless its sha is still this output's.
 Started from products/customized-corporate/tools/starter-build.py. Words: the live page 82690 (live-page.html, word for word,
 UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723). Look: DESIGN.md (palette
-from its Build values; Inter 800 headings, Caveat notes, pastel cards, mist washes). Site facts: ../DOMAIN.md. Techniques (not
+from its Build values; Inter 800 headings in deep teal, pastel cards, white and pale-mint bands). Site facts: ../DOMAIN.md. Techniques (not
 the look) from the closest finished Customized builder (job.py names it): container queries, subgrid cards, D11 photo hiding, the enquiry panel, the
 two-column FAQ. After the first save the website is the only copy: never re-paste this over a page that has had tweaks
 (shared/PIPELINE.md → Saving).
@@ -35,8 +37,9 @@ MAPROT = ["t", "sr", "p", "gr", "o"]                               # the map's 5
 # photos: slot → (path under uploads, Media ID, width, height, alt). The live page's own photos are kept (section map → Images);
 # alt "" = still a stand-in for Stage 4, which checks they fit their slots (or swaps in new ones where an approved change needs it).
 PHOTOS = {"IMG-01": ("2026/11/customized-corporate-training-taiwan-hero.webp", 82684, 1344, 896, ""),
-          "IMG-02": ("2026/11/tailored-training-planning-taiwan.webp", 82687, 663, 994, ""),
-          "IMG-03": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, "")}
+          "IMG-02": ("2026/11/training-enquiry-consultant-taiwan.webp", 82689, 663, 994, ""),   # Tweaks 1: the enquiry aside
+          "IMG-03": ("2026/11/tailored-training-planning-taiwan.webp", 82687, 663, 994, ""),
+          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, "")}
 
 # ---------------------------------------------------------------- icons (24x24)
 _D = 'fill="currentColor" stroke="none" opacity=".2"'
@@ -102,24 +105,20 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-section{padding:var(--pad) 0;scroll-margin-top:80px}
 .ct-page .ct-wrap{position:relative;z-index:1}
 .ct-page .ct-washed{background:var(--wash),var(--bg)}
-.ct-page .ct-mint{background:linear-gradient(180deg,var(--mint) 0%,#F1FAF8 100%)}
+.ct-page .ct-mint{background:var(--mint)}
+.ct-page .ct-white{background:#fff}
 @@TONES
 .ct-page .ct-head{max-width:860px;margin-bottom:34px}
-.ct-page .ct-eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.22em;line-height:1.4;color:var(--t);margin:0 0 10px}
+.ct-page .ct-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.2em;line-height:1.4;color:var(--t);margin:0 0 10px}
+.ct-page .ct-eyebrow::before{content:"";display:block;width:34px;height:3px;border-radius:2px;background:var(--t);margin:0 0 14px}
 .ct-page .ct-h2{font-size:clamp(30px,3.9cqi,46px)!important;margin-bottom:0;text-wrap:balance}
 .ct-page .ct-intro{font-size:18px;max-width:760px;margin:14px 0 0;color:var(--ink)}
-.ct-page .ct-headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 40px}
-.ct-page .ct-headrow .ct-head{flex:1 1 auto}
-/* handwritten line (Caveat, U21: sections 1 · 5 · 8 · 11) */
-.ct-page .ct-hand{flex:none;margin:4px 18px 0 0;transform:rotate(-6deg);font:500 29px/1.08 Caveat,cursive!important;color:var(--n);text-align:center}
-.ct-page .ct-hand span{display:block}
-.ct-page .ct-hand::after{content:"";display:block;width:86px;height:2px;margin:8px auto 0;border-radius:2px;background:var(--t);opacity:.55}
 /* buttons (no arrows in the hero and CTA, U32) */
 .ct-page .ct-btns{display:flex;gap:14px;flex-wrap:wrap}
 .ct-page .ct-btn{justify-content:center;min-height:54px;padding:2px 26px 0;border-radius:10px;font-weight:600;font-size:16.5px;line-height:1.2;white-space:nowrap;border:2px solid transparent;transition:background .25s,border-color .25s,color .25s,transform .25s}
 .ct-page .ct-btn:hover{transform:translateY(-2px)}
 .ct-page .ct-btn--c{background:var(--c);color:#fff!important;box-shadow:0 12px 24px -14px color-mix(in srgb,var(--c) 80%,transparent)}
-.ct-page .ct-btn--c:hover{background:#A82620}
+.ct-page .ct-btn--c:hover{background:#963820}
 .ct-page .ct-btn--o{background:#fff;color:var(--n)!important;border-color:var(--n)}
 .ct-page .ct-btn--o:hover{background:var(--n);color:#fff!important}
 .ct-page .ct-btn--line{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.9)}
@@ -128,29 +127,22 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-dot{flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--tone);color:#fff;--hole:var(--tone)}
 .ct-page .ct-dot svg{width:52%;height:52%}
 
-/* 1 HERO (T1 §01): copy left, the photo right fading into the page on its left edge (U27), the hand line under the buttons */
+/* 1 HERO (T1 §01): copy left, the photo right fading into the page on its left edge (U27) */
 .ct-page #ct-hero{padding:0;background:radial-gradient(70% 90% at 0% 0%,#fff 0%,transparent 70%),var(--wash),var(--bg)}
-.ct-page .ct-hero{--f:clamp(38px,4.3cqi,60px);position:relative;display:flex;align-items:center;min-height:clamp(480px,42cqi,600px)}
-.ct-page .ct-hero__panel{position:relative;z-index:1;width:58%;padding:56px 0 104px var(--gut)}
+.ct-page .ct-hero{--f:clamp(38px,4.3cqi,60px);position:relative;display:flex;align-items:center;min-height:clamp(460px,40cqi,580px)}
+.ct-page .ct-hero__panel{position:relative;z-index:1;width:58%;padding:60px 0 64px var(--gut)}
 .ct-page .ct-hero h1{font-size:var(--f)!important;max-width:11em;margin-bottom:18px;text-wrap:balance}
 .ct-page .ct-hero__sub{color:var(--n);font-weight:600;font-size:clamp(18.5px,1.8cqi,21px);line-height:1.4;max-width:560px;margin:0 0 10px}
-.ct-page .ct-hero__lead{font-size:17.5px;max-width:540px;margin:0 0 28px}
-.ct-page .ct-hero .ct-hand{display:inline-block;margin:26px 0 0 6px;text-align:left}
-.ct-page .ct-hero .ct-hand::after{margin-left:24px}
+.ct-page .ct-hero__lead{font-size:17.5px;max-width:540px;margin:0 0 30px}
 .ct-page .ct-hero__photo{position:absolute;top:0;right:0;bottom:0;left:42%;-webkit-mask-image:@@FADE;mask-image:@@FADE}
 .ct-page .ct-hero__photo .ct-img{height:100%;border-radius:0}
-/* 2 FORMATS: a white rounded card overlapping the hero's foot, five facts with teal circle icons and thin dividers, 3 + 2 (U30: no wrapping; five across never fit the 1200px column) */
-.ct-page #ct-formats{padding:0;background:transparent;z-index:2}
-.ct-page .ct-strip{position:relative;margin-top:-58px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 26px;box-shadow:0 24px 46px -30px rgba(5,21,61,.38)}
-.ct-page .ct-strip li{display:flex;align-items:center;gap:12px;padding:4px 20px;border-left:1px solid var(--line);font-weight:600;font-size:15.5px;line-height:1.3;color:var(--n);white-space:nowrap}
-.ct-page .ct-strip li:first-child{border-left:0;padding-left:0}
-.ct-page .ct-strip li:last-child{padding-right:0}
-.ct-page .ct-strip li{grid-column:span 2}
-.ct-page .ct-strip li:nth-child(n+4){grid-column:span 3}
-.ct-page .ct-strip li:nth-child(4){border-left:0;padding-left:0}
-.ct-page .ct-strip li:nth-child(3){padding-right:0}
-.ct-page .ct-strip .ct-dot{width:46px;height:46px}
-.ct-page .ct-strip .ct-dot svg{width:25px;height:25px}
+/* 2 FORMATS (Tweaks 1 #2): a full-width band along the hero's foot, edge to edge; five equal columns, icon over a centred line */
+.ct-page #ct-formats{padding:0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 18px 36px -34px rgba(18,64,60,.5)}
+.ct-page .ct-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 32px}
+.ct-page .ct-strip li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:24px 16px 22px;border-left:1px solid var(--line);text-align:center;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--n)}
+.ct-page .ct-strip li:first-child{border-left:0}
+.ct-page .ct-strip .ct-dot{width:50px;height:50px;flex:none}
+.ct-page .ct-strip .ct-dot svg{width:26px;height:26px}
 
 /* 3 WHY (T1 §02 left, full width): four pastel speech bubbles with a big quote mark; three tinted promise rows with solid icons */
 .ct-page #ct-why{padding-top:calc(var(--pad) + 8px)}
@@ -171,15 +163,17 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-formcard .ct-head{margin-bottom:24px}
 .ct-page .ct-formcard .ct-h2{font-size:clamp(28px,3cqi,38px)!important}
 .ct-page .ct-formcard .ct-intro{font-size:17px}
-.ct-page .ct-panel{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:linear-gradient(160deg,var(--d) 0%,#044A52 100%);color:#fff;border-radius:20px;padding:34px 30px}
-.ct-page .ct-panel h3{color:#fff;font-size:22px;line-height:1.25}
-.ct-page .ct-panel ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-.ct-page .ct-panel li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}
+.ct-page .ct-panel{display:flex;flex-direction:column;gap:18px;background:linear-gradient(165deg,var(--d) 0%,#0B3F44 100%);color:#fff;border-radius:20px;padding:16px 16px 22px}
+.ct-page .ct-panel__photo{position:relative;flex:1 1 240px;min-height:240px;border-radius:14px;overflow:hidden}
+.ct-page .ct-panel__photo .ct-img{position:absolute;inset:0;border-radius:0}
+.ct-page .ct-panel__body{padding:0 10px}
+.ct-page .ct-panel h3{color:#fff;font-size:21px;line-height:1.25;margin:4px 0 6px}
+.ct-page .ct-panel li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}
 .ct-page .ct-panel li:first-child{border-top:0}
-.ct-page .ct-panel li i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#9FE3DF;display:flex;align-items:center;justify-content:center}
-.ct-page .ct-panel li i svg{width:23px;height:23px}
-.ct-page .ct-panel h4{color:#fff;font-size:17.5px;line-height:1.3;margin:2px 0 4px}
-.ct-page .ct-panel p{color:rgba(255,255,255,.84);font-size:15.5px;line-height:1.5;margin:0}
+.ct-page .ct-panel li i{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#9FE3DF;display:flex;align-items:center;justify-content:center}
+.ct-page .ct-panel li i svg{width:19px;height:19px}
+.ct-page .ct-panel h4{color:#fff;font-size:16.5px;line-height:1.3;margin:0 0 2px}
+.ct-page .ct-panel p{color:rgba(255,255,255,.84);font-size:15px;line-height:1.45;margin:0}
 .ct-page .ct-panel a{color:#fff!important;font-weight:600;border-bottom:1px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
 .ct-page .ct-formnote{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--mut);margin:16px 0 0}
 .ct-page .ct-formnote svg{flex:0 0 16px;width:16px;height:16px;margin-top:2px;color:var(--t)}
@@ -204,18 +198,20 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-form .forminator-ui .forminator-checkbox-box{border-color:var(--t)!important}
 .ct-page .ct-form .forminator-ui .forminator-checkbox__label,.ct-page .ct-form .forminator-ui .forminator-consent__label{font-family:var(--bf)!important}
 .ct-page .ct-form .forminator-ui .forminator-button-submit{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;background:var(--c)!important;color:#fff!important;border:0!important;border-radius:10px!important;font-size:17.5px!important;font-weight:600!important;font-family:var(--bf)!important;transition:background .25s}
-.ct-page .ct-form .forminator-ui .forminator-button-submit:hover{background:#A82620!important}
+.ct-page .ct-form .forminator-ui .forminator-button-submit:hover{background:#963820!important}
 .ct-page .ct-form .forminator-module-edit-link{display:none!important}
 .ct-page .ct-form .forminator-ui .forminator-field-textarea .forminator-description{display:none!important}
 .ct-page .ct-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
 @container ctf (max-width:303px){.ct-page .ct-form .forminator-g-recaptcha{transform:scale(.8);transform-origin:0 0;width:243px!important;height:63px!important;overflow:visible!important}}
 
-/* 5 APPROACH (T2 §01–02): three tinted cards, a round number badge and a line icon in the card's colour */
-.ct-page .ct-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ct-page .ct-way{background:var(--bgc);border:1px solid color-mix(in srgb,var(--tone) 18%,transparent);border-radius:18px;padding:26px 26px 28px}
-.ct-page .ct-way__top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.ct-page .ct-way__n{width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--tone) 18%,#fff);color:var(--tone);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-.ct-page .ct-way__top svg{width:44px;height:44px;color:var(--tone);stroke-width:1.7}
+/* 5 APPROACH (Tweaks 1 #4): white cards, a coloured top edge, a solid icon circle and a large outlined number; text aligned across cards */
+.ct-page .ct-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ct-page .ct-way{position:relative;background:#fff;border:1px solid var(--line);border-top:4px solid var(--tone);border-radius:14px;padding:26px 26px 28px;box-shadow:0 18px 36px -32px rgba(18,64,60,.55);display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+@supports (grid-template-rows:subgrid){.ct-page .ct-way{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}}
+.ct-page .ct-way__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ct-page .ct-way__top .ct-dot{width:54px;height:54px}
+.ct-page .ct-way__top .ct-dot svg{width:27px;height:27px;stroke-width:2}
+.ct-page .ct-way__n{font-weight:800;font-size:44px;line-height:1;letter-spacing:-.04em;color:color-mix(in srgb,var(--tone) 22%,#fff)}
 .ct-page .ct-way h3{font-size:21px;line-height:1.25;margin-bottom:8px}
 .ct-page .ct-way p{font-size:16.5px;line-height:1.55}
 /* 6 FIT (T2 §02): the photo left, as tall as the 2 × 3 grid of white icon cards (U13) */
@@ -227,55 +223,60 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-fititem>svg{width:40px;height:40px;color:var(--tone);--hole:#fff}
 .ct-page .ct-fititem h3{font-size:17.5px;line-height:1.25;margin:2px 0 5px}
 .ct-page .ct-fititem p{font-size:15.5px;line-height:1.5}
-/* 7 JOURNEY (T2 §03): four steps in a row, a solid numbered circle, STEP 0n, name and line; thin teal arrows on their own rail (U26) */
-.ct-page .ct-steps{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);column-gap:14px;align-items:start}
-.ct-page .ct-step{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
-.ct-page .ct-step .ct-dot{width:60px;height:60px;font-weight:800;font-size:21px;letter-spacing:-.01em}
+/* 7 JOURNEY (Tweaks 1 #5): numbered stops on a rail above four white step cards (U26); cards the same height */
+.ct-page .ct-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ct-page .ct-steps::before{content:"";position:absolute;top:29px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--t),var(--sr),var(--p),var(--gr));opacity:.45}
+.ct-page .ct-step{position:relative;display:flex;flex-direction:column;align-items:center}
+.ct-page .ct-step>.ct-dot{width:60px;height:60px;font-weight:800;font-size:20px;box-shadow:0 0 0 7px var(--bg)}
+.ct-page .ct-step__card{flex:1;width:100%;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;box-shadow:0 18px 36px -32px rgba(18,64,60,.55)}
+.ct-page .ct-step__card::before{content:"";display:block;width:34px;height:3px;border-radius:2px;background:var(--tone);margin:0 0 14px}
 .ct-page .ct-step small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--tone);margin:0 0 4px}
 .ct-page .ct-step h3{font-size:18.5px;line-height:1.25;margin-bottom:6px}
 .ct-page .ct-step p{font-size:15.5px;line-height:1.5}
-.ct-page .ct-arrow{margin-top:20px;color:var(--t)}
-.ct-page .ct-arrow svg{width:44px;height:20px}
-/* 8 TOPICS (T3 §01): 4 × 2 white tiles with icon art (no photos), a side panel of other topics and the course-hub card */
-.ct-page .ct-topics{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
-.ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.ct-page .ct-topic{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--n)!important}
-.ct-page .ct-topic__art{flex:none;display:flex;align-items:center;justify-content:center;height:96px;color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,#fff)}
-.ct-page .ct-topic__art svg{width:50px;height:50px;stroke-width:1.5;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.ct-page .ct-topic:hover .ct-topic__art svg{transform:scale(1.08)}
-.ct-page .ct-topic__body{flex:1;padding:14px 16px 16px;text-align:center}
-.ct-page .ct-topic h3{font-size:16.5px;line-height:1.25;margin-bottom:5px}
-.ct-page .ct-topic__body span{display:block;font-size:14.5px;line-height:1.45;color:var(--mut)}
-.ct-page .ct-side{display:flex;flex-direction:column;gap:14px}
-.ct-page .ct-other{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 14px}
-.ct-page .ct-other h3{font-size:17.5px;margin-bottom:10px}
-.ct-page .ct-other li a{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15.5px;color:var(--ink)!important;transition:color .2s}
-.ct-page .ct-other li a:hover{color:var(--t)!important}
-.ct-page .ct-other li svg{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--t);color:#fff;stroke-width:3}
-.ct-page .ct-hubcard{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--mist);border:1px solid color-mix(in srgb,var(--t) 22%,transparent);border-radius:14px;padding:18px;color:var(--n)!important}
-.ct-page .ct-hubcard svg{width:44px;height:44px;color:var(--t);--hole:var(--mist)}
-.ct-page .ct-hubcard b{display:block;font-size:16.5px;line-height:1.3}
-.ct-page .ct-hubcard span{display:block;font-size:14.5px;line-height:1.4;color:var(--ink)}
-/* 9 LOCATIONS (T3 §02): heading, planning options, how we deliver and the region list left; the floating map right (no card) */
-.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 40px;align-items:center}
-.ct-page .ct-loc .ct-head{margin-bottom:24px}
-.ct-page .ct-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ct-page .ct-plan{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--mint);border:1px solid color-mix(in srgb,var(--t) 16%,transparent);border-radius:12px;padding:12px 14px}
-.ct-page .ct-plan svg{width:40px;height:40px;padding:8px;border-radius:50%;background:#fff;color:var(--t)}
-.ct-page .ct-plan b{display:block;font-size:16px;line-height:1.25;color:var(--n)}
-.ct-page .ct-plan span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
-.ct-page .ct-how{margin:18px 0 0}
-.ct-page .ct-how h3,.ct-page .ct-regions h3{font-size:16.5px;margin-bottom:10px}
-.ct-page .ct-how ul{display:flex;flex-wrap:wrap;gap:8px}
-.ct-page .ct-how li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14.5px;line-height:1.3;color:var(--n)}
-.ct-page .ct-how li svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--t);color:#fff;stroke-width:3}
-.ct-page .ct-regions{margin-top:20px}
+/* 8 TOPICS (Tweaks 1 #6): 4 × 2 compact cards (icon tile + arrow, title, line), no art band; the other topics and the
+   course-hub link in one full-width band below (no side column, no empty space) */
+.ct-page .ct-topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ct-page .ct-topic{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;color:var(--n)!important}
+.ct-page .ct-topic__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ct-page .ct-topic__ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#fff)}
+.ct-page .ct-topic__ic svg{width:28px;height:28px}
+.ct-page .ct-topic__go{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--tone);transition:background .3s,color .3s,border-color .3s}
+.ct-page .ct-topic__go svg{width:16px;height:16px}
+.ct-page .ct-topic:hover .ct-topic__go{background:var(--tone);border-color:var(--tone);color:#fff}
+.ct-page .ct-topic h3{font-size:17.5px;line-height:1.25}
+.ct-page .ct-topic>span:last-child{font-size:15px;line-height:1.45;color:var(--mut)}
+.ct-page .ct-more{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.ct-page .ct-more>b{font-size:16.5px;color:var(--n)}
+.ct-page .ct-more ul{flex:1 1 360px;display:flex;flex-wrap:wrap;gap:8px}
+.ct-page .ct-more li a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 9px;border-radius:999px;background:var(--mint);font-size:15px;color:var(--n)!important;transition:background .25s}
+.ct-page .ct-more li a:hover{background:color-mix(in srgb,var(--t) 16%,#fff)}
+.ct-page .ct-more li svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--t);color:#fff;stroke-width:3}
+.ct-page .ct-more .ct-btn{min-height:48px;font-size:16px}
+/* 9 LOCATIONS (Tweaks 1 #7): heading on top; the region list and the floating map side by side; the four planning
+   options in a row below, with the delivery chips under them (room to breathe) */
+.ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.ct-page .ct-count{display:flex;gap:28px;margin:0 0 14px!important}
+.ct-page .ct-count span{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ct-page .ct-count b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--t)}
+.ct-page .ct-count span+span{padding-left:28px;border-left:1px solid var(--line)}
+.ct-page .ct-regions h3{font-size:19px;margin-bottom:6px}
 .ct-page .ct-regions ul{display:grid;grid-template-columns:minmax(0,1fr)}
-.ct-page .ct-regions li{display:grid;grid-template-columns:26px 150px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}
-.ct-page .ct-regions li svg{width:22px;height:22px;color:var(--tone);align-self:center}
-.ct-page .ct-regions b{color:var(--n);font-weight:600}
-.ct-page .ct-regions span{color:var(--ink)}
-.ct-page .ct-map .kti-map{width:100%;max-width:520px;margin:0 auto}
+.ct-page .ct-regions li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.ct-page .ct-regions li:first-child{border-top:0}
+.ct-page .ct-regions li svg{width:24px;height:24px;color:var(--tone);grid-row:span 2}
+.ct-page .ct-regions b{color:var(--n);font-weight:700;font-size:16.5px;line-height:1.3}
+.ct-page .ct-regions span{color:var(--ink);font-size:15.5px;line-height:1.45}
+.ct-page .ct-map .kti-map{width:100%;max-width:540px;margin:0 auto}
+.ct-page .ct-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.ct-page .ct-plan{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--t);border-radius:14px;padding:18px 18px;box-shadow:0 18px 36px -32px rgba(18,64,60,.55)}
+.ct-page .ct-plan svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:var(--mint);color:var(--t)}
+.ct-page .ct-plan b{display:block;font-size:16.5px;line-height:1.25;color:var(--n)}
+.ct-page .ct-plan span span{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
+.ct-page .ct-how{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:22px}
+.ct-page .ct-how h3{font-size:16px;margin:0}
+.ct-page .ct-how ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ct-page .ct-how li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--mint);font-size:14.5px;line-height:1.3;color:var(--n)}
+.ct-page .ct-how li svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--t);color:#fff;stroke-width:3}
 /* 10 TESTIMONIALS (T3 §03): three white cards, a teal quote mark, the quote, logo + name (no stars, course or date) */
 .ct-page .ct-testhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;margin-bottom:34px}
 .ct-page .ct-testhead .ct-head{margin-bottom:0;max-width:760px}
@@ -299,54 +300,51 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-faq summary i svg{width:18px;height:18px;stroke-width:2.4}
 .ct-page .ct-faq[open] summary i{transform:rotate(45deg);background:var(--t);color:#fff}
 .ct-page .ct-faq__a{padding:0 56px 18px 20px;font-size:16.5px;color:var(--ink)}
-/* 12 CTA (T4 §02): the live dusk photo, full bleed, under a deep-teal overlay (section map); white centred heading; a line of
-   spaced capitals along the foot (U33: not like the hero's facts strip) */
-.ct-page #ct-cta{position:relative;padding:0;overflow:hidden;background:var(--d);text-align:center}
-.ct-page .ct-cta__bg{position:absolute;inset:0}
+/* 12 CTA (Tweaks 1: the live page's look): deep teal, the dusk photo fading in from the right by its own mask (U27, no
+   overlay over the photo: U16); copy left; the hero's buttons; the 4 benefits as ticks in two columns (U33: not the hero strip) */
+.ct-page #ct-cta{position:relative;padding:0;overflow:hidden;background:linear-gradient(120deg,#0B3F44 0%,var(--d) 55%)}
+.ct-page .ct-cta__bg{position:absolute;top:0;right:0;bottom:0;width:56%;-webkit-mask-image:@@FADE;mask-image:@@FADE}
 .ct-page .ct-cta__bg .ct-img{height:100%;border-radius:0}
-.ct-page #ct-cta::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,101,110,.6) 0%,rgba(4,74,82,.68) 60%,rgba(3,52,58,.85) 100%)}
-.ct-page .ct-cta{position:relative;z-index:2;padding:80px 32px 40px;max-width:900px;margin:0 auto}
-.ct-page .ct-cta .ct-h2{color:#fff;font-size:clamp(31px,4.2cqi,48px)!important;margin-bottom:14px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.ct-page .ct-cta__lead{color:rgba(255,255,255,.94);font-size:18.5px;max-width:680px;margin:0 auto 30px}
-.ct-page .ct-cta .ct-btns{justify-content:center}
-.ct-page .ct-ctaline{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding:20px 32px 22px}
-.ct-page .ct-ctaline ul{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 0}
-.ct-page .ct-ctaline li{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap}
-.ct-page .ct-ctaline li+li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#F7B44A;margin:0 14px 2px;vertical-align:middle}
+.ct-page .ct-cta{position:relative;z-index:1;padding:76px 32px 72px var(--gut);max-width:calc(var(--gut) + 640px)}
+.ct-page .ct-cta .ct-h2{color:#fff;font-size:clamp(31px,4cqi,46px)!important;margin-bottom:14px}
+.ct-page .ct-cta__lead{color:rgba(255,255,255,.92);font-size:18px;max-width:580px;margin:0 0 28px}
+.ct-page .ct-cta__ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:30px!important;max-width:560px}
+.ct-page .ct-cta__ben li{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;line-height:1.3;color:#fff}
+.ct-page .ct-cta__ben svg{flex:none;width:24px;height:24px;padding:5px;border-radius:50%;background:#fff;color:var(--d);stroke-width:3}
 
 /* ---------- container breakpoints (side header: the page column is narrower than the window) ---------- */
-@container ct (max-width:1180px){
- .ct-page .ct-topics{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-side{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch}
- .ct-page .ct-other ul{columns:2;column-gap:20px}
-}
 @container ct (max-width:1060px){
  .ct-page .ct-quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ct-page .ct-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
- .ct-page .ct-arrow{display:none}
+ .ct-page .ct-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+ .ct-page .ct-steps::before{display:none}
  .ct-page .ct-fitgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ .ct-page .ct-topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ct-page .ct-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container ct (max-width:960px){
  .ct-page .ct-hero{display:block;min-height:0}
  .ct-page .ct-hero__panel{width:auto;padding:44px 32px 34px}
  .ct-page .ct-hero__photo{position:relative;left:auto;aspect-ratio:16/9;-webkit-mask-image:@@FADEUP;mask-image:@@FADEUP}
- .ct-page .ct-strip{margin-top:-44px}
+ .ct-page .ct-strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ct-page .ct-strip li{grid-column:span 2}
+ .ct-page .ct-strip li:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
+ .ct-page .ct-strip li:nth-child(4){border-left:0}
  .ct-page .ct-enq,.ct-page .ct-ways,.ct-page .ct-tests,.ct-page .ct-promises,.ct-page .ct-loc{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-test{grid-row:auto;grid-template-rows:auto}
+ .ct-page .ct-way,.ct-page .ct-test{grid-row:auto;grid-template-rows:auto}
+ .ct-page .ct-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:stretch}
+ .ct-page .ct-panel__photo{min-height:300px}
  .ct-page .ct-fit{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-fit__photo{min-height:0;aspect-ratio:16/9}
  .ct-page .ct-fitgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ct-page .ct-topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ct-page .ct-map .kti-map{max-width:440px}
- .ct-page .ct-headrow{flex-direction:column}
- .ct-page .ct-headrow .ct-hand{align-self:flex-end;margin-top:-6px}
+ .ct-page .ct-map{order:-1}
+ .ct-page .ct-map .kti-map{max-width:460px}
+ .ct-page #ct-cta{display:flex;flex-direction:column}
+ .ct-page .ct-cta{max-width:none;padding:56px 32px 30px}
+ .ct-page .ct-cta__bg{position:relative;order:2;width:100%;aspect-ratio:16/7;-webkit-mask-image:@@FADEUP;mask-image:@@FADEUP}
 }
 @container ct (max-width:760px){
  .ct-page .ct-faqs{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-side{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-strip{grid-template-columns:minmax(0,1fr);padding:8px 20px}
- .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;border-left:0;border-top:1px solid var(--line);padding:11px 0}
- .ct-page .ct-strip li:first-child{border-top:0}
+ .ct-page .ct-panel{display:flex}
 }
 @container ct (max-width:640px){
  .ct-page{--pad:44px}
@@ -355,37 +353,34 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-hero__panel{padding:36px 18px 30px}
  .ct-page .ct-btns{flex-direction:column;align-items:stretch}
  .ct-page .ct-btn{white-space:normal;text-align:center}
+ .ct-page .ct-strip{grid-template-columns:minmax(0,1fr);padding:6px 18px}
+ .ct-page .ct-strip li,.ct-page .ct-strip li:nth-child(n+4){grid-column:auto;flex-direction:row;text-align:left;gap:14px;border-left:0;border-top:1px solid var(--line);padding:12px 0}
+ .ct-page .ct-strip li:first-child{border-top:0}
+ .ct-page .ct-strip .ct-dot{width:42px;height:42px}
  .ct-page .ct-quotes,.ct-page .ct-fitgrid,.ct-page .ct-steps,.ct-page .ct-plans{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-formcard{padding:24px 18px 22px;border-radius:14px}
- .ct-page .ct-panel{padding:26px 20px;border-radius:14px}
- .ct-page .ct-other ul{columns:1}
- .ct-page .ct-regions li{grid-template-columns:24px minmax(0,1fr)}
- .ct-page .ct-regions li span{grid-column:2}
+ .ct-page .ct-panel{padding:20px 16px;border-radius:14px}
  .ct-page .ct-test{padding:22px 20px 20px}
  .ct-page .ct-faq summary{padding:12px 14px 12px 16px;font-size:16.5px}
  .ct-page .ct-faq__a{padding:0 16px 16px}
- .ct-page .ct-cta{padding:56px 18px 32px}
- .ct-page .ct-ctaline{padding:16px 18px 18px}
- .ct-page .ct-ctaline ul{flex-direction:column;align-items:center;gap:6px}
- .ct-page .ct-ctaline li+li::before{display:none}
- .ct-page .ct-hand{font-size:26px}
+ .ct-page .ct-cta{padding:48px 18px 30px}
+ .ct-page .ct-cta__ben{grid-template-columns:minmax(0,1fr)}
+ .ct-page .ct-more{padding:16px}
+ .ct-page .ct-more .ct-btn{flex:1 1 100%}
 }
-@container ct (max-width:440px){.ct-page .ct-strip li{white-space:normal}.ct-page .ct-strip .ct-dot{width:40px;height:40px;flex:none}}
 @container ct (max-width:420px){
  .ct-page .ct-hero h1{font-size:35px!important}
  .ct-page .ct-topicgrid{grid-template-columns:minmax(0,1fr)}
- .ct-page .ct-topic{flex-direction:row}
- .ct-page .ct-topic__art{width:80px;height:auto;min-height:78px}
- .ct-page .ct-topic__art svg{width:40px;height:40px}
- .ct-page .ct-topic__body{text-align:left;padding:12px 14px}
  .ct-page .ct-test cite{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-test__logo{justify-self:start;width:150px}
- .ct-page .ct-hubcard{grid-template-columns:36px minmax(0,1fr)}
- .ct-page .ct-hubcard svg{width:36px;height:36px}
+ .ct-page .ct-count{gap:16px}
+ .ct-page .ct-count span{letter-spacing:.06em;font-size:13px}
+ .ct-page .ct-count span+span{padding-left:16px}
+ .ct-page .ct-count b{font-size:30px}
 }
 /* photos: hidden on phones (viewport ≤767px), except the hero (section map → Images); the starter's container rule must not hide them on narrow desktops */
 @media (min-width:768px){.ct-page .ct-lowhide{display:block}}
-@media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg{display:none!important}}
+@media (max-width:767px){.ct-page .ct-lowhide,.ct-page .ct-fit__photo,.ct-page .ct-cta__bg,.ct-page .ct-panel__photo{display:none!important}}
 @media (prefers-reduced-motion:reduce){.ct-page *{transition:none!important}html:has(.ct-page){scroll-behavior:auto}}
 """
 CSS = (CSS.replace("@@TONES", "".join(f".ct-page .c-{k}{{--tone:var(--{k})}}" for k in TONES))
@@ -394,9 +389,6 @@ CSS = (CSS.replace("@@TONES", "".join(f".ct-page .c-{k}{{--tone:var(--{k})}}" fo
 H = []
 def head(label, h2, intro=None, cls=""):
     return f'<div class="ct-head{cls}">{ks.head(X, label, h2, intro)}</div>'
-def hand(a, b):
-    return f'<p class="ct-hand" aria-hidden="true"><span>{a}</span><span>{b}</span></p>'
-def headrow(h, note): return f'<div class="ct-headrow">{h}{note}</div>'
 def sec(sid, body, cls=""):
     H.append(f'<section id="{X}-{sid}" class="{X}-section{" " + cls if cls else ""}">{body}</section>')
 def wrap(body): return f'<div class="ct-wrap">{body}</div>'
@@ -410,19 +402,18 @@ def ask(text, cls="ct-btn--c"): return f'<a class="ct-btn {cls}" href="#ct-enqui
 def browse(text, cls): return ext(COURSES, text, f"ct-btn {cls}")
 def dot(i, c): return f'<span class="ct-dot c-{c}">{I(i)}</span>'
 
-# ---------------------------------------------------------------- 1 HERO (no eyebrow, U23; the live kicker dropped)
+# ---------------------------------------------------------------- 1 HERO (no eyebrow, U23; the live kicker dropped; Tweaks 1: no handwritten line)
 sec("hero", f'''<div class="ct-hero"><div class="ct-hero__panel">
 <h1>Customised Corporate Training in {COUNTRY}</h1>
 <p class="ct-hero__sub">Tailored learning for high-performing organisations in {COUNTRY}.</p>
 <p class="ct-hero__lead">Knowles Training Institute helps organisations shape training around their goals, challenges and teams, whether adapting an existing course or creating a tailored programme.</p>
 <div class="ct-btns">{ask("Start Your Enquiry")}{browse("Browse Corporate Courses", "ct-btn--o")}</div>
-{hand("People, capabilities", f"for a brighter {COUNTRY}")}
 </div><div class="ct-hero__photo">{hero_photo("IMG-01", "62% 40%")}</div></div>''', "ct-washed")
 
-# ---------------------------------------------------------------- 2 FORMATS STRIP (the live 5 facts, one line each)
+# ---------------------------------------------------------------- 2 FORMATS STRIP (the live 5 facts; Tweaks 1: a full-width band, five equal columns)
 strip = [("office", "In-house at your office"), ("live", f"Live online anywhere in {COUNTRY}"), ("blend", "Blended learning"),
          ("books", "1,500+ courses to draw from"), ("tune", "Tailored to your team and goals")]
-sec("formats", wrap('<ul class="ct-strip" aria-label="Training formats">' + "".join(f'<li>{dot(i, "t")}<span>{t}</span></li>' for i, t in strip) + "</ul>"))
+sec("formats", '<ul class="ct-strip" aria-label="Training formats">' + "".join(f'<li>{dot(i, "t")}<span>{t}</span></li>' for i, t in strip) + "</ul>")
 
 # ---------------------------------------------------------------- 3 WHY (the live quotes and promises; example statements, not testimonials)
 quotes = [("pink", "r", "Our teams struggle with unclear communication between departments."),
@@ -447,19 +438,19 @@ sec("enquire", wrap(f'''<div class="ct-enq"><div class="ct-formcard">
 {head("Get started today", "What would you like your team to achieve?", "A short description is enough for us to understand your goals. Our training consultants will get back to you within one working day.")}
 <div class="ct-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="ct-formnote">{I("lock")}<span>We use your details only to respond to this enquiry. See our {ext(SITE + "/privacy-policy/", "privacy policy")}.</span></p></div>
-<aside class="ct-panel"><h3>Talk to our training consultants</h3><ul>{"".join(f'<li><i>{I(i)}</i><div><h4>{t}</h4><p>{d}</p></div></li>' for i, t, d in panel)}</ul></aside></div>'''), "ct-mint")
+<aside class="ct-panel"><div class="ct-panel__photo">{photo("IMG-02", pos="50% 22%")}</div><div class="ct-panel__body"><h3>Talk to our training consultants</h3>
+<ul>{"".join(f'<li><i>{I(i)}</i><div><h4>{t}</h4><p>{d}</p></div></li>' for i, t, d in panel)}</ul></div></aside></div>'''), "ct-mint")
 
-# ---------------------------------------------------------------- 5 APPROACH (✍ new: "Built around your people")
+# ---------------------------------------------------------------- 5 APPROACH (Tweaks 1: no handwritten line; white cards with a coloured top edge)
 ways = [("mint", "t", "book", "Run an existing course", "Choose from our library of 1,500+ proven courses across key topics, with optional adjustments to fit your context."),
         ("cream", "o", "slide", "Customise a course", "Tailor an existing programme to your team's goals, industry and challenges."),
         ("lav", "p", "bulb", "Develop a bespoke programme", "Work with us to design a fully bespoke programme from the ground up, around your roles and desired outcomes.")]
 sec("approach", wrap(
-    headrow(head("Flexible ways to work together", "Three ways to build the right programme",
-                 "Start from a proven course, adapt one to your team or build something new. We will help you choose the route that fits your goals, team and timeline."),
-            hand("Built around", "your people"))
+    head("Flexible ways to work together", "Three ways to build the right programme",
+         "Start from a proven course, adapt one to your team or build something new. We will help you choose the route that fits your goals, team and timeline.")
     + '<div class="ct-ways">' + "".join(
-        f'<div class="ct-way ct-hover c-{c}" style="--bgc:var(--{bg})"><div class="ct-way__top"><span class="ct-way__n">{k + 1:02d}</span>{I(i)}</div><h3>{t}</h3><p>{d}</p></div>'
-        for k, (bg, c, i, t, d) in enumerate(ways)) + "</div>"), "ct-washed")
+        f'<div class="ct-way ct-hover c-{c}"><div class="ct-way__top">{dot(i, c)}<span class="ct-way__n">{k + 1:02d}</span></div><h3>{t}</h3><p>{d}</p></div>'
+        for k, (bg, c, i, t, d) in enumerate(ways)) + "</div>"), "ct-white")
 
 # ---------------------------------------------------------------- 6 FIT (icon colours as T2 §02: DESIGN.md → CARDS)
 fit = [("target", "Objectives and content", "Focus on the outcomes that matter most to your organisation."),
@@ -469,7 +460,7 @@ fit = [("target", "Objectives and content", "Focus on the outcomes that matter m
        ("clockf", "Duration and format", "From short workshops to multi-day programmes, in person or live online."),
        ("tree", "Sequence and pathways", "Standalone sessions or a structured development pathway.")]
 sec("fit", wrap(head("Tailored to you", "What we can fit to your team", "Customisation is a conversation, not a menu. Here are some of the areas we can adapt to suit your team.")
-    + f'<div class="ct-fit"><div class="ct-fit__photo">{photo("IMG-02", pos="50% 40%")}</div><div class="ct-fitgrid">'
+    + f'<div class="ct-fit"><div class="ct-fit__photo">{photo("IMG-03", pos="50% 40%")}</div><div class="ct-fitgrid">'
     + "".join(f'<div class="ct-fititem ct-hover c-{D["CARDS"][k]}">{I(i)}<div><h3>{t}</h3><p>{d}</p></div></div>' for k, (i, t, d) in enumerate(fit))
     + "</div></div>"), "ct-mint")
 
@@ -478,12 +469,11 @@ steps = [("Tell us your priorities", "Your goals, the audience, rough numbers, t
          ("We clarify the requirement", "We review what you have sent and ask about anything that would shape the programme."),
          ("We recommend an approach", "Suggested topics, format and how much customisation the requirement really needs."),
          ("You review the proposal", "Content, format, timeline and investment, with time to consider it before anything is agreed.")]
-ARROW = '<span class="ct-arrow" aria-hidden="true"><svg viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10h40M34 3l7 7-7 7"/></svg></span>'
 sec("journey", wrap(
     head("From enquiry to impact", "A clear next step at every stage", "From your first message to a training plan, we keep the process simple, collaborative and focused on your goals.")
-    + '<ol class="ct-steps">' + ARROW.join(
-        f'<li class="ct-step c-{D["ROT"][k]}"><span class="ct-dot">{k + 1:02d}</span><div><small>STEP {k + 1:02d}</small><h3>{t}</h3><p>{d}</p></div></li>'
-        for k, (t, d) in enumerate(steps)) + "</ol>"), "ct-washed")
+    + '<ol class="ct-steps">' + "".join(
+        f'<li class="ct-step c-{D["ROT"][k]}"><span class="ct-dot">{k + 1:02d}</span><div class="ct-step__card"><small>STEP {k + 1:02d}</small><h3>{t}</h3><p>{d}</p></div></li>'
+        for k, (t, d) in enumerate(steps)) + "</ol>"), "ct-white")
 
 # ---------------------------------------------------------------- 8 TOPICS (the live tiles, lines and links; icons for the photos)
 P = lambda slug: f"{SITE}/{slug}-training-course-in-taiwan/"
@@ -499,15 +489,12 @@ other = [("Change Management", P("change-management-skills")), ("Time Management
          ("Emotional Intelligence", P("emotional-intelligence")), ("Critical Thinking", P("critical-thinking-skills")),
          ("Public Speaking", P("public-speaking-skill"))]
 sec("topics", wrap(
-    headrow(head("Training topics", "What does your team need to strengthen?", "Any of these can be customised for your organisation, or combined into a longer pathway."),
-            hand("Local insights,", "lasting impact"))
-    + '<div class="ct-topics"><div class="ct-topicgrid">' + "".join(
-        f'<a class="ct-topic ct-hover c-{c}" href="{u}" target="_blank" rel="noopener"><span class="ct-topic__art">{I(i)}</span>'
-        f'<span class="ct-topic__body"><h3>{t}</h3><span>{d}</span></span></a>' for i, c, t, d, u in topics) + "</div>"
-    + '<div class="ct-side"><div class="ct-other"><h3>Other popular topics include:</h3><ul>'
-    + "".join(f'<li>{ext(u, I("plus") + t)}</li>' for t, u in other) + "</ul></div>"
-    + ext(COURSES, f'{I("books")}<span><b>Browse all 1,500+ courses</b><span>Explore our full range of courses for corporate teams.</span></span>', "ct-hubcard ct-hover")
-    + "</div></div>"), "ct-mint")
+    head("Training topics", "What does your team need to strengthen?", "Any of these can be customised for your organisation, or combined into a longer pathway.")
+    + '<div class="ct-topicgrid">' + "".join(
+        f'<a class="ct-topic ct-hover c-{c}" href="{u}" target="_blank" rel="noopener"><span class="ct-topic__top"><span class="ct-topic__ic">{I(i)}</span>'
+        f'<span class="ct-topic__go" aria-hidden="true">{I("arrow")}</span></span><h3>{t}</h3><span>{d}</span></a>' for i, c, t, d, u in topics) + "</div>"
+    + '<div class="ct-more"><b>Other popular topics include:</b><ul>' + "".join(f'<li>{ext(u, I("plus") + t)}</li>' for t, u in other) + "</ul>"
+    + browse("Browse all 1,500+ courses", "ct-btn--c") + "</div>"), "ct-mint")
 
 # ---------------------------------------------------------------- 9 LOCATIONS (the country's one map: ../map/map-config.json → page, 17 places in 5 regions)
 M = kb.country_map(os.path.join(HERE, ".."))
@@ -515,12 +502,12 @@ plans = [("pins", "Multi-site delivery", f"across {COUNTRY}"), ("layers", "Multi
          ("flag", "Pilot sessions", "before a full rollout"), ("blend", "In-person, virtual", "or blended delivery")]
 how = ["In-house at your offices", "At an arranged venue", "Live online for distributed teams", "The same quality at every location",
        "One coordinated programme across your sites"]
-sec("locations", wrap(f'''<div class="ct-loc"><div>
-{head("Multi-site solutions", "Planning for several teams or sites?", f"We can deliver training in-house at your offices across {COUNTRY}, or live online for distributed teams, and help you plan the sequencing, group sizes and delivery mix.")}
+sec("locations", wrap(head("Multi-site solutions", "Planning for several teams or sites?", f"We can deliver training in-house at your offices across {COUNTRY}, or live online for distributed teams, and help you plan the sequencing, group sizes and delivery mix.")
+    + f'''<div class="ct-loc"><div class="ct-regions"><p class="ct-count"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>regions</span></p>
+<h3>Our training locations in {COUNTRY}</h3><ul>{"".join(f'<li class="c-{MAPROT[k]}">{I("pin")}<b>{r}</b><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div>
+<div class="ct-map">{M.svg()}</div></div>
 <ul class="ct-plans">{"".join(f'<li class="ct-plan">{I(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in plans)}</ul>
-<div class="ct-how"><h3>How we deliver across {COUNTRY}</h3><ul>{"".join(f'<li>{I("check")}{t}</li>' for t in how)}</ul></div>
-<div class="ct-regions"><h3>Our training locations in {COUNTRY}: {len(M.cities)} locations in {len(M.regions)} regions</h3><ul>{"".join(f'<li class="c-{MAPROT[k]}">{I("pin")}<b>{r}</b><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div>
-</div><div class="ct-map">{M.svg()}</div></div>'''), "ct-washed")
+<div class="ct-how"><h3>How we deliver across {COUNTRY}:</h3><ul>{"".join(f'<li>{I("check")}{t}</li>' for t in how)}</ul></div>'''), "ct-white")
 
 # ---------------------------------------------------------------- 10 TESTIMONIALS (word for word, as the live page; logo + name only)
 tests = [("Yes, it is a very good course to understand how to handle customers and hope to have good service skills",
@@ -554,17 +541,16 @@ FAQS = [
 def faq(q, a):
     return f'<details class="ct-faq" name="ct-faq"><summary><span>{q}</span><i>{I("plus")}</i></summary><div class="ct-faq__a"><p>{a}</p></div></details>'
 sec("faq", wrap(
-    headrow(head("FAQ", "Questions we are asked most", f"Here are some of the common questions we receive about customised corporate training in {COUNTRY}. Something not covered here? Add it to your enquiry and we will answer it directly."),
-            hand("Local insights,", "lasting impact"))
+    head("FAQ", "Questions we are asked most", f"Here are some of the common questions we receive about customised corporate training in {COUNTRY}. Something not covered here? Add it to your enquiry and we will answer it directly.")
     + '<div class="ct-faqs">' + "".join('<div class="ct-faqcol">' + "".join(faq(q, a) for q, a in part) + "</div>" for part in (FAQS[:5], FAQS[5:])) + "</div>"), "ct-washed")
 
-# ---------------------------------------------------------------- 12 CTA (the live words and buttons; the 4 benefits as a line of spaced capitals, U33)
+# ---------------------------------------------------------------- 12 CTA (the live words; Tweaks 1: the hero's button labels, the live page's look)
 bens = ["Tailored to your goals", "Practical and relevant learning", "Support from experienced consultants", "Results that make a difference"]
-sec("cta", f'''<div class="ct-cta__bg">{photo("IMG-03", pos="center 35%")}</div><div class="ct-cta">
+sec("cta", f'''<div class="ct-cta__bg">{photo("IMG-04", pos="center 35%")}</div><div class="ct-cta">
 <h2 class="ct-h2">Shape the right programme for your team</h2>
 <p class="ct-cta__lead">Whether you need to adapt an existing course or build a fully tailored programme, our consultants are here to help you get real results in {COUNTRY}.</p>
-<div class="ct-btns">{ask("Enquire Now")}{browse("Explore All Corporate Courses", "ct-btn--line")}</div></div>
-<div class="ct-ctaline"><ul aria-label="Why work with us">{"".join(f"<li>{b}</li>" for b in bens)}</ul></div>''')
+<div class="ct-btns">{ask("Start Your Enquiry")}{browse("Browse Corporate Courses", "ct-btn--line")}</div>
+<ul class="ct-cta__ben">{"".join(f'<li>{I("check")}<span>{b}</span></li>' for b in bens)}</ul></div>''')
 
 # ---------------------------------------------------------------- GLOBAL FOOTER (shared/rules/footer.md): category links = hub tabs (as the Taiwan course page)
 T = lambda tab: COURSES + S.tab(tab)
@@ -574,12 +560,11 @@ CATS = [("Leadership Training", T("Leadership & Management")), ("Communication S
         ("Personal Development", T("Personal Development")), ("Conflict Resolution", T("Conflict Resolution and Mediation"))]
 H.append(ks.site_footer(X, S, CATS, spelling="UK"))   # the live Customized page 82690 is published: Quick Links include it
 
-# U21: handwritten lines 2–3 sections apart (sections 1 · 5 · 8 · 11)
-_at = [i for i, x in enumerate(H) if "ct-hand" in x]
-assert [i + 1 for i in _at] == [1, 5, 8, 11] and all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"U21: handwritten lines at sections {[i + 1 for i in _at]}"
+# Tweaks 1 (user, 2026-12-01: "Remove all handwritten taglines"): none left
+assert not any("ct-hand" in x for x in H), "a handwritten line is back"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">\n')
+         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n')
 CSS = (ks.base_css(X, D["VARS"], D["ROT"], fonts=("Inter", "Inter")) + CSS
        + ks.map_css(X, MAPROT, style=M.page.get("style")) + ks.footer_css(X, "var(--t)", "var(--d)"))
 n = ks.write_page(OUT, X, CSS, H, ks.base_js(X), FONTS)
