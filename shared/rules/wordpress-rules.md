@@ -26,6 +26,8 @@ Qatar. Each site's own facts (versions, template names, header, fonts) are in it
 - **Side header** (Qatar, India: a left side header ~360px): the page column is narrower than the window, so the layout
   breaks with **container queries** (`.lt-page{container-type:inline-size}`, `@container`, `cqi` units), never viewport
   `@media` / `vw`. Container queries are used on every domain.
+  A container query never styles the container itself: `@container (max-width:767px){.ctc-page{--pad:40px}}` does
+  nothing, so set such variables on its children (`.ctc-page .ctc-section{--pad:40px}`) (Taiwan course, 2026-12-01).
 
 ## The page on the site
 - **One full-width container → one column → one Avada Code Block** holding the whole block. The Code Block is stored

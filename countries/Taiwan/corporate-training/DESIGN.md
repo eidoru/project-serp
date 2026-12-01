@@ -41,7 +41,7 @@ buttons and the T8 CTA panel (pick-colours on each crop). `c` darkened from #D64
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"n": "#0B1622", "ink": "#4A5969", "mut": "#627180", "d": "#074244", "t": "#0C5757", "tl": "#2C9892", "c": "#C93B2A", "r": "#EB4C36", "b": "#2990F2", "gr": "#3F974C", "p": "#8345CC", "g": "#F0A21E", "sea": "#E3EFEE", "peach": "#FBEFE4", "cr": "#F9F9F7"}` | the page wrapper's colour variables |
-| `ROT` | `["t", "r", "b", "gr", "p", "g"]` | map pin colours by region (Northern teal · Central blue · Southern red · Eastern purple · Islands amber, as T7 §03); the region tints are fixed in `map-config.json` → `page.style.dists` |
+| `ROT` | `["t", "gr", "r", "p", "g", "b"]` | map pin colours by region (Northern teal · Central green · Southern red · Eastern purple · Islands amber), matching the region tints fixed in `map-config.json` → `page.style.dists` (Stage 2, 2026-12-01: was t · r · b…, which put red pins on the green central counties) |
 | `CARDS` | `["r", "b", "gr", "p", "g", "tl"]` | card and icon colour rotation, as the mock-ups' icon rows |
 
 `n` headings · `ink` body · `mut` small print · `d` deep teal (CTA panel, day-1 header, dark bands) · `t` teal (labels'

@@ -18,7 +18,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page builder (`shared/domains.md`) | Avada (old domain; Taiwan is not in either list of domains.md, wp-admin shows Avada Builder 3.17) · 2026-12-01 |
 | Theme · editor | Avada 7.17 + Avada Builder 3.17 (classic editor), Avada Core 5.17 · 2026-12-01 |
 | Code Block encoding | On (base64): the course page 82163 is one base64 `[fusion_code]` block · 2026-12-01 |
-| Page option field names | (only if `kti.options()` reports NOT FOUND: the real `_fusion[…]` names) |
+| Page option field names | `kti.options()` finds no `display_footer` / `display_copyright` here: this Avada uses **`_fusion[footer_widgets]`** and **`_fusion[footer_copyright]`** (hidden inputs: default · yes · no), set to `no` by hand on 82720 (2026-12-01) |
 | Revisions | on (82163 had 10 on 2026-12-01) |
 | WordPress | 7.1.5 · 2026-12-01 |
 | Full-width template name | *100% Width* (`100-width.php`, already set on 82163) |
@@ -48,7 +48,15 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Footer domain link text | taiwan.knowlesti.com |
 
 ### Category pages and hub tabs
-(real category pages; hub `#tab-…` hashes where there is none)
+(real category pages; hub `#tab-…` hashes where there is none) · read from the hub 70103 on 2026-12-01 (Course Page · 2 Build)
+- **Category pages with content:** only Interpersonal Communication Skills and Leadership (the other 45 are empty: never link).
+- **Hub tabs** (the same hashes as Belize / Pakistan, except Customer Service): Career Skills `#tab-70145e13008be377d2f` ·
+  Communication Skills `#tab-8cc442b847d03d94cc4` · Conflict Resolution and Mediation `#tab-973aa04b98330fb13e3` ·
+  Customer Service `#tab-271a2e5fbc6402f5e46` · Facilitation, Teaching, Training `#tab-8bf79661611f007e6f2` ·
+  Leadership & Management `#tab-95a384e9f9d52061182` · Mentoring and Coaching `#tab-e55f517720f36856911` ·
+  Marketing `#tab-99d188f4a21f270c10f` · Organisation Level `#tab-e49a714cf8abcef4bf2` · Personal Development
+  `#tab-f932085f08a537d2624` · Problem Solving & Decision Making `#tab-00648c0cedb1c9c94d5` · Sales
+  `#tab-2e8a1b482ba5be537cb` · Strategy Tools `#tab-ef21ec17302d65ff89a` · Teamwork and Collaboration `#tab-2a50de5ad2da7f3d9cf`
 
 ### Footer course links
 (look up on the site; `shared/rules/footer.md`)
@@ -75,12 +83,12 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-01 |
+| Status | built 2026-12-01 (draft) |
 | Special run (user, 2026-12-01) | "Build on the existing web page; the design will be improved upon. Follow the same stages." + the mock-ups (`~/Downloads/Taiwan/corporate-training/`, 8 templates → `templates/`). The live page 82163 (already rebuilt 2026-11-30 outside this project, `.tw3`, all 28 sections) gives the words, facts, photos and map; the mock-ups give the improved look. Stage 2 keeps every fact and photo |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Taiwan |
 | Course staging page URL | https://taiwan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-taiwan/ |
 | Course staging post ID | **82163** (live, `100-width.php`, featured 82695; built 2026-11-30 outside this project as `.tw3`; draft backup page 82709 "BACKUP 30 Nov 2026" exists). **Not edited in this run:** the user, 2026-12-01: "create a new page as a draft that serves as our testing area, not on the live page itself" → the test page (a draft, created at Stage 2) gets every save; ID below |
-| Test draft page (special run) | to be created at Stage 2 with `kti.create` (a draft, never published unless the user says so); its ID, edit URL and preview link go here |
+| Test draft page (special run) | **82720** (draft, created 2026-12-01 by `kti.create`, `100-width.php`; never published unless the user says so) · slug `21st-century-skills-course-taiwan-test` · edit https://taiwan.knowlesti.com/wp-admin/post.php?post=82720&action=edit · preview https://taiwan.knowlesti.com/?page_id=82720&preview=true (signed in) · every Stage 2–4 save of this run goes here, not to 82163 |
 | Course staging edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=82163&action=edit |
 | Course form ID | **82707** "Taiwan: 21st Century Skills Course Enquiry" (made 2026-11-30; kept, user 2026-12-01). Customized 82683 · Lunch Talk 82708 |
 | Currency | USD (the live course page, 2026-12-01) |
