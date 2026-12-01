@@ -58,7 +58,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 |---|---|
 | Cities | 17 locations in 5 regions (the live course page, 2026-12-01): **Northern** Taipei, New Taipei, Keelung, Taoyuan, Hsinchu, Yilan · **Central** Taichung, Changhua, Miaoli, Nantou · **Southern** Chiayi, Tainan, Kaohsiung, Pingtung · **Eastern** Hualien, Taitung · **Outlying islands** Magong (Penghu). Site title: Taipei, Kaohsiung, Taichung, Tainan, Banqiao |
 | Map | `map/taiwan-map.json` (geoBoundaries TWN, clipped to the main island + Penghu) + the `page` block of `map/map-config.json`: **floating, no card, one pastel per region** (user, 2026-12-01: "redraw the map. It should be transparent and floating. Apply this for the other Taiwan pages"), 17 places in 5 regions; preview `map/taiwan-map-preview.png`. Every Taiwan product draws this map (the live Lunch Talk and Customized pages still show their own until their jobs swap it) |
-| Map borders approved | pending: the 2026-12-01 redraw (preview sent to the user) |
+| Map borders approved | 2026-12-01 (user: redraw floating; "make the labels look bigger, just a tad bit" → 17 px) |
 | Contact details | from the live course page §28 (2026-12-01): office 60 Paya Lebar Road, #07-54, Singapore 409051 (a virtual office: meetings online or at your premises) · phone +65 6714 6663 · contact@knowlesti.sg · Monday to Friday, 8:30am to 5:30pm Singapore Time (SGT, UTC+8). The Contact Us page shows only the email |
 | National goal or vision | none: the user, 2026-12-01: "No need to add national goals. In the templates, there are not national goals either. So skip it." (§3 has no named goal) |
 | Key sectors | semiconductors and electronics · advanced manufacturing · financial services · technology · retail · public sector (the live course page, 2026-12-01) |
@@ -75,7 +75,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | section map approved 2026-12-01 |
 | Special run (user, 2026-12-01) | "Build on the existing web page; the design will be improved upon. Follow the same stages." + the mock-ups (`~/Downloads/Taiwan/corporate-training/`, 8 templates → `templates/`). The live page 82163 (already rebuilt 2026-11-30 outside this project, `.tw3`, all 28 sections) gives the words, facts, photos and map; the mock-ups give the improved look. Stage 2 keeps every fact and photo |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Taiwan |
 | Course staging page URL | https://taiwan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-taiwan/ |
@@ -85,7 +85,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Course form ID | **82707** "Taiwan: 21st Century Skills Course Enquiry" (made 2026-11-30; kept, user 2026-12-01). Customized 82683 · Lunch Talk 82708 |
 | Currency | USD (the live course page, 2026-12-01) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | USD 679.97 per session · USD 289.97 · USD 439.97 · USD 589.97 per participant (the live course page §20, 2026-12-01); group discounts up to 40% for more than 2 |
-| Top 6 course categories | category pages (user, 2026-12-01: "Use category pages"): Interpersonal Communication Skills https://taiwan.knowlesti.com/interpersonal-communication-skills-training-courses-workshops-in-taiwan/ (30 course links) · Leadership https://taiwan.knowlesti.com/leadership-training-courses-in-taiwan/ (44) · hub tabs (no page with content): Problem Solving & Decision Making `#tab-00648c0cedb1c9c94d5` (12) · Teamwork and Collaboration `#tab-2a50de5ad2da7f3d9cf` (16) · Personal Development `#tab-f932085f08a537d2624` (108) · Organisation Level `#tab-e49a714cf8abcef4bf2` (78), on https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/. The 45 other "… Skills Training Courses & Workshops in Taiwan" pages are empty (title only, 2026-12-01): never link them |
+| Top 6 course categories | **6 popular course pages** (user, 2026-12-01: "just pick 6 of the course pages that you deem popular"): public-speaking-skill · critical-thinking-skills · leadership-and-influence · emotional-intelligence · change-management-skills · time-management (`…-training-course-in-taiwan/`), all with content. Category pages: only Interpersonal Communication Skills and Leadership have content; the other 45 "… Skills Training Courses & Workshops in Taiwan" pages are empty (title only): never link them |
 | Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 4 (`products/corporate-training/rules/course-checklist.md` → Images) |
 
 Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unless a job command says otherwise; note

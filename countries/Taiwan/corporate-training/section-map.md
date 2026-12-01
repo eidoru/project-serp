@@ -1,5 +1,7 @@
 # Section map — 21st Century Skills in the Workplace Training Course in Taiwan
 
+Approved: 2026-12-01 (user: answers 1–9 below; words: "Live page words. Since they both virtually mean the same thing.")
+
 Page **82163** (live; built 2026-11-30 outside this project as `.tw3`, all 28 checklist sections). Backup: `live-page.html`
 (raw sha `8961758331bc55bb`, saved sha `9c6ea94de4271348`). Look: `DESIGN.md`. Slices: `templates/sections/` (28).
 **Special run** (user, 2026-12-01): "build on the existing web page; the design will be improved upon; follow the same
@@ -41,7 +43,7 @@ T = mock-up and section (`T1a` = `template-1-s01`, `T5d` = `template-5-s04` …)
 | 21 | Evidence | **Add** (T6d cards) | live | photo left, 4 proof cards 2×2 | IMG-10 |
 | 22 | Reviews | T6c | live + 1 swap | 4 invented reviews (Google, stars, "Verified Review") → **3 real** ones: KJ FEM · SUSS · **Pulau Sambu** (was Mitsubishi Elevator, A6); logos in **one equal box**, quote, company. ✍ | — |
 | 23 | FAQ | T7a | live | 20 → **10**, two numbered columns, chevrons, all closed. ⫶ | — |
-| 24 | Top 6 courses | T7b | **6 categories** (A5) | Keep 6 cards with header, icon tile and round arrow; photo headers → tinted colour headers with a big icon (new photos only if you ask, A3); 2 category pages + 4 hub tabs | — |
+| 24 | Top 6 courses | T7b | **6 popular course pages** (A5) | Keep 6 cards with header, icon tile and round arrow; photo headers → tinted colour headers with a big icon (new photos only if you ask, A3) | — |
 | 25 | Locations | T7c | live | Keep region cards left + map right; **the country's redrawn map: floating, no card, one pastel per region** (A9), 5 regions / 17 places. ✍ | — |
 | 26 | CTA | T8b | live | Keep the deep-teal panel, photo right fading in, red + white-outline buttons, 3 points | IMG-11 |
 | 27 | Process | T8a | live | Keep 5 numbered cards with ›. ⫶ | — |
@@ -66,17 +68,16 @@ Dropped or merged mock-up sections: T1c's 5 skill cards (= §5) · T3a "Two-day 
 The live page's 11 photos (2026-11-30) fill IMG-01…IMG-11 (`live_words.images`, Media IDs in `DOMAIN.md`) and are kept
 (A3); a design change that needs another photo gets a new one only when you decide so. IMG-12/13 not used. The §28 Taichung photo (82703) is dropped (the mock-up has none there).
 
-## Answers (user, 2026-12-01) and the one open question
-1. **Words:** *open.* You asked to see the differences first: `live-vs-standard.html` (106 differences in 18 sections:
-   live page vs `fixed-content.json`). Until you choose, the build uses the live words (`live_words`).
+## Answers (user, 2026-12-01)
+1. **Words:** the live page's words ("they both virtually mean the same thing"); the comparison stays in
+   `live-vs-standard.html` (106 differences in 18 sections).
 2. **A new draft page as the testing area**, not the live page: Stage 2 creates it with `kti.create` (title = the H1, a
    test slug), builds and saves there; 82163 stays as it is. Never published unless you say so. Rebuilt with this
    project's course builder (`ctc-` markup, global footer).
 3. **Photos:** the 11 live photos are kept; new photos only where a design change you approve needs one.
 4. **National goal:** skipped ("the templates have none either").
-5. **Top 6:** category pages: Interpersonal Communication Skills and Leadership (real pages) + 4 hub tabs (Problem
-   Solving & Decision Making, Teamwork and Collaboration, Personal Development, Organisation Level); the other category
-   pages on the site are empty.
+5. **Top 6:** first "use category pages", then "just pick 6 of the course pages that you deem popular": Public Speaking ·
+   Critical Thinking · Leadership and Influence · Emotional Intelligence · Change Management · Time Management.
 6. **Reviews:** Mitsubishi Elevator → Pulau Sambu Singapore ("Yes. The trainer is positive, helpful, and engaging.");
    all three logos shown in one equal-size box.
 7. **Language card:** left out.
@@ -97,7 +98,7 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
   "sources": {
     "existing_page": "https://taiwan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-taiwan/ (live-page.html, raw sha 8961758331bc55bb, saved sha 9c6ea94de4271348; built 2026-11-30 outside this project as .tw3)",
     "templates": "templates/template-1.png … template-8.png (28 slices, 23 mock-up sections)",
-    "notes": "Special run (user, 2026-12-01): every word below is the live page's, except the corrections in the section map (module lines re-aligned, agenda day 2 split into one session per module, ethics line new). live_words = the live page's wording for sections the checklist calls fixed (Q2). Answers 2026-12-01 in 'Answers' above."
+    "notes": "Special run (user, 2026-12-01): every word below is the live page's, except the corrections in the section map (module lines re-aligned, agenda day 2 split into one session per module, ethics line new). live_words = the live page's wording for sections the checklist calls fixed: used instead of fixed-content.json (user, 2026-12-01: 'Live page words'). Answers 2026-12-01 in 'Answers' above."
   },
   "hero": {
     "subtitle": "Build the skills modern work demands.",
@@ -515,43 +516,43 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
     "intro": "Explore other popular training programmes to complement your team's development journey.",
     "cards": [
       {
-        "title": "Communication skills",
-        "line": "Communicate with clarity and confidence.",
-        "url": "https://taiwan.knowlesti.com/interpersonal-communication-skills-training-courses-workshops-in-taiwan/",
+        "title": "Public speaking",
+        "line": "Speak with clarity, confidence and impact.",
+        "url": "https://taiwan.knowlesti.com/public-speaking-skill-training-course-in-taiwan/",
         "icon": "chat"
       },
       {
-        "title": "Leadership and management",
-        "line": "Inspire people and drive positive change.",
-        "url": "https://taiwan.knowlesti.com/leadership-training-courses-in-taiwan/",
-        "icon": "flag"
-      },
-      {
-        "title": "Problem solving and decision making",
+        "title": "Critical thinking",
         "line": "Think deeper and find better solutions.",
-        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-00648c0cedb1c9c94d5",
+        "url": "https://taiwan.knowlesti.com/critical-thinking-skills-training-course-in-taiwan/",
         "icon": "bulb"
       },
       {
-        "title": "Teamwork and collaboration",
-        "line": "Work better together across teams.",
-        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-2a50de5ad2da7f3d9cf",
-        "icon": "users"
+        "title": "Leadership and influence",
+        "line": "Inspire people and drive positive change.",
+        "url": "https://taiwan.knowlesti.com/leadership-and-influence-training-course-in-taiwan/",
+        "icon": "flag"
       },
       {
-        "title": "Personal development",
-        "line": "Build stronger working relationships and habits.",
-        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-f932085f08a537d2624",
-        "icon": "seedling"
+        "title": "Emotional intelligence",
+        "line": "Build stronger working relationships.",
+        "url": "https://taiwan.knowlesti.com/emotional-intelligence-training-course-in-taiwan/",
+        "icon": "heart"
       },
       {
-        "title": "Organisation-level training",
-        "line": "Lead change, projects and performance.",
-        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-e49a714cf8abcef4bf2",
-        "icon": "layers"
+        "title": "Change management",
+        "line": "Turn change into opportunity.",
+        "url": "https://taiwan.knowlesti.com/change-management-skills-training-course-in-taiwan/",
+        "icon": "swap"
+      },
+      {
+        "title": "Time management",
+        "line": "Plan, prioritise and get more done.",
+        "url": "https://taiwan.knowlesti.com/time-management-training-course-in-taiwan/",
+        "icon": "clock"
       }
     ],
-    "_note": "Category pages (user, 2026-12-01: 'Use category pages'): 2 real pages + 4 hub tabs (the matching category pages are empty). Titles from the categories; lines from the live cards where they fit, 2 new (teamwork, organisation-level)."
+    "_note": "6 popular course pages (user, 2026-12-01: 'just pick 6 of the course pages that you deem popular'; replaces 'use category pages'): public speaking, change and time management are in the site footer's popular list; all six checked 2026-12-01 (200, 10–76k characters). Lines from the live cards, 2 new (public speaking, after T7b for change management)."
   },
   "hand": {
     "1": "Stronger people, brighter tomorrows",

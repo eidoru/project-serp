@@ -113,9 +113,9 @@
       "k": 170.0
     },
     "viewBox": [
-      -78,
+      -92,
       -34,
-      570,
+      590,
       640
     ],
     "borders": true,
@@ -193,7 +193,7 @@
     },
     "pin_r": 7,
     "label_off": [
-      13,
+      14,
       -8
     ],
     "style": {
@@ -203,7 +203,7 @@
       "borders_w": 1.4,
       "borders_op": 0.9,
       "label": "#0B1622",
-      "label_size": 15,
+      "label_size": 17,
       "label_weight": 700,
       "halo": "#fff",
       "halo_w": 4,
@@ -242,6 +242,8 @@
       "depth": 5
     },
     "districts": true,
-    "float_note": "2026-12-01 (user: 'let's redraw the map. It should be transparent and floating. Apply this for the other Taiwan pages.'): floating, no card behind it, one pastel per region (dists = each county's region tint, in the data's order); pins take each page's region colours"
+    "float_note": "2026-12-01 (user: 'let's redraw the map. It should be transparent and floating. Apply this for the other Taiwan pages.'): floating, no card behind it, one pastel per region (dists = each county's region tint, in the data's order); pins take each page's region colours",
+    "labels_note": "labels 15 → 17 px (user, 2026-12-01: 'make the labels look bigger, just a tad bit')",
+    "approved": "2026-12-01 (user: floating redraw, labels 17 px)"
   }
 }
