@@ -120,7 +120,7 @@ other answer here with its date.
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | section map approved 2026-12-01 |
 | Special run (user, 2026-12-01) | A Customized page already exists (live, built 2026-11-27/30 outside this project, `.twc`, 11 sections). User: "Special run, test draft", as the course page: the live page's words, facts and photos stay, the 4 mock-ups (`~/Downloads/Taiwan/customized-corporate/` → `templates/`) give the new look, and **every save goes to a new draft test page**; 82690 is not edited in this run |
 | Page title (= H1) | live: *Customised Corporate Training in Taiwan* (UK spelling; the slug is US) |
 | Page slug | customized-corporate-training-in-taiwan (taken by 82690) |
@@ -129,7 +129,7 @@ other answer here with its date.
 | Live URL | https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ |
 | Test draft page (special run) | to be created at Stage 2 with `kti.create` (a draft, never published unless the user says so); its ID, edit URL and preview link go here |
 | Preview URL | (the test draft's: https://taiwan.knowlesti.com/?page_id=<ID>&preview=true) |
-| Customized form ID | **82683** "Customised training enquiry (Taiwan)", kept (user, 2026-12-01). It is not the Pakistan reference: Full Name · Email · Contact Number (plain text, no flag picker) · Training topic or course title · Your enquiry (optional) · Consent · CAPTCHA; From `it@ssgc.group` (the SMTP sender is `clyde@ssgc.group`); export sha 63dc6799394db41c |
+| Customized form ID | **82723** "Customised Training Enquiry (Taiwan)" (imported 2026-12-01 from Pakistan 84407, export sha 39588ef83b27b231; user: "Change the forms to use ours"): localised `tw` "912 345 678", subject *Customised Corporate Training Enquiry (Taiwan)* (UK, as the page), From *Knowles Training Institute Taiwan · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#047E81`; `check-form.py` OK; the re-export's sha `366cfcbcbb7813fe` = the imported file. The test page uses it. The older **82683** "Taiwan: Customised Training Enquiry" (not the reference: no Company / participants, plain-text phone, From it@ssgc.group) stays on the live page 82690, unchanged |
 | Final images | live photos (2026/11 uploads): hero, training-enquiry-consultant, region-taipei, tailored-training-planning, region-kaohsiung, taipei-101-dusk + 3 client logos |
 | Featured image · Yoast | featured 82684 (live) |
 

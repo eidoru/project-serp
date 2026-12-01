@@ -1,5 +1,7 @@
 # Section map — Customised Corporate Training in Taiwan
 
+Approved: 2026-12-01 (user: "9. Change the forms to use ours. Asides from that, I approve the rest." → Q1–8 defaults; Q9: our form)
+
 Page **82690** (live; built outside this project as `.twc`, 11 sections, no in-page footer). Backup: `live-page.html`
 (raw sha `2625d78e01723f60`, saved sha `fa6a1fec78af4a4c`). Look: `DESIGN.md`. Mock-ups: `templates/template-1…4.png`
 (10 slices in `templates/sections/`).
@@ -26,7 +28,7 @@ Code Block; the build extracts the lists from it), **new** = written now. ✍ = 
 | 1 | `ct-hero` Hero | T1a | live: H1, tagline "Tailored learning for high-performing organisations in Taiwan.", lead, buttons **Start Your Enquiry** (→ `#ct-enquire`) · **Browse Corporate Courses** (hub, new tab) | Keep text left / photo right fading into the page, red + navy-outline buttons. Simplify: the live kicker "Knowles Training Institute" above the H1 is dropped (U23); mock-up buttons "Request a proposal / Discuss your training needs" → the live (checklist) ones. ✍ "People, capabilities for a brighter Taiwan" (mock-up) | IMG-01 hero 82684 |
 | 2 | `ct-formats` Formats strip | T1a foot | live 5 facts: In-house at your office · Live online anywhere in Taiwan · Blended learning · 1,500+ courses to draw from · Tailored to your team and goals | Keep the white overlapping card, teal circle icons, dividers: mock-up 4 → **5** (checklist). One line each (no sub-lines) | — |
 | 3 | `ct-why` Start with what you see at work | T1b left | live: label "Built around your reality", H2, intro, 4 quotes, 3 promises (No training brief needed · Reply within one working day · Ask before you commit) | Keep the 4 pastel speech-bubble quotes (pink · mint · cream · lavender) and the 3 tinted promise rows with solid icons. Simplify: full width (quotes 4 in a row ≥1024px), see Q4. The live region-taipei photo is not shown (Q6) | — |
-| 4 | `ct-enquire` Enquiry | T1b right | live: label "Get started today", H2 "What would you like your team to achieve?", intro; panel: Email us (contact@knowlesti.sg) · Fast reply · No obligation · What to include; privacy note + link | Keep the form card with the heading inside it (T1b). Add: the Nigeria-style deep-teal solid panel beside it (checklist rule; the mock-up has none) with the live 4 items. Form **82683** as it is (Q9). The live consultant photo is not shown (Q6) | — |
+| 4 | `ct-enquire` Enquiry | T1b right | live: label "Get started today", H2 "What would you like your team to achieve?", intro; panel: Email us (contact@knowlesti.sg) · Fast reply · No obligation · What to include; privacy note + link | Keep the form card with the heading inside it (T1b). Add: the Nigeria-style deep-teal solid panel beside it (checklist rule; the mock-up has none) with the live 4 items. Form **82723** (ours, Q9). The live consultant photo is not shown (Q6) | — |
 | 5 | `ct-approach` Three ways | T2a | live: label "Flexible ways to work together", H2 "Three ways to build the right programme", intro, 3 options | Keep 3 tinted cards with number badge 01–03 and a line icon (book · sliders · bulb). ✍ new: "Built around your people" | — |
 | 6 | `ct-fit` What we can fit | T2b | live: label "Tailored to you", H2, intro, 6 elements | Keep photo left + 6 white icon cards 2×3 (icon colours as T2b) | IMG-02 fit 82687 |
 | 7 | `ct-journey` A clear next step | T2c | live: label "From enquiry to impact", H2, intro, 4 steps (Tell us your priorities · We clarify the requirement · We recommend an approach · You review the proposal) | Keep 4 numbered circles (teal · orange · purple · green), "STEP 0n" labels, arrows. Mock-up names Enquire/Scope/Shape/Deliver → the live (checklist) ones | — |
@@ -74,3 +76,5 @@ an approved change needs one.
    plain text (no flag picker), subject "Customised training enquiry (Taiwan)", and it sends **from `it@ssgc.group`
    while the site's mail sender is `clyde@ssgc.group`** (a mismatch can hurt delivery). Changing the form goes live at
    once. *Default: unchanged;* say "fix the From address" to set it to `clyde@ssgc.group`.
+   **Answer (user, 2026-12-01): "Change the forms to use ours."** → a new form from the Pakistan reference 84407,
+   localised for Taiwan and imported (Stage 0 · N6): **form 82723**; the test page uses it. 82683 stays on the live page 82690, unchanged.
