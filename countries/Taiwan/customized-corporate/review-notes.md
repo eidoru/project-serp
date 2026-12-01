@@ -121,3 +121,12 @@ signed in): clean at 320 / 375 / 768 / 1440 / 1920.
 **Learned (where written):** the look → `DESIGN.md`. Item 2 is a form-styling fix that may apply to every page with the
 phone picker (dial code and placeholder at the same size); kept one-off here: say "rule" to put it in `shared/rules/forms.md`
 and the starter's form CSS.
+
+## Round 4 · Tweaks 4 (2026-12-01)
+1. "Move the map above … a bit further up so ct-plans can move closer to ct-rgrid in multi-site solutions" → the map now
+   starts at the top of the section, level with the label, beside the heading (left column: heading, stats, region cards;
+   right: the map, 440 px). At 1440 the map ends ~170 px above the region cards' foot, so the planning options sit 36 px
+   under the cards (was under the map). On narrow screens: heading, map, then the regions.
+
+Saved over the builder's output (2470e495ecd80a33 → **e832988a6e4a19a3** = the builder's output). `kti.report` (preview,
+signed in): clean at 320 / 375 / 768 / 1440 / 1920. One-off (this page's layout) → `DESIGN.md`.

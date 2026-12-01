@@ -5,7 +5,7 @@
   (default out: shared/tools/.bridge/out/taiwan-customized-corporate.html: the first paste only, never the repo)
 
 Tweaks 1 (2026-12-01) was made here and saved whole (the saved page still equalled this file's output, f8c98da50d27a11b),
-so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2 and 3 the same way. Any later round: kti.edit on the saved page, unless its sha is still this output's.
+so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2–4 the same way. Any later round: kti.edit on the saved page, unless its sha is still this output's.
 Started from products/customized-corporate/tools/starter-build.py. Words: the live page 82690 (live-page.html, word for word,
 UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723). Look: DESIGN.md (palette
 from its Build values; Inter 800 headings in deep teal, pastel cards, white and pale-mint bands). Site facts: ../DOMAIN.md. Techniques (not
@@ -263,7 +263,9 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-more .ct-btn{min-height:48px;font-size:16px}
 /* 9 LOCATIONS (Tweaks 1 #7): heading on top; the region list and the floating map side by side; the four planning
    options in a row below, with the delivery chips under them (room to breathe) */
+/* Tweaks 4: the map beside the heading, from the top of the section, so the planning options follow the region cards */
 .ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 48px;align-items:start}
+.ct-page .ct-loc .ct-head{margin-bottom:26px}
 .ct-page .ct-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .ct-page .ct-stats span{display:flex;align-items:baseline;gap:10px;padding:14px 18px;border-radius:14px;background:var(--mint);font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .ct-page .ct-stats b{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--t)}
@@ -276,7 +278,7 @@ body:has(.ct-page) #main{padding:0!important}
 .ct-page .ct-rg__hd b{flex:1;font-size:16px;line-height:1.3;color:var(--n)}
 .ct-page .ct-rg__hd em{font-style:normal;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#fff);border-radius:999px;padding:1px 9px}
 .ct-page .ct-rg>span{display:block;font-size:14.5px;line-height:1.45;color:var(--ink)}
-.ct-page .ct-map .kti-map{width:100%;max-width:400px;margin:0 auto}
+.ct-page .ct-map .kti-map{width:100%;max-width:440px;margin:0 auto}
 .ct-page .ct-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .ct-page .ct-plan{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--t);border-radius:14px;padding:18px 18px;box-shadow:0 18px 36px -32px rgba(18,64,60,.55)}
 .ct-page .ct-plan svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:var(--mint);color:var(--t)}
@@ -348,6 +350,8 @@ body:has(.ct-page) #main{padding:0!important}
  .ct-page .ct-fit{grid-template-columns:minmax(0,1fr)}
  .ct-page .ct-fit__photo{min-height:0;aspect-ratio:16/9}
  .ct-page .ct-fitgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ct-page .ct-loc__main{display:contents}
+ .ct-page .ct-loc .ct-head{order:-2;margin-bottom:0}
  .ct-page .ct-map{order:-1}
  .ct-page .ct-map .kti-map{max-width:400px}
  .ct-page #ct-cta{display:flex;flex-direction:column}
@@ -524,9 +528,9 @@ plans = [("pins", "Multi-site delivery", f"across {COUNTRY}"), ("layers", "Multi
          ("flag", "Pilot sessions", "before a full rollout"), ("blend", "In-person, virtual", "or blended delivery")]
 how = [("office", "In-house at your offices"), ("pins", "At an arranged venue"), ("live", "Live online for distributed teams"),
        ("award", "The same quality at every location"), ("layers", "One coordinated programme across your sites")]   # Tweaks 2: icons, no check pills
-sec("locations", wrap(head("Multi-site solutions", "Planning for several teams or sites?", f"We can deliver training in-house at your offices across {COUNTRY}, or live online for distributed teams, and help you plan the sequencing, group sizes and delivery mix.")
-    + f'''<div class="ct-loc"><div class="ct-regions"><p class="ct-stats"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>regions</span></p>
-<h3>Our training locations in {COUNTRY}</h3><ul class="ct-rgrid">{"".join(f'<li class="ct-rg c-{MAPROT[k]}"><div class="ct-rg__hd">{I("pin")}<b>{r}</b><em>{len(c)}</em></div><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div>
+sec("locations", wrap('<div class="ct-loc"><div class="ct-loc__main">' + head("Multi-site solutions", "Planning for several teams or sites?", f"We can deliver training in-house at your offices across {COUNTRY}, or live online for distributed teams, and help you plan the sequencing, group sizes and delivery mix.")
+    + f'''<div class="ct-regions"><p class="ct-stats"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>regions</span></p>
+<h3>Our training locations in {COUNTRY}</h3><ul class="ct-rgrid">{"".join(f'<li class="ct-rg c-{MAPROT[k]}"><div class="ct-rg__hd">{I("pin")}<b>{r}</b><em>{len(c)}</em></div><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div></div>
 <div class="ct-map">{M.svg()}</div></div>
 <ul class="ct-plans">{"".join(f'<li class="ct-plan">{I(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in plans)}</ul>
 <div class="ct-how"><h3>How we deliver across {COUNTRY}</h3><ul>{"".join(f'<li>{I(i)}<span>{t}</span></li>' for i, t in how)}</ul></div>'''), "ct-white")
