@@ -27,8 +27,8 @@ bridges, red flowering branches) are drawn scenery: dropped (U22, open question 
    cards have a speech-bubble tail and a big coloured opening quote mark (`“`) in the card's colour.
 3. **Solid round icons:** white glyph on a filled circle (teal in the facts strip; teal / orange / red on the promise
    rows; teal / orange / purple / green numbered steps). Line icons in the card colour on the option cards.
-4. **Facts strip:** a full-width white band along the hero's foot; its 5 equal columns inside the content width, a teal
-   circle icon over a centred line, thin dividers (Tweaks 1, 2).
+4. **Facts strip:** a slim full-width white band right under the hero (36 px below the buttons); its 5 equal columns inside
+   the content width, a small teal circle icon beside each line, thin dividers (Tweaks 1–3).
 5. **Step rail:** numbered circles on a thin rail above the journey's white step cards (Tweaks 1, U26).
 6. Dropped (Tweaks 1: also the handwritten lines): the watercolour scenery and the sun discs (U22), the stars/course/date lines of the review cards (content
    rules), the header logo bar and the mock-up footer (the global footer replaces it).
@@ -62,8 +62,8 @@ One row per section (the section map has the words):
 | 5 | Three ways | 3 white cards with a coloured top edge, a solid icon circle and a large pale number (01–03), title and line aligned across the cards (Tweaks 1) |
 | 6 | Fit | rounded photo left (~45%), 6 white cards 2×3 with coloured icons right (T2 §02) |
 | 7 | Journey | 4 numbered circles (teal · orange · purple · green) on a thin rail above 4 white step cards (short colour rule, STEP 0n, name, line) (Tweaks 1) |
-| 8 | Topics | 4 × 2 white cards, each with an abstract SVG header in its colour (circles, wave, dot grid) carrying the arrow, the icon tile overlapping its edge, title, line; one full-width band: "Other popular topics include:" as plain teal links with dots + a "Browse all 1,500+ courses" button (Tweaks 1, 2) |
-| 9 | Locations | heading on top; the location count and the 5 regions (top-aligned) left, the floating map (400 px) right; the 4 planning options as white cards in a row; "How we deliver" as a mint card, 5 columns with teal line icons (Tweaks 1, 2) |
+| 8 | Topics | 4 × 2 white cards, each with an abstract SVG header in its colour (circles, wave, dot grid) carrying the arrow, the icon tile overlapping its edge, title, line; one full-width band: "Other popular topics include: …" as one sentence of teal links + a "Browse all 1,500+ courses" button (Tweaks 1–3) |
+| 9 | Locations | heading on top; left: two mint stat tiles (17 locations · 5 regions) and the 5 regions as white cards in two columns (coloured left edge and pin = the map's region colour, a count badge, the places); the floating map (400 px) right; the 4 planning options as white cards in a row; "How we deliver" as one slim mint row, icons beside the words (Tweaks 1–3) |
 | 10 | Testimonials | 3 white cards, teal quote mark, quote, logo + name (T3 §03, no stars, course or date) |
 | 11 | FAQ | white rounded rows with a `+`, 2 columns of 5 (T4 §01; the checklist's 10) |
 | 12 | CTA | deep teal, the dusk photo fading in from the right (mask, no overlay over it), copy left, the hero's buttons (red + white outline), the 4 benefits as ticks in 2 columns (Tweaks 1, the live page's look) |

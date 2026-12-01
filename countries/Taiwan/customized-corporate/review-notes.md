@@ -99,3 +99,25 @@ Saved over the builder's output (52dbaefc720eeff2 → **b00b58baaa525875** = the
 
 **Learned (where written):** the look → `DESIGN.md`; slots → section map → Images (BG-01). All one-off (this page's taste);
 say "rule" for any (e.g. "facts strips inside the content width", "no pill chips").
+
+## Round 3 · Tweaks 3 (2026-12-01)
+1. "Reduce the height of the ct-formats strip … move it closer to the buttons." → the icon now sits beside its line
+   (38 px circle, 14.5 px text): the strip is 85 px tall at 1440 (was ~140); the hero is shorter (min height 400–480 px,
+   less padding under the buttons), so the strip starts 36 px under the buttons.
+2. "Align the ghost preview number in the phone field to the +886" → the dial code was 16 px and the placeholder 15.5 px,
+   with a 2 px top padding on the input: both are now 15.5 px and centred on one line, the placeholder ~5 px after "+886".
+3. "Remove the unordered list in Other popular topics include" → no list: one sentence, "Other popular topics include:
+   Change Management, Time Management, Emotional Intelligence, Critical Thinking and Public Speaking.", the topics as teal
+   links; the course-hub button stays beside it (D8).
+4. "ct-how is too tall … find a better way of making it shorter" → one slim row: the heading left, the 5 ways beside it,
+   each with its icon to the left of the words (91 px tall at 1440, was ~150).
+5. "Redesign ct-regions. It looks ugly." → two mint stat tiles (17 locations · 5 regions), then the 5 regions as white
+   cards in two columns (the last one full width): a coloured left edge and pin in the region's map colour, the region
+   name, a count badge, the places below.
+
+Saved over the builder's output (b00b58baaa525875 → **2470e495ecd80a33** = the builder's output). `kti.report` (preview,
+signed in): clean at 320 / 375 / 768 / 1440 / 1920.
+
+**Learned (where written):** the look → `DESIGN.md`. Item 2 is a form-styling fix that may apply to every page with the
+phone picker (dial code and placeholder at the same size); kept one-off here: say "rule" to put it in `shared/rules/forms.md`
+and the starter's form CSS.
