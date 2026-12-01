@@ -23,7 +23,7 @@ their colour's pale tint, U29). People-first photos of Taiwanese professionals, 
 2. Stacked side labels: removed (Tweaks 2).
 3. **Cards:** one style (`.ctc-card`): solid rounded-square icon tile, Inter title, line; white on mint, tinted on white.
 4. **A photo beside a card grid** fills exactly the grid's height and the grid's rows are equal (§9, §10, §13, §14, §16, §21).
-5. **Panels instead of loose cards** where a section is one idea: §2 sheet, §4 comparison, §6 list, §20 price table; §3 and §7 are open layouts (Tweaks 3).
+5. **Panels instead of loose cards** where a section is one idea: §2 sheet, §4 comparison, §6 list, §20 price table; §3 and §7 are open layouts; cards in a row share title rows so descriptions start level (U14, Tweaks 4).
 6. **Card band** (D8): deep green, white round icon, rust button.
 7. Dropped: the Taipei 101 line drawings and corner triangles (U22), the "PEOPLE / SKILLS / …" bottom bars, the
    handwritten lines and the hero chips (Tweaks 1).
@@ -44,13 +44,13 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: one row of 4 teal icon facts inside the content width (2×2 below a 900px column) (Tweaks 3) |
-| 2 | Glance | mint; label + H2 full width, the two paragraphs side by side, then the "Course at a glance" sheet: deep-green header with the 3 fact chips on its line, Focus · Designed for · Outcomes in 3 columns (Tweaks 3) |
-| 3 | Why | white; a plain header, the 4 points as open columns under a colour rule (icon tile, faint number, title, line), no boxes (Tweaks 3) |
-| 4 | Challenges | mint; one comparison panel: red challenge column → capability pill → green result column, row by row; stacked on phones (Tweaks 3) |
+| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: one row of 4 teal icon facts with one-line titles inside the content width (auto widths from a 1060px column, 2×2 below) (Tweaks 4) |
+| 2 | Glance | mint; label + H2 full width, the intro as a 19px lead, the answer as a takeaway line (white, teal rule, tick), then the "Course at a glance" sheet (Tweaks 4) |
+| 3 | Why | white; a plain header left, the 4 points right as a divided list with round colour icons (Tweaks 4) |
+| 4 | Challenges | mint; one comparison panel: red challenge column → (arrow · capability pill · arrow at fixed places) → green result column (Tweaks 4) |
 | 5 | Outcomes | white; 6 centred cards (3×2); the banner line as a centred serif statement between two teal hairlines (no band, U34) |
-| 6 | Apply | mint; photo left, one white two-column list of the 8 situations (icon tile, situation, the skills it calls on) filling its height (Tweaks 3) |
-| 7 | Framework | white; 5 tinted steps rising left to right (+30px each, a colour top rule, icon tile, faint number, title, line); a list below a 1000px column (Tweaks 3) |
+| 6 | Apply | mint; IMG-02 in the header row; the 8 situations as 4×2 white cards (icon, situation, skills), titles on a shared row (Tweaks 4) |
+| 7 | Framework | white; a road of 5 round icon stops on one teal line, number, title (two-line box), line, no boxes (Tweaks 4) |
 | 8 | Curriculum | mint; 10 white module cards 5×2 with round icons and numbers; card band "View detailed agenda" |
 | 9 | Scenarios | white; 2×2 cards left, photo right, same height |
 | 10 | Why choose | mint; the two intro paragraphs under the H2; photo left, 6 cards 2×3 right, same height (Tweaks 1) |
@@ -61,15 +61,15 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 | 15 | Customisation | white; one column card (tinted header, 6 rows in 2 columns); band → the Customized page |
 | 16 | Formats | mint; photo left, 4 row cards right filling its height; facilitator matching tinted purple (Tweaks 1) |
 | 17 | How participants learn | white; 5 centred cards |
-| 18 | Agenda | mint; two day cards with solid teal / blue headers, 8 items each on the same time grid (Tweaks 3); class-size bar |
+| 18 | Agenda | mint; two day cards with solid teal / blue headers, 8 items each on the same time grid, names never wrap (module / scenario tags), side by side from a 1090px column (Tweaks 4); class-size bar |
 | 19 | Resources | white; photo in the header row; 5 centred cards; red notice bar |
 | 20 | Pricing | mint; one white price table of 4 columns with a colour bar on top: icon tile + serif title, line, USD price, unit; then the "Group discounts up to 40%" band with "Request a quotation" (Tweaks 2) |
 | 21 | Evidence | white; photo left, 4 cards, same height |
-| 22 | Reviews | mint; 3 white cards, teal quote mark, serif quote, logo in one equal box + company |
+| 22 | Reviews | mint; the reviews-page line as the intro; 3 white cards, teal quote mark, serif quote, logo in one equal box + company (Tweaks 4) |
 | 23 | FAQ | white; two columns of 5 mint rows with numbers and chevrons, closed |
-| 24 | Top 6 courses | mint; 6 white cards, 3 per row: tinted header with a faded big icon, the icon tile overlapping it, title + line, round arrow right (Tweaks 3) |
+| 24 | Top 6 courses | mint; 6 white cards, 3 per row on shared rows (subgrid): tinted header with a faded big icon and the overlapping tile, title, line, "View course" + round arrow (Tweaks 4) |
 | 25 | Locations | white; heading + one mint region list (5 rows: pin tile, region, places) left, the floating map right; "several teams or sites" ticks below (Tweaks 1) |
-| 26 | CTA | deep green, IMG-11 fading in from the right; white serif H2; rust + white-outline buttons; a 45px strip with the 3 numbered titles (Tweaks 3) |
+| 26 | CTA | deep green, IMG-11 fading in from the right; white serif H2; rust + white-outline buttons; a strip of 3 translucent boxes: amber outlined number, title, short line (Tweaks 4) |
 | 27 | Process | white; 5 numbered stops on a teal rail with a tinted card under each (U26); a vertical rail below a 1000px column (Tweaks 2) |
 | 28 | Get in touch | mint; white form card left; white contact card right exactly as tall: IMG-12 (the live page's Taichung photo) fills the top, then the deep-green "Contact us" bar, 4 rows, the mint "Delivered across Taiwan" foot (Tweaks 2) |
 | — | Footer | global KTI footer, in-page |

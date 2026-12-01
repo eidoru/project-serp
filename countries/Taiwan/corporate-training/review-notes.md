@@ -3,6 +3,30 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 4 · Tweaks 4 · 2026-12-01 · draft saved (sha 480ccb6a882bc827 → 2ad8822f4770e726 → d8e4f6a6dcac7707 → 9bce485e306a1b5c)
+**The list (user), numbered here:** 1 hero facts: "Practical skills for real results" wraps · 2 the two intro texts in the
+snapshot · 3 redesign Why it matters (not the open columns) · 4 challenges: the arrows sit differently per row · 5 the
+situation list layout · 6 redesign the framework (not the stairs) · 7 no agenda name wraps · 8 the reviews-page line under
+"Real feedback. Real impact." · 9 course cards: descriptions placed differently by title wraps · 10 redesign the CTA strip ·
+11 bring back the strip's short lines.
+
+| # | What changed |
+|---|---|
+| 1 | from a 1060px column the 4 facts take auto widths (titles `nowrap`): all four titles on one line at 1440 and 1920; 2×2 below |
+| 2 | the intro is a 19px lead; the answer is a takeaway line in a white box with a teal rule and tick |
+| 3 | a plain header left; the 4 points right as a divided list with round colour icons |
+| 4 | the middle column is a 3-part grid (arrow · pill · arrow): the arrows sit at the same place on every row, the pill centred between |
+| 5 | IMG-02 back in the header row; the 8 situations as 4×2 cards (icon, situation, skills), titles on a shared row (subgrid), so every line starts level |
+| 6 | a road: 5 round icon stops on one line, number, title (two-line box), line under each, no boxes; a vertical road on narrow columns |
+| 7 | session names `nowrap`; day cards side by side from a 1090px column (stacked below); module rows show the module name with a "Module 10" tag (the day 2 action-plan suffix dropped from the row: module 10's own line says it), scenario rows "Managing a difficult conversation" / "Solving a business challenge" with a "Scenario practice" tag. Measured: no row overflows or wraps at 1440 |
+| 8 | the line is the section's intro now |
+| 9 | each card's header, title, line and footer sit on shared rows (subgrid): lines start level; footer "View course" + round arrow |
+| 10, 11 | three translucent boxes, each with an amber outlined number, the title and its short line (94px at 1440) |
+
+`kti.report` (preview, signed in, 5 widths): clean after each save. **Learned:** U14 now covers descriptions (titles share a
+row height) → `shared/rules/design-rules.md`; agenda names never wrap → `products/corporate-training/COURSE-PAGE.md` →
+Stage 2. Say "one-off" for either to keep it to Taiwan.
+
 ## Round 3 · Tweaks 3 · 2026-12-01 · draft saved (sha 0dee3828d5da1dcd → 59991351e1a27342 → 480ccb6a882bc827)
 **The list (user), numbered here:** 1 hero facts held to the content width · 2 redesign the course snapshot (heading wraps too
 much) · 3 redesign Why it matters (no header and description inside a card) · 4 redesign challenges → outcomes (not a card
