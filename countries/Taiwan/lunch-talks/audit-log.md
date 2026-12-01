@@ -13,3 +13,4 @@
 | 9 | 2026-12-01 | 3 | Signed off (user) and pushed live on request: draft 82726 HTML → 80126 by kti.put (expectRaw 0d35c820c5273c6b = live-page.html), sha 0fc363d3444333a4; options + SEO in the editor; logged-out report clean at 5 widths; old form 82708 now on no page | live |
 | 10 | 2026-12-01 | 4 | Done without a photo stage (user: special run, the live photos approved as final); page 80126 unchanged (sha 0fc363d3444333a4); retro.md written | nothing |
 | 11 | 2026-12-01 | 4 | Alt text on the 5 photos (user OK; old live page = Media Library alts), stand-ins marked final → sha 0e52c14739cc39da; Team Size chevron 16px from the right edge (user) → sha 4acbfec723e4948b; logged-out check clean | live |
+| 12 | 2026-12-01 | — | Draft test page 82726 moved to Trash (user); live 80126 unchanged (sha 4acbfec723e4948b); mobile re-check on 80126 at 320/360/375/414/768/1024: clean | draft trashed |
