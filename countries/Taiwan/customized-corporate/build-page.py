@@ -5,7 +5,7 @@
   (default out: shared/tools/.bridge/out/taiwan-customized-corporate.html: the first paste only, never the repo)
 
 Tweaks 1 (2026-12-01) was made here and saved whole (the saved page still equalled this file's output, f8c98da50d27a11b),
-so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2–4 the same way. Any later round: kti.edit on the saved page, unless its sha is still this output's.
+so this file = the page after Tweaks 1 (sha 52dbaefc720eeff2), and after Tweaks 2–5 the same way. Any later round: kti.edit on the saved page, unless its sha is still this output's.
 Started from products/customized-corporate/tools/starter-build.py. Words: the live page 82690 (live-page.html, word for word,
 UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723). Look: DESIGN.md (palette
 from its Build values; Inter 800 headings in deep teal, pastel cards, white and pale-mint bands). Site facts: ../DOMAIN.md. Techniques (not
@@ -266,10 +266,10 @@ body:has(.ct-page) #main{padding:0!important}
 /* Tweaks 4: the map beside the heading, from the top of the section, so the planning options follow the region cards */
 .ct-page .ct-loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 48px;align-items:start}
 .ct-page .ct-loc .ct-head{margin-bottom:26px}
+.ct-page .ct-loc>.ct-map{align-self:center}   /* Tweaks 5: a bit lower, centred on the left column */
 .ct-page .ct-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .ct-page .ct-stats span{display:flex;align-items:baseline;gap:10px;padding:14px 18px;border-radius:14px;background:var(--mint);font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .ct-page .ct-stats b{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--t)}
-.ct-page .ct-regions h3{font-size:18px;margin-bottom:12px}
 .ct-page .ct-rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ct-page .ct-rg{background:#fff;border:1px solid var(--line);border-left:4px solid var(--tone);border-radius:12px;padding:13px 16px 14px}
 .ct-page .ct-rg:last-child:nth-child(odd){grid-column:1/-1}
@@ -530,7 +530,7 @@ how = [("office", "In-house at your offices"), ("pins", "At an arranged venue"),
        ("award", "The same quality at every location"), ("layers", "One coordinated programme across your sites")]   # Tweaks 2: icons, no check pills
 sec("locations", wrap('<div class="ct-loc"><div class="ct-loc__main">' + head("Multi-site solutions", "Planning for several teams or sites?", f"We can deliver training in-house at your offices across {COUNTRY}, or live online for distributed teams, and help you plan the sequencing, group sizes and delivery mix.")
     + f'''<div class="ct-regions"><p class="ct-stats"><span><b>{len(M.cities)}</b>locations</span><span><b>{len(M.regions)}</b>regions</span></p>
-<h3>Our training locations in {COUNTRY}</h3><ul class="ct-rgrid">{"".join(f'<li class="ct-rg c-{MAPROT[k]}"><div class="ct-rg__hd">{I("pin")}<b>{r}</b><em>{len(c)}</em></div><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div></div>
+<ul class="ct-rgrid">{"".join(f'<li class="ct-rg c-{MAPROT[k]}"><div class="ct-rg__hd">{I("pin")}<b>{r}</b><em>{len(c)}</em></div><span>{", ".join(c)}</span></li>' for k, (r, c) in enumerate(M.regions))}</ul></div></div>
 <div class="ct-map">{M.svg()}</div></div>
 <ul class="ct-plans">{"".join(f'<li class="ct-plan">{I(i)}<span><b>{t}</b><span>{d}</span></span></li>' for i, t, d in plans)}</ul>
 <div class="ct-how"><h3>How we deliver across {COUNTRY}</h3><ul>{"".join(f'<li>{I(i)}<span>{t}</span></li>' for i, t in how)}</ul></div>'''), "ct-white")

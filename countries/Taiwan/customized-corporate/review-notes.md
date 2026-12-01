@@ -130,3 +130,12 @@ and the starter's form CSS.
 
 Saved over the builder's output (2470e495ecd80a33 → **e832988a6e4a19a3** = the builder's output). `kti.report` (preview,
 signed in): clean at 320 / 375 / 768 / 1440 / 1920. One-off (this page's layout) → `DESIGN.md`.
+
+## Round 5 · Tweaks 5 (2026-12-01)
+1. "Remove the label 'Our training locations in Taiwan' as it is redundant" → removed; the stat tiles lead straight into
+   the region cards.
+2. "Move the map a bit lower" → the map is centred on the left column: at 1440 it starts 70 px below the label and ends
+   70 px above the region cards' foot; the planning options stay 36 px under the cards.
+
+Saved over the builder's output (e832988a6e4a19a3 → **e65e44281c80e8ab** = the builder's output). `kti.report` (preview,
+signed in): clean at 320 / 375 / 768 / 1440 / 1920. One-off → `DESIGN.md`.
