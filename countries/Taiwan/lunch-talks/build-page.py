@@ -42,11 +42,12 @@ assert FORM_ID == 82724, FORM_ID                      # our Lunch Talk form (sec
 TOPIC = "10 Ways to Overcome a Fear of Networking"
 TITLE = f"{TOPIC} Lunch Talk in {COUNTRY}"
 # photos: the live page's photos as stand-ins (section map → Images); final photos at Stage 4
-PHOTOS = {"IMG-01": ("2026/11/lunch-talk-taiwan-hero.webp", 82704, 1344, 896, ""),
-          "IMG-02": ("2026/11/lunch-talk-networking-taiwan.webp", 82705, 1344, 896, ""),
-          "IMG-03": ("2026/11/lunch-talk-in-progress-taiwan.webp", 82706, 1344, 896, ""),
-          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, ""),
-          "IMG-05": ("2026/11/region-kaohsiung.webp", 82685, 1344, 896, "")}   # Tweaks 1: the live contact card's photo
+# final (user, 2026-12-01: the live photos approved, no photo stage); alt = the Media Library's / the old live page's
+PHOTOS = {"IMG-01": ("2026/11/lunch-talk-taiwan-hero.webp", 82704, 1344, 896, "Four colleagues smiling and talking over coffee at a networking event in a bright Taipei venue, with Taipei 101 through the window"),
+          "IMG-02": ("2026/11/lunch-talk-networking-taiwan.webp", 82705, 1344, 896, "Two colleagues shaking hands and smiling over coffee at a networking event in a Taipei office"),
+          "IMG-03": ("2026/11/lunch-talk-in-progress-taiwan.webp", 82706, 1344, 896, "A facilitator leading a lunch talk for colleagues around a table with bento boxes in a Taipei office, with four remote colleagues joining on a wall screen"),
+          "IMG-04": ("2026/11/taipei-101-dusk.webp", 82688, 1344, 896, "Taipei 101 and the Taipei skyline at dusk, with the city lights coming on"),
+          "IMG-05": ("2026/11/region-kaohsiung.webp", 82685, 1344, 896, "The Love River in Kaohsiung with bridges and modern buildings on a bright day")}   # IMG-05 added in Tweaks 1
 
 # ---------------------------------------------------------------- helpers
 E = ks.esc
@@ -406,7 +407,8 @@ CSS = r"""
 .lt-page .lt-form .forminator-ui .select2-selection{position:relative!important;display:flex!important;align-items:center!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid #CBD6D8!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
 .lt-page .lt-form .forminator-ui .select2-selection__rendered{flex:1;min-width:0;padding:0 38px 0 14px!important;font:400 15px/42px var(--bf)!important;color:var(--ink)!important;background:none!important}
 .lt-page .lt-form .forminator-ui .select2-selection__placeholder{color:#757575!important}
-.lt-page .lt-form .forminator-ui .select2-selection__arrow{position:absolute!important;right:12px!important;top:50%!important;height:auto!important;transform:translateY(-50%)}
+.lt-page .lt-form .forminator-ui .select2-selection__arrow{position:absolute!important;top:0!important;right:0!important;bottom:0!important;width:42px!important;height:auto!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;transform:none!important}
+.lt-page .lt-form .forminator-ui .select2-selection__arrow>*{line-height:1!important}
 .lt-page .lt-form .forminator-ui .select2-container--open .select2-selection,.lt-page .lt-form .forminator-ui .select2-selection:focus{border-color:var(--t)!important;box-shadow:0 0 0 3px rgba(12,87,87,.15)!important;outline:0!important}
 .lt-page .lt-form .forminator-ui .forminator-checkbox-box{border-color:var(--t)!important}
 .lt-page .lt-form .forminator-ui .forminator-description:has(>span[data-limit]:only-child),.lt-page .lt-form .forminator-ui .forminator-description>span[data-limit]{display:none!important}

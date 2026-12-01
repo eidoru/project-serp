@@ -128,10 +128,17 @@ Written down: `DESIGN.md` (row 2, motifs 3 and 6). Item 2 was my build missing t
 
 ## Done (2026-12-01)
 No photo stage (user, 2026-12-01: "Since this is a special run, no need to include the photo stage. I approve of all the
-photos currently in the live web"): the 5 photos on 80126 are final as they are. Not changed on the page: they keep
-`data-standin` and an empty `alt`. The old live page's alt texts, for a later edit if wanted:
+photos currently in the live web"): the 5 photos on 80126 are final as they are. Then (user: "Yes, add alt text") one
+`kti.edit` on 80126 gave each photo the old live page's alt text and marked it final (`data-standin` → `data-media`) →
+sha 0e52c14739cc39da; the Media Library already held the same alt texts (checked, nothing changed there):
 - IMG-01 82704 · Four colleagues smiling and talking over coffee at a networking event in a bright Taipei venue, with Taipei 101 through the window
 - IMG-02 82705 · Two colleagues shaking hands and smiling over coffee at a networking event in a Taipei office
 - IMG-03 82706 · A facilitator leading a lunch talk for colleagues around a table with bento boxes in a Taipei office, with four remote colleagues joining on a wall screen
 - IMG-04 82688 · Taipei 101 and the Taipei skyline at dusk, with the city lights coming on
 - IMG-05 82685 · The Love River in Kaohsiung with bridges and modern buildings on a bright day
+
+## After done (2026-12-01)
+- Team Size chevron (user: "Fix the position of the chevron"): Forminator's arrow box is a fixed 38px wide and my rule
+  put it 12px from the right, so the 12px chevron sat ~32px in. The arrow box now fills the field's last 42px at full
+  height and centres the chevron: 16px from the right edge, vertically centred, at 1440 and 375. `kti.edit` on 80126
+  → sha 4acbfec723e4948b (= the builder's output). The draft 82726 is not updated (an older frozen copy).
