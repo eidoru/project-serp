@@ -3,6 +3,19 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 5 · Tweaks 5 · 2026-12-01 · draft saved (sha 9bce485e306a1b5c → 4878ecf33ff57830)
+**The list (user):** 1 hero facts: "Onsite, live virtual or at an arranged venue" must not wrap · 2 redesign the takeaway line
+(`ctc-lead__a`) in the course snapshot · 3 no borders on the CTA strip boxes.
+
+| # | What changed |
+|---|---|
+| 1 | each fact is now a small 26px icon tile beside its title with the line under both, so a fact is only as wide as its longer text (measured: 980 of 1015px at 1440); titles and lines `nowrap` from a 1060px column, 2×2 below |
+| 2 | no box: one sentence at 17px with the five skills as inline colour pills (the words unchanged) |
+| 3 | the boxes keep their faint fill, no border |
+
+`kti.report` (preview, signed in, 5 widths): clean (a first run in the hidden pane lost three frames to throttling; rerun
+with a set viewport). Learned: one-off.
+
 ## Round 4 · Tweaks 4 · 2026-12-01 · draft saved (sha 480ccb6a882bc827 → 2ad8822f4770e726 → d8e4f6a6dcac7707 → 9bce485e306a1b5c)
 **The list (user), numbered here:** 1 hero facts: "Practical skills for real results" wraps · 2 the two intro texts in the
 snapshot · 3 redesign Why it matters (not the open columns) · 4 challenges: the arrows sit differently per row · 5 the

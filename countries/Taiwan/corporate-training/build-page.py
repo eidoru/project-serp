@@ -238,12 +238,12 @@ CSS = r"""
 .ctc-page .ctc-hero__media .ctc-img{aspect-ratio:16/9}
 .ctc-page .ctc-hero__blur{display:none}
 .ctc-page .ctc-facts{position:relative;z-index:2;background:var(--sea);border-top:1px solid #DCEBE8;border-bottom:1px solid #DCEBE8}
-.ctc-page .ctc-fact{display:flex;align-items:flex-start;gap:14px;padding:8px 0;min-width:0}
-.ctc-page .ctc-fact .ctc-ti{width:42px;height:42px;background:var(--t)}
-.ctc-page .ctc-fact .ctc-ti svg{width:22px;height:22px}
-.ctc-page .ctc-fact div{padding-top:1px;min-width:0}
-.ctc-page .ctc-fact b{display:block;font:700 16px/1.25 var(--bf);color:var(--n)}
-.ctc-page .ctc-fact div span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink);margin-top:3px}
+.ctc-page .ctc-fact{display:flex;flex-direction:column;gap:4px;padding:8px 0;min-width:0}
+.ctc-page .ctc-fact .ctc-ti{width:26px;height:26px;border-radius:7px;background:var(--t)}
+.ctc-page .ctc-fact .ctc-ti svg{width:16px;height:16px}
+
+.ctc-page .ctc-fact b{display:flex;align-items:center;gap:10px;font:700 16px/1.25 var(--bf);color:var(--n)}
+.ctc-page .ctc-fact>span{display:block;font-size:14px;line-height:1.35;color:var(--ink)}
 /* ---- 2 glance (Tweaks 1): text left, one fact sheet right */
 /* ---- 3 why (Tweaks 1): heading left, 2×2 numbered cards right */
 /* ---- 4 challenges (Tweaks 1): one table, challenge → capability → result */
@@ -570,9 +570,10 @@ CSS = r"""
 /* ---- Tweaks 4 */
 .ctc-page .ctc-lead{max-width:920px;margin:-12px 0 28px}
 .ctc-page .ctc-lead__p{font-size:19px;line-height:1.6;color:var(--ink);margin:0}
-.ctc-page .ctc-lead__a{display:flex;align-items:flex-start;gap:14px;margin:18px 0 0;padding:14px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--t);font:500 16px/1.55 var(--bf);color:var(--n)}
-.ctc-page .ctc-lead__a .ctc-ti{width:28px;height:28px;border-radius:50%}
-.ctc-page .ctc-lead__a .ctc-ti svg{width:16px;height:16px}
+.ctc-page .ctc-lead__a{margin:16px 0 0;font:500 17px/2.05 var(--bf);color:var(--n)}
+.ctc-page .ctc-sk{display:inline-block;margin:0 1px;padding:1px 11px;border-radius:999px;background:var(--ct);border:1px solid color-mix(in srgb,var(--cc) 28%,transparent);font:700 15px/1.6 var(--bf);color:var(--ck);white-space:nowrap}
+
+
 .ctc-page .ctc-why2{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 56px;align-items:center}
 .ctc-page .ctc-why2 .ctc-top{margin:0}
 .ctc-page .ctc-vlist{display:grid}
@@ -598,7 +599,7 @@ CSS = r"""
 .ctc-page .ctc-crs__go svg{flex:none;width:36px;height:36px;padding:8px;border-radius:50%;background:var(--ct);color:var(--ck);transition:transform .3s,background .3s,color .3s}
 .ctc-page .ctc-crs:hover .ctc-crs__go svg{transform:translateX(4px);background:var(--cc);color:var(--cf)}
 .ctc-page .ctc-pts ol{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:10px;padding-bottom:10px}
-.ctc-page .ctc-pt{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.ctc-page .ctc-pt{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08)}
 .ctc-page .ctc-pt__n{flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid #F3B14E;font:700 13px/1 var(--bf);color:#F3B14E}
 .ctc-page .ctc-pt b{display:block;font:700 14.5px/1.3 var(--bf);color:#fff}
 .ctc-page .ctc-pt div span{display:block;font-size:13px;line-height:1.35;color:rgba(255,255,255,.8);margin-top:1px}
@@ -628,7 +629,7 @@ CSS = r"""
 }
 @container ctc (min-width:1060px){
 .ctc-page .ctc-facts ul{grid-template-columns:repeat(4,auto);justify-content:space-between}
-.ctc-page .ctc-fact b{white-space:nowrap}
+.ctc-page .ctc-fact b,.ctc-page .ctc-fact>span{white-space:nowrap}
 }
 @container ctc (min-width:1090px){.ctc-page .ctc-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.ctc-page .ctc-hover,.ctc-page .ctc-btn{transition:none}.ctc-page .ctc-btn:hover{transform:none}}
@@ -641,15 +642,21 @@ H.append(f'''<section id="ctc-hero" class="ctc-section ctc-s-hero"><div class="c
 <p class="ctc-hero__sub">{E(hc["subtitle"])}</p><p class="ctc-hero__lead">{E(hc["description"])}</p>
 <div class="ctc-btns">{btn("#ctc-enquire", "Enquire About This Course")}{btn(HUB, "Explore Corporate Courses", "out")}</div></div></div>
 <div class="ctc-hero__media">{photo("IMG-01", hero=True, pos="58% 35%")}</div></div>
-<div class="ctc-facts"><ul class="ctc-wrap">{"".join(f'<li class="ctc-fact">{ti(n)}<div><b>{E(t)}</b><span>{E(l)}</span></div></li>' for (t, l), n in zip(L["hero_facts"], ["cal", "users", "target", "pin"]))}</ul></div>
+<div class="ctc-facts"><ul class="ctc-wrap">{"".join(f'<li class="ctc-fact"><b>{ti(n)}{E(t)}</b><span>{E(l)}</span></li>' for (t, l), n in zip(L["hero_facts"], ["cal", "users", "target", "pin"]))}</ul></div>
 </section>''')
 
+def SKILL_PILLS(s):
+    """The glance answer with its five skills as inline pills (Tweaks 5); the words are unchanged."""
+    for i, k in enumerate(["critical thinking", "communication", "collaboration", "adaptability", "digital fluency"]):
+        assert k in s, k
+        s = s.replace(k, f'<mark class="ctc-sk {col(i)}">{k}</mark>', 1)
+    return s
 # ---------------------------------------------------------------- 2 glance (Tweaks 4): the H2 full width, the intro as a lead, the answer as a takeaway line, the fact sheet
 g = c["glance"]
 ROWS = [("target", "Focus", g["facts"]["focus"], "c-r"), ("users", "Designed for", g["facts"]["designed_for"], "c-p"), ("chart", "Outcomes", g["facts"]["outcomes"], "c-gr")]
 CHIPS = [("cal", L["hero_facts"][0][0]), ("users", L["hero_facts"][1][0]), ("pin", L["hero_facts"][3][0])]
 sec("glance", "mint", f'''{head(g["label"], R(g["heading"]))}
-<div class="ctc-lead"><p class="ctc-lead__p">{E(g["intro"])}</p><p class="ctc-lead__a c-t">{ti("tick")}<span>{E(g["answer"])}</span></p></div>
+<div class="ctc-lead"><p class="ctc-lead__p">{E(g["intro"])}</p><p class="ctc-lead__a">{SKILL_PILLS(E(g["answer"]))}</p></div>
 <div class="ctc-sheet"><div class="ctc-sheet__h">{ti("clipboard")}<h3 class="ctc-sf">Course at a glance</h3><div class="ctc-sheet__f">{"".join(f"<span>{I(n)}{E(t)}</span>" for n, t in CHIPS)}</div></div>
 <ul class="ctc-sheet__c">{"".join(f'<li class="{k}">{ti(n)}<div><small>{t}</small><p>{E(x)}</p></div></li>' for n, t, x, k in ROWS)}</ul></div>''')
 
