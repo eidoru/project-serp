@@ -79,6 +79,7 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
   modules `.ctc-module[data-module="<title>"]`; agenda rows `[data-session="<name>"]` and `[data-break]`; prices
   `.ctc-price`; reviews `.ctc-review`; map pins `.km-pin` in the shared `.kti-map` (older pages: `.ctc-pin`); FAQ `details.ctc-faq`; stand-ins `data-standin`; testimonial
   placeholders `data-placeholder`; every photo `data-img="IMG-xx"`.
+- **The hero facts strip keeps the family pattern** (user, Taiwan Tweaks 7, 2026-12-01: "Please don't make a brand new design for the facts strip in the Hero section. Follow what the facts strip look like in other domains"): a full-width bar under the hero (the site's deep colour or white), 4 facts in one row, each a solid icon tile or circle with the title and line beside it, thin dividers, 2×2 below; only the colours change per site. Wrapped titles keep their lines level (U14, subgrid).
 - **Agenda session names never wrap** on wide columns (user, Taiwan Tweaks 4, 2026-12-01: "Make sure all agendas in day 1 and day 2 don't wrap"): `white-space:nowrap` from a 640px column, the two day cards side by side only where the longest name fits (measure it), a long session shown by its module name with a small "Module 10" tag, a scenario by its scenario with a "Scenario practice" tag.
 - **Top 6 cards look like course cards** (user, Belize 2026-11-26: "does not feel like they're course cards"): a
   colour or photo header, a "Course category" tag, the icon, the area name + tagline and a "View courses →" footer

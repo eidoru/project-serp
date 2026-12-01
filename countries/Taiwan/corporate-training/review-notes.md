@@ -3,6 +3,13 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 7b · Tweaks 7 follow-up · 2026-12-01 · draft saved (sha 397fa4574c1b407f → 9c9ae5d9b3d30d79 → 0a9a7cbc3dbd9ce7)
+- CTA lines 01 / 02 shortened to exactly 2 lines (measured at 1440 and 1920; the first wording ran to 3).
+- **Hero facts strip back to the other domains' pattern** (user: "Please don't make a brand new design for the facts strip in
+  the Hero section. Follow what the facts strip look like in other domains."): a full-width deep-green bar, 4 equal facts with
+  a solid colour icon tile left, white title and line, thin dividers, 2×2 below a 900px column; titles and lines on shared
+  rows (measured: 254px each, line tops equal). Report clean at 5 widths. Learned → `products/corporate-training/COURSE-PAGE.md`.
+
 ## Round 7 · Tweaks 7 · 2026-12-01 · draft saved (sha a05b04b055ac8ac1 → 397fa4574c1b407f)
 **The list (user):** 1 redesign the hero facts · 2 Why it matters: header left-aligned · 3 CTA strip: more text, 01 and 02 on
 two lines.
@@ -10,7 +17,7 @@ two lines.
 |---|---|
 | 1 | 4 equal white cards on the mint strip (the live page's fact cards): icon tile left across both rows, title and line on shared rows (subgrid), so the lines start level |
 | 2 | the header is left-aligned again (the panel of 4 columns stays) |
-| 3 | new words (recorded in the course facts): 01 "Build in-demand skills for today and tomorrow, with practical tools your team can use straight away." · 02 "Turn learning into measurable impact on performance, collaboration and everyday results." |
+| 3 | new words (recorded in the course facts), measured to 2 lines at 1440 and 1920: 01 "Build in-demand skills for today and tomorrow, ready to use at work." · 02 "Turn learning into measurable impact on everyday performance and results." (a first, longer wording ran to 3 lines; sha 397fa4574c1b407f → see audit row 14) |
 
 ## Round 6 · Tweaks 6 · 2026-12-01 · draft saved (sha adb23cd1445d081d → a05b04b055ac8ac1)
 **The list (user):** 1 hero facts equally sized, wrapping allowed but aligned · 2 redesign the whole course snapshot ·

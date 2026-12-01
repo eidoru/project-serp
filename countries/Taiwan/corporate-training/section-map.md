@@ -1000,18 +1000,18 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
       "points": [
         [
           "Develop your people",
-          "Build in-demand skills for today and tomorrow, with practical tools your team can use straight away."
+          "Build in-demand skills for today and tomorrow, ready to use at work."
         ],
         [
           "Drive better results",
-          "Turn learning into measurable impact on performance, collaboration and everyday results."
+          "Turn learning into measurable impact on everyday performance and results."
         ],
         [
           "A stronger Taiwan",
           "Invest in people. Strengthen organisations. Support a brighter future."
         ]
       ],
-      "_note": "Tweaks 7 (user, 2026-12-01: 'add more texts to the ctc-pt. Make sure the 01 and 02 have 2 lines'): points 1 and 2 lengthened (new words)."
+      "_note": "Tweaks 7 (user, 2026-12-01: 'add more texts to the ctc-pt. Make sure the 01 and 02 have 2 lines'): points 1 and 2 lengthened (new words), measured to 2 lines at 1440 and 1920."
     },
     "process": {
       "label": "From enquiry to delivery",

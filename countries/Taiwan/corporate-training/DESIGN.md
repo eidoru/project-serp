@@ -44,7 +44,7 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: 4 equal white fact cards inside the content width (icon tile left, title and line on shared rows) (Tweaks 7) |
+| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the facts strip as on the other domains: a full-width deep-green bar, 4 equal facts with a solid colour icon tile, white title and line, thin dividers, titles and lines on shared rows (Tweaks 7 follow-up) |
 | 2 | Glance | mint; label, H2 and one lead paragraph left; one white card right: 3 fact chips on a pale top bar, then Focus · Designed for · Outcomes rows (Tweaks 6) |
 | 3 | Why | white; a left-aligned header; the 4 points in one white panel of 4 columns with dividers (round icon, title, line) (Tweaks 7) |
 | 4 | Challenges | mint; one comparison panel: red challenge column → (arrow · capability pill · arrow at fixed places) → green result column (Tweaks 4) |
