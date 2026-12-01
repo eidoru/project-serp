@@ -242,8 +242,6 @@ CSS = r"""
 .ctc-page .ctc-fact .ctc-ti{width:26px;height:26px;border-radius:7px;background:var(--t)}
 .ctc-page .ctc-fact .ctc-ti svg{width:16px;height:16px}
 
-.ctc-page .ctc-fact b{display:flex;align-items:center;gap:10px;font:700 16px/1.25 var(--bf);color:var(--n)}
-.ctc-page .ctc-fact>span{display:block;font-size:14px;line-height:1.35;color:var(--ink)}
 /* ---- 2 glance (Tweaks 1): text left, one fact sheet right */
 /* ---- 3 why (Tweaks 1): heading left, 2×2 numbered cards right */
 /* ---- 4 challenges (Tweaks 1): one table, challenge → capability → result */
@@ -661,10 +659,6 @@ CSS = r"""
 .ctc-page .ctc-snap{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
 .ctc-page .ctc-facts ul{grid-template-columns:repeat(4,minmax(0,1fr));justify-content:normal;column-gap:32px;row-gap:4px}
 .ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:4px;padding:8px 0;border-left:0}
-.ctc-page .ctc-fact b,.ctc-page .ctc-fact>span{white-space:normal}
-.ctc-page .ctc-fact b{align-items:flex-start}
-.ctc-page .ctc-fact b .ctc-ti{margin-top:-3px}
-.ctc-page .ctc-fact>span{padding-left:36px}
 }
 @container ctc (min-width:1000px){.ctc-page .ctc-wpan{grid-template-columns:repeat(4,minmax(0,1fr))}.ctc-page .ctc-wpan li+li{border-top:0;border-left:1px solid var(--line)}}
 /* ---- Tweaks 7 follow-up: the hero facts strip as on the other domains (user: "Follow what the facts strip look like in other
@@ -673,10 +667,10 @@ CSS = r"""
 .ctc-page .ctc-facts{background:linear-gradient(100deg,#1A5650 0,var(--d) 45%,#0D332F 100%);border:0}
 .ctc-page .ctc-facts ul{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;padding-top:16px;padding-bottom:16px}
 .ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:start;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none}
-.ctc-page .ctc-fact>.ctc-ti{grid-row:1/3;width:50px;height:50px;border-radius:14px;background:var(--cc)}
+.ctc-page .ctc-facts .ctc-fact>.ctc-ti{grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;width:50px;height:50px;padding:0;border-radius:14px;background:var(--cc);color:#fff}
 .ctc-page .ctc-fact>.ctc-ti svg{width:26px;height:26px}
-.ctc-page .ctc-fact b{display:block;padding-top:4px;font:700 16px/1.25 var(--bf);color:#fff;white-space:normal}
-.ctc-page .ctc-facts .ctc-fact>span:not(.ctc-ti){padding-left:0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.82);white-space:normal}
+.ctc-page .ctc-fact b{display:block;align-self:end;font:700 16px/1.25 var(--bf);color:#fff;white-space:normal}
+.ctc-page .ctc-facts .ctc-fact>span:not(.ctc-ti){display:block;padding-left:0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.82);white-space:normal}
 @container ctc (min-width:560px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container ctc (min-width:900px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{grid-row:span 2;grid-template-rows:subgrid;row-gap:2px;padding:8px 18px}.ctc-page .ctc-facts .ctc-fact:first-child{padding-left:0}.ctc-page .ctc-facts .ctc-fact+.ctc-fact{border-left:1px solid rgba(255,255,255,.2)}}
 @media (prefers-reduced-motion:reduce){.ctc-page .ctc-hover,.ctc-page .ctc-btn{transition:none}.ctc-page .ctc-btn:hover{transform:none}}

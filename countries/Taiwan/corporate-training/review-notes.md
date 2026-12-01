@@ -3,6 +3,12 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 7c · hero facts fix · 2026-12-01 · draft saved (sha 0a9a7cbc3dbd9ce7 → d07ad136e4461ce0 → 3906be8c5d2b80c5)
+User: "The hero facts strip looks ugly … The icons don't even align in the icon holder." Cause: leftover rules from Tweaks 5–6
+(`.ctc-fact>span{display:block}` and `{padding-left:36px}`) also hit the icon tile (a span), pushing the glyph off-centre.
+Removed; the tile is centred (glyph offset 0, 0 measured on all four), sits centred beside its title and line, and each title
+sits on its line (single-line titles no longer float above a gap); the lines stay level. Report clean at 5 widths.
+
 ## Round 7b · Tweaks 7 follow-up · 2026-12-01 · draft saved (sha 397fa4574c1b407f → 9c9ae5d9b3d30d79 → 0a9a7cbc3dbd9ce7)
 - CTA lines 01 / 02 shortened to exactly 2 lines (measured at 1440 and 1920; the first wording ran to 3).
 - **Hero facts strip back to the other domains' pattern** (user: "Please don't make a brand new design for the facts strip in
