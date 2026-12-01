@@ -15,14 +15,14 @@ rounded 14–16px cards, thin hairline borders.
 |---|---|---|
 | H1, H2, card titles | **Outfit** 700 (question 8: or Source Serif 4, the course page's) | the mock-ups' heavy geometric sans, tight tracking (−0.015em), line height 1.08; U31 font match at Stage 2 |
 | Body, labels, buttons, FAQ | **Inter** 400/500/600/700 | already loaded by the live page |
-| Handwritten lines | **Caveat** 500 | T2 notebook, T4 CTA, T5 contact panel (U21 spacing) |
+| Handwritten lines | **Caveat** 500 | §4 formats (T2 notebook), §8 customisation (T3's heading line), §11 CTA on the teal side (T4); the T5 contact-panel line dropped: §11 → §13 breaks U21 (2026-12-01, Stage 2) |
 
 ## Motifs
 1. **Spaced label:** small UPPERCASE label (Inter 600, 12px, letter-spacing .24em, teal `t`), then the H2 and a one-line
    intro. The hero's label is "Lunch Talk" (checklist); the mock-up's "CONFIDENCE · CONNECTION · CONVERSATION" becomes the
    3-phrase tagline in the same spaced style.
 2. **Chips over the hero photo** (signature): 4 white rounded speech-bubble cards with a solid round icon (teal, red,
-   purple, amber) and two words, floating over the photo corners; desktop only.
+   purple, amber) and two words, floating over the photo corners; desktop only (hidden below a 900px column).
 3. **Worry → reframe rows:** a tinted card with a sad-face icon and a quoted worry, a thin arrow, a white card with a
    coloured icon and the better habit (T1 §02).
 4. **Pastel cards:** white cards with a hairline border, or tinted with their icon's colour at 10–12 %; solid glyph icons
