@@ -1,5 +1,7 @@
 # Review notes · Taiwan · Lunch Talks
 
+Signed off: 2026-12-01 (user: "signed off. Immediately push this to the live page.") · pushed to the live page 80126 the same day (sha 0fc363d3444333a4); the draft test page 82726 holds the same HTML.
+
 Special run: the live page 80126's words, the 5 Taiwan mock-ups' look, saved to the **draft test page 82726**
 (`DOMAIN.md` → Lunch Talks → Test draft page). 80126 is untouched (sha 3de81f30887b1a10).
 
