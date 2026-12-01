@@ -267,7 +267,7 @@ most (2026-11-26).
 | H1 | "[Topic] Lunch Talk in [Country]" | "Customized Corporate Training in [Country]" | "[Course] Training Course in [Country]" |
 | Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" |
 | Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` |
-| Form | the Lunch Talk form | the Nigeria Customized form | a course copy of the domain's Customized form |
+| Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) |
 | Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` |
 | Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) |
 | Saving | Update (published) | draft saves; publish when the user says; then Update | Update (published) |

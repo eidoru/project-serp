@@ -7,7 +7,7 @@ Usage:  python3 -I countries/Taiwan/lunch-talks/build-page.py [out.html]
 The live page 80126 (rebuilt 2026-11-30 outside this project) gives the WORDS (live-page.html; section-map.md says which
 gaps the mock-ups fill); this builder gives them the look of the 5 Taiwan Lunch Talk mock-ups (DESIGN.md). Every save of
 this run goes to a NEW DRAFT test page (DOMAIN.md → Lunch Talks → Test draft page), never to 80126 (section map, Q2).
-Section order: checklist, … Related → CTA → FAQ → Get in touch (default 3). Form: our Lunch Talk form 82724 (Q7).
+Section order: checklist, … Related → CTA → FAQ → Get in touch (default 3). Form: our Lunch Talk form 82786 (82724 until 2026-12-01; Q7).
 Base CSS, theme fixes, footer and script: shared/tools/kti_starter.py; the country's one map: countries/Taiwan/map/.
 Techniques (never the look) from countries/Taiwan/corporate-training/build-page.py (same site, side header).
 Spelling: UK. Written 2026-12-01 (Stage 2); Tweaks 1 (2026-12-01): hero photo full height with a blur, sections 2, 4–9
@@ -38,7 +38,7 @@ HUB = S.url("lunch talks hub")
 CHUB = S.url("corporate training courses hub")
 CUSTOMIZED = S.url("customized page")
 FORM_ID = S.number("lunch talk form id")
-assert FORM_ID == 82724, FORM_ID                      # our Lunch Talk form (section map, answer 7), never 82708
+assert FORM_ID == 82786, FORM_ID                      # our Lunch Talk form (section map, answer 7), never 82708
 TOPIC = "10 Ways to Overcome a Fear of Networking"
 TITLE = f"{TOPIC} Lunch Talk in {COUNTRY}"
 # photos: the live page's photos as stand-ins (section map → Images); final photos at Stage 4
@@ -694,7 +694,7 @@ def faq(n, q, a):
 sec("faq", "cream", f'''{head("Frequent questions", "Questions Teams Ask Before Booking This Lunch Talk.", "Clear answers to the questions we hear most about this Lunch Talk.")}
 <div class="lt-faqs"><div class="lt-faqcol">{"".join(faq(i + 1, *FAQ[i]) for i in range(5))}</div><div class="lt-faqcol">{"".join(faq(i + 1, *FAQ[i]) for i in range(5, 10))}</div></div>''')
 
-# ---------------------------------------------------------------- 13 get in touch: our form 82724; aside = promises + the live page's deep card with its photo
+# ---------------------------------------------------------------- 13 get in touch: our form 82786; aside = promises + the live page's deep card with its photo
 PROM = [("c-t", "clock", "Quick Response", "We reply within 1 working day."),
         ("c-g", "shield", "No Obligation", "Ask your questions and get options before you decide."),
         ("c-r", "target", "Tailored Recommendation", "A format, length and focus matched to your team.")]

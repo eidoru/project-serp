@@ -10,7 +10,7 @@ from then on: kti.edit on 82690, never a re-paste of this file.
 Stage 4 (2026-12-01): the live photos approved as final; on the page they carry data-media and their Media Library alt
 texts (sha 359405597b00f3ff), which this file's PHOTOS (alt "") no longer shows. Any later round: kti.edit on the saved page, unless its sha is still this output's.
 Started from products/customized-corporate/tools/starter-build.py. Words: the live page 82690 (live-page.html, word for word,
-UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723). Look: DESIGN.md (palette
+UK spelling) as section-map.md lays them out (approved 2026-12-01: Q1–8 defaults, Q9 our form 82723, since 2026-12-01 82785). Look: DESIGN.md (palette
 from its Build values; Inter 800 headings in deep teal, pastel cards, white and pale-mint bands). Site facts: ../DOMAIN.md. Techniques (not
 the look) from the closest finished Customized builder (job.py names it): container queries, subgrid cards, D11 photo hiding, the enquiry panel, the
 two-column FAQ. After the first save the website is the only copy: never re-paste this over a page that has had tweaks

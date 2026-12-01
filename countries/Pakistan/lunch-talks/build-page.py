@@ -387,7 +387,7 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 .lt-help__map p svg{width:22px;height:22px;color:var(--p);flex:none}
 .lt-privacy{font-size:13px;color:var(--mut);margin:14px 0 0!important}
 .lt-privacy a{color:var(--o);text-decoration:underline!important}
-/* Forminator (form 84427), structure from rules/reference/seychelles-form.css, Pakistan palette */
+/* Forminator (form 84465), structure from rules/reference/seychelles-form.css, Pakistan palette */
 .lt-page .lt-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
 .lt-page .lt-form .forminator-ui .forminator-row{margin:0 -8px 16px!important}
 .lt-page .lt-form .forminator-ui .forminator-col{padding:0 8px!important}

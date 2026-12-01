@@ -47,7 +47,7 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
 | # | Decision | Default |
 |---|---|---|
 | 1 | Look | this domain's own course mock-ups → a new `P/DESIGN.md` |
-| 2 | Form | a course copy of the domain's Customized form, own subject (`shared/rules/forms.md`); our form wins over the mock-up (user, 2026-11-26) |
+| 2 | Form | the course form (Taiwan 82783: no Company field, `shared/rules/forms.md`), localised, own subject; our form wins over the mock-up (user, 2026-11-26) |
 | 3 | Section order | checklist order 1–28 |
 | 4 | Spelling | the domain's (UK so far: customised, programme, organisation) |
 | 5 | Footer | the global KTI footer in-page, theme footer hidden |
@@ -61,7 +61,7 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
   Full Day · 2 Days), the top 6 course category pages (§24, real pages with content, or hub `#tab-` hashes). The national
   vision, sectors and contact details go in the country part.
 - Page target: the course staging page; record its post ID, edit URL, status and template. Not found → ask.
-- Form: a course copy of the domain's Customized form (`shared/rules/forms.md`).
+- Form: the course form (Taiwan 82783: no Company field, `shared/rules/forms.md`), localised (user's reference image, 2026-12-01).
 
 ### Stage 1
 - Back up the old page and read its course facts (`PIPELINE.md` → Saving → Backup once).

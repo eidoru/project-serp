@@ -10,17 +10,28 @@ change. The mock-up only gives the look of the card around the form (colours, pa
 
 | Product | Reference export (newest first) | Fields, in order | Button | Email subject |
 |---|---|---|---|---|
-| Lunch Talks | Qatar **90291** (or India 82394, Seychelles 12274) | Name · Email · Phone · Team Size (1-9 · 10-25 · 26-50 · Others) · *Team size (please specify)*, shown only for "Others" · Message · Consent · reCAPTCHA | Send Enquiry | `New Lunch Talks Enquiry in <Country>` |
-| Customized | Pakistan **84407** (Nigeria 8531 originally) | Name · Phone · Email · Company · Number of participants · Training needs (1000 chars) · Consent · reCAPTCHA | Send My Enquiry | `Customized Corporate Training Enquiry (<Country>)` |
-| Courses | the **course form**: India 82396 / Taiwan 82783 (the user's reference, 2026-12-01, a Costa Rica course page: "this is what the form fields should look like for the course page") | Name · Email (one row) · Phone, flag + dial-code picker · Number of participants (one row) · Training needs · Consent "I agree that Knowles Training Institute may contact me about this enquiry, in line with the privacy policy." (linked) · reCAPTCHA. **No Company field** | Send My Enquiry | `Corporate Training Course Enquiry (<Country>): {embed_title}` (the page title; the email's *Page* row shows it anyway) |
+| Lunch Talks | India **82478** (or Pakistan 84465; Qatar 90291 has the old consent line until it is fixed) | Name · Email (one row) · Phone · Team Size (1-9 · 10-25 · 26-50 · Others) (one row) · *Team size (please specify)*, shown only for "Others" · Message · Consent · reCAPTCHA | Send Enquiry | `New Lunch Talks Enquiry in <Country>` |
+| Customized | Pakistan **84464** (Nigeria 8531 originally) | Name · Phone (one row) · Email · Company (one row) · Number of participants · Training needs (1000 chars) · Consent · reCAPTCHA | Send My Enquiry | `Customized Corporate Training Enquiry (<Country>)` |
+| Courses | the **course form**: Taiwan **82783** (or India 82479; the user's reference, 2026-12-01, a Costa Rica course page: "this is what the form fields should look like for the course page") | Name · Email (one row) · Phone, flag + dial-code picker · Number of participants (one row) · Training needs · Consent · reCAPTCHA. **No Company field** | Send My Enquiry | `Corporate Training Course Enquiry (<Country>): {embed_title}` (the page title; the email's *Page* row shows it anyway) |
+
+**The user's reference images** (2026-12-01, "Yes, fix all 15" for every domain): `shared/rules/reference/form-reference-course.png`,
+`form-reference-customized.png`, `form-reference-lunch-talk.png`. Every live form matches them (Qatar's Lunch Talk form
+90291 waits for a sign-in on that site).
 
 Placeholders (Lunch Talks): "Your full name" · "name@company.com" · "Select team size" · "e.g. 80 participants" · "Tell
-us about your goals, topics of interest, or any specific requests...". Customized: "Your full name" · the domain's
-phone example · "name@company.com" · "Your company name" · "e.g. 10" · "Tell us about the challenge, the skills you want
-to develop, or the outcomes you are looking for." Courses: Training needs "Tell us about the course you're interested in,
-your team and the outcomes you want." Consent (all): "I agree that Knowles Training Institute may contact me about this
-enquiry." Phone: International validation, flag + dial-code picker, default country = the domain's. Form settings:
-design style Default, colours Theme, AJAX submission, honeypot on, no "edit form" link for visitors.
+us about your goals, topics of interest, or any specific requests...". Customized and courses: "Your full name" · the
+domain's phone example · "name@company.com" (on every domain, never a country ending such as .in or .co.nz) · "Your
+company name" (Customized only) · "e.g. 10" · "Tell us about the challenge, the skills you want to develop, or the
+outcomes you are looking for." Consent (all three products, user 2026-12-01): "I agree that Knowles Training Institute
+may contact me about this enquiry, in line with the privacy policy." with "privacy policy" linked to the domain's
+`/privacy-policy/` page (`target="_blank" rel="noopener"`); the email's Consent row says the same in plain text. Phone:
+International validation, flag + dial-code picker, default country = the domain's. Form settings: design style Default,
+colours Theme, AJAX submission, honeypot on, no "edit form" link for visitors.
+
+**Changing a live form** (2026-12-01): never edit it in place. Export it, convert the JSON, import it as a new form,
+check the re-export against the converted JSON, then swap the page's `[forminator_form id]` (and any CSS comment naming
+the old ID) with `kti.edit`. The old form stays as it is (next paragraph). The converter for the consent line, the
+email placeholder and the course layout is `shared/tools/form-fix.js` (how to use it: its header).
 
 **Replaced forms are left alone** (user, Taiwan 2026-12-01: "I want the unused forms to be left alone"): when a page moves to another form, the old one stays in Forminator as it is. Don't delete it or offer to.
 
@@ -28,8 +39,8 @@ design style Default, colours Theme, AJAX submission, honeypot on, no "edit form
 1. **Export** the reference form on its site (Forminator → Forms; read-only; the browser is signed in there too):
    `eval(localStorage.ktiTools); await kti.formExport(<ID>)` → `await kti.toDisk('form', window._formJson)` →
    `python3 -I shared/tools/bridge.py take form shared/tools/.bridge/form.json --sha …` (no retyping).
-   Qatar not signed in? A checked localised copy of the same reference works as the source (Taiwan, 2026-12-01: Belize
-   84934, then `check-form.py --old Belize --old-iso2 bz`).
+   Reference site not signed in? A checked localised copy of the same reference works as the source (Taiwan, 2026-12-01:
+   Belize 84934, now 85063, then `check-form.py --old Belize --old-iso2 bz`).
 2. **Localise** the JSON on disk: the country name (also the lowercase `form_name` slug) · `phone_international_country`
    = the domain's iso2 and the phone placeholder · the subject (table above) · From name `Knowles Training Institute
    <Country>` · From address = the domain's **WP Mail SMTP sender** (`it@ssgc.group` or `clyde@ssgc.group`; anything else:

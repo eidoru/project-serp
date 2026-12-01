@@ -24,9 +24,9 @@ It never prompts and never touches a website; `new` and `add-product` never over
 
 | Product key | Folder | Form to export (`shared/rules/forms.md`) | Page target |
 |---|---|---|---|
-| `lunch-talks` | `countries/<C>/lunch-talks/` | Qatar **90291** | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
-| `customized` | `countries/<C>/customized-corporate/` | Pakistan **84407** | a new page, created by the agent at Stage 2 |
-| `courses` | `countries/<C>/corporate-training/` | a course copy of the domain's Customized form | the domain's live *21st Century Skills in the Workplace* course page |
+| `lunch-talks` | `countries/<C>/lunch-talks/` | India **82478** (`shared/rules/forms.md`) | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
+| `customized` | `countries/<C>/customized-corporate/` | Pakistan **84464** | a new page, created by the agent at Stage 2 |
+| `courses` | `countries/<C>/corporate-training/` | Taiwan **82783** (the course form) | the domain's live *21st Century Skills in the Workplace* course page |
 
 ## Guardrails
 - Stage 0 changes one thing on the website: it imports the enquiry form (N6). A session the user calls "setup" changes

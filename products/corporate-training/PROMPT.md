@@ -18,7 +18,7 @@ Answers (leave a line out to use the default):
 - Notes: <anything different>
 Map borders: as drawn (default) | wait for my check.
 ```
-The form is always a course copy of our Customized form. Ends with `section-map.md` (course facts and SEO included) and
+The form is always our course form (Taiwan 82783's layout, no Company field), localised. Ends with `section-map.md` (course facts and SEO included) and
 its open questions, each with a default.
 
 ## 2 · Build (Stage 2)

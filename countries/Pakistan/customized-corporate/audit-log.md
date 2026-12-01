@@ -45,6 +45,7 @@ Live: https://pakistan.knowlesti.com/customized-corporate-training-in-pakistan/
 | 35 | Live, 2026-11-21 | **The user clicked Update** (WordPress `modified` 22:20:26). REST sha `e1eb42efa9c4d22c` = `page-copy.html`, featured_media 84453. Logged out: HTTP 200, hero = `…-hero.webp` (200, image/webp), og:image + twitter:image = the .webp, 1 H1, 10 FAQs (0 open), form 84407 + reCAPTCHA, 0 stand-ins / placeholders, no slideshow. Media 84453 alt text still empty. | **Live** |
 | 36 | Library alt text, 2026-11-21 | User OK'd: alt text on Media **84453** set via REST to the page's hero alt (`A_HERO`); read back, matches. | Done |
 | 37 | Tweaks 1: 2026-11-26 (user) | (1) Testimonials: course title and date removed from the 3 cites (company name kept), one `kti.edit` on 84403, sha `e1eb42efa9c4d22c` → `44a211a7cc11ef7f`; report clean at 1440 logged out. | **live** |
+| 38 | All pages · forms: 2026-12-01 (user) | All pages · forms (the user's reference images: "Yes, fix all 15"): form 84407 re-imported as **84464** with consent "…, in line with the privacy policy." linked to the site's privacy page (and email placeholder name@company.com); the converted export = the re-export; one `kti.edit` swaps the shortcode on 84403; sha 44a211a7cc11ef7f → `15e624624f79c441`; live re-read: 84464 renders as the image. 84407 left alone | live |
 
 ## 2. Audit check, 2026-11-19 (after publish, read-only)
 

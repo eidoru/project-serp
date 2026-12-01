@@ -35,7 +35,7 @@ lists what to read. This file holds only what is special to Customized pages. `C
 | # | Decision | Default |
 |---|---|---|
 | 1 | Content | the checklist + template copy for gaps |
-| 2 | Form | the Nigeria form (export Pakistan 84407), localised (our form wins over the mock-up: user, 2026-11-26) |
+| 2 | Form | the Nigeria form (export Pakistan 84464; 84407 before 2026-12-01), localised (our form wins over the mock-up: user, 2026-11-26) |
 | 3 | Footer | the global KTI footer, theme footer hidden |
 | 4 | Testimonials | 3 real reviews from this domain's reviews page (another KTI domain's, e.g. knowlesti.sg, if it has none) |
 | 5 | Spelling | the domain's (US so far: customized, program, organization; title and slug "customized") |
