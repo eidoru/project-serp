@@ -915,7 +915,7 @@ def contact(t, v):
 sec("enquire", "mint", f'''{head(en["label"], en["heading"], en["intro"])}
 <div class="ctc-enq"><div class="ctc-fcard"><p class="ctc-eyebrow">Enquiry form</p><h3 class="ctc-sf">Tell us your training requirements.</h3><p>We reply within one working day.</p>
 <div class="ctc-form">[forminator_form id="{FORM_ID}"]</div>
-<p class="ctc-priv">We use your details only to respond to this enquiry. See our {kb.ext(SITE + "/privacy-policy/", "privacy policy")}.</p></div>
+<p class="ctc-priv">We use your details only to respond to your enquiry. See our {kb.ext(SITE + "/privacy-policy/", "privacy policy")}.</p></div>
 <div class="ctc-aside">{photo("IMG-12", pos="50% 45%")}<div class="ctc-aside__h">{ti("chat")}<h3 class="ctc-sf">Contact us</h3></div>
 <ul class="ctc-contact">{"".join(contact(t, v) for t, v in en["contact"])}</ul>
 <div class="ctc-aside__f">{ti("pin")}<div><b>{E(L["hero_facts"][3][0])}</b><span>{E(L["hero_facts"][3][1])}</span></div></div></div></div>''')

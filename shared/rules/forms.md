@@ -12,7 +12,7 @@ change. The mock-up only gives the look of the card around the form (colours, pa
 |---|---|---|---|---|
 | Lunch Talks | Qatar **90291** (or India 82394, Seychelles 12274) | Name · Email · Phone · Team Size (1-9 · 10-25 · 26-50 · Others) · *Team size (please specify)*, shown only for "Others" · Message · Consent · reCAPTCHA | Send Enquiry | `New Lunch Talks Enquiry in <Country>` |
 | Customized | Pakistan **84407** (Nigeria 8531 originally) | Name · Phone · Email · Company · Number of participants · Training needs (1000 chars) · Consent · reCAPTCHA | Send My Enquiry | `Customized Corporate Training Enquiry (<Country>)` |
-| Courses | a **course copy** of the domain's Customized form (or the newest course form, e.g. New Zealand 87047) | as Customized | Send My Enquiry | `Corporate Training Course Enquiry (<Country>): {embed_title}` (the page title; the email's *Page* row shows it anyway) |
+| Courses | the **course form**: India 82396 / Taiwan 82783 (the user's reference, 2026-12-01, a Costa Rica course page: "this is what the form fields should look like for the course page") | Name · Email (one row) · Phone, flag + dial-code picker · Number of participants (one row) · Training needs · Consent "I agree that Knowles Training Institute may contact me about this enquiry, in line with the privacy policy." (linked) · reCAPTCHA. **No Company field** | Send My Enquiry | `Corporate Training Course Enquiry (<Country>): {embed_title}` (the page title; the email's *Page* row shows it anyway) |
 
 Placeholders (Lunch Talks): "Your full name" · "name@company.com" · "Select team size" · "e.g. 80 participants" · "Tell
 us about your goals, topics of interest, or any specific requests...". Customized: "Your full name" · the domain's
