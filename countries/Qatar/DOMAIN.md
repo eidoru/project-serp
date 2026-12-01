@@ -61,7 +61,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Staging page URL | https://qatar.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk/ |
 | Staging post ID | **79666** |
 | Staging edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=79666&action=edit |
-| Lunch Talk form ID | **Forminator form 90291** "Lunch Talks Enquiry in Qatar" (created 2026-11-18 by import, phone default `qa`, from clyde@ssgc.group = WP Mail SMTP sender). Reuse it on every Qatar Lunch Talk |
+| Lunch Talk form ID | **Forminator form 90291** "Lunch Talks Enquiry in Qatar" (created 2026-11-18 by import, phone default `qa`, from clyde@ssgc.group = WP Mail SMTP sender). Reuse it on every Qatar Lunch Talk. **Open (2026-12-01):** still the old consent line (no "…in line with the privacy policy" link); the other domains' forms were fixed, Qatar skipped for now (user) because the site was not signed in, and `/privacy-policy/` answered 404. Fix it with `shared/tools/form-fix.js` (`shared/rules/forms.md` → Changing a live form) once signed in |
 | Final images | 90296 (hero) · 90297 (workplace) · 90295 (delivery) · 90294 (CTA) |
 | Brand colours | maroon / burgundy primary, navy headings, gold accent rule; the full palette is in `lunch-talks/DESIGN.md` |
 | Linked pages | the Customized page is linked from §8 "Explore Customisation Options" (new tab; user, 2026-11-18, final) |
