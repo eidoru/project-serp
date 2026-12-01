@@ -85,7 +85,8 @@ If the country already has a map, check its cities match the *Cities* row and yo
    report; the answer goes in the *Map borders approved* row.
 5. **Reusing a map already on the site** (user, Taiwan 2026-12-01: "reuse the existing Taiwan map on the web page"): save
    its SVG(s) and CSS into `map/` and add a `reuse` block to `map-config.json` (`svg`, `css`, `from`); `check` then needs no
-   geoBoundaries data and no `page` block, and every product of the country shows that map.
+   geoBoundaries data and no `page` block, and every product of the country shows that map. (Taiwan redrew its map the
+   same day: a reused SVG can't take the shared looks such as the floating map; the builders don't inline one yet, ideas #40.)
 
 ---
 

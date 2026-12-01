@@ -41,7 +41,7 @@ buttons and the T8 CTA panel (pick-colours on each crop). `c` darkened from #D64
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"n": "#0B1622", "ink": "#4A5969", "mut": "#627180", "d": "#074244", "t": "#0C5757", "tl": "#2C9892", "c": "#C93B2A", "r": "#EB4C36", "b": "#2990F2", "gr": "#3F974C", "p": "#8345CC", "g": "#F0A21E", "sea": "#E3EFEE", "peach": "#FBEFE4", "cr": "#F9F9F7"}` | the page wrapper's colour variables |
-| `ROT` | `["t", "r", "b", "gr", "p", "g"]` | region / pin colours (the reused map keeps its own colours) |
+| `ROT` | `["t", "r", "b", "gr", "p", "g"]` | map pin colours by region (Northern teal · Central blue · Southern red · Eastern purple · Islands amber, as T7 §03); the region tints are fixed in `map-config.json` → `page.style.dists` |
 | `CARDS` | `["r", "b", "gr", "p", "g", "tl"]` | card and icon colour rotation, as the mock-ups' icon rows |
 
 `n` headings · `ink` body · `mut` small print · `d` deep teal (CTA panel, day-1 header, dark bands) · `t` teal (labels'
@@ -76,10 +76,10 @@ teal. One row per section (the section map has the words):
 | 19 | Resources | pale teal; 5 pastel cards + red notice bar "PowerPoint slides are not provided…" (T5 §04–05); photo in the header row |
 | 20 | Pricing | peach; 4 white cards, round tinted icon, serif title, serif price, coloured button each (teal, blue, amber, purple); discount bar (T6 §01–02) |
 | 21 | Evidence | cream; photo left, 4 proof cards 2×2 |
-| 22 | Reviews | white band; 3 white cards: big teal quote marks, quote, hairline, logo + company (T6 §03 without stars or "Verified") |
+| 22 | Reviews | white band; 3 white cards: big teal quote marks, quote, hairline, logo in **one equal box for all three** (user, 2026-12-01) + company (T6 §03 without stars or "Verified") |
 | 23 | FAQ | cream; two columns of 5 numbered rows with chevrons, closed (T7 §01) |
 | 24 | Top 6 courses | pale teal; 6 cards 3×2: tinted colour header with a big icon, icon tile overlapping, title, line, round arrow (T7 §02) |
-| 25 | Locations | cream; 5 region cards with coloured pins left, the reused Taiwan map right (T7 §03) |
+| 25 | Locations | cream; 5 region cards with coloured pins left, the country map right: floating, no card, one pastel per region (`C/map/`, user 2026-12-01) (T7 §03) |
 | 26 | CTA | deep teal panel, IMG-11 on the right fading into the teal; serif H2 white; red + white-outline buttons; hand line; 3 points (T8 §02) |
 | 27 | Process | white band; 5 numbered cards with › between (T8 §01) |
 | 28 | Get in touch | cream; white form card left, pale-teal contact panel right with 4 icon rows (T8 §03) |

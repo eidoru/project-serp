@@ -57,13 +57,13 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Field | Value |
 |---|---|
 | Cities | 17 locations in 5 regions (the live course page, 2026-12-01): **Northern** Taipei, New Taipei, Keelung, Taoyuan, Hsinchu, Yilan · **Central** Taichung, Changhua, Miaoli, Nantou · **Southern** Chiayi, Tainan, Kaohsiung, Pingtung · **Eastern** Hualien, Taitung · **Outlying islands** Magong (Penghu). Site title: Taipei, Kaohsiung, Taichung, Tainan, Banqiao |
-| Map | **reused** from the live course page (user, 2026-12-01): `map/taiwan-map-fan.svg` (desktop, 10 labels) + `map/taiwan-map-dot.svg` (phones) + `map/taiwan-map.css`; `map-config.json` → `reuse`. No geoBoundaries data |
-| Map borders approved | 2026-12-01 (user: reuse the page's existing map) |
+| Map | `map/taiwan-map.json` (geoBoundaries TWN, clipped to the main island + Penghu) + the `page` block of `map/map-config.json`: **floating, no card, one pastel per region** (user, 2026-12-01: "redraw the map. It should be transparent and floating. Apply this for the other Taiwan pages"), 17 places in 5 regions; preview `map/taiwan-map-preview.png`. Every Taiwan product draws this map (the live Lunch Talk and Customized pages still show their own until their jobs swap it) |
+| Map borders approved | pending: the 2026-12-01 redraw (preview sent to the user) |
 | Contact details | from the live course page §28 (2026-12-01): office 60 Paya Lebar Road, #07-54, Singapore 409051 (a virtual office: meetings online or at your premises) · phone +65 6714 6663 · contact@knowlesti.sg · Monday to Friday, 8:30am to 5:30pm Singapore Time (SGT, UTC+8). The Contact Us page shows only the email |
-| National goal or vision | none named on the site: the page says "Aligned with Taiwan's focus on skills, productivity and digital capability" (open question; never invent one) |
+| National goal or vision | none: the user, 2026-12-01: "No need to add national goals. In the templates, there are not national goals either. So skip it." (§3 has no named goal) |
 | Key sectors | semiconductors and electronics · advanced manufacturing · financial services · technology · retail · public sector (the live course page, 2026-12-01) |
 | Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
-| Stand-in images | the page already has final photos (2026-11-30): hero 82695 · team-meeting 82696 · team-solving-problem 82697 · region-taipei 82686 · team-leader 82698 · assessment 82699 · region-tainan 82700 · session 82701 · resources 82702 · region-kaohsiung 82685 · taipei-101-dusk 82688 · region-taichung 82703 |
+| Stand-in images | the 11 live photos are kept (user, 2026-12-01: "The 11 live photos are to be kept. If there are any changes to the design, depending on my decision, we will use new photos whenever necessary"): hero 82695 · team-meeting 82696 · team-solving-problem 82697 · region-taipei 82686 · team-leader 82698 · assessment 82699 · region-tainan 82700 · session 82701 · resources 82702 · region-kaohsiung 82685 · taipei-101-dusk 82688 (region-taichung 82703 not used) |
 
 ## Notes for this site
 -
@@ -79,12 +79,13 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Special run (user, 2026-12-01) | "Build on the existing web page; the design will be improved upon. Follow the same stages." + the mock-ups (`~/Downloads/Taiwan/corporate-training/`, 8 templates → `templates/`). The live page 82163 (already rebuilt 2026-11-30 outside this project, `.tw3`, all 28 sections) gives the words, facts, photos and map; the mock-ups give the improved look. Stage 2 keeps every fact and photo |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Taiwan |
 | Course staging page URL | https://taiwan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-taiwan/ |
-| Course staging post ID | **82163** (publish, `100-width.php`, featured 82695; built 2026-11-30 outside this project as `.tw3`, 28 sections; draft backup page 82709 "BACKUP 30 Nov 2026" exists) |
+| Course staging post ID | **82163** (live, `100-width.php`, featured 82695; built 2026-11-30 outside this project as `.tw3`; draft backup page 82709 "BACKUP 30 Nov 2026" exists). **Not edited in this run:** the user, 2026-12-01: "create a new page as a draft that serves as our testing area, not on the live page itself" → the test page (a draft, created at Stage 2) gets every save; ID below |
+| Test draft page (special run) | to be created at Stage 2 with `kti.create` (a draft, never published unless the user says so); its ID, edit URL and preview link go here |
 | Course staging edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=82163&action=edit |
-| Course form ID | **82707** "Taiwan: 21st Century Skills Course Enquiry" (exists, built 2026-11-30; kept, not re-imported: open question). Customized 82683 · Lunch Talk 82708 |
+| Course form ID | **82707** "Taiwan: 21st Century Skills Course Enquiry" (made 2026-11-30; kept, user 2026-12-01). Customized 82683 · Lunch Talk 82708 |
 | Currency | USD (the live course page, 2026-12-01) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | USD 679.97 per session · USD 289.97 · USD 439.97 · USD 589.97 per participant (the live course page §20, 2026-12-01); group discounts up to 40% for more than 2 |
-| Top 6 course categories | as the live page §24 (2026-12-01): Leadership in Digital Transformation · Leadership and Influence · Communication Skills for Business Executives · Critical Thinking Skills · Emotional Intelligence · Time Management (course pages, not category pages: open question) |
+| Top 6 course categories | category pages (user, 2026-12-01: "Use category pages"): Interpersonal Communication Skills https://taiwan.knowlesti.com/interpersonal-communication-skills-training-courses-workshops-in-taiwan/ (30 course links) · Leadership https://taiwan.knowlesti.com/leadership-training-courses-in-taiwan/ (44) · hub tabs (no page with content): Problem Solving & Decision Making `#tab-00648c0cedb1c9c94d5` (12) · Teamwork and Collaboration `#tab-2a50de5ad2da7f3d9cf` (16) · Personal Development `#tab-f932085f08a537d2624` (108) · Organisation Level `#tab-e49a714cf8abcef4bf2` (78), on https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/. The 45 other "… Skills Training Courses & Workshops in Taiwan" pages are empty (title only, 2026-12-01): never link them |
 | Image library | ← IMG-01…IMG-11 (+12, 13) Media IDs, filled at Stage 4 (`products/corporate-training/rules/course-checklist.md` → Images) |
 
 Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unless a job command says otherwise; note

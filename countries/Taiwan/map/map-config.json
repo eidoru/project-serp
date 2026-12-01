@@ -4,13 +4,244 @@
   "out": "taiwan-map.json",
   "tolerance_deg": 0.0012,
   "min_area": 2e-05,
-  "groups": {},
-  "places": {},
-  "reuse": {
-    "from": "the live course page 82163 (sha 9c6ea94de4271348, built 2026-11-30 outside this project), section 'Nationwide coverage with local insight'",
-    "note": "user, 2026-12-01: 'If possible, let's reuse the existing Taiwan map on the web page.' No geoBoundaries data or drawn `page` block: every Taiwan product shows these SVGs. The fan map labels 10 cities; the dot map (phones) marks 13; the list beside it names 17 locations in 5 regions (DOMAIN.md → Cities).",
-    "svg": ["taiwan-map-fan.svg", "taiwan-map-dot.svg"],
-    "css": "taiwan-map.css",
-    "section": "taiwan-map-section.html"
+  "groups": {
+    "Taipei": "Northern Taiwan",
+    "New Taipei": "Northern Taiwan",
+    "Keelung": "Northern Taiwan",
+    "Taoyuan": "Northern Taiwan",
+    "Hsinchu": "Northern Taiwan",
+    "Hsinchu County": "Northern Taiwan",
+    "Yilan County": "Northern Taiwan",
+    "Miaoli County": "Central Taiwan",
+    "Taichung": "Central Taiwan",
+    "Changhua County": "Central Taiwan",
+    "Nantou County": "Central Taiwan",
+    "Yunlin County": "Central Taiwan",
+    "Chiayi": "Southern Taiwan",
+    "Chiayi County": "Southern Taiwan",
+    "Tainan": "Southern Taiwan",
+    "Kaohsiung": "Southern Taiwan",
+    "Pingtung County": "Southern Taiwan",
+    "Hualien County": "Eastern Taiwan",
+    "Taitung County": "Eastern Taiwan",
+    "Penghu": "Outlying Islands",
+    "Kinmen": "Outlying Islands",
+    "Matsu Islands": "Outlying Islands"
+  },
+  "places": {
+    "Taipei": [
+      121.5637,
+      25.0375
+    ],
+    "New Taipei": [
+      121.4657,
+      25.012
+    ],
+    "Keelung": [
+      121.7447,
+      25.1317
+    ],
+    "Taoyuan": [
+      121.301,
+      24.993
+    ],
+    "Hsinchu": [
+      120.9687,
+      24.8066
+    ],
+    "Yilan": [
+      121.7533,
+      24.752
+    ],
+    "Taichung": [
+      120.6478,
+      24.1632
+    ],
+    "Changhua": [
+      120.5423,
+      24.0808
+    ],
+    "Miaoli": [
+      120.8192,
+      24.5615
+    ],
+    "Nantou": [
+      120.6837,
+      23.91
+    ],
+    "Chiayi": [
+      120.4535,
+      23.4811
+    ],
+    "Tainan": [
+      120.185,
+      22.9912
+    ],
+    "Kaohsiung": [
+      120.312,
+      22.6203
+    ],
+    "Pingtung": [
+      120.4916,
+      22.6628
+    ],
+    "Hualien": [
+      121.6068,
+      23.9821
+    ],
+    "Taitung": [
+      121.1457,
+      22.756
+    ],
+    "Magong": [
+      119.5785,
+      23.5664
+    ]
+  },
+  "note": "2026-12-01: the live page's map was reused first, then the user: 'Actually, let's redraw the map. It should be transparent and floating. Apply this for the other Taiwan pages.' Kinmen and Matsu are outside the clip box (far off the main island); Penghu (Magong) is shown.",
+  "clip": [
+    119.2,
+    21.8,
+    122.2,
+    25.4
+  ],
+  "page": {
+    "reference": "Taiwan course mock-up template-7 §3 (region-tinted map, pins by region) + the live page's 17 places in 5 regions (2026-12-01)",
+    "projection": {
+      "lon0": 119.25,
+      "lat0": 25.42,
+      "k": 170.0
+    },
+    "viewBox": [
+      -78,
+      -34,
+      570,
+      640
+    ],
+    "borders": true,
+    "simplify": {
+      "outline": 0.5,
+      "borders": 0.6,
+      "min_ring": 0
+    },
+    "regions": [
+      [
+        "Northern Taiwan",
+        [
+          "Taipei",
+          "New Taipei",
+          "Keelung",
+          "Taoyuan",
+          "Hsinchu",
+          "Yilan"
+        ]
+      ],
+      [
+        "Central Taiwan",
+        [
+          "Miaoli",
+          "Taichung",
+          "Changhua",
+          "Nantou"
+        ]
+      ],
+      [
+        "Southern Taiwan",
+        [
+          "Chiayi",
+          "Tainan",
+          "Kaohsiung",
+          "Pingtung"
+        ]
+      ],
+      [
+        "Eastern Taiwan",
+        [
+          "Hualien",
+          "Taitung"
+        ]
+      ],
+      [
+        "Outlying Islands",
+        [
+          "Magong"
+        ]
+      ]
+    ],
+    "show": {
+      "Magong": "Magong (Penghu)"
+    },
+    "labels": {
+      "Taoyuan": "l",
+      "Hsinchu": "l",
+      "Changhua": "l",
+      "Chiayi": "l",
+      "Tainan": "l",
+      "Kaohsiung": "l",
+      "Magong": "b",
+      "Miaoli": "l"
+    },
+    "leaders": {
+      "Taipei": [
+        -34,
+        -36
+      ],
+      "New Taipei": [
+        4,
+        58
+      ]
+    },
+    "pin_r": 7,
+    "label_off": [
+      13,
+      -8
+    ],
+    "style": {
+      "edge": "#9CB8B4",
+      "edge_w": 1.3,
+      "borders": "#fff",
+      "borders_w": 1.4,
+      "borders_op": 0.9,
+      "label": "#0B1622",
+      "label_size": 15,
+      "label_weight": 700,
+      "halo": "#fff",
+      "halo_w": 4,
+      "depth": "#8FAFAA",
+      "shadow": "#074244",
+      "shadow_op": 0.24,
+      "dists": [
+        "#D7ECEA",
+        "#DDEDD3",
+        "#FBEFC8",
+        "#FBEFC8",
+        "#FBE3D6",
+        "#D7ECEA",
+        "#DDEDD3",
+        "#DDEDD3",
+        "#FBE3D6",
+        "#E6DDF3",
+        "#E6DDF3",
+        "#FBEFC8",
+        "#DDEDD3",
+        "#FBE3D6",
+        "#D7ECEA",
+        "#D7ECEA",
+        "#DDEDD3",
+        "#D7ECEA",
+        "#D7ECEA",
+        "#FBE3D6",
+        "#D7ECEA",
+        "#FBE3D6"
+      ]
+    },
+    "float": {
+      "dx": 6,
+      "dy": 18,
+      "blur": 9,
+      "depth": 5
+    },
+    "districts": true,
+    "float_note": "2026-12-01 (user: 'let's redraw the map. It should be transparent and floating. Apply this for the other Taiwan pages.'): floating, no card behind it, one pastel per region (dists = each county's region tint, in the data's order); pins take each page's region colours"
   }
 }

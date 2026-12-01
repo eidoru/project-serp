@@ -4,7 +4,7 @@ Page **82163** (live; built 2026-11-30 outside this project as `.tw3`, all 28 ch
 (raw sha `8961758331bc55bb`, saved sha `9c6ea94de4271348`). Look: `DESIGN.md`. Slices: `templates/sections/` (28).
 **Special run** (user, 2026-12-01): "build on the existing web page; the design will be improved upon; follow the same
 stages" + the mock-ups in `~/Downloads/Taiwan/corporate-training/`. So: **the live page's words, facts, photos and map
-stay; the mock-ups give the new look** (Q1). The Stage 2 build moves the page to the `ctc-` markup contract.
+stay; the mock-ups give the new look** (Q1). **Every save goes to a new draft test page, not to 82163** (A2).
 
 ## SEO
 - H1: 21st Century Skills in the Workplace Training Course in Taiwan
@@ -20,7 +20,7 @@ T = mock-up and section (`T1a` = `template-1-s01`, `T5d` = `template-5-s04` …)
 |---|---|---|---|---|---|
 | 1 | Hero | T1a | live | Keep serif H1 left, photo right with 5 floating skill chips (new words: the mock-up's), red + teal-outline buttons, teal-tint 4-fact strip. ✍ | IMG-01 |
 | 2 | Glance | T1c header + T1b tiles | live (+ answer, new from the live focus line) | Keep the split header (H2 left, paragraphs right) and big-icon tiles: 6 → **3** (Focus · Designed for · Outcomes). ⫶ | — |
-| 3 | Why it matters | **Add** (T6d pastel cards) | live | 4 pastel point cards; national goal: Q4 | — |
+| 3 | Why it matters | **Add** (T6d pastel cards) | live | 4 pastel point cards; **no named national goal** (user, A4) | — |
 | 4 | Challenges | T2b | live | Keep 6 "From → To" pairs (challenge → result) with the capability as a chip; T2b's 6 pairs replaced by the live 6. ✍ | — |
 | 5 | Outcomes | T2c | live | 8 → **6** cards in one row, teal banner (T2c's "A stronger organisation starts with your people.") | — |
 | 6 | Apply | T4a | live labels + **new** "how / result" lines (from T4a) | Keep the 3-column table, 8 rows = the live 8 areas; photo in the header row | IMG-02 |
@@ -39,10 +39,10 @@ T = mock-up and section (`T1a` = `template-1-s01`, `T5d` = `template-5-s04` …)
 | 19 | Resources | T5d + T5e | live | 7 → **5** cards; keep the red notice bar (live "PowerPoint slides are not provided…"). ✍ | IMG-09 |
 | 20 | Pricing | T6a + T6b | live + DOMAIN prices | Keep 4 cards with round icons and coloured buttons (→ form), discount bar. Mock-up `$` prices → **USD 679.97 · 289.97 · 439.97 · 589.97**. ⫶ | — |
 | 21 | Evidence | **Add** (T6d cards) | live | photo left, 4 proof cards 2×2 | IMG-10 |
-| 22 | Reviews | T6c | live | 4 invented reviews (Google, stars, "Verified Review") → **3 real** ones (Q6), logo + quote + company. ✍ | — |
+| 22 | Reviews | T6c | live + 1 swap | 4 invented reviews (Google, stars, "Verified Review") → **3 real** ones: KJ FEM · SUSS · **Pulau Sambu** (was Mitsubishi Elevator, A6); logos in **one equal box**, quote, company. ✍ | — |
 | 23 | FAQ | T7a | live | 20 → **10**, two numbered columns, chevrons, all closed. ⫶ | — |
-| 24 | Top 6 courses | T7b | live (links: Q5) | Keep 6 cards with header, icon tile and round arrow; photo headers → tinted colour headers with a big icon | — |
-| 25 | Locations | T7c | live | Keep region cards left + map right; **the live page's map** (user, 2026-12-01), 5 regions / 17 places. ✍ | — |
+| 24 | Top 6 courses | T7b | **6 categories** (A5) | Keep 6 cards with header, icon tile and round arrow; photo headers → tinted colour headers with a big icon (new photos only if you ask, A3); 2 category pages + 4 hub tabs | — |
+| 25 | Locations | T7c | live | Keep region cards left + map right; **the country's redrawn map: floating, no card, one pastel per region** (A9), 5 regions / 17 places. ✍ | — |
 | 26 | CTA | T8b | live | Keep the deep-teal panel, photo right fading in, red + white-outline buttons, 3 points | IMG-11 |
 | 27 | Process | T8a | live | Keep 5 numbered cards with ›. ⫶ | — |
 | 28 | Get in touch | T8c | live | mock-up form → **Forminator 82707** (ours); contact panel = the live office, phone, email, hours (mock-up +886 phone, enquiry@ email and website dropped: invented). ✍ | — |
@@ -63,30 +63,26 @@ Dropped or merged mock-up sections: T1c's 5 skill cards (= §5) · T3a "Two-day 
 - Spelling UK, as the live page (organisation, programme, customised).
 
 ## Images
-The live page's 11 photos (2026-11-30) fill IMG-01…IMG-11 (`live_words.images`, Media IDs in `DOMAIN.md`); they are the
-final photos, not stand-ins (Q3). IMG-12/13 not used. The §28 Taichung photo (82703) is dropped (the mock-up has none there).
+The live page's 11 photos (2026-11-30) fill IMG-01…IMG-11 (`live_words.images`, Media IDs in `DOMAIN.md`) and are kept
+(A3); a design change that needs another photo gets a new one only when you decide so. IMG-12/13 not used. The §28 Taichung photo (82703) is dropped (the mock-up has none there).
 
-## Open questions (the default is used unless you say otherwise)
-1. **Words:** keep the live page's words (they differ from `fixed-content.json` in §10–§17, §19–§21, §27, §28, e.g. §17
-   "Learn · See · Practise · Apply · Reflect" instead of the fixed "Engage … Sustain"; §16 "At an arranged venue" instead
-   of "Public scheduled sessions"). → *Default: the live words; the mock-ups change only the look.*
-2. **Markup:** rebuild with this project's course builder (`ctc-` classes, `kti.check` contract, the global footer)
-   instead of patching the `.tw3` HTML. → *Default: rebuild; one paste replaces the code block (revisions keep the old).*
-3. **Photos:** the 11 live photos stay as the final images; Stage 4 then only checks ratios, alt text and the featured
-   image, and asks for new images only where a new shape crops one badly. → *Default: keep them.*
-4. **National goal (§3):** the site names none (the live point says "Supporting a changing economy"). Taiwan's
-   "Six Core Strategic Industries" programme (Executive Yuan) could be named once you confirm it. → *Default: the live
-   wording, no named programme.*
-5. **Top 6 (§24):** the live cards link to 6 course pages, not category pages (the checklist asks for categories;
-   `/leadership-training-courses-in-taiwan/` is one). → *Default: keep the live links, each checked for content at Stage 2.*
-6. **Reviews (§22):** Mitsubishi Elevator's logo is too small to look sharp (Belize Tweaks 1). → *Default: KJ FEM and SUSS
-   stay; Mitsubishi is replaced by another real review of similar length with a sharp logo from the Taiwan reviews page.*
-7. **Language card (§12):** the mock-up offers "English, Mandarin or bilingual" delivery; no KTI page says so. →
-   *Default: left out.*
-8. **Form 82707** (made 2026-11-30, not from our reference export): kept as it is. → *Default: keep; say "re-import the
-   form" to replace it with a course copy of our reference form.*
-9. **Map:** the live map reused as it is (fan map with 10 labels on desktop, dot map on phones). → *Default: as now; its
-   colours restyled to the new palette only if they clash.*
+## Answers (user, 2026-12-01) and the one open question
+1. **Words:** *open.* You asked to see the differences first: `live-vs-standard.html` (106 differences in 18 sections:
+   live page vs `fixed-content.json`). Until you choose, the build uses the live words (`live_words`).
+2. **A new draft page as the testing area**, not the live page: Stage 2 creates it with `kti.create` (title = the H1, a
+   test slug), builds and saves there; 82163 stays as it is. Never published unless you say so. Rebuilt with this
+   project's course builder (`ctc-` markup, global footer).
+3. **Photos:** the 11 live photos are kept; new photos only where a design change you approve needs one.
+4. **National goal:** skipped ("the templates have none either").
+5. **Top 6:** category pages: Interpersonal Communication Skills and Leadership (real pages) + 4 hub tabs (Problem
+   Solving & Decision Making, Teamwork and Collaboration, Personal Development, Organisation Level); the other category
+   pages on the site are empty.
+6. **Reviews:** Mitsubishi Elevator → Pulau Sambu Singapore ("Yes. The trainer is positive, helpful, and engaging.");
+   all three logos shown in one equal-size box.
+7. **Language card:** left out.
+8. **Form 82707:** kept.
+9. **Map:** redrawn from real borders, floating with no card, each region its own pastel (`countries/Taiwan/map/`,
+   preview `taiwan-map-preview.png`); every Taiwan product uses it.
 
 ## Course facts (read by `build-page.py`)
 Keep it valid JSON; change it here, then rebuild. `live_words` holds the live page's words for the checklist's fixed
@@ -101,7 +97,7 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
   "sources": {
     "existing_page": "https://taiwan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-taiwan/ (live-page.html, raw sha 8961758331bc55bb, saved sha 9c6ea94de4271348; built 2026-11-30 outside this project as .tw3)",
     "templates": "templates/template-1.png … template-8.png (28 slices, 23 mock-up sections)",
-    "notes": "Special run (user, 2026-12-01): every word below is the live page's, except the corrections in the section map (module lines re-aligned, agenda day 2 split into one session per module, ethics line new). live_words = the live page's wording for sections the checklist calls fixed (Q2)."
+    "notes": "Special run (user, 2026-12-01): every word below is the live page's, except the corrections in the section map (module lines re-aligned, agenda day 2 split into one session per module, ethics line new). live_words = the live page's wording for sections the checklist calls fixed (Q2). Answers 2026-12-01 in 'Answers' above."
   },
   "hero": {
     "subtitle": "Build the skills modern work demands.",
@@ -134,7 +130,7 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         "icon": "flag",
         "title": "Supporting a changing economy",
         "line": "Build the transferable skills Taiwan's organisations need as technology, advanced manufacturing and new ways of working change.",
-        "national_goal": true
+        "national_goal": false
       },
       {
         "icon": "laptop",
@@ -154,7 +150,8 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         "line": "Invest in your people. Strengthen your tomorrow.",
         "national_goal": false
       }
-    ]
+    ],
+    "_note": "No named national goal (user, 2026-12-01: 'No need to add national goals… So skip it.')"
   },
   "challenges": {
     "label": "From challenges to business outcomes",
@@ -494,22 +491,23 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         "quote": "Yes. Very informational and fun. A good place for teaching and learning.",
         "company": "KJ FEM Pte. Ltd.",
         "logo": "https://taiwan.knowlesti.com/wp-content/uploads/2023/05/KJ-Fem-150x150-1.png",
-        "course": "(as the live page; not shown)"
+        "course": "Lead Generation Course (July 13, 2021)"
       },
       {
         "quote": "Yes. Many of the strategies shared are easy to remember and useful.",
         "company": "Singapore University of Social Sciences",
-        "logo": "https://taiwan.knowlesti.com/wp-content/uploads/2023/05/sussss-200x112-1.png",
-        "course": "(as the live page; not shown)"
+        "logo": "https://taiwan.knowlesti.com/wp-content/uploads/2023/05/sussss.png",
+        "course": "Encouraging Attention To Details Course"
       },
       {
-        "quote": "Trainer is very informative and makes the class interesting",
-        "company": "Mitsubishi Elevator",
-        "logo": "https://taiwan.knowlesti.com/wp-content/uploads/2023/05/Mitsubishi-elevator.png",
-        "course": "(as the live page; not shown)",
-        "replace": "logo too small (Belize Tweaks 1): another real review from the Taiwan reviews page with a sharp logo, similar length (Q6)"
+        "quote": "Yes. The trainer is positive, helpful, and engaging.",
+        "company": "Pulau Sambu Singapore Pte Ltd",
+        "logo": "https://taiwan.knowlesti.com/wp-content/uploads/2023/05/SAMBU-GROUP-200x62-1.png",
+        "course": "Telephone Etiquette Course (August 11, 2021)",
+        "_was": "Mitsubishi Elevator (logo 104×48, too small)"
       }
-    ]
+    ],
+    "_note": "User, 2026-12-01: 'Swap it. Make sure all review image sizes are the same too.' → every logo in one equal box (e.g. 120×56, object-fit contain, centred); sources: KJ FEM 150×150, SUSS 297×166 (the full file), Pulau Sambu 200×62. MOH Holdings (73 chars) was not used: on the reviews page its logo sits over a 'Singapore Police Force' attribution."
   },
   "courses": {
     "label": "Build the next layer of capability",
@@ -517,36 +515,43 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
     "intro": "Explore other popular training programmes to complement your team's development journey.",
     "cards": [
       {
-        "title": "Digital transformation",
-        "line": "Lead with confidence as technology changes.",
-        "url": "https://taiwan.knowlesti.com/leadership-in-digital-transformation-training-course-in-taiwan/"
-      },
-      {
-        "title": "Leadership skills",
-        "line": "Inspire people and drive positive change.",
-        "url": "https://taiwan.knowlesti.com/leadership-and-influence-training-course-in-taiwan/"
-      },
-      {
-        "title": "Effective communication",
+        "title": "Communication skills",
         "line": "Communicate with clarity and confidence.",
-        "url": "https://taiwan.knowlesti.com/communication-skills-for-business-executives-training-course-in-taiwan/"
+        "url": "https://taiwan.knowlesti.com/interpersonal-communication-skills-training-courses-workshops-in-taiwan/",
+        "icon": "chat"
       },
       {
-        "title": "Critical thinking and problem solving",
+        "title": "Leadership and management",
+        "line": "Inspire people and drive positive change.",
+        "url": "https://taiwan.knowlesti.com/leadership-training-courses-in-taiwan/",
+        "icon": "flag"
+      },
+      {
+        "title": "Problem solving and decision making",
         "line": "Think deeper and find better solutions.",
-        "url": "https://taiwan.knowlesti.com/critical-thinking-skills-training-course-in-taiwan/"
+        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-00648c0cedb1c9c94d5",
+        "icon": "bulb"
       },
       {
-        "title": "Emotional intelligence at work",
-        "line": "Build stronger working relationships.",
-        "url": "https://taiwan.knowlesti.com/emotional-intelligence-training-course-in-taiwan/"
+        "title": "Teamwork and collaboration",
+        "line": "Work better together across teams.",
+        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-2a50de5ad2da7f3d9cf",
+        "icon": "users"
       },
       {
-        "title": "Time management and productivity",
-        "line": "Plan, prioritise and get more done.",
-        "url": "https://taiwan.knowlesti.com/time-management-training-course-in-taiwan/"
+        "title": "Personal development",
+        "line": "Build stronger working relationships and habits.",
+        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-f932085f08a537d2624",
+        "icon": "seedling"
+      },
+      {
+        "title": "Organisation-level training",
+        "line": "Lead change, projects and performance.",
+        "url": "https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/#tab-e49a714cf8abcef4bf2",
+        "icon": "layers"
       }
-    ]
+    ],
+    "_note": "Category pages (user, 2026-12-01: 'Use category pages'): 2 real pages + 4 hub tabs (the matching category pages are empty). Titles from the categories; lines from the live cards where they fit, 2 new (teamwork, organisation-level)."
   },
   "hand": {
     "1": "Stronger people, brighter tomorrows",

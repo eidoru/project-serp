@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 1 | 2026-12-01 | 0 | Country + courses set up (special run: build on the live page); 82163 (sha 9c6ea94de4271348, raw 8961758331bc55bb) backed up to live-page.html; map reused from the page; form 82707 kept; check exits 0 | nothing |
 | 2 | 2026-12-01 | 1 | Mock-ups from ~/Downloads/Taiwan/corporate-training (8 → 28 slices); DESIGN.md + section-map.md (live words, new look, 9 open questions); SEO check OK; page sha 9c6ea94de4271348 unchanged | nothing |
+| 3 | 2026-12-01 | 1 | Answers recorded (test draft page, photos kept, no national goal, category pages, Pulau Sambu review + equal logo boxes, map redrawn floating); live-vs-standard.html; words still open; page sha 9c6ea94de4271348 unchanged | nothing |
