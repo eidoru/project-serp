@@ -15,3 +15,31 @@
 | 11 | 2026-12-01 | 4 | Alt text on the 5 photos (user OK; old live page = Media Library alts), stand-ins marked final → sha 0e52c14739cc39da; Team Size chevron 16px from the right edge (user) → sha 4acbfec723e4948b; logged-out check clean | live |
 | 12 | 2026-12-01 | — | Draft test page 82726 moved to Trash (user); live 80126 unchanged (sha 4acbfec723e4948b); mobile re-check on 80126 at 320/360/375/414/768/1024: clean | draft trashed |
 | 13 | 2026-12-01 | — | SEO re-check on 80126 (logged out): checklist items pass; old JSON-LD (EducationEvent, FAQPage) not restored (user: leave it out) | nothing |
+| 14 | 2026-12-01 | — | Audit check (read-only, session "All pages · Audit (resize)"): the side-menu column jump measured on 80126 at 10 widths; at a 1180 px window (850 px column) hero, workplace and delivery stack with 770×481 photo bands and the CTA photo is hidden; 1280 px (950 px column) stays side by side. 4 tweak items below; nothing saved | nothing |
+
+## Audit check, 2026-12-01 · side-menu column jump (read-only)
+
+Why: on taiwan.knowlesti.com the side menu appears from a ~1150 px window, so the page column is the window − 330 px
+(1180 → 850, 1280 → 950) and narrower than at 1024–1100 px windows (no side menu, column 1024–1100). Every side-by-side
+photo layout here sits in `@container lt (min-width:900px)` and the CTA photo is hidden by `@container lt
+(max-width:899px)` (`build-page.py` line 452), so **windows of about 1150–1229 px** get the tablet layout
+(`shared/rules/layout-rules.md` → Responsive, "Side-header sites"). Measured on live 80126, logged out, with
+`kti.layoutAt`-style frames at 320 · 375 · 768 · 1024 · 1100 · 1180 · 1280 · 1366 · 1440 · 1920.
+
+| Section | 1100 px window (col 1100) | 1180 px window (col 850) | 1280 px window (col 950) | 1440 (col 1110) |
+|---|---|---|---|---|
+| `lt-hero` IMG-01 | side by side, 572×582, section 582 tall | **stacked**: photo under the text 770×481, section **1075** | side by side, but photo 494×**714** (portrait), section 714 | 577×584, 584 |
+| `lt-workplace` IMG-02 | side column 378×479, section 876 | **stacked** 770×481, section **1279** | side column 321×588, section 979 | 382×478, 875 |
+| `lt-delivery` IMG-03 | side 412×232, section 759 | **stacked** 770×481, section **1293** | side 349×196, 797 | 416×234, 761 |
+| `lt-cta` IMG-04 (`lt-cta__bg`) | side 550×487, section 487 | **photo hidden** (≤899 rule) | side 475×564, 564 | 555×488, 488 |
+| `lt-contact` IMG-05 | aside 409×291, section 1182 | aside under/over the form, photo 770×200, section **1851** | aside 348×292, 1240 | 413×291, 1182 |
+
+320 / 375: no photos shown (as designed). 768: everything stacked (tablet, as designed). 1366 (col 1036) and 1920: side by side, normal.
+
+**Tweak items for the next Lunch Talk tweak session** (fix as the Customized page's Tweaks 7 did, 2026-12-01):
+1. Hero: keep the side-by-side hero (`min-width:900px` block) down to a 768 px column; stack only ≤767px.
+2. CTA: show the CTA photo and keep it side by side down to 768 px (move the `max-width:899px` hide to `max-width:767px`).
+3. Workplace and delivery: side by side down to 768 px too, so 1150–1229 px windows don't get 770×481 photo bands.
+4. Hero at 850–950 px columns: the photo column turns portrait (494×714 at 1280) and the section grows from ~584 to
+   ~714–1075 px; cap the hero height (or the copy's width) so it stays near its 1440 px height. Re-run the report at
+   1180 and 1280 after the fix.

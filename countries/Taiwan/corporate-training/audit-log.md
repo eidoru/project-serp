@@ -19,3 +19,39 @@
 | 15 | 2026-12-01 | 3 | Hero facts fix: icon tiles centred (leftover span rules removed), titles seated on their lines; 2 saves; sha 3906be8c5d2b80c5; 82163 untouched | draft saved |
 | 16 | 2026-12-01 | 3 | Hero facts: shorter wording (user's pick) at 15/13px, nothing wraps, 4 equal facts; 1 save; report clean at 5 widths; sha d04101072cfe9e01; 82163 untouched | draft saved |
 | 17 | 2026-12-01 | 3 | Signed off (user). Final page saved over live 82163 (sha 9c6ea94de4271348 → d04101072cfe9e01, first paste over the backed-up raw 8961758331bc55bb); live report clean logged out at 5 widths; draft 82720 moved to the trash | live |
+| 17 | 2026-12-01 | — | Audit check (read-only, session "All pages · Audit (resize)"): the side-menu column jump measured on draft 82720 (signed-in preview) at 10 widths; at a 1180 px window (850 px column) all 11 photo sections stack with 770×481 photo bands (pages ~1.4–1.8× taller) and the CTA photo is hidden; 1280 px (950 px column) stays side by side. 4 tweak items below; nothing saved; 82163 untouched | nothing |
+
+## Audit check, 2026-12-01 · side-menu column jump (read-only)
+
+Why: on taiwan.knowlesti.com the side menu appears from a ~1150 px window, so the page column is the window − 330 px
+(1180 → 850, 1280 → 950) and narrower than at 1024–1100 px windows (no side menu). Every side-by-side photo layout here
+sits in `@container ctc (min-width:900px)` and the CTA photo is hidden by `@container ctc (max-width:899px)`
+(`build-page.py` line 419), so **windows of about 1150–1229 px** get the tablet layout (`shared/rules/layout-rules.md`
+→ Responsive, "Side-header sites"). Measured on the test draft 82720 (preview, signed in, side menu shown) at
+320 · 375 · 768 · 1024 · 1100 · 1180 · 1280 · 1366 · 1440 · 1920.
+
+| Section | 1100 px window (col 1100) | 1180 px window (col 850) | 1280 px window (col 950) | 1440 (col 1110) |
+|---|---|---|---|---|
+| `ctc-hero` IMG-01 + blur backdrop | side 572×556, section 648 | **stacked** 770×433, section **1025** | side 494×608, 700 | 577×559, 651 |
+| `ctc-apply` IMG-02 | side 412×232, 856 | **stacked** 770×481, **1526** | side 349×196, but section **1066** | 416×234, 858 |
+| `ctc-scenarios` IMG-03 | side column 398×553, 850 | **stacked** 770×481, **1253** | 338×598, 889 | 402×553, 850 |
+| `ctc-choose` IMG-04 | 398×721, 1059 | **stacked** 770×481, **1399** | 338×722, 1013 | 402×721, 1060 |
+| `ctc-audience` IMG-05 | 412×232, 933 | **stacked** 770×481, **1396** | 349×196, 937 | 416×234, 936 |
+| `ctc-assess` IMG-06 | 398×431, 728 | **stacked** 770×481, **1176** | 338×520, 811 | 402×431, 728 |
+| `ctc-local` IMG-07 | 398×521, 845 | **stacked** 770×481, **1270** | 338×610, 929 | 402×521, 845 |
+| `ctc-formats` IMG-08 | 398×484, 781 | **stacked** 770×481, **1206** | 338×484, 775 | 402×484, 781 |
+| `ctc-resources` IMG-09 | 412×232, 720 | **stacked** 770×481, **1278** | 349×196, 818 | 416×234, 722 |
+| `ctc-evidence` IMG-10 | 398×431, 769 | **stacked** 770×481, **1176** | 338×476, 767 | 402×431, 770 |
+| `ctc-cta` IMG-11 (`ctc-cta__bg`) | side 550×467, 467 | **photo hidden** (≤899 rule) | side 475×562, 562 | 555×468, 468 |
+| `ctc-enquire` IMG-12 | aside 391×184, 1064 | aside stacked, photo 768×432, **2023** | 332×165, 1106 | 395×204, 1064 |
+
+320 / 375: no photos shown (as designed). 768: everything stacked (tablet, as designed). 1366 (col 1036) and 1920: side by side, normal.
+
+**Tweak items for the next course page tweak session** (fix as the Customized page's Tweaks 7 did, 2026-12-01; saves go to 82720):
+1. Hero: side by side (the `min-width:900px` hero block) down to a 768 px column; stack only ≤767px.
+2. CTA: show the CTA photo and keep it side by side down to 768 px (move the `max-width:899px` hide to `max-width:767px`).
+3. The 9 content sections with a photo (apply · scenarios · choose · audience · assess · local · formats · resources ·
+   evidence) and the enquiry aside: keep their two-column layouts down to 768 px, so 1150–1229 px windows don't get
+   nine 770×481 photo bands (the page grows by ~4,500 px at 1180).
+4. At 950 px columns the two-column sections already grow (apply 858 → 1066, CTA 468 → 562, scenarios photo 598 tall);
+   after items 1–3, check 1180 and 1280 again and cap photo heights where a section grows more than ~20 %.
