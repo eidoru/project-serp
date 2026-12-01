@@ -1127,7 +1127,26 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         82688,
         "taipei-101-dusk.webp"
       ]
-    }
+    },
+    "hero_facts_short": [
+      [
+        "2 days",
+        "In-person or virtual"
+      ],
+      [
+        "1 to 25 participants",
+        "Small, focused groups"
+      ],
+      [
+        "Real-world results",
+        "Applied from day one"
+      ],
+      [
+        "Across Taiwan",
+        "Onsite, virtual or a venue"
+      ]
+    ],
+    "_hero_facts_short_note": "Hero strip only (user, 2026-12-01: shorter wording so the four equal facts never wrap, 15/13px; each text measured under 160px at 1440). hero_facts keeps the live wording for the glance chips and the contact card."
   }
 }
 ```

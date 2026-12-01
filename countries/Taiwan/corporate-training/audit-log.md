@@ -17,3 +17,4 @@
 | 13 | 2026-12-01 | 3 | Tweaks 7: hero fact cards, why header left-aligned, longer CTA lines 01/02; 1 save; sha 397fa4574c1b407f; 82163 untouched | draft saved |
 | 14 | 2026-12-01 | 3 | Tweaks 7 follow-up: CTA lines 01/02 to 2 lines; hero facts strip back to the domains' pattern (deep-green bar, icon tiles, dividers); 2 saves; report clean at 5 widths; sha 0a9a7cbc3dbd9ce7; 82163 untouched | draft saved |
 | 15 | 2026-12-01 | 3 | Hero facts fix: icon tiles centred (leftover span rules removed), titles seated on their lines; 2 saves; sha 3906be8c5d2b80c5; 82163 untouched | draft saved |
+| 16 | 2026-12-01 | 3 | Hero facts: shorter wording (user's pick) at 15/13px, nothing wraps, 4 equal facts; 1 save; report clean at 5 widths; sha d04101072cfe9e01; 82163 untouched | draft saved |

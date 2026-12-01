@@ -3,6 +3,13 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 7d · hero facts wording · 2026-12-01 · draft saved (sha 3906be8c5d2b80c5 → d04101072cfe9e01)
+User: the strip still looks odd from the wrapping; "Can we try reducing the font size?" Measured: at 1440 each fact is 254px,
+and even at 12px two texts wrapped. User chose shorter wording: the strip uses `hero_facts_short` (course facts) at 15/13px with
+a 44px tile, every text `nowrap` and under 160px: "2 days / In-person or virtual" · "1 to 25 participants / Small, focused
+groups" · "Real-world results / Applied from day one" · "Across Taiwan / Onsite, virtual or a venue". The glance chips and
+the contact card keep the live wording. Measured: no overflow, 4 × 254px; report clean at 5 widths.
+
 ## Round 7c · hero facts fix · 2026-12-01 · draft saved (sha 0a9a7cbc3dbd9ce7 → d07ad136e4461ce0 → 3906be8c5d2b80c5)
 User: "The hero facts strip looks ugly … The icons don't even align in the icon holder." Cause: leftover rules from Tweaks 5–6
 (`.ctc-fact>span{display:block}` and `{padding-left:36px}`) also hit the icon tile (a span), pushing the glyph off-centre.
