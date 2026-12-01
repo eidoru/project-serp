@@ -16,6 +16,7 @@
 | 12 | 2026-12-01 | — | Draft test page 82726 moved to Trash (user); live 80126 unchanged (sha 4acbfec723e4948b); mobile re-check on 80126 at 320/360/375/414/768/1024: clean | draft trashed |
 | 13 | 2026-12-01 | — | SEO re-check on 80126 (logged out): checklist items pass; old JSON-LD (EducationEvent, FAQPage) not restored (user: leave it out) | nothing |
 | 14 | 2026-12-01 | — | Audit check (read-only, session "All pages · Audit (resize)"): the side-menu column jump measured on 80126 at 10 widths; at a 1180 px window (850 px column) hero, workplace and delivery stack with 770×481 photo bands and the CTA photo is hidden; 1280 px (950 px column) stays side by side. 4 tweak items below; nothing saved | nothing |
+| 15 | 2026-12-01 | — | All pages · Tweaks 1: form 82724 compared with India's 82394 (full export diff): same fields, order, options, condition, settings and email body; only the country, `tw`, subject, From name and email colours differ. Nothing to fix (sha 4acbfec723e4948b) | nothing |
 
 ## Audit check, 2026-12-01 · side-menu column jump (read-only)
 
