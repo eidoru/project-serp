@@ -63,6 +63,7 @@ Dropped or merged mock-up sections: T1c's 5 skill cards (= §5) · T3a "Two-day 
 - Mock-up prices, stars, "Google Review", "Verified Review", the +886 phone and enquiry@knowlestraining.com → removed
   (Honesty). Section numbers "04." "05." dropped (D1). "Hake more balanced" (T4a) → "Make".
 - Spelling UK, as the live page (organisation, programme, customised).
+- **Tweaks 1 (user, 2026-12-01):** handwritten lines removed ("Remove all handwritten taglines") and the hero skill chips removed; the `hand` block and `hero.chips` below stay only as a record (the builder no longer uses them).
 
 ## Images
 The live page's 11 photos (2026-11-30) fill IMG-01…IMG-11 (`live_words.images`, Media IDs in `DOMAIN.md`) and are kept

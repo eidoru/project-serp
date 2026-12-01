@@ -37,7 +37,7 @@ These rules are behaviour and structure, and apply everywhere unless the user sa
 | U10 | **Button pairs (hero, CTA) sit side by side in one row**; size the text column so they fit. They stack only on phones. | 2026-11-18 |
 | U11 | Both "Browse" buttons say **"Browse Lunch Talk Topics"** and open the lunch-talks hub in a new tab. | 2026-11-18 |
 | U12 | Hero: no extra space under its content on wide screens (no min-height growth). | 2026-11-18 |
-| U13 | A photo beside a card grid is **exactly as tall as the grid** at every desktop width. | 2026-11-18 |
+| U13 | A photo beside a card grid is **exactly as tall as the grid** at every desktop width. The starter's base CSS gives `.x-grid` a 24px top margin: reset it (`margin:0`) on a grid beside a photo, or the grid sits 24px below the photo, and give the grid `grid-auto-rows:1fr` so its rows fill evenly (Taiwan course, Tweaks 1, 2026-12-01: "make sure the grid of cards span the height of the image", four sections) | 2026-11-18, 2026-12-01 |
 | U14 | Cards with a control under the title (e.g. sliders): give every title the same 2-line box so the controls line up. | 2026-11-18 |
 | U15 | Fill whitespace beside large visuals with copy, not air. | 2026-11-18 |
 | U16 | Photos over/behind text: **no colour overlays or hazes**; keep text readable with a soft text-shadow instead, and keep the photo recognisable (light blur at most). | 2026-11-18 |

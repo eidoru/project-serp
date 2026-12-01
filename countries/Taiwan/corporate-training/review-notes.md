@@ -3,6 +3,46 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 1 · Tweaks 1 · 2026-12-01 · draft saved (sha 9f578e90ba9b980f → f4b9662d78325019 → c15bc467b8d19f2f)
+**The list (user, `/course-page Taiwan tweaks`), numbered here:** 1 remove all handwritten taglines · 2 remove the icon cards
+round the hero image · 3 hero image spans its height with a seamless blur · 4 a better typography that fits the template ·
+5 redesign the course snapshot · 6 redesign "Why it matters in Taiwan" · 7 redesign "From challenges to business outcomes" ·
+8 fix the framework cards · 9 scenarios: cards span the photo's height · 10 redesign "Why organisations choose this course" ·
+11 assessment: cards span the photo · 12 adapting for Taiwan: cards span the photo · 13 facilitator matching card: too much
+white space, redesign · 14 agenda: day 1 white space, redesign · 15 pricing cards and discount card: redesign ·
+16 evidence: cards span the photo · 17 remove the "Training course" pill on the course cards · 18 locations cards too
+cramped, redesign · 19 CTA bottom strip: too much white space · 20 fix the aside card in Get in touch · 21 the page looks
+and feels the same as the existing live page.
+
+| # | What changed |
+|---|---|
+| 1, 2 | every `ctc-hand` line and the 5 hero chips removed (the Caveat font dropped) |
+| 3 | IMG-01 now fills the hero's right half from top to bottom; a blurred copy of it (CSS background, wide columns only) fades in first, then the sharp photo (smootherstep masks, U27), so the photo melts into the white |
+| 4 | headings Merriweather 700, measured (U31): ink ratios 10.86 / 14.62 vs the mock-ups' 10.84 / 14.46 (Source Serif 4: 10.21 / 13.97); body Inter (the live page) |
+| 5 | text left; one "Course at a glance" sheet right (deep-green header, three rows with icon tiles, fact chips) |
+| 6 | heading left, 4 numbered cards 2×2 right |
+| 7 | one table: challenge → capability pill → result, with the live column names ("Common challenge · Builds this capability · Typical result") |
+| 8 | clip-path chevrons replaced by step cards with "Step 01" pills and › in the gap (U26: 5 across only from a 1090px column) |
+| 9, 11, 12, 16 | the cause: the shared base CSS gives `.ctc-grid` a 24px top margin, so every grid sat 24px below its photo; reset, and the rows set to equal height (`grid-auto-rows:1fr`): grid and photo now share top and bottom |
+| 10 | photo left, the 6 reasons 2×3 right filling its height; both intro paragraphs under the H2 |
+| 13 | photo left; the 3 formats and facilitator matching as 4 row cards right, filling its height; facilitator matching tinted |
+| 14 | the session rows stretch, so day 1 (9 rows) fills the same height as day 2 (11 rows); solid day headers |
+| 15 | cards with a solid colour header (icon, title), the USD price and unit, the line; the per-card buttons gone; one deep-green "Group discounts up to 40%" band with the live discount text and "Request a quotation" |
+| 17 | pill removed |
+| 18 | the 5 cramped region cards → one roomy list (pin tile, region, places on one line) beside the map; the "several teams or sites" ticks in a panel under both |
+| 19 | the strip is one compact row of three (14px padding), equal columns with dividers |
+| 20 | the aside is a white "Contact us" card like the form card: deep-green header, the 4 contact rows, a mint "Delivered across Taiwan" foot; exactly the form's height (U28) |
+| 21 | the live page's palette (deep green `#12403C`, teal `#1D7A6C`, rust `#B5482A`, its accents), white / pale-mint bands, bordered white cards with solid icon tiles (`DESIGN.md` rewritten) |
+
+`kti.report` (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; 1 H1, 10 FAQs closed, form 82707 + reCAPTCHA,
+10 modules in the agenda, 4 prices, 3 reviews, 15 pins (the `/wp-admin/admin.php` 404 is still Forminator's signed-in
+edit link). Also fixed on the way: icon tiles inside text spans lost their glyphs (`.ctc-fact span` etc. now target the
+text only). Saved as the builder's own output (no hand edits on the page yet), sha checked each time.
+**Learned:** item 9/11/12/16's cause → `shared/rules/design-rules.md` U13 (reset the base `.x-grid` margin beside a
+photo). Taiwan's look (live feel, no handwritten lines, Merriweather) → `DESIGN.md`. The rest is one-off.
+Open, with its default: **typography** — Merriweather serif headings (template, measured) over the live page's Inter; if
+you meant the live page's Inter 800 headings too, say "Inter headings".
+
 ## Stage 2 · Build · 2026-12-01 · draft saved (sha c6cf16bef663c397 → 716742d0b8c9de61 → 06cf6f12b27e1c90 → 9f578e90ba9b980f)
 Built with `build-page.py` (words: the Course facts + `live_words`; look: `DESIGN.md`), created as a draft with
 `kti.create` (82720, slug `21st-century-skills-course-taiwan-test`, `100-width.php`), featured image 82695 (the hero),
