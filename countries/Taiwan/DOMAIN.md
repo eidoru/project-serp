@@ -71,7 +71,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | National goal or vision | none: the user, 2026-12-01: "No need to add national goals. In the templates, there are not national goals either. So skip it." (§3 has no named goal) |
 | Key sectors | semiconductors and electronics · advanced manufacturing · financial services · technology · retail · public sector (the live course page, 2026-12-01) |
 | Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
-| Stand-in images | the 11 live photos are kept (user, 2026-12-01: "The 11 live photos are to be kept. If there are any changes to the design, depending on my decision, we will use new photos whenever necessary"): hero 82695 · team-meeting 82696 · team-solving-problem 82697 · region-taipei 82686 · team-leader 82698 · assessment 82699 · region-tainan 82700 · session 82701 · resources 82702 · region-kaohsiung 82685 · taipei-101-dusk 82688 (region-taichung 82703 not used) |
+| Stand-in images | the 11 live photos are kept (user, 2026-12-01: "The 11 live photos are to be kept. If there are any changes to the design, depending on my decision, we will use new photos whenever necessary"): hero 82695 · team-meeting 82696 · team-solving-problem 82697 · region-taipei 82686 · team-leader 82698 · assessment 82699 · region-tainan 82700 · session 82701 · resources 82702 · region-kaohsiung 82685 · taipei-101-dusk 82688 · region-taichung 82703 (course page IMG-12 on the contact card since Tweaks 2, 2026-12-01) |
 
 ## Notes for this site
 -

@@ -64,10 +64,11 @@ Dropped or merged mock-up sections: T1c's 5 skill cards (= §5) · T3a "Two-day 
   (Honesty). Section numbers "04." "05." dropped (D1). "Hake more balanced" (T4a) → "Make".
 - Spelling UK, as the live page (organisation, programme, customised).
 - **Tweaks 1 (user, 2026-12-01):** handwritten lines removed ("Remove all handwritten taglines") and the hero skill chips removed; the `hand` block and `hero.chips` below stay only as a record (the builder no longer uses them).
+- **Tweaks 2 (user, 2026-12-01):** the stacked side labels removed too (`side_labels` kept as a record); §10 shows only the first intro paragraph ("Remove the second paragraph … starting in 'From the first diagnostic'"); §12 cards lead with a short answer said from the live lines: "None required" · "Foundation to intermediate" · "Bring real examples".
 
 ## Images
 The live page's 11 photos (2026-11-30) fill IMG-01…IMG-11 (`live_words.images`, Media IDs in `DOMAIN.md`) and are kept
-(A3); a design change that needs another photo gets a new one only when you decide so. IMG-12/13 not used. The §28 Taichung photo (82703) is dropped (the mock-up has none there).
+(A3); a design change that needs another photo gets a new one only when you decide so. IMG-13 not used. **IMG-12 = the live page's §28 Taichung photo (82703)**, back on the contact card at Tweaks 2 (user: "Consider adding an image on the contact us card, refer to live web").
 
 ## Answers (user, 2026-12-01)
 1. **Words:** the live page's words ("they both virtually mean the same thing"); the comparison stays in

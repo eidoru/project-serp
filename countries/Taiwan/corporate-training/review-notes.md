@@ -3,6 +3,41 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 2 · Tweaks 2 · 2026-12-01 · draft saved (sha c15bc467b8d19f2f → 0dee3828d5da1dcd)
+(Tweaks 1 and 2 both ran in the session "Course Page · Tweaks 2".) **The list (user), numbered here:** 0 keep Merriweather ·
+1 hero: blank white bar at the top, lower hero, strip closer to the buttons · 2 remove the taglines in all sections ·
+3 redesign the course snapshot (left side has too much space) · 4 "Delivered across Taiwan" must not wrap in the glance card ·
+5 redesign Why it matters · 6 redesign challenges → outcomes · 7 a card band only with a button (outcomes) · 8 a better design
+for Where these skills make a difference · 9 redesign the framework · 10 remove the second paragraph in Why organisations
+choose · 11 better prerequisite cards · 12 customisation icons: black on green · 13 one icon glyph colour everywhere ·
+14 redesign pricing · 15 lower CTA strip · 16 redesign the process cards · 17 the contact aside still has white space: add an
+image, as the live page.
+
+| # | What changed |
+|---|---|
+| 0 | Merriweather 700 kept |
+| 1 | the "bar" was the hero's 76px of empty space above the label (left half white, the photo starting at the top): 44px now, 32px under the buttons, the facts strip 12px padding; the hero is about 200px lower |
+| 2 | the stacked spaced-capital side labels (§2, 8, 11, 20, 23, 27) removed: no taglines of any kind are left |
+| 3, 4 | label + H2 left, the paragraphs right; the "Course at a glance" sheet spans the width: the 3 fact chips sit on its header line (no wrap), Focus · Designed for · Outcomes in 3 columns |
+| 5 | one panel: deep-green side (label, H2, intro), white side with the 4 points as icon rows |
+| 6 | 6 cards 3×2: tinted challenge header → capability pill → green-tick result |
+| 7 | the banner is now a centred serif statement between two teal hairlines (U34) |
+| 8 | photo left; the 8 situations as cards 2×4 right, filling its height (situation, how the skills help, example outcome) |
+| 9 | one deep-green panel with 5 numbered columns (amber number, icon tile, white text) |
+| 10 | only "We help organisations across Taiwan build…" kept |
+| 11 | tinted header (icon + uppercase label), the short answer in serif ("None required", "Foundation to intermediate", "Bring real examples", said from the live lines), the live line |
+| 12, 13 | the customisation card's amber colour had set dark glyphs on its teal tiles: white now; amber darkened to `#C47D08` so every solid tile carries a white glyph (U35) |
+| 14 | one price table of 4 columns with a colour bar, icon + serif title, line, USD price, unit; the discount band with "Request a quotation" |
+| 15 | strip 10px padding, title and line on one line (about 45px high) |
+| 16 | 5 numbered stops on a teal rail with a tinted card under each (U26); vertical on narrow columns |
+| 17 | IMG-12 = the live page's §28 photo (Taichung, Media 82703) fills the top of the contact card; the rows sit compact under the "Contact us" bar; card = form height (767px at 1440, U28) |
+
+`kti.report` (preview, signed in, 5 widths): clean; 1 H1, 10 FAQs closed, form 82707 + reCAPTCHA, 10 modules in the agenda,
+4 prices, 3 reviews, 15 pins. Saved as the builder's output, sha checked.
+**Learned:** U34 (a band only where there is a button) and U35 (one glyph colour per icon set: white, darken light accents)
+→ `shared/rules/design-rules.md` (the user said them as general rules; say "one-off" to keep them to Taiwan). Taiwan's look
+→ `DESIGN.md`; IMG-12 → `section-map.md` and `DOMAIN.md`.
+
 ## Round 1 · Tweaks 1 · 2026-12-01 · draft saved (sha 9f578e90ba9b980f → f4b9662d78325019 → c15bc467b8d19f2f)
 **The list (user, `/course-page Taiwan tweaks`), numbered here:** 1 remove all handwritten taglines · 2 remove the icon cards
 round the hero image · 3 hero image spans its height with a seamless blur · 4 a better typography that fits the template ·

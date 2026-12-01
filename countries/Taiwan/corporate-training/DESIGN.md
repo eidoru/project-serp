@@ -9,7 +9,7 @@ project) keeps its words, facts, photos and map; the test draft 82720 shows the 
 the same as the existing live web page"): white and pale-mint bands, deep-green headings and bands, one rust call to
 action, white cards with a hairline border, a soft shadow and a solid colour icon tile (on white sections the cards take
 their colour's pale tint, U29). People-first photos of Taiwanese professionals, Taipei 101 at the close. Airy spacing.
-**No handwritten lines** (user, Tweaks 1: "Remove all handwritten taglines") and no icon chips over the hero photo.
+**No handwritten lines** (user, Tweaks 1: "Remove all handwritten taglines"), **no stacked side labels** (Tweaks 2) and no icon chips over the hero photo. Every solid icon tile has a white glyph (U35); a band only where there is a button (U34).
 
 ## Fonts (Google Fonts, loaded by the page)
 | Use | Font | Notes |
@@ -20,12 +20,10 @@ their colour's pale tint, U29). People-first photos of Taiwanese professionals, 
 ## Motifs
 1. **Section header:** small UPPERCASE teal label (Inter 600, 12px, .2em) + a 36px hairline after it, the serif H2, one
    intro paragraph.
-2. **Stacked side label:** 3–4 spaced-capital lines at the header's top right with a short amber dash under it, on §2
-   (above the fact sheet), §8, §11, §20, §23, §27; hidden below a 1000px column.
+2. Stacked side labels: removed (Tweaks 2).
 3. **Cards:** one style (`.ctc-card`): solid rounded-square icon tile, Inter title, line; white on mint, tinted on white.
 4. **A photo beside a card grid** fills exactly the grid's height and the grid's rows are equal (§9, §10, §13, §14, §16, §21).
-5. **Step cards** with a coloured "Step 01" / "01" pill and `›` in the gap (framework, process); 5 across from a 1090px
-   column (cards ≥ 170px, U26), a vertical list below.
+5. **Panels instead of loose cards** where a section is one idea: §2 sheet, §3 why panel, §7 framework panel, §20 price table.
 6. **Card band** (D8): deep green, white round icon, rust button.
 7. Dropped: the Taipei 101 line drawings and corner triangles (U22), the "PEOPLE / SKILLS / …" bottom bars, the
    handwritten lines and the hero chips (Tweaks 1).
@@ -33,7 +31,7 @@ their colour's pale tint, U29). People-first photos of Taiwanese professionals, 
 ## Build values (read by `build-page.py`)
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"n": "#12403C", "ink": "#3F4B5F", "mut": "#5A6577", "d": "#12403C", "t": "#1D7A6C", "tl": "#0F7B5F", "c": "#B5482A", "r": "#D03A28", "b": "#2667C9", "gr": "#2E8B57", "p": "#6B3FA0", "g": "#F0A33A", "sea": "#F2F8F7", "peach": "#FDF1EC", "cr": "#FFFFFF"}` | the page wrapper's colour variables: **the live page 82163's palette** (Tweaks 1): deep green `#12403C` headings and bands, teal `#1D7A6C`, rust `#B5482A` buttons, white / pale-mint `#F2F8F7` sections, its red · blue · green · purple · amber accents |
+| `VARS` | `{"n": "#12403C", "ink": "#3F4B5F", "mut": "#5A6577", "d": "#12403C", "t": "#1D7A6C", "tl": "#0F7B5F", "c": "#B5482A", "r": "#D03A28", "b": "#2667C9", "gr": "#2E8B57", "p": "#6B3FA0", "g": "#C47D08", "sea": "#F2F8F7", "peach": "#FDF1EC", "cr": "#FFFFFF"}` | the page wrapper's colour variables: **the live page 82163's palette** (Tweaks 1): deep green `#12403C` headings and bands, teal `#1D7A6C`, rust `#B5482A` buttons, white / pale-mint `#F2F8F7` sections, its red · blue · green · purple accents; amber darkened to `#C47D08` so white glyphs read on it (Tweaks 2, U35) |
 | `ROT` | `["t", "gr", "r", "p", "g", "b"]` | map pin colours by region (Northern teal · Central green · Southern red · Eastern purple · Islands amber), matching the region tints fixed in `map-config.json` → `page.style.dists` |
 | `CARDS` | `["r", "b", "gr", "p", "g", "tl"]` | card and icon colour rotation |
 
@@ -46,18 +44,18 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white; serif H1 left; **IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself** (smootherstep masks, U27; Tweaks 1); rust + deep-green outline buttons; mint facts strip with 4 teal icon tiles |
-| 2 | Glance | mint; label, H2 and the two paragraphs left; a white "Course at a glance" sheet right (deep-green header, Focus · Designed for · Outcomes rows, a mint foot with 3 fact chips) (Tweaks 1) |
-| 3 | Why | white; heading left, 4 numbered tinted cards 2×2 right (Tweaks 1) |
-| 4 | Challenges | mint; one white table: challenge (red tile) → capability pill → result (green tick), column heads with icons; stacked rows on phones (Tweaks 1) |
-| 5 | Outcomes | white; 6 centred cards (3×2) + mint banner |
-| 6 | Apply | mint; photo in the header row; the 3-column table (white rows, mint head) |
-| 7 | Framework | white; 5 step cards, "Step 01" pills, › between (Tweaks 1) |
+| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons, then the mint facts strip with 4 teal icon tiles (Tweaks 2) |
+| 2 | Glance | mint; label + H2 left, the two paragraphs right; a full-width "Course at a glance" sheet: deep-green header with the 3 fact chips on the same line, then Focus · Designed for · Outcomes in 3 columns (Tweaks 2) |
+| 3 | Why | white; one panel: deep-green side with label, H2, intro; white side with 4 icon rows and dividers (Tweaks 2) |
+| 4 | Challenges | mint; 6 cards 3×2: tinted red header (challenge), capability pill, green-tick result (Tweaks 2) |
+| 5 | Outcomes | white; 6 centred cards (3×2); the banner line as a centred serif statement between two teal hairlines (no band, U34) |
+| 6 | Apply | mint; photo left, 8 situation cards 2×4 right filling its height (icon tile, situation, "How the skills help", "Example outcome") (Tweaks 2) |
+| 7 | Framework | white; one deep-green panel of 5 columns: amber number, icon tile, white title and line; a list below a 1000px column (Tweaks 2) |
 | 8 | Curriculum | mint; 10 white module cards 5×2 with round icons and numbers; card band "View detailed agenda" |
 | 9 | Scenarios | white; 2×2 cards left, photo right, same height |
 | 10 | Why choose | mint; the two intro paragraphs under the H2; photo left, 6 cards 2×3 right, same height (Tweaks 1) |
 | 11 | Audience | white; photo top right; two tinted panels (green "Ideal for", red "consider") with icon rows; band |
-| 12 | Prerequisites | mint; 3 white cards |
+| 12 | Prerequisites | mint; 3 white cards: tinted header (icon tile + uppercase label), the short answer in serif, the live line (Tweaks 2) |
 | 13 | Assessment | white; photo left, 4 numbered cards, same height |
 | 14 | Adapting for Taiwan | mint; photo left, 4 cards, same height |
 | 15 | Customisation | white; one column card (tinted header, 6 rows in 2 columns); band → the Customized page |
@@ -65,13 +63,13 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 | 17 | How participants learn | white; 5 centred cards |
 | 18 | Agenda | mint; two day cards with solid teal / blue headers; rows stretch so both cards fill the same height (Tweaks 1); class-size bar |
 | 19 | Resources | white; photo in the header row; 5 centred cards; red notice bar |
-| 20 | Pricing | mint; 4 cards with a solid colour header (icon + title), USD price, unit, line; one deep-green "Group discounts up to 40%" band with "Request a quotation" (Tweaks 1) |
+| 20 | Pricing | mint; one white price table of 4 columns with a colour bar on top: icon tile + serif title, line, USD price, unit; then the "Group discounts up to 40%" band with "Request a quotation" (Tweaks 2) |
 | 21 | Evidence | white; photo left, 4 cards, same height |
 | 22 | Reviews | mint; 3 white cards, teal quote mark, serif quote, logo in one equal box + company |
 | 23 | FAQ | white; two columns of 5 mint rows with numbers and chevrons, closed |
 | 24 | Top 6 courses | mint; 6 white cards 3×2: tinted header with a faded big icon, overlapping icon tile, title, line, round arrow (no pill, Tweaks 1) |
 | 25 | Locations | white; heading + one mint region list (5 rows: pin tile, region, places) left, the floating map right; "several teams or sites" ticks below (Tweaks 1) |
-| 26 | CTA | deep green, IMG-11 fading in from the right; white serif H2; rust + white-outline buttons; one compact strip 01–03 (Tweaks 1) |
-| 27 | Process | white; 5 step cards with "01" pills, › between |
-| 28 | Get in touch | mint; white form card left; white "Contact us" card right exactly as tall (deep-green header, 4 rows, mint "Delivered across Taiwan" foot) (Tweaks 1) |
+| 26 | CTA | deep green, IMG-11 fading in from the right; white serif H2; rust + white-outline buttons; one slim strip 01–03 (title and line on one line) (Tweaks 2) |
+| 27 | Process | white; 5 numbered stops on a teal rail with a tinted card under each (U26); a vertical rail below a 1000px column (Tweaks 2) |
+| 28 | Get in touch | mint; white form card left; white contact card right exactly as tall: IMG-12 (the live page's Taichung photo) fills the top, then the deep-green "Contact us" bar, 4 rows, the mint "Delivered across Taiwan" foot (Tweaks 2) |
 | — | Footer | global KTI footer, in-page |
