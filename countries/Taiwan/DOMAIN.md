@@ -93,6 +93,29 @@ any other answer here with its date.
 
 ---
 
+# Lunch Talks
+| Field | Value |
+|---|---|
+| Status | section map written 2026-12-01 (Stage 1), waiting for approval |
+| Special run (2026-12-01) | like the course page: the live page 80126 was already rebuilt 2026-11-30 outside this project (13 checklist sections, `.sec` markup, Inter + Source Serif 4, 7 photos, form 82708, no footer). Its **words** stay (LUNCH-TALK.md: words from the staging page), the new mock-ups (`~/Downloads/Taiwan/lunch-talks/`, 5 → `templates/`) give the **look**. Saves go to a **new draft test page** by default, as the course page (section map, question 2) |
+| Staging page title | 10 Ways to Overcome a Fear of Networking Lunch Talk in Taiwan (a **page**, not a post) |
+| Staging page URL | https://taiwan.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-taiwan/ |
+| Staging post ID | **80126** (live, `100-width.php`, featured 82704, 6 revisions; saved sha `3de81f30887b1a10`, raw `0d35c820c5273c6b` on 2026-12-01). Draft backup page 82714 "BACKUP 30 Nov 2026" exists |
+| Staging edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=80126&action=edit |
+| Test draft page | to be created at Stage 2 with `kti.create` if question 2 keeps its default; its ID, edit URL and preview link go here |
+| Other page on the topic | 80597 *Overcoming The Fear of Networking Lunch Talk in Taiwan* (`/overcoming-the-fear-of-networking-lunch-talk/`, live, an old hub talk page; its backup draft 82711). Not this job's page: never edited |
+| Lunch Talk form ID | **82708** "Taiwan: Fear of Networking Lunch Talk Enquiry" (made 2026-11-30 outside this project, **not** from our reference 90291: Full Name · Email · Contact Number (text, no flag picker) · Training topic · Enquiry (optional) · Consent · reCAPTCHA; subject "Lunch talk enquiry (Taiwan)"; From `it@ssgc.group` ≠ the SMTP sender clyde@). Kept for now (question 7; the course page kept 82707 the same way) |
+| Customized · privacy pages | both published (200 with content, 2026-12-01): `/customized-corporate-training-in-taiwan/` · `/privacy-policy/` |
+| Live photos (Media IDs) | hero `lunch-talk-taiwan-hero` 82704 · networking 82705 · in-progress 82706 · taipei-101-dusk 82688 · region-taichung 82703 · region-tainan 82700 · region-kaohsiung 82685 (all 1344×896 webp) |
+| Final images | |
+| Brand accent colour | red-orange `#C93B2A` (buttons) · deep teal `#074244` (the site's course palette, `lunch-talks/DESIGN.md`) |
+
+Decisions: the defaults in `products/lunch-talks/LUNCH-TALK.md` hold unless a job command says otherwise; note any
+other answer here with its date.
+
+---
+
+---
 
 # Customized Corporate Training
 | Field | Value |
