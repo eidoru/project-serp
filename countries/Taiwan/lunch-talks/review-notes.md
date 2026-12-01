@@ -142,3 +142,6 @@ sha 0e52c14739cc39da; the Media Library already held the same alt texts (checked
   put it 12px from the right, so the 12px chevron sat ~32px in. The arrow box now fills the field's last 42px at full
   height and centres the chevron: 16px from the right edge, vertically centred, at 1440 and 375. `kti.edit` on 80126
   → sha 4acbfec723e4948b (= the builder's output). The draft 82726 is not updated (an older frozen copy).
+- SEO re-check on 80126, logged out (2026-12-01): the checklist's SEO items all pass (title = H1, 61 chars ≈ 564px;
+  keyphrase in title, H1 and meta; meta 131 chars; breadcrumb = H1; og image = hero; every image has alt text).
+  The old page's own JSON-LD (EducationEvent without dates, FAQPage) is gone with the rebuild; user: "Leave it out".
