@@ -151,3 +151,11 @@ title bar off, first featured image off, footer widgets and copyright `no`, Yoas
 reCAPTCHA, one H1, 10 FAQs closed, meta 137. The form 82683 is no longer on any page (kept in Forminator). The site's Avada
 lazy loading hides the image URLs from the checker (`DOMAIN.md` → Notes for this site); all 5 photos load for a visitor.
 From now on every save (Stage 4 photos) goes to 82690.
+
+## Stage 4 · Photos (2026-12-01)
+User: "No need to write the image prompts. Since this is a special run, I approve all the photos in the live web." → no
+prompts; the 5 photos marked final on 82690: `kti.edit` BG-01 82686 `data-standin` → `data-media` (decorative, empty alt),
+then `kti.finalPhotos` IMG-01 82684 · IMG-02 82689 · IMG-03 82687 · IMG-04 82688 with their Media Library alt texts (already
+written with the live page; set again, all ok), featured 82684 → sha **359405597b00f3ff**, the final lint passed (no
+stand-ins). `kti.report` on the live URL, logged out: clean at 320 / 375 / 768 / 1440 / 1920, standins 0, placeholders 0,
+no bad links, form 82723 + reCAPTCHA, og:image = the hero file. Status → done.

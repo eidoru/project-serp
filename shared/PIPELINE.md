@@ -191,6 +191,11 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
 - **End:** commit; one line per page: live / draft saved / nothing, and its sha; the next command.
 
 ## Stage 4 · Photos (last)
+- **Special run, live photos approved as final** (user, Taiwan 2026-12-01: "No need to write the image prompts … I approve all
+  the photos in the live web"): no slots measured, no `image-prompts.md`. Mark the page's photos final in one call:
+  `kti.finalPhotos(ID, [{slot, file, alt}], {expectSha, formId})` with each photo's own Media Library alt text (it keeps the
+  same file, sets `data-media` and the alt), a `kti.edit` `data-standin` → `data-media` for backdrops (`BG-xx`, alt stays
+  empty), then step 4 (final check), 5 and 6 as usual. No `data-standin` may be left.
 1. **Measure the slots** in one call: `kti.slotsAt('<page path>')` (820 / 880 / 920 / 1024 / 1280 / 1440 / 1920 / 2560
    px: a side-header site's column is narrowest between the round widths, and a 1280 px laptop gets the stacked layout).
    Ratios and safe areas come from these numbers. A **draft** (Customized) returns `{}` logged out: use the preview link

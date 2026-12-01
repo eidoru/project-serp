@@ -128,7 +128,7 @@ other answer here with its date.
 # Customized Corporate Training
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-01 |
+| Status | done 2026-12-01 |
 | Special run (user, 2026-12-01) | A Customized page already exists (live, built 2026-11-27/30 outside this project, `.twc`, 11 sections). User: "Special run, test draft", as the course page: the live page's words, facts and photos stay, the 4 mock-ups (`~/Downloads/Taiwan/customized-corporate/` → `templates/`) give the new look, and **every save goes to a new draft test page**; 82690 is not edited in this run |
 | Page title (= H1) | live: *Customised Corporate Training in Taiwan* (UK spelling; the slug is US) |
 | Page slug | customized-corporate-training-in-taiwan (taken by 82690) |
@@ -138,8 +138,8 @@ other answer here with its date.
 | Test draft page (special run) | **82727** (draft, created 2026-12-01 by `kti.create`, slug `customized-corporate-training-in-taiwan-test`, form 82723; never published) · edit https://taiwan.knowlesti.com/wp-admin/post.php?post=82727&action=edit · held every save of Stages 2–3 (Tweaks 1–5); since the push on 2026-12-01 it is a snapshot of the signed-off page (sha e65e44281c80e8ab), no longer saved to. Deleting it needs the user's OK |
 | Preview URL | (the draft 82727: https://taiwan.knowlesti.com/?page_id=82727&preview=true, signed in) · the page itself is live: https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ |
 | Customized form ID | **82723** "Customised Training Enquiry (Taiwan)" (imported 2026-12-01 from Pakistan 84407, export sha 39588ef83b27b231; user: "Change the forms to use ours"): localised `tw` "912 345 678", subject *Customised Corporate Training Enquiry (Taiwan)* (UK, as the page), From *Knowles Training Institute Taiwan · clyde@ssgc.group*, to contact@knowlesti.sg, email accent `#047E81`; `check-form.py` OK; the re-export's sha `366cfcbcbb7813fe` = the imported file. The test page uses it. The older **82683** "Taiwan: Customised Training Enquiry" (not the reference: no Company / participants, plain-text phone, From it@ssgc.group) stays on the live page 82690, unchanged |
-| Final images | live photos (2026/11 uploads): hero, training-enquiry-consultant, region-taipei, tailored-training-planning, region-kaohsiung, taipei-101-dusk + 3 client logos |
-| Featured image · Yoast | featured 82684 (live) |
+| Final images | the live photos, approved as final with no image prompts (user, 2026-12-01: "Since this is a special run, I approve all the photos in the live web"): IMG-01 82684 hero · IMG-02 82689 training-enquiry-consultant · IMG-03 82687 tailored-training-planning · IMG-04 82688 taipei-101-dusk · BG-01 82686 region-taipei (backdrop, empty alt); `data-media` and the Media Library alt texts on 82690 (sha 359405597b00f3ff); + 3 client logos |
+| Featured image · Yoast | featured 82684 = IMG-01 (og:image = the hero, 2026-12-01) |
 
 Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` hold unless a job command says otherwise;
 note any other answer here with its date.
