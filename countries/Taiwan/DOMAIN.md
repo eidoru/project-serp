@@ -83,12 +83,12 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Corporate Training Courses
 | Field | Value |
 |---|---|
-| Status | built 2026-12-01 (draft) |
+| Status | signed off 2026-12-01 |
 | Special run (user, 2026-12-01) | "Build on the existing web page; the design will be improved upon. Follow the same stages." + the mock-ups (`~/Downloads/Taiwan/corporate-training/`, 8 templates → `templates/`). The live page 82163 (already rebuilt 2026-11-30 outside this project, `.tw3`, all 28 sections) gives the words, facts, photos and map; the mock-ups give the improved look. Stage 2 keeps every fact and photo |
 | Course staging page title | 21st Century Skills in the Workplace Training Course in Taiwan |
 | Course staging page URL | https://taiwan.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-taiwan/ |
-| Course staging post ID | **82163** (live, `100-width.php`, featured 82695; built 2026-11-30 outside this project as `.tw3`; draft backup page 82709 "BACKUP 30 Nov 2026" exists). **Not edited in this run:** the user, 2026-12-01: "create a new page as a draft that serves as our testing area, not on the live page itself" → the test page (a draft, created at Stage 2) gets every save; ID below |
-| Test draft page (special run) | **82720** (draft, created 2026-12-01 by `kti.create`, `100-width.php`; never published unless the user says so) · slug `21st-century-skills-course-taiwan-test` · edit https://taiwan.knowlesti.com/wp-admin/post.php?post=82720&action=edit · preview https://taiwan.knowlesti.com/?page_id=82720&preview=true (signed in) · every Stage 2–4 save of this run goes here, not to 82163 |
+| Course staging post ID | **82163** (live, `100-width.php`, featured 82695; built 2026-11-30 outside this project as `.tw3`; draft backup page 82709 "BACKUP 30 Nov 2026" exists). The test draft 82720 got every save until the sign-off; **the final page went live here on 2026-12-01** (sha d04101072cfe9e01; the pre-job content is in `live-page.html` and the revisions) |
+| Test draft page (special run) | 82720 (slug `21st-century-skills-course-taiwan-test`): the test area of Stages 2–3 (Tweaks 1–7). After the sign-off (user, 2026-12-01: "Please push this to the live web. Afterwards, delete the draft page") its final content went live on **82163** and 82720 was moved to the WordPress **trash** (restorable from Pages → Trash) |
 | Course staging edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=82163&action=edit |
 | Course form ID | **82707** "Taiwan: 21st Century Skills Course Enquiry" (made 2026-11-30; kept, user 2026-12-01). Customized 82683 · Lunch Talk 82708 |
 | Currency | USD (the live course page, 2026-12-01) |

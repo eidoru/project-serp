@@ -1,5 +1,7 @@
 # Review notes: Taiwan · Corporate Training Course page (special run, test draft 82720)
 
+Signed off: 2026-12-01 (user: "layout signed off. Please push this to the live web. Afterwards, delete the draft page.") — the final draft (sha d04101072cfe9e01) saved over the live page 82163 (first paste, `kti.put … {wrap: true, expectRaw: 8961758331bc55bb}`); live check logged out clean (HTTP 200, 1 H1, 0 bad links, 10 FAQs closed, form 82707 + reCAPTCHA, SEO title = H1, layout clean at 5 widths); draft 82720 moved to the trash.
+
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
