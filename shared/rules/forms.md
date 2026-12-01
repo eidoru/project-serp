@@ -22,6 +22,8 @@ your team and the outcomes you want." Consent (all): "I agree that Knowles Train
 enquiry." Phone: International validation, flag + dial-code picker, default country = the domain's. Form settings:
 design style Default, colours Theme, AJAX submission, honeypot on, no "edit form" link for visitors.
 
+**Replaced forms are left alone** (user, Taiwan 2026-12-01: "I want the unused forms to be left alone"): when a page moves to another form, the old one stays in Forminator as it is. Don't delete it or offer to.
+
 ## Building it once per domain (Stage 0 · N6): export → localise → import
 1. **Export** the reference form on its site (Forminator → Forms; read-only; the browser is signed in there too):
    `eval(localStorage.ktiTools); await kti.formExport(<ID>)` → `await kti.toDisk('form', window._formJson)` →
