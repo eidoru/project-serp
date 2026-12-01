@@ -38,7 +38,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page | URL (post ID, status) |
 |---|---|
 | Corporate training courses hub | https://taiwan.knowlesti.com/corporate-training-courses-in-taiwan/ (70103, publish) |
-| Customized page | https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ (publish; form 82683, built 2026-11-30 outside this project) |
+| Customized page | https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ (**82690**, publish; form 82683, built outside this project; last modified 2026-11-27) |
 | Lunch talks hub | https://taiwan.knowlesti.com/lunch-talks-in-taiwan/ (79982, publish) |
 | Contact · About | https://taiwan.knowlesti.com/contact-us/ (email only, WPForms) · https://taiwan.knowlesti.com/about-us/ |
 | Privacy · Terms | https://taiwan.knowlesti.com/privacy-policy/ · https://taiwan.knowlesti.com/terms-conditions/ (the course page links knowlesti.sg/privacy-policy/ under its form) |
@@ -90,3 +90,27 @@ Model: `countries/Pakistan/DOMAIN.md`.
 
 Decisions: the defaults in `products/corporate-training/COURSE-PAGE.md` hold unless a job command says otherwise; note
 any other answer here with its date.
+
+---
+
+
+# Customized Corporate Training
+| Field | Value |
+|---|---|
+| Status | not started |
+| Special run (user, 2026-12-01) | A Customized page already exists (live, built 2026-11-27/30 outside this project, `.twc`, 11 sections). User: "Special run, test draft", as the course page: the live page's words, facts and photos stay, the 4 mock-ups (`~/Downloads/Taiwan/customized-corporate/` → `templates/`) give the new look, and **every save goes to a new draft test page**; 82690 is not edited in this run |
+| Page title (= H1) | live: *Customised Corporate Training in Taiwan* (UK spelling; the slug is US) |
+| Page slug | customized-corporate-training-in-taiwan (taken by 82690) |
+| Page post ID | **82690** (live, `100-width.php`, featured 82684, 3 revisions, saved sha fa6a1fec78af4a4c / raw 2625d78e01723f60, 2026-12-01) |
+| Page edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=82690&action=edit |
+| Live URL | https://taiwan.knowlesti.com/customized-corporate-training-in-taiwan/ |
+| Test draft page (special run) | to be created at Stage 2 with `kti.create` (a draft, never published unless the user says so); its ID, edit URL and preview link go here |
+| Preview URL | (the test draft's: https://taiwan.knowlesti.com/?page_id=<ID>&preview=true) |
+| Customized form ID | **82683** "Customised training enquiry (Taiwan)", kept (user, 2026-12-01). It is not the Pakistan reference: Full Name · Email · Contact Number (plain text, no flag picker) · Training topic or course title · Your enquiry (optional) · Consent · CAPTCHA; From `it@ssgc.group` (the SMTP sender is `clyde@ssgc.group`); export sha 63dc6799394db41c |
+| Final images | live photos (2026/11 uploads): hero, training-enquiry-consultant, region-taipei, tailored-training-planning, region-kaohsiung, taipei-101-dusk + 3 client logos |
+| Featured image · Yoast | featured 82684 (live) |
+
+Decisions: the defaults in `products/customized-corporate/CUSTOMIZED-PAGE.md` hold unless a job command says otherwise;
+note any other answer here with its date.
+
+---
