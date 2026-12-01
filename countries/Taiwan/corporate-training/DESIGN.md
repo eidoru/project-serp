@@ -44,9 +44,9 @@ Backgrounds alternate white and pale mint from §1 (white) to §28 (mint); §26 
 
 | # | Section | Look |
 |---|---|---|
-| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: 4 equal columns inside the content width, a small icon tile beside each title, the lines on a shared row (from a 900px column; 2×2 below) (Tweaks 6) |
+| 1 | Hero | white; serif H1 left; IMG-01 spans the hero's full height on the right half and fades into the page through a blurred copy of itself (U27); 44px above the label, 32px under the buttons; the mint facts strip: 4 equal white fact cards inside the content width (icon tile left, title and line on shared rows) (Tweaks 7) |
 | 2 | Glance | mint; label, H2 and one lead paragraph left; one white card right: 3 fact chips on a pale top bar, then Focus · Designed for · Outcomes rows (Tweaks 6) |
-| 3 | Why | white; a centred header; the 4 points in one white panel of 4 columns with dividers (round icon, title, line) (Tweaks 6) |
+| 3 | Why | white; a left-aligned header; the 4 points in one white panel of 4 columns with dividers (round icon, title, line) (Tweaks 7) |
 | 4 | Challenges | mint; one comparison panel: red challenge column → (arrow · capability pill · arrow at fixed places) → green result column (Tweaks 4) |
 | 5 | Outcomes | white; 6 centred cards (3×2); the banner line as a centred serif statement between two teal hairlines (no band, U34) |
 | 6 | Apply | mint; IMG-02 in the header row; the 8 situations as 4×2 white cards (icon, situation, skills), titles on a shared row (Tweaks 4) |

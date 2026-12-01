@@ -667,6 +667,15 @@ CSS = r"""
 .ctc-page .ctc-fact>span{padding-left:36px}
 }
 @container ctc (min-width:1000px){.ctc-page .ctc-wpan{grid-template-columns:repeat(4,minmax(0,1fr))}.ctc-page .ctc-wpan li+li{border-top:0;border-left:1px solid var(--line)}}
+/* ---- Tweaks 7: hero facts as 4 equal white cards (the live page's fact cards), tile left, title and line on shared rows */
+.ctc-page .ctc-facts ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:16px;padding-bottom:16px}
+.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(15,51,85,.05)}
+.ctc-page .ctc-fact>.ctc-ti{grid-row:1/3;width:40px;height:40px;border-radius:10px;background:var(--t)}
+.ctc-page .ctc-fact>.ctc-ti svg{width:21px;height:21px}
+.ctc-page .ctc-fact b{display:block;white-space:normal}
+.ctc-page .ctc-facts .ctc-fact>span{padding-left:0;white-space:normal}
+@container ctc (min-width:560px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container ctc (min-width:900px){.ctc-page .ctc-facts ul{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0}.ctc-page .ctc-facts .ctc-fact,.ctc-page .ctc-facts .ctc-fact:first-child{grid-row:span 2;grid-template-rows:subgrid;row-gap:3px}}
 @media (prefers-reduced-motion:reduce){.ctc-page .ctc-hover,.ctc-page .ctc-btn{transition:none}.ctc-page .ctc-btn:hover{transform:none}}
 """.replace("@@FADE_HERO", smoother(10, 56)).replace("@@FADE_BLUR", smoother(0, 32)).replace("@@FADE_CTA", smoother(0, 55)).replace("@@HERO", HERO_URL)
 
@@ -677,7 +686,7 @@ H.append(f'''<section id="ctc-hero" class="ctc-section ctc-s-hero"><div class="c
 <p class="ctc-hero__sub">{E(hc["subtitle"])}</p><p class="ctc-hero__lead">{E(hc["description"])}</p>
 <div class="ctc-btns">{btn("#ctc-enquire", "Enquire About This Course")}{btn(HUB, "Explore Corporate Courses", "out")}</div></div></div>
 <div class="ctc-hero__media">{photo("IMG-01", hero=True, pos="58% 35%")}</div></div>
-<div class="ctc-facts"><ul class="ctc-wrap">{"".join(f'<li class="ctc-fact"><b>{ti(n)}{E(t)}</b><span>{E(l)}</span></li>' for (t, l), n in zip(L["hero_facts"], ["cal", "users", "target", "pin"]))}</ul></div>
+<div class="ctc-facts"><ul class="ctc-wrap">{"".join(f'<li class="ctc-fact">{ti(n)}<b>{E(t)}</b><span>{E(l)}</span></li>' for (t, l), n in zip(L["hero_facts"], ["cal", "users", "target", "pin"]))}</ul></div>
 </section>''')
 
 def SKILL_PILLS(s):
@@ -697,7 +706,7 @@ sec("glance", "mint", f'''<div class="ctc-snap"><div class="ctc-snap__l"><p clas
 # ---------------------------------------------------------------- 3 why (Tweaks 6): a centred header, the 4 points as one white panel of 4 columns
 w = c["why"]
 assert not any(p["national_goal"] for p in w["points"])
-sec("why", "white", f'''{head("Why it matters in " + COUNTRY, w["heading"], w["intro"], cls="ctc-top--c")}
+sec("why", "white", f'''{head("Why it matters in " + COUNTRY, w["heading"], w["intro"])}
 <ul class="ctc-wpan">{"".join(f'<li class="{col(i)}">{ti(p["icon"])}<h3>{E(p["title"])}</h3><p>{E(p["line"])}</p></li>' for i, p in enumerate(w["points"]))}</ul>''')
 
 # ---------------------------------------------------------------- 4 challenges (Tweaks 3): a red challenge panel and a green result panel, the capability between them, row by row

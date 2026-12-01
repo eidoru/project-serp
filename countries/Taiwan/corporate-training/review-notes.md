@@ -3,6 +3,15 @@
 Special run (user, 2026-12-01): the live page 82163 keeps its words, facts, photos and map; the mock-ups give the look;
 every save goes to the **draft test page 82720** (`DOMAIN.md` → Test draft page), never to 82163.
 
+## Round 7 · Tweaks 7 · 2026-12-01 · draft saved (sha a05b04b055ac8ac1 → 397fa4574c1b407f)
+**The list (user):** 1 redesign the hero facts · 2 Why it matters: header left-aligned · 3 CTA strip: more text, 01 and 02 on
+two lines.
+| # | What changed |
+|---|---|
+| 1 | 4 equal white cards on the mint strip (the live page's fact cards): icon tile left across both rows, title and line on shared rows (subgrid), so the lines start level |
+| 2 | the header is left-aligned again (the panel of 4 columns stays) |
+| 3 | new words (recorded in the course facts): 01 "Build in-demand skills for today and tomorrow, with practical tools your team can use straight away." · 02 "Turn learning into measurable impact on performance, collaboration and everyday results." |
+
 ## Round 6 · Tweaks 6 · 2026-12-01 · draft saved (sha adb23cd1445d081d → a05b04b055ac8ac1)
 **The list (user):** 1 hero facts equally sized, wrapping allowed but aligned · 2 redesign the whole course snapshot ·
 3 redesign Why it matters · 4 the CTA strip not in cards.
