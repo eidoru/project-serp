@@ -91,3 +91,22 @@ colour* (item 3). Item 13's aside height was already rule U28 (my Stage 2 build 
 Saves: the page was still identical to the builder (sha 1ca95d2917d59da1), so the rebuilt page was saved whole with the
 sha check → a21138b6712aae5e; then one `kti.edit` (trust padding) → 49c8a95fdd79bbfa. Written down: `DESIGN.md` (rows
 2, 4, 5, 8, 9, 11, the handwritten lines, motif 6). Item 7 was my own CSS mistake: one-off.
+
+## Round 3 · Tweaks 3 (2026-12-01)
+1. *Commonly known as* (the chip bar was not liked) → back in the left column under the definition, as a quiet list:
+   a spaced teal label with a hairline, then the 5 names in 2 columns, each with a small teal dot (1 column on phones).
+2. Duration notes to two lines so the cards align → shortened: 60 "Our most popular, balanced format." · 90 "Ideal for
+   building lasting confidence." · and, so every note fits 2 lines at 1440, 30 "Ideal for quick team briefings." ·
+   45 "Great for shared understanding." Each note box is 2 lines tall (3 in 1000–1079px columns, where the text needs
+   it), so the hairlines line up (the 60 card's sits 1px lower: its 2px ring).
+3. Session Length and Interaction placement → out of the tile grid: its own card under §8's heading (bottom aligned with
+   the tiles), the 5 lengths as an even row of chips (30 · 45 · 60 · 90 · 120 min); the other 4 options 2×2 right. Its
+   line now reads "Choose the length that suits your team, with practical, interactive exercises…" (the chips carry
+   the numbers).
+4. A shorter map so the planning panel sits closer to the legend → map max width 560 → 440px (603 → 504px tall); the
+   legend column now sets the row height at every width; panel 22px under the legend (was 28px, or more where the map
+   was the taller column).
+
+Saves: rebuilt page saved whole with the sha check (49c8a95fdd79bbfa → 74c59dfce8f245b4), then 2 `kti.edit` rounds
+(notes, chips → a496c0c9eeb24e8e; first note, 3-line range → bcb136b714015308). Report clean at 5 widths. Written down:
+`DESIGN.md` rows 2, 4, 8, 9 and motif 6 (this page's look). Nothing for every product.

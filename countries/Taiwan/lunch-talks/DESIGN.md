@@ -29,7 +29,8 @@ rounded 14–16px cards, thin hairline borders.
 4. **Pastel cards:** white cards with a hairline border, or tinted with their icon's colour at 10–12 %; solid glyph icons
    (inline SVG) in the card's colour. Panels: several items in one white card divided by hairlines (§2, §6, §9, §13).
 5. **Accent edges:** a coloured top border (tiles, §8), left border (rows, §5) or inset top line (columns, §2).
-6. **Chip bar** for "Commonly known as": one full-width white bar, a teal tag tile + label, then the names as chips, each tinted in its own colour (Tweaks 2).
+6. **"Commonly known as"** as a quiet list under §2's definition: a spaced teal label with a hairline, the names in 2
+   columns with small teal dots (Tweaks 3; the chip bar of Tweaks 2 was not liked).
 7. **Deep-teal solids** (`d`) for emphasis: the hero facts strip, the 60-minute card's head and ring, §9's planning
    panel, §13's contact card, the card bands.
 8. **Related-card art:** the live page 80126's style and palette (user, Tweaks 1: "use the same svg color palette from the
@@ -60,14 +61,14 @@ Rows marked † were redesigned at the user's request (Tweaks 1, 2026-12-01: "Re
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero † | cream; label + Outfit H1 left ("Taiwan" in teal), tagline, description, red + navy-outline buttons; the photo spans the section's height at the right (motif 2); a deep-teal facts strip (5 facts, gold icons) right under the buttons, over the photo's foot |
-| 2 | About † | sea; H2 + definition left, the 3 worries as a conversation right (motif 3); the *Commonly known as* chip bar (motif 6); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
+| 2 | About † | sea; H2 + definition + the *Commonly known as* list left (motif 6), the 3 worries as a conversation right (motif 3); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
 | 3 | Framework | cream; 10 white cards 5×2: number top-left, big coloured icon, title, line (T1 §03) |
-| 4 | Session formats † | sea; 5 duration cards (a big number on a tinted head, icon, name, line, note at the foot), every head the same height; the 60-minute card with a deep-teal head and ring and a red "Most popular" badge pinned top-right; a white panel with the learning flow as a numbered stepper on a line; handwritten line |
+| 4 | Session formats † | sea; 5 duration cards (a big number on a tinted head, icon, name, line, note at the foot), every head the same height, every note box 2 lines (3 in 1000–1079px columns) so the hairlines align; the 60-minute card with a deep-teal head and ring and a red "Most popular" badge pinned top-right; a white panel with the learning flow as a numbered stepper on a line; handwritten line |
 | 5 | Who should attend † | cream; H2 + intro left with a peach reassurance card (amber icon, its first sentence as the heading) whose bottom aligns with the last role row; 5 role rows right (round tinted icon, coloured left edge) |
 | 6 | Workplace application † | sea; the photo left as tall as one white panel of the 6 situations in 2 columns (hairlines between); card band → §8 |
 | 7 | Delivery options † | cream; header row with the in-progress photo; 3 cards with a solid coloured head (teal, purple, amber) holding the icon, name and subline; white body; tinted "Best when" foot |
-| 8 | Customisation † | sea; H2 and intro left (no closing note, no handwritten line: Tweaks 2); 5 white tiles with a coloured top edge right (2 columns, the 5th full width); band → Customized page |
-| 9 | Training across Taiwan † | cream; H2, counts and a white legend panel of the 5 regions (pin tiles in the map's region colours) left, the country's floating map right (`C/map/`, no caption); a deep-teal "Planning for several teams or sites?" panel below, the onsite-availability note as its footnote |
+| 8 | Customisation † | sea; H2 and intro left with the Session Length card under them (the 5 lengths as chips, bottom aligned with the tiles; Tweaks 3), no closing note, no handwritten line; the other 4 options as white tiles with a coloured top edge, 2×2, right; band → Customized page |
+| 9 | Training across Taiwan † | cream; H2, counts and a white legend panel of the 5 regions (pin tiles in the map's region colours) left, the country's floating map right (`C/map/`, no caption, at most 440px wide so the legend column sets the height); a deep-teal "Planning for several teams or sites?" panel below, the onsite-availability note as its footnote |
 | 10 | Top 6 Lunch Talks † | sea; 6 white cards 3×2 with the live page's art (motif 8), title, line, round arrow; band → hub |
 | 11 | CTA † | deep teal band, photo right fading into the teal, white Outfit H2, red + white-outline buttons; a slim trust strip (about 80px) of 3 points along the bottom edge, as the live course page's (`.nx3`) and Customized page's (`.ben4`) CTAs; no handwritten line |
 | 12 | FAQ | cream; two columns of 5 numbered white rows with chevrons, all closed (T4 §02) |
