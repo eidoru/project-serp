@@ -11,7 +11,8 @@ Section order: checklist, … Related → CTA → FAQ → Get in touch (default 
 Base CSS, theme fixes, footer and script: shared/tools/kti_starter.py; the country's one map: countries/Taiwan/map/.
 Techniques (never the look) from countries/Taiwan/corporate-training/build-page.py (same site, side header).
 Spelling: UK. Written 2026-12-01 (Stage 2); Tweaks 1 (2026-12-01): hero photo full height with a blur, sections 2, 4–9
-redesigned, related cards in the live page's art palette, CTA trust strip, contact aside as tall as the form.
+redesigned, related cards in the live page's art palette, CTA trust strip, contact aside as tall as the form;
+Tweaks 2: aka chip bar, popular card, reassurance card, §8 simplified, §9 note moved, slimmer trust strip.
 After Tweaks 1 the site is the only copy: later changes are kti.edit rounds, never a re-paste of this file."""
 import os, re, sys
 
@@ -116,6 +117,7 @@ LINE = {
     'cup': '<path class="f" d="M4 8h12v6.5a4.5 4.5 0 0 1-4.5 4.5h-3A4.5 4.5 0 0 1 4 14.5z"/><path d="M16 9.5h1.8a2.3 2.3 0 0 1 0 4.6H16M8 2.5c-.8 1 .8 2 0 3M12 2.5c-.8 1 .8 2 0 3"/>',
     'search': '<circle class="f" cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.8 4.8"/>',
     'sad': '<circle class="f" cx="12" cy="12" r="9"/><path d="M8.3 16.2c1-1.3 2.2-1.9 3.7-1.9s2.7.6 3.7 1.9M9 9.6h.01M15 9.6h.01" stroke-width="2.4"/>',
+    'tag': '<path class="f" d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4-9.6 9.6z"/><circle cx="8" cy="8" r="1.6"/>',
     'card': '<rect class="f" x="2.5" y="6" width="19" height="12.5" rx="2"/><circle cx="8" cy="11.2" r="1.8"/><path d="M5.5 15.5c.5-1.2 1.4-1.8 2.5-1.8s2 .6 2.5 1.8M13.5 10.5h5M13.5 13.5h3.5"/>',
 }
 def I(name):
@@ -211,12 +213,13 @@ CSS = r"""
 .lt-page .lt-fact .lt-gi{width:28px;height:28px;color:var(--g)}
 .lt-page .lt-fact .lt-gi svg .f{fill-opacity:.3}
 /* ---- 2 about: definition + pills left; the worries as chat bubbles, each answered by its reframe; 3 columns below */
-.lt-page .lt-about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 52px;margin-bottom:32px;align-items:center}
+.lt-page .lt-about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 52px;margin-bottom:24px;align-items:center}
 .lt-page .lt-about .lt-top{margin-bottom:0}
-.lt-page .lt-aka{margin-top:22px}
-.lt-page .lt-aka h3{font-family:var(--bf)!important;font-size:15px!important;margin-bottom:10px!important}
-.lt-page .lt-pills{display:flex;flex-wrap:wrap;gap:8px}
-.lt-page .lt-pills li{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #CFE2DF;font:500 13.5px/1.3 var(--bf);color:#20484A}
+.lt-page .lt-aka{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:0 0 18px;padding:16px 20px}
+.lt-page .lt-aka__h{flex:none;display:flex;align-items:center;gap:12px;margin:0;font:600 17px/1.2 var(--hf);color:var(--n)}
+.lt-page .lt-aka__h .lt-ri{width:40px;height:40px}
+.lt-page .lt-pills{flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px}
+.lt-page .lt-pills li{padding:8px 14px;border-radius:999px;background:var(--ct);border:1px solid color-mix(in srgb,var(--cc) 28%,transparent);font:600 14px/1.3 var(--bf);color:var(--ck)}
 .lt-page .lt-chat{display:flex;flex-direction:column;gap:18px;padding:24px}
 .lt-page .lt-pair{display:flex;flex-direction:column;gap:8px}
 .lt-page .lt-bub{display:flex;align-items:center;gap:12px;margin:0;max-width:88%;padding:12px 18px 12px 12px;border-radius:20px}
@@ -242,20 +245,16 @@ CSS = r"""
 .lt-page .lt-fwc p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
 /* ---- 4 session formats: 5 duration cards (60 highlighted), then a numbered stepper */
 .lt-page .lt-dur{display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fff;border:1px solid var(--cl);box-shadow:var(--sh);overflow:hidden}
-.lt-page .lt-dur__top{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:16px 20px 14px;background:var(--ct);color:var(--ck)}
+.lt-page .lt-dur__top{position:relative;margin:0;display:flex;align-items:baseline;align-content:flex-end;flex-wrap:wrap;gap:4px 8px;min-height:92px;padding:16px 20px 14px;background:var(--ct);color:var(--ck)}
 .lt-page .lt-dur__top b{font:700 42px/1 var(--hf);letter-spacing:-.02em}
 .lt-page .lt-dur__top span{font:600 14px/1 var(--bf)}
 .lt-page .lt-dur__b{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px}
 .lt-page .lt-dur__b .lt-gi{width:34px;height:34px}
 .lt-page .lt-dur__b p{font-size:15px;line-height:1.45;color:var(--ink);margin:0}
 .lt-page .lt-dur__b small{display:block;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--mut)}
-.lt-page .lt-dur--pop{background:var(--d);border-color:var(--d);box-shadow:0 22px 40px -22px rgba(7,66,68,.8)}
-.lt-page .lt-dur--pop .lt-dur__top{background:var(--c);color:#fff}
-.lt-page .lt-dur--pop .lt-gi{color:var(--g)}
-.lt-page .lt-dur--pop h3{color:#fff!important}
-.lt-page .lt-dur--pop p{color:rgba(255,255,255,.9)!important}
-.lt-page .lt-dur--pop small{color:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.2)}
-.lt-page .lt-pop{margin-left:auto;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c);font:700 12px/1.3 var(--bf);letter-spacing:.02em}
+.lt-page .lt-dur--pop{border:2px solid var(--d);box-shadow:0 24px 44px -22px rgba(7,66,68,.75)}
+.lt-page .lt-dur--pop .lt-dur__top{background:var(--d);color:#fff}
+.lt-page .lt-pop{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:var(--c);color:#fff;font:700 12px/1.3 var(--bf);font-style:normal;letter-spacing:.02em;white-space:nowrap}
 .lt-page .lt-flow{margin-top:20px;padding:24px 26px}
 .lt-page .lt-flow>h3{display:flex;align-items:center;gap:12px;font-size:20px!important;margin-bottom:20px!important}
 .lt-page .lt-flow>h3 .lt-gi{width:32px;height:32px;color:var(--t)}
@@ -267,10 +266,12 @@ CSS = r"""
 .lt-page .lt-stepper p{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
 /* ---- 5 who should attend: heading and the reassurance left, 5 role rows right */
 .lt-page .lt-aud{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 52px;align-items:center}
-.lt-page .lt-aud .lt-top{margin-bottom:0}
-.lt-page .lt-quote{display:flex;gap:16px;align-items:flex-start;margin-top:24px;padding:22px 24px;border-radius:18px;background:var(--d)}
-.lt-page .lt-quote .lt-ri{width:46px;height:46px;background:#fff;color:var(--d)}
-.lt-page .lt-quote p{font:500 16.5px/1.5 var(--bf);color:#fff;margin:0}
+.lt-page .lt-aud>div:first-child{display:flex;flex-direction:column;min-width:0}
+.lt-page .lt-aud .lt-top{margin-bottom:24px}
+.lt-page .lt-quote{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:18px;background:var(--peach);border:1px solid #F1DCC3;box-shadow:0 8px 20px -14px rgba(11,22,34,.3)}
+.lt-page .lt-quote .lt-ri{width:48px;height:48px}
+.lt-page .lt-quote h3{font-size:19px!important;margin-bottom:6px!important}
+.lt-page .lt-quote p{font-size:15.5px;line-height:1.5;color:var(--ink);margin:0}
 .lt-page .lt-rows{display:grid;gap:12px}
 .lt-page .lt-row{display:flex;align-items:center;gap:18px;min-width:0;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid var(--cl);box-shadow:0 8px 20px -14px rgba(11,22,34,.3);border-left:5px solid var(--cc)}
 .lt-page .lt-row p{font-size:15px;line-height:1.45;color:var(--ink);margin:3px 0 0}
@@ -294,12 +295,9 @@ CSS = r"""
 .lt-page .lt-best{display:flex;align-items:center;gap:12px;margin:0;padding:14px 22px;background:var(--ct);font-size:14.5px;line-height:1.45;color:var(--ink)}
 .lt-page .lt-best .lt-gi{width:26px;height:26px}
 .lt-page .lt-best b{color:var(--n)}
-/* ---- 8 customisation: heading, note and handwritten line left; 5 accent tiles right */
+/* ---- 8 customisation: heading left; 5 accent tiles right */
 .lt-page .lt-cus{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;align-items:center}
 .lt-page .lt-cus .lt-top{margin-bottom:0}
-.lt-page .lt-cus .lt-note{margin:18px 0 0;max-width:none;text-align:left;font-size:16px}
-.lt-page .lt-cus .lt-hand{margin:22px 0 0 34px;text-align:left}
-.lt-page .lt-cus .lt-hand svg{margin-left:36px}
 .lt-page .lt-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .lt-page .lt-tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:20px 22px;border-radius:16px;background:#fff;border:1px solid var(--cl);border-top:4px solid var(--cc);box-shadow:var(--sh)}
 .lt-page .lt-tile .lt-ri{width:44px;height:44px}
@@ -310,7 +308,6 @@ CSS = r"""
 .lt-page .lt-loc .lt-top{margin-bottom:18px}
 .lt-page .lt-map{width:100%;max-width:560px;margin:0 auto}
 .lt-page .lt-map svg{height:auto}
-.lt-page .lt-map figcaption{text-align:center;font-size:13.5px;color:var(--mut);margin-top:6px}
 .lt-page .lt-stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .lt-page .lt-stats span{display:inline-flex;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--cl);font:500 14px/1.3 var(--bf);color:var(--ink)}
 .lt-page .lt-stats b{font:700 18px/1 var(--hf);color:var(--t)}
@@ -320,8 +317,8 @@ CSS = r"""
 .lt-page .lt-leg .lt-ri{width:36px;height:36px}
 .lt-page .lt-leg h3{font-size:16px!important}
 .lt-page .lt-leg p{font-size:14.5px;line-height:1.4;color:var(--ink);margin:2px 0 0}
-.lt-page .lt-info{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5;color:var(--ink)}
-.lt-page .lt-info svg{flex:none;width:20px;height:20px;color:var(--b);margin-top:1px}
+.lt-page .lt-plan .lt-info{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
+.lt-page .lt-plan .lt-info svg{flex:none;width:20px;height:20px;color:var(--g);margin-top:1px}
 .lt-page .lt-plan{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 40px;margin-top:28px;padding:24px 26px;border-radius:18px;background:var(--d)}
 .lt-page .lt-plan>h3{display:flex;align-items:center;gap:14px;font-size:20px!important;color:#fff!important}
 .lt-page .lt-plan .lt-ri{background:#fff;color:var(--d)}
@@ -340,19 +337,19 @@ CSS = r"""
 .lt-page .lt-s-cta{position:relative;padding:0;background:var(--d)}
 .lt-page .lt-cta__bg{position:absolute!important;right:0;top:0;bottom:0;width:50%;border-radius:0!important;aspect-ratio:auto!important;box-shadow:none!important;-webkit-mask-image:@@FADE;mask-image:@@FADE}
 .lt-page .lt-cta__bg picture{border-radius:0!important}
-.lt-page .lt-s-cta .lt-wrap{padding-top:60px;padding-bottom:48px}
+.lt-page .lt-s-cta>.lt-wrap{padding-top:60px;padding-bottom:48px}
 .lt-page .lt-cta__copy{position:relative;z-index:2}
 .lt-page .lt-s-cta .lt-eyebrow{color:#CFE6E3}
 .lt-page .lt-s-cta .lt-h2{color:#fff!important;font-size:clamp(32px,4cqi,50px)!important}
 .lt-page .lt-s-cta .lt-intro{color:rgba(255,255,255,.92);font-size:18px}
 .lt-page .lt-s-cta .lt-btns{margin-top:28px}
 .lt-page .lt-trust{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);background:rgba(3,40,42,.62)}
-.lt-page .lt-trust ul{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 0;padding-top:22px;padding-bottom:22px}
-.lt-page .lt-tr{display:flex;align-items:flex-start;gap:14px;min-width:0}
-.lt-page .lt-tr .lt-gi{width:32px;height:32px;color:var(--g)}
+.lt-page .lt-trust ul{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 0;padding-top:13px;padding-bottom:13px}
+.lt-page .lt-tr{display:flex;align-items:center;gap:12px;min-width:0}
+.lt-page .lt-tr .lt-gi{width:26px;height:26px;color:var(--g)}
 .lt-page .lt-tr .lt-gi svg .f{fill-opacity:.3}
-.lt-page .lt-tr b{display:block;font:700 16.5px/1.3 var(--bf);color:#fff}
-.lt-page .lt-tr span span{display:block;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.84);margin-top:3px}
+.lt-page .lt-tr b{display:block;font:600 15px/1.25 var(--bf);color:#fff}
+.lt-page .lt-tr span span{display:block;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.8);margin-top:1px}
 /* ---- 12 faq: two numbered columns */
 .lt-page .lt-faqs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 18px}
 .lt-page .lt-faqcol{display:grid;gap:10px;align-content:start;min-width:0}
@@ -457,7 +454,8 @@ CSS = r"""
 .lt-page .lt-hero__bg::after{content:"";position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.65) 18%,rgba(0,0,0,.2) 34%,transparent 48%);mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.65) 18%,rgba(0,0,0,.2) 34%,transparent 48%)}
 .lt-page .lt-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .lt-page .lt-stepper::before{left:10%;right:10%;top:26px;bottom:auto;width:auto;height:2px}
-.lt-page .lt-aud{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+.lt-page .lt-aud{grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:stretch}
+.lt-page .lt-quote{margin-top:auto}
 .lt-page .lt-split{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px}
 .lt-page .lt-split>.lt-img{aspect-ratio:auto;height:100%;min-height:100%}
 .lt-page .lt-dhead{grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:40px}
@@ -490,7 +488,7 @@ CSS = r"""
 @container lt (max-width:767px){
 .lt-page .lt-section{--pad:36px}.lt-page .lt-wrap{--gut:20px}
 .lt-page .lt-s-hero{padding:40px 0 32px}
-.lt-page .lt-s-cta .lt-wrap{padding-top:40px;padding-bottom:36px}
+.lt-page .lt-s-cta>.lt-wrap{padding-top:40px;padding-bottom:36px}
 .lt-page .lt-fcard{padding:22px 16px}
 .lt-page .lt-chat,.lt-page .lt-flow{padding:18px 16px}
 .lt-page .lt-p3>div{padding:20px 18px}
@@ -529,9 +527,9 @@ PTS = [("star", "Why it matters", ["Builds professional relationships that last 
        ("tickc", "Participants leave able to", ["Introduce themselves clearly and concisely", "Start conversations naturally and keep them flowing",
                                                 "Exit conversations gracefully", "Follow up and stay connected"])]
 sec("about", "sea", f'''<div class="lt-about"><div>{head("What is this Lunch Talk about?", "Network with confidence and cultural awareness.",
-    f"This Lunch Talk explores practical ways to overcome the fear of networking, especially in professional and cross-cultural settings. Participants learn confidence-building strategies, effective communication tips and culturally aware approaches, so people in workplaces across {COUNTRY} can build meaningful professional relationships with greater ease.")}
-<div class="lt-aka"><h3>Commonly known as:</h3><ul class="lt-pills">{"".join(f"<li>{E(x)}</li>" for x in AKA)}</ul></div></div>
+    f"This Lunch Talk explores practical ways to overcome the fear of networking, especially in professional and cross-cultural settings. Participants learn confidence-building strategies, effective communication tips and culturally aware approaches, so people in workplaces across {COUNTRY} can build meaningful professional relationships with greater ease.")}</div>
 <div class="lt-chat lt-panel">{"".join(f'<div class="lt-pair"><p class="lt-bub lt-bub--w {k}">{gi("sad")}<q>{E(w)}</q></p><p class="lt-bub lt-bub--r">{gi(n)}<b>{E(b)}</b></p></div>' for w, n, b, k in REFR)}</div></div>
+<div class="lt-aka lt-panel"><p class="lt-aka__h c-t">{ri("tag")}<span>Commonly known as</span></p><ul class="lt-pills">{"".join(f'<li class="{col(i, ["t", "p", "r", "g", "b"])}">{E(x)}</li>' for i, x in enumerate(AKA))}</ul></div>
 <div class="lt-p3 lt-panel">{"".join(f'<div class="{col(i, ["t", "r", "gr"])}"><h3>{ri(n)}{E(h)}</h3>{ticks(L)}</div>' for i, (n, h, L) in enumerate(PTS))}</div>''')
 
 # ---------------------------------------------------------------- 3 framework: the live 10 ways (Q4 default), the mock-up's cards
@@ -584,7 +582,7 @@ AUD = [("person", "Team Members", "Build confidence in everyday interactions."),
 AUD_COL = ["g", "t", "r", "p", "tl"]
 sec("audience", "cream", f'''<div class="lt-aud"><div>{head("Who should attend?", "Useful for people who want networking to feel less forced",
     "This Lunch Talk is designed for professionals at all levels who want to build more natural, confident and purposeful connections in their day-to-day work.")}
-<div class="lt-quote">{ri("sprout")}<p>You do not need to be naturally outgoing. The session uses practical techniques that work for all personality types, for all employee levels, in groups of 1 to 25 participants.</p></div></div>
+<div class="lt-quote c-g">{ri("sprout")}<div><h3>You do not need to be naturally outgoing.</h3><p>The session uses practical techniques that work for all personality types, for all employee levels, in groups of 1 to 25 participants.</p></div></div></div>
 <ul class="lt-rows">{"".join(f'<li class="lt-row lt-hover c-{AUD_COL[i]}">{ti(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></li>' for i, (n, t, l) in enumerate(AUD))}</ul></div>''')
 
 # ---------------------------------------------------------------- 6 workplace: photo left as tall as one panel of 6 situations, band → §8
@@ -619,9 +617,7 @@ CU = [("target", "Business Objective", "Focus on the skills and behaviours that 
       ("clock", "Session Length and Interaction", "Choose 30, 45, 60, 90 or 120 minutes, with practical, interactive exercises that make the learning memorable.")]
 CU_COL = ["t", "p", "r", "g", "b"]
 sec("customise", "sea", f'''<div class="lt-cus"><div>{head("Customisation", "One topic. Your people. Your context.",
-    "Every organisation is different. We tailor the Lunch Talk to your team's industry, experience level and networking goals, with practical examples and activities that are relevant to your real-world context.")}
-<p class="lt-note">We shape the Lunch Talk around your team's networking challenges. From specific situations to industry examples, we make the content practical, relevant and immediately useful in your professional context.</p>
-{hand("Your workplace. Your examples. Your conversation.")}</div>
+    "Every organisation is different. We tailor the Lunch Talk to your team's industry, experience level and networking goals, with practical examples and activities that are relevant to your real-world context.")}</div>
 <div class="lt-tiles">{"".join(f'<div class="lt-tile lt-hover c-{CU_COL[i]}">{ri(n)}<div><h3>{E(t)}</h3><p>{E(l)}</p></div></div>' for i, (n, t, l) in enumerate(CU))}</div></div>
 {band("sliders", "Need a programme built around your team?", f"We also design customised corporate training for teams across {COUNTRY}.", btn(CUSTOMIZED, "Explore Customised Training"))}''')
 
@@ -632,10 +628,10 @@ SITES = ["Consistent training quality across all locations", "Flexible schedulin
 sec("locations", "cream", f'''<div class="lt-loc"><div>{head("Where we can deliver", f"Training across {COUNTRY}",
     f"We deliver this Lunch Talk onsite at your premises, at an arranged venue or live online for teams across {COUNTRY}, so it is easy to bring this practical session to your team.")}
 <p class="lt-stats"><span><b>5</b>Regions</span><span><b>17</b>Locations</span></p>
-<ul class="lt-legend lt-panel">{"".join(f'<li class="lt-leg {col(i)}">{ri("pin")}<div><h3>{E(r)}</h3><p>{E(", ".join(p))}</p></div></li>' for i, (r, p) in enumerate(M.regions))}</ul>
-<p class="lt-info">{I("info")}<span>Onsite delivery is subject to dates, venue requirements and facilitator availability. Virtual delivery is also available for teams across {COUNTRY}.</span></p></div>
-<figure class="lt-map">{M.svg()}<figcaption>Dots mark the places where we deliver</figcaption></figure></div>
-<div class="lt-plan"><h3>{ri("network")}Planning for several teams or sites?</h3>{ticks(SITES)}</div>''')
+<ul class="lt-legend lt-panel">{"".join(f'<li class="lt-leg {col(i)}">{ri("pin")}<div><h3>{E(r)}</h3><p>{E(", ".join(p))}</p></div></li>' for i, (r, p) in enumerate(M.regions))}</ul></div>
+<figure class="lt-map">{M.svg()}</figure></div>
+<div class="lt-plan"><h3>{ri("network")}Planning for several teams or sites?</h3>{ticks(SITES)}
+<p class="lt-info">{I("info")}<span>Onsite delivery is subject to dates, venue requirements and facilitator availability. Virtual delivery is also available for teams across {COUNTRY}.</span></p></div>''')
 
 # ---------------------------------------------------------------- 10 top 6 lunch talks: the mock-up's six on this site (Q5 default), the live page's card art
 BG = '<circle cx="120" cy="78" r="64" fill="#eef4fb"/>'
@@ -722,7 +718,7 @@ H.append(ks.site_footer(X, S, CATS, customized=CUSTOMIZED))
 
 _at = [i for i, x in enumerate(H) if "lt-hand" in x]   # U21: 2 or 3 sections without a handwritten line between two that have one
 assert all(b - a in (3, 4) for a, b in zip(_at, _at[1:])), f"handwritten lines in sections {[i + 1 for i in _at]}"
-assert [i + 1 for i in _at] == [4, 8], [i + 1 for i in _at]
+assert [i + 1 for i in _at] == [4], [i + 1 for i in _at]   # Tweaks 2: §8's line removed (user)
 H = [re.sub(r">[^<]*", lambda m: m.group(0).replace("'", "’"), x) for x in H]   # typographic apostrophes in text only
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">\n')

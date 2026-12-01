@@ -71,3 +71,23 @@ hero copy clear of the photo → 1ca95d2917d59da1). From now on the site is the 
 Written down: `DESIGN.md` (motifs 2, 3, 5, 7, 8, the handwritten lines and every † section row): this product's look on
 this site. One-off (say "rule" to make it a rule for every page): *a strip or panel next to a band never shares its
 colour* (item 3). Item 13's aside height was already rule U28 (my Stage 2 build missed it).
+
+## Round 2 · Tweaks 2 (2026-12-01)
+1. *Commonly known as*, a better display → a full-width white bar under §2's top row: a teal tag icon + "Commonly known
+   as", then the 5 names as chips, each tinted in its own colour (was small pale pills under the definition).
+2. Fix the most popular card → every duration head is now the same height (92px); "Most popular" is a red badge pinned
+   top-right of the head (it used to wrap to a second line and push the head taller); the 60-minute card keeps a white
+   body with a deep-teal head and a deep-teal 2px ring (was all deep teal with a red head).
+3. Redesign the reassurance card, aligned with the bottom of the role rows → a peach card with an amber icon tile, its
+   first sentence as the heading ("You do not need to be naturally outgoing."), the rest as text (live words, split);
+   its bottom edge = the last row's bottom edge (4033 = 4033 at 1440).
+4. Customisation: no handwritten line; the closing note removed (the intro already says it) → heading left, 5 tiles
+   right, band below. Handwritten lines now only in §4.
+5. "Dots mark the places where we deliver" removed.
+6. "Onsite delivery is subject to dates…" → a footnote inside the deep-teal planning panel, under its list.
+7. Trust strip too tall → 165px → 83px at 1440: the strip's list also carried `lt-wrap`, so it picked up the CTA's
+   60/48px wrap padding (scoped to the CTA's own wrap now); smaller icons and type.
+
+Saves: the page was still identical to the builder (sha 1ca95d2917d59da1), so the rebuilt page was saved whole with the
+sha check → a21138b6712aae5e; then one `kti.edit` (trust padding) → 49c8a95fdd79bbfa. Written down: `DESIGN.md` (rows
+2, 4, 5, 8, 9, 11, the handwritten lines, motif 6). Item 7 was my own CSS mistake: one-off.

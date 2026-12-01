@@ -15,7 +15,7 @@ rounded 14–16px cards, thin hairline borders.
 |---|---|---|
 | H1, H2, card titles | **Outfit** 700 (question 8: or Source Serif 4, the course page's) | the mock-ups' heavy geometric sans, tight tracking (−0.015em), line height 1.08; U31 font match at Stage 2 |
 | Body, labels, buttons, FAQ | **Inter** 400/500/600/700 | already loaded by the live page |
-| Handwritten lines | **Caveat** 500 | §4 formats (T2 notebook), §8 customisation (T3's heading line); none in §11 (user, Tweaks 1: "Remove the handwritten tagline") or §13 (U21) |
+| Handwritten lines | **Caveat** 500 | §4 formats only (T2 notebook); removed from §11 (user, Tweaks 1) and §8 (user, Tweaks 2: "Remove the handwritten tagline in customisation") |
 
 ## Motifs
 1. **Spaced label:** small UPPERCASE label (Inter 600, 12px, letter-spacing .24em, teal `t`), then the H2 and a one-line
@@ -29,8 +29,8 @@ rounded 14–16px cards, thin hairline borders.
 4. **Pastel cards:** white cards with a hairline border, or tinted with their icon's colour at 10–12 %; solid glyph icons
    (inline SVG) in the card's colour. Panels: several items in one white card divided by hairlines (§2, §6, §9, §13).
 5. **Accent edges:** a coloured top border (tiles, §8), left border (rows, §5) or inset top line (columns, §2).
-6. **Pill chips** for "Commonly known as" (white, teal hairline).
-7. **Deep-teal solids** (`d`) for emphasis: the hero facts strip, the 60-minute card, §5's reassurance, §9's planning
+6. **Chip bar** for "Commonly known as": one full-width white bar, a teal tag tile + label, then the names as chips, each tinted in its own colour (Tweaks 2).
+7. **Deep-teal solids** (`d`) for emphasis: the hero facts strip, the 60-minute card's head and ring, §9's planning
    panel, §13's contact card, the card bands.
 8. **Related-card art:** the live page 80126's style and palette (user, Tweaks 1: "use the same svg color palette from the
    live web"): flat two-tone drawings in `#2b5cb8` · `#24203f` · `#174a85` · `#6a9fd8` on a `#eef4fb` disc, on a
@@ -60,16 +60,16 @@ Rows marked † were redesigned at the user's request (Tweaks 1, 2026-12-01: "Re
 | # | Section | Look |
 |---|---|---|
 | 1 | Hero † | cream; label + Outfit H1 left ("Taiwan" in teal), tagline, description, red + navy-outline buttons; the photo spans the section's height at the right (motif 2); a deep-teal facts strip (5 facts, gold icons) right under the buttons, over the photo's foot |
-| 2 | About † | sea; H2 + definition + aka pills left, the 3 worries as a conversation right (motif 3); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
+| 2 | About † | sea; H2 + definition left, the 3 worries as a conversation right (motif 3); the *Commonly known as* chip bar (motif 6); one white panel of 3 columns (Why it matters · Problems it addresses · Participants leave able to), each with a coloured inset top line |
 | 3 | Framework | cream; 10 white cards 5×2: number top-left, big coloured icon, title, line (T1 §03) |
-| 4 | Session formats † | sea; 5 duration cards (a big number on a tinted head, icon, name, line, note at the foot), the 60-minute card deep teal with a red head and "Most popular"; a white panel with the learning flow as a numbered stepper on a line; handwritten line |
-| 5 | Who should attend † | cream; H2 + intro and a deep-teal reassurance card left; 5 role rows right (round tinted icon, coloured left edge) |
+| 4 | Session formats † | sea; 5 duration cards (a big number on a tinted head, icon, name, line, note at the foot), every head the same height; the 60-minute card with a deep-teal head and ring and a red "Most popular" badge pinned top-right; a white panel with the learning flow as a numbered stepper on a line; handwritten line |
+| 5 | Who should attend † | cream; H2 + intro left with a peach reassurance card (amber icon, its first sentence as the heading) whose bottom aligns with the last role row; 5 role rows right (round tinted icon, coloured left edge) |
 | 6 | Workplace application † | sea; the photo left as tall as one white panel of the 6 situations in 2 columns (hairlines between); card band → §8 |
 | 7 | Delivery options † | cream; header row with the in-progress photo; 3 cards with a solid coloured head (teal, purple, amber) holding the icon, name and subline; white body; tinted "Best when" foot |
-| 8 | Customisation † | sea; H2, intro, the closing note and the handwritten line left; 5 white tiles with a coloured top edge right (2 columns, the 5th full width); band → Customized page |
-| 9 | Training across Taiwan † | cream; H2, counts and a white legend panel of the 5 regions (pin tiles in the map's region colours) left, the country's floating map right (`C/map/`); a deep-teal "Planning for several teams or sites?" panel below |
+| 8 | Customisation † | sea; H2 and intro left (no closing note, no handwritten line: Tweaks 2); 5 white tiles with a coloured top edge right (2 columns, the 5th full width); band → Customized page |
+| 9 | Training across Taiwan † | cream; H2, counts and a white legend panel of the 5 regions (pin tiles in the map's region colours) left, the country's floating map right (`C/map/`, no caption); a deep-teal "Planning for several teams or sites?" panel below, the onsite-availability note as its footnote |
 | 10 | Top 6 Lunch Talks † | sea; 6 white cards 3×2 with the live page's art (motif 8), title, line, round arrow; band → hub |
-| 11 | CTA † | deep teal band, photo right fading into the teal, white Outfit H2, red + white-outline buttons; a trust strip of 3 points along the bottom edge, as the live course page's (`.nx3`) and Customized page's (`.ben4`) CTAs; no handwritten line |
+| 11 | CTA † | deep teal band, photo right fading into the teal, white Outfit H2, red + white-outline buttons; a slim trust strip (about 80px) of 3 points along the bottom edge, as the live course page's (`.nx3`) and Customized page's (`.ben4`) CTAs; no handwritten line |
 | 12 | FAQ | cream; two columns of 5 numbered white rows with chevrons, all closed (T4 §02) |
 | 13 | Get in touch † | sea; the 3 promises in one white strip; white form card left; the aside exactly as tall as the form (U28): the live page's deep card (How we can help, email, website) with the Kaohsiung photo (IMG-05) filling its foot, fading in from the teal |
 | — | Footer | the global KTI footer, in-page |
