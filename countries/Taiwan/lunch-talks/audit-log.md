@@ -11,3 +11,4 @@
 | 7 | 2026-12-01 | 3 | Tweaks 3: 4 items (aka as a 2-column list, duration notes 2 lines + aligned, Session Length card with minute chips, map 440px) on draft 82726 → sha bcb136b714015308; report clean at 5 widths | draft saved |
 | 8 | 2026-12-01 | 3 | Tweaks 4: 2 items (the worry chat replaced by the Commonly known as panel; Team Size select2 styled like the inputs) on draft 82726 → sha 0fc363d3444333a4; report clean at 5 widths; idea #42 | draft saved |
 | 9 | 2026-12-01 | 3 | Signed off (user) and pushed live on request: draft 82726 HTML → 80126 by kti.put (expectRaw 0d35c820c5273c6b = live-page.html), sha 0fc363d3444333a4; options + SEO in the editor; logged-out report clean at 5 widths; old form 82708 now on no page | live |
+| 10 | 2026-12-01 | 4 | Done without a photo stage (user: special run, the live photos approved as final); page 80126 unchanged (sha 0fc363d3444333a4); retro.md written | nothing |

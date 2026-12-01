@@ -104,7 +104,7 @@ any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-01 |
+| Status | done 2026-12-01 |
 | Special run (2026-12-01) | like the course page: the live page 80126 was already rebuilt 2026-11-30 outside this project (13 checklist sections, `.sec` markup, Inter + Source Serif 4, 7 photos, form 82708, no footer). Its **words** stay (LUNCH-TALK.md: words from the staging page), the new mock-ups (`~/Downloads/Taiwan/lunch-talks/`, 5 → `templates/`) give the **look**. Saves go to a **new draft test page** by default, as the course page (section map, question 2) |
 | Staging page title | 10 Ways to Overcome a Fear of Networking Lunch Talk in Taiwan (a **page**, not a post) |
 | Staging page URL | https://taiwan.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-taiwan/ |
@@ -115,7 +115,7 @@ any other answer here with its date.
 | Lunch Talk form ID | **82724** "Lunch Talks Enquiry in Taiwan" (imported 2026-12-01 from Belize 84934 = our Qatar 90291 reference, localised: `tw`, subject *New Lunch Talks Enquiry in Taiwan*, From *Knowles Training Institute Taiwan · clyde@ssgc.group*, to contact@knowlesti.sg, email in the site palette deep teal `#074244` / teal `#0C5757` / red-orange `#C93B2A` on cream; `check-form.py` OK, no Belize or Qatar left; the re-export's sha `947491353185b145` = the checked file). User, 2026-12-01: "Use our forms." The old 82708 (made 2026-11-30 outside this project, not our fields) is on no page since 2026-12-01 (80126 now uses 82724); deleting it needs the user's OK. Reuse 82724 on every talk of this domain |
 | Customized · privacy pages | both published (200 with content, 2026-12-01): `/customized-corporate-training-in-taiwan/` · `/privacy-policy/` |
 | Live photos (Media IDs) | hero `lunch-talk-taiwan-hero` 82704 · networking 82705 · in-progress 82706 · taipei-101-dusk 82688 · region-taichung 82703 · region-tainan 82700 · region-kaohsiung 82685 (all 1344×896 webp) |
-| Final images | |
+| Final images | the live photos, approved as final with no photo stage (user, 2026-12-01: "Since this is a special run, no need to include the photo stage. I approve of all the photos currently in the live web"): IMG-01 82704 hero · IMG-02 82705 networking · IMG-03 82706 in-progress · IMG-04 82688 taipei-101-dusk · IMG-05 82685 region-kaohsiung; featured 82704. On 80126 they still carry `data-standin` and empty `alt` (the old page's alt texts: `lunch-talks/review-notes.md` → Done) |
 | Brand accent colour | red-orange `#C93B2A` (buttons) · deep teal `#074244` (the site's course palette, `lunch-talks/DESIGN.md`) |
 
 Decisions: the defaults in `products/lunch-talks/LUNCH-TALK.md` hold unless a job command says otherwise; note any

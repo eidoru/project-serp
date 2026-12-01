@@ -125,3 +125,13 @@ Saves: rebuilt page saved whole with the sha check (49c8a95fdd79bbfa → 74c59df
 Saves: rebuilt page saved whole with the sha check (bcb136b714015308 → 0fc363d3444333a4). Report clean at 5 widths.
 Written down: `DESIGN.md` (row 2, motifs 3 and 6). Item 2 was my build missing the select2 rule of
 `shared/rules/forms.md` (one-off); idea #42 in `shared/ideas.md`: a shared form-CSS helper in the starter.
+
+## Done (2026-12-01)
+No photo stage (user, 2026-12-01: "Since this is a special run, no need to include the photo stage. I approve of all the
+photos currently in the live web"): the 5 photos on 80126 are final as they are. Not changed on the page: they keep
+`data-standin` and an empty `alt`. The old live page's alt texts, for a later edit if wanted:
+- IMG-01 82704 · Four colleagues smiling and talking over coffee at a networking event in a bright Taipei venue, with Taipei 101 through the window
+- IMG-02 82705 · Two colleagues shaking hands and smiling over coffee at a networking event in a Taipei office
+- IMG-03 82706 · A facilitator leading a lunch talk for colleagues around a table with bento boxes in a Taipei office, with four remote colleagues joining on a wall screen
+- IMG-04 82688 · Taipei 101 and the Taipei skyline at dusk, with the city lights coming on
+- IMG-05 82685 · The Love River in Kaohsiung with bridges and modern buildings on a bright day
