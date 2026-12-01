@@ -26,6 +26,8 @@ design style Default, colours Theme, AJAX submission, honeypot on, no "edit form
 1. **Export** the reference form on its site (Forminator → Forms; read-only; the browser is signed in there too):
    `eval(localStorage.ktiTools); await kti.formExport(<ID>)` → `await kti.toDisk('form', window._formJson)` →
    `python3 -I shared/tools/bridge.py take form shared/tools/.bridge/form.json --sha …` (no retyping).
+   Qatar not signed in? A checked localised copy of the same reference works as the source (Taiwan, 2026-12-01: Belize
+   84934, then `check-form.py --old Belize --old-iso2 bz`).
 2. **Localise** the JSON on disk: the country name (also the lowercase `form_name` slug) · `phone_international_country`
    = the domain's iso2 and the phone placeholder · the subject (table above) · From name `Knowles Training Institute
    <Country>` · From address = the domain's **WP Mail SMTP sender** (`it@ssgc.group` or `clyde@ssgc.group`; anything else:

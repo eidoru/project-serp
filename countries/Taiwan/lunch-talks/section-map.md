@@ -1,5 +1,7 @@
 # Section map: 10 Ways to Overcome a Fear of Networking Lunch Talk in Taiwan
 
+Approved: 2026-12-01 (user: "7. Use our forms. Asides from that, I approve the rest." → questions 1–6, 8, 9 use their defaults; 7: our Lunch Talk form, imported from Qatar 90291 and localised)
+
 Stage 1, 2026-12-01. Page **80126** (live; rebuilt 2026-11-30 outside this project, all 13 checklist sections, `.sec`
 markup, no footer). Backup: `live-page.html` (raw sha `0d35c820c5273c6b`, saved sha `3de81f30887b1a10`). Look:
 `DESIGN.md`. Slices: `templates/sections/` (13; T1a = `template-1-s01` …). Spelling: UK (organisation, customise,
@@ -35,7 +37,7 @@ Words: **live** = the live page's text · **mock-up** = taken from the mock-up �
 | 10 | Top 6 Lunch Talks `#lt-related` | T4a | label "Top 6 Lunch Talks for Taiwan"; default 5 = the mock-up's six on this site (all 200 with content): Active Listening `/active-listening-lunch-talk-in-taiwan/` · Effective Communication → Communication Strategies `/communication-strategies-lunch-talk/` · Building Rapport `/building-rapport-lunch-talk/` · Emotional Intelligence `/emotional-intelligence-lunchtime-talk/` · Critical Thinking `/critical-thinking-lunch-talk/` · AI at Work (no such talk) → Digital Citizenship `/digital-citizenship-lunch-and-learn/`; titles = the real talks' names; band "Not Sure Which Topic…" → hub | Keep 3×2 cards with wave header, icon disc, round arrow; 6 photos → tinted headers with a big icon (question 5) | — |
 | 11 | CTA `#lt-cta` | T4c | live heading, intro, buttons; ✍ **mock-up** "Stronger conversations, better connections." | Keep deep-teal band, photo right fading in, red + white-outline buttons | IMG-04 |
 | 12 | FAQ `#lt-faq` | T4b | live: the 10 questions and answers (mock-up 20 → 10) | Keep two numbered columns, chevrons, all closed, one open at a time | — (live region-tainan photo dropped) |
-| 13 | Get in touch `#lt-contact` | T5a + T5b | live heading, intro, help panel (Delivery Format · Scheduling · Customisation), email; **new** the 3 promises: Quick Response (within 1 working day) · No Obligation · Tailored Recommendation; ✍ **mock-up** "Building people capabilities for a brighter Taiwan." | White form card left (Forminator 82708, question 7); right: 3 tinted promise cards (T5's 3), "Get in touch directly" (contact@knowlesti.sg, taiwan.knowlesti.com), privacy line | — (live region-kaohsiung photo dropped) |
+| 13 | Get in touch `#lt-contact` | T5a + T5b | live heading, intro, help panel (Delivery Format · Scheduling · Customisation), email; **new** the 3 promises: Quick Response (within 1 working day) · No Obligation · Tailored Recommendation; ✍ **mock-up** "Building people capabilities for a brighter Taiwan." | White form card left (**our Lunch Talk form**, imported 2026-12-01 from Qatar 90291: answer 7; 82708 not used); right: 3 tinted promise cards (T5's 3), "Get in touch directly" (contact@knowlesti.sg, taiwan.knowlesti.com), privacy line | — (live region-kaohsiung photo dropped) |
 | — | Footer | T5c | fixed | **Add** the global KTI footer (`shared/rules/footer.md`; the live page has none), © 2026–2027 | — |
 
 ## Corrections
@@ -74,7 +76,7 @@ New photos only where you decide (Stage 4 prompts then follow the mock-up's own 
    there? *Default: dropped* (the course page dropped its §28 Taichung photo the same way).
 7. **Form 82708** (made 2026-11-30, not our reference: no Team Size, plain-text phone, From it@ not the SMTP sender
    clyde@): *Default: keep*, as the course page kept 82707. Say "re-import the form" to import our Lunch Talk form
-   (Qatar 90291, localised) at Stage 2.
+   (Qatar 90291, localised) at Stage 2. → **Answer (user, 2026-12-01): "Use our forms."**
 8. **Headings font:** Outfit (the mock-ups' sans) or Source Serif 4 (the course page and the live page)? *Default:
    Outfit*, each product from its own mock-ups (default 1).
 9. **Map:** the country's redrawn floating map (borders approved 2026-12-01). *Default: as drawn*, no Lunch Talk change.

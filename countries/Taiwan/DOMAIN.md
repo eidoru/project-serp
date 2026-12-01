@@ -96,7 +96,7 @@ any other answer here with its date.
 # Lunch Talks
 | Field | Value |
 |---|---|
-| Status | section map written 2026-12-01 (Stage 1), waiting for approval |
+| Status | section map approved 2026-12-01 (user: defaults, but 7: our form → 82724); next: Stage 2 build on a new draft test page |
 | Special run (2026-12-01) | like the course page: the live page 80126 was already rebuilt 2026-11-30 outside this project (13 checklist sections, `.sec` markup, Inter + Source Serif 4, 7 photos, form 82708, no footer). Its **words** stay (LUNCH-TALK.md: words from the staging page), the new mock-ups (`~/Downloads/Taiwan/lunch-talks/`, 5 → `templates/`) give the **look**. Saves go to a **new draft test page** by default, as the course page (section map, question 2) |
 | Staging page title | 10 Ways to Overcome a Fear of Networking Lunch Talk in Taiwan (a **page**, not a post) |
 | Staging page URL | https://taiwan.knowlesti.com/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-taiwan/ |
@@ -104,7 +104,7 @@ any other answer here with its date.
 | Staging edit URL | https://taiwan.knowlesti.com/wp-admin/post.php?post=80126&action=edit |
 | Test draft page | to be created at Stage 2 with `kti.create` if question 2 keeps its default; its ID, edit URL and preview link go here |
 | Other page on the topic | 80597 *Overcoming The Fear of Networking Lunch Talk in Taiwan* (`/overcoming-the-fear-of-networking-lunch-talk/`, live, an old hub talk page; its backup draft 82711). Not this job's page: never edited |
-| Lunch Talk form ID | **82708** "Taiwan: Fear of Networking Lunch Talk Enquiry" (made 2026-11-30 outside this project, **not** from our reference 90291: Full Name · Email · Contact Number (text, no flag picker) · Training topic · Enquiry (optional) · Consent · reCAPTCHA; subject "Lunch talk enquiry (Taiwan)"; From `it@ssgc.group` ≠ the SMTP sender clyde@). Kept for now (question 7; the course page kept 82707 the same way) |
+| Lunch Talk form ID | **82724** "Lunch Talks Enquiry in Taiwan" (imported 2026-12-01 from Belize 84934 = our Qatar 90291 reference, localised: `tw`, subject *New Lunch Talks Enquiry in Taiwan*, From *Knowles Training Institute Taiwan · clyde@ssgc.group*, to contact@knowlesti.sg, email in the site palette deep teal `#074244` / teal `#0C5757` / red-orange `#C93B2A` on cream; `check-form.py` OK, no Belize or Qatar left; the re-export's sha `947491353185b145` = the checked file). User, 2026-12-01: "Use our forms." The old 82708 (made 2026-11-30 outside this project, not our fields) stays on the live page 80126 until it is replaced; never used by this job. Reuse 82724 on every talk of this domain |
 | Customized · privacy pages | both published (200 with content, 2026-12-01): `/customized-corporate-training-in-taiwan/` · `/privacy-policy/` |
 | Live photos (Media IDs) | hero `lunch-talk-taiwan-hero` 82704 · networking 82705 · in-progress 82706 · taipei-101-dusk 82688 · region-taichung 82703 · region-tainan 82700 · region-kaohsiung 82685 (all 1344×896 webp) |
 | Final images | |
