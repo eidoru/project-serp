@@ -56,7 +56,9 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
   `kti.edit(ID, [[find, replace], …], {expectSha, formId})` for changes (find strings copied from `kti.grep` snippets,
   never from memory) · `kti.put(ID, 'kti:page', {wrap: true, expectRaw})` for the first paste over the old content ·
   `kti.create({title, slug, html})` for a new Customized page · `kti.settings(ID, {template, featured})` ·
-  `kti.finalPhotos(…)` at Stage 4 · `kti.undo(ID)` puts back the HTML of the last save.
+  `kti.finalPhotos(…)` at Stage 4 · `kti.undo(ID)` puts back the HTML of the last save. **Elementor sites** (Nigeria):
+  `kti.elCreate` / `kti.elPut` and the same `kti.edit`, each ending with `kti.elFlush` (Elementor's element cache), Yoast by
+  `kti.seoMeta` (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → Saving on an Elementor site, 2026-12-02).
 - **Safety, built into every save:** the page ID comes from `C/DOMAIN.md`; `expectSha` must be the sha saved now (else
   someone changed the page: read it again); `kti.lint` (the `check-page.py` checks) must pass; the saved sha is read back.
   **WordPress keeps a revision of every save**, so any earlier version can be restored (wp-admin → Revisions).

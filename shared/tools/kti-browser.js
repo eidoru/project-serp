@@ -1,4 +1,5 @@
-// KTI browser helpers: one file for every product (Lunch Talks, Customized, course pages). kti.help() lists them.
+// KTI browser helpers: one file for every product (Lunch Talks, Customized, course pages, leadership mother pages).
+// kti.help() lists them. Avada sites: one Code Block per page. Elementor sites (Nigeria, 2026-12-02): kti.el* below.
 //
 // Install once per site origin (it lives in localStorage, so it survives reloads) with the bridge, never by retyping:
 //   python3 -I shared/tools/bridge.py send shared/tools/kti-browser.js --key ktiTools --site https://<host>
@@ -16,7 +17,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-11-27a';
+kti.version = '2026-12-02d';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -104,24 +105,139 @@ kti.wrap = (html, encoded = true) => '[fusion_builder_container type="flex" hund
   + `first="true" last="true"][fusion_code]${encoded ? kti.b64enc(html) : html}[/fusion_code][/fusion_builder_column]`
   + '[/fusion_builder_row][/fusion_builder_container]';
 
+// ---------------------------------------------------------------- the Elementor page (Nigeria and other new domains, 2026-12-02)
+// LEADERSHIP-PAGE.md → Saving on an Elementor site: _elementor_data = ONE full-width container holding the page as
+// widgets, in order: HTML widget · shortcode widget (the enquiry, with [forminator_form]) · HTML widget (as Nigeria 8417).
+// On disk and in kti.html/grep/edit the page is ONE text: the widgets' HTML joined by marker comments
+//   <part 1>\n<!--kti:el:shortcode-->\n<part 2>\n<!--kti:el:html-->\n<part 3>
+// (the builder writes it so). The same joined text is saved as the post `content` (what Yoast and search read), so
+// `content` always equals the widgets. Elementor's own editor is never opened on these pages.
+const EL_MARK = /\n?<!--kti:el:(shortcode|html)-->\n?/;
+kti.elSplit = text => {                                 // joined text → [{type, text}]
+  const bits = text.split(EL_MARK), parts = [{ type: 'html', text: bits[0] }];
+  for (let i = 1; i < bits.length; i += 2) parts.push({ type: bits[i], text: bits[i + 1] });
+  return parts;
+};
+kti.elJoin = parts => parts.map((p, i) => (i ? `\n<!--kti:el:${p.type}-->\n` : '') + p.text).join('');
+const elId = () => [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 7);
+const elWidgets = data => {                             // the page's widgets, or null if it is not one container of html/shortcode widgets
+  let j; try { j = typeof data === 'string' ? JSON.parse(data) : data; } catch { return null; }
+  if (!Array.isArray(j) || j.length !== 1 || j[0].elType !== 'container') return null;
+  const w = j[0].elements || [];
+  if (!w.length || w.some(e => e.elType !== 'widget' || !['html', 'shortcode'].includes(e.widgetType))) return null;
+  return { tree: j, widgets: w };
+};
+kti.elDecode = data => {                                // _elementor_data → the joined page text (null if not our shape)
+  const e = elWidgets(data);
+  return e && kti.elJoin(e.widgets.map(w => ({ type: w.widgetType, text: w.settings?.[w.widgetType === 'html' ? 'html' : 'shortcode'] ?? '' })));
+};
+// The page's _elementor_data for this joined text. old: the saved data → widget ids and other settings are kept.
+kti.elEncode = (text, old = null) => {
+  const parts = kti.elSplit(text), prev = old && elWidgets(old);
+  if (parts.length !== 3 || parts.map(p => p.type).join() !== 'html,shortcode,html')
+    throw new Error(`the page must be 3 parts html · shortcode · html (got ${parts.map(p => p.type).join(' · ')})`);
+  if (/\[forminator_form\b/.test(parts[0].text + parts[2].text)) throw new Error('a [forminator_form] outside the shortcode widget (Elementor HTML widgets do not run shortcodes)');
+  const box = prev?.tree[0] || { id: elId(), elType: 'container', isInner: false, elements: [], settings: { content_width: 'full', flex_direction: 'column',
+    flex_gap: { column: '0', row: '0', isLinked: true, unit: 'px', size: 0 }, padding: { top: '0', right: '0', bottom: '0', left: '0', unit: 'px', isLinked: true } } };
+  const elements = parts.map((p, i) => {
+    const w = prev?.widgets[i]?.widgetType === p.type ? prev.widgets[i] : { id: elId(), elType: 'widget', isInner: false, widgetType: p.type, settings: {}, elements: [] };
+    const { _element_cache, ...ws } = w.settings || {};   // (a test setting of 2026-12-02, dropped: the stale copy is cleared by kti.elFlush)
+    return { ...w, settings: { ...ws, [p.type === 'html' ? 'html' : 'shortcode']: p.text } };
+  });
+  const { _element_cache, ...boxSettings } = box.settings || {};
+  const json = JSON.stringify([{ ...box, settings: boxSettings, elements }]);
+  if (kti.elDecode(json) !== text) throw new Error('Elementor encode/decode check failed: nothing saved');
+  return json;
+};
+kti.elMeta = async (id, fields = 'meta,template,content,status') => {
+  const p = await kti.rest(`${await kti.base(id)}/${id}?context=edit&_fields=id,${fields}`);
+  return p;
+};
+// The meta a new Elementor page copies from a page of the site (Astra layout and title options; never its content)
+kti.elLayout = async fromId => {
+  const { meta = {}, template } = await kti.elMeta(fromId, 'meta,template');
+  const keep = Object.fromEntries(Object.entries(meta).filter(([k, v]) => v != null && v !== '' && !/^_elementor|^_joinchat$|^footnotes$/.test(k)));
+  return { template, meta: keep };
+};
+// Create the DRAFT Elementor page (never publishes). html: the joined text or 'kti:<key>'. layoutFrom: a page whose Astra
+// meta to copy (the live page). Refuses a taken slug, a lint error, or a page that does not read back the same.
+kti.elCreate = async ({ title, slug, html, formId = null, layoutFrom, template = 'elementor_header_footer' }) => {
+  if (!title || !slug || !html || !layoutFrom) throw new Error('kti.elCreate({title, slug, html, layoutFrom}) needs all four');
+  const src = html.startsWith('kti:') ? kti.load(html.slice(4)) : html;
+  const taken = await kti.rest(`pages?slug=${encodeURIComponent(slug)}&status=publish,draft,private,pending,future&_fields=id,status`);
+  if (taken.length) throw new Error(`slug ${slug} is taken by page ${taken[0].id} (${taken[0].status}): stop and ask the user`);
+  const lint = kti.lint(src, { formId, strict: true });
+  if (lint.errors.length) throw new Error('lint: ' + lint.errors.join(' · '));
+  const data = kti.elEncode(src), lay = await kti.elLayout(layoutFrom);
+  const meta = { ...lay.meta, _elementor_edit_mode: 'builder', _elementor_template_type: 'wp-page', _elementor_data: data };
+  const p = await kti.rest('pages', { method: 'POST', json: { title, slug, status: 'draft', template, content: src, meta } });
+  const flush = await kti.elFlush(p.id);                 // Elementor's own save once: version meta, CSS, no stale copy later
+  return { ...(await saved(p.id, src, null, lint.warnings, { flushed: flush.flushed })), slug: p.slug, slugOk: p.slug === slug, template: p.template,
+    astraFrom: layoutFrom, edit: `${location.origin}/wp-admin/post.php?post=${p.id}&action=edit`,
+    preview: `${location.origin}/?page_id=${p.id}&preview=true` };
+};
+kti.elPut = (id, src, opts = {}) => kti.saveHtml(id, src.startsWith('kti:') ? kti.load(src.slice(4)) : src, opts);
+// Elementor keeps a rendered copy of each page (Element Caching, Elementor → Settings → Performance; Nigeria: 24 h) that
+// only Elementor's own save clears: after a REST save the page kept showing the old HTML (Nigeria 11702, 2026-12-02).
+// elFlush re-sends the SAME widgets through Elementor's save (admin-ajax elementor_ajax → save_builder, the call its
+// editor makes; no editor is opened), which clears that copy and the page CSS, then puts `content` back (Elementor
+// rewrites it as plain text) and the template and theme meta it resets (it cleared template elementor_header_footer and
+// Astra's site-post-title "disabled", so the theme printed a second H1: Nigeria 11702, 2026-12-02). The status is kept.
+// kti.saveHtml / elCreate call it after every Elementor save.
+kti.elFlush = async id => {
+  const p = await kti.rest(`${await kti.base(id)}/${id}?context=edit&_fields=status,content,meta,template`);
+  const html = kti.elDecode(p.meta?._elementor_data);
+  if (html == null) throw new Error(`page ${id} is not an Elementor page of ours`);
+  const adm = await (await fetch('/wp-admin/edit.php?post_type=page', { credentials: 'same-origin', cache: 'no-store' })).text();
+  const cfg = adm.match(/elementorCommonConfig\s*=\s*(\{[\s\S]*?\});/);
+  const nonce = cfg && JSON.parse(cfg[1]).ajax?.nonce;
+  if (!nonce) throw new Error('no Elementor nonce on wp-admin (signed in?)');
+  const fd = new FormData();
+  fd.set('action', 'elementor_ajax'); fd.set('_nonce', nonce); fd.set('editor_post_id', String(id)); fd.set('initial_document_id', String(id));
+  fd.set('actions', JSON.stringify({ save_builder: { action: 'save_builder', data: { status: p.status, elements: JSON.parse(p.meta._elementor_data) } } }));
+  const j = await (await fetch('/wp-admin/admin-ajax.php', { method: 'POST', body: fd, credentials: 'same-origin' })).json().catch(() => null);
+  const ok = !!(j?.success && j.data?.responses?.save_builder?.success);
+  const a = await kti.rest(`${await kti.base(id)}/${id}?context=edit&_fields=status,content,meta,template`);
+  if (kti.elDecode(a.meta?._elementor_data) !== html) throw new Error(`Elementor's save changed the widgets of ${id}: check it (WordPress → Revisions)`);
+  if (a.status !== p.status) throw new Error(`Elementor's save changed the status of ${id}: ${p.status} → ${a.status}`);
+  const fix = {}, metaFix = {};
+  if (a.content?.raw !== html) fix.content = html;
+  if (a.template !== p.template) fix.template = p.template;
+  for (const [k, v] of Object.entries(p.meta || {})) if (!/^_elementor|^_joinchat$|^footnotes$/.test(k) && v != null && JSON.stringify(a.meta?.[k]) !== JSON.stringify(v)) metaFix[k] = v;
+  if (Object.keys(metaFix).length) fix.meta = metaFix;
+  if (Object.keys(fix).length) await kti.rest(`${await kti.base(id)}/${id}`, { method: 'POST', json: fix });
+  const b = await kti.rest(`${await kti.base(id)}/${id}?context=edit&_fields=template,meta`);
+  const lost = Object.keys(metaFix).filter(k => JSON.stringify(b.meta?.[k]) !== JSON.stringify(metaFix[k]));
+  if (b.template !== p.template || lost.length) throw new Error(`after Elementor's save, ${id} lost template/meta: ${b.template} · ${lost.join(', ')}`);
+  return { id, flushed: ok, status: a.status, restored: Object.keys(fix).filter(k => k !== 'meta').concat(Object.keys(metaFix)) };
+};
+
 // ---------------------------------------------------------------- read
+// A page's HTML: the single Avada Code Block, or the Elementor widgets joined (above). kind: 'avada' | 'elementor' | null
+const decodePage = p => {
+  const raw = p.content?.raw || '';
+  const el = p.meta?._elementor_edit_mode === 'builder' && p.meta?._elementor_data ? kti.elDecode(p.meta._elementor_data) : null;
+  if (el != null) return { kind: 'elementor', html: el, raw, data: p.meta._elementor_data, contentInStep: raw === el };
+  const html = kti.decode(raw);
+  return { kind: html == null ? null : 'avada', html, raw };
+};
 kti.page = async id => {
   const base = await kti.base(id);
-  const p = await kti.rest(`${base}/${id}?context=edit&_fields=id,status,title,link,slug,modified,template,featured_media,content`);
-  const raw = p.content?.raw || '', html = kti.decode(raw);
+  const p = await kti.rest(`${base}/${id}?context=edit&_fields=id,status,title,link,slug,modified,template,featured_media,content,meta`);
+  const dp = decodePage(p), raw = dp.raw, html = dp.html;
   const rv = await kti.rest(`${base}/${id}/revisions?per_page=1&_fields=id`, { raw: true });
   return { id: p.id, status: p.status, website: p.status === 'publish' ? 'live' : p.status, title: p.title?.raw,
     link: p.link, slug: p.slug, modified: p.modified, template: p.template, featured: p.featured_media,
-    codeBlocks: kti.blocks(raw).length, rawBytes: size(raw), rawSha: await kti.sha(raw),
+    builder: dp.kind, codeBlocks: kti.blocks(raw).length, rawBytes: size(raw), rawSha: await kti.sha(raw),
+    ...(dp.kind === 'elementor' ? { contentInStep: dp.contentInStep, widgets: elWidgets(dp.data).widgets.map(w => w.widgetType).join(' · ') } : {}),
     sha: html == null ? null : await kti.sha(html), bytes: html == null ? null : size(html),
     revisions: +rv.headers.get('X-WP-Total') || 0, kti: kti.version };
 };
 kti.html = async id => {                               // the decoded page HTML (kept in window._kti[id]; returns only its size)
   const base = await kti.base(id);
-  const raw = (await kti.rest(`${base}/${id}?context=edit&_fields=content`)).content?.raw || '';
-  const html = kti.decode(raw);
-  if (html == null) throw new Error(`page ${id} has ${kti.blocks(raw).length} Code Blocks (need 1)`);
-  (window._kti ||= {})[id] = { raw, html };
+  const dp = decodePage(await kti.rest(`${base}/${id}?context=edit&_fields=content,meta`)), raw = dp.raw, html = dp.html;
+  if (html == null) throw new Error(`page ${id} has ${kti.blocks(raw).length} Code Blocks (need 1) and no Elementor page of ours`);
+  (window._kti ||= {})[id] = { raw, html, kind: dp.kind, data: dp.data };
   return { id, sha: await kti.sha(html), bytes: size(html) };
 };
 // Snippets around every match, to write kti.edit's find strings from: kti.grep(id, 'lt-hero__img', {ctx: 160})
@@ -171,7 +287,8 @@ kti.lint = (html, { formId = null, final = false, strict = false } = {}) => {
   for (const w of ['Lorem', 'undefined', 'NaN', 'TBD']) if (new RegExp(`\\b${w}\\b`).test(text)) errors.push(`"${w}" in the text`);
   const plain = text.replace(/&ndash;|&#8211;/g, '–').replace(/&copy;|&#169;/g, '©');
   const years = [...plain.matchAll(/©\s*(\d{4}(?:\s*[–-]\s*\d{4})?)/g)].map(m => m[1].replace(/\s/g, '').replace('-', '–'));
-  if (!years.length || years.some(y => y !== '2026–2027')) errors.push(`footer © ${years.join(', ') || 'missing'}: must be © 2026–2027`);
+  const siteFooter = /class="[a-z]+-page\b[^>]*\sdata-site-footer\b/.test(html);   // the site's own footer is the global KTI footer (Elementor sites)
+  if ((!years.length && !siteFooter) || years.some(y => y !== '2026–2027')) errors.push(`footer © ${years.join(', ') || 'missing'}: must be © 2026–2027`);
   const sb = (html.match(/data-standin=/g) || []).length, ph = (html.match(/data-placeholder=/g) || []).length;
   if (sb || ph) (final ? errors : warnings).push(`${sb} stand-in photo(s), ${ph} placeholder review(s)`);
   if (x) {                                              // design rule U21: 2 or 3 sections without a handwritten line between two with one
@@ -185,29 +302,32 @@ kti.lint = (html, { formId = null, final = false, strict = false } = {}) => {
 };
 
 // ---------------------------------------------------------------- save (REST; a published page goes live at once)
-const saved = async (id, html, before, warnings, extra = {}) => {
+const saved = async (id, html, before, warnings, extra = {}) => {   // reads the page back
   const after = await kti.page(id), sha = await kti.sha(html);
   if (after.sha !== sha) throw new Error(`saved, but page ${id} now reads ${after.sha} ≠ ${sha}: check it (kti.page)`);
+  if (after.builder === 'elementor' && !after.contentInStep) extra = { ...extra, warning: 'content ≠ widgets: save again' };
   return { id, website: after.status === 'publish' ? 'live (updated)' : `${after.status} saved`, sha, before,
     bytes: size(html), modified: after.modified, revisions: after.revisions, warnings, ...extra };
 };
 kti.saveHtml = async (id, html, { expectSha, force = false, formId = null, final = false, strict = false } = {}) => {
   const base = await kti.base(id);
-  const p = await kti.rest(`${base}/${id}?context=edit&_fields=id,status,content`);
-  const raw = p.content?.raw || '', n = kti.blocks(raw).length;
-  if (n !== 1) throw new Error(`page ${id} has ${n} Code Blocks (need 1): the first paste is kti.put(id, html, {wrap: true, expectRaw})`);
-  const old = kti.decode(raw), before = await kti.sha(old);
+  const p = await kti.rest(`${base}/${id}?context=edit&_fields=id,status,content,meta`);
+  const dp = decodePage(p), raw = dp.raw, n = kti.blocks(raw).length;
+  if (dp.kind !== 'elementor' && n !== 1) throw new Error(`page ${id} has ${n} Code Blocks (need 1): the first paste is kti.put(id, html, {wrap: true, expectRaw})`);
+  const old = dp.html, before = await kti.sha(old);
   if (!force && !expectSha) throw new Error('pass {expectSha: <the sha you last read or saved>}');
   if (!force && before !== expectSha) throw new Error(`page ${id} is ${before}, not ${expectSha}: it changed since you read it. Read it again first`);
   const lint = kti.lint(html, { formId, final, strict });
   if (lint.errors.length && !force) throw new Error('lint: ' + lint.errors.join(' · '));
-  const newRaw = replaceBlock(raw, html);
-  if (kti.decode(newRaw) !== html) throw new Error('encode/decode check failed: nothing saved');
-  if (old === html) return { id, unchanged: true, sha: before };
+  const el = dp.kind === 'elementor';
+  const json = el ? { content: html, meta: { _elementor_data: kti.elEncode(html, dp.data) } } : { content: replaceBlock(raw, html) };
+  if (!el && kti.decode(json.content) !== html) throw new Error('encode/decode check failed: nothing saved');
+  if (old === html && (!el || (dp.contentInStep && json.meta._elementor_data === dp.data))) return { id, unchanged: true, sha: before };
   localStorage.setItem('kti:undo:' + id, old);          // kti.undo(id) puts this back
-  try { await kti.rest(`${base}/${id}`, { method: 'POST', json: { content: newRaw } }); }
+  try { await kti.rest(`${base}/${id}`, { method: 'POST', json }); }
   catch (e) { if (!/HTTP 5\d\d/.test(e.message)) throw e; await kti.wait(3000); }   // a 500 may still have saved: read back
-  return saved(id, html, before, lint.warnings);
+  const flush = el ? await kti.elFlush(id) : null;       // Elementor: clear its rendered copy (elFlush)
+  return saved(id, html, before, lint.warnings, flush ? { flushed: flush.flushed } : {});
 };
 // Change only what the ops name: [[find, replace], [find, replace, 'all'], [regexSource, replace, 're']].
 // Each plain find must match exactly once (or 'all'). Write finds from kti.grep snippets, never from memory.
@@ -368,14 +488,54 @@ kti.editorSave = async ({ expectId } = {}) => {         // posts the editor form
     template: after.template, modified: after.modified, note: 'reload this tab before using it again' };
 };
 
+// Yoast on a BLOCK-editor site (Nigeria, Elementor pages; 2026-12-02), without opening the editor: the block editor saves
+// its meta boxes by posting the meta-box forms to post.php?…&meta-box-loader=1 (no post content in that post). This does
+// the same post with the Yoast fields set, then checks that the page's HTML, template, status and theme meta are unchanged
+// (else it puts them back, as kti.elFlush). Fields: title, description, keyphrase, breadcrumbs (any subset).
+kti.seoMeta = async (id, { title, description, keyphrase, breadcrumbs }) => {
+  const base = await kti.base(id), before = await kti.rest(`${base}/${id}?context=edit&_fields=status,template,meta,content`);
+  const dp = decodePage(before);
+  const html = await (await fetch(`/wp-admin/post.php?post=${id}&action=edit`, { credentials: 'same-origin', cache: 'no-store' })).text();
+  const url = (html.match(/_wpMetaBoxUrl\s*=\s*"([^"]+)"/) || [])[1];
+  if (!url) throw new Error('no meta-box loader URL on the edit page (classic editor? use kti.seo + kti.editorSave)');
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  const forms = [...d.querySelectorAll('form.metabox-base-form, form.metabox-location-normal, form.metabox-location-side, form.metabox-location-advanced')];
+  const fd = new FormData();
+  for (const f of forms) for (const el of f.querySelectorAll('input[name], select[name], textarea[name]')) {
+    if ((el.type === 'checkbox' || el.type === 'radio') && !el.hasAttribute('checked')) continue;
+    if (el.tagName === 'SELECT') { const o = el.querySelector('option[selected]') || el.querySelector('option'); if (o) fd.append(el.name, o.value); continue; }
+    fd.append(el.name, el.tagName === 'TEXTAREA' ? el.textContent : (el.getAttribute('value') ?? ''));
+  }
+  const want = { yoast_wpseo_title: title, yoast_wpseo_metadesc: description, yoast_wpseo_focuskw: keyphrase, yoast_wpseo_bctitle: breadcrumbs };
+  const missing = Object.entries(want).filter(([k, v]) => v != null && !fd.has(k)).map(([k]) => k);
+  if (missing.length) throw new Error('Yoast fields not on the edit page: ' + missing.join(', '));
+  for (const [k, v] of Object.entries(want)) if (v != null) fd.set(k, v);
+  for (const k of ['content', 'post_content', 'post_title', 'post_status', 'page_template']) fd.delete(k);   // never these
+  const r = await fetch(new URL(url.replace(/&amp;/g, '&'), location.origin), { method: 'POST', body: fd, credentials: 'same-origin' });
+  const after = await kti.rest(`${base}/${id}?context=edit&_fields=status,template,meta,content`);
+  const fix = {}, metaFix = {};
+  if (dp.kind === 'elementor' && after.content?.raw !== before.content?.raw) fix.content = before.content.raw;
+  if (after.template !== before.template) fix.template = before.template;
+  for (const [k, v] of Object.entries(before.meta || {})) if (!/^_elementor_(css|element_cache)$|^footnotes$/.test(k) && v != null && JSON.stringify(after.meta?.[k]) !== JSON.stringify(v)) metaFix[k] = v;
+  if (Object.keys(metaFix).length) fix.meta = metaFix;
+  if (Object.keys(fix).length) await kti.rest(`${base}/${id}`, { method: 'POST', json: fix });
+  if (after.status !== before.status) throw new Error(`the status of ${id} changed: ${before.status} → ${after.status}: check it`);
+  const pg = await kti.page(id);
+  // what Yoast now prints (a draft: through the preview, signed in)
+  const view = new DOMParser().parseFromString(await (await fetch(`/?page_id=${id}&preview=true&v=${Date.now()}`, { credentials: 'same-origin', cache: 'no-store' })).text(), 'text/html');
+  return { id, http: r.status, sha: pg.sha, restored: Object.keys(fix).filter(k => k !== 'meta').concat(Object.keys(metaFix)),
+    printed: { title: view.title, description: view.querySelector('meta[name=description]')?.content || null } };
+};
+
 // ---------------------------------------------------------------- layout check at many widths in ONE call
 // Loads the page (logged out, cache-busted) into same-origin iframes of each width and measures inside them.
 const measure = (win, doc) => {
   const vw = doc.documentElement.clientWidth, x = kti.prefix(doc), page = x && doc.querySelector(`.${x}-page`);
-  if (!page) return { width: vw, error: 'no .lt-page / .ct-page / .ctc-page here' };
+  if (!page) return { width: vw, error: 'no .lt-page / .ct-page / .ctc-page / .ml-page here' };
+  const pages = [...doc.querySelectorAll(`.${x}-page`)], qa = s => pages.flatMap(p => [...p.querySelectorAll(s)]);   // Elementor: one wrapper per widget
   const name = e => e.id ? '#' + e.id : (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName.toLowerCase());
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && win.getComputedStyle(e).visibility !== 'hidden'; };
-  const all = [...page.querySelectorAll('*')].filter(vis);
+  const all = qa('*').filter(vis);
   const clipped = e => { for (let p = e.parentElement; p && p !== page; p = p.parentElement) {   // inside an overflow:hidden box that fits
     const cs = win.getComputedStyle(p); if (/hidden|clip/.test(cs.overflowX + cs.overflow) && p.getBoundingClientRect().right <= vw + 1) return true; } return false; };
   const wide = all.filter(e => e.getBoundingClientRect().right > vw + 1 && win.getComputedStyle(e).position !== 'fixed' && !clipped(e))
@@ -392,16 +552,16 @@ const measure = (win, doc) => {
     for (const k of kids) { const r = k.getBoundingClientRect(); (rows[Math.round(r.top / 3)] ||= []).push(r.height); }
     for (const hs of Object.values(rows)) if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 4) { uneven.push(name(c)); break; }
   }
-  const sections = [...page.querySelectorAll(':scope > section, :scope > div > section')].filter(vis);
+  const sections = qa(':scope > section, :scope > div > section').filter(vis);
   const pads = [...new Set(sections.map(s => { const cs = win.getComputedStyle(s); return `${cs.paddingTop} ${cs.paddingBottom}`; }))];
-  const imgs = [...page.querySelectorAll('img')], tb = doc.querySelector('.fusion-page-title-bar');
-  const heads = [...page.querySelectorAll('h1,h2,h3')].filter(vis);
-  const photos = [...page.querySelectorAll('[data-img]')].filter(vis), people = photos.filter(p => !/^BG-/.test(p.dataset.img));   // BG-xx backdrops sit behind text on purpose (U24)
+  const imgs = qa('img'), tb = doc.querySelector('.fusion-page-title-bar');
+  const heads = qa('h1,h2,h3').filter(vis);
+  const photos = qa('[data-img]').filter(vis), people = photos.filter(p => !/^BG-/.test(p.dataset.img));   // BG-xx backdrops sit behind text on purpose (U24)
   const overPhoto = heads.filter(h => { const a = h.getBoundingClientRect();
     return people.some(p => !p.contains(h) && !h.contains(p) && win.getComputedStyle(p).position === 'absolute' && (() => { const b = p.getBoundingClientRect();
       return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; })()); }).map(name).slice(0, 6);
   return { width: vw, sideScroll: doc.documentElement.scrollWidth > vw, tooWide: wide, h1: doc.querySelectorAll('h1').length,
-    faqOpen: page.querySelectorAll('details[open]').length, unevenRows: [...new Set(uneven)].slice(0, 12), sectionPadding: pads,
+    faqOpen: qa('details[open]').length, unevenRows: [...new Set(uneven)].slice(0, 12), sectionPadding: pads,
     brokenImages: imgs.filter(i => i.complete && i.naturalWidth === 0 && !i.src.startsWith('data:')).map(i => i.src.split('/').pop()).slice(0, 6),
     photosShown: people.length, backdropsShown: photos.length - people.length, headingOverPhoto: overPhoto,
     tinyText: all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(win.getComputedStyle(e).fontSize) < 12).length,
@@ -410,7 +570,7 @@ const measure = (win, doc) => {
       return r.width && r.height ? [e.dataset.img, Math.round(r.width), Math.round(r.height)] : null; }).filter(Boolean) };
 };
 kti.prefix = (root = document) => root.querySelector('.ctc-page') ? 'ctc' : root.querySelector('.ct-page') ? 'ct'
-  : root.querySelector('.lt-page') ? 'lt' : null;
+  : root.querySelector('.lt-page') ? 'lt' : root.querySelector('.ml-page') ? 'ml' : null;
 kti.layout = () => measure(window, document);          // this tab, at its own width
 kti.go = sel => { document.querySelector(sel)?.scrollIntoView({ behavior: 'instant', block: 'start' }); return scrollY; };   // before a screenshot (smooth scrolling would show the wrong place)
 kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000, wait = 6000, loggedOut = true } = {}) => {
@@ -468,7 +628,8 @@ kti.check = async (url, { loggedOut = true } = {}) => {
   const x = kti.prefix(d), P = `.${x}-page`, page = d.querySelector(P);
   if (!page) return { http: r.status, error: 'no page wrapper found' };
   const q = s => d.querySelectorAll(s).length;
-  const mine = s => [...page.querySelectorAll(s)].filter(e => !e.closest('.forminator-ui, form')).length;   // Forminator uses data-placeholder too
+  const pages = [...d.querySelectorAll(P)];
+  const mine = s => [...d.querySelectorAll(`${P} ${s}`)].filter(e => !e.closest('.forminator-ui, form')).length;   // Forminator uses data-placeholder too
   const attr = (s, a) => [...d.querySelectorAll(s)].map(e => e.getAttribute(a));
   const links = [...new Set([...d.querySelectorAll(`${P} a[href]`)].map(a => a.getAttribute('href'))
     .filter(h => (h.startsWith(location.origin) || h.startsWith('/')) && !h.includes('/cdn-cgi/'))
@@ -482,19 +643,21 @@ kti.check = async (url, { loggedOut = true } = {}) => {
   const bad = (await Promise.all([...links, ...imgs].map(p => fetch(p, { credentials: 'omit' })
     .then(y => [p, y.status, y.redirected ? new URL(y.url).pathname : '']).catch(() => [p, 'ERR', '']))))
     .filter(([, st, red]) => st !== 200 || red);
-  const ids = attr('[id]', 'id'), text = page.textContent || '';
+  const ids = attr('[id]', 'id'), text = pages.map(p => p.textContent).join(' ');
   const og = d.querySelector('meta[property="og:image"]')?.content || null;
-  const hero = page.querySelector('[data-img="IMG-01"] img')?.getAttribute('src') || null;
+  const hero = d.querySelector(`${P} [data-img="IMG-01"] img`)?.getAttribute('src') || null;
   const out = {
-    product: { lt: 'lunch-talks', ct: 'customized-corporate', ctc: 'corporate-training' }[x], http: r.status,
+    product: { lt: 'lunch-talks', ct: 'customized-corporate', ctc: 'corporate-training', ml: 'motherpages-leadership' }[x], http: r.status,
+    wrappers: pages.length, elementor: !!d.querySelector('.elementor-widget-html, .elementor-widget-shortcode'),
     h1: q('h1'), h1text: d.querySelector('h1')?.textContent.trim(), title: d.title,
     faq: q(`details.${x}-faq`), faqOpen: q(`details.${x}-faq[open]`), standins: mine('[data-standin]'), placeholders: mine('[data-placeholder]'),
     form: d.querySelector('form.forminator-custom-form')?.dataset.formId || null, recaptcha: q('.forminator-g-recaptcha'),
     wpforms: q('.wpforms-form'), slideshow: q('.post-slideshow, .fusion-flexslider'),
     dupIds: [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))],
     badWords: [...new Set((text.match(/\b(lorem|ipsum|undefined|TBD|NaN)\b/gi) || []))],
-    emails: (() => { const c = page.cloneNode(true); c.querySelectorAll('form, .forminator-ui').forEach(e => e.remove());   // not the form's own placeholders
-      return [...new Set((c.innerHTML.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) || []).concat(cfEmails))]; })(),
+    emails: (() => { const c = pages.map(p => p.cloneNode(true)); c.forEach(n => n.querySelectorAll('form, .forminator-ui').forEach(e => e.remove()));   // not the form's own placeholders
+      return [...new Set((c.map(n => n.innerHTML).join(' ').match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) || []).concat(cfEmails))]; })(),
+    autop: pages.some(p => /^\s*<p>\s*<\/p>|<br\s*\/?>\s*<(section|div|style)/i.test(p.innerHTML)),   // Elementor/WordPress added <p>/<br>?
     metaDesc: d.querySelector('meta[name=description]')?.content.length || 0,
     ogImage: og ? og.split('/').pop() : null, ogIsHero: !!(og && hero && og.split('/').pop().replace(/-\d+x\d+(?=\.)/, '') === hero.split('/').pop()),
     robots: d.querySelector('meta[name=robots]')?.content || null, links: links.length, images: imgs.length, bad
@@ -570,8 +733,9 @@ kti.formImport = async json => {
 
 kti.help = () => ({ version: kti.version,
   read: 'page(id) · html(id) · grep(id, pattern, {ctx}) · backup(id) · find(q) · media(name)',
+  elementor: 'elCreate({title, slug, html, layoutFrom, formId}) · elPut(id, html|"kti:key", {expectSha, formId}) · elFlush(id) · elSplit / elJoin / elDecode / elEncode (edit, grep, html, page, undo work on Elementor pages too)',
   save: 'edit(id, [[find, replace], …], {expectSha, formId}) · put(id, html|"kti:key", {expectSha} | {wrap: true, expectRaw}) · create({title, slug, html}) · settings(id, {template, featured, publish}) · alt([{id, alt}]) · finalPhotos(id, list, {expectSha}) · undo(id)',
-  editor: 'options() · seo({title, description, keyphrase, breadcrumbs}) · editorSave({expectId})',
+  editor: 'options() · seo({title, description, keyphrase, breadcrumbs}) · editorSave({expectId}) · seoMeta(id, {title, description, keyphrase, breadcrumbs}) (block editor, no editor opened)',
   check: 'lint(html) · layout() · go(selector) · layoutAt(url, widths) · slotsAt(url, widths) · check(url) · report(url, widths) · siteCheck(paths)',
   bridge: 'receive() · load(key) · toDisk(key, text)', forms: 'formExport(id) · formImport(json|"kti:key")' });
 })();

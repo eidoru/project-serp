@@ -7,7 +7,8 @@ the browser (kti.lint in shared/tools/kti-browser.js), so a page is never checke
 The built file is normally shared/tools/.bridge/out/<country>-<product>.html (kti_starter.out_path): the product folder
 is then found from its name; otherwise give --dir (it holds the DOMAIN.md form ID to check against).
 
-Errors (exit 1): no © line with 2026–2027 (shared/rules/footer.md; user, 2026-11-24) · no `<prefix>-page` wrapper · not exactly one H1 · not 10 FAQs, or one open · the form ID differs from
+Errors (exit 1): no © line with 2026–2027 (shared/rules/footer.md; user, 2026-11-24; not needed when the wrapper has
+data-site-footer: the site's own footer is the global KTI footer, Elementor sites, 2026-12-02) · no `<prefix>-page` wrapper · not exactly one H1 · not 10 FAQs, or one open · the form ID differs from
 DOMAIN.md · any email other than contact@knowlesti.sg · `url(data:…)` inside a style="" attribute (WordPress strips it)
 · duplicate id="" · WPForms · "Lorem", "undefined", "NaN", "TBD" in the page text · with --final (the final photos are in):
 any stand-in photo (data-standin) or placeholder review (data-placeholder) left.
@@ -22,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kti_build as kb
 
 FORM_ROW = {"lunch-talks": "lunch talk form id", "customized-corporate": "customized form id",
-            "corporate-training": "course form id"}
+            "corporate-training": "course form id", "motherpages-leadership": "enquiry form id"}
 COPYRIGHT = "2026–2027"     # every page, product and domain (user, 2026-11-24); change it here and in shared/rules/footer.md
 OTHER = ["Nigeria", "Seychelles", "Qatar", "Pakistan", "Malaysia", "Mongolia", "Croatia", "Austria", "Botswana",
          "Tanzania", "UAE", "United Arab Emirates", "Saudi Arabia", "Philippines", "Kenya", "Ghana"]
@@ -40,7 +41,7 @@ def main():
     html = open(path, encoding="utf-8").read()
     pdir = os.path.dirname(path)
     root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-    m_out = re.match(r"(.+)-(lunch-talks|customized-corporate|corporate-training)\.html$", os.path.basename(path))
+    m_out = re.match(r"(.+)-(lunch-talks|customized-corporate|corporate-training|motherpages-leadership)\.html$", os.path.basename(path))
     if given:
         pdir = os.path.abspath(given)
     elif m_out and not os.path.exists(os.path.join(pdir, "..", "DOMAIN.md")):
@@ -80,7 +81,11 @@ def main():
     plain = text.replace("&ndash;", "–").replace("&#8211;", "–").replace("&copy;", "©")
     years = re.findall(r"©\s*(\d{4}(?:\s*[–-]\s*\d{4})?)", plain)
     info["copyright"] = years
-    if not years or any(re.sub(r"\s", "", y).replace("-", "–") != COPYRIGHT for y in years):
+    # data-site-footer on the wrapper: the page builds no footer because the site's own footer is the global KTI footer
+    # (Elementor sites, e.g. Nigeria; LEADERSHIP-PAGE.md, 2026-12-02). Then no © line is needed, but any © line must be right.
+    site_footer = re.search(r'class="[a-z]+-page\b[^>]*\sdata-site-footer\b', html) is not None
+    info["footer"] = "the site's own" if site_footer else "in the page"
+    if (not years and not site_footer) or any(re.sub(r"\s", "", y).replace("-", "–") != COPYRIGHT for y in years):
         errors.append(f"footer copyright {years or 'missing'}: must be © {COPYRIGHT} (shared/rules/footer.md)")
 
     emails = sorted(set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}", body)))

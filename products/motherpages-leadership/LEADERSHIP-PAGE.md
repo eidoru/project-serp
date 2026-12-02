@@ -60,12 +60,25 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
   `meta._elementor_template_type = wp-page`, `template = elementor_header_footer`, the same Astra meta as the live page,
   and `content` = the plain HTML (what Yoast reads). After a save, Elementor's CSS cache for the page is cleared
   (`meta._elementor_css` emptied) so it regenerates.
-- **The helpers:** `kti-browser.js` has no Elementor save yet (it writes Avada Code Blocks). The first build session adds
-  `kti.elCreate` / `kti.elPut` / `kti.elHtml` (read · edit by find/replace · lint · sha read back, like `kti.edit`), tests
-  them on the draft only, and records the result here and in `shared/ideas.md`. Until they exist, nothing is saved.
+- **The helpers** (`kti-browser.js` 2026-12-02d, written and tested on the Nigeria draft 11702, 2026-12-02):
+  - The builder writes the page as **one text, the three widgets joined by marker comments**
+    (`<!--kti:el:shortcode-->`, `<!--kti:el:html-->`); each part has its own `.ml-page` wrapper (a widget cannot hold half
+    an element), the first with `data-site-footer` (no in-page footer: `check-page.py` and `kti.lint` then need no ©
+    line). The joined text is also saved as `content`, so `kti.page` / `kti.html` / `kti.grep` / `kti.edit` / `kti.undo`
+    work on Elementor pages exactly as on Avada pages (the sha is the joined text's).
+  - `kti.elCreate({title, slug, html, layoutFrom, formId})` makes the draft (Astra meta copied from `layoutFrom`, the
+    live page) · `kti.elPut(id, 'kti:<key>', {expectSha, formId})` a whole new build · `kti.edit` the tweaks.
+  - **Element caching:** Elementor keeps a rendered copy of the page (Elementor → Settings → Performance; Nigeria 24 h)
+    that a REST save does not clear. Every Elementor save therefore ends with `kti.elFlush(id)`: the same widgets through
+    Elementor's own save (`admin-ajax` `elementor_ajax` → `save_builder`, no editor opened), which clears the copy and
+    the CSS, then `content`, the template and the Astra meta that Elementor's save resets are put back (it set the
+    template to default and showed the theme's title as a second H1 until this was added). About 20 s on Nigeria: in the
+    browser tool, start a save as a promise into `window._x` and read it in the next call (45 s tool limit).
+  - **Yoast** (block editor, fields not in REST): `kti.seoMeta(id, {title, description, keyphrase, breadcrumbs})` posts
+    the edit page's meta-box forms (the block editor's own meta-box save) with the Yoast fields, never the content, and
+    puts back anything else that changed; it returns what the page now prints.
 - **Never** open the live page in Elementor's editor during the job, and never save the live page except by the push.
-- **SEO** on the draft: Yoast fields by REST if exposed, else in the block/classic editor once (`kti.seo` + save), as
-  Stage 2 says. The push copies them to the live page only if the live page has none (the live page keeps its own Yoast
+- **SEO** on the draft: `kti.seoMeta` (above; Nigeria's Yoast fields are not exposed by REST). The push copies them to the live page only if the live page has none (the live page keeps its own Yoast
   title until the user says otherwise: an open question).
 
 ## Push to live (only when the user says "push to live")
@@ -107,8 +120,9 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
   breadcrumb = the H1.
 
 ### Stage 2
-- New site: write `products/motherpages-leadership/tools/starter-build.py` from the first finished builder (Nigeria's,
-  2026-12) so later domains change only words, palette and links.
+- New site: copy `products/motherpages-leadership/tools/starter-build.py` (Nigeria's builder, 2026-12-02) to
+  `P/build-page.py`; it reads site facts, the catalogue and the palette from the files, so a domain changes only words,
+  photos and its own look. Avada sites: one wrapper, no markers, the in-page global footer (`kti.put`).
 - Create the draft (Saving on an Elementor site, above); record its ID, edit URL and preview link in `C/DOMAIN.md`.
 - A draft is not public: `kti.report(<preview link>, widths, {loggedOut: false})`.
 

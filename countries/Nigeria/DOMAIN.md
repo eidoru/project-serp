@@ -69,6 +69,11 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 - 2026-12-02: first job on this site in the project is the leadership mother page (`motherpages-leadership`). Earlier
   Nigeria pages (Customized 8417, the 21st Century Skills course page, Lunch Talks) were built before this project's
   folder existed; they are references, not jobs here.
+- **Elementor element caching is on** (Elementor → Settings → Performance → Element Caching: 24 h, 2026-12-02): Elementor
+  keeps a rendered copy of each page that a REST save does not clear, so a saved change did not show. `kti.elFlush`
+  (called by every Elementor save in `kti-browser.js`) clears it with Elementor's own save (~20 s on this server) and puts
+  back the `content`, template `elementor_header_footer` and Astra `site-post-title` that Elementor's save resets.
+- Editor: the **block editor** (Yoast's fields are posted by its meta-box loader: `kti.seoMeta`, no editor opened).
 - Browser: if a page answers **400 Bad Request** ("Size of a request header field exceeds server limit"), clear the
   Tawk.to cookies (`twk_*`, `TawkConnectionTime`) on `.knowlesti.com` and reload; the sign-in cookies stay.
 
@@ -77,20 +82,20 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-02 |
+| Status | built 2026-12-02 (draft) |
 | Page title (= H1) | Leadership Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ |
 | Live post ID | **5739** (publish, modified 2024-06-26); never edited until the user says "push to live" |
 | Live page builder | Elementor (`_elementor_data` 23,951 chars: text-editor widgets + WPForms 5736), template default, Astra page-builder layout; backup `motherpages-leadership/live-page.json` (sha 5796357f79c3e579, `_elementor_data` sha 1ba0ce26b29ea6a4, content sha 768e8379b1cc856c) |
 | Draft slug | leadership-training-courses-in-nigeria-draft |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://nigeria.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **11702** (draft, created 2026-12-02 by `kti.elCreate`; Elementor: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 5739; Yoast set by `kti.seoMeta`) |
+| Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11702&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
+| Draft preview URL | https://nigeria.knowlesti.com/?page_id=11702&preview=true (signed in) |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | 8531 (the Nigeria Customized form, Forminator, reused; 2026-12-02) |
 | Leadership courses | 44, all with content (checked 2026-12-02): `motherpages-leadership/course-catalogue.md` |
 | Final images | |
-| Featured image · Yoast | |
+| Featured image · Yoast | Yoast on the draft (2026-12-02): title = H1, keyphrase, meta description and breadcrumb from `section-map.md`; featured image at Stage 4 |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

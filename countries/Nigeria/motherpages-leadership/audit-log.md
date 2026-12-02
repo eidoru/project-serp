@@ -5,3 +5,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | # | Date | Stage | What | Website |
 |---|---|---|---|---|
 | 1 | 2026-12-02 | 0–1 | New product `motherpages-leadership` (user); Nigeria set up (Astra + Elementor, form 8531 reused, 44 courses checked); live page 5739 backed up → `live-page.json` (sha 5796357f79c3e579; `_elementor_data` 1ba0ce26b29ea6a4); course-catalogue.md, DESIGN.md, section-map.md written | nothing |
+| 2 | 2026-12-02 | 2 | Draft **11702** created (`kti.elCreate`, Elementor html · shortcode · html, form 8531); layout fixes saved (`kti.elPut`, `kti.edit`); Yoast set (`kti.seoMeta`); report clean at 5 widths (sha b0970b0ab1f19949) | draft saved |
