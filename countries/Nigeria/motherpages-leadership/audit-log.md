@@ -15,3 +15,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 9 | 2026-12-02 | 3 | Tweaks 4 follow-up: the blurred copy of the hero photo removed (it showed as an afterimage); report clean (sha bc1573ff8607d63e) | draft saved |
 | 10 | 2026-12-02 | 3 | Tweaks 5: hero/CTA tinted blend, catalogue status beside the pager, FAQ one height (Q7 shorter), enquiry steps fill the panel (4 steps); featured: reference sprite tried, reverted to Tweaks 4 (user) (sha da91977331a86e15) | draft saved |
 | 11 | 2026-12-02 | 3 | Push 1: draft 11702 da91977331a86e15 → live 5739 (backup shas matched first; template, Astra title meta set; slug, status, Yoast kept); report clean logged out at 5 widths | **live** |
+| 12 | 2026-12-02 | 3 | Draft 11702 moved to the trash (user: "Move to trash", instead of a permanent delete); live 5739 unchanged | draft trashed |

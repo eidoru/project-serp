@@ -115,6 +115,8 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
    as saved), `_elementor_edit_mode: builder`, `_elementor_template_type: wp-page` and the Astra title meta, then
    `kti.elFlush(liveId)` and read back (content sha = the draft's). `kti.elPut` refuses the first push (the live content is
    not ours yet): idea 48.
+4. After the push the user may drop the draft (Nigeria, 2026-12-02: trashed, not deleted). Then later tweaks go on the live page
+   (`kti.edit` on the live ID, the same Elementor helpers), and `DOMAIN.md` says so.
 3. `kti.report` on the live URL (logged out, 5 widths); audit row `Push <n>: draft <sha> → live`; Status row
    `live <date> (pushed)`; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
 

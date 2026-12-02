@@ -182,3 +182,5 @@ save, `kti.elFlush(5739)`, read back (content sha da91977331a86e15, widgets iden
 untouched). `kti.elPut` cannot do a push: it refuses a page whose content is not ours yet (idea 48). Logged out, 5 widths:
 clean; one H1; Forminator 11723 renders; no WPForms; title and canonical unchanged.
 
+**Draft:** moved to the trash after the push (user chose the trash over a permanent delete, 2026-12-02); restorable from
+wp-admin → Pages → Trash. Later tweaks go on the live page 5739.
