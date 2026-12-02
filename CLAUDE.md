@@ -39,6 +39,9 @@ Claude Code reads this file at the start of every session. The project's rules a
     detaches it at its next turn (worked 2026-11-25). Tell the user this when proposing a card.
   - A build session's brief names `section-map.md`, `DESIGN.md` and the slices in `templates/sections/`, not the full
     mock-ups.
+  - **Time for a new session** (`shared/PIPELINE.md` → Sessions, user 2026-12-02): when that checkpoint is reached, the
+    `wrap_up` box asks *"Start a new session for the next list?"* with a **Start the next session** button (then *Next
+    session* above), and the closing message gives the next command, ready to copy.
 - **Git:** backed up to a **private** GitHub repository, remote `origin` (user, 2026-11-29). Commit at each checkpoint;
   push to `origin` only when the user asks. Country images (`countries/**` `.png`/`.webp`/`.jpg`) are not tracked
   (`.gitignore`): they stay on disk and on the sites, so never `git add -f` them.

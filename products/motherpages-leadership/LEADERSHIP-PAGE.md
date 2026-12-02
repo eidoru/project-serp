@@ -162,6 +162,8 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
   After a later country's sign-off, refresh the starter from its builder if its tweaks should reach every country. Avada sites: one wrapper, no markers, the in-page global footer (`kti.put`).
 - Create the draft (Saving on an Elementor site, above); record its ID, edit URL and preview link in `C/DOMAIN.md`.
 - A draft is not public: `kti.report(<preview link>, widths, {loggedOut: false})`.
+- Every report on this page checks the catalogue's areas too: `{filters: [{buttons: '.kaf-fb', items: '.kaf-list li'}]}`
+  (every area keeps one item size and one start position: Nigeria, user, 2026-12-02).
 
 ### Stage 4
 - File names `leadership-training-<country>-<section>.webp`. Photo rules as Customized

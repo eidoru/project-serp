@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-02f';
+kti.version = '2026-12-02g';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -626,17 +626,74 @@ const measure = (win, doc) => {
     const cs = win.getComputedStyle(p); if (/hidden|clip|auto|scroll/.test(cs.overflowX + cs.overflow) && p.getBoundingClientRect().right <= vw + 1) return true; } return false; };   // inside a box that clips or scrolls (a carousel)
   const wide = all.filter(e => e.getBoundingClientRect().right > vw + 1 && win.getComputedStyle(e).position !== 'fixed' && !clipped(e))
     .filter(e => !e.parentElement || e.parentElement.getBoundingClientRect().right <= vw + 1).slice(0, 10).map(name);
-  const uneven = [];
+  const uneven = [], sets = [];                         // sets: rows of same-class cards, for the checks below
+  const cls = k => (typeof k.className === 'string' && k.className.trim().split(/\s+/)[0]) || k.tagName;
+  const cardy = k => { const ks = win.getComputedStyle(k); return ks.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(ks.borderTopWidth) > 0 || ks.boxShadow !== 'none'; };
   for (const c of all) {
     if (!/grid|flex/.test(win.getComputedStyle(c).display)) continue;
     const kids = [...c.children].filter(vis);
     if (kids.length < 2) continue;
-    const cls = k => (typeof k.className === 'string' && k.className.trim().split(/\s+/)[0]) || k.tagName;
-    const cardy = k => { const ks = win.getComputedStyle(k); return ks.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(ks.borderTopWidth) > 0 || ks.boxShadow !== 'none'; };
     if (new Set(kids.map(cls)).size !== 1 || !kids.every(cardy)) continue;
     const rows = {};
-    for (const k of kids) { const r = k.getBoundingClientRect(); (rows[Math.round(r.top / 3)] ||= []).push(r.height); }
-    for (const hs of Object.values(rows)) if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 4) { uneven.push(name(c)); break; }
+    for (const k of kids) { const r = k.getBoundingClientRect(); (rows[Math.round(r.top / 3)] ||= []).push(k); }
+    for (const ks of Object.values(rows)) if (ks.length > 1) sets.push({ box: c, cards: ks });
+    for (const ks of Object.values(rows)) { const hs = ks.map(k => k.getBoundingClientRect().height);
+      if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 4) { uneven.push(name(c)); break; } }
+  }
+  // ---- what the user caught by eye on Nigeria leadership while the report said "clean" (idea 49, 2026-12-02)
+  const R = e => e.getBoundingClientRect(), pos = e => win.getComputedStyle(e).position;
+  const leafy = e => e.matches('img,svg,video,input,select,textarea,button,iframe')
+    || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+  const shut = e => { const d = e.closest('details:not([open])'); return !!d && !e.closest('summary'); };   // a closed FAQ's answer
+  const leaves = all.filter(e => leafy(e) && !shut(e) && !e.closest('svg *, .forminator-custom-form *, .forminator-ui *, [aria-hidden="true"]'));
+  const clipsIn = (e, stop) => { for (let p = e.parentElement; p && p !== stop?.parentElement; p = p.parentElement) {   // the box itself counts (a crop on purpose)
+    const cs = win.getComputedStyle(p); if (/hidden|clip|auto|scroll/.test(cs.overflow + cs.overflowX + cs.overflowY)) return true; } return false; };
+  const absIn = (e, stop) => { for (let p = e; p && p !== stop; p = p.parentElement) if (/absolute|fixed/.test(pos(p))) return true; return false; };
+  // 1 · content running out of its section (and into the next one): a section's text or picture below its own bottom
+  const spill = [];
+  for (const s of qa(':scope > section, :scope > div > section, section').filter(vis)) {
+    const b = R(s).bottom, over = leaves.filter(e => s.contains(e) && R(e).bottom > b + 2 && !clipsIn(e, s) && !absIn(e, s));
+    if (over.length) spill.push(`${name(s)} ← ${name(over[0])} +${Math.round(Math.max(...over.map(e => R(e).bottom)) - b)}px`);
+  }
+  // 2 · text or an icon outside the bordered or filled box it sits in (a card, a legend, a chip)
+  const outOfBox = [];
+  for (const e of leaves) {
+    let box = e.parentElement; while (box && !pages.includes(box) && box.tagName !== 'SECTION' && !cardy(box)) box = box.parentElement;
+    if (!box || pages.includes(box) || box.tagName === 'SECTION' || absIn(e, box)) continue;
+    const a = R(e), b = R(box), out = a.left < b.left - 2 || a.right > b.right + 2 || a.top < b.top - 2 || a.bottom > b.bottom + 2;
+    // a picture cropped by its box is on purpose (logo tiles); text cut off by its box is not
+    if (out && (!clipsIn(e, box) || !e.matches('img,svg,video,iframe'))) outOfBox.push(`${name(box)} ← ${name(e)}${clipsIn(e, box) ? ' (cut off)' : ''}`);
+  }
+  // 3 · empty space at the foot of a card or panel (the content ends well above its bottom edge)
+  const footGap = box => { const inner = leaves.filter(e => box.contains(e) && !absIn(e, box));
+    if (!inner.length) return 0; const cs = win.getComputedStyle(box);
+    return R(box).bottom - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth) - Math.max(...inner.map(e => R(e).bottom)); };
+  const deadSpace = [];
+  for (const { box, cards } of sets) {
+    const g = cards.map(k => ({ k, gap: footGap(k), h: R(k).height })).filter(x => x.gap > Math.max(40, x.h * .18));
+    if (g.length) deadSpace.push(`${name(box)} ${name(g[0].k)} ${Math.round(Math.max(...g.map(x => x.gap)))}px`);
+  }
+  // 4 · an enquiry form's side column not as tall as the form card (U28)
+  const formSide = [];
+  const form = qa('.forminator-custom-form').find(vis) || qa('form').find(f => vis(f) && f.querySelectorAll('input, textarea, select').length >= 3);   // the enquiry form, not a search box
+  if (form) {
+    let col = form; while (col.parentElement && !pages.includes(col.parentElement)) {
+      const p = col.parentElement, sibs = [...p.children].filter(k => k !== col && vis(k) && Math.abs(R(k).top - R(col).top) < 6 && R(k).height > 80);
+      if (sibs.length && /grid|flex/.test(win.getComputedStyle(p).display)) {
+        for (const s of sibs) if (Math.abs(R(s).height - R(col).height) > 4) formSide.push(`${name(s)} ${Math.round(R(s).height)}px ≠ form ${Math.round(R(col).height)}px`);
+        // and inside the side column: empty space under its last card
+        // a grid stretches the shorter column, so the gap shows as empty space inside it: the form card or the side column
+        for (const s of [col, ...sibs]) { const g = footGap(s); if (g > 40) formSide.push(`${name(s)} ends ${Math.round(g)}px above its foot`); }
+        break;
+      }
+      col = p;
+    }
+  }
+  // 5 · the descriptions of a row of cards starting at different heights (U14: a heading wraps in one card)
+  const textStarts = [];
+  for (const { box, cards } of sets) {
+    const tops = cards.map(k => { const p = [...k.querySelectorAll('p, dd, li')].find(vis); return p ? R(p).top - R(k).top : null; });
+    if (tops.every(t => t != null) && Math.max(...tops) - Math.min(...tops) > 4) textStarts.push(`${name(box)} ${Math.round(Math.max(...tops) - Math.min(...tops))}px`);
   }
   const sections = qa(':scope > section, :scope > div > section').filter(vis);
   const pads = [...new Set(sections.map(s => { const cs = win.getComputedStyle(s); return `${cs.paddingTop} ${cs.paddingBottom}`; }))];
@@ -648,6 +705,8 @@ const measure = (win, doc) => {
       return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; })()); }).map(name).slice(0, 6);
   return { width: vw, sideScroll: doc.documentElement.scrollWidth > vw, tooWide: wide, h1: doc.querySelectorAll('h1').length,
     faqOpen: qa('details[open]').length, unevenRows: [...new Set(uneven)].slice(0, 12), sectionPadding: pads,
+    spill: spill.slice(0, 8), outOfBox: [...new Set(outOfBox)].slice(0, 10), deadSpace: [...new Set(deadSpace)].slice(0, 10),
+    formSide, textStarts: [...new Set(textStarts)].slice(0, 10),
     brokenImages: imgs.filter(i => i.complete && i.naturalWidth === 0 && !i.src.startsWith('data:')).map(i => i.src.split('/').pop()).slice(0, 6),
     photosShown: people.length, backdropsShown: photos.length - people.length, headingOverPhoto: overPhoto,
     tinyText: all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(win.getComputedStyle(e).fontSize) < 12).length,
@@ -659,7 +718,31 @@ kti.prefix = (root = document) => root.querySelector('.ctc-page') ? 'ctc' : root
   : root.querySelector('.lt-page') ? 'lt' : root.querySelector('.ml-page') ? 'ml' : null;
 kti.layout = () => measure(window, document);          // this tab, at its own width
 kti.go = sel => { document.querySelector(sel)?.scrollIntoView({ behavior: 'instant', block: 'start' }); return scrollY; };   // before a screenshot (smooth scrolling would show the wrong place)
-kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000, wait = 6000, loggedOut = true } = {}) => {
+// 6 · one item size and one start position in every state of a filtered list (idea 49: Nigeria's course list changed
+// row heights per area). Opt-in, as only some pages filter: filters: [{buttons: '<area buttons>', items: '<list items>'}].
+const filterSizes = async (win, doc, filters) => {
+  const out = [];
+  for (const { buttons, items } of filters) {
+    const bs = [...doc.querySelectorAll(buttons)].filter(b => b.getBoundingClientRect().width > 0);
+    if (!bs.length) { out.push(`${buttons}: no buttons`); continue; }
+    const states = [];
+    for (const b of bs) {
+      b.click(); await kti.wait(180);
+      const vis = [...doc.querySelectorAll(items)].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+      if (!vis.length) { states.push({ b: b.textContent.trim().slice(0, 24), n: 0 }); continue; }
+      const r0 = vis[0].getBoundingClientRect(), hs = vis.map(e => Math.round(e.getBoundingClientRect().height));
+      states.push({ b: b.textContent.trim().slice(0, 24), n: vis.length, min: Math.min(...hs), max: Math.max(...hs), left: Math.round(r0.left), top: Math.round(r0.top - doc.querySelector(items).parentElement.getBoundingClientRect().top) });
+    }
+    bs[0].click(); await kti.wait(120);
+    const st = states.filter(s => s.n), hs = st.flatMap(s => [s.min, s.max]);
+    const moved = new Set(st.map(s => s.left)).size > 1 || new Set(st.map(s => s.top)).size > 1;
+    if (hs.length && (Math.max(...hs) - Math.min(...hs) > 2 || moved))
+      out.push(`${items}: heights ${Math.min(...hs)}–${Math.max(...hs)}px${moved ? ', first item moves' : ''} (${st.filter(s => s.max - s.min > 2 || s.min !== st[0].min).map(s => s.b).slice(0, 4).join(', ') || 'between states'})`);
+  }
+  return out;
+};
+kti.filters = filters => filterSizes(window, document, filters);   // the same check in this tab, at its own width
+kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000, wait = 6000, loggedOut = true, filters = [] } = {}) => {
   const u = new URL(url, location.origin);
   if (u.origin !== location.origin) throw new Error('run it in a tab of the same site');
   u.searchParams.set('kti', Date.now());
@@ -677,7 +760,9 @@ kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000
         d.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
         await Promise.race([Promise.all([...d.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), kti.wait(wait)]);
         await kti.wait(300);
-        res(measure(f.contentWindow, d));
+        const m = measure(f.contentWindow, d);
+        if (filters.length && !m.error) m.filterSizes = await filterSizes(f.contentWindow, d, filters);
+        res(m);
       } catch (e) { res({ width: w, error: String(e).slice(0, 160) }); }
       f.remove();
     };
@@ -691,7 +776,8 @@ kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000
   const out = [];
   for (const w of widths) out.push(await one(w));     // one at a time: steadier numbers than all at once
   const bad = out.filter(r => r.error || r.sideScroll || r.tooWide?.length || r.unevenRows?.length || r.brokenImages?.length
-    || r.h1 !== 1 || r.faqOpen || r.headingOverPhoto?.length || r.slideshow);
+    || r.h1 !== 1 || r.faqOpen || r.headingOverPhoto?.length || r.slideshow
+    || r.spill?.length || r.outOfBox?.length || r.deadSpace?.length || r.formSide?.length || r.textStarts?.length || r.filterSizes?.length);
   return { url: u.pathname, ok: !bad.length, problemsAt: bad.map(r => r.width), results: out };
 };
 // Photo slot sizes and ratios at many widths (Stage 4 prompts): {slot: {at: {width: [w, h, ratio]}, min, max}}
@@ -757,6 +843,7 @@ kti.check = async (url, { loggedOut = true } = {}) => {
   }
   return out;
 };
+// opts.filters → layoutAt's filtered-list check (e.g. Nigeria leadership: {buttons: '.kaf-areas button', items: '.kaf-list li'})
 kti.report = async (url, widths, opts = {}) => ({ check: await kti.check(url, opts), layout: await kti.layoutAt(url, widths, opts) });
 
 // ---------------------------------------------------------------- site check (Stage 0 · N4; read-only)
@@ -823,6 +910,6 @@ kti.help = () => ({ version: kti.version,
   elementor: 'elCreate({title, slug, html, layoutFrom, formId}) · elPut(id, html|"kti:key", {expectSha, formId}) · elFlush(id, {layout}) · elLayoutCheck(p) · elSplit / elJoin / elDecode / elEncode (edit, grep, html, page, undo work on Elementor pages too)',
   save: 'edit(id, [[find, replace], …], {expectSha, formId}) · put(id, html|"kti:key", {expectSha} | {wrap: true, expectRaw}) · create({title, slug, html, like}) (the draft page) · push(draft, live, {expectSha, expectLive, formId}) (only on the user’s word) · settings(id, {template, featured, publish}) · alt([{id, alt}]) · finalPhotos(id, list, {expectSha}) · undo(id)',
   editor: 'options() · seo({title, description, keyphrase, breadcrumbs}) · editorSave({expectId}) · seoMeta(id, {title, description, keyphrase, breadcrumbs}) (block editor, no editor opened)',
-  check: 'lint(html) · layout() · go(selector) · layoutAt(url, widths) · slotsAt(url, widths) · check(url) · report(url, widths) · siteCheck(paths)',
+  check: 'lint(html) · layout() · filters([{buttons, items}]) · go(selector) · layoutAt(url, widths, {filters}) · slotsAt(url, widths) · check(url) · report(url, widths) · siteCheck(paths)',
   bridge: 'receive() · load(key) · toDisk(key, text)', forms: 'formExport(id) · formImport(json|"kti:key")' });
 })();

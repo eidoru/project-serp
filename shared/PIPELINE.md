@@ -36,6 +36,18 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
   price, a contact detail), a deletion, or publishing a draft. Ask everything open in **one** message.
 - **End of every session:** commit; then one line: what changed on the website (**live** / **draft saved** / nothing),
   the sha saved now, and the next command for the user to type, ready to copy.
+- **Say when it is time for a new session** (user, 2026-12-02: *"I would prefer to opt to start a new session once the
+  conversation is too long. Just let me know when that checkpoint is"*). After a list or follow-up is saved and committed,
+  when this session has done **one numbered list and about two follow-ups**, or a push, or roughly **40 tool calls**,
+  end the reply with one line: *"Good point to start a new session"* and the next command, ready to copy. The user starts
+  it; the agent never splits the session on its own. (Nigeria leadership: one session ran three lists, the push and the
+  live tweaks, about 3 hours.)
+- **Open questions are listed, then settled by the sign-off** (user, 2026-12-02). Every checkpoint and round report ends
+  with a short **Still open** list: each question, its default, and where it is recorded. The list repeats in every report
+  until each item is answered. A **sign-off accepts every listed default** at once unless the user says otherwise: record
+  them in `review-notes.md` under the sign-off line (`Settled at sign-off: <item> → <default>; …`) and where each belongs
+  (`DOMAIN.md`, the section map). (Nigeria: the CAPTCHA, the map borders and the phone line stayed open from the first
+  round and took a message each.)
 
 ## Every session starts the same
 1. `python3 -I shared/tools/job.py <product> <Country>` → the stage, the site facts, the last audit rows, and the files
@@ -180,7 +192,14 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
    name in `DOMAIN.md`.
 5. **Check, in one call each:** `kti.report('<page path>')` = the live check (logged out) + the layout at 320 / 375 / 768
    / 1440 / 1920 (`kti.layoutAt`): no sideways scroll, nothing too wide, even card rows, the same section padding, one
-   H1, FAQs closed, no broken images, no heading over a photo, no slideshow or title bar. Fix and save again until clean.
+   H1, FAQs closed, no broken images, no heading over a photo, no slideshow or title bar, and (idea 49, 2026-12-02: what
+   the user caught by eye on Nigeria leadership while the report said clean) **`spill`** (content running out of its
+   section into the next) · **`outOfBox`** (text or an icon outside, or cut off by, its card, legend or chip) ·
+   **`deadSpace`** (empty space at the foot of a card, over ~40px) · **`formSide`** (the form card and its side column not
+   ending level) · **`textStarts`** (descriptions in a row of cards starting at different heights, U14) · with
+   `{filters: [{buttons, items}]}` **`filterSizes`** (a filtered list's items changing size or position between states).
+   Fix and save again until clean; a finding that is intended is listed in `review-notes.md` as *differs on purpose*
+   (the user decides), never silently left.
    The **draft** page is not public: `kti.report(<preview link>, widths, {loggedOut: false})` (signed in).
 6. **Compare each section with its mock-up slice** → `P/review-notes.md` (*matches* / *differs on purpose* / *needs
    fix*), once. Screenshots only where the look itself is the question (small scale).
@@ -195,7 +214,14 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
   in the open page tab first (DOM only, nothing saved) → **one** `kti.edit` with every change of the list (or a few, if
   the list is long) → `kti.report` at the widths the user asked for (quick = one width, full = five; full is the default
   when the list changed layout) → `review-notes.md`: the list, what changed, the new sha → one audit row → commit.
-- For a taste question, show 2–3 options side by side in the page tab (DOM only) and save the one the user picks.
+- **A redesign item: 2–3 labelled options on the draft, the user picks by looking** (user, 2026-12-02: *"sometimes I know
+  my dislikes but I'm not quite sure what to replace for them … I don't like the design of these set of cards, and you
+  redesign it. After the redesign, I might dislike the redesign, and again it goes"*). When an item says what is disliked
+  but not what should replace it (a card set, a panel, icons, a photo blend), save **2–3 different options** of that part
+  on the draft page, one under the other, each headed *Option A / B / C* (no ids in the copies: lint), and report them in
+  one line each. The user looks at the page and picks; the next round keeps the pick and removes the others. No
+  screenshots: looking at the page costs the user less (user, same day). A page without a draft (built before 2026-12-02):
+  the options in the page tab of the browser pane (DOM only), and say which tab to look at.
 - **Learn before you commit** (user, 2026-11-24): sort each item, and write each lasting one down with the date where
   `AGENTS.md` rule 13 says: **one-off** (this page's words, or a fix of your own mistake) → `review-notes.md` only ·
   **this product's look on this site** → `P/DESIGN.md` · **would come up again** (the user said "always" / "never", or it
@@ -228,6 +254,10 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
 - **End:** commit; one line per page: live / draft saved / nothing, and its sha; the next command.
 
 ## Stage 4 · Photos (last)
+- **Skipping the photos is the user's call, page by page, in any product** (user, 2026-12-02: *"from time to time … skip
+  the photo session for some of the tasks"*; Nigeria leadership was the first). Never offer it as a default. When the user
+  says so: the stand-ins stay (they are the site's own Media Library photos), `Stage 4 skipped: <date> (user)` in
+  `review-notes.md`, an audit row, Status `done <date> (Stage 4 skipped: stand-ins kept, user)`.
 - The photos go on the page the work is on (`job.py` → page id): the draft while it exists, then push again.
 - **Special run, live photos approved as final** (user, Taiwan 2026-12-01: "No need to write the image prompts … I approve all
   the photos in the live web"): no slots measured, no `image-prompts.md`. Mark the page's photos final in one call:
