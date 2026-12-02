@@ -426,7 +426,7 @@ sec("practice", head("From learning need to workplace action", two("Training in"
 
 # ================================================================ §18 INSIGHTS
 ins = [("users", "green", "Promotion is not preparation", "Moving into a management role requires new skills, mindsets and support."),
-       ("trend", "indigo", "Pathways drive better results than one-offs", "A structured learning journey builds deeper capability and lasting impact."),
+       ("trend", "indigo", "Pathways beat one-off courses", "A structured learning journey builds deeper capability and lasting impact."),
        ("user", "amber", "Managers learn through practice", "Real progress happens when learning is applied to real workplace challenges."),
        ("layers", "coral", "Different levels need different depth", "Emerging, mid-level and senior leaders need different focuses to be effective."),
        ("gear", "teal", "Context changes application", f"Leadership principles stay constant, but how they are applied must reflect {COUNTRY}’s business environment.")]
@@ -616,10 +616,6 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:767px){.ml-page .kaf-search{width:100%;flex:1 1 100%}.ml-page .kaf-sform{width:100%}.ml-page .kaf-sform input{min-width:0;flex:1}}
 .ml-page .ml-g5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .ml-page .ml-g5 .klw-ins{flex-direction:column}
-/* Tweaks 6: insight cards share their rows (icon · title · description), so every description starts on one line */
-.ml-page .ml-g5 .klw-ins{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
-.ml-page .ml-g5 .klw-ins>div{display:contents}
-.ml-page .ml-g5 .klw-ins>.klw-gic{margin-bottom:16px}
 /* map: one colour per zone, as the legend */
 .ml-page .kaf-mapbox{width:100%}
 .ml-page .kaf-mapbox .kti-map{width:100%;max-width:560px;height:auto;margin:0 auto;display:block;overflow:visible}

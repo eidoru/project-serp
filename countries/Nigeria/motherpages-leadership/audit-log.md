@@ -24,3 +24,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 18 | 2026-12-02 | 3 | Yoast on live 5739 (user, Q8): meta description + keyphrase added, title kept; `_elementor_page_settings` restored by `kti.seoMeta`; logged out: description + og:description shown, 1 H1, form 11723 (sha 7e7ea59a759e9c5c) | **live** |
 | 19 | 2026-12-02 | 3 | Draft 11702 deleted permanently from the trash (user: "Delete it permanently"), REST 404 after; live 5739 unchanged (sha 7e7ea59a759e9c5c) | draft deleted |
 | 20 | 2026-12-02 | 3 | Tweaks 6: insight cards share their rows (subgrid), every description starts on one line at all widths; report clean at 5 widths (sha b41a846651167e52) | **live** |
+| 21 | 2026-12-02 | 3 | Tweaks 6 redone (user: too much space): subgrid undone; card 2 title "Pathways beat one-off courses" (2 lines as the rest); descriptions level at 1440/1920; 768 flag = card 4 (pre-existing) (sha dc375e5a06b9429c) | **live** |

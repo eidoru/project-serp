@@ -20,7 +20,7 @@ remove the handwritten taglines in all sections."* The page is built on the refe
   bands with an amber glow · "real feedback" cards (white logo band on top, quote, organisation; rows lined up) and big logo tiles in a
   slow strip · delivery cards beside the floating country map (no card), legend under it · a deep-green range band with a
   photo · FAQ in two columns · the enquiry form card beside one deep-green panel with no photo (heading, three real facts,
-  "Ask us about" chips, a "What happens next" timeline, contacts in a glass box). Cards in a row share their row lines where they hold rows (practice, feedback, insights: subgrid).
+  "Ask us about" chips, a "What happens next" timeline, contacts in a glass box). Cards in a row share their row lines where they hold rows (practice, feedback: subgrid); where one title wraps more than the rest, that title is shortened instead (insights, Tweaks 6).
 - **Tweaks 4 (2026-12-02):** icons on the featured cards are Phosphor duotone (MIT), white + amber · hero H1 "Leadership
   Training / Courses in Nigeria", the photo blended by a long eased fade (no blurred copy: it doubled the image) · capability cards
   numbered 01–04 · problem cards with a tinted "Recommended course" footer · related cards with a round arrow · feedback

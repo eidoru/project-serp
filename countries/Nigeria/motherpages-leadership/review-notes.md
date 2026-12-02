@@ -225,14 +225,15 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
 - **Map borders:** approved (user, 2026-12-02: *"The map borders look fine, approved."*); recorded in `DOMAIN.md`.
 - **Phone line:** not wanted in the enquiry panel (user, 2026-12-02: *"The Nigerian phone number is already fine. It's on the form already."*): the panel keeps email + quick reply.
 
-## Tweaks 6 (2026-12-02) · live 5739, sha b41a846651167e52
+## Tweaks 6 (2026-12-02) · live 5739, sha dc375e5a06b9429c
 
 | # | Section | The user | Done |
 |---|---|---|---|
-| 1 | insights | line the descriptions up (one title wraps, 23px lower) | the five cards share their rows (CSS subgrid: icon · title · description; the text wrapper is `display:contents`), so every description starts on one line: 173px from each card top at 1440/1920 (was 149 / 172), and per row at 1100 (3 + 2), 800 (2 + 2 + 1) and on phones. Cards 286 → 309px at 1440 |
+| 1 | insights | line the descriptions up (one title wraps, 23px lower) | first tried: the cards share their rows (subgrid), so every description starts level (sha b41a846651167e52). **User: "Undo … the whitespace between the header title and the description is too much for me. … if most of the cards have the same text wrap, we will adjust the one that has more text wraps."** Undone (the CSS removed) and the second card's title shortened from "Pathways drive better results than one-offs" (3 lines) to **"Pathways beat one-off courses"** (2 lines, as the other four): every description starts 150px from its card top at 1440 and 1920, cards 286px as before |
 
-- **Saved** by one `kti.edit` on live 5739 (from 7e7ea59a759e9c5c), flushed; template `elementor_header_footer` kept.
-- **Report** (signed in, 320 / 375 / 768 / 1440 / 1920): clean; one H1, 10 FAQs closed, form 11723, no WPForms.
-- **Where the lesson went:** one-off → here; `DESIGN.md` parts line (insights added to the subgrid cards); builder's CSS.
-  Not a rule yet (say "rule" to make "cards in a row always share their row lines" a shared rule: it has now come up
-  three times: practice, feedback, insights).
+- **Saved** by two `kti.edit`s on live 5739 (7e7ea59a759e9c5c → b41a846651167e52 → dc375e5a06b9429c), flushed; template kept.
+- **Report** (signed in, 320 / 375 / 1440 / 1920 clean; one H1, form 11723, no WPForms). **768 flags 23px** in the
+  insights: from about 780 to 1100px (2 or 3 columns) the 4th title, "Different levels need different depth", wraps one
+  line more than its neighbour. It did before this round too; left as it is (the user asked for card 2 only).
+- **Where the lesson went:** `shared/rules/design-rules.md` U14 (shorten the one title that wraps more, before sharing
+  rows) · `DESIGN.md` parts line · the builder's title.
