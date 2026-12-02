@@ -45,3 +45,25 @@ wide, even rows, one H1, FAQs closed, no broken images; padding 64 px (40 px on 
   own save of the same widgets) clears it; it also put the template back to default and showed the theme's title as a
   second H1 until the flush learnt to restore the template and Astra meta.
 - Yoast fields are not in REST and the site uses the block editor: `kti.seoMeta` posts the meta-box forms.
+
+## Round 2 · the Afghanistan reference's structure (2026-12-02) · draft 11702, sha dac6d885427a6359
+
+User, 2026-12-02: the Afghanistan page (`products/motherpages-leadership/reference/afghanistan-reference.html`) is the
+reference for **structure** and the **enquiry form format**, not its colours; *"Keep the 21 sections, but make the
+structure similar."* Nigeria keeps its own look (`DESIGN.md`).
+
+| Change | What now |
+|---|---|
+| Order | hero · featured · catalogue · what is · problems · pathways · compare · journey · skills · applications · delivery · formats · standard vs customised · facilitators · practice · insights · related · testimonials · in Nigeria · CTA · FAQ · enquiry (the reference's order where they overlap; CTA → FAQ → enquiry, D9) |
+| §1 hero | breadcrumb · eyebrow · H1 with "in Nigeria" on its own line in green · lead · "Browse all 44 courses" + "Request a proposal" · a row of 4 facts (glass chips) |
+| §4 featured | "Popular Leadership Courses in Nigeria": picture cards (tinted banner with the icon and an area pill, title, line, audience + level, View course) |
+| §5 catalogue | "All 44 Leadership Courses": area list left (all + 6 areas with counts), numbered list of all 44 right (3 columns), search and "Showing n of 44"; replaces the accordion |
+| §16 testimonials | "Real feedback. Real impact.": 3 quote cards with the organisation's name, then a slow logo strip of the 8 client logos in this site's Media Library (pauses on hover, still for reduced motion). **Differs on purpose** from content-rules' "logo + quote + name per card": the reference puts the logos in the strip |
+| §11 in Nigeria | the reference's flexible-delivery layout: text + 4 cards left, **Nigeria's map** (new, `countries/Nigeria/map/`, 10 cities in the 6 zones) + a legend right; the 44 courses / 34 cities facts as one line. Borders: the user's yes still open |
+| §21 CTA | a deep-green band, copy left, photo right (IMG-06 stand-in 8501, long fade, no overlay); "Request a proposal" + "Explore our corporate training courses" |
+| §20 FAQ | two columns of five (no group labels, no band: the enquiry follows) |
+| Enquiry | the reference's layout: form card left ("Send us an enquiry"), photo (IMG-07 stand-in 8490) + deep-green panel right with Email us, Quick reply, Across Nigeria; **form 11723** in the Afghanistan format (Name · Email · Contact Number · Message · consent "I agree to be contacted about this enquiry." · reCAPTCHA kept · "Submit enquiry"). The **Nigerian phone line waits for the number** (`PHONE` in the builder) |
+| Hand lines (U21) | sections 1, 5, 8, 12, 16, 19 (gaps 4 · 3 · 4 · 4 · 3); skylines (U19) in the catalogue, compare, facilitators and related topics |
+
+**Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; no text under 12 px. Fixed on the way: the
+catalogue list's class clashed with the §14 lists (now `ml-clist`); the area buttons overflowed on phones.

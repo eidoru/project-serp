@@ -2,8 +2,156 @@
   "iso3": "NGA",
   "iso2": "ng",
   "out": "nigeria-map.json",
-  "tolerance_deg": 0.0012,
-  "min_area": 2e-05,
-  "groups": {},
-  "places": {}
+  "tolerance_deg": 0.012,
+  "min_area": 0.002,
+  "groups": {
+    "Jigawa": "North West",
+    "Kaduna": "North West",
+    "Kano": "North West",
+    "Katsina": "North West",
+    "Kebbi": "North West",
+    "Sokoto": "North West",
+    "Zamfara": "North West",
+    "Adamawa": "North East",
+    "Bauchi": "North East",
+    "Borno": "North East",
+    "Gombe": "North East",
+    "Taraba": "North East",
+    "Yobe": "North East",
+    "Benue": "North Central",
+    "Kogi": "North Central",
+    "Kwara": "North Central",
+    "Nasarawa": "North Central",
+    "Niger": "North Central",
+    "Plateau": "North Central",
+    "Ekiti": "South West",
+    "Lagos": "South West",
+    "Ogun": "South West",
+    "Ondo": "South West",
+    "Osun": "South West",
+    "Oyo": "South West",
+    "Abia": "South East",
+    "Anambra": "South East",
+    "Ebonyi": "South East",
+    "Enugu": "South East",
+    "Imo": "South East",
+    "Akwa Ibom": "South South",
+    "Bayelsa": "South South",
+    "Cross River": "South South",
+    "Delta": "South South",
+    "Edo": "South South",
+    "Rivers": "South South",
+    "Abuja Federal Capital Territory": "North Central"
+  },
+  "places": {
+    "Lagos": [
+      3.3942,
+      6.4551
+    ],
+    "Ibadan": [
+      3.8972,
+      7.3784
+    ],
+    "Abuja": [
+      7.4893,
+      9.0643
+    ],
+    "Kano": [
+      8.522,
+      11.994
+    ],
+    "Kaduna": [
+      7.436,
+      10.5183
+    ],
+    "Port Harcourt": [
+      7.0134,
+      4.8156
+    ],
+    "Benin City": [
+      5.6221,
+      6.3331
+    ],
+    "Enugu": [
+      7.5137,
+      6.4497
+    ],
+    "Jos": [
+      8.8979,
+      9.9175
+    ],
+    "Maiduguri": [
+      13.1536,
+      11.8395
+    ]
+  },
+  "page": {
+    "reference": "Nigeria leadership page, flexible delivery block (user 2026-12-02: \"Make Nigeria's map\"); cities = the main delivery cities of DOMAIN.md + one per zone",
+    "projection": {
+      "lon0": 2.55,
+      "lat0": 14.05,
+      "k": 46.0,
+      "lat_c": 9.0
+    },
+    "borders": true,
+    "simplify": {
+      "outline": 0.7,
+      "borders": 0.9,
+      "min_ring": 8
+    },
+    "regions": [
+      [
+        "South West",
+        [
+          "Lagos",
+          "Ibadan"
+        ]
+      ],
+      [
+        "North Central",
+        [
+          "Abuja",
+          "Jos"
+        ]
+      ],
+      [
+        "North West",
+        [
+          "Kano",
+          "Kaduna"
+        ]
+      ],
+      [
+        "South South",
+        [
+          "Port Harcourt",
+          "Benin City"
+        ]
+      ],
+      [
+        "South East",
+        [
+          "Enugu"
+        ]
+      ],
+      [
+        "North East",
+        [
+          "Maiduguri"
+        ]
+      ]
+    ],
+    "labels": {
+      "Lagos": "b",
+      "Port Harcourt": "b",
+      "Benin City": "b",
+      "Maiduguri": "l"
+    },
+    "pin_r": 7,
+    "label_off": [
+      12,
+      -8
+    ],
+    "approved": ""
+  }
 }

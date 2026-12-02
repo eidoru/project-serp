@@ -57,7 +57,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 | Field | Value |
 |---|---|
 | Cities | from the live leadership page (2026-12-02): Lagos, Kano, Ibadan, Benin City, Port Harcourt, Kaduna, Maiduguri, Zaria, Aba, Jos, Ilorin, Oyo, Enugu, Abeokuta, Abuja, Sokoto, Onitsha, Warri, Okene, Calabar, Uyo, Ado Ekiti, Ogbomosho, Akure, Osogbo, Katsina, Bauchi, Minna, Ikorodu, Umuahia, Owerri, Asaba, Yenagoa, Badagry (34). Main four for short lists: Lagos, Abuja, Port Harcourt, Kano |
-| Map | not made yet: the leadership mother page has no map (needed before a Lunch Talk, Customized or course job here) |
+| Map | `map/map-config.json` + `nigeria-map.json` (2026-12-02, leadership page's flexible-delivery block): geoBoundaries GRID3 2022 ADM0 + ADM1 (37), 6 geopolitical zones, 10 cities (Lagos, Ibadan, Abuja, Jos, Kano, Kaduna, Port Harcourt, Benin City, Enugu, Maiduguri); borders await the user's yes |
 | Map borders approved | (the user's yes to the borders, once per country: date) |
 | Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a form: no office, phone or hours (2026-12-02) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
@@ -92,7 +92,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11702&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=11702&preview=true (signed in) |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | 8531 (the Nigeria Customized form, Forminator, reused; 2026-12-02) |
+| Enquiry form ID | **11723** "Leadership Enquiry (Nigeria)" (2026-12-02, user: "stick to Afghanistan's format"): 8531 exported, converted to the Afghanistan reference form's fields (Name · Email · Contact Number `ng` · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"), subject *Leadership Training Enquiry (Nigeria)*, to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 8531); `check-form.py` OK; the re-export equals the converted file. Before: 8531 (the Customized form, left as it is) |
 | Leadership courses | 44, all with content (checked 2026-12-02): `motherpages-leadership/course-catalogue.md` |
 | Final images | |
 | Featured image · Yoast | Yoast on the draft (2026-12-02): title = H1, keyphrase, meta description and breadcrumb from `section-map.md`; featured image at Stage 4 |
