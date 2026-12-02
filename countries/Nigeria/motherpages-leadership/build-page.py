@@ -663,7 +663,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:130px!important;padding:12px 14px!important}
 .ml-page .ml-form .forminator-ui input.forminator-input:focus,.ml-page .ml-form .forminator-ui textarea.forminator-textarea:focus{border-color:#065c40!important;box-shadow:0 0 0 3px rgba(6,92,64,.15)!important;outline:0!important}
 .ml-page .ml-form .forminator-ui .iti{display:block!important;width:100%!important}
-.ml-page .ml-form .forminator-ui .iti input[type=text],.ml-page .ml-form .forminator-ui .iti input[type=tel]{padding-left:92px!important}
+.ml-page .ml-form .forminator-ui .iti input[type=text],.ml-page .ml-form .forminator-ui .iti input[type=tel]{padding-left:92px!important;padding-top:0!important}
+.ml-page .ml-form .forminator-ui .iti .iti__selected-dial-code{font-family:Inter,sans-serif!important;font-size:15.5px!important;line-height:20.15px!important;color:#0f2235!important}   /* +234 on the number's baseline (user, 2026-12-02) */
 .ml-page .ml-form .forminator-ui .forminator-checkbox-box{border-color:#065c40!important}
 .ml-page .ml-form .forminator-ui .forminator-button-submit{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;background:#b8740c!important;color:#fff!important;border:0!important;border-radius:10px!important;font-size:16.5px!important;font-weight:700!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;box-shadow:0 16px 30px -16px rgba(184,116,12,.9);transition:background .2s}
 .ml-page .ml-form .forminator-ui .forminator-button-submit:hover{background:#065c40!important}
@@ -693,9 +694,11 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-arr{display:flex;align-items:center;gap:16px}
 .ml-page .ml-pager.is-one .ml-arr{visibility:hidden}
 .ml-page .ml-dots{display:flex;align-items:center;gap:8px}
-.ml-page .ml-pager .ml-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#c5d6cd;cursor:pointer;transform:none;transition:width .25s,background .25s}
+.ml-page .ml-pager .ml-dots button{box-sizing:content-box;width:9px;height:9px;padding:8px;background-clip:content-box!important;border:0;border-radius:99px;background:#c5d6cd;cursor:pointer;transform:none;transition:width .25s,background .25s}
 .ml-page .ml-pager .ml-dots button:hover{background:#8fb5a2;transform:none}
 .ml-page .ml-pager .ml-dots button.is-on{width:30px;background:#065c40}
+.ml-page .ml-dots{gap:0!important}
+@container klw (max-width:640px){.ml-page .ml-pager{flex-direction:column;gap:6px}.ml-page .ml-pager .kaf-status{text-align:center}}
 /* what is: four capability cards, number and icon on top, a coloured top edge */
 .ml-page .ml-caps{gap:14px}
 .ml-page .ml-cap{display:flex;flex-direction:column;padding:20px 20px 22px;border:1px solid #d3e0d9;border-top:4px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(3,58,43,.5)}
@@ -735,7 +738,7 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-faqsec .klw-faq:hover{border-color:#9cc3ae}
 .ml-page .ml-faqsec .klw-faq[open]{border-color:#065c40;background:#fff;box-shadow:0 14px 30px -22px rgba(3,58,43,.6)}
 .ml-page .ml-faqsec .klw-faq summary{gap:14px;padding:10px 14px;min-height:68px;box-sizing:border-box}   /* every question the same height (2 lines fit), user 2026-12-02 */
-@container klw (max-width:640px){.ml-page .ml-faqsec .klw-faq summary{min-height:0}}
+@container klw (max-width:640px){.ml-page .ml-faqsec .klw-faq summary{min-height:72px}}
 .ml-page .ml-faqsec .klw-faq summary .ml-qn{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e3efe8;color:#065c40;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:13px;font-weight:800}
 .ml-page .ml-faqsec .klw-faq[open] summary .ml-qn{background:#065c40;color:#fff}
 .ml-page .ml-faqsec .klw-faq summary .ml-qc{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f1f5f3;color:#0f2235;transition:transform .25s,background .25s}
@@ -755,7 +758,7 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-fcg{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#065c40}
 .ml-page .kaf-fc__b b{margin-top:3px;font-size:16px}
 .ml-page .kaf-fc__b small{margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ml-page .kaf-fc .kaf-meta{margin-top:8px;padding-top:0}
+.ml-page .kaf-fc .kaf-meta{margin-top:auto;padding-top:10px}   /* at the card's foot (user, 2026-12-02) */
 .ml-page .ml-fcgo{position:absolute;top:14px;right:14px;color:#b8740c;transition:transform .2s}
 .ml-page .kaf-fc:hover .ml-fcgo{transform:translateX(3px)}
 /* pathways: the level legend wraps inside its card */
@@ -786,6 +789,7 @@ body:has(.ml-page){overflow-x:hidden}
    description is 3 lines there, user 2026-12-02) */
 .ml-page .klw-case{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
 .ml-page .klw-case dl{display:contents}
+@container klw (max-width:640px){.ml-page .klw-case dl>div{grid-template-columns:minmax(0,1fr)}.ml-page .klw-case dt{padding:12px 16px 2px}.ml-page .klw-case dd{border-left:0;padding:0 16px 12px 49px}}
 @container klw (min-width:901px){.ml-page #ml-practice .klw-g3{grid-template-rows:auto repeat(4,1fr);row-gap:0}}   /* one row of cards: a row gap would be shared out unevenly by the subgrid rows */
 /* related topics: every card the same height, "Explore" at the foot */
 .ml-page #ml-related .klw-g3{grid-auto-rows:1fr}

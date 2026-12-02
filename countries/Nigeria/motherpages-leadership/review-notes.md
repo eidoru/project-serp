@@ -184,3 +184,25 @@ clean; one H1; Forminator 11723 renders; no WPForms; title and canonical unchang
 
 **Draft:** moved to the trash after the push (user chose the trash over a permanent delete, 2026-12-02); restorable from
 wp-admin → Pages → Trash. Later tweaks go on the live page 5739.
+
+## Live tweaks 1 (2026-12-02) · live 5739, sha 5baa9f5a4d55eea9
+
+User: inspect the phone display; anchor the featured meta to the card foot (desktop); check every link; align the phone
+number with its country prefix; fix the CAPTCHA ("it says invalid").
+- **Phone check (375 / 320, live):** no sideways scroll, no text under 12px, report clean. Fixed: training in practice
+  kept label and line side by side on phones (lines 5–6 deep in a 170px column) → label above, line full width (2–3 lines) ·
+  pager dots were 9px to tap → 25px hit area (same look), and on phones the course count sits above the arrows · FAQ
+  questions one height on phones too (72px; Q7 needs three lines there). Left as they are (say if wanted): the page is about
+  37,000px long on a phone (formats, problems, compare and pathways are 2,000px+ each: horizontal swipe rows would shorten
+  it) · inline links (breadcrumb, "Recommended course", reviews link) are 17–26px tall.
+- **Featured (desktop):** audience · level row at the foot of every card (15px from the edge on all six).
+- **Links:** all 48 URLs on the page answer 200 (44 courses, hub, Customized page, home, reviews page); the six hub tab
+  anchors exist on the hub; `#ml-catalogue` / `#ml-enquire` exist; mailto contact@knowlesti.sg.
+- **Phone field:** "+234" now uses the number field's font, size and line box (Inter 15.5px / 20.15px) and the field has no
+  top padding, so both sit on one baseline (both text boxes at the same top, measured).
+- **CAPTCHA:** the form's field is reCAPTCHA v2 Checkbox, Forminator → Settings → CAPTCHA has v2 Checkbox keys, and the
+  page's site key is that key; Google accepts it on this domain (the widget shows normally). "Invalid CAPTCHA" is the form's
+  message when Google's server check fails, so the stored **secret key** does not pair with the site key. Keys are the
+  user's (forms.md step 5): re-paste the v2 Checkbox secret for nigeria.knowlesti.com from the "Knowles Domains" sheet.
+  Not changed by the agent. The same keys serve the Customized form 8531.
+

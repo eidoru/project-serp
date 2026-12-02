@@ -26,7 +26,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Header position | top header (2026-12-02) |
 | Theme fonts loaded | Inter · Plus Jakarta Sans (home page, 2026-12-02); the Customized page loads Inter + Source Serif 4 itself |
 | Forms plugin | Forminator 1.58.6 (active) · WPForms Lite 2.0.5.2 also active (the old pages, e.g. leadership 5739 → WPForms 5736; Contact → WPForms 206): never used by our pages |
-| reCAPTCHA | set (the Customized form 8531 shows it) |
+| reCAPTCHA | v2 Checkbox keys set (the Customized form 8531 shows it). **2026-12-02: the leadership form answers "Invalid CAPTCHA"**: the site key works on the domain, so the stored secret does not pair with it; the user re-enters the v2 Checkbox secret (Forminator → Settings → CAPTCHA) |
 | Other plugins | Yoast SEO 28.9 · WP Mail SMTP 4.10.5 · Wordfence 9.1.1 · Site Kit 1.193.0 · Redirection 5.10.1 · Joinchat 6.4.5 · Tawk.to 0.9.3 · Honeypot 2.5.1 · Mirage Helper 1.5.0 (2026-12-02) |
 | Contact email | contact@knowlesti.sg |
 | Form "From" | Knowles Training Institute Nigeria · clyde@ssgc.group (= the WP Mail SMTP sender, 2026-12-02) |
