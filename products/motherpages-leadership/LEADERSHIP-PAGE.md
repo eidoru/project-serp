@@ -118,7 +118,8 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
 4. After the push the user may drop the draft (Nigeria, 2026-12-02: trashed, not deleted). Then later tweaks go on the live page
    (`kti.edit` on the live ID, the same Elementor helpers), and `DOMAIN.md` says so.
 3. `kti.report` on the live URL (logged out, 5 widths); audit row `Push <n>: draft <sha> → live`; Status row
-   `live <date> (pushed)`; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
+   `built <date> (live, pushed)` before Stage 4 (2026-12-02: `live …` reads as *done* in `job.py`, which then skips the
+   sign-off and the photos), `done <date>` after it; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
 
 ## Defaults (no questions; the job command may change any of them)
 | # | Decision | Default |

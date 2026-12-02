@@ -1,5 +1,7 @@
 # Nigeria · Leadership mother page · review notes
 
+Signed off: 2026-12-02 (user: "I'm done with tweaking.") · live 5739 sha 7e7ea59a759e9c5c, stand-in photos until Stage 4
+
 ## Stage 2 · build (2026-12-02) · draft 11702, sha b0970b0ab1f19949
 
 Each section against its mock-up slice (`templates/sections/`), checked on the draft's preview at 1440 and 375.

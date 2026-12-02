@@ -200,7 +200,10 @@ def one(key, a, show=True):
         crow = {nc.norm(f): v for _, f, v in nc.rows(parts.get("country", ""))}
         site = re.search(r"https://[^\s)`|]+", crow.get("site url", "")) if crow else None
         res["facts"] = {"site": site.group(0).rstrip("/") if site else None,
-                        "page id": (re.search(r"\d{3,}", rows.get(P["id"], "")) or [None])[0] if rows else None,
+                        # leadership: once the draft is trashed after a push, the work goes on the live page
+                        "page id": (re.search(r"\d{3,}", rows.get(
+                            "live post id" if "trash" in rows.get(P["id"], "").lower() and rows.get("live post id")
+                            else P["id"], "")) or [None])[0] if rows else None,
                         "form id": (re.search(r"\d{3,}", rows.get(P["form"], "")) or [None])[0] if rows else None,
                         "template": (re.search(r"`?([\w-]+\.php)`?", crow.get("full-width template name", "")) or [None, None])[1],
                         "status": rows.get("status", "")[:160] if rows else ""}

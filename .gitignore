@@ -32,3 +32,6 @@ countries/**/*.webp
 countries/**/*.jpg
 countries/**/*.jpeg
 countries/**/*.gif
+
+# Map downloads (shared/tools/make-map-data.py cache, fetched again when missing)
+countries/*/map/map-src/
