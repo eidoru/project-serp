@@ -82,7 +82,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-02 |
+| Status | done 2026-12-02 (Stage 4 skipped: stand-in photos kept, user) |
 | Page title (= H1) | Leadership Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ |
 | Live post ID | **5739** (publish, modified 2024-06-26); never edited until the user says "push to live" |
@@ -95,7 +95,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 | Pushed to live | **2026-12-02**, draft 11702 sha da91977331a86e15 → live 5739 (user: "push it to the live page"); live checked logged out at 5 widths. Before the push the live page matched the backup (`_elementor_data` 1ba0ce26b29ea6a4, content 768e8379b1cc856c) |
 | Enquiry form ID | **11723** "Leadership Enquiry (Nigeria)" (2026-12-02, user: "stick to Afghanistan's format"): 8531 exported, converted to the Afghanistan reference form's fields (Name · Email · Contact Number `ng` · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"), subject *Leadership Training Enquiry (Nigeria)*, to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 8531); `check-form.py` OK; the re-export equals the converted file. Before: 8531 (the Customized form, left as it is) |
 | Leadership courses | 44, all with content (checked 2026-12-02): `motherpages-leadership/course-catalogue.md` |
-| Final images | |
+| Final images | **Stage 4 skipped** (user, 2026-12-02: "Skip the Photos session"): the hero and CTA keep stand-ins 8442 and 8501; a later photo round needs the user's word |
 | Featured image · Yoast | Yoast on the draft (2026-12-02): title = H1, keyphrase, meta description and breadcrumb from `section-map.md`; featured image at Stage 4 |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says

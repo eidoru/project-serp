@@ -20,3 +20,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 14 | 2026-12-02 | 3 | Live tweaks 1 follow-up: course list items one size and one position in every area (8 fixed rows, snap padding 2px); report clean logged out (sha 11f75081505e9e33) | **live** |
 | 15 | 2026-12-02 | 3 | Course list on phones: rows = the courses shown (min 57px), the pager right under them; desktop keeps 8 fixed rows (sha 7e7ea59a759e9c5c) | **live** |
 | 16 | 2026-12-02 | 3 | Signed off (user: "done with tweaking"); Status → signed off; next Stage 4 photos on live 5739 (sha 7e7ea59a759e9c5c) | nothing |
+| 17 | 2026-12-02 | 4 | Stage 4 skipped (user): stand-in photos kept; Status → done; live 5739 unchanged (sha 7e7ea59a759e9c5c) | nothing |
