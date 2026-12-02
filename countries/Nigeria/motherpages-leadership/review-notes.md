@@ -116,3 +116,15 @@ The user's list (12 items), what changed. All in the builder's `NG` layer (block
   HTML (`srcdoc`) because the hidden pane would not load them.
 - **Where the lessons went:** all one-off fixes of this page → here; the look → `DESIGN.md` (parts line); the helper gap →
   `shared/ideas.md` #47. Nothing became a rule (say "rule" to make the subgrid row alignment a shared rule).
+
+### Tweaks 3 · follow-up (2026-12-02, same session) · sha 9177ff286d96cbcd
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | catalogue | more categories; the section as tall as with All selected; the area list as tall as the course grid | **9 areas** (`course-catalogue.md`, regrouped: Foundations 5 · Self-Leadership & Character 4 · People & Teams 6 · Communication & Influence 3 · Diversity & Inclusion 4 · Strategy & Transformation 5 · Change & Crisis 4 · Function 6 · Sector 7). The list box is sized by the area list again (the reference's model; the Tweaks 3 "list takes its own height" fix undone), so All + 9 buttons = 8 rows of courses: 559 = 559px at 1440, no name clipped, the section 763px for All, a 3-course and a 7-course area. Featured pills: "Change & crisis", "Strategy" |
+| 2 | what | remove "Available courses: 44 courses across 6 capability areas" | removed |
+| 3 | testimonials | the logo size, or another card layout | the logo spilled out of its 84px tile (a % max-height does not hold there): now a white header band across the card top with the logo at a fixed 112px (cropped to 88: the files have wide white margins) and the quote mark on the right |
+| 4 | local | the map floating and transparent, not in a card | card removed (no background, border or shadow); map up to 540px; the legend stays under it, transparent |
+| 5 | related | icons not placed properly | my Tweaks 3 rule `.klw-rel>span` (a column, for "Explore" at the foot) also caught the icon circle (a span), so the icon sat at its top: now only the text column |
+| 6 | enquire | a layout that fits the photo better | the photo is a wide picture (2:1, at most 300px tall, its own 16:9 shape barely cropped) under the heading; the three contacts in three short columns under it (one column on phones, no photo there); "What happens next" below |
+
+Report (preview, signed in, 5 widths): clean; template `elementor_header_footer` and title `disabled` kept by this save.

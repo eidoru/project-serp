@@ -192,8 +192,8 @@ feat = [("chart", "green", "Foundations", "Foundations of Leadership", "Build th
         ("users", "amber", "Foundations", "Leadership Skills for New Managers", "Give new managers the essential skills to lead people and deliver results.", "New managers"),
         ("msg", "indigo", "Communication", "Leadership Communication", "Communicate with clarity, influence and confidence as a leader.", "All leaders"),
         ("sprout", "coral", "People & teams", "Coaching and Mentoring Skills", "Develop coaching skills to unlock potential and build high-performing teams.", "Managers"),
-        ("cycle", "teal", "Strategy & change", "Change Management and Leadership", "Equip your team to navigate change with confidence and resilience.", "All leaders"),
-        ("crown", "amber", "Strategy & change", "Strategic Leadership", "Build strategic thinking, decision-making and executive presence for greater impact.", "Senior leaders")]
+        ("cycle", "teal", "Change & crisis", "Change Management and Leadership", "Equip your team to navigate change with confidence and resilience.", "All leaders"),
+        ("crown", "amber", "Strategy", "Strategic Leadership", "Build strategic thinking, decision-making and executive presence for greater impact.", "Senior leaders")]
 FEAT_PIC = {"Foundations of Leadership": "found", "Leadership Skills for New Managers": "mgr", "Leadership Communication": "comm",
             "Coaching and Mentoring Skills": "coach", "Change Management and Leadership": "change", "Strategic Leadership": "strat"}
 def fcard(i, t, g, c, l, a):
@@ -207,7 +207,9 @@ sec("featured", head("Featured leadership courses", two("Popular Leadership Cour
     + '<ul class="kaf-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ §5 CATALOGUE → area list + numbered list (the reference)
-AREA_IC = [("book", "green"), ("users", "coral"), ("msg", "indigo"), ("cycle", "teal"), ("gear", "amber"), ("building", "indigo")]
+AREA_IC = [("book", "green"), ("user", "amber"), ("users", "coral"), ("msg", "indigo"), ("heart", "teal"), ("compass", "amber"), ("cycle", "coral"),
+           ("gear", "teal"), ("building", "indigo")]   # one per area of course-catalogue.md (9 since 2026-12-02)
+assert len(AREA_IC) == len(AREAS), len(AREAS)
 side = (f'<li><button type="button" class="kaf-fb is-on" data-cat="all" aria-pressed="true">{I("list", 18)}<span>All leadership courses</span><b>{N}</b></button></li>'
         + "".join(f'<li><button type="button" class="kaf-fb" data-cat="a{k + 1}" aria-pressed="false"{cv(AREA_IC[k][1])}>{I(AREA_IC[k][0], 18)}<span>{a["name"]}</span><b>{len(a["courses"])}</b></button></li>'
                   for k, a in enumerate(AREAS)))
@@ -240,8 +242,7 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <p>It builds practical skills in delegation, coaching, team leadership, decision-making and change leadership, so leaders at all levels can drive stronger performance.</p>
 <p>Our courses are designed for real workplace challenges, equipping Nigerian organisations with leaders who can build high-performing teams and deliver sustainable results.</p></div>
 <ul class="klw-cats2">{"".join(f"<li class='klw-cat'{cv(t)}>{gic(i, t)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in caps)}</ul></div>
-<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>
-<p class="klw-avail"><a href="#ml-catalogue">Available courses: {N} courses across 6 capability areas →</a></p>''')
+<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
 
 # ================================================================ §3 PROBLEMS (stage cards → a real course each)
 probs = [("users", "green", "New leaders", "Our specialists were promoted but were never taught how to lead.", "Build confidence in delegation, communication and team leadership.", "Foundations of Leadership"),
@@ -514,9 +515,9 @@ nxt_ = "".join(f"<li><span class='ml-nn'>{k + 1}</span><span><b>{a}</b>{b}</span
 sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Request a proposal</p><h2 class="kw-h2">Send us an enquiry</h2>
 <p class="kw-sub">Fill in the form and we’ll get back to you in less than 1 working day.</p>
 <div class="ml-form">[forminator_form id="{FORM_ID}"]</div><p class="ml-formnote">Your information will only be used to respond to your enquiry.</p></div>
-<div class="kaf-req__side kaf-req__panel"><div class="ml-reqhd"><div class="ml-reqth" data-img="IMG-07">{pic("IMG-07", "45% 30%")}</div><div><p class="kaf-req__eye">Get a recommendation</p>
-<h3>Tell us about <span>your leaders</span></h3></div></div>
-<p class="ml-reqp">Share your goals and we’ll recommend the right courses, format and duration for your team.</p><ul class="ml-reqc">{panel}</ul>
+<div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
+<h3>Tell us about <span>your leaders</span></h3>
+<div class="ml-reqph" data-img="IMG-07">{pic("IMG-07", "50% 35%")}</div><ul class="ml-reqc">{panel}</ul>
 <p class="ml-reqnh">What happens next</p><ol class="ml-next">{nxt_}</ol></div></div></div>''', "kaf-req", wrap=False)
 
 # ---------------------------------------------------------------- order (the reference's where the sections overlap)
@@ -580,10 +581,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-ban{display:flex!important;align-items:flex-end;justify-content:center;padding-bottom:20px;color:#fff;background:radial-gradient(80% 110% at 50% 115%,color-mix(in srgb,var(--c) 75%,#0b6a4a) 0,transparent 62%),linear-gradient(160deg,#0b6a4a 0,#034836 72%)}
 .ml-page .ml-ban svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 .ml-page .kaf-fcs{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* the course list: our area list is shorter than the reference's, so the list takes its own height (two-line names fit) */
-.ml-page .kaf-all{align-items:start}
-.ml-page .kaf-list{flex:0 0 auto}
-.ml-page .kaf-list a{min-height:52px}
+/* the course list (2026-12-02, follow-up): as the reference, the list box is as tall as the area list (All + 9 areas), its 8
+   rows share that height, and filtering never changes the section's height */
 /* the hero and CTA copy sit beside their photo, not over it (layout check: no heading over a photo); phones: no photo */
 .ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{width:46cqw}
 .ml-page .klw-hero__copy{max-width:min(600px,50cqw)}
@@ -613,11 +612,12 @@ body:has(.ml-page){overflow-x:hidden}
 /* the side: one deep-green panel (Tweaks 3: no tall photo column); the photo is a tile beside the heading */
 .ml-page .kaf-req__side{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#034836 0,#023b2c 100%)}
 .ml-page .kaf-req__panel{padding:34px 32px;color:#dcebe3}
-.ml-page .ml-reqhd{display:flex;align-items:center;gap:20px}
-.ml-page .ml-reqth{position:relative;flex:none;width:116px;height:116px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
-.ml-page .ml-reqth picture,.ml-page .ml-reqth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ml-page .ml-reqp{margin:18px 0 0;font-size:15px;line-height:1.55;color:#dcebe3}
-.ml-page .ml-reqc{margin:20px 0 24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+/* follow-up 2026-12-02: the photo as a wide picture under the heading (its own 16:9 shape, barely cropped), the contacts in three
+   short columns under it, then "What happens next" */
+.ml-page .ml-reqph{position:relative;margin-top:18px;aspect-ratio:2/1;max-height:300px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.1)}
+.ml-page .ml-reqph picture,.ml-page .ml-reqph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px!important;margin:20px 0 24px}
+.ml-page .ml-reqc li{flex-direction:column;gap:8px!important}
 .ml-page .ml-reqnh{margin:auto 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
 .ml-page .ml-next{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .ml-page .ml-next b{display:block;font-size:15px;color:#fff}
@@ -651,7 +651,9 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:1000px){.ml-page .kaf-req__grid{grid-template-columns:minmax(0,1fr)}}
 @container klw (max-width:900px){.ml-page .kaf-fcs,.ml-page .ml-g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:767px){
- .ml-page .ml-reqth{display:none}
+ .ml-page .ml-reqph{display:none}
+ .ml-page .ml-reqc{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-reqc li{flex-direction:row}
  .ml-page .kaf-req__card,.ml-page .kaf-req__panel{padding:24px 18px}
  .ml-page .klw-fmt table{min-width:0}
  .ml-page .klw-fmt thead{display:none}
@@ -664,8 +666,6 @@ body:has(.ml-page){overflow-x:hidden}
 /* ---------------------------------------------------------------- Tweaks 3 (user, 2026-12-02) */
 /* featured: one drawing per course */
 .ml-page .ml-ban svg{width:78px;height:78px}
-/* catalogue: the list box takes the list's height (the last row ran into "What is leadership training") */
-.ml-page .kaf-listwrap{height:auto;min-height:0}
 /* pathways: the level legend wraps inside its card */
 .ml-page .klw-legend{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;justify-content:stretch;gap:10px 24px;white-space:normal}
 .ml-page .klw-legend>span{min-width:0}
@@ -698,19 +698,19 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page #ml-related .klw-g3>li{display:flex}
 .ml-page .klw-rel{flex:1;align-items:stretch}
 .ml-page .klw-rel>.klw-gic{align-self:flex-start}
-.ml-page .klw-rel>span{display:flex;flex-direction:column}
+.ml-page .klw-rel>span:not(.klw-gic){display:flex;flex-direction:column}
 .ml-page .klw-rel .klw-link{margin-top:auto;padding-top:6px}
 /* real feedback: logo + quote mark, quote, organisation; the three rows line up (subgrid) */
 .ml-page .kaf-rv3 .kaf-rv{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-.ml-page .ml-rvh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e3ece7}
-.ml-page .ml-rvlogo{display:grid;place-items:center;width:150px;height:84px;padding:2px 6px;border:1px solid #e3ece7;border-radius:12px;background:#fff}
-.ml-page .ml-rvlogo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.ml-page .ml-rvh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-24px -24px 0;padding:6px 24px;border-bottom:1px solid #e3ece7;border-radius:16px 16px 0 0;background:#fff}
+.ml-page .ml-rvlogo{display:block;flex:none;height:88px;overflow:hidden}
+.ml-page .ml-rvlogo img{display:block;width:auto;height:112px;max-width:none;margin:-12px 0;object-fit:contain}   /* the logo files have wide white margins */
 .ml-page .kaf-rv3 blockquote{margin-top:14px}
 /* in Nigeria: the map in a card, the legend under it (no longer over the map) */
-.ml-page .kaf-del__map--r3{padding:20px 20px 18px;background:#fff;border:1px solid #d3e0d9;border-radius:20px;box-shadow:0 18px 40px -30px rgba(3,58,43,.5)}
+.ml-page .kaf-del__map--r3{padding:0;background:none;border:0;box-shadow:none}
 .ml-page .kaf-del__map--r3 .kaf-mapbox{width:100%}
-.ml-page .kaf-mapbox .kti-map{max-width:480px}
-.ml-page .kaf-legend--v{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;max-width:none;gap:12px 16px;margin:14px 0 0;padding-top:14px;border-top:1px solid #d3e0d9}
+.ml-page .kaf-mapbox .kti-map{max-width:540px}
+.ml-page .kaf-legend--v{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;max-width:none;gap:12px 16px;margin:10px 0 0;padding:0;border:0;background:none}
 @container klw (max-width:640px){.ml-page .kaf-legend--v{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:400px){.ml-page .kaf-legend--v{grid-template-columns:minmax(0,1fr)}}
 """

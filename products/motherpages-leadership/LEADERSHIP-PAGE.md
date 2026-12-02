@@ -64,7 +64,7 @@ Flexible delivery: the **country map** (the country's one map, `C/map/`).
 | Page | a **new draft page**, then "push to live" onto the existing page (the other products build on one page) |
 | H1 | "Leadership Training Courses in [Country]" (the live page's title); hero eyebrow = the mock-up's label (U23 allows it: product label) |
 | Sections | 20 + footer (`rules/leadership-checklist.md`), plus the enquiry section the mock-ups lack |
-| Courses | every course on the page is a real course page from `P/course-catalogue.md`; the catalogue groups **all** of them into 6 areas (accordion) |
+| Courses | every course on the page is a real course page from `P/course-catalogue.md`; the catalogue groups **all** of them into areas (Nigeria: 9 since 2026-12-02, user: *"increase the number of categories"*). On the reference layout the area list sets the course list's height: pick the number of areas so All + the areas is as tall as 8 rows of courses (Nigeria: 10 buttons = 8 rows at 1440), and the section keeps that height whatever is filtered (user, 2026-12-02) |
 | Levels | Foundation · Intermediate · Advanced tags are this page's guidance, set in the catalogue (an *Open question* at Stage 1) |
 | Form | the domain's **Customized form** (`DOMAIN.md`), reused, in an enquiry section before the closing CTA; every "recommendation" button → `#ml-enquire` |
 | FAQ | exactly 10 (D7), the mock-up's 4 groups kept as labels |
