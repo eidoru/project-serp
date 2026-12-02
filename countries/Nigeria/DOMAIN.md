@@ -77,7 +77,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | section map approved 2026-12-02 |
 | Page title (= H1) | Leadership Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ |
 | Live post ID | **5739** (publish, modified 2024-06-26); never edited until the user says "push to live" |

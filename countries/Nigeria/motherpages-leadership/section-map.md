@@ -1,5 +1,7 @@
 # Nigeria · Leadership mother page · section map
 
+Approved: 2026-12-02 (user: "Approved, defaults": every open question takes its default)
+
 Stage 1, 2026-12-02. Mock-ups `templates/template-1…7.png`, one slice per mock-up section in `templates/sections/`
 (`template-N-sM.png` = section 3(N−1)+M; `template-7-s04` = §22). Courses: `course-catalogue.md` (44 real courses, 6
 areas). Live page 5739 backed up as `live-page.json`; the work goes on a **new draft page** (Stage 2). UK spelling.
