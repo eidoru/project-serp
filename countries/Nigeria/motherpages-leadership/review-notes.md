@@ -144,7 +144,7 @@ Report (preview, signed in, 5 widths): clean; template and title meta kept. Save
 | # | Section | The user | Done |
 |---|---|---|---|
 | 1 | hero | "in Nigeria" on the second line ("Courses in Nigeria") | two block spans ("Leadership Training" / "Courses in Nigeria"): the page hides `<br>` (`display:none`), so a `<br>` did nothing. The H1 is as wide as its text (`max-content`), 66px at 1440 |
-| 1b | hero | photo further in, more blur, no visible join | the photo fades over a long eased ramp (transparent → full over 60% of its width), and a blurred copy of the same photo (`.ml-hblur`, blur 36px, 50%) runs behind the copy from 80% of the width, so the join is gone. The sharp photo box stays right of the H1's text (the heading-over-photo check). Phones: neither (the blur layer loads no image ≤767px). **Stage 4:** the blur layer's CSS uses the IMG-01 URL too: swap it with the hero photo |
+| 1b | hero | photo further in, more blur, no visible join | the photo fades over a long eased ramp (transparent → full over 60% of its width), and a blurred copy of the same photo (`.ml-hblur`, blur 36px, 50%) runs behind the copy from 80% of the width, so the join is gone. The sharp photo box stays right of the H1's text (the heading-over-photo check). Phones: neither (the blur layer loads no image ≤767px). (The blurred copy was removed the same day, below.) |
 | 2 | catalogue | the pagination under the list, like the attached lunch-talk screenshot | under the list: ‹ · dots (the current page a long green pill) · ›, centred; "Showing n of 44" stays on top. The area list got a little taller (gap 10, padding 14) so area list = list box = 619px with 8 rows of two-line names (57px), none clipped. Dots are buttons (Page 1, Page 2); the pager hides itself when one page is left |
 | 3 | featured | better SVG icons (search online) | **Phosphor Icons, duotone** (phosphoricons.com, `@phosphor-icons/core` 2.1.1 from npm, MIT licence): steps · users-three · megaphone · plant · arrows-clockwise · strategy, white outline + amber duotone layer, 60px. Picked from a contact sheet of 20 |
 | 4 | what | redesign the four capability cards | 2 × 2 cards: icon tile + a large pale number (01–04) on top, a coloured top edge, title, line under it at full width (191px each) |
@@ -159,3 +159,7 @@ Report (preview, signed in, 5 widths): clean; template and title meta kept. Save
   blanked, widgets out of step. Repaired as in Tweaks 3 (`kti.elPut` of the build, then `kti.settings` +
   `site-post-title: disabled`). Idea 47 (second time).
 - **Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; template and title meta checked after the repair.
+- **Follow-up (2026-12-02, user):** *"I seem to see a blurred afterimage of the hero image during the blur transition."* The
+  blurred copy was cropped differently from the photo, so the two showed doubled through the fade. Removed: the hero is
+  one photo with the long eased fade only. Saved by `kti.elPut` (sha bc1573ff8607d63e); template and title meta checked;
+  report clean at 5 widths. Lesson: never layer a second copy of a photo behind it to soften an edge.

@@ -177,7 +177,7 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 hfacts = [("users", "Emerging to senior leaders"), ("monitor", "Onsite, virtual or blended"), ("pin", f"Delivered across {COUNTRY}"),
           ("spark", "Customised to your organisation")]
 crumbs = [("Home", SITE + "/"), ("Corporate Training Courses", HUB)]
-sec("hero", f'''<span class="ml-hblur" aria-hidden="true"></span><div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 30%", hero=True)}</div>
+sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 30%", hero=True)}</div>
 <div class="klw-wrap klw-hero__in"><nav class="kaf-bc" aria-label="Breadcrumb"><ol>{"".join(f"<li>{ext(u, t)}{I('chevr', 14)}</li>" for t, u in crumbs)}<li aria-current="page">Leadership Training Courses in {COUNTRY}</li></ol></nav>
 <div class="klw-hero__copy"><p class="klw-hero__eye">Leadership development for Nigerian organisations</p>
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
@@ -595,8 +595,8 @@ body:has(.ml-page){overflow-x:hidden}
 /* the hero and CTA copy sit beside their photo, not over it (layout check: no heading over a photo); phones: no photo */
 .ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{width:46cqw}
 .ml-page .klw-hero__copy{max-width:min(660px,52cqw)}
-/* Tweaks 4: H1 on two lines ("Leadership Training" / "Courses in Nigeria"), as wide as its text; the photo fades in over a long, eased
-   ramp and a blurred copy of it (.ml-hblur, below) carries it further in behind the copy, so there is no visible join */
+/* Tweaks 4: H1 on two lines ("Leadership Training" / "Courses in Nigeria"), as wide as its text; the photo fades in over a long,
+   eased ramp (no blurred copy behind it: it showed as an afterimage, user 2026-12-02) */
 .ml-page .klw-hero h1{width:max-content!important;max-width:100%}
 .ml-page .klw-hero h1 span{display:inline}
 .ml-page .klw-hero h1 .ml-l{display:block;color:inherit}   /* the page hides <br>: one block per line */
@@ -821,10 +821,8 @@ apply();
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
-HBLUR = (f".ml-page .ml-hblur{{position:absolute;top:0;right:0;bottom:0;width:80cqw;z-index:-2;background:url({UP}{PHOTOS['IMG-01'][0]}) 60% 30%/cover no-repeat;"   # IMG-01 again: swap it too at Stage 4
-         "filter:blur(36px) saturate(1.05);opacity:.5;transform:scale(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 75%);mask-image:linear-gradient(90deg,transparent 0,#000 75%)}"
-         "@container klw (max-width:767px){.ml-page .ml-hblur{display:none}}@media (max-width:767px){.ml-page .ml-hblur{background:none}}\n")
-CSS = REFCSS + NG + HBLUR + ks.map_css("ml", ZONE, land="#E3EFE8", edge="#8FBBA5", text="#0F2235")
+# (Tweaks 4 had a blurred copy of the hero photo here, .ml-hblur: removed the same day, user: it showed as an afterimage)
+CSS = REFCSS + NG + ks.map_css("ml", ZONE, land="#E3EFE8", edge="#8FBBA5", text="#0F2235")
 for k, v in {"green": "#065C40", "amber": "#C27C0E", "indigo": "#3D3FB8", "coral": "#D2413A", "teal": "#1C9D84"}.items():
     CSS = CSS.replace(f"var(--{k})", v)       # map_css's region colours: this page has no --green… palette variables of its own
 
