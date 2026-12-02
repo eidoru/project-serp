@@ -152,5 +152,5 @@ relevant · Experienced facilitators · buttons **Explore our corporate training
    Communication, Influence & Inclusion · Strategy, Change & Innovation · by Function · by Sector).
 7. **Form**: default the Customized form 8531 reused (its email subject says "Customized Corporate Training Enquiry
    (Nigeria)"). Alternative: import a copy with a leadership subject (a new form on the site).
-8. **At the push**: the live page keeps its own Yoast title / meta (default) or takes the draft's.
+8. **At the push**: the live page keeps its own Yoast title / meta (default) or takes the draft's. → **Answered 2026-12-02** (user): own title kept; the draft's meta description and keyphrase added.
 9. **Draft title**: "Leadership Training Courses in Nigeria (Draft)", slug `leadership-training-courses-in-nigeria-draft`.

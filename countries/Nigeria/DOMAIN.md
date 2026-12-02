@@ -96,7 +96,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 | Enquiry form ID | **11723** "Leadership Enquiry (Nigeria)" (2026-12-02, user: "stick to Afghanistan's format"): 8531 exported, converted to the Afghanistan reference form's fields (Name · Email · Contact Number `ng` · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"), subject *Leadership Training Enquiry (Nigeria)*, to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 8531); `check-form.py` OK; the re-export equals the converted file. Before: 8531 (the Customized form, left as it is) |
 | Leadership courses | 44, all with content (checked 2026-12-02): `motherpages-leadership/course-catalogue.md` |
 | Final images | **Stage 4 skipped** (user, 2026-12-02: "Skip the Photos session"): the hero and CTA keep stand-ins 8442 and 8501; a later photo round needs the user's word |
-| Featured image · Yoast | Yoast on the draft (2026-12-02): title = H1, keyphrase, meta description and breadcrumb from `section-map.md`; featured image at Stage 4 |
+| Featured image · Yoast | **Live 5739** (2026-12-02, user: "Yes, add them"): meta description + keyphrase from `section-map.md` set by `kti.seoMeta`; title left on Yoast's site pattern ("… - Knowles Training Institute Nigeria"), breadcrumb title empty (= page title). No featured image (Stage 4 skipped) |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
@@ -104,5 +104,7 @@ otherwise; note any other answer here with its date.
   structure and the enquiry form format, never its colours; keep the 21 sections; new leadership form in the Afghanistan
   format with reCAPTCHA; panel = email (no phone line: user, 2026-12-02, "The Nigerian phone number is already fine. It's on the form already."); make Nigeria's map for the
   flexible-delivery block (borders approved 2026-12-02).
+- 2026-12-02 (user, open question 8): the live page keeps its own Yoast title and takes the draft's meta description and
+  keyphrase.
 - 2026-12-02 (user, round 3): emulate the Afghanistan reference's look and structure in Nigeria's colours; no handwritten
   taglines. Nigeria's map is drawn floating (`map-config.json` → `page.float`), closer to the reference's raised map.
