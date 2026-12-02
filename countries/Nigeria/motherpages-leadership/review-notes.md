@@ -218,4 +218,4 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
   tablets), each at least 57px, so the pager sits 16px under the last course in every area and every item is 57px (one-line
   names included). Checked at 375 live for all 10 views; desktop checked by a local 1440 render (the pane was on the user's
   phone setting). Live sha 7e7ea59a759e9c5c.
-
+- **CAPTCHA:** resolved (user, 2026-12-02: *"I tried testing the CAPTCHA, it seemed to work on my end."*).
