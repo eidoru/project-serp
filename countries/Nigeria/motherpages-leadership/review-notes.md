@@ -67,3 +67,23 @@ structure similar."* Nigeria keeps its own look (`DESIGN.md`).
 
 **Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; no text under 12 px. Fixed on the way: the
 catalogue list's class clashed with the §14 lists (now `ml-clist`); the area buttons overflowed on phones.
+
+## Round 3 · the reference's look and structure, Nigeria's colours (2026-12-02) · draft 11702, sha 250b833c6cbf2e1a
+
+User: *"I don't like the current look of the web page overall. Can we try emulating Afghanistan's look and structure? But
+keep the color palette in Nigeria. Also, remove the handwritten taglines in all sections."*
+- **How:** the builder writes the reference's markup classes for every section and loads the reference stylesheet from
+  the saved file, recoloured (deep greens → Nigeria's, rust → dark amber, gold → amber, creams → pale greens, accents →
+  Nigeria's five); a small Nigeria layer adds the enquiry block (the reference's `kw-` home-page classes are not in the
+  saved file), the form styles, the picture-card banners (deep green + the area icon: no drawn scenery, U22) and the
+  formats table as cards on phones.
+- **Sections:** all 21 kept, in the reference's order where they overlap: hero · popular courses · all 44 courses · what is ·
+  problems · pathways · compare · journey · skills · applications · delivery · formats · standard vs customised ·
+  facilitators · practice · insights · related · real feedback · **organisations (logo strip, its own section as the
+  reference)** · in Nigeria (flexible delivery + map) · CTA band · FAQ · enquiry.
+- **Differs on purpose:** no handwritten lines (user) · no skylines · the photos in pathways, applications, standard vs
+  customised and practice are gone (the reference's cards have none; 3 photo slots left: hero, CTA, enquiry) · the hero and
+  CTA copy sit beside their photo (the reference lets the heading run over the photo's fade; our check forbids a heading
+  over a photo) · labels at 12px at least (the reference uses 11–11.5px) · hero/CTA buttons without arrows (U32) ·
+  insights 5 in a row, featured 3 × 2 · the course list takes its own height (two-line names) · the map floats.
+- **Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; one H1, 10 FAQs closed, no text under 12px.

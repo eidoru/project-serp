@@ -103,3 +103,5 @@ otherwise; note any other answer here with its date.
   structure and the enquiry form format, never its colours; keep the 21 sections; new leadership form in the Afghanistan
   format with reCAPTCHA; panel = email + a **Nigerian phone number (not on record: asked)**; make Nigeria's map for the
   flexible-delivery block (borders need the user's yes).
+- 2026-12-02 (user, round 3): emulate the Afghanistan reference's look and structure in Nigeria's colours; no handwritten
+  taglines. Nigeria's map is drawn floating (`map-config.json` → `page.float`), closer to the reference's raised map.

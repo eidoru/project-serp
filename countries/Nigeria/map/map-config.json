@@ -152,6 +152,12 @@
       12,
       -8
     ],
-    "approved": ""
+    "approved": "",
+    "float": {
+      "dx": 6,
+      "dy": 16,
+      "blur": 9,
+      "depth": 6
+    }
   }
 }

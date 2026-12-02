@@ -33,7 +33,7 @@ lists what to read. This file holds only what is special to the leadership mothe
 - **Reference builds:** none yet (Nigeria is the first). Techniques from the Customized builders
   (`countries/India/customized-corporate/build-page.py`); never another domain's look.
 
-## Reference page (user, 2026-12-02): its structure, not its colours
+## Reference page (user, 2026-12-02): its look and structure, the domain's colours
 > *"Use this https://knowlesti.com/corporate-leadership-training-courses-in-afghanistan/ as your reference. This web page
 > is the strongest "What it should look like" look and feel of all time."* Then: *"I don't want you to copy the color
 > palette or whatever. Maybe just the structure? As for the enquiry form, we really have to stick to Afghanistan's
@@ -46,7 +46,13 @@ is laid out) and the **enquiry form's format**; never its palette or fonts: each
 (area list left, numbered course list right) · client feedback (3 quotes) · organisations (logo strip) · flexible
 delivery (4 ways + map + cities) · range CTA (navy band, 2 buttons) · FAQ (two columns of five) · enquiry ("Let's plan
 training for your leaders": form + contact panel). Read the saved file, never the live page again (it may change).
-**Decided (user, 2026-12-02, Nigeria):** *"Keep the 21 sections, but make the structure similar."* The page keeps every
+**Round 3 (user, 2026-12-02, Nigeria):** *"Can we try emulating Afghanistan's look and structure? But keep the color
+palette in Nigeria. Also, remove the handwritten taglines in all sections."* So the page is built on the reference's own
+design system (its markup classes and its stylesheet, read from the saved file and recoloured to the domain's palette:
+`countries/Nigeria/motherpages-leadership/build-page.py` → `recolour_hex`), every checklist section kept, **no
+handwritten taglines** (U21 does not apply to this product any more), no skyline backdrops. A new domain copies the
+starter and changes only words, photos, links and the palette mapping.
+**Earlier the same day:** *"Keep the 21 sections, but make the structure similar."* The page keeps every
 section of the checklist; where the reference has the same section, that section takes the reference's layout, and the
 page follows the reference's order where they overlap (CTA → FAQ → enquiry at the end). Enquiry form: the reference's
 format with **reCAPTCHA kept**; the contact panel shows the email and **a phone line with the domain's own number**.

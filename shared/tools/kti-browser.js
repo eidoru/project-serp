@@ -17,7 +17,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-02d';
+kti.version = '2026-12-02e';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -537,7 +537,7 @@ const measure = (win, doc) => {
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && win.getComputedStyle(e).visibility !== 'hidden'; };
   const all = qa('*').filter(vis);
   const clipped = e => { for (let p = e.parentElement; p && p !== page; p = p.parentElement) {   // inside an overflow:hidden box that fits
-    const cs = win.getComputedStyle(p); if (/hidden|clip/.test(cs.overflowX + cs.overflow) && p.getBoundingClientRect().right <= vw + 1) return true; } return false; };
+    const cs = win.getComputedStyle(p); if (/hidden|clip|auto|scroll/.test(cs.overflowX + cs.overflow) && p.getBoundingClientRect().right <= vw + 1) return true; } return false; };   // inside a box that clips or scrolls (a carousel)
   const wide = all.filter(e => e.getBoundingClientRect().right > vw + 1 && win.getComputedStyle(e).position !== 'fixed' && !clipped(e))
     .filter(e => !e.parentElement || e.parentElement.getBoundingClientRect().right <= vw + 1).slice(0, 10).map(name);
   const uneven = [];
