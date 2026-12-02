@@ -124,20 +124,19 @@ P = {
 }
 
 
-# the featured cards' banner pictures (Tweaks 3, user 2026-12-02: "better SVG icons"): one two-tone drawing per course, 64×64
-ACC = 'fill="#F2B33D" stroke="#F2B33D"'
-SOFT = 'fill="currentColor" fill-opacity=".16"'
+# the featured cards' banner icons (Tweaks 4, user 2026-12-02: "find better SVG icons … You may search through online"):
+# Phosphor Icons, duotone weight (https://phosphoricons.com, @phosphor-icons/core 2.1.1, MIT licence, © 2023 Phosphor
+# Icons), the duotone layer in amber, the outline in white
 BIG = {
- "found": f'<path d="M8 56V45h13V34h13V23h13v33z" {SOFT} stroke="none"/><path d="M4 56h56M8 56V45h13V34h13V23h13v33"/><path d="M47 23V6"/><path d="M47 6h11l-3 4.5 3 4.5H47z" {ACC}/><circle cx="27.5" cy="22" r="3.5"/><path d="M27.5 25.5V34M23 29h9"/>',
- "mgr": f'<circle cx="12" cy="20" r="4.5" stroke-opacity=".75"/><path d="M4 38a8 8 0 0 1 16 0" stroke-opacity=".75"/><circle cx="52" cy="20" r="4.5" stroke-opacity=".75"/><path d="M44 38a8 8 0 0 1 16 0" stroke-opacity=".75"/><circle cx="32" cy="28" r="8" {SOFT}/><path d="M16 56a16 16 0 0 1 32 0z" {SOFT}/><path d="M32 41.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" {ACC} stroke-width="1"/>',
- "comm": f'<path d="M8 27h8l20-11v32L16 37H8z" {SOFT}/><path d="M16 37l3 13h7l-3-12"/><path d="M43 26a8 8 0 0 1 0 12M49 21a16 16 0 0 1 0 22"/><path d="M42 2h16a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-8l-4 4v-4h-4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" {ACC}/><circle cx="44.5" cy="8" r="1.3" fill="#034836" stroke="none"/><circle cx="50" cy="8" r="1.3" fill="#034836" stroke="none"/><circle cx="55.5" cy="8" r="1.3" fill="#034836" stroke="none"/>',
- "coach": f'<circle cx="20" cy="32" r="6" {SOFT}/><path d="M8 56a12 12 0 0 1 24 0" {SOFT}/><circle cx="45" cy="37" r="5"/><path d="M36 56a9 9 0 0 1 18 0"/><path d="M32 4a8 8 0 0 0-4.6 14.5c.9.7 1.6 1.7 1.6 2.9V23h6v-1.6c0-1.2.7-2.2 1.6-2.9A8 8 0 0 0 32 4z" {ACC}/><path d="M29.5 27h5M13 12h5M46 12h5M17 3l3 3M47 3l-3 3"/>',
- "change": f'<circle cx="32" cy="32" r="12" {SOFT} stroke="none"/><path d="M12 30a20 20 0 0 1 34.6-11.6"/><path d="M48 8v11H37"/><path d="M52 34a20 20 0 0 1-34.6 11.6"/><path d="M16 56V45h11"/><path d="M32 22l8 9h-5v9h-6v-9h-5z" {ACC} stroke-width="1.5"/>',
- "strat": f'<circle cx="28" cy="36" r="20" {SOFT}/><circle cx="28" cy="36" r="12"/><circle cx="28" cy="36" r="4.5" {ACC}/><path d="M31 33L55 9"/><path d="M48 5v7h7M52 1v7h7"/>',
+ "found": '<path d="M240,56V184a16,16,0,0,1-16,16H72V152h56V104h56V56Z" fill="#F2B33D"/><path d="M248,56a8,8,0,0,1-8,8H192v40a8,8,0,0,1-8,8H136v40a8,8,0,0,1-8,8H80v40a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H64V152a8,8,0,0,1,8-8h48V104a8,8,0,0,1,8-8h48V56a8,8,0,0,1,8-8h56A8,8,0,0,1,248,56Z"/>',
+ "mgr": '<path d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" fill="#F2B33D"/><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/>',
+ "comm": '<path d="M240,120a40,40,0,0,1-40,40H160V80h40A40,40,0,0,1,240,120Z" fill="#F2B33D"/><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/>',
+ "coach": '<path d="M138.54,149.46C106.62,96.25,149.18,43.05,239.63,48.37,245,138.82,191.75,181.39,138.54,149.46ZM16.26,88.26c-3.8,64.61,34.21,95,72.21,72.21C111.27,122.47,80.87,84.46,16.26,88.26Z" fill="#F2B33D"/><path d="M247.63,47.89a8,8,0,0,0-7.52-7.52c-51.76-3-93.32,12.74-111.18,42.22-11.8,19.48-11.78,43.16-.16,65.74a71.37,71.37,0,0,0-14.17,26.95L98.33,159c7.82-16.33,7.52-33.36-1-47.49C84.09,89.73,53.62,78,15.79,80.27a8,8,0,0,0-7.52,7.52c-2.23,37.83,9.46,68.3,31.25,81.5A45.82,45.82,0,0,0,63.44,176,54.58,54.58,0,0,0,87,170.33l25,25V224a8,8,0,0,0,16,0V194.51a55.61,55.61,0,0,1,12.27-35,73.91,73.91,0,0,0,33.31,8.4,60.9,60.9,0,0,0,31.83-8.86C234.89,141.21,250.67,99.65,247.63,47.89ZM86.06,146.74l-24.41-24.4a8,8,0,0,0-11.31,11.31l24.41,24.41c-9.61,3.18-18.93,2.39-26.94-2.46C32.47,146.31,23.79,124.32,24,96c28.31-.25,50.31,8.47,59.6,23.81C88.45,127.82,89.24,137.14,86.06,146.74Zm111.06-1.36c-13.4,8.11-29.15,8.73-45.15,2l53.69-53.7a8,8,0,0,0-11.31-11.32L140.65,136c-6.76-16-6.15-31.76,2-45.15,13.94-23,47-35.8,89.33-34.83C232.94,98.34,220.14,131.44,197.12,145.38Z"/>',
+ "change": '<path d="M216,128a88,88,0,1,1-88-88A88,88,0,0,1,216,128Z" fill="#F2B33D"/><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/>',
+ "strat": '<path d="M104,188a28,28,0,1,1-28-28A28,28,0,0,1,104,188Z" fill="#F2B33D"/><path d="M76,152a36,36,0,1,0,36,36A36,36,0,0,0,76,152Zm0,56a20,20,0,1,1,20-20A20,20,0,0,1,76,208ZM42.34,106.34,56.69,92,42.34,77.66A8,8,0,0,1,53.66,66.34L68,80.69,82.34,66.34A8,8,0,0,1,93.66,77.66L79.31,92l14.35,14.34a8,8,0,0,1-11.32,11.32L68,103.31,53.66,117.66a8,8,0,0,1-11.32-11.32Zm187.32,96a8,8,0,0,1-11.32,11.32L204,199.31l-14.34,14.35a8,8,0,0,1-11.32-11.32L192.69,188l-14.35-14.34a8,8,0,0,1,11.32-11.32L204,176.69l14.34-14.35a8,8,0,0,1,11.32,11.32L215.31,188Zm-45.19-89.51c-6.18,22.33-25.32,41.63-46.53,46.93A8.13,8.13,0,0,1,136,160a8,8,0,0,1-1.93-15.76c15.63-3.91,30.35-18.91,35-35.68,3.19-11.5,3.22-29-14.71-46.9L152,59.31V80a8,8,0,0,1-16,0V40a8,8,0,0,1,8-8h40a8,8,0,0,1,0,16H163.31l2.35,2.34C183.9,68.59,190.58,90.78,184.47,112.83Z"/>',
 }
-def BIGI(k, size=78):
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{BIG[k]}</svg>')
+def BIGI(k, size=64):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 256 256" fill="#fff" aria-hidden="true">{BIG[k]}</svg>')
 
 
 def I(name, size=22):
@@ -178,10 +177,10 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 hfacts = [("users", "Emerging to senior leaders"), ("monitor", "Onsite, virtual or blended"), ("pin", f"Delivered across {COUNTRY}"),
           ("spark", "Customised to your organisation")]
 crumbs = [("Home", SITE + "/"), ("Corporate Training Courses", HUB)]
-sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 30%", hero=True)}</div>
+sec("hero", f'''<span class="ml-hblur" aria-hidden="true"></span><div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 30%", hero=True)}</div>
 <div class="klw-wrap klw-hero__in"><nav class="kaf-bc" aria-label="Breadcrumb"><ol>{"".join(f"<li>{ext(u, t)}{I('chevr', 14)}</li>" for t, u in crumbs)}<li aria-current="page">Leadership Training Courses in {COUNTRY}</li></ol></nav>
 <div class="klw-hero__copy"><p class="klw-hero__eye">Leadership development for Nigerian organisations</p>
-<h1 id="ml-h1">Leadership Training Courses <span>in {COUNTRY}</span></h1>
+<h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="klw-hero__p">Develop leadership capability from emerging supervisors to senior leaders through practical corporate training in communication, coaching, team leadership, strategy, change and performance. Explore {N} leadership courses for organisations in {COUNTRY}, onsite or virtually.</p>
 <div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="#ml-catalogue">Browse all {N} courses</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Request a proposal</a></div></div>
@@ -223,8 +222,9 @@ sec("catalogue", f'''<div class="kaf-headrow kaf-headrow--search">{head("Our com
 <div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="ml-q">Search the {N} leadership courses</label><span class="kaf-sform__ic">{I("search", 18)}</span><input id="ml-q" class="kaf-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div></div>
 <div class="kaf-all"><ul class="kaf-side" aria-label="Capability areas">{side}</ul>
 <div class="kaf-listwrap"><div class="kaf-bar"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p>
-<div class="kaf-arrows kaf-arrows--list"><span class="kaf-page">1 / 2</span><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
+</div>
 <ol class="kaf-list" tabindex="0" aria-label="Leadership courses">{"".join(rows)}</ol>
+<div class="kaf-arrows ml-pager"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div>
 <p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div></div>''', "klw-sec klw-sec--tint")
 
 # ================================================================ §2 WHAT IS (intro + category cards + glass strip)
@@ -240,19 +240,19 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <p>Leadership training helps organisations develop the judgement, communication and people skills needed to lead effectively in today’s complex business environment.</p>
 <p>It builds practical skills in delegation, coaching, team leadership, decision-making and change leadership, so leaders at all levels can drive stronger performance.</p>
 <p>Our courses are designed for real workplace challenges, equipping Nigerian organisations with leaders who can build high-performing teams and deliver sustainable results.</p></div>
-<ul class="klw-cats2">{"".join(f"<li class='klw-cat'{cv(t)}>{gic(i, t)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in caps)}</ul></div>
+<ul class="klw-cats2 ml-caps">{"".join(f"<li class='ml-cap'{cv(t)}><span class='ml-cap__top'>{gic(i, t)}<span class='ml-cap__n'>{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>" for k, (i, t, a, b) in enumerate(caps))}</ul></div>
 <ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
 
 # ================================================================ §3 PROBLEMS (stage cards → a real course each)
-probs = [("users", "green", "New leaders", "Our specialists were promoted but were never taught how to lead.", "Build confidence in delegation, communication and team leadership.", "Foundations of Leadership"),
-         ("chart", "amber", "Team performance", "Managers are doing the work instead of leading the people.", "Improve delegation, accountability and performance management.", "Delegation and Empowerment"),
-         ("msg", "indigo", "Communication", "Managers avoid difficult conversations.", "Strengthen clarity, feedback and confidence in challenging situations.", "Leadership Communication"),
-         ("sprout", "coral", "Talent development", "Our managers need to coach instead of constantly solving problems.", "Build confidence and people-development skills.", "Coaching and Mentoring Skills"),
-         ("cycle", "teal", "Change", "People understand the strategy but struggle to lead change.", "Strengthen change communication, judgement and alignment.", "Change Management and Leadership"),
-         ("crown", "amber", "Senior leadership", "Experienced managers need broader strategic leadership capability.", "Build influence, judgement and executive-level leadership.", "Strategic Leadership")]
-def prob(i, t, g, p, l, c):
-    return (f'<li class="klw-card klw-prob klw-prob2"{cv(t)}>{gic(i, t)}<div>{tag(g, t)}<h3>{p}</h3><p>{l}</p><span class="klw-rec">Recommended course</span>'
-            + ext(C(c)["url"], f'{c} {I("arrow", 16)}', "klw-link") + "</div></li>")
+probs = [("users", "green", "New leaders", "Our specialists were promoted but were never taught how to lead.", "Build confidence in delegation, communication and team leadership from the first day.", "Foundations of Leadership"),
+         ("chart", "amber", "Team performance", "Managers are doing the work instead of leading the people.", "Improve delegation, accountability and performance management across the team.", "Delegation and Empowerment"),
+         ("msg", "indigo", "Communication", "Managers avoid the difficult conversations their teams need.", "Strengthen clarity, feedback and confidence in challenging situations.", "Leadership Communication"),
+         ("sprout", "coral", "Talent development", "Our managers need to coach instead of constantly solving problems.", "Build the confidence and skills to develop people through coaching.", "Coaching and Mentoring Skills"),
+         ("cycle", "teal", "Change", "People understand the strategy but struggle to lead the change.", "Strengthen change communication, judgement and alignment across teams.", "Change Management and Leadership"),
+         ("crown", "amber", "Senior leadership", "Experienced managers need broader strategic leadership capability.", "Build the influence, judgement and presence that leading at executive level needs.", "Strategic Leadership")]
+def prob(i, t, g, p, l, c):   # Tweaks 4: header · problem · line · recommended course, each a row shared across the cards of a row
+    return (f'<li class="klw-card ml-prob"{cv(t)}><span class="ml-prob__top">{gic(i, t, 22)}{tag(g, t)}</span><h3>{p}</h3><p>{l}</p>'
+            f'<span class="ml-prob__rec"><span class="klw-rec">Recommended course</span>' + ext(C(c)["url"], f'{c} {I("arrow", 16)}', "klw-link") + "</span></li>")
 sec("problems", head("Start with the leadership problem", two("What are you trying to fix", "in your team?"))
     + '<ul class="klw-g3">' + "".join(prob(*p) for p in probs) + "</ul>"
     + gband("compass", "Not sure which course is right?", "Tell us about your team’s goals and challenges, and we’ll recommend the best courses for your organisation.", "Get a recommendation", ENQ),
@@ -299,8 +299,9 @@ steps = [("user", "green", "Prepare", "Build self-awareness, understand your lea
          ("sprout", "indigo", "Develop", "Grow others through coaching, feedback and development conversations."),
          ("msgs", "coral", "Influence", "Build influence, collaborate across teams and lead positive change."),
          ("trend", "teal", "Transform", "Drive strategic impact and create a high-performing, future-ready organisation.")]
-outcomes = ["Greater leadership confidence in complex situations", "Clearer team direction and higher performance", "Stronger accountability across teams",
-            "Better coaching conversations and people development", "More consistent, higher-quality decisions", "Greater organisational alignment to strategy and goals"]
+outcomes = ["Greater leadership confidence in complex, high-pressure situations", "Clearer team direction, shared priorities and higher performance",
+            "Stronger accountability for results across teams and functions", "Better coaching conversations and steadier people development",
+            "More consistent, higher-quality decisions at every level", "Greater organisational alignment to strategy and long-term goals"]
 st = [f'<li class="klw-card"{cv(t)}><span class="ml-jic">{I(i, 26)}<span class="ml-jn">{k + 1}</span></span><span class="ml-jt"><h3>{nm}</h3><p>{d}</p></span></li>'
       for k, (i, t, nm, d) in enumerate(steps)]
 sec("journey", head("From individual contributor to organisational leader", two("Leadership development", "journey"),
@@ -438,12 +439,12 @@ sec("insights", head("Leadership development insights", two("Ideas that shape", 
 rel = [("users", "green", "Mentoring & Coaching", "2017", "Develop people through structured coaching and mentoring approaches."),
        ("msg", "indigo", "Communication Skills", "2012", "Communicate with clarity, confidence and impact across your organisation."),
        ("users", "coral", "Teamwork and Collaboration", "20114", "Build stronger, more collaborative teams that deliver results."),
-       ("gear", "teal", "Problem Solving & Decision Making", "20111", "Apply structured thinking to solve complex problems and make better decisions."),
+       ("gear", "teal", "Problem Solving & Decision Making", "20111", "Use structured thinking to solve problems and make better decisions."),
        ("swap", "amber", "Conflict Resolution", "2013", "Handle disagreement constructively and keep teams working together."),
        ("user", "indigo", "Personal Development", "20110", "Grow the self-management and personal effectiveness every leader relies on.")]
 sec("related", head("Build the capabilities around leadership", two("Related", "topics"),
         "Explore related training categories to build complementary capabilities across your organisation.")
-    + '<ul class="klw-g3">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{gic(i, t)}<span><h3>{a}</h3><p>{b}</p><span class="klw-link">Explore {I("arrow", 16)}</span></span>', "klw-card klw-rel", t) + "</li>"
+    + '<ul class="klw-g3">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{gic(i, t)}<span class="ml-relt"><h3>{a}</h3><p>{b}</p></span><span class="ml-relgo">{I("arrow", 18)}</span>', "klw-card klw-rel", t) + "</li>"
                                     for i, t, a, n_, b in rel) + "</ul>")
 
 # ================================================================ §16 TESTIMONIALS (the reference's "real feedback") + the organisations' logo strip
@@ -454,8 +455,9 @@ revs = [("FrieslandCampina Development Centre AMEA Pte Ltd", "Yes, because it he
         ("Nanyang Polytechnic", "Yes, the strategic frameworks shared are highly practical and worth learning for career growth.")]
 LOGO = {nm: (f, w, h) for f, w, h, nm in STRIP}
 sec("testimonials", head("What our clients say", two("Real feedback.", "Real impact."))
-    + '<ul class="kaf-rv3">' + "".join(f'<li class="kaf-rv"><span class="ml-rvh"><span class="ml-rvlogo"><img src="{UP}{LOGO[nm][0]}" alt="{nm} logo" width="{LOGO[nm][1]}" height="{LOGO[nm][2]}" loading="lazy" decoding="async"></span>'
-                                    f'<span class="kaf-rv__q">{I("quote", 26)}</span></span><blockquote>“{q}”</blockquote><p class="kaf-rv__by"><b>{nm}</b></p></li>' for nm, q in revs) + "</ul>",
+    + '<ul class="kaf-rv3">' + "".join(f'<li class="kaf-rv ml-rv"><span class="ml-rvq">{I("quote", 22)}</span><blockquote>“{q}”</blockquote>'
+                                    f'<p class="ml-rvby"><span class="ml-rvlogo"><img src="{UP}{LOGO[nm][0]}" alt="{nm} logo" width="{LOGO[nm][1]}" height="{LOGO[nm][2]}" loading="lazy" decoding="async"></span>'
+                                    f'<span><b>{nm}</b><small>Course participant</small></span></p></li>' for nm, q in revs) + "</ul>",
     "klw-sec kaf-sec--cream")
 def logo(f, w, h, nm, hidden=False):
     return (f'<li class="kaf-mq__i"' + (' aria-hidden="true"' if hidden else "") + f'><img src="{UP}{f}" alt="{"" if hidden else nm + " logo"}" '
@@ -500,17 +502,18 @@ QA = [
  (f"Where and how is training delivered in {COUNTRY}?", f"Onsite at your premises, virtually (live online) or blended. We deliver across {COUNTRY}, including {', '.join(CITIES[:-1])} and {CITIES[-1]}."),
  ("How long are the courses, and what affects the cost?", "Courses run from half a day to 5 days, and longer programmes can run over several weeks. The cost depends on the format, the number of participants and how much customisation you need: send us your requirements and we will reply with a tailored quote within 1 working day.")]
 assert len(QA) == 10
-def faq(q, a):
-    return f'<details class="klw-faq" name="ml-faq"><summary><span>{q}</span>{I("chev", 18)}</summary><div class="klw-faq__a"><p>{a}</p></div></details>'
+def faq(k, q, a):
+    return (f'<details class="klw-faq" name="ml-faq"><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
+            f'<div class="klw-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("Frequently asked questions", two("Common questions about our", "leadership training courses"))
-    + '<div class="kaf-faq2"><div>' + "".join(faq(*x) for x in QA[:5]) + "</div><div>" + "".join(faq(*x) for x in QA[5:]) + "</div></div>")
+    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
+    "klw-sec klw-sec--tint ml-faqsec")
 
 # ================================================================ ENQUIRY (the shortcode widget): the reference's "request a proposal" block, form 11723
 H = H2
 contacts = ([("mail", "green", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>')]
             + ([("phone", "amber", "Call us", f'<a href="tel:{re.sub(r"[^+0-9]", "", PHONE)}">{PHONE}</a>')] if PHONE else [])
             + [("clock", "teal", "Quick reply", "In less than 1 working day")])
-ASK = ["Choosing courses", "Learning pathways", "Onsite or online", "Tailoring to your industry", "Group size and dates"]   # two rows of chips at 1440
 rfacts = [(str(N), "leadership courses"), (str(len(CITIES)), f"cities across {COUNTRY}"), ("3", "ways to train: onsite, online, blended")]
 panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
 nxt = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
@@ -523,7 +526,6 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <h3>Tell us about <span>your leaders</span></h3>
 <p class="ml-reqp">One short form is all it takes. We’ll reply with the courses, format and duration that fit your team.</p>
 <ul class="ml-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
-<p class="ml-reqnh">Ask us about</p><ul class="ml-reqask">{"".join(f"<li>{x}</li>" for x in ASK)}</ul>
 <p class="ml-reqnh">What happens next</p><ol class="ml-next">{nxt_}</ol>
 <ul class="ml-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
 
@@ -592,7 +594,13 @@ body:has(.ml-page){overflow-x:hidden}
    rows share that height, and filtering never changes the section's height */
 /* the hero and CTA copy sit beside their photo, not over it (layout check: no heading over a photo); phones: no photo */
 .ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{width:46cqw}
-.ml-page .klw-hero__copy{max-width:min(600px,50cqw)}
+.ml-page .klw-hero__copy{max-width:min(660px,52cqw)}
+/* Tweaks 4: H1 on two lines ("Leadership Training" / "Courses in Nigeria"), as wide as its text; the photo fades in over a long, eased
+   ramp and a blurred copy of it (.ml-hblur, below) carries it further in behind the copy, so there is no visible join */
+.ml-page .klw-hero h1{width:max-content!important;max-width:100%}
+.ml-page .klw-hero h1 span{display:inline}
+.ml-page .klw-hero h1 .ml-l{display:block;color:inherit}   /* the page hides <br>: one block per line */
+.ml-page .klw-hero__bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.1) 10%,rgba(0,0,0,.35) 24%,rgba(0,0,0,.7) 38%,rgba(0,0,0,.92) 50%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.1) 10%,rgba(0,0,0,.35) 24%,rgba(0,0,0,.7) 38%,rgba(0,0,0,.92) 50%,#000 60%)}
 .ml-page .kaf-cta__in>*{max-width:min(600px,50cqw)}
 @container klw (max-width:767px){.ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{display:none}.ml-page .klw-hero__copy,.ml-page .kaf-cta__in>*{max-width:none}}
 /* level bars without flex; labels at 12px at least */
@@ -625,14 +633,12 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-reqf{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:18px 0 0}
 .ml-page .ml-reqf li{display:block!important;padding:12px 12px 10px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06);font-size:13px!important;line-height:1.35;color:#cfe3d9}
 .ml-page .ml-reqf b{display:block;margin-bottom:4px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:26px!important;font-weight:800;line-height:1;color:#f2b33d!important}
-.ml-page .ml-reqask{display:flex!important;flex-wrap:wrap;gap:8px!important}
-.ml-page .ml-reqask li{display:inline-flex!important;padding:5px 11px;border:1px solid rgba(242,179,61,.45);border-radius:999px;background:rgba(242,179,61,.1);font-size:12.5px!important;font-weight:600;color:#fbe3b5}
-.ml-page .ml-next{position:relative}
-.ml-page .ml-next li{position:relative}
-.ml-page .ml-next li:not(:last-child)::before{content:"";position:absolute;left:14px;top:32px;bottom:-12px;width:2px;background:rgba(242,179,61,.35)}
-.ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px!important;margin:auto 0 0;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}
+.ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px!important;margin:18px 0 0;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}
 .ml-page .ml-reqnh{margin:24px 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
-.ml-page .ml-next{display:grid;gap:12px;margin:0 0 18px;padding:0;list-style:none}
+/* Tweaks 4: the steps are glass cards on an amber line; the list takes the panel's spare height (no gap before the contacts) */
+.ml-page .kaf-req__panel .ml-next{position:relative;flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:space-between;gap:10px;margin:0;padding:0;list-style:none}
+.ml-page .ml-next::before{content:"";position:absolute;left:29px;top:26px;bottom:26px;width:2px;background:linear-gradient(#f2b33d,rgba(242,179,61,.3))}
+.ml-page .kaf-req__panel .ml-next li{position:relative;z-index:1;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0b5440}
 .ml-page .ml-next b{display:block;font-size:15px;color:#fff}
 .ml-page .ml-nn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2b33d;color:#0f2235;font-weight:800;font-size:14px}
 .ml-page .kaf-req__eye{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
@@ -674,6 +680,62 @@ body:has(.ml-page){overflow-x:hidden}
  .ml-page .klw-fmt td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f6d78}
  .ml-page .kaf-fcs,.ml-page .ml-g5{grid-template-columns:minmax(0,1fr)}
 }
+/* ---------------------------------------------------------------- Tweaks 4 (user, 2026-12-02) */
+/* catalogue: the pager under the list (dots + arrows); the area list a little taller so 8 rows of two-line names still fit */
+.ml-page .kaf-side{gap:10px;padding:14px}
+.ml-page .ml-pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.ml-page .ml-pager.is-one{visibility:hidden}
+.ml-page .ml-dots{display:flex;align-items:center;gap:8px}
+.ml-page .ml-pager .ml-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#c5d6cd;cursor:pointer;transform:none;transition:width .25s,background .25s}
+.ml-page .ml-pager .ml-dots button:hover{background:#8fb5a2;transform:none}
+.ml-page .ml-pager .ml-dots button.is-on{width:30px;background:#065c40}
+/* what is: four capability cards, number and icon on top, a coloured top edge */
+.ml-page .ml-caps{gap:14px}
+.ml-page .ml-cap{display:flex;flex-direction:column;padding:20px 20px 22px;border:1px solid #d3e0d9;border-top:4px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(3,58,43,.5)}
+.ml-page .ml-cap__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ml-page .ml-cap__n{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:30px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 30%,#fff)}
+.ml-page .ml-cap h3{margin:0;font-size:18px;font-weight:800;line-height:1.25}
+.ml-page .ml-cap p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#5f6d78}
+/* problems: header · problem · line · course footer, rows shared by the cards of a row (subgrid) */
+.ml-page #ml-problems .klw-g3{row-gap:0}
+.ml-page .ml-prob{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px;padding:0;overflow:hidden}
+.ml-page .ml-prob__top{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
+.ml-page .ml-prob__top .klw-gic{width:44px;height:44px}
+.ml-page .ml-prob h3{margin:0;padding:14px 20px 0;font-size:18px;font-weight:800;line-height:1.3}
+.ml-page .ml-prob p{margin:0;padding:6px 20px 16px;font-size:14.5px;line-height:1.5;color:#5f6d78}
+.ml-page .ml-prob__rec{display:block;padding:12px 20px 14px;border-top:1px solid #e3ece7;background:color-mix(in srgb,var(--c) 6%,#fff)}
+.ml-page .ml-prob__rec .klw-rec{display:block;margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5f6d78}
+.ml-page .ml-prob__rec .klw-link{margin-top:2px}
+/* related: one line of icon · text · arrow button, no "Explore" row */
+.ml-page .klw-rel{flex:1;display:grid!important;grid-template-columns:auto minmax(0,1fr) 36px;align-items:center;gap:16px}
+.ml-page .ml-relt p{margin-top:4px}
+.ml-page .ml-relgo{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:transform .2s,background .2s,color .2s}
+.ml-page .klw-rel:hover .ml-relgo{transform:translateX(3px);background:var(--c);color:#fff}
+/* real feedback: quote mark · quote · logo beside the organisation, rows shared across the cards */
+.ml-page .kaf-rv3{row-gap:0}
+.ml-page .kaf-rv3 .ml-rv{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;overflow:hidden;padding:26px 26px 22px;border:1px solid #d3e0d9;border-radius:18px;background:#fff;box-shadow:0 18px 40px -30px rgba(3,58,43,.55)}
+.ml-page .kaf-rv3 .ml-rv::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#065c40,#c27c0e)}
+.ml-page .ml-rvq{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fdf3e1;color:#c27c0e}
+.ml-page .kaf-rv3 .ml-rv blockquote{margin:16px 0 0;font-size:16.5px;line-height:1.6;color:#0f2235}
+.ml-page .ml-rvby{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding-top:18px;border-top:1px solid #e3ece7}
+.ml-page .ml-rvlogo{flex:none;display:block;width:84px;height:63px;overflow:hidden;border:1px solid #e3ece7;border-radius:10px;background:#fff}
+.ml-page .ml-rvlogo img{display:block;width:104px;height:78px;max-width:none;margin:-7.5px -10px;object-fit:contain}   /* the logo files have wide white margins */
+.ml-page .ml-rvby b{display:block;font-size:15px;line-height:1.35;color:#0f2235}
+.ml-page .ml-rvby small{display:block;margin-top:3px;font-size:13px;color:#5f6d78}
+@container klw (max-width:900px){.ml-page .kaf-rv3 .ml-rv{margin-bottom:16px}}
+/* FAQ: on a tinted band, numbered, a green edge when open (no more white on white) */
+.ml-page .ml-faqsec .klw-faq{border:1px solid #d3e0d9;border-radius:14px;background:#fff;box-shadow:none;transition:border-color .2s,box-shadow .2s}
+.ml-page .ml-faqsec .klw-faq:hover{border-color:#9cc3ae}
+.ml-page .ml-faqsec .klw-faq[open]{border-color:#065c40;background:#fff;box-shadow:0 14px 30px -22px rgba(3,58,43,.6)}
+.ml-page .ml-faqsec .klw-faq summary{gap:14px;padding:12px 14px}
+.ml-page .ml-faqsec .klw-faq summary .ml-qn{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e3efe8;color:#065c40;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:13px;font-weight:800}
+.ml-page .ml-faqsec .klw-faq[open] summary .ml-qn{background:#065c40;color:#fff}
+.ml-page .ml-faqsec .klw-faq summary .ml-qc{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f1f5f3;color:#0f2235;transition:transform .25s,background .25s}
+.ml-page .ml-faqsec .klw-faq[open] summary .ml-qc{transform:rotate(180deg);background:#fdf3e1;color:#c27c0e}
+.ml-page .ml-faqsec .klw-faq summary svg,.ml-page .ml-faqsec .klw-faq[open] summary svg{transform:none;color:inherit}
+.ml-page .ml-faqsec .klw-faq__a{padding:0 18px 16px 64px}
+@container klw (max-width:640px){.ml-page .ml-faqsec .klw-faq__a{padding-left:18px}}
+
 /* ---------------------------------------------------------------- Tweaks 3 (user, 2026-12-02) */
 /* featured: compact cards, the drawing on the left (2026-12-02, user: smaller, so the course search shows sooner) */
 .ml-page .kaf-fcs{gap:14px}
@@ -720,16 +782,7 @@ body:has(.ml-page){overflow-x:hidden}
 /* related topics: every card the same height, "Explore" at the foot */
 .ml-page #ml-related .klw-g3{grid-auto-rows:1fr}
 .ml-page #ml-related .klw-g3>li{display:flex}
-.ml-page .klw-rel{flex:1;align-items:stretch}
-.ml-page .klw-rel>.klw-gic{align-self:flex-start}
-.ml-page .klw-rel>span:not(.klw-gic){display:flex;flex-direction:column}
-.ml-page .klw-rel .klw-link{margin-top:auto;padding-top:6px}
 /* real feedback: logo + quote mark, quote, organisation; the three rows line up (subgrid) */
-.ml-page .kaf-rv3 .kaf-rv{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-.ml-page .ml-rvh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-24px -24px 0;padding:6px 24px;border-bottom:1px solid #e3ece7;border-radius:16px 16px 0 0;background:#fff}
-.ml-page .ml-rvlogo{display:block;flex:none;height:88px;overflow:hidden}
-.ml-page .ml-rvlogo img{display:block;width:auto;height:112px;max-width:none;margin:-12px 0;object-fit:contain}   /* the logo files have wide white margins */
-.ml-page .kaf-rv3 blockquote{margin-top:14px}
 /* in Nigeria: the map in a card, the legend under it (no longer over the map) */
 .ml-page .kaf-del__map--r3{padding:0;background:none;border:0;box-shadow:none}
 .ml-page .kaf-del__map--r3 .kaf-mapbox{width:100%}
@@ -748,9 +801,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  e.preventDefault();var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});});
 var list=document.querySelector('.ml-page .kaf-list');if(!list)return;
 var items=[].slice.call(list.children),btns=[].slice.call(document.querySelectorAll('.ml-page .kaf-fb')),q=document.querySelector('.ml-page .kaf-q'),
- cnt=document.querySelector('.ml-page .kaf-count'),empty=document.querySelector('.ml-page .kaf-empty'),pg=document.querySelector('.ml-page .kaf-page'),
+ cnt=document.querySelector('.ml-page .kaf-count'),empty=document.querySelector('.ml-page .kaf-empty'),dots=document.querySelector('.ml-page .ml-dots'),pager=document.querySelector('.ml-page .ml-pager'),
  lp=document.querySelector('.ml-page .kaf-lprev'),ln=document.querySelector('.ml-page .kaf-lnext'),cat='all';
-function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+10))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+10))+1);pg.textContent=cur+' / '+tot;lp.disabled=cur===1;ln.disabled=cur===tot;}
+function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+10))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+10))+1);if(dots.children.length!==tot){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
+ b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+10),behavior:'smooth'});});dots.appendChild(b);}}
+ [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});
+ lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
 function step(d){list.scrollBy({left:d*(list.clientWidth+10),behavior:'smooth'});}
 function apply(){var t=(q.value||'').toLowerCase().trim(),n=0;items.forEach(function(li){var ok=(cat==='all'||li.getAttribute('data-cat')===cat)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);li.hidden=!ok;if(ok)n++;});
  list.style.gridTemplateRows=n>=24?'repeat(8,minmax(0,1fr))':'repeat('+Math.min(8,Math.max(1,Math.ceil(n/3)))+',auto)';list.scrollLeft=0;cnt.textContent=n;empty.hidden=n!==0;
@@ -765,7 +821,10 @@ apply();
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
-CSS = REFCSS + NG + ks.map_css("ml", ZONE, land="#E3EFE8", edge="#8FBBA5", text="#0F2235")
+HBLUR = (f".ml-page .ml-hblur{{position:absolute;top:0;right:0;bottom:0;width:80cqw;z-index:-2;background:url({UP}{PHOTOS['IMG-01'][0]}) 60% 30%/cover no-repeat;"   # IMG-01 again: swap it too at Stage 4
+         "filter:blur(36px) saturate(1.05);opacity:.5;transform:scale(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 75%);mask-image:linear-gradient(90deg,transparent 0,#000 75%)}"
+         "@container klw (max-width:767px){.ml-page .ml-hblur{display:none}}@media (max-width:767px){.ml-page .ml-hblur{background:none}}\n")
+CSS = REFCSS + NG + HBLUR + ks.map_css("ml", ZONE, land="#E3EFE8", edge="#8FBBA5", text="#0F2235")
 for k, v in {"green": "#065C40", "amber": "#C27C0E", "indigo": "#3D3FB8", "coral": "#D2413A", "teal": "#1C9D84"}.items():
     CSS = CSS.replace(f"var(--{k})", v)       # map_css's region colours: this page has no --green… palette variables of its own
 

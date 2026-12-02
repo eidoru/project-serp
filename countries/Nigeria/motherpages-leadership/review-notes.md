@@ -138,3 +138,24 @@ Report (preview, signed in, 5 widths): clean; template `elementor_header_footer`
 
 Report (preview, signed in, 5 widths): clean; template and title meta kept. Saved by `kti.elPut` (3a161752587319d6), two
 `kti.edit`s (row gap; chips), then `kti.elPut` (spacing).
+
+## Tweaks 4 (2026-12-02) · draft 11702, sha 0b38b092a18716cc
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | hero | "in Nigeria" on the second line ("Courses in Nigeria") | two block spans ("Leadership Training" / "Courses in Nigeria"): the page hides `<br>` (`display:none`), so a `<br>` did nothing. The H1 is as wide as its text (`max-content`), 66px at 1440 |
+| 1b | hero | photo further in, more blur, no visible join | the photo fades over a long eased ramp (transparent → full over 60% of its width), and a blurred copy of the same photo (`.ml-hblur`, blur 36px, 50%) runs behind the copy from 80% of the width, so the join is gone. The sharp photo box stays right of the H1's text (the heading-over-photo check). Phones: neither (the blur layer loads no image ≤767px). **Stage 4:** the blur layer's CSS uses the IMG-01 URL too: swap it with the hero photo |
+| 2 | catalogue | the pagination under the list, like the attached lunch-talk screenshot | under the list: ‹ · dots (the current page a long green pill) · ›, centred; "Showing n of 44" stays on top. The area list got a little taller (gap 10, padding 14) so area list = list box = 619px with 8 rows of two-line names (57px), none clipped. Dots are buttons (Page 1, Page 2); the pager hides itself when one page is left |
+| 3 | featured | better SVG icons (search online) | **Phosphor Icons, duotone** (phosphoricons.com, `@phosphor-icons/core` 2.1.1 from npm, MIT licence): steps · users-three · megaphone · plant · arrows-clockwise · strategy, white outline + amber duotone layer, 60px. Picked from a contact sheet of 20 |
+| 4 | what | redesign the four capability cards | 2 × 2 cards: icon tile + a large pale number (01–04) on top, a coloured top edge, title, line under it at full width (191px each) |
+| 5 | problems | uniform cards, no white space after "Recommended course" | each card: icon + tag · the problem (2 lines) · the line (2 lines) · a tinted footer "Recommended course → course", the four rows shared across the cards of a row (subgrid). All six cards 262px; the six problems and lines reworded to 2 lines each (meaning kept) |
+| 6 | journey | white space under "Outcomes": longer checklist lines | each outcome lengthened ("…complex, high-pressure situations", "…across teams and functions" …); the card ends 17px under its list and the steps column is the same height (477px) |
+| 7 | related | too much space before "Explore" | the "Explore" row is gone: each card is icon · title + line · a round arrow button on the right (fills on hover); the whole card is the link. One line shortened ("Use structured thinking …") |
+| 8 | testimonials | redesign; the logo beside the name | quote-mark tile · the quote · a footer with the logo tile (84 × 63) beside the organisation and "Course participant"; a green-to-amber top edge; rows shared across the three cards (339px each) |
+| 9 | FAQ | not white on white | the FAQ sits on the tinted band; each question has a numbered tile (01–10), a round chevron, a thin green-grey border; open: green border, filled number, amber chevron; the answer lines up with the question text |
+| 10 | enquire | redesign the side card again: no gap between the steps and the contacts | the "Ask us about" chips are gone; "What happens next" is three glass step cards on an amber line, and that list takes the panel's spare height (the steps spread out, 57px apart at 1440); the contact box follows 18px after it. Panel = form (771px) |
+
+- **Save trouble again:** the `kti.edit` for the H1 hit an HTTP 520 after Elementor's save: template and `site-post-title`
+  blanked, widgets out of step. Repaired as in Tweaks 3 (`kti.elPut` of the build, then `kti.settings` +
+  `site-post-title: disabled`). Idea 47 (second time).
+- **Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; template and title meta checked after the repair.
