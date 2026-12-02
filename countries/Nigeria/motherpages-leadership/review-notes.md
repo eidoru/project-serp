@@ -220,3 +220,4 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
   phone setting). Live sha 7e7ea59a759e9c5c.
 - **CAPTCHA:** resolved (user, 2026-12-02: *"I tried testing the CAPTCHA, it seemed to work on my end."*).
 - **Map borders:** approved (user, 2026-12-02: *"The map borders look fine, approved."*); recorded in `DOMAIN.md`.
+- **Phone line:** not wanted in the enquiry panel (user, 2026-12-02: *"The Nigerian phone number is already fine. It's on the form already."*): the panel keeps email + quick reply.

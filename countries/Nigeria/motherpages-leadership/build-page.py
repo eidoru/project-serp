@@ -38,7 +38,7 @@ REVIEWS = "https://knowlesti.sg/knowles-training-institute-reviews/"
 CITIES = [c.strip() for c in re.sub(r"\(\d+\).*", "", S.field("cities")).split(":", 1)[1].split(",")]
 REF = os.path.join(ROOT, "products", "motherpages-leadership", "reference", "afghanistan-reference.html")
 ext = kb.ext
-PHONE = None   # the Nigerian number for the enquiry panel (user, 2026-12-02): not on record yet; the line appears once set
+PHONE = None   # no phone line in the enquiry panel (user, 2026-12-02: "It's on the form already": the form's Contact Number, +234)
 
 # ---------------------------------------------------------------- courses (course-catalogue.md: the only source)
 AREAS, COURSES = [], {}

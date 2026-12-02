@@ -102,7 +102,7 @@ Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` 
 otherwise; note any other answer here with its date.
 - 2026-12-02 (user, after Stage 2): the Afghanistan reference page (`products/motherpages-leadership/reference/`) gives the
   structure and the enquiry form format, never its colours; keep the 21 sections; new leadership form in the Afghanistan
-  format with reCAPTCHA; panel = email + a **Nigerian phone number (not on record: asked)**; make Nigeria's map for the
+  format with reCAPTCHA; panel = email (no phone line: user, 2026-12-02, "The Nigerian phone number is already fine. It's on the form already."); make Nigeria's map for the
   flexible-delivery block (borders approved 2026-12-02).
 - 2026-12-02 (user, round 3): emulate the Afghanistan reference's look and structure in Nigeria's colours; no handwritten
   taglines. Nigeria's map is drawn floating (`map-config.json` → `page.float`), closer to the reference's raised map.
