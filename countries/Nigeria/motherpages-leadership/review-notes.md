@@ -128,3 +128,13 @@ The user's list (12 items), what changed. All in the builder's `NG` layer (block
 | 6 | enquire | a layout that fits the photo better | the photo is a wide picture (2:1, at most 300px tall, its own 16:9 shape barely cropped) under the heading; the three contacts in three short columns under it (one column on phones, no photo there); "What happens next" below |
 
 Report (preview, signed in, 5 widths): clean; template `elementor_header_footer` and title `disabled` kept by this save.
+
+### Tweaks 3 · follow-up 2 (2026-12-02, same session) · sha 2358b3cf904b7c25
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | featured | cards a bit smaller, so the next section (and its search bar) shows sooner | compact cards: the course drawing in a 104px green strip on the left, area label · name · a 2-line description · audience and level on the right, an arrow top right (the glass pill and "View course" row dropped; the whole card is the link). Section 871 → 522px at 1440: the course search moved from 1795 to 1447px. Descriptions shortened to fit 2 lines |
+| 2 | practice | every dt/dd the same height, descriptions wrapping on the same lines (3) | all 12 descriptions rewritten to exactly 3 lines at desktop width (tested in the page); on desktop the four rows are equal (`grid-template-rows:auto repeat(4,1fr)`) and the grid's row gap is 0 there (the subgrid rows were sharing it out unevenly: 90/90/90/81px). Rows now 81px |
+| 3 | enquire | redo the side card: not image-focused, no big white space | **no photo** (IMG-07 dropped: 2 photo slots left, hero and CTA). The deep-green panel: heading · one-line intro · three real facts (44 leadership courses · 34 cities across Nigeria · 3 ways to train) · "Ask us about" chips (choosing courses, learning pathways, onsite or online, tailoring to your industry, group size and dates) · "What happens next" as a numbered timeline · the contacts in a glass box at the foot. Spacing set in the page so the panel matches the form (754 = 754px, 18px above the contact box) |
+
+Report (preview, signed in, 5 widths): clean; template and title meta kept. Saved by `kti.elPut` (3a161752587319d6), two
+`kti.edit`s (row gap; chips), then `kti.elPut` (spacing).

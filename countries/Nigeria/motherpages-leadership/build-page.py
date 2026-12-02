@@ -60,8 +60,8 @@ C = COURSES.__getitem__
 
 # ---------------------------------------------------------------- photos (stand-ins: DOMAIN.md → Stand-in images)
 PHOTOS = {"IMG-01": ("2026/10/customized-corporate-training-nigeria-hero.webp", 8442, 1915, 821),          # hero
-          "IMG-06": ("2026/10/21st-century-skills-nigeria-abuja-business-district.webp", 8501, 1190, 1322),  # CTA band
-          "IMG-07": ("2026/10/21st-century-skills-nigeria-hero.webp", 8490, 1672, 941)}                     # enquiry side
+          "IMG-06": ("2026/10/21st-century-skills-nigeria-abuja-business-district.webp", 8501, 1190, 1322)}  # CTA band
+# IMG-07 (enquiry side) dropped 2026-12-02 (user: the side panel "not too image-focused")
 STRIP = [("2026/10/frieslandcampina-logo.webp", 200, 150, "FrieslandCampina Development Centre AMEA Pte Ltd"),
          ("2026/10/itol-asia-logo.webp", 200, 150, "ITOL ASIA"), ("2026/10/nanyang-polytechnic-logo.webp", 200, 150, "Nanyang Polytechnic"),
          ("2026/10/alexandra-hospital-logo.webp", 200, 150, "Alexandra Hospital"), ("2026/10/singapore-police-force-logo.webp", 200, 150, "Singapore Police Force"),
@@ -188,19 +188,18 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 
 <ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
 # ================================================================ §4 FEATURED → "Popular" picture cards (the reference)
-feat = [("chart", "green", "Foundations", "Foundations of Leadership", "Build the core leadership skills, mindset and confidence to lead effectively.", "Emerging leaders"),
-        ("users", "amber", "Foundations", "Leadership Skills for New Managers", "Give new managers the essential skills to lead people and deliver results.", "New managers"),
-        ("msg", "indigo", "Communication", "Leadership Communication", "Communicate with clarity, influence and confidence as a leader.", "All leaders"),
-        ("sprout", "coral", "People & teams", "Coaching and Mentoring Skills", "Develop coaching skills to unlock potential and build high-performing teams.", "Managers"),
-        ("cycle", "teal", "Change & crisis", "Change Management and Leadership", "Equip your team to navigate change with confidence and resilience.", "All leaders"),
-        ("crown", "amber", "Strategy", "Strategic Leadership", "Build strategic thinking, decision-making and executive presence for greater impact.", "Senior leaders")]
+feat = [("chart", "green", "Foundations", "Foundations of Leadership", "Core leadership skills, mindset and confidence to lead well.", "Emerging leaders"),
+        ("users", "amber", "Foundations", "Leadership Skills for New Managers", "Essential skills to lead people and deliver results.", "New managers"),
+        ("msg", "indigo", "Communication", "Leadership Communication", "Communicate with clarity, influence and confidence.", "All leaders"),
+        ("sprout", "coral", "People & teams", "Coaching and Mentoring Skills", "Coaching skills that unlock potential in your team.", "Managers"),
+        ("cycle", "teal", "Change & crisis", "Change Management and Leadership", "Help your team navigate change with confidence.", "All leaders"),
+        ("crown", "amber", "Strategy", "Strategic Leadership", "Strategic thinking, decisions and executive presence.", "Senior leaders")]
 FEAT_PIC = {"Foundations of Leadership": "found", "Leadership Skills for New Managers": "mgr", "Leadership Communication": "comm",
             "Coaching and Mentoring Skills": "coach", "Change Management and Leadership": "change", "Strategic Leadership": "strat"}
 def fcard(i, t, g, c, l, a):
-    inner = (f'<span class="klw-pcard__img"><span class="klw-ban ml-ban">{BIGI(FEAT_PIC[c])}</span>'
-             f'<span class="klw-pill kaf-pill"><span class="klw-pill__ic">{I(i, 14)}</span>{g}</span></span>'
-             f'<span class="kaf-fc__b"><b>{c}</b><small>{l}</small><span class="kaf-meta"><span>{I("users", 15)}{a}</span><span>{I("chart", 15)}{C(c)["level"]}</span></span>'
-             f'<em>View course {I("arrow", 16)}</em></span>')
+    inner = (f'<span class="klw-pcard__img"><span class="klw-ban ml-ban">{BIGI(FEAT_PIC[c], 60)}</span></span>'
+             f'<span class="kaf-fc__b"><span class="ml-fcg">{g}</span><b>{c}</b><small>{l}</small><span class="kaf-meta"><span>{I("users", 15)}{a}</span><span>{I("chart", 15)}{C(c)["level"]}</span></span>'
+             f'<span class="ml-fcgo" aria-hidden="true">{I("arrow", 18)}</span></span>')
     return "<li>" + link(C(c)["url"], inner, "klw-pcard kaf-fc", t) + "</li>"
 sec("featured", head("Featured leadership courses", two("Popular Leadership Courses", f"in {COUNTRY}"),
         "Six courses organisations ask for most, from a first leadership role to the executive table.")
@@ -403,18 +402,21 @@ sec("facilitators", head("The right expertise for the requirement", two("Expert"
     "klw-sec klw-sec--tint")
 
 # ================================================================ §17 TRAINING IN PRACTICE (example programmes, no results claimed: Q4)
-prac = [("trend", "green", "From functional expert to people leader", "Manufacturing organisation",
-         "Newly promoted managers lack people-management skills, so team performance is uneven.", "New and emerging managers across operations.",
-         "A blended leadership programme on core management skills, communication and team leadership.",
-         "Managers practise new techniques on live team projects, designed to lift engagement and performance."),
+prac = [("trend", "green", "From functional expert to people leader", "Manufacturing organisation",   # each line 3 lines at 1440 (user, 2026-12-02)
+         "Newly promoted managers lack people-management skills, so team performance is uneven.",
+         "New and emerging managers across operations, from first-line supervisors upwards.",
+         "A blended programme on core management skills, communication and teamwork.",
+         "Managers practise new techniques on live team projects to lift engagement."),
         ("users", "indigo", "Building a stronger leadership pipeline", "Financial services organisation",
-         "A thin internal pipeline for senior roles and strong competition for key talent.", "High-potential employees across several business units.",
-         "A multi-level leadership journey combining training, coaching and stretch assignments.",
-         "Participants lead real business projects and build cross-functional networks for broader leadership roles."),
+         "A thin internal pipeline for senior roles and strong competition for key talent.",
+         "High-potential employees across several business units, nominated by their managers.",
+         "A multi-level leadership journey of training, coaching and stretch assignments.",
+         "Participants lead real projects and build networks for broader leadership roles."),
         ("target", "amber", "Improving cross-functional collaboration", "Energy company",
-         "Siloed teams and slow decision-making hold back the delivery of strategic projects.", "Mid- to senior managers across functions.",
-         "A customised programme on influencing, stakeholder management and collaborative leadership.",
-         "Managers put new collaboration practices to work, aimed at faster decisions and better project delivery.")]
+         "Siloed teams and slow decision-making hold back the delivery of strategic projects.",
+         "Mid- to senior managers from every function involved in the strategic projects.",
+         "A customised programme on influence, stakeholder management and collaboration.",
+         "Managers put new collaboration practices to work for faster decisions and delivery.")]
 PROWS = [("alert", "Challenge"), ("users", "Audience"), ("bulb", "Solution"), ("gear", "Application")]
 def case(i, t, nm, s, *vals):
     dl = "".join(f"<div><dt>{I(ri, 24)}{rk}</dt><dd>{v}</dd></div>" for (ri, rk), v in zip(PROWS, vals))
@@ -507,7 +509,9 @@ sec("faq", head("Frequently asked questions", two("Common questions about our", 
 H = H2
 contacts = ([("mail", "green", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>')]
             + ([("phone", "amber", "Call us", f'<a href="tel:{re.sub(r"[^+0-9]", "", PHONE)}">{PHONE}</a>')] if PHONE else [])
-            + [("clock", "teal", "Quick reply", "We reply in less than 1 working day."), ("pin", "coral", f"Across {COUNTRY}", f"Training delivered across {COUNTRY}, onsite or online.")])
+            + [("clock", "teal", "Quick reply", "In less than 1 working day")])
+ASK = ["Choosing courses", "Learning pathways", "Onsite or online", "Tailoring to your industry", "Group size and dates"]   # two rows of chips at 1440
+rfacts = [(str(N), "leadership courses"), (str(len(CITIES)), f"cities across {COUNTRY}"), ("3", "ways to train: onsite, online, blended")]
 panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
 nxt = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
        ("Receive a tailored proposal", "Courses, format, duration and a quote for your team.")]
@@ -517,8 +521,11 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <div class="ml-form">[forminator_form id="{FORM_ID}"]</div><p class="ml-formnote">Your information will only be used to respond to your enquiry.</p></div>
 <div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
 <h3>Tell us about <span>your leaders</span></h3>
-<div class="ml-reqph" data-img="IMG-07">{pic("IMG-07", "50% 35%")}</div><ul class="ml-reqc">{panel}</ul>
-<p class="ml-reqnh">What happens next</p><ol class="ml-next">{nxt_}</ol></div></div></div>''', "kaf-req", wrap=False)
+<p class="ml-reqp">One short form is all it takes. We’ll reply with the courses, format and duration that fit your team.</p>
+<ul class="ml-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
+<p class="ml-reqnh">Ask us about</p><ul class="ml-reqask">{"".join(f"<li>{x}</li>" for x in ASK)}</ul>
+<p class="ml-reqnh">What happens next</p><ol class="ml-next">{nxt_}</ol>
+<ul class="ml-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
 
 # ---------------------------------------------------------------- order (the reference's where the sections overlap)
 ORDER = ["hero", "featured", "catalogue", "what", "problems", "pathways", "compare", "journey", "skills", "applications", "delivery",
@@ -612,14 +619,20 @@ body:has(.ml-page){overflow-x:hidden}
 /* the side: one deep-green panel (Tweaks 3: no tall photo column); the photo is a tile beside the heading */
 .ml-page .kaf-req__side{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#034836 0,#023b2c 100%)}
 .ml-page .kaf-req__panel{padding:34px 32px;color:#dcebe3}
-/* follow-up 2026-12-02: the photo as a wide picture under the heading (its own 16:9 shape, barely cropped), the contacts in three
-   short columns under it, then "What happens next" */
-.ml-page .ml-reqph{position:relative;margin-top:18px;aspect-ratio:2/1;max-height:300px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.1)}
-.ml-page .ml-reqph picture,.ml-page .ml-reqph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px!important;margin:20px 0 24px}
-.ml-page .ml-reqc li{flex-direction:column;gap:8px!important}
-.ml-page .ml-reqnh{margin:auto 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
-.ml-page .ml-next{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+/* 2026-12-02 (user: "not too image-focused", no big white space): no photo; intro, three real facts, the next steps as a
+   timeline, the contacts in a glass box at the foot */
+.ml-page .ml-reqp{margin:12px 0 0;font-size:15px;line-height:1.55;color:#dcebe3}
+.ml-page .ml-reqf{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:18px 0 0}
+.ml-page .ml-reqf li{display:block!important;padding:12px 12px 10px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06);font-size:13px!important;line-height:1.35;color:#cfe3d9}
+.ml-page .ml-reqf b{display:block;margin-bottom:4px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:26px!important;font-weight:800;line-height:1;color:#f2b33d!important}
+.ml-page .ml-reqask{display:flex!important;flex-wrap:wrap;gap:8px!important}
+.ml-page .ml-reqask li{display:inline-flex!important;padding:5px 11px;border:1px solid rgba(242,179,61,.45);border-radius:999px;background:rgba(242,179,61,.1);font-size:12.5px!important;font-weight:600;color:#fbe3b5}
+.ml-page .ml-next{position:relative}
+.ml-page .ml-next li{position:relative}
+.ml-page .ml-next li:not(:last-child)::before{content:"";position:absolute;left:14px;top:32px;bottom:-12px;width:2px;background:rgba(242,179,61,.35)}
+.ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px!important;margin:auto 0 0;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}
+.ml-page .ml-reqnh{margin:24px 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
+.ml-page .ml-next{display:grid;gap:12px;margin:0 0 18px;padding:0;list-style:none}
 .ml-page .ml-next b{display:block;font-size:15px;color:#fff}
 .ml-page .ml-nn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2b33d;color:#0f2235;font-weight:800;font-size:14px}
 .ml-page .kaf-req__eye{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
@@ -651,9 +664,7 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:1000px){.ml-page .kaf-req__grid{grid-template-columns:minmax(0,1fr)}}
 @container klw (max-width:900px){.ml-page .kaf-fcs,.ml-page .ml-g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:767px){
- .ml-page .ml-reqph{display:none}
- .ml-page .ml-reqc{grid-template-columns:minmax(0,1fr)}
- .ml-page .ml-reqc li{flex-direction:row}
+ .ml-page .ml-reqf{grid-template-columns:minmax(0,1fr)}
  .ml-page .kaf-req__card,.ml-page .kaf-req__panel{padding:24px 18px}
  .ml-page .klw-fmt table{min-width:0}
  .ml-page .klw-fmt thead{display:none}
@@ -664,8 +675,19 @@ body:has(.ml-page){overflow-x:hidden}
  .ml-page .kaf-fcs,.ml-page .ml-g5{grid-template-columns:minmax(0,1fr)}
 }
 /* ---------------------------------------------------------------- Tweaks 3 (user, 2026-12-02) */
-/* featured: one drawing per course */
-.ml-page .ml-ban svg{width:78px;height:78px}
+/* featured: compact cards, the drawing on the left (2026-12-02, user: smaller, so the course search shows sooner) */
+.ml-page .kaf-fcs{gap:14px}
+.ml-page .kaf-fc{display:grid!important;grid-template-columns:104px minmax(0,1fr);position:relative}
+.ml-page .kaf-fc .klw-pcard__img{height:auto;min-height:100%}
+.ml-page .ml-ban{align-items:center!important;padding:0!important}
+.ml-page .ml-ban svg{width:60px;height:60px}
+.ml-page .kaf-fc__b{padding:14px 40px 14px 16px}
+.ml-page .ml-fcg{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#065c40}
+.ml-page .kaf-fc__b b{margin-top:3px;font-size:16px}
+.ml-page .kaf-fc__b small{margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ml-page .kaf-fc .kaf-meta{margin-top:8px;padding-top:0}
+.ml-page .ml-fcgo{position:absolute;top:14px;right:14px;color:#b8740c;transition:transform .2s}
+.ml-page .kaf-fc:hover .ml-fcgo{transform:translateX(3px)}
 /* pathways: the level legend wraps inside its card */
 .ml-page .klw-legend{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;justify-content:stretch;gap:10px 24px;white-space:normal}
 .ml-page .klw-legend>span{min-width:0}
@@ -690,9 +712,11 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .klw-expect li{align-items:flex-start}
 .ml-page .klw-expect li svg{flex:none;margin-top:2px}
 @container klw (max-width:640px){.ml-page .klw-expect ul{grid-template-columns:minmax(0,1fr)}}
-/* training in practice: the rows line up across the three cards (subgrid) */
+/* training in practice: the rows line up across the three cards (subgrid); on desktop the four rows are equal (every
+   description is 3 lines there, user 2026-12-02) */
 .ml-page .klw-case{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
 .ml-page .klw-case dl{display:contents}
+@container klw (min-width:901px){.ml-page #ml-practice .klw-g3{grid-template-rows:auto repeat(4,1fr);row-gap:0}}   /* one row of cards: a row gap would be shared out unevenly by the subgrid rows */
 /* related topics: every card the same height, "Explore" at the foot */
 .ml-page #ml-related .klw-g3{grid-auto-rows:1fr}
 .ml-page #ml-related .klw-g3>li{display:flex}
