@@ -87,3 +87,32 @@ keep the color palette in Nigeria. Also, remove the handwritten taglines in all 
   over a photo) · labels at 12px at least (the reference uses 11–11.5px) · hero/CTA buttons without arrows (U32) ·
   insights 5 in a row, featured 3 × 2 · the course list takes its own height (two-line names) · the map floats.
 - **Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; one H1, 10 FAQs closed, no text under 12px.
+
+## Tweaks 3 (2026-12-02) · draft 11702, sha 2243e985dc80c8dc
+
+The user's list (12 items), what changed. All in the builder's `NG` layer (block *Tweaks 3*) or its markup; saved with
+`kti.elPut` (sha e271545aaa1324f3), then once more with the bars fix below.
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | featured | better SVG icons on the course cards | one two-tone drawing per course (64×64, white + amber: stairs and flag · leader with team · megaphone and speech bubble · coach, mentee and bulb · change arrows · target and arrow), 78px in the banner |
+| 2 | what / catalogue | "What is" overlaps the course list | the cause was the course list: the reference sizes the list box to the area list (`height:0;min-height:100%`), our two-line names made it taller, so its last row ran into the next section. The list box now takes the list's height |
+| 3 | pathways | the legend text runs outside its border | the legend is a grid (label + 3 levels) whose text wraps; one column under 1000px. The bar icons are inline-block (the reference's `.klw-legend span{display:flex}` had made them a flex row, flagged as uneven) |
+| 4 | journey | tall vertical cards, white space top and bottom | each step is one row: icon tile with its number · name · line (name above the line on phones); outcomes card beside it as before |
+| 5 | skills | button on the right instead of centred below | the strip is one row: icon · title · text · button on the right; below 900px the text and button go under the title |
+| 6 | delivery | white space right of the checklist | the checklist runs in two columns (one on phones); an 8th item "Learning materials and tools to keep" (the standard box already says it) evens the columns |
+| 7 | practice | descriptions should line up across the cards | the cards share their row lines (CSS subgrid: header + Challenge · Audience · Solution · Application), so every label sits level; the longest Application line shortened |
+| 8 | related | "Problem Solving & Decision Making" taller than the rest | every card the same height (equal grid rows, the link fills its cell), "Explore" at the foot |
+| 9 | testimonials | subheaders of different heights; add the logo | each card: the organisation's logo tile + quote mark · quote · organisation, rows shared across the cards (subgrid). Logos from this site's Media Library (the strip's files). Content-rules' "logo + quote + name" now holds |
+| 10 | local | the legend overlaps the map | the map sits in a white card with the legend under it as a 3-column grid (2 on phones, 1 under 400px); map at most 480px wide |
+| 11 | enquire | photo above/beside info looks bad | the side is one deep-green panel: the photo as a 116px tile beside the heading, a line, the contact rows, then "What happens next" (send · we reply within 1 working day · tailored proposal), filling the form's height. Phones: no photo tile |
+| 12 | footer | extend `kf-bar` to the page width | **not changed** (user, 2026-12-02: "If the footer is site-wide footer, then leave it alone"). `kf-bar` is the © line of the site's Astra footer widget (custom HTML, `.kng-foot .kf-w`, 1200px box), on every page |
+
+- **Save trouble:** the bars fix as a `kti.edit` hit a Cloudflare 524 then 520; Elementor's save had already run and
+  blanked the template and Astra `site-post-title`. Content was intact (sha e271545…); a fresh `kti.elPut` put the
+  rebuilt page back, then `kti.settings(template: elementor_header_footer)` and `site-post-title: disabled` by REST (as
+  the live page 5739 and 8417). Checked: template, Astra meta, html · shortcode · html, no title bar. Idea 47.
+- **Report** (preview, signed in, 320 / 375 / 768 / 1440 / 1920): clean; one H1, 10 FAQs closed, no text under 12px, no
+  heading over a photo; photos 0 on phones, 3 from 768px (IMG-07 now a 116px tile). The frames were fed the signed-in
+  HTML (`srcdoc`) because the hidden pane would not load them.
+- **Where the lessons went:** all one-off fixes of this page → here; the look → `DESIGN.md` (parts line); the helper gap →
+  `shared/ideas.md` #47. Nothing became a rule (say "rule" to make the subgrid row alignment a shared rule).

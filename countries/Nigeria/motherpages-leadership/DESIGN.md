@@ -15,10 +15,12 @@ remove the handwritten taglines in all sections."* The page is built on the refe
   green `#065C40`, amber `#C27C0E`, indigo `#3D3FB8`, teal `#1C9D84`, coral `#D2413A` · headings navy `#0F2235`.
 - **Parts:** deep-green photo hero (photo right, fading in; copy beside it, not over it), white H1 with "in Nigeria" in
   amber, glass fact chips · eyebrows with a short bar, H2 with an amber second half · picture cards with a deep-green
-  banner and a pill · area list beside a numbered, paged course list with search · stage cards, glass pathway cards,
-  dark-headed compare cards, step panels, a dark-headed formats table · deep-green card bands with an amber glow · "real
-  feedback" quote cards and big logo tiles in a slow strip · delivery cards beside the floating country map · a deep-green
-  range band with a photo · FAQ in two columns · the enquiry form card beside a photo and a deep-green contact panel.
+  banner (a two-tone drawing per course, Tweaks 3) and a pill · area list beside a numbered, paged course list with search · stage cards, glass pathway cards,
+  dark-headed compare cards, journey steps as one-row cards, step panels, a dark-headed formats table · deep-green card
+  bands with an amber glow · "real feedback" cards (logo tile, quote, organisation; rows lined up) and big logo tiles in a
+  slow strip · delivery cards beside the country map in a white card, legend under it · a deep-green range band with a
+  photo · FAQ in two columns · the enquiry form card beside one deep-green panel (photo tile by the heading, contacts,
+  "What happens next"). Cards in a row share their row lines where they hold rows (practice, feedback: subgrid).
 - **Dropped:** handwritten taglines (user), skyline backdrops, the section photos the reference has no place for.
 
 ## Build values (read by `build-page.py`)
