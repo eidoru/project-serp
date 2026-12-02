@@ -58,7 +58,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 |---|---|
 | Cities | from the live leadership page (2026-12-02): Lagos, Kano, Ibadan, Benin City, Port Harcourt, Kaduna, Maiduguri, Zaria, Aba, Jos, Ilorin, Oyo, Enugu, Abeokuta, Abuja, Sokoto, Onitsha, Warri, Okene, Calabar, Uyo, Ado Ekiti, Ogbomosho, Akure, Osogbo, Katsina, Bauchi, Minna, Ikorodu, Umuahia, Owerri, Asaba, Yenagoa, Badagry (34). Main four for short lists: Lagos, Abuja, Port Harcourt, Kano |
 | Map | `map/map-config.json` + `nigeria-map.json` (2026-12-02, leadership page's flexible-delivery block): geoBoundaries GRID3 2022 ADM0 + ADM1 (37), 6 geopolitical zones, 10 cities (Lagos, Ibadan, Abuja, Jos, Kano, Kaduna, Port Harcourt, Benin City, Enugu, Maiduguri); borders await the user's yes |
-| Map borders approved | (the user's yes to the borders, once per country: date) |
+| Map borders approved | **2026-12-02** (user: "The map borders look fine, approved.") |
 | Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a form: no office, phone or hours (2026-12-02) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
@@ -103,6 +103,6 @@ otherwise; note any other answer here with its date.
 - 2026-12-02 (user, after Stage 2): the Afghanistan reference page (`products/motherpages-leadership/reference/`) gives the
   structure and the enquiry form format, never its colours; keep the 21 sections; new leadership form in the Afghanistan
   format with reCAPTCHA; panel = email + a **Nigerian phone number (not on record: asked)**; make Nigeria's map for the
-  flexible-delivery block (borders need the user's yes).
+  flexible-delivery block (borders approved 2026-12-02).
 - 2026-12-02 (user, round 3): emulate the Afghanistan reference's look and structure in Nigeria's colours; no handwritten
   taglines. Nigeria's map is drawn floating (`map-config.json` → `page.float`), closer to the reference's raised map.
