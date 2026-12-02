@@ -234,6 +234,6 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
 - **Saved** by two `kti.edit`s on live 5739 (7e7ea59a759e9c5c → b41a846651167e52 → dc375e5a06b9429c), flushed; template kept.
 - **Report** (signed in, 320 / 375 / 1440 / 1920 clean; one H1, form 11723, no WPForms). **768 flags 23px** in the
   insights: from about 780 to 1100px (2 or 3 columns) the 4th title, "Different levels need different depth", wraps one
-  line more than its neighbour. It did before this round too; left as it is (the user asked for card 2 only).
+  line more than its neighbour. It did before this round too; left as it is (user, 2026-12-02: "Leave it").
 - **Where the lesson went:** `shared/rules/design-rules.md` U14 (shorten the one title that wraps more, before sharing
   rows) · `DESIGN.md` parts line · the builder's title.
