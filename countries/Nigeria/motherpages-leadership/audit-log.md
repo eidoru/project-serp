@@ -22,3 +22,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 16 | 2026-12-02 | 3 | Signed off (user: "done with tweaking"); Status → signed off; next Stage 4 photos on live 5739 (sha 7e7ea59a759e9c5c) | nothing |
 | 17 | 2026-12-02 | 4 | Stage 4 skipped (user): stand-in photos kept; Status → done; live 5739 unchanged (sha 7e7ea59a759e9c5c) | nothing |
 | 18 | 2026-12-02 | 3 | Yoast on live 5739 (user, Q8): meta description + keyphrase added, title kept; `_elementor_page_settings` restored by `kti.seoMeta`; logged out: description + og:description shown, 1 H1, form 11723 (sha 7e7ea59a759e9c5c) | **live** |
+| 19 | 2026-12-02 | 3 | Draft 11702 deleted permanently from the trash (user: "Delete it permanently"), REST 404 after; live 5739 unchanged (sha 7e7ea59a759e9c5c) | draft deleted |

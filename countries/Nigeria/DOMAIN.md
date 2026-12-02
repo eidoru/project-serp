@@ -88,7 +88,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 | Live post ID | **5739** (publish, modified 2024-06-26); never edited until the user says "push to live" |
 | Live page builder | Elementor (`_elementor_data` 23,951 chars: text-editor widgets + WPForms 5736), template default, Astra page-builder layout; backup `motherpages-leadership/live-page.json` (sha 5796357f79c3e579, `_elementor_data` sha 1ba0ce26b29ea6a4, content sha 768e8379b1cc856c) |
 | Draft slug | leadership-training-courses-in-nigeria-draft |
-| Draft post ID | **11702**, **in the trash since 2026-12-02** after the push (user: "Move to trash"; restorable from wp-admin → Pages → Trash with its revisions until WordPress empties the trash). Was: (draft, created 2026-12-02 by `kti.elCreate`; Elementor: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 5739; Yoast set by `kti.seoMeta`) |
+| Draft post ID | **11702**, **deleted permanently 2026-12-02** (user: "Delete it permanently"; trashed after the push, then deleted with its revisions: no draft left). Was: (draft, created 2026-12-02 by `kti.elCreate`; Elementor: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 5739; Yoast set by `kti.seoMeta`) |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11702&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=11702&preview=true (signed in) |
 | Later tweaks | straight on the live page 5739 (no draft left), or a new draft if the user asks: user, 2026-12-02 |
