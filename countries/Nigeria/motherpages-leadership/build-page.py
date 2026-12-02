@@ -221,10 +221,8 @@ sec("catalogue", f'''<div class="kaf-headrow kaf-headrow--search">{head("Our com
         f"Explore every leadership course we run in {COUNTRY}. Choose a capability area or search, then open any course to see its objectives, outline and delivery options.")}
 <div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="ml-q">Search the {N} leadership courses</label><span class="kaf-sform__ic">{I("search", 18)}</span><input id="ml-q" class="kaf-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div></div>
 <div class="kaf-all"><ul class="kaf-side" aria-label="Capability areas">{side}</ul>
-<div class="kaf-listwrap"><div class="kaf-bar"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p>
-</div>
-<ol class="kaf-list" tabindex="0" aria-label="Leadership courses">{"".join(rows)}</ol>
-<div class="kaf-arrows ml-pager"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div>
+<div class="kaf-listwrap"><ol class="kaf-list" tabindex="0" aria-label="Leadership courses">{"".join(rows)}</ol>
+<div class="ml-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows ml-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
 <p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div></div>''', "klw-sec klw-sec--tint")
 
 # ================================================================ §2 WHAT IS (intro + category cards + glass strip)
@@ -497,7 +495,7 @@ QA = [
  ("How do I choose the right course?", "Start with your goals, your team’s current capability and the skills you want to strengthen. Tell us about them in the enquiry form and we will recommend the courses that fit."),
  ("Can you customise a course?", "Yes. Every course can be tailored with examples, scenarios and activities from your industry and organisation, and aligned to your strategic goals."),
  ("Do you offer different levels?", "Yes. Courses are marked Foundation (emerging leaders), Intermediate (managers and team leaders) or Advanced (senior leaders), so you can build a pathway from one level to the next."),
- ("How is leadership training different from management training?", "Leadership training focuses on influence, strategic thinking and inspiring others, while management training is more about planning, organising and day-to-day execution. Most managers need both."),
+ ("Leadership or management training: what’s the difference?", "Leadership training focuses on influence, strategic thinking and inspiring others, while management training is more about planning, organising and day-to-day execution. Most managers need both."),
  ("Is live online training as effective as onsite?", "Live online training is interactive, with facilitated discussion, breakout exercises and practice, and suits teams spread across locations. Onsite training suits teams who can meet in one place; blended programmes combine both."),
  (f"Where and how is training delivered in {COUNTRY}?", f"Onsite at your premises, virtually (live online) or blended. We deliver across {COUNTRY}, including {', '.join(CITIES[:-1])} and {CITIES[-1]}."),
  ("How long are the courses, and what affects the cost?", "Courses run from half a day to 5 days, and longer programmes can run over several weeks. The cost depends on the format, the number of participants and how much customisation you need: send us your requirements and we will reply with a tailored quote within 1 working day.")]
@@ -517,7 +515,8 @@ contacts = ([("mail", "green", "Email us", '<a href="mailto:contact@knowlesti.sg
 rfacts = [(str(N), "leadership courses"), (str(len(CITIES)), f"cities across {COUNTRY}"), ("3", "ways to train: onsite, online, blended")]
 panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
 nxt = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
-       ("Receive a tailored proposal", "Courses, format, duration and a quote for your team.")]
+       ("Receive a tailored proposal", "Courses, format, duration and a quote for your team."),
+       ("Training delivered", f"Onsite, online or blended, anywhere in {COUNTRY}.")]
 nxt_ = "".join(f"<li><span class='ml-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))
 sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Request a proposal</p><h2 class="kw-h2">Send us an enquiry</h2>
 <p class="kw-sub">Fill in the form and we’ll get back to you in less than 1 working day.</p>
@@ -600,6 +599,12 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .klw-hero h1{width:max-content!important;max-width:100%}
 .ml-page .klw-hero h1 span{display:inline}
 .ml-page .klw-hero h1 .ml-l{display:block;color:inherit}   /* the page hides <br>: one block per line */
+/* 2026-12-02 (user: "still discern the division … more seamless"): over the fade the photo is tinted to the exact background
+   colour behind it (hero rgb(4,66,47) → rgb(6,101,72); CTA rgb(7,98,71) → rgb(9,128,92)), so colour and light meet as well */
+.ml-page .klw-hero__bg::after,.ml-page .kaf-cta__ph::after{content:"";position:absolute;inset:0;pointer-events:none}
+.ml-page .klw-hero__bg::after{background:linear-gradient(90deg,rgb(4,66,47) 0,rgba(4,70,50,.9) 12%,rgba(5,78,56,.66) 26%,rgba(5,88,63,.36) 42%,rgba(6,96,69,.12) 60%,rgba(6,101,72,0) 76%)}
+.ml-page .kaf-cta__ph{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.1) 10%,rgba(0,0,0,.35) 24%,rgba(0,0,0,.7) 38%,rgba(0,0,0,.92) 50%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.1) 10%,rgba(0,0,0,.35) 24%,rgba(0,0,0,.7) 38%,rgba(0,0,0,.92) 50%,#000 60%)}
+.ml-page .kaf-cta__ph::after{background:linear-gradient(90deg,rgb(7,98,71) 0,rgba(7,102,74,.9) 12%,rgba(8,110,79,.66) 26%,rgba(8,118,85,.36) 42%,rgba(9,124,89,.12) 60%,rgba(9,128,92,0) 76%)}
 .ml-page .klw-hero__bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.1) 10%,rgba(0,0,0,.35) 24%,rgba(0,0,0,.7) 38%,rgba(0,0,0,.92) 50%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.1) 10%,rgba(0,0,0,.35) 24%,rgba(0,0,0,.7) 38%,rgba(0,0,0,.92) 50%,#000 60%)}
 .ml-page .kaf-cta__in>*{max-width:min(600px,50cqw)}
 @container klw (max-width:767px){.ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{display:none}.ml-page .klw-hero__copy,.ml-page .kaf-cta__in>*{max-width:none}}
@@ -636,9 +641,9 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px!important;margin:18px 0 0;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}
 .ml-page .ml-reqnh{margin:24px 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
 /* Tweaks 4: the steps are glass cards on an amber line; the list takes the panel's spare height (no gap before the contacts) */
-.ml-page .kaf-req__panel .ml-next{position:relative;flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:space-between;gap:10px;margin:0;padding:0;list-style:none}
+.ml-page .kaf-req__panel .ml-next{position:relative;flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:flex-start;gap:10px;margin:0;padding:0;list-style:none}
 .ml-page .ml-next::before{content:"";position:absolute;left:29px;top:26px;bottom:26px;width:2px;background:linear-gradient(#f2b33d,rgba(242,179,61,.3))}
-.ml-page .kaf-req__panel .ml-next li{position:relative;z-index:1;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0b5440}
+.ml-page .kaf-req__panel .ml-next li{position:relative;z-index:1;flex:1 1 auto;align-items:center;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0b5440}
 .ml-page .ml-next b{display:block;font-size:15px;color:#fff}
 .ml-page .ml-nn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2b33d;color:#0f2235;font-weight:800;font-size:14px}
 .ml-page .kaf-req__eye{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
@@ -682,9 +687,11 @@ body:has(.ml-page){overflow-x:hidden}
 }
 /* ---------------------------------------------------------------- Tweaks 4 (user, 2026-12-02) */
 /* catalogue: the pager under the list (dots + arrows); the area list a little taller so 8 rows of two-line names still fit */
-.ml-page .kaf-side{gap:10px;padding:14px}
-.ml-page .ml-pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
-.ml-page .ml-pager.is-one{visibility:hidden}
+.ml-page .kaf-side{gap:8px;padding:12px}
+.ml-page .ml-pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.ml-page .ml-pager .kaf-status{margin:0}
+.ml-page .ml-arr{display:flex;align-items:center;gap:16px}
+.ml-page .ml-pager.is-one .ml-arr{visibility:hidden}
 .ml-page .ml-dots{display:flex;align-items:center;gap:8px}
 .ml-page .ml-pager .ml-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#c5d6cd;cursor:pointer;transform:none;transition:width .25s,background .25s}
 .ml-page .ml-pager .ml-dots button:hover{background:#8fb5a2;transform:none}
@@ -727,7 +734,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-faqsec .klw-faq{border:1px solid #d3e0d9;border-radius:14px;background:#fff;box-shadow:none;transition:border-color .2s,box-shadow .2s}
 .ml-page .ml-faqsec .klw-faq:hover{border-color:#9cc3ae}
 .ml-page .ml-faqsec .klw-faq[open]{border-color:#065c40;background:#fff;box-shadow:0 14px 30px -22px rgba(3,58,43,.6)}
-.ml-page .ml-faqsec .klw-faq summary{gap:14px;padding:12px 14px}
+.ml-page .ml-faqsec .klw-faq summary{gap:14px;padding:10px 14px;min-height:68px;box-sizing:border-box}   /* every question the same height (2 lines fit), user 2026-12-02 */
+@container klw (max-width:640px){.ml-page .ml-faqsec .klw-faq summary{min-height:0}}
 .ml-page .ml-faqsec .klw-faq summary .ml-qn{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e3efe8;color:#065c40;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:13px;font-weight:800}
 .ml-page .ml-faqsec .klw-faq[open] summary .ml-qn{background:#065c40;color:#fff}
 .ml-page .ml-faqsec .klw-faq summary .ml-qc{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f1f5f3;color:#0f2235;transition:transform .25s,background .25s}

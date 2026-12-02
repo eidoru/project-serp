@@ -163,3 +163,22 @@ Report (preview, signed in, 5 widths): clean; template and title meta kept. Save
   blurred copy was cropped differently from the photo, so the two showed doubled through the fade. Removed: the hero is
   one photo with the long eased fade only. Saved by `kti.elPut` (sha bc1573ff8607d63e); template and title meta checked;
   report clean at 5 widths. Lesson: never layer a second copy of a photo behind it to soften an edge.
+
+## Tweaks 5 and the push (2026-12-02) · draft sha da91977331a86e15 → **live 5739**
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | hero | the join between background and photo still visible | over its fade the photo is now tinted to the exact background colour behind it (rgb(4,66,47) → rgb(6,101,72), measured on the page), so colour and light meet, not only transparency |
+| 2 | featured | better icons and the reference's banner background | tried: the reference page's own SVG sprite (skyline + hills scene, illustrated medallions; saved as `products/motherpages-leadership/reference/afghanistan-sprite.svg`), recoloured, on short top banners. **User: "I'm not liking the new SVG icons … Revert to the last one."** Reverted to Tweaks 4's cards (Phosphor duotone icons, green strip on the left). The sprite file stays in the reference folder, unused |
+| 3 | catalogue | "Showing n of 44" at the bottom beside the arrows; the list fills the gap | the status is in the bottom row (left), arrows + dots (right); the top bar is gone and the list takes its place; the area list back to a tighter spacing so the rows stay ~57px |
+| 4 | CTA | the photo as seamless as the hero | the same eased fade as the hero plus the tint to the band's own colour (rgb(7,98,71) → rgb(9,128,92)) |
+| 5 | FAQ | every question the same height (Q7 wrapped) | each question at least the height of two lines (68px) from tablets up, the text centred; Q7 shortened to "Leadership or management training: what’s the difference?" (answer unchanged) |
+| 6 | enquire | white space between the steps | the steps sit 10px apart; the step cards themselves grow to fill the panel, so no gap anywhere; a 4th step "Training delivered — onsite, online or blended, anywhere in Nigeria" |
+
+**Push to live** (user: *"After you're done, I'd like you to push it to the live page. Afterwards, delete the draft page permanently."*):
+the live page first checked against the Stage 1 backup (both shas equal: nobody had changed it); then the draft's
+`_elementor_data`, `content`, template `elementor_header_footer` and Astra `site-post-title: disabled` put on 5739 by one REST
+save, `kti.elFlush(5739)`, read back (content sha da91977331a86e15, widgets identical, still published, slug, parent and Yoast
+untouched). `kti.elPut` cannot do a push: it refuses a page whose content is not ours yet (idea 48). Logged out, 5 widths:
+clean; one H1; Forminator 11723 renders; no WPForms; title and canonical unchanged.
+

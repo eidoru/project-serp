@@ -82,7 +82,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-02 (draft) |
+| Status | live 2026-12-02 (pushed) |
 | Page title (= H1) | Leadership Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ |
 | Live post ID | **5739** (publish, modified 2024-06-26); never edited until the user says "push to live" |
@@ -91,7 +91,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 | Draft post ID | **11702** (draft, created 2026-12-02 by `kti.elCreate`; Elementor: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 5739; Yoast set by `kti.seoMeta`) |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11702&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=11702&preview=true (signed in) |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-02**, draft 11702 sha da91977331a86e15 → live 5739 (user: "push it to the live page"); live checked logged out at 5 widths. Before the push the live page matched the backup (`_elementor_data` 1ba0ce26b29ea6a4, content 768e8379b1cc856c) |
 | Enquiry form ID | **11723** "Leadership Enquiry (Nigeria)" (2026-12-02, user: "stick to Afghanistan's format"): 8531 exported, converted to the Afghanistan reference form's fields (Name · Email · Contact Number `ng` · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"), subject *Leadership Training Enquiry (Nigeria)*, to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 8531); `check-form.py` OK; the re-export equals the converted file. Before: 8531 (the Customized form, left as it is) |
 | Leadership courses | 44, all with content (checked 2026-12-02): `motherpages-leadership/course-catalogue.md` |
 | Final images | |

@@ -111,6 +111,10 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
    later push's: else someone changed the live page: stop and say so).
 2. Copy the draft's `_elementor_data`, `content`, template and Astra meta onto the live post ID; clear its Elementor CSS
    cache; never change the live page's slug, status, parent or Yoast fields unless the user asked.
+   How (Nigeria, 2026-12-02): one REST POST to the live ID with `content`, `template`, `meta._elementor_data` (the draft's,
+   as saved), `_elementor_edit_mode: builder`, `_elementor_template_type: wp-page` and the Astra title meta, then
+   `kti.elFlush(liveId)` and read back (content sha = the draft's). `kti.elPut` refuses the first push (the live content is
+   not ours yet): idea 48.
 3. `kti.report` on the live URL (logged out, 5 widths); audit row `Push <n>: draft <sha> → live`; Status row
    `live <date> (pushed)`; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
 
