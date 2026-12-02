@@ -33,6 +33,25 @@ lists what to read. This file holds only what is special to the leadership mothe
 - **Reference builds:** none yet (Nigeria is the first). Techniques from the Customized builders
   (`countries/India/customized-corporate/build-page.py`); never another domain's look.
 
+## Reference page (user, 2026-12-02): its structure, not its colours
+> *"Use this https://knowlesti.com/corporate-leadership-training-courses-in-afghanistan/ as your reference. This web page
+> is the strongest "What it should look like" look and feel of all time."* Then: *"I don't want you to copy the color
+> palette or whatever. Maybe just the structure? As for the enquiry form, we really have to stick to Afghanistan's
+> format."*
+
+Its HTML and CSS are saved in `reference/afghanistan-reference.html` (read 2026-12-02, sha 3d50f52e48340b7e; Elementor +
+Astra, root `.klw` + the page's `.kaf-` blocks). Use it for the **structure** (which sections, in which order, how each
+is laid out) and the **enquiry form's format**; never its palette or fonts: each domain keeps its own look
+(`P/DESIGN.md`). Its sections: hero (breadcrumb, 2 buttons, 4 facts) · popular courses (5 picture cards) · all N courses
+(area list left, numbered course list right) · client feedback (3 quotes) · organisations (logo strip) · flexible
+delivery (4 ways + map + cities) · range CTA (navy band, 2 buttons) · FAQ (two columns of five) · enquiry ("Let's plan
+training for your leaders": form + contact panel). Read the saved file, never the live page again (it may change).
+**Decided (user, 2026-12-02, Nigeria):** *"Keep the 21 sections, but make the structure similar."* The page keeps every
+section of the checklist; where the reference has the same section, that section takes the reference's layout, and the
+page follows the reference's order where they overlap (CTA → FAQ → enquiry at the end). Enquiry form: the reference's
+format with **reCAPTCHA kept**; the contact panel shows the email and **a phone line with the domain's own number**.
+Flexible delivery: the **country map** (the country's one map, `C/map/`).
+
 ## What differs from the other products
 | Topic | Leadership mother page |
 |---|---|
@@ -95,7 +114,7 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
 | 1 | Content | the checklist + mock-up copy, real courses from `P/course-catalogue.md` |
 | 2 | Draft | a new draft page, slug `leadership-training-courses-in-<country>-draft`, title "Leadership Training Courses in <Country> (Draft)" |
 | 3 | Live page | backed up at Stage 1, untouched until "push to live" |
-| 4 | Form | the domain's Customized form (reused; Nigeria 8531), the Customized enquiry layout, before the closing CTA |
+| 4 | Form | **the Afghanistan reference form's fields** (user, 2026-12-02: "follow Afghanistan's enquiry form field format"; knowlesti.com form 434922): Name · Email (one row) · Contact Number (flag + country search) · Message ("Your training objectives, topics, team size or challenges") · Consent "I agree to be contacted about this enquiry." · "Submit enquiry". A **new leadership form** per domain (export the domain's Customized form, convert, import: `shared/rules/forms.md`; the Customized form stays as it is, its page uses it); our reCAPTCHA kept unless the user drops it. Before the closing CTA. (Until 2026-12-02: the Customized form reused, Nigeria 8531.) |
 | 5 | Testimonials | 3 real reviews: the domain's reviews page, else the source the domain's Customized page uses, else knowlesti.sg |
 | 6 | Stats | none shown unless published (the user or a KTI page); the course count is real |
 | 7 | Case studies (§17) | kept as **example programmes** (sector, challenge, audience, approach): no results claimed, no company names |

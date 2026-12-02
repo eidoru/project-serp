@@ -99,3 +99,7 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-02 (user, after Stage 2): the Afghanistan reference page (`products/motherpages-leadership/reference/`) gives the
+  structure and the enquiry form format, never its colours; keep the 21 sections; new leadership form in the Afghanistan
+  format with reCAPTCHA; panel = email + a **Nigerian phone number (not on record: asked)**; make Nigeria's map for the
+  flexible-delivery block (borders need the user's yes).
