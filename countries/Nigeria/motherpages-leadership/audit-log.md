@@ -18,3 +18,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 12 | 2026-12-02 | 3 | Draft 11702 moved to the trash (user: "Move to trash", instead of a permanent delete); live 5739 unchanged | draft trashed |
 | 13 | 2026-12-02 | 3 | Live tweaks 1: phone fixes (practice stacked, pager tap size, FAQ height), featured meta at the card foot, +234 on the number's baseline; links all 200; CAPTCHA: secret key mismatch, for the user; report clean logged out (sha 5baa9f5a4d55eea9) | **live** |
 | 14 | 2026-12-02 | 3 | Live tweaks 1 follow-up: course list items one size and one position in every area (8 fixed rows, snap padding 2px); report clean logged out (sha 11f75081505e9e33) | **live** |
+| 15 | 2026-12-02 | 3 | Course list on phones: rows = the courses shown (min 57px), the pager right under them; desktop keeps 8 fixed rows (sha 7e7ea59a759e9c5c) | **live** |

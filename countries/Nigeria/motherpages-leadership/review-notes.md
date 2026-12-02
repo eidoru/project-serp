@@ -212,4 +212,10 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
   2px difference came from scroll-snap pulling All 2px left (it can scroll; an area cannot): the snap point now honours the
   list's own 2px padding, so All and every area start at the same spot. Arrows and dots tested. Live sha 11f75081505e9e33,
   report clean at 5 widths, logged out.
+- **Course list on phones (user):** *"if the kaf-list only displays a couple of rows, the whitespace should be filled by the
+  ml-pager"*. Wide screens keep the fixed 8-row grid (the list box = the area list). Where the list takes its own height
+  (container ≤900px), it now gets only as many rows as the shown courses need (by the columns visible: 1 on phones, 2 on
+  tablets), each at least 57px, so the pager sits 16px under the last course in every area and every item is 57px (one-line
+  names included). Checked at 375 live for all 10 views; desktop checked by a local 1440 render (the pane was on the user's
+  phone setting). Live sha 7e7ea59a759e9c5c.
 
