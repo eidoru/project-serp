@@ -616,6 +616,10 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:767px){.ml-page .kaf-search{width:100%;flex:1 1 100%}.ml-page .kaf-sform{width:100%}.ml-page .kaf-sform input{min-width:0;flex:1}}
 .ml-page .ml-g5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .ml-page .ml-g5 .klw-ins{flex-direction:column}
+/* Tweaks 6: insight cards share their rows (icon · title · description), so every description starts on one line */
+.ml-page .ml-g5 .klw-ins{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.ml-page .ml-g5 .klw-ins>div{display:contents}
+.ml-page .ml-g5 .klw-ins>.klw-gic{margin-bottom:16px}
 /* map: one colour per zone, as the legend */
 .ml-page .kaf-mapbox{width:100%}
 .ml-page .kaf-mapbox .kti-map{width:100%;max-width:560px;height:auto;margin:0 auto;display:block;overflow:visible}

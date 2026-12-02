@@ -224,3 +224,15 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
 - **CAPTCHA:** resolved (user, 2026-12-02: *"I tried testing the CAPTCHA, it seemed to work on my end."*).
 - **Map borders:** approved (user, 2026-12-02: *"The map borders look fine, approved."*); recorded in `DOMAIN.md`.
 - **Phone line:** not wanted in the enquiry panel (user, 2026-12-02: *"The Nigerian phone number is already fine. It's on the form already."*): the panel keeps email + quick reply.
+
+## Tweaks 6 (2026-12-02) · live 5739, sha b41a846651167e52
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | insights | line the descriptions up (one title wraps, 23px lower) | the five cards share their rows (CSS subgrid: icon · title · description; the text wrapper is `display:contents`), so every description starts on one line: 173px from each card top at 1440/1920 (was 149 / 172), and per row at 1100 (3 + 2), 800 (2 + 2 + 1) and on phones. Cards 286 → 309px at 1440 |
+
+- **Saved** by one `kti.edit` on live 5739 (from 7e7ea59a759e9c5c), flushed; template `elementor_header_footer` kept.
+- **Report** (signed in, 320 / 375 / 768 / 1440 / 1920): clean; one H1, 10 FAQs closed, form 11723, no WPForms.
+- **Where the lesson went:** one-off → here; `DESIGN.md` parts line (insights added to the subgrid cards); builder's CSS.
+  Not a rule yet (say "rule" to make "cards in a row always share their row lines" a shared rule: it has now come up
+  three times: practice, feedback, insights).
