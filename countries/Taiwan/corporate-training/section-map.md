@@ -235,13 +235,13 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
       {
         "icon": "users",
         "label": "Meetings and presentations",
-        "help": "Critical thinking, communication",
+        "help": "Critical thinking, communication, listening",
         "result": "Clearer discussions, better decisions"
       },
       {
         "icon": "share",
         "label": "Cross-functional collaboration",
-        "help": "Collaboration, influence",
+        "help": "Collaboration, influence, stakeholder management",
         "result": "Shared goals across departments"
       },
       {
@@ -253,25 +253,25 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
       {
         "icon": "clipboard",
         "label": "Project work",
-        "help": "Collaboration, prioritisation",
+        "help": "Collaboration, prioritisation, planning",
         "result": "Stronger follow-through on shared work"
       },
       {
         "icon": "gear",
         "label": "Problem-solving situations",
-        "help": "Analytical thinking, creativity",
+        "help": "Analytical thinking, creativity, problem solving",
         "result": "Root causes found, practical solutions proposed"
       },
       {
         "icon": "laptop",
         "label": "Digital work",
-        "help": "Digital awareness, adaptability",
+        "help": "Digital awareness, adaptability, learning agility",
         "result": "New tools used with confidence"
       },
       {
         "icon": "swap",
         "label": "Change initiatives",
-        "help": "Adaptability, resilience",
+        "help": "Adaptability, resilience, open-mindedness",
         "result": "Change turned into opportunity"
       },
       {
@@ -280,7 +280,8 @@ sections (Q1); the builder uses them in place of `fixed-content.json`.
         "help": "Self-management, time management",
         "result": "Focus on the work that matters most"
       }
-    ]
+    ],
+    "_help_note": "2026-12-02 (user: 'Make sure all description in the cards … wrap to two lines. Add lines if they are less'): six 'help' lines lengthened with a third skill (mostly the mock-up T4a's lists); all eight measured at 2 lines at 1440 and 1920."
   },
   "framework": {
     "label": "KTI Future-Ready Workplace Framework",
