@@ -6,7 +6,7 @@ Claude Code reads this file at the start of every session. The project's rules a
 @AGENTS.md
 
 ## Claude-specific notes
-- **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page` or `/course-page`
+- **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page`, `/course-page` or `/leadership-page`
   `<Country> [stage | tweaks | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
   a country: `/all-pages <Country> [tweaks | status | audit] [list]`.
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the

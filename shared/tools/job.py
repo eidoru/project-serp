@@ -3,6 +3,7 @@
 
   python3 -I shared/tools/job.py <product> <Country> [--tweaks | --audit | --stage N] [--json]
   products: lunch-talks (lt) · customized (ct, customized-corporate) · courses (ctc, corporate-training)
+            · leadership (ml, motherpages-leadership): the leadership mother page (2026-12-02)
             · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
 
 It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
@@ -28,10 +29,17 @@ PRODUCTS = {
                 "guide": "products/corporate-training/COURSE-PAGE.md",
                 "checklist": "products/corporate-training/rules/course-checklist.md", "cmd": "/course-page",
                 "id": "course staging post id", "form": "course form id", "nc": "courses"},
+    "leadership": {"dir": "motherpages-leadership", "title": "Leadership Mother Page",
+                   "guide": "products/motherpages-leadership/LEADERSHIP-PAGE.md",
+                   "checklist": "products/motherpages-leadership/rules/leadership-checklist.md", "cmd": "/leadership-page",
+                   "id": "draft post id", "form": "enquiry form id", "nc": "leadership"},
 }
+ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
            "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
-           "customized-page": "customized", "all-pages": "all", "every": "all"}
+           "customized-page": "customized", "all-pages": "all", "every": "all",
+           "ml": "leadership", "motherpages-leadership": "leadership", "leadership-page": "leadership",
+           "mother": "leadership", "motherpage": "leadership", "motherpages": "leadership"}
 STAGES = {0: "set up country", 1: "read mock-ups", 2: "build and save", 3: "review and tweaks", 4: "photos (last)"}
 
 
@@ -129,7 +137,7 @@ def main():
     if key == "all":
         return all_products(a)
     if key not in PRODUCTS:
-        print(f"unknown product {a.product!r}: lunch-talks, customized, courses or all"); sys.exit(2)
+        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership or all"); sys.exit(2)
     one(key, a)
 
 
@@ -137,7 +145,7 @@ def all_products(a):
     """`all`: the three products of one country in one go (the /all-pages job, 2026-11-30). One merged read list (the
     shared PIPELINE.md part once), then per product its stage, facts, last audit row and its own files."""
     a.all_pages = True
-    out = [one(k, a, show=False) for k in PRODUCTS]
+    out = [one(k, a, show=False) for k in ALL_PAGES]
     if a.json:
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     print(f"{out[0]['country']} · all three products" + (" · tweak session" if a.tweaks else "")
@@ -272,6 +280,8 @@ def one(key, a, show=True):
                   part_ranges(domp, ["Country part", P["title"]])]
         if key == "courses":
             reads.append("products/corporate-training/fixed-content.json")
+        if key == "leadership" and (ROOT / Pd / "course-catalogue.md").exists():
+            reads.append(str(Pd / "course-catalogue.md"))
         idx = Pd / "templates" / "sections" / "index.md"
         reads.append(str(idx) if (ROOT / idx).exists() else f"(run first: python3 -I shared/tools/slice-mockups.py {Pd})")
         if (ROOT / Pd / "section-map.md").exists():
@@ -305,7 +315,7 @@ def one(key, a, show=True):
         if not prompts.exists():                          # writing the prompts: the rules and the photo notes
             reads.append("shared/rules/image-prompt-rules.md")
             if key != "lunch-talks":
-                reads.append(ranges(P["checklist"] if key == "courses" else "products/customized-corporate/rules/customized-checklist.md",
+                reads.append(ranges(P["checklist"] if key in ("courses", "leadership") else "products/customized-corporate/rules/customized-checklist.md",
                                     ["Images", "Photos"]))
             if key == "courses":
                 reads.append(ranges("products/customized-corporate/rules/customized-checklist.md", ["Photos"]))

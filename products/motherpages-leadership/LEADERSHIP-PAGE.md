@@ -1,0 +1,117 @@
+# Leadership mother page job (any country, any agent)
+
+**Start:** `Leadership page job: <Country> [stage 0–4 | tweaks | push | status | audit] [answers]` (Claude Code:
+`/leadership-page <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-leadership/PROMPT.md`.
+Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py leadership <Country>` finds the stage and
+lists what to read. This file holds only what is special to the leadership mother page. `C` = `countries/<Country>/`,
+`P` = `C/motherpages-leadership/`. First written 2026-12-02 from the user's request (Nigeria):
+
+> *"It's a new designation: motherpages-leadership. The page is located in
+> https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ … on other domains, the page is the same … I want
+> you to create a draft page, that is, creating a new page solely for the purpose of serving as a draft, to push our
+> changes. When I am satisfied with the result, we will push it to the actual live page."*
+
+## About the leadership mother page
+- **What it is:** the category "mother page" of every leadership course on a domain: *Leadership Training Courses in
+  <Country>*, usual slug `leadership-training-courses-in-<country>`. It lists and links every leadership course page of
+  the domain (Nigeria: 44) and sells leadership training as a whole. One per domain; other categories may get their own
+  mother page product later (`motherpages-<category>`).
+- **Two pages** (user, 2026-12-02):
+  - the **draft page**: a new page the agent creates (`Draft` status, slug `leadership-training-courses-in-<country>-draft`).
+    **Every change of the job is saved here**, never on the live page. It is not public; check it through its preview link.
+  - the **live page**: the existing published page. It is **backed up at Stage 1** and **not touched** until the user says
+    **"push to live"** in chat. Then the draft's page content replaces the live page's content (Push, below) and the draft
+    stays as the job's working copy (later tweaks: draft first, then push again, unless the user says "tweak live").
+- **The words:** the checklist (`rules/leadership-checklist.md`, built from the user's Nigeria mock-ups) decides what each
+  section holds · the **live page** gives the real course list (names, links, one-line descriptions) → `P/course-catalogue.md`
+  · the **mock-ups** give the look and the wording the checklist leaves open · new copy only to fill a gap. The mock-ups'
+  course names are design examples: every course named on the page is a **real course page of the domain**, linked.
+- **Never invent proof** (`shared/rules/content-rules.md` → Honesty): the mock-ups' statistics ("500+ organisations",
+  "50,000+ professionals", "98% satisfaction", "1,000+", "30+ industries"), named reviewers with photos and the case
+  studies' results are AI-made. Only figures KTI publishes (the user or a KTI page, recorded in `DOMAIN.md`) are shown; the
+  course count is the real count.
+- **Reference builds:** none yet (Nigeria is the first). Techniques from the Customized builders
+  (`countries/India/customized-corporate/build-page.py`); never another domain's look.
+
+## What differs from the other products
+| Topic | Leadership mother page |
+|---|---|
+| Page | a **new draft page**, then "push to live" onto the existing page (the other products build on one page) |
+| H1 | "Leadership Training Courses in [Country]" (the live page's title); hero eyebrow = the mock-up's label (U23 allows it: product label) |
+| Sections | 20 + footer (`rules/leadership-checklist.md`), plus the enquiry section the mock-ups lack |
+| Courses | every course on the page is a real course page from `P/course-catalogue.md`; the catalogue groups **all** of them into 6 areas (accordion) |
+| Levels | Foundation · Intermediate · Advanced tags are this page's guidance, set in the catalogue (an *Open question* at Stage 1) |
+| Form | the domain's **Customized form** (`DOMAIN.md`), reused, in an enquiry section before the closing CTA; every "recommendation" button → `#ml-enquire` |
+| FAQ | exactly 10 (D7), the mock-up's 4 groups kept as labels |
+| Testimonials | 3 real reviews, word for word: logo + quote + name (no photo, course or date: content-rules) |
+| Stats | only published figures; else the strip shows real facts (course count, formats, delivery across [Country]) |
+| Footer | the **site's own footer** where it already is the global KTI footer (Nigeria, Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
+| Wrapper · ids | `.ml-page` · `ml-…` |
+
+## Saving on an Elementor site (Nigeria and the other new domains)
+User, 2026-12-02: this product starts on Nigeria, an **Elementor + Astra** domain, so it is the first job that saves to an
+Elementor site (the other products still stop at Stage 0 there, `shared/domains.md`). The house pattern on these sites is
+the Nigeria Customized page (8417): **template `elementor_header_footer`, Elementor containers holding HTML widgets and a
+shortcode widget for the Forminator form**, Astra meta `site-content-layout: page-builder`, `site-post-title: disabled`.
+- **The draft:** one Elementor container (full width, no padding) holding the page. Elementor's HTML widget does not run
+  shortcodes, so the page is **HTML widget (everything before the enquiry section) · shortcode widget (the enquiry section's
+  HTML with `[forminator_form id]`, as 8417 does) · HTML widget (the rest)**; the `<style>` block sits in the first widget.
+  Check at the first save that the form renders and no `<p>`/`<br>` was added. Saved by REST: `meta._elementor_data` (the widgets as JSON), `meta._elementor_edit_mode = builder`,
+  `meta._elementor_template_type = wp-page`, `template = elementor_header_footer`, the same Astra meta as the live page,
+  and `content` = the plain HTML (what Yoast reads). After a save, Elementor's CSS cache for the page is cleared
+  (`meta._elementor_css` emptied) so it regenerates.
+- **The helpers:** `kti-browser.js` has no Elementor save yet (it writes Avada Code Blocks). The first build session adds
+  `kti.elCreate` / `kti.elPut` / `kti.elHtml` (read · edit by find/replace · lint · sha read back, like `kti.edit`), tests
+  them on the draft only, and records the result here and in `shared/ideas.md`. Until they exist, nothing is saved.
+- **Never** open the live page in Elementor's editor during the job, and never save the live page except by the push.
+- **SEO** on the draft: Yoast fields by REST if exposed, else in the block/classic editor once (`kti.seo` + save), as
+  Stage 2 says. The push copies them to the live page only if the live page has none (the live page keeps its own Yoast
+  title until the user says otherwise: an open question).
+
+## Push to live (only when the user says "push to live")
+1. `kti.page` on the draft (sha = the last audit row) and on the live page (its `_elementor_data` sha = the backup's, or a
+   later push's: else someone changed the live page: stop and say so).
+2. Copy the draft's `_elementor_data`, `content`, template and Astra meta onto the live post ID; clear its Elementor CSS
+   cache; never change the live page's slug, status, parent or Yoast fields unless the user asked.
+3. `kti.report` on the live URL (logged out, 5 widths); audit row `Push <n>: draft <sha> → live`; Status row
+   `live <date> (pushed)`; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
+
+## Defaults (no questions; the job command may change any of them)
+| # | Decision | Default |
+|---|---|---|
+| 1 | Content | the checklist + mock-up copy, real courses from `P/course-catalogue.md` |
+| 2 | Draft | a new draft page, slug `leadership-training-courses-in-<country>-draft`, title "Leadership Training Courses in <Country> (Draft)" |
+| 3 | Live page | backed up at Stage 1, untouched until "push to live" |
+| 4 | Form | the domain's Customized form (reused; Nigeria 8531), the Customized enquiry layout, before the closing CTA |
+| 5 | Testimonials | 3 real reviews: the domain's reviews page, else the source the domain's Customized page uses, else knowlesti.sg |
+| 6 | Stats | none shown unless published (the user or a KTI page); the course count is real |
+| 7 | Case studies (§17) | kept as **example programmes** (sector, challenge, audience, approach): no results claimed, no company names |
+| 8 | Brochure band (§19) | dropped (no brochure exists); returns when the user supplies a PDF |
+| 9 | Spelling | the domain's (Nigeria: UK, as the mock-ups and the live page: organisation, programme, customised) |
+| 10 | Photos | ~6 (hero, who-it's-for, workplace, standard-vs-customised, training-in-practice, CTA backdrop), hidden on phones ≤767px |
+| 11 | Footer | the site's own footer (Elementor sites); Avada: the in-page global footer |
+| 12 | Course levels | Foundation / Intermediate / Advanced as `P/course-catalogue.md` sets them |
+
+## Stage notes
+### Stage 0
+- Product part of `DOMAIN.md`: the live page (post ID, builder, template), the draft slug free, the course list
+  (`P/course-catalogue.md`, every link checked for content with `kti.siteCheck`), the Customized form ID to reuse, the
+  related-topic category pages or hub tabs (§19).
+- No map (the page has none): `new-country.py check` treats the map as optional when only this product is on the country.
+
+### Stage 1
+- **Back up the live page** before anything else: Elementor sites → `P/live-page.json` (`content`, `meta` with
+  `_elementor_data`, template, slug, status), through the bridge; Avada sites → `P/live-page.html` (`kti.backup`).
+- `P/course-catalogue.md`: every course of the live page (name, URL, one line) in 6 areas with a level each.
+- `section-map.md` as `PIPELINE.md` says; SEO keyphrase "leadership training courses in <Country>", SEO title and
+  breadcrumb = the H1.
+
+### Stage 2
+- New site: write `products/motherpages-leadership/tools/starter-build.py` from the first finished builder (Nigeria's,
+  2026-12) so later domains change only words, palette and links.
+- Create the draft (Saving on an Elementor site, above); record its ID, edit URL and preview link in `C/DOMAIN.md`.
+- A draft is not public: `kti.report(<preview link>, widths, {loggedOut: false})`.
+
+### Stage 4
+- File names `leadership-training-<country>-<section>.webp`. Photo rules as Customized
+  (`products/customized-corporate/rules/customized-checklist.md` → Photos: medium shots, no writing on boards).

@@ -2,7 +2,7 @@
 """Set up and check a country for any KTI page product (Stage 0, see shared/NEW-COUNTRY.md).
 
   python3 -I shared/tools/new-country.py new "<Country>" [--subdomain S] [--iso2 xx --iso3 XXX] [--dry-run] [--json]
-  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses> "<Country>" [--templates DIR] [--dry-run] [--json]
+  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership> "<Country>" [--templates DIR] [--dry-run] [--json]
   python3 -I shared/tools/new-country.py check "<Country>" [--json]
 
 new          country part: countries/<Country>/DOMAIN.md (from shared/DOMAIN-TEMPLATE.md) + map/map-config.json
@@ -42,10 +42,21 @@ PRODUCTS = {
         "later": {"status", "image library"},
         "form": {"course form id"},
     },
+    # Leadership mother page (products/motherpages-leadership, user 2026-12-02): the work is done on a new DRAFT page,
+    # then pushed to the existing live page on the user's word.
+    "leadership": {
+        "dir": "motherpages-leadership", "title": "Leadership Mother Page",
+        "later": {"status", "draft post id", "draft edit url", "draft preview url", "pushed to live", "final images",
+                  "featured image · yoast"},
+        "form": {"enquiry form id"},
+    },
 }
 TITLES = {p["title"]: k for k, p in PRODUCTS.items()}
 # Country-part rows that only some products need (checked when one of those products is on the country).
 NEEDED_BY = {"contact details": {"courses"}, "national goal or vision": {"courses"}, "key sectors": {"courses"}}
+# Products whose pages draw the country map (N7). A country with only other products (the leadership mother page has no
+# map, 2026-12-02) reports a missing map as info, not as an open item.
+MAP_NEEDED_BY = {"lunch-talks", "customized", "courses"}
 # Country-part rows that may stay open (info only).
 OPTIONAL = {"wordpress", "other plugins", "photo style", "new page url (create)", "new page url",
             "page option field names", "map borders approved", "revisions"}
@@ -249,9 +260,13 @@ def check_result(folder):
             info.append(f"country: '{f}' not filled yet (needed before {', '.join(sorted(NEEDED_BY[n]))})")
             continue
         step = "N3" if n.startswith("access confirmed") else "N7" if n == "map" else "N4"
+        if step == "N7" and not (MAP_NEEDED_BY & set(present)):
+            info.append(f"country: '{f}' not filled yet (needed before {', '.join(sorted(MAP_NEEDED_BY))})")
+            continue
         issues.append({"part": "country", "step": step, "msg": f"'{f}' ({heading}) is not filled in"})
     # N7 map: the data, and the one drawn map every product uses
     cfg = folder / "map" / "map-config.json"
+    issues_before_map = len(issues)
     maps = [m for m in (folder / "map").glob("*-map.json")] if (folder / "map").exists() else []
     # A reused map (user, Taiwan 2026-12-01: "reuse the existing Taiwan map on the web page"): map-config.json →
     # "reuse": {"svg": [files in map/], "css": file, "from": source} replaces the drawn map and its data.
@@ -287,6 +302,10 @@ def check_result(folder):
         if not page and not reuse:
             warn.append("map: no shared `page` block in map-config.json yet (the drawn map every product uses): "
                         "add it before the next page that shows the map (shared/NEW-COUNTRY.md → N7)")
+    if not (MAP_NEEDED_BY & set(present)):                   # no product here draws the map: info only
+        info += [f"map (not needed yet): {i['msg']}" for i in issues[issues_before_map:]]
+        del issues[issues_before_map:]
+        warn = [w for w in warn if not w.startswith("map: no shared `page` block")]
     for key in present:
         prod, text = PRODUCTS[key], parts[key]
         for heading, f, v in rows(text):

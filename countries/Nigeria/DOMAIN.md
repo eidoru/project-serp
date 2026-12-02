@@ -1,0 +1,96 @@
+# Domain: Nigeria
+
+One file for every product on https://nigeria.knowlesti.com/. **Country part** first (the same for every product),
+then **one part per product**. A site fact found later goes here once, with its date.
+Model: `countries/Pakistan/DOMAIN.md`.
+
+---
+
+# Country part
+
+## Site facts
+| Field | Value |
+|---|---|
+| Site URL | https://nigeria.knowlesti.com/ |
+| wp-admin | https://nigeria.knowlesti.com/wp-admin/ |
+| New page URL (create) | https://nigeria.knowlesti.com/wp-admin/post-new.php?post_type=page |
+| Login | hidden custom login (WPS Hide Login 1.9.20): the user signs in (2026-12-02) |
+| Page builder (`shared/domains.md`) | **Elementor 4.4.2** (new domain): pages are Elementor containers with HTML / shortcode widgets (Customized 8417, 2026-12-02) |
+| Theme · editor | **Astra 4.14.3** + Elementor; page meta `site-content-layout: page-builder`, `ast-site-content-layout: full-width-container`, `site-post-title: disabled`, `site-sidebar-layout: no-sidebar` (2026-12-02) |
+| Code Block encoding | n/a (no Avada): Elementor stores the widgets as JSON in `_elementor_data` |
+| Page option field names | n/a (Astra meta, writable by REST: `site-content-layout`, `site-post-title`, …) |
+| Revisions | on (page 5739 has 91, 2026-12-02) |
+| WordPress | |
+| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), as Customized 8417 |
+| Page options to set | template `elementor_header_footer` · Astra: page-builder layout, title disabled, no sidebar, featured image disabled (`ast-featured-img`) |
+| Header position | top header (2026-12-02) |
+| Theme fonts loaded | Inter · Plus Jakarta Sans (home page, 2026-12-02); the Customized page loads Inter + Source Serif 4 itself |
+| Forms plugin | Forminator 1.58.6 (active) · WPForms Lite 2.0.5.2 also active (the old pages, e.g. leadership 5739 → WPForms 5736; Contact → WPForms 206): never used by our pages |
+| reCAPTCHA | set (the Customized form 8531 shows it) |
+| Other plugins | Yoast SEO 28.9 · WP Mail SMTP 4.10.5 · Wordfence 9.1.1 · Site Kit 1.193.0 · Redirection 5.10.1 · Joinchat 6.4.5 · Tawk.to 0.9.3 · Honeypot 2.5.1 · Mirage Helper 1.5.0 (2026-12-02) |
+| Contact email | contact@knowlesti.sg |
+| Form "From" | Knowles Training Institute Nigeria · clyde@ssgc.group (= the WP Mail SMTP sender, 2026-12-02) |
+| Phone default | ng +234 |
+| Server stable? | mostly: `kti.siteCheck` met 6 server errors (retried) on 2026-12-02; watch at Stage 2 |
+| Access confirmed on | 2026-12-02 — by Claude in the built-in browser (signed in as an administrator, `unfiltered_html` yes). Tawk.to cookies on `.knowlesti.com` had to be cleared first (HTTP 400 "request header too large", as Taiwan) |
+
+## URLs
+| Page | URL (post ID, status) |
+|---|---|
+| Corporate training courses hub | https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ (categories are Elementor tabs) |
+| Customized page | https://nigeria.knowlesti.com/customized-corporate-training-in-nigeria/ (8417, publish, Elementor; form 8531) |
+| Lunch talks hub | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
+| Contact · About | https://nigeria.knowlesti.com/contact/ (email + WPForms 206 only: no phone or address shown) · https://nigeria.knowlesti.com/about-us/ |
+| Privacy · Terms | none: `/privacy-policy/` and `/terms-and-conditions/` are 404 (2026-12-02) → privacy line without a link |
+| Reviews (real testimonials) | none on this site (`/reviews/`, `/testimonials/` 404). The Customized page 8417 quotes knowlesti.sg reviews (Alexandra Hospital, Singapore Police Force, Gammon Construction) |
+| Site logo | https://nigeria.knowlesti.com/wp-content/uploads/2024/04/cropped-cropped-knowles-logo-128x128.png |
+| Social | https://www.linkedin.com/company/knowles-training-institute · https://www.facebook.com/KnowlesTrainingInstitute |
+| Footer domain link text | nigeria.knowlesti.com |
+
+### Category pages and hub tabs
+No category pages; the hub's Elementor tabs (2026-12-02), linked as `/corporate-training-courses-in-nigeria/#elementor-tab-title-<n>` (the site footer does the same): 2011 Career Skill · 2012 Communication Skills · 2013 Conflict Resolution and Meditation Skills · 2014 Customer Service · 2015 Facilitation, Teaching, Training & Learning · 2016 Leadership Skills · 2017 Mentoring & Coaching · 2018 Marketing · 2019 Organisational Level · 20110 Personal Development · 20111 Problem Solving & Decision Making · 20112 Sales · 20113 Strategy Tools · 20114 Teamwork and Collaboration.
+
+### Footer course links
+The site footer (Elementor theme footer) is the global KTI footer: Follow Us · Quick Links (Home, Corporate Training Courses, Lunch Talks, Customized Training, About Us, Contact Us, Leadership Training) · Course Categories (Communication Skills, Customer Service, Sales Skills, Problem Solving, Teamwork and Collaboration, Personal Development, Conflict Resolution, View All Categories → hub tabs) · Contact Us (email, nigeria.knowlesti.com, Send an Enquiry → /contact/).
+
+## Country content (every product)
+| Field | Value |
+|---|---|
+| Cities | from the live leadership page (2026-12-02): Lagos, Kano, Ibadan, Benin City, Port Harcourt, Kaduna, Maiduguri, Zaria, Aba, Jos, Ilorin, Oyo, Enugu, Abeokuta, Abuja, Sokoto, Onitsha, Warri, Okene, Calabar, Uyo, Ado Ekiti, Ogbomosho, Akure, Osogbo, Katsina, Bauchi, Minna, Ikorodu, Umuahia, Owerri, Asaba, Yenagoa, Badagry (34). Main four for short lists: Lagos, Abuja, Port Harcourt, Kano |
+| Map | not made yet: the leadership mother page has no map (needed before a Lunch Talk, Customized or course job here) |
+| Map borders approved | (the user's yes to the borders, once per country: date) |
+| Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a form: no office, phone or hours (2026-12-02) |
+| National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
+| Key sectors | (3–5) |
+| Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
+| Stand-in images | from the earlier Nigeria pages (2026-12-02): 8442 customized hero (1915×821) · 8448 workshop (1448×1086) · 8446 skills-practice (1586×992) · 8447 three-ways (1672×941) · 8490 21st-century hero (1672×941) · 8494 assessment (1536×1024) · 8501 Abuja business district (1190×1322) · 8500 evidence-bg skyline (1916×821) |
+
+## Notes for this site
+- 2026-12-02: first job on this site in the project is the leadership mother page (`motherpages-leadership`). Earlier
+  Nigeria pages (Customized 8417, the 21st Century Skills course page, Lunch Talks) were built before this project's
+  folder existed; they are references, not jobs here.
+- Browser: if a page answers **400 Bad Request** ("Size of a request header field exceeds server limit"), clear the
+  Tawk.to cookies (`twk_*`, `TawkConnectionTime`) on `.knowlesti.com` and reload; the sign-in cookies stay.
+
+---
+
+# Leadership Mother Page
+| Field | Value |
+|---|---|
+| Status | not started |
+| Page title (= H1) | Leadership Training Courses in Nigeria |
+| Live page URL | https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ |
+| Live post ID | **5739** (publish, modified 2024-06-26); never edited until the user says "push to live" |
+| Live page builder | Elementor (`_elementor_data` 23,951 chars: text-editor widgets + WPForms 5736), template default, Astra page-builder layout; backup `motherpages-leadership/live-page.json` (sha 5796357f79c3e579, `_elementor_data` sha 1ba0ce26b29ea6a4, content sha 768e8379b1cc856c) |
+| Draft slug | leadership-training-courses-in-nigeria-draft |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://nigeria.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | 8531 (the Nigeria Customized form, Forminator, reused; 2026-12-02) |
+| Leadership courses | 44, all with content (checked 2026-12-02): `motherpages-leadership/course-catalogue.md` |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.

@@ -1,0 +1,49 @@
+# Kickoff prompts — Leadership mother page (for the user)
+
+Each prompt starts a **fresh session** at the project root. Put every answer in the prompt: the agent uses the defaults
+(`LEADERSHIP-PAGE.md` → Defaults) for anything you leave out and asks nothing midway. A checkpoint's answer goes into
+the **next** session's prompt. Any agent: write `Leadership page job: <Country> …` instead of `/leadership-page <Country> …`.
+
+## 1 · Intake (Stage 0 if needed + the backup + the section map)
+```
+/leadership-page <Country> — new job.
+Mock-ups: countries/<Country>/motherpages-leadership/templates/ (or "use the Nigeria design").
+Answers (leave a line out to use the default):
+- Stats: none unless published (default) | <real figures and their source>
+- Testimonials: 3 real reviews (default) | from <page>
+- Course levels: as the catalogue sets them (default) | <changes>
+- Notes: <anything different>
+```
+Ends with the live page backed up, `course-catalogue.md` and `section-map.md` (SEO included) with open questions.
+
+## 2 · Build the draft (Stage 2)
+```
+/leadership-page <Country> — section map approved. <Changes …>
+```
+The agent creates the **draft page**, saves it, sets SEO and page options, and checks it at 5 widths through the preview
+link. The live page is not touched.
+
+## 3 · Tweaks (Stage 3; one numbered list per session)
+```
+/leadership-page <Country> tweaks — full check
+1. Hero — …
+2. Catalogue — …
+```
+Every tweak is saved on the draft. Add `push to live` as a last line when you are satisfied.
+
+## 4 · Push to live
+```
+/leadership-page <Country> push — push the draft to the live page.
+```
+The draft's content replaces the live page's content (the old one stays in `live-page.json` / `live-page.html` and in
+WordPress revisions). The live slug and Yoast fields stay unless you say otherwise.
+
+## 5 · Photos (Stage 4, the last)
+```
+/leadership-page <Country> — layout signed off; write the image prompts.
+/leadership-page <Country> — images uploaded.
+```
+
+## Other
+- Status: `/leadership-page <Country> status` · audit (read-only): `/leadership-page <Country> audit`.
+- The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).

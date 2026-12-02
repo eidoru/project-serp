@@ -1,0 +1,7 @@
+# Nigeria · Leadership mother page · audit log
+
+One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the draft page is created at Stage 2.
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-12-02 | 0–1 | New product `motherpages-leadership` (user); Nigeria set up (Astra + Elementor, form 8531 reused, 44 courses checked); live page 5739 backed up → `live-page.json` (sha 5796357f79c3e579; `_elementor_data` 1ba0ce26b29ea6a4); course-catalogue.md, DESIGN.md, section-map.md written | nothing |

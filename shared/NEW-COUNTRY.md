@@ -27,6 +27,7 @@ It never prompts and never touches a website; `new` and `add-product` never over
 | `lunch-talks` | `countries/<C>/lunch-talks/` | India **82478** (`shared/rules/forms.md`) | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
 | `customized` | `countries/<C>/customized-corporate/` | Pakistan **84464** | a new page, created by the agent at Stage 2 |
 | `courses` | `countries/<C>/corporate-training/` | Taiwan **82783** (the course form) | the domain's live *21st Century Skills in the Workplace* course page |
+| `leadership` | `countries/<C>/motherpages-leadership/` | none: reuses the domain's Customized form | a new draft page (Stage 2); the live *Leadership Training Courses in <Country>* page is backed up and only replaced on "push to live" |
 
 ## Guardrails
 - Stage 0 changes one thing on the website: it imports the enquiry form (N6). A session the user calls "setup" changes
@@ -97,6 +98,9 @@ If the country already has a map, check its cities match the *Cities* row and yo
   and template. Also whether the Customized page and a privacy page exist (published).
 - `customized`: confirm **no Customized page exists** yet (if one does, stop and ask) and that the slug
   `customized-corporate-training-in-<country>` is free.
+- `leadership`: the live *Leadership Training Courses in <Country>* page (post ID, builder, template), the draft slug
+  `leadership-training-courses-in-<country>-draft` free, the Customized form ID to reuse
+  (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → Stage 0). No map needed.
 - `courses`: the domain's live *21st Century Skills in the Workplace Training Course in <Country>* page: post ID, edit
   URL, status, template (not found → ask). The per-country content of its part: currency and the 4 prices from the
   domain's own course pages (**never invented**; none published → ask), and the top 6 course category pages.

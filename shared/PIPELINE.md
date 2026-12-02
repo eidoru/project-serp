@@ -1,6 +1,6 @@
 # The pipeline: how every page job runs (every product, every agent)
 
-One procedure for Lunch Talks, Customized and course pages. Each product's job guide (`products/<product>/<JOB>.md`)
+One procedure for Lunch Talks, Customized, course pages and the leadership mother page (2026-12-02). Each product's job guide (`products/<product>/<JOB>.md`)
 adds only what is special to it. `C` = `countries/<Country>/`, `P` = `C/<product>/`. Written 2026-11-26 from the
 pipeline audit (user): it replaces `shared/rules/stages.md`, `shared/rules/token-saving.md`, the three `WORKFLOW.md`
 files and the shared half of the job guides. `shared/tools/job.py` names the parts of this file each session reads.
@@ -258,16 +258,16 @@ most (2026-11-26).
 - Start new countries from the starters and the shared modules, never by rewriting a builder from scratch.
 
 ## Products at a glance
-| | Lunch Talks | Customized | Corporate Training Courses |
-|---|---|---|---|
-| Page | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | a new page the agent creates | the existing *21st Century Skills in the Workplace* course page |
-| Words | the staging post (mock-ups = design only) | the checklist + mock-up copy for gaps | the checklist + the old page's course facts + mock-up copy |
-| Checklist | `lunch-talk-checklist.md` (13) | `customized-checklist.md` (12) | `course-checklist.md` (28 + footer) |
-| Wrapper · ids | `.lt-page` · `lt-…` | `.ct-page` · `ct-…` | `.ctc-page` · `ctc-…` |
-| H1 | "[Topic] Lunch Talk in [Country]" | "Customized Corporate Training in [Country]" | "[Course] Training Course in [Country]" |
-| Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" |
-| Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` |
-| Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) |
-| Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` |
-| Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) |
-| Saving | Update (published) | draft saves; publish when the user says; then Update | Update (published) |
+| | Lunch Talks | Customized | Corporate Training Courses | Leadership mother page |
+|---|---|---|---|---|
+| Page | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | a new page the agent creates | the existing *21st Century Skills in the Workplace* course page | a new **draft** page; pushed onto the existing live page on the user's word |
+| Words | the staging post (mock-ups = design only) | the checklist + mock-up copy for gaps | the checklist + the old page's course facts + mock-up copy | the checklist + the live page's real course list + mock-up copy |
+| Checklist | `lunch-talk-checklist.md` (13) | `customized-checklist.md` (12) | `course-checklist.md` (28 + footer) | `leadership-checklist.md` (20 + enquiry + footer) |
+| Wrapper · ids | `.lt-page` · `lt-…` | `.ct-page` · `ct-…` | `.ctc-page` · `ctc-…` | `.ml-page` · `ml-…` |
+| H1 | "[Topic] Lunch Talk in [Country]" | "Customized Corporate Training in [Country]" | "[Course] Training Course in [Country]" | "Leadership Training Courses in [Country]" |
+| Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" | "Leadership development for [Country] organisations" |
+| Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` | "leadership training courses in [Country]" |
+| Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) | the domain's Customized form, reused |
+| Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` | `leadership-training-<country>-<section>.webp` |
+| Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) | ~6 per page |
+| Saving | Update (published) | draft saves; publish when the user says; then Update | Update (published) | draft saves only; "push to live" copies the draft onto the live page (Elementor or Avada) |
