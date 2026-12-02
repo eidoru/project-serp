@@ -55,7 +55,8 @@ starter and changes only words, photos, links and the palette mapping.
 **Earlier the same day:** *"Keep the 21 sections, but make the structure similar."* The page keeps every
 section of the checklist; where the reference has the same section, that section takes the reference's layout, and the
 page follows the reference's order where they overlap (CTA → FAQ → enquiry at the end). Enquiry form: the reference's
-format with **reCAPTCHA kept**; the contact panel shows the email and **a phone line with the domain's own number**.
+format with **reCAPTCHA kept**; the contact panel shows the email and **no phone line** (user, 2026-12-02, Nigeria: *"It's
+on the form already"*: the form's Contact Number field carries the country code).
 Flexible delivery: the **country map** (the country's one map, `C/map/`).
 
 ## What differs from the other products
@@ -115,11 +116,11 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
    as saved), `_elementor_edit_mode: builder`, `_elementor_template_type: wp-page` and the Astra title meta, then
    `kti.elFlush(liveId)` and read back (content sha = the draft's). `kti.elPut` refuses the first push (the live content is
    not ours yet): idea 48.
-4. After the push the user may drop the draft (Nigeria, 2026-12-02: trashed, not deleted). Then later tweaks go on the live page
-   (`kti.edit` on the live ID, the same Elementor helpers), and `DOMAIN.md` says so.
 3. `kti.report` on the live URL (logged out, 5 widths); audit row `Push <n>: draft <sha> → live`; Status row
    `built <date> (live, pushed)` before Stage 4 (2026-12-02: `live …` reads as *done* in `job.py`, which then skips the
    sign-off and the photos), `done <date>` after it; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
+4. After the push the user may drop the draft (Nigeria, 2026-12-02: trashed, then deleted permanently on the user's word). Then later tweaks go on the live page
+   (`kti.edit` on the live ID, the same Elementor helpers), and `DOMAIN.md` says so.
 
 ## Defaults (no questions; the job command may change any of them)
 | # | Decision | Default |
@@ -152,9 +153,12 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
   breadcrumb = the H1.
 
 ### Stage 2
-- New site: copy `products/motherpages-leadership/tools/starter-build.py` (Nigeria's builder, 2026-12-02) to
-  `P/build-page.py`; it reads site facts, the catalogue and the palette from the files, so a domain changes only words,
-  photos and its own look. Avada sites: one wrapper, no markers, the in-page global footer (`kti.put`).
+- New site: copy `products/motherpages-leadership/tools/starter-build.py` (Nigeria's **signed-off** builder, refreshed
+  2026-12-02: it built the live Nigeria page byte for byte, every tweak round included) to `P/build-page.py`; it reads
+  site facts, the catalogue and the palette from the files, so a domain changes only words, photos, its map and its
+  colours. **The look is the Nigeria page's** (in the domain's colours) unless the job command names another reference
+  page: settle the look at Intake, never after the build (Nigeria needed two rebuilds for that: `countries/Nigeria/motherpages-leadership/retro.md`).
+  After a later country's sign-off, refresh the starter from its builder if its tweaks should reach every country. Avada sites: one wrapper, no markers, the in-page global footer (`kti.put`).
 - Create the draft (Saving on an Elementor site, above); record its ID, edit URL and preview link in `C/DOMAIN.md`.
 - A draft is not public: `kti.report(<preview link>, widths, {loggedOut: false})`.
 

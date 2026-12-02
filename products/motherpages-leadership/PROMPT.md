@@ -9,6 +9,7 @@ the **next** session's prompt. Any agent: write `Leadership page job: <Country> 
 /leadership-page <Country> — new job.
 Mock-ups: countries/<Country>/motherpages-leadership/templates/ (or "use the Nigeria design").
 Answers (leave a line out to use the default):
+- Look: the Nigeria page in this domain's colours (default) | like <reference page URL> (structure / colours / both)
 - Stats: none unless published (default) | <real figures and their source>
 - Testimonials: 3 real reviews (default) | from <page>
 - Course levels: as the catalogue sets them (default) | <changes>
