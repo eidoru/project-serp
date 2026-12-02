@@ -8,12 +8,17 @@ lists what to read. This file holds only what is special to Customized pages. `C
 `rules/content-notes.md`); first written 2026-11-19 from the Pakistan job (page 84403).
 
 ## About Customized pages
-- **The page:** a brand-new page the agent creates (`kti.create`), a **Draft** until the user says "publish" in chat
-  (the job command may say "publish when built"); the agent then publishes it. After that, every change is an Update.
+- **The page:** a **draft page** the agent creates (`kti.create`), never public until the user says so in chat
+  (user, 2026-12-02: `shared/PIPELINE.md` → Draft page and push). Two cases, found at Stage 0:
+  - the site **already has a Customized page** (the live page, e.g. Nigeria 8417, Taiwan 82690): back it up at Stage 1,
+    build on a draft `customized-corporate-training-in-<country>-draft` (`like: <live ID>`), and **push** it onto the
+    live page on "push to live" (`kti.push`);
+  - **no Customized page yet:** the draft takes the final title and slug, and "publish" (or "push to live") publishes it:
+    `kti.settings(ID, {publish: true})`. After that, every change is an Update.
 - **The words:** the user's checklist (`rules/customized-checklist.md`, 12 sections) **supersedes the mock-up's copy**
   where they differ; the mock-ups give the look and any copy the checklist leaves open (user, 2026-11-19: *"the web page
-  will base its course content on the template itself, rather than relying on the live web's course content"*). There
-  is no existing page. New copy only to fill a gap (FAQ answers, the extra FAQs to reach 10, alt text), in the mock-up's
+  will base its course content on the template itself, rather than relying on the live web's course content"*), even
+  where the site already has a Customized page. New copy only to fill a gap (FAQ answers, the extra FAQs to reach 10, alt text), in the mock-up's
   voice. Never invent proof (`shared/rules/content-rules.md` → Honesty).
 - **Reference builds:** `countries/India/customized-corporate/build-page.py` and Pakistan's. Reuse the technique
   (container queries, D11 photo hiding, subgrid cards, accordion, `.ct-bd` backdrops), never another domain's look.
@@ -64,12 +69,15 @@ lists what to read. This file holds only what is special to Customized pages. `C
   lists (hero strip, example quotes, approach, fit, journey, topics, plans, testimonials, FAQs, CTA benefits). The map,
   the global footer and the base CSS come from the shared modules. Then `grep -i <other country> build-page.py` is empty.
 - `id="ct-…"` sections in the `.ct-page` wrapper.
-- Save: `kti.create({title: 'Customized Corporate Training in <Country>', slug: 'customized-corporate-training-in-<country>',
-  html: 'kti:page', formId})` (title = the H1; it refuses a taken slug). Record the post ID, edit URL and preview link in
-  `C/DOMAIN.md`. Then the editor once (options + SEO, `kti.editorSave` = Save Draft).
+- Save: `kti.create({title, slug, html: 'kti:page', formId, like})`: with a live Customized page, title
+  'Customized Corporate Training in <Country> (Draft)', slug '…-in-<country>-draft', `like: <live ID>`; without one,
+  the final title (= the H1) and slug `customized-corporate-training-in-<country>`. It refuses a taken slug. Record the
+  draft's post ID, edit URL and preview link in `C/DOMAIN.md`. Then the editor once (options + SEO, `kti.editorSave` = Save
+  Draft).
 - A draft is not public: check it with `kti.report(<preview link>, widths, {loggedOut: false})`.
-- **Publish** only on the user's word: `kti.settings(ID, {publish: true})`, then the Live URL → `C/DOMAIN.md` and
-  `kti.report` on the live URL.
+- **Push or publish** only on the user's word: a live Customized page → `kti.push` (`shared/PIPELINE.md` → Draft page and
+  push); none → `kti.settings(ID, {publish: true})`. Then the Live URL → `C/DOMAIN.md` and `kti.report` on the live URL,
+  logged out.
 
 ### Stage 4
 - File names `customized-corporate-training-<country>-<section>.webp`. The photo rules in

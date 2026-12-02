@@ -9,8 +9,11 @@ lists what to read. This file holds only what is special to course pages. `C` = 
 
 ## About course pages
 - **The page:** each domain's live *21st Century Skills in the Workplace Training Course in <Country>* page (the
-  *course staging page*), rebuilt in place. Usual slug `21st-century-skills-in-the-workplace-training-course-in-<country>`
-  (India differs: `C/DOMAIN.md`); never change it. Post ID in `C/DOMAIN.md`. One template page per country; another
+  *course staging page*, the **live page**). A **new country** rebuilds it on a **draft page** (slug `<its slug>-draft`,
+  `kti.create({…, like: <ID>})`) and pushes it onto the live page on the user's word (user, 2026-12-02:
+  `shared/PIPELINE.md` → Draft page and push); pages built before 2026-12-02 are edited in place. Usual slug
+  `21st-century-skills-in-the-workplace-training-course-in-<country>` (India differs: `C/DOMAIN.md`); never change it.
+  Post ID in `C/DOMAIN.md`. One template page per country; another
   course gets its own job on its own live page.
 - **The words:** the user's checklist (`rules/course-checklist.md`, *Course Page Template*, 28 sections, based on the UAE
   page ae.knowlesti.com 89481) decides what each section holds · the **old page** gives the course's facts (modules,
@@ -60,7 +63,8 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
 - Per-country content in the courses part of `C/DOMAIN.md`: currency and the 4 prices (Lunch Talk 1h · Half Day ·
   Full Day · 2 Days), the top 6 course category pages (§24, real pages with content, or hub `#tab-` hashes). The national
   vision, sectors and contact details go in the country part.
-- Page target: the course staging page; record its post ID, edit URL, status and template. Not found → ask.
+- Page target: the course staging page; record its post ID, edit URL, status and template, and check that the draft
+  slug `<its slug>-draft` is free. Not found → ask.
 - Form: the course form (Taiwan 82783: no Company field, `shared/rules/forms.md`), localised (user's reference image, 2026-12-01).
 
 ### Stage 1
@@ -86,8 +90,9 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
   (no chips: the user had them removed, Belize 2026-11-26), the whole card one link. Not a plain icon card.
 - Before the first save, after a redesign: `prune-css.py` drops CSS no longer used and `list-margins.py` makes
   list-class margins beat the theme's list reset (rebuild after each).
-- The first paste replaces the old builder content with one Code Block (`kti.put(…, {wrap: true, expectRaw})`); the
-  old content stays in `live-page.html` and the revisions. If the old page had a sidebar under Site Width, the base CSS
+- The first save creates the draft page (one Code Block, `kti.create`); the live page's old builder content is replaced
+  only by the push (`kti.push`), and stays in `live-page.html` and the revisions. (Pages built before 2026-12-02: the
+  first paste `kti.put(…, {wrap: true, expectRaw})` on the live page.) If the old page had a sidebar under Site Width, the base CSS
   hides `#sidebar` and widens `#content`.
 
 ### Stage 4

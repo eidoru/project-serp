@@ -24,8 +24,9 @@ Ends with `section-map.md` (SEO included) and its open questions, each with a de
 ```
 /lunch-talk <Country> — section map approved. <Changes: 3: keep the mock-up's order. …>
 ```
-Ends with the page saved on the site with stand-in photos, checked at 5 widths. Close your own editor tabs of the page
-while the agent works.
+Ends with a new **draft page** on the site (stand-in photos, checked at 5 widths through its preview link); the live
+staging post is untouched until you say "push to live" (user, 2026-12-02). Close your own editor tabs of the page while
+the agent works.
 
 ## 3 · Tweaks (Stage 3; one numbered list per session, 3+ items)
 ```
@@ -35,7 +36,14 @@ while the agent works.
 3. FAQ — answer 4 in two sentences.
 ```
 Say **quick check** (one width) or **full check** (five widths). Add "always" / "only here" to a tweak to decide at once
-whether it becomes a rule. The list's last line may be `layout signed off`.
+whether it becomes a rule. The list's last line may be `layout signed off` and/or `push to live`.
+
+## Push to live (on your word only)
+```
+/lunch-talk <Country> push — push the draft to the live page.
+```
+The draft page's content replaces the live page's (the old one stays in `live-page.html` and the WordPress revisions);
+the live slug, title and status stay. Later tweaks go on the draft and are pushed again, until you drop the draft.
 
 ## 4 · Photos (Stage 4, the last)
 ```

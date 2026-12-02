@@ -7,10 +7,10 @@ root, and every path in every file is written from here.**
 ## Start a job
 | Product | Job guide | Trigger (any agent) | Claude Code |
 |---|---|---|---|
-| Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| status \| audit] [answers]` | `/lunch-talk <Country> …` |
+| Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/lunch-talk <Country> …` |
 | Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> […]` | `/customized-page <Country> …` |
 | Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> […]` | `/course-page <Country> …` |
-| Leadership mother page (*motherpages-leadership*: a draft page, pushed to the live page on the user's word) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/leadership-page <Country> …` |
+| Leadership mother page (*motherpages-leadership*) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/leadership-page <Country> …` |
 | **All three pages of a country** (one change list) | `shared/PIPELINE.md` → All three pages at once | `All pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-pages <Country> …` |
 
 Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
@@ -21,10 +21,10 @@ nothing later): `products/<product>/PROMPT.md`. A new country starts with Stage 
 We turn **template images** (full-page design mock-ups) of a KTI page into a **working page** on that country's
 WordPress site (`https://<country>.knowlesti.com/`). One site holds all three products.
 - **The agent:** reads the mock-ups, builds the page with stand-in Media Library photos, **saves every change straight to
-  the site** (user, 2026-11-26), writes the image prompts, and puts the final photos in.
+  the site** (user, 2026-11-26) on a new **draft page**, pushes it to the live page on the user's word (2026-12-02), writes the image prompts, and puts the final photos in.
 - **ChatGPT (third party):** generates the images and saves them as `.webp` into the page's `images/` folder (rule 11).
-- **User:** answers in the job commands, approves each checkpoint, uploads the images to the Media Library, says when a
-  new draft page may be published, and tests the enquiry forms themself, outside the runs.
+- **User:** answers in the job commands, approves each checkpoint, uploads the images to the Media Library, says when the
+  draft page is pushed to the live page (or published), and tests the enquiry forms themself, outside the runs.
 
 ## The stages (the same for every product)
 0 set up country · 1 read mock-ups (section map + SEO) · 2 build and save · 3 review and tweaks · 4 photos (last).
@@ -88,9 +88,11 @@ prompts, but not save: say so and stop rather than improvise another way of savi
 ## Rules for every product
 1. **Soul and essence, not a copy** (`shared/rules/fidelity.md`). Capture the mock-up's feel; simplify tedious parts.
 2. **Never invent proof or prices** (`shared/rules/content-rules.md` → Honesty). Real reviews, word for word.
-3. **Save straight to the website** (user, 2026-11-26): every change is an Update of the published page (or a save of
-   the draft), done by the agent, checked and logged (`shared/PIPELINE.md` → Saving). A new draft is **published only
-   when the user says so** in chat. Never Schedule, change Visibility or a published page's slug.
+3. **Save straight to the website** (user, 2026-11-26), **on a draft page first** (user, 2026-12-02: every product's new
+   country gets a new draft page; when the user is satisfied it is **pushed to the live page**, only on the user's word):
+   every change is a save of the draft (or, for pages built before 2026-12-02, an Update of the live page), done by the
+   agent, checked and logged (`shared/PIPELINE.md` → Saving, Draft page and push). Never Schedule, change Visibility or a
+   published page's slug.
 4. **Back up once, keep no copy:** before the job's first change, the page's saved content → `P/live-page.html`,
    committed. WordPress revisions keep every later save. No `page-copy.html`.
 5. **Stand-in photos** (existing Media Library images) until the final photos at Stage 4, the last stage. Icons are

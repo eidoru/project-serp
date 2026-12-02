@@ -1,7 +1,7 @@
 ---
 name: customized-page
-description: Build, continue, tweak or audit a Knowles Training Institute "Customized Corporate Training in <Country>" page on any country's WordPress site, from template images to a new page (a draft until the user says publish) with ChatGPT image prompts. Covers new-domain setup (Stage 0), intake with the section map and SEO, creating and saving the page straight on the site, review tweaks, publishing on the user's word, the final photos, and read-only audits. Use when the user types /customized-page, asks for a new Customized page (e.g. "Customized Training page for Malaysia"), wants to set up a new country, continue, check on or audit a Customized job, or sends a batch of tweaks or says the images are uploaded.
-argument-hint: <Country> [stage 0–4 | tweaks | status | audit] [— answers, approvals, "publish when built", tweak list]
+description: Build, continue, tweak or audit a Knowles Training Institute "Customized Corporate Training in <Country>" page on any country's WordPress site, from template images to a new draft page with ChatGPT image prompts. Covers new-domain setup (Stage 0), intake with the section map and SEO, creating and saving the draft page on the site, review tweaks, pushing it onto the site's live Customized page (or publishing it, when there is none) on the user's word, the final photos, and read-only audits. Use when the user types /customized-page, asks for a new Customized page (e.g. "Customized Training page for Malaysia"), wants to set up a new country, continue, check on or audit a Customized job, or sends a batch of tweaks, says "push to live" / "publish" or says the images are uploaded.
+argument-hint: <Country> [stage 0–4 | tweaks | push | status | audit] [— answers, approvals, "publish when built", tweak list]
 ---
 
 # /customized-page
@@ -20,3 +20,4 @@ Sample commands (fuller kickoffs in `products/customized-corporate/PROMPT.md`):
 - `/customized-page Malaysia — section map approved`
 - `/customized-page Malaysia tweaks — 1. Hero: narrower panel. 2. Topics: icons bigger. 3. …`
 - `/customized-page Malaysia — layout signed off; publish`  ·  `/customized-page Malaysia — images uploaded`
+- `/customized-page Malaysia push — push the draft to the live page` (new countries work on a draft page: `shared/PIPELINE.md` → Draft page and push)

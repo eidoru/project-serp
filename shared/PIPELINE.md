@@ -54,10 +54,12 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
   change is live at once. A draft is saved as a draft. The agent does it; the user clicks nothing.
 - **How:** the REST helpers in `shared/tools/kti-browser.js`, in any signed-in tab of the site:
   `kti.edit(ID, [[find, replace], …], {expectSha, formId})` for changes (find strings copied from `kti.grep` snippets,
-  never from memory) · `kti.put(ID, 'kti:page', {wrap: true, expectRaw})` for the first paste over the old content ·
-  `kti.create({title, slug, html})` for a new Customized page · `kti.settings(ID, {template, featured})` ·
+  never from memory) · `kti.create({title, slug, html, like: <live ID>})` for the job's **draft page** (below) ·
+  `kti.push(draft, live, {expectSha, expectLive, formId})` for the push · `kti.put(ID, 'kti:page', {wrap: true,
+  expectRaw})` for a first paste over old content (pages built before 2026-12-02) · `kti.settings(ID, {template, featured})` ·
   `kti.finalPhotos(…)` at Stage 4 · `kti.undo(ID)` puts back the HTML of the last save. **Elementor sites** (Nigeria):
-  `kti.elCreate` / `kti.elPut` and the same `kti.edit`, each ending with `kti.elFlush` (Elementor's element cache), Yoast by
+  `kti.elCreate` / `kti.elPut` and the same `kti.edit` and `kti.push`, each ending with `kti.elFlush` (Elementor's element
+  cache; it also puts back the template and Astra meta, from the house values when a failed save blanked them), Yoast by
   `kti.seoMeta` (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → Saving on an Elementor site, 2026-12-02).
 - **Safety, built into every save:** the page ID comes from `C/DOMAIN.md`; `expectSha` must be the sha saved now (else
   someone changed the page: read it again); `kti.lint` (the `check-page.py` checks) must pass; the saved sha is read back.
@@ -76,10 +78,39 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
 - **One editor at a time.** WordPress may save an open editor's old copy over newer work. The user keeps their own editor
   tabs of the page closed while the agent works (the kickoff hint says so); `kti.editorSave` refuses when another editor
   holds the page.
-- **Publishing a draft** (a new Customized page) happens only when the user says so in chat, e.g. "publish when built"
-  in the job command: `kti.settings(ID, {publish: true})`. Never Schedule, never change Visibility or a published page's
+- **Pushing or publishing a draft** happens only when the user says so in chat ("push to live", "publish", or "push when
+  built" in the job command): Draft page and push, below. Never Schedule, never change Visibility or a published page's
   slug, never set a published page to Draft (that unpublishes it). Deleting anything needs the user's OK each time.
 - After every save: one row in `P/audit-log.md` with the new sha and **live** / **draft saved**.
+
+## Draft page and push (every product, every new country)
+User, 2026-12-02: *"for all products, when initializing a new country, we will now follow creating a new page as the
+draft, and when the user is satisfied, push to the live web page."* (The leadership mother page worked so from its start;
+Taiwan's three pages did it as a special run on 2026-12-01.)
+- **The draft page:** every job on a new country saves every change of Stages 2–3 on a **new draft page** the agent
+  creates, never on the live page. Slug `<the live page's slug>-draft`, title `<H1> (Draft)`, status Draft (not public:
+  checked through its preview link, signed in). Created at Stage 2: Avada `kti.create({title, slug, html: 'kti:page',
+  like: <live ID>, formId})` (same type and template as the live page) then the editor once on the draft (options + SEO);
+  Elementor `kti.elCreate({…, layoutFrom: <live ID>})` then `kti.seoMeta`. ID, edit URL and preview link → `C/DOMAIN.md`
+  (*Draft post ID*, *Draft preview URL*).
+- **The live page** is backed up at Stage 1 (Saving → Backup once) and **not touched** until the push. A product with no
+  live page on the site (a Customized page on a new site): the draft takes the final title and slug instead, and the push
+  is publishing it (`kti.settings(ID, {publish: true})`).
+- **Push, on the user's word only** ("push to live"; "push when built" / "push at sign-off" in a job command count):
+  1. `kti.page` on both: the draft's sha = the last audit row; `expectLive` = the live page's `rawSha` now, which must be
+     the backup's sha (first push) or the last push's `rawSha` (else someone changed the live page: stop and say so).
+  2. `kti.push(draft, live, {expectSha, expectLive, formId})`: the draft's content (Avada Code Block container, or the
+     Elementor widgets + content), template, theme meta and featured image go onto the live ID; its title, slug, status,
+     parent and Yoast stay. It reads the result back (live sha = draft sha).
+  3. SEO and options on the live page: Avada: a fresh editor tab of the live page → `kti.options()` + `kti.seo({…})`
+     (the section map's SEO) + `kti.editorSave({expectId: live})`, as `next` says; Elementor: `kti.seoMeta(live, {…})`.
+     A product may keep the live page's own Yoast title (its job guide says so).
+  4. `kti.report` on the live URL **logged out** at 5 widths; audit row `Push <n>: draft <sha> → live <ID> (rawSha …)`;
+     Status `built <date> (live, pushed)` (or `done <date>` after Stage 4); `C/DOMAIN.md` → *Pushed to live* (date, shas).
+- **After a push** the draft stays the working copy: later tweaks and the photos go on the draft, then push again
+  (`expectLive` = the last push's `rawSha`). When the user drops the draft (trash; a permanent delete only on the user's
+  word, each time) the *Draft post ID* row says so, and later rounds edit the live page. `job.py` follows the row.
+- **Pages built before 2026-12-02** (existing countries) keep working on their live page, as they do now.
 
 ## The bridge
 Moves files between disk and the browser without passing through the agent (`shared/tools/bridge.py`): a whole page,
@@ -105,7 +136,8 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
 
 ## Stage 1 · Read mock-ups
 - Mock-ups in `P/templates/` as `template-1.png`, `template-2.png`… in page order (no spaces).
-- An existing page (Lunch Talk staging post, course page): back it up now (Saving → Backup once) and read its words.
+- The live page (any product that has one): back it up now (Saving → Backup once) and read its words. Check that the
+  draft slug `<live slug>-draft` is free (Draft page and push).
 - `python3 -I shared/tools/slice-mockups.py P` once (index in `P/templates/sections/index.md`; a missed cut:
   `--cuts 544,1010`). Look at the slices; later stages look at a slice, never the whole mock-up again.
 - **`P/section-map.md`**, the same layout in every product, kept short (aim for under ~12 KB; a course page's *Course
@@ -137,21 +169,22 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
    form ID from `DOMAIN.md`, only `contact@knowlesti.sg`, © 2026–2027, no `url(data:…)` in `style=""`, no duplicate ids,
    handwritten-line spacing U21) and `grep -i <other country>` on the builder returns nothing. Optionally render it
    locally first (headless Firefox, `firefox --headless --screenshot --window-size <column width>,9000 file://…`).
-3. **Save** (Saving to the website): `bridge.py send <built file> --key page --site …` → `kti.receive()` →
-   existing page: `kti.put(ID, 'kti:page', {wrap: true, expectRaw: <sha of live-page.html>, formId})` · new Customized
-   page: `kti.create({title, slug, html: 'kti:page', formId})` (post ID, edit URL, link → `C/DOMAIN.md`). Then
-   `kti.settings(ID, {template: '100-width.php'})` (the name in `DOMAIN.md`).
-4. **Page options + SEO in the editor, once:** a fresh editor tab: `kti.options()` (title bar, footer widgets, copyright,
+3. **Save** (Saving to the website): `bridge.py send <built file> --key page --site …` → `kti.receive()` → **create the
+   draft page** (Draft page and push): `kti.create({title: '<H1> (Draft)', slug: '<live slug>-draft', html: 'kti:page',
+   like: <live ID>, formId})` (Elementor: `kti.elCreate`); post ID, edit URL, preview link → `C/DOMAIN.md`. Then
+   `kti.settings(ID, {template: '100-width.php'})` (the name in `DOMAIN.md`). Pages built before 2026-12-02: their live
+   page as before (`kti.put(ID, 'kti:page', {wrap: true, expectRaw: <sha of live-page.html>, formId})`).
+4. **Page options + SEO in the editor, once** (on the draft): a fresh editor tab: `kti.options()` (title bar, footer widgets, copyright,
    Show First Featured Image: all off; template 100% Width) + `kti.seo({title, description, keyphrase, breadcrumbs})`
    from the section map + `kti.editorSave({expectId})`. Any `NOT FOUND` option: set it by hand once and note its field
    name in `DOMAIN.md`.
 5. **Check, in one call each:** `kti.report('<page path>')` = the live check (logged out) + the layout at 320 / 375 / 768
    / 1440 / 1920 (`kti.layoutAt`): no sideways scroll, nothing too wide, even card rows, the same section padding, one
    H1, FAQs closed, no broken images, no heading over a photo, no slideshow or title bar. Fix and save again until clean.
-   A **draft** page is not public: `kti.report(<preview link>, widths, {loggedOut: false})`.
+   The **draft** page is not public: `kti.report(<preview link>, widths, {loggedOut: false})` (signed in).
 6. **Compare each section with its mock-up slice** → `P/review-notes.md` (*matches* / *differs on purpose* / *needs
    fix*), once. Screenshots only where the look itself is the question (small scale).
-7. Status row → `built <date> (live)` / `(draft)`; one audit row; commit. The checkpoint: the user looks at the page
+7. Status row → `built <date> (draft)`; one audit row; commit. The checkpoint: the user looks at the page
    and sends a tweak list (a tweak session) or the sign-off.
 
 ## Stage 3 · Review and tweaks
@@ -171,6 +204,8 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
   End by listing what you wrote and where, so the user can say "no, one-off".
 - A sign-off (any message or command that says so): `Signed off: <date> (user)` at the top of `review-notes.md`,
   Status row `signed off <date>`. A tweak session never starts Stage 4.
+- **Push to live** (Draft page and push): only on the user's word, at the sign-off or any time after; a tweak session may
+  push when its command or the user says so. Until then every round saves on the draft.
 
 ## All three pages at once
 One list of changes for every page of a country (`/all-pages <Country>`, any agent: `All pages job: <Country> …`;
@@ -189,10 +224,11 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
 - **Learn:** the same item on all three pages is usually *every product* → `shared/rules/` (and each starter default),
   but only when the user said "always" / "never" or it corrects a rule; otherwise one-off per page, as Stage 3 says.
   A look change that is right for one site's three pages → each `P/DESIGN.md`.
-- **Never** a stage other than tweaks here: building, publishing a draft and photos stay in each product's own job.
+- **Never** a stage other than tweaks here: building, publishing or pushing a draft and photos stay in each product's own job.
 - **End:** commit; one line per page: live / draft saved / nothing, and its sha; the next command.
 
 ## Stage 4 · Photos (last)
+- The photos go on the page the work is on (`job.py` → page id): the draft while it exists, then push again.
 - **Special run, live photos approved as final** (user, Taiwan 2026-12-01: "No need to write the image prompts … I approve all
   the photos in the live web"): no slots measured, no `image-prompts.md`. Mark the page's photos final in one call:
   `kti.finalPhotos(ID, [{slot, file, alt}], {expectSha, formId})` with each photo's own Media Library alt text (it keeps the
@@ -241,7 +277,7 @@ files against `DOMAIN.md` and the git history. Append an *Audit check* section w
 | 1 | 2026-11-27 | 2 | First paste on 79787 (sha 1efc95c88497a89d), options + SEO set, report clean at 5 widths | live |
 ```
 The product's **Status** row in `C/DOMAIN.md` holds exactly one of: `not started` · `section map approved <date>` ·
-`built <date> (live|draft)` · `signed off <date>` · `done <date>` (older pages: *Live, checked <date>* = done). `job.py`
+`built <date> (draft)` · `built <date> (live, pushed)` · `signed off <date>` · `done <date>` (older pages: *Live, checked <date>* = done). `job.py`
 reads it, with the files, to find the stage.
 
 ## Token rules
@@ -262,7 +298,7 @@ most (2026-11-26).
 ## Products at a glance
 | | Lunch Talks | Customized | Corporate Training Courses | Leadership mother page |
 |---|---|---|---|---|
-| Page | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | a new page the agent creates | the existing *21st Century Skills in the Workplace* course page | a new **draft** page; pushed onto the existing live page on the user's word |
+| Page (new countries: a **draft page**, pushed onto the live page on the user's word) | live page: the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | live page: the domain's Customized page, if any (none: the draft is published) | live page: the *21st Century Skills in the Workplace* course page | live page: *Leadership Training Courses in [Country]* |
 | Words | the staging post (mock-ups = design only) | the checklist + mock-up copy for gaps | the checklist + the old page's course facts + mock-up copy | the checklist + the live page's real course list + mock-up copy |
 | Checklist | `lunch-talk-checklist.md` (13) | `customized-checklist.md` (12) | `course-checklist.md` (28 + footer) | `leadership-checklist.md` (20 + enquiry + footer) |
 | Wrapper · ids | `.lt-page` · `lt-…` | `.ct-page` · `ct-…` | `.ctc-page` · `ctc-…` | `.ml-page` · `ml-…` |
@@ -272,4 +308,4 @@ most (2026-11-26).
 | Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) | the domain's Customized form, reused |
 | Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` | `leadership-training-<country>-<section>.webp` |
 | Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) | ~6 per page |
-| Saving | Update (published) | draft saves; publish when the user says; then Update | Update (published) | draft saves only; "push to live" copies the draft onto the live page (Elementor or Avada) |
+| Saving | draft saves; `kti.push` on "push to live" (pages built before 2026-12-02: Update the live page) | draft saves; push (or publish) on the user's word | as Lunch Talks | as Lunch Talks |

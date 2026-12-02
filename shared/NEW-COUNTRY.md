@@ -24,9 +24,9 @@ It never prompts and never touches a website; `new` and `add-product` never over
 
 | Product key | Folder | Form to export (`shared/rules/forms.md`) | Page target |
 |---|---|---|---|
-| `lunch-talks` | `countries/<C>/lunch-talks/` | India **82478** (`shared/rules/forms.md`) | the existing staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
-| `customized` | `countries/<C>/customized-corporate/` | Pakistan **84464** | a new page, created by the agent at Stage 2 |
-| `courses` | `countries/<C>/corporate-training/` | Taiwan **82783** (the course form) | the domain's live *21st Century Skills in the Workplace* course page |
+| `lunch-talks` | `countries/<C>/lunch-talks/` | India **82478** (`shared/rules/forms.md`) | live page: the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk*; the work: a new draft page, pushed onto it |
+| `customized` | `countries/<C>/customized-corporate/` | Pakistan **84464** | a new draft page (Stage 2): pushed onto the site's Customized page, or published if there is none |
+| `courses` | `countries/<C>/corporate-training/` | Taiwan **82783** (the course form) | live page: the *21st Century Skills in the Workplace* course page; the work: a new draft page, pushed onto it |
 | `leadership` | `countries/<C>/motherpages-leadership/` | none: reuses the domain's Customized form | a new draft page (Stage 2); the live *Leadership Training Courses in <Country>* page is backed up and only replaced on "push to live" |
 
 ## Guardrails
@@ -95,15 +95,19 @@ If the country already has a map, check its cities match the *Cities* row and yo
 
 ### N5 · Page target
 - `lunch-talks`: find the staging post (`kti.find('Fear Of Networking')`) and record its title, URL, post ID, edit URL
-  and template. Also whether the Customized page and a privacy page exist (published).
-- `customized`: confirm **no Customized page exists** yet (if one does, stop and ask) and that the slug
-  `customized-corporate-training-in-<country>` is free.
+  and template; check the draft slug `<its slug>-draft` is free. Also whether the Customized page and a privacy page
+  exist (published).
+- `customized`: is there a Customized page already (`kti.find('Customized Corporate Training')`)? Yes → record it as the
+  live page (post ID, URL, builder, template) and check the draft slug `customized-corporate-training-in-<country>-draft`
+  is free. No → check the slug `customized-corporate-training-in-<country>` is free (the draft takes it).
 - `leadership`: the live *Leadership Training Courses in <Country>* page (post ID, builder, template), the draft slug
   `leadership-training-courses-in-<country>-draft` free, the Customized form ID to reuse
   (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → Stage 0). No map needed.
 - `courses`: the domain's live *21st Century Skills in the Workplace Training Course in <Country>* page: post ID, edit
-  URL, status, template (not found → ask). The per-country content of its part: currency and the 4 prices from the
+  URL, status, template (not found → ask); the draft slug `<its slug>-draft` free. The per-country content of its part: currency and the 4 prices from the
   domain's own course pages (**never invented**; none published → ask), and the top 6 course category pages.
+- **Every product** works on a draft page from Stage 2 and changes the live page only by the push, on the user's word
+  (user, 2026-12-02: `shared/PIPELINE.md` → Draft page and push).
 - `kti.page(<ID>)` on an existing page: `revisions` > 0 means WordPress keeps revisions (record it in the *Revisions*
   row). Revisions off → say so: then the backup is the only way back.
 

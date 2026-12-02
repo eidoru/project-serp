@@ -12,12 +12,13 @@
 // saved as a draft. WordPress keeps a revision of every save (kti.page shows how many), and live-page.html on disk holds
 // the page as it was before the job's first change. Before every save: the sha you pass must be the one saved now
 // (nobody else changed the page) and kti.lint must pass. After it: the saved sha is read back. A draft is published only
-// when the user says so in chat (kti.settings … {publish: true}). Nothing here deletes anything, changes Visibility,
+// when the user says so in chat (kti.settings … {publish: true}); a new country's draft page is pushed onto the live page
+// only then too (kti.push, shared/PIPELINE.md → Draft page and push, user 2026-12-02). Nothing here deletes anything, changes Visibility,
 // changes a published page's slug, or saves another page than the ID given.
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-02e';
+kti.version = '2026-12-02f';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -164,13 +165,13 @@ kti.elLayout = async fromId => {
 kti.elCreate = async ({ title, slug, html, formId = null, layoutFrom, template = 'elementor_header_footer' }) => {
   if (!title || !slug || !html || !layoutFrom) throw new Error('kti.elCreate({title, slug, html, layoutFrom}) needs all four');
   const src = html.startsWith('kti:') ? kti.load(html.slice(4)) : html;
-  const taken = await kti.rest(`pages?slug=${encodeURIComponent(slug)}&status=publish,draft,private,pending,future&_fields=id,status`);
-  if (taken.length) throw new Error(`slug ${slug} is taken by page ${taken[0].id} (${taken[0].status}): stop and ask the user`);
+  await slugFree(slug, await kti.base(layoutFrom));
   const lint = kti.lint(src, { formId, strict: true });
   if (lint.errors.length) throw new Error('lint: ' + lint.errors.join(' · '));
   const data = kti.elEncode(src), lay = await kti.elLayout(layoutFrom);
   const meta = { ...lay.meta, _elementor_edit_mode: 'builder', _elementor_template_type: 'wp-page', _elementor_data: data };
-  const p = await kti.rest('pages', { method: 'POST', json: { title, slug, status: 'draft', template, content: src, meta } });
+  const type = await kti.base(layoutFrom);
+  const p = await kti.rest(type, { method: 'POST', json: { title, slug, status: 'draft', template, content: src, meta } });
   const flush = await kti.elFlush(p.id);                 // Elementor's own save once: version meta, CSS, no stale copy later
   return { ...(await saved(p.id, src, null, lint.warnings, { flushed: flush.flushed })), slug: p.slug, slugOk: p.slug === slug, template: p.template,
     astraFrom: layoutFrom, edit: `${location.origin}/wp-admin/post.php?post=${p.id}&action=edit`,
@@ -184,10 +185,30 @@ kti.elPut = (id, src, opts = {}) => kti.saveHtml(id, src.startsWith('kti:') ? kt
 // rewrites it as plain text) and the template and theme meta it resets (it cleared template elementor_header_footer and
 // Astra's site-post-title "disabled", so the theme printed a second H1: Nigeria 11702, 2026-12-02). The status is kept.
 // kti.saveHtml / elCreate call it after every Elementor save.
-kti.elFlush = async id => {
+// The template and theme meta it puts back are the ones it reads at its start, with a FLOOR (idea 47, 2026-12-02): a save
+// that failed half-way (Cloudflare 524 → 520 on Nigeria, twice) had already let Elementor blank them, so "what it read"
+// was blank too. A blank template or a blank house meta key is therefore taken from EL_HOUSE (the layout every one of our
+// Elementor pages has: DOMAIN.md → Page options to set), or from opts.layout = {template, meta} when a page differs.
+const EL_HOUSE = { template: 'elementor_header_footer', meta: { 'site-post-title': 'disabled', 'site-content-layout': 'page-builder',
+  'ast-site-content-layout': 'full-width-container', 'site-sidebar-layout': 'no-sidebar', 'ast-featured-img': 'disabled' } };
+const blank = v => v == null || v === '' || v === 'default';
+const elWant = (p, layout = EL_HOUSE) => {                // the template + theme meta page p must keep
+  const meta = {};
+  for (const [k, v] of Object.entries(p.meta || {})) if (!/^_elementor|^_joinchat$|^footnotes$/.test(k) && v != null) meta[k] = v;
+  for (const [k, v] of Object.entries(layout.meta || {})) if (k in (p.meta || {}) && blank(meta[k])) meta[k] = v;
+  return { template: blank(p.template) ? layout.template : p.template, meta };
+};
+kti.elLayoutCheck = p => {                               // what an Elementor page of ours is missing (kti.page shows it)
+  const miss = [];
+  if (p.template !== EL_HOUSE.template) miss.push(`template ${p.template || '(default)'}`);
+  for (const [k, v] of Object.entries(EL_HOUSE.meta)) if (k in (p.meta || {}) && p.meta[k] !== v) miss.push(`${k} ${p.meta[k] || '(blank)'}`);
+  return miss;
+};
+kti.elFlush = async (id, { layout } = {}) => {
   const p = await kti.rest(`${await kti.base(id)}/${id}?context=edit&_fields=status,content,meta,template`);
   const html = kti.elDecode(p.meta?._elementor_data);
   if (html == null) throw new Error(`page ${id} is not an Elementor page of ours`);
+  const want = elWant(p, layout || EL_HOUSE);
   const adm = await (await fetch('/wp-admin/edit.php?post_type=page', { credentials: 'same-origin', cache: 'no-store' })).text();
   const cfg = adm.match(/elementorCommonConfig\s*=\s*(\{[\s\S]*?\});/);
   const nonce = cfg && JSON.parse(cfg[1]).ajax?.nonce;
@@ -202,14 +223,19 @@ kti.elFlush = async id => {
   if (a.status !== p.status) throw new Error(`Elementor's save changed the status of ${id}: ${p.status} → ${a.status}`);
   const fix = {}, metaFix = {};
   if (a.content?.raw !== html) fix.content = html;
-  if (a.template !== p.template) fix.template = p.template;
-  for (const [k, v] of Object.entries(p.meta || {})) if (!/^_elementor|^_joinchat$|^footnotes$/.test(k) && v != null && JSON.stringify(a.meta?.[k]) !== JSON.stringify(v)) metaFix[k] = v;
+  if (a.template !== want.template) fix.template = want.template;
+  for (const [k, v] of Object.entries(want.meta)) if (JSON.stringify(a.meta?.[k]) !== JSON.stringify(v)) metaFix[k] = v;
   if (Object.keys(metaFix).length) fix.meta = metaFix;
-  if (Object.keys(fix).length) await kti.rest(`${await kti.base(id)}/${id}`, { method: 'POST', json: fix });
+  for (let i = 1; Object.keys(fix).length; i++) {       // the put-back is the step a 520 must not skip: retry it
+    try { await kti.rest(`${await kti.base(id)}/${id}`, { method: 'POST', json: fix }); break; }
+    catch (e) { if (!/HTTP 5\d\d/.test(e.message) || i === 3) throw e; await kti.wait(4000); }
+  }
   const b = await kti.rest(`${await kti.base(id)}/${id}?context=edit&_fields=template,meta`);
   const lost = Object.keys(metaFix).filter(k => JSON.stringify(b.meta?.[k]) !== JSON.stringify(metaFix[k]));
-  if (b.template !== p.template || lost.length) throw new Error(`after Elementor's save, ${id} lost template/meta: ${b.template} · ${lost.join(', ')}`);
-  return { id, flushed: ok, status: a.status, restored: Object.keys(fix).filter(k => k !== 'meta').concat(Object.keys(metaFix)) };
+  if (b.template !== want.template || lost.length) throw new Error(`after Elementor's save, ${id} lost template/meta: ${b.template} · ${lost.join(', ')}: run kti.elFlush(${id}) again`);
+  const floor = [...(blank(p.template) ? ['template'] : []), ...Object.keys(EL_HOUSE.meta).filter(k => k in (p.meta || {}) && blank(p.meta[k]))];
+  return { id, flushed: ok, status: a.status, restored: Object.keys(fix).filter(k => k !== 'meta').concat(Object.keys(metaFix)),
+    ...(floor.length ? { fromHouse: floor } : {}) };
 };
 
 // ---------------------------------------------------------------- read
@@ -229,7 +255,8 @@ kti.page = async id => {
   return { id: p.id, status: p.status, website: p.status === 'publish' ? 'live' : p.status, title: p.title?.raw,
     link: p.link, slug: p.slug, modified: p.modified, template: p.template, featured: p.featured_media,
     builder: dp.kind, codeBlocks: kti.blocks(raw).length, rawBytes: size(raw), rawSha: await kti.sha(raw),
-    ...(dp.kind === 'elementor' ? { contentInStep: dp.contentInStep, widgets: elWidgets(dp.data).widgets.map(w => w.widgetType).join(' · ') } : {}),
+    ...(dp.kind === 'elementor' ? { contentInStep: dp.contentInStep, widgets: elWidgets(dp.data).widgets.map(w => w.widgetType).join(' · '),
+      layoutMissing: kti.elLayoutCheck(p) } : {}),   // [] = template + Astra meta as every Elementor page of ours (idea 47)
     sha: html == null ? null : await kti.sha(html), bytes: html == null ? null : size(html),
     revisions: +rv.headers.get('X-WP-Total') || 0, kti: kti.version };
 };
@@ -372,17 +399,76 @@ kti.undo = async (id, opts = {}) => {                  // put back the HTML save
   const { sha } = await kti.html(id);
   return kti.saveHtml(id, old, { ...opts, expectSha: sha, force: opts.force });
 };
-// A new Customized page: a draft with one Code Block, made by REST (no editor needed). Refuses a taken slug.
-kti.create = async ({ title, slug, html, template = '100-width.php', encoded = true, formId = null }) => {
-  if (!title || !slug || !html) throw new Error('kti.create({title, slug, html}) needs all three');
+const slugFree = async (slug, type = 'pages') => {
+  const taken = await kti.rest(`${type}?slug=${encodeURIComponent(slug)}&status=publish,draft,private,pending,future&_fields=id,status`);
+  if (taken.length) throw new Error(`slug ${slug} is taken by ${type.slice(0, -1)} ${taken[0].id} (${taken[0].status}): stop and ask the user`);
+};
+// The DRAFT page of a job, Avada sites (user, 2026-12-02: every product's new country works on a new draft page, pushed
+// to the live page when the user is satisfied: shared/PIPELINE.md → Draft page and push). One Code Block, made by REST.
+// like: the live page's ID → the draft is the same type (a Lunch Talk staging post may be a post) and takes its template
+// unless one is given. Refuses a taken slug. Never publishes.
+kti.create = async ({ title, slug, html, template, like = null, encoded = true, formId = null }) => {
+  if (!title || !slug || !html) throw new Error('kti.create({title, slug, html, like}) needs title, slug and html');
   const src = html.startsWith('kti:') ? kti.load(html.slice(4)) : html;
-  const taken = await kti.rest(`pages?slug=${encodeURIComponent(slug)}&status=publish,draft,private,pending,future&_fields=id,status`);
-  if (taken.length) throw new Error(`slug ${slug} is taken by page ${taken[0].id} (${taken[0].status}): stop and ask the user`);
+  const type = like ? await kti.base(like) : 'pages';
+  await slugFree(slug, type);
   const lint = kti.lint(src, { formId, strict: true });
   if (lint.errors.length) throw new Error('lint: ' + lint.errors.join(' · '));
-  const p = await kti.rest('pages', { method: 'POST', json: { title, slug, status: 'draft', template, content: kti.wrap(src, encoded) } });
-  return { ...(await saved(p.id, src, null, lint.warnings)), slug: p.slug, slugOk: p.slug === slug,
-    edit: `${location.origin}/wp-admin/post.php?post=${p.id}&action=edit` };
+  const tpl = template || (like && (await kti.rest(`${type}/${like}?context=edit&_fields=template`)).template) || '100-width.php';
+  const p = await kti.rest(type, { method: 'POST', json: { title, slug, status: 'draft', template: tpl, content: kti.wrap(src, encoded) } });
+  return { ...(await saved(p.id, src, null, lint.warnings)), slug: p.slug, slugOk: p.slug === slug, type, template: p.template,
+    edit: `${location.origin}/wp-admin/post.php?post=${p.id}&action=edit`,
+    preview: `${location.origin}/?${type === 'posts' ? 'p' : 'page_id'}=${p.id}&preview=true` };
+};
+// PUSH the draft onto the live page (idea 48; only when the user says so in chat). Every product, Avada or Elementor:
+// the live page gets the draft's saved content (Avada: the Code Block container; Elementor: _elementor_data + content +
+// edit mode), its template and theme meta (Elementor/Astra), and its featured image if it has one. Kept on the live page:
+// title, slug, status, parent, author, Yoast (unless the user asked). Refuses when:
+//   expectSha ≠ the draft's page sha (the last audit row) · expectLive ≠ the live page's rawSha now (the sha of its saved
+//   content: the backup's `live-page` sha before the first push, the last push's `rawSha` after) · the live page is not
+//   published (pass {anyStatus: true} only for a test page) · the draft fails kti.lint.
+// Avada: the page options (title bar, footer, slideshow) are not in REST: the result's `next` says to run kti.options()
+// + kti.editorSave({expectId: live}) in a fresh editor tab of the live page (once, after the first push).
+kti.push = async (draftId, liveId, { expectSha, expectLive, formId = null, featured = true, anyStatus = false } = {}) => {
+  if (!expectSha || !expectLive) throw new Error('kti.push(draft, live, {expectSha: <draft sha, last audit row>, expectLive: <live rawSha now>})');
+  if (+draftId === +liveId) throw new Error('draft and live are the same page');
+  const dBase = await kti.base(draftId), lBase = await kti.base(liveId);
+  const F = 'id,status,slug,parent,title,link,content,meta,template,featured_media';
+  const d = await kti.rest(`${dBase}/${draftId}?context=edit&_fields=${F}`), l = await kti.rest(`${lBase}/${liveId}?context=edit&_fields=${F}`);
+  const dp = decodePage(d);
+  if (dp.html == null) throw new Error(`draft ${draftId} is not a page of ours (one Code Block or our Elementor widgets)`);
+  const dSha = await kti.sha(dp.html), lRaw = await kti.sha(l.content?.raw || '');
+  if (dSha !== expectSha) throw new Error(`draft ${draftId} is ${dSha}, not ${expectSha}: read it again`);
+  if (lRaw !== expectLive) throw new Error(`live ${liveId} content is ${lRaw}, not ${expectLive}: someone changed the live page: stop and tell the user`);
+  if (l.status !== 'publish' && !anyStatus) throw new Error(`live ${liveId} is ${l.status}, not published: check the IDs in DOMAIN.md`);
+  const lint = kti.lint(dp.html, { formId });
+  if (lint.errors.length) throw new Error('lint (draft): ' + lint.errors.join(' · '));
+  const el = dp.kind === 'elementor', json = { content: d.content.raw, template: d.template };
+  let layout = null;
+  if (el) {
+    const theme = elWant(d).meta;                         // the draft's Astra meta, with the house floor
+    json.meta = { ...theme, _elementor_data: d.meta._elementor_data, _elementor_edit_mode: 'builder', _elementor_template_type: 'wp-page' };
+    for (const k of Object.keys(json.meta)) if (!(k in (l.meta || {}))) delete json.meta[k];   // only keys this site registers
+    layout = { template: blank(d.template) ? EL_HOUSE.template : d.template, meta: theme };
+    json.template = layout.template;
+  }
+  if (featured && d.featured_media) json.featured_media = d.featured_media;
+  localStorage.setItem('kti:undo-push:' + liveId, JSON.stringify({ at: new Date().toISOString(), content: l.content?.raw, template: l.template,
+    featured_media: l.featured_media, meta: el ? Object.fromEntries(Object.keys(json.meta).map(k => [k, l.meta?.[k]])) : null }));
+  try { await kti.rest(`${lBase}/${liveId}`, { method: 'POST', json }); }
+  catch (e) { if (!/HTTP 5\d\d/.test(e.message)) throw e; await kti.wait(4000); }   // a 520 may still have saved: read back
+  const flush = el ? await kti.elFlush(liveId, { layout }) : null;
+  const a = await kti.rest(`${lBase}/${liveId}?context=edit&_fields=${F}`), ap = decodePage(a);
+  const got = ap.html == null ? null : await kti.sha(ap.html);
+  if (got !== dSha) throw new Error(`pushed, but live ${liveId} reads ${got} ≠ ${dSha}: check it (kti.page; the old content is in localStorage kti:undo-push:${liveId} and the revisions)`);
+  const kept = ['status', 'slug', 'parent'].filter(k => a[k] !== l[k]);
+  if (a.title?.raw !== l.title?.raw) kept.push('title');
+  if (kept.length) throw new Error(`the push changed the live page's ${kept.join(', ')}: put it back (WordPress → the page)`);
+  return { live: liveId, draft: draftId, website: 'live (pushed)', sha: dSha, rawSha: await kti.sha(a.content?.raw || ''), before: lRaw,
+    builder: dp.kind, template: a.template, featured: a.featured_media, warnings: lint.warnings,
+    ...(flush ? { flushed: flush.flushed, layoutMissing: kti.elLayoutCheck(a) } : {}),
+    next: el ? `kti.report('${new URL(a.link || l.link || location.origin).pathname}') logged out`
+      : `fresh editor tab: post.php?post=${liveId}&action=edit → kti.options() + kti.editorSave({expectId: ${liveId}}) (first push), then kti.report logged out` };
 };
 // Template, featured image, and publishing a draft (publish: true only when the user said so in chat).
 kti.settings = async (id, { template, featured, publish = false } = {}) => {
@@ -577,7 +663,9 @@ kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000
   const u = new URL(url, location.origin);
   if (u.origin !== location.origin) throw new Error('run it in a tab of the same site');
   u.searchParams.set('kti', Date.now());
-  const html = loggedOut ? await (await fetch(u, { credentials: 'omit', cache: 'no-store' })).text() : null;
+  // the page's HTML is fetched here and given to each frame as srcdoc, signed in or not: with the pane hidden, frames
+  // loaded by src never fired (Nigeria leadership, 2026-12-02, idea 47)
+  const html = await (await fetch(u, { credentials: loggedOut ? 'omit' : 'same-origin', cache: 'no-store' })).text();
   const one = w => new Promise(res => {
     const f = document.createElement('iframe');
     f.style.cssText = `position:fixed;left:-${w + 50}px;top:0;width:${w}px;height:${height}px;border:0;visibility:hidden`;
@@ -586,7 +674,6 @@ kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000
       if (done) return; done = true;
       try {
         const d = f.contentDocument;
-        if (!html) d.head.insertAdjacentHTML('beforeend', '<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style>');
         d.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
         await Promise.race([Promise.all([...d.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), kti.wait(wait)]);
         await kti.wait(300);
@@ -598,7 +685,7 @@ kti.layoutAt = async (url, widths = [320, 375, 768, 1440, 1920], { height = 1000
     setTimeout(finish, wait + 8000);
     // no scrollbar in the frame, so the page gets the full width (phones have overlay scrollbars)
     const noBar = '<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style>';
-    if (html) f.srcdoc = html.replace(/<head([^>]*)>/i, `<head$1><base href="${u.href}">${noBar}`); else f.src = u.href;
+    f.srcdoc = html.replace(/<head([^>]*)>/i, `<head$1><base href="${u.href}">${noBar}`);
     document.body.appendChild(f);
   });
   const out = [];
@@ -733,8 +820,8 @@ kti.formImport = async json => {
 
 kti.help = () => ({ version: kti.version,
   read: 'page(id) · html(id) · grep(id, pattern, {ctx}) · backup(id) · find(q) · media(name)',
-  elementor: 'elCreate({title, slug, html, layoutFrom, formId}) · elPut(id, html|"kti:key", {expectSha, formId}) · elFlush(id) · elSplit / elJoin / elDecode / elEncode (edit, grep, html, page, undo work on Elementor pages too)',
-  save: 'edit(id, [[find, replace], …], {expectSha, formId}) · put(id, html|"kti:key", {expectSha} | {wrap: true, expectRaw}) · create({title, slug, html}) · settings(id, {template, featured, publish}) · alt([{id, alt}]) · finalPhotos(id, list, {expectSha}) · undo(id)',
+  elementor: 'elCreate({title, slug, html, layoutFrom, formId}) · elPut(id, html|"kti:key", {expectSha, formId}) · elFlush(id, {layout}) · elLayoutCheck(p) · elSplit / elJoin / elDecode / elEncode (edit, grep, html, page, undo work on Elementor pages too)',
+  save: 'edit(id, [[find, replace], …], {expectSha, formId}) · put(id, html|"kti:key", {expectSha} | {wrap: true, expectRaw}) · create({title, slug, html, like}) (the draft page) · push(draft, live, {expectSha, expectLive, formId}) (only on the user’s word) · settings(id, {template, featured, publish}) · alt([{id, alt}]) · finalPhotos(id, list, {expectSha}) · undo(id)',
   editor: 'options() · seo({title, description, keyphrase, breadcrumbs}) · editorSave({expectId}) · seoMeta(id, {title, description, keyphrase, breadcrumbs}) (block editor, no editor opened)',
   check: 'lint(html) · layout() · go(selector) · layoutAt(url, widths) · slotsAt(url, widths) · check(url) · report(url, widths) · siteCheck(paths)',
   bridge: 'receive() · load(key) · toDisk(key, text)', forms: 'formExport(id) · formImport(json|"kti:key")' });

@@ -78,6 +78,9 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Staging page URL | |
 | Staging post ID | ← different on every domain, look it up in wp-admin |
 | Staging edit URL | https://<country>.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft post ID | ← the job's draft page, created at Stage 2 (`shared/PIPELINE.md` → Draft page and push) |
+| Draft preview URL | https://<country>.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date, draft sha → live rawSha, when the user says "push to live" |
 | Lunch Talk form ID | (reuse it on every talk of this domain) |
 | Final images | |
 | Brand accent colour | |
@@ -93,10 +96,12 @@ other answer here with its date.
 | Status | not started |
 | Page title (= H1) | Customized Corporate Training in <Country> |
 | Page slug | customized-corporate-training-in-<country> |
-| Page post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Page post ID | ← the live Customized page if the site has one (Stage 0); else the draft's ID once it is published |
 | Page edit URL | https://<country>.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Preview URL | https://<country>.knowlesti.com/?page_id=<ID>&preview=true |
-| Live URL | ← filled in when the page is published (on the user's word) |
+| Draft post ID | ← the job's draft page, created at Stage 2 (`shared/PIPELINE.md` → Draft page and push) |
+| Draft preview URL | https://<country>.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date, draft sha → live rawSha, when the user says "push to live" |
+| Live URL | ← the live page (Stage 0), or filled in when the draft is published (on the user's word) |
 | Customized form ID | (reuse on every Customized page of this domain) |
 | Final images | |
 | Featured image · Yoast | |
@@ -114,6 +119,9 @@ note any other answer here with its date.
 | Course staging page URL | https://<country>.knowlesti.com/21st-century-skills-in-the-workplace-training-course-in-<country-slug>/ |
 | Course staging post ID | ← different on every domain, look it up (Stage 0) |
 | Course staging edit URL | https://<country>.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft post ID | ← the job's draft page, created at Stage 2 (`shared/PIPELINE.md` → Draft page and push) |
+| Draft preview URL | https://<country>.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date, draft sha → live rawSha, when the user says "push to live" |
 | Course form ID | (a course copy of the domain's Customized form, `shared/rules/forms.md`) |
 | Currency | (as the domain's course pages show prices) |
 | Prices (Lunch Talk 1h · Half Day · Full Day · 2 Days) | (from the domain's existing course pages; only if none shows them, the user; **never invented**) |

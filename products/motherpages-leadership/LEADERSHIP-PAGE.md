@@ -62,7 +62,7 @@ Flexible delivery: the **country map** (the country's one map, `C/map/`).
 ## What differs from the other products
 | Topic | Leadership mother page |
 |---|---|
-| Page | a **new draft page**, then "push to live" onto the existing page (the other products build on one page) |
+| Page | a **new draft page**, then "push to live" onto the existing page (since 2026-12-02 every product's new country does the same: `shared/PIPELINE.md` → Draft page and push) |
 | H1 | "Leadership Training Courses in [Country]" (the live page's title); hero eyebrow = the mock-up's label (U23 allows it: product label) |
 | Sections | 20 + footer (`rules/leadership-checklist.md`), plus the enquiry section the mock-ups lack |
 | Courses | every course on the page is a real course page from `P/course-catalogue.md`; the catalogue groups **all** of them into areas (Nigeria: 9 since 2026-12-02, user: *"increase the number of categories"*). On the reference layout the area list sets the course list's height: pick the number of areas so All + the areas is as tall as 8 rows of courses (Nigeria: 10 buttons = 8 rows at 1440), and the section keeps that height whatever is filtered (user, 2026-12-02) |
@@ -100,6 +100,9 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
     the CSS, then `content`, the template and the Astra meta that Elementor's save resets are put back (it set the
     template to default and showed the theme's title as a second H1 until this was added). About 20 s on Nigeria: in the
     browser tool, start a save as a promise into `window._x` and read it in the next call (45 s tool limit).
+    Since kti 2026-12-02f (idea 47): a blank template or house Astra key (a save that failed half-way) is put back from the
+    house values (`elementor_header_footer`, `site-post-title: disabled`, page-builder, full width, no sidebar, featured
+    image off), the put-back retries on a 5xx, and `kti.page` lists anything missing as `layoutMissing`.
   - **Yoast** (block editor, fields not in REST): `kti.seoMeta(id, {title, description, keyphrase, breadcrumbs})` posts
     the edit page's meta-box forms (the block editor's own meta-box save) with the Yoast fields, never the content, and
     puts back anything else that changed; it returns what the page now prints.
@@ -110,12 +113,10 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
 ## Push to live (only when the user says "push to live")
 1. `kti.page` on the draft (sha = the last audit row) and on the live page (its `_elementor_data` sha = the backup's, or a
    later push's: else someone changed the live page: stop and say so).
-2. Copy the draft's `_elementor_data`, `content`, template and Astra meta onto the live post ID; clear its Elementor CSS
-   cache; never change the live page's slug, status, parent or Yoast fields unless the user asked.
-   How (Nigeria, 2026-12-02): one REST POST to the live ID with `content`, `template`, `meta._elementor_data` (the draft's,
-   as saved), `_elementor_edit_mode: builder`, `_elementor_template_type: wp-page` and the Astra title meta, then
-   `kti.elFlush(liveId)` and read back (content sha = the draft's). `kti.elPut` refuses the first push (the live content is
-   not ours yet): idea 48.
+2. `kti.push(draftId, liveId, {expectSha, expectLive, formId})` (idea 48, 2026-12-02: the steps Nigeria's first push did
+   by hand): the draft's `_elementor_data`, `content`, template and Astra meta onto the live ID, `kti.elFlush`, read back
+   (live sha = the draft's). The live page's slug, status, parent, title and Yoast stay unless the user asked.
+   `expectLive` = the live page's `rawSha` (the backup's content sha before the first push).
 3. `kti.report` on the live URL (logged out, 5 widths); audit row `Push <n>: draft <sha> → live`; Status row
    `built <date> (live, pushed)` before Stage 4 (2026-12-02: `live …` reads as *done* in `job.py`, which then skips the
    sign-off and the photos), `done <date>` after it; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.

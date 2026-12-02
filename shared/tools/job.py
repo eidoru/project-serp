@@ -20,19 +20,19 @@ PIPE = "shared/PIPELINE.md"
 PRODUCTS = {
     "lunch-talks": {"dir": "lunch-talks", "title": "Lunch Talks", "guide": "products/lunch-talks/LUNCH-TALK.md",
                     "checklist": "products/lunch-talks/rules/lunch-talk-checklist.md", "cmd": "/lunch-talk",
-                    "id": "staging post id", "form": "lunch talk form id", "nc": "lunch-talks"},
+                    "live": "staging post id", "form": "lunch talk form id", "nc": "lunch-talks"},
     "customized": {"dir": "customized-corporate", "title": "Customized Corporate Training",
                    "guide": "products/customized-corporate/CUSTOMIZED-PAGE.md",
                    "checklist": "products/customized-corporate/rules/customized-checklist.md", "cmd": "/customized-page",
-                   "id": "page post id", "form": "customized form id", "nc": "customized"},
+                   "live": "page post id", "form": "customized form id", "nc": "customized"},
     "courses": {"dir": "corporate-training", "title": "Corporate Training Courses",
                 "guide": "products/corporate-training/COURSE-PAGE.md",
                 "checklist": "products/corporate-training/rules/course-checklist.md", "cmd": "/course-page",
-                "id": "course staging post id", "form": "course form id", "nc": "courses"},
+                "live": "course staging post id", "form": "course form id", "nc": "courses"},
     "leadership": {"dir": "motherpages-leadership", "title": "Leadership Mother Page",
                    "guide": "products/motherpages-leadership/LEADERSHIP-PAGE.md",
                    "checklist": "products/motherpages-leadership/rules/leadership-checklist.md", "cmd": "/leadership-page",
-                   "id": "draft post id", "form": "enquiry form id", "nc": "leadership"},
+                   "live": "live post id", "form": "enquiry form id", "nc": "leadership"},
 }
 ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
@@ -199,11 +199,16 @@ def one(key, a, show=True):
         rows = {nc.norm(f): v for _, f, v in nc.rows(parts.get(P["nc"], ""))}
         crow = {nc.norm(f): v for _, f, v in nc.rows(parts.get("country", ""))}
         site = re.search(r"https://[^\s)`|]+", crow.get("site url", "")) if crow else None
+        pid = lambda v: (re.search(r"\d{3,}", v or "") or [None])[0]
+        drow = rows.get("draft post id", "")
+        draft = None if re.search(r"\btrash|\bdeleted\b|\bnone\b|^\s*n/?a\b", drow.lower()) else pid(drow)
+        live = pid(rows.get(P["live"], ""))
         res["facts"] = {"site": site.group(0).rstrip("/") if site else None,
-                        # leadership: once the draft is trashed after a push, the work goes on the live page
-                        "page id": (re.search(r"\d{3,}", rows.get(
-                            "live post id" if re.search(r"\btrash|\bdeleted\b", rows.get(P["id"], "").lower()) and rows.get("live post id")
-                            else P["id"], "")) or [None])[0] if rows else None,
+                        # the page the work goes on (user, 2026-12-02: every product's new country works on a DRAFT
+                        # page, pushed to the live page on the user's word): the draft while one exists, else the live page
+                        "page id": (draft or live) if rows else None,
+                        "draft id": draft if rows and draft and draft != live else None,
+                        "live id": live if rows and draft and draft != live else None,
                         "form id": (re.search(r"\d{3,}", rows.get(P["form"], "")) or [None])[0] if rows else None,
                         "template": (re.search(r"`?([\w-]+\.php)`?", crow.get("full-width template name", "")) or [None, None])[1],
                         "status": rows.get("status", "")[:160] if rows else ""}
@@ -223,15 +228,18 @@ def one(key, a, show=True):
             # older pages: "Live, checked <date>" or plain "Live …" (not "… preview only") also mean done
             done = (re.match(r"\W*done\b", status) or "live, checked" in status   # "**done …" too
                     or (re.match(r"\W*live\b", status) and "preview" not in status))
+            f = res["facts"]
+            push = (f' · on "push to live" only: kti.push({f['draft id']}, {f['live id']}, {{expectSha, expectLive}})'
+                    f" (shared/PIPELINE.md → Draft page and push)") if f.get("draft id") and f.get("live id") else ""
             if mine:
                 res.update(stage=0, state="setup open", next=f"finish Stage 0: {res['issues'][0]}")
             elif done:
                 res.update(stage=3, state="done (tweaks only)", next="a tweak list, one per session")
             elif signed:
                 res.update(stage=4, state="layout signed off",
-                           next="images uploaded? → final photos; else measure the slots and write image-prompts.md")
+                           next="images uploaded? → final photos; else measure the slots and write image-prompts.md" + push)
             elif built:
-                res.update(stage=3, state="built, in review", next="a tweak list (one per session) or the sign-off")
+                res.update(stage=3, state="built, in review", next="a tweak list (one per session) or the sign-off" + push)
             elif not any((ROOT / Pd / "templates").glob("template-*.png")):
                 res.update(stage=1, state="waiting for mock-ups",
                            next=f"ask the user to put the mock-ups in {Pd}/templates/ (or pass --templates to add-product)")

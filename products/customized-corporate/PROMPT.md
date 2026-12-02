@@ -12,7 +12,7 @@ Answers (leave a line out to use the default):
 - Testimonials: 3 real reviews from this domain's reviews page (default) | from knowlesti.sg | remove the section
 - Spelling: the domain's (default) | US | UK
 - Photos: ~4, hidden on phones (default) | <other>
-- Publish: when built (the agent publishes the draft after the first build) | after the sign-off | I'll say
+- Push to live (or publish, if the site has no Customized page yet): I'll say (default) | after the sign-off | when built
 - Notes: <anything different, e.g. "skip the testimonials section", "green buttons">
 Map borders: as drawn (default) | wait for my check.
 ```
@@ -21,9 +21,10 @@ included) and its open questions, each with a default.
 
 ## 2 · Build (Stage 2)
 ```
-/customized-page <Country> — section map approved. <Changes …> <publish when built>
+/customized-page <Country> — section map approved. <Changes …> <push when built>
 ```
-The agent creates the page as a draft, saves it, sets SEO and page options, and checks it at 5 widths.
+The agent creates a **draft page**, saves it, sets SEO and page options, and checks it at 5 widths through its preview
+link. The site's live Customized page (if any) is untouched until you say "push to live" (user, 2026-12-02).
 
 ## 3 · Tweaks (Stage 3; one numbered list per session, 3+ items)
 ```
@@ -32,7 +33,14 @@ The agent creates the page as a draft, saves it, sets SEO and page options, and 
 2. Topics — use the mock-up's photos instead of icons.
 3. FAQ — shorten answer 4 to 2 sentences.
 ```
-Add `publish` or `layout signed off` as a last line when you mean it.
+Add `push to live` (or `publish`) or `layout signed off` as a last line when you mean it.
+
+## Push to live (on your word only)
+```
+/customized-page <Country> push — push the draft to the live page.
+```
+The draft page's content replaces the live page's (the old one stays in `live-page.html` and the WordPress revisions);
+the live slug, title and status stay. Later tweaks go on the draft and are pushed again, until you drop the draft.
 
 ## 4 · Photos (Stage 4, the last)
 ```

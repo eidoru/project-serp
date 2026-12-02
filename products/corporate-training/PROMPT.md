@@ -25,7 +25,8 @@ its open questions, each with a default.
 ```
 /course-page <Country> — section map and course facts approved. <Changes …>
 ```
-The agent replaces the old page content (backed up first) and saves straight to the live page, then checks it.
+The agent backs up the live course page, builds the new page on a **draft page** and checks it at 5 widths through its
+preview link. The live page is untouched until you say "push to live" (user, 2026-12-02).
 
 ## 3 · Tweaks (Stage 3; one numbered list per session, 3+ items)
 ```
@@ -35,6 +36,14 @@ The agent replaces the old page content (backed up first) and saves straight to 
 3. FAQ — shorten answer 2 to two sentences.
 ```
 Say whether a tweak is for **this page only** or **every site's course pages** (fixed words, `fixed-content.json`).
+The list's last line may be `layout signed off` and/or `push to live`.
+
+## Push to live (on your word only)
+```
+/course-page <Country> push — push the draft to the live page.
+```
+The draft page's content replaces the live page's (the old one stays in `live-page.html` and the WordPress revisions);
+the live slug, title and status stay. Later tweaks go on the draft and are pushed again, until you drop the draft.
 
 ## 4 · Photos (Stage 4, the last; once per domain)
 ```

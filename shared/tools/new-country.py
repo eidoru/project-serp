@@ -28,18 +28,18 @@ TEMPLATE = ROOT / "shared" / "DOMAIN-TEMPLATE.md"
 PRODUCTS = {
     "lunch-talks": {
         "dir": "lunch-talks", "title": "Lunch Talks",
-        "later": {"status", "final images"},
+        "later": {"status", "final images", "draft post id", "draft preview url", "pushed to live"},
         "form": {"lunch talk form id"},
     },
     "customized": {
         "dir": "customized-corporate", "title": "Customized Corporate Training",
         "later": {"status", "page post id", "page edit url", "preview url", "live url", "final images",
-                  "featured image · yoast"},
+                  "featured image · yoast", "draft post id", "draft preview url", "pushed to live"},
         "form": {"customized form id"},
     },
     "courses": {
         "dir": "corporate-training", "title": "Corporate Training Courses",
-        "later": {"status", "image library"},
+        "later": {"status", "image library", "draft post id", "draft preview url", "pushed to live"},
         "form": {"course form id"},
     },
     # Leadership mother page (products/motherpages-leadership, user 2026-12-02): the work is done on a new DRAFT page,
