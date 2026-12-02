@@ -205,4 +205,11 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
   message when Google's server check fails, so the stored **secret key** does not pair with the site key. Keys are the
   user's (forms.md step 5): re-paste the v2 Checkbox secret for nigeria.knowlesti.com from the "Knowles Domains" sheet.
   Not changed by the agent. The same keys serve the Customized form 8531.
+- **Course list, follow-up (user):** *"some of the kaf-list cards don't follow a fixed size … make sure that all items are of
+  fixed size, and all list items in all categories are fixed in position"*, then *"a slight left padding in All leadership
+  courses compared to the rest"*. Every area now keeps the All grid (8 equal rows; before, a filtered area got rows sized to
+  their text, so one-line names were 38px against 57px): every item 58px in every area, the section 801px throughout. The
+  2px difference came from scroll-snap pulling All 2px left (it can scroll; an area cannot): the snap point now honours the
+  list's own 2px padding, so All and every area start at the same spot. Arrows and dots tested. Live sha 11f75081505e9e33,
+  report clean at 5 widths, logged out.
 

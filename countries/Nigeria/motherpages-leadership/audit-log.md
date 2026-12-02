@@ -17,3 +17,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 11 | 2026-12-02 | 3 | Push 1: draft 11702 da91977331a86e15 → live 5739 (backup shas matched first; template, Astra title meta set; slug, status, Yoast kept); report clean logged out at 5 widths | **live** |
 | 12 | 2026-12-02 | 3 | Draft 11702 moved to the trash (user: "Move to trash", instead of a permanent delete); live 5739 unchanged | draft trashed |
 | 13 | 2026-12-02 | 3 | Live tweaks 1: phone fixes (practice stacked, pager tap size, FAQ height), featured meta at the card foot, +234 on the number's baseline; links all 200; CAPTCHA: secret key mismatch, for the user; report clean logged out (sha 5baa9f5a4d55eea9) | **live** |
+| 14 | 2026-12-02 | 3 | Live tweaks 1 follow-up: course list items one size and one position in every area (8 fixed rows, snap padding 2px); report clean logged out (sha 11f75081505e9e33) | **live** |
