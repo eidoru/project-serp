@@ -117,7 +117,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-03 (draft) |
+| Status | signed off 2026-12-03 |
 | Page title (= H1) | Corporate Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ |
 | Live post ID | **120** (publish, published 2024-04-12, modified 2026-11-16; read from the public page 2026-12-03); never edited until the user says "push to live" |
@@ -138,3 +138,5 @@ otherwise; note any other answer here with its date.
   (no mock-ups); setup done in the product's setup session (catalogue from the public hub; the backup and the section map
   are Stage 1). The site footer's "View All Categories" and the leadership page's related-topic cards link to the hub's
   tabs (`#elementor-tab-title-<n>`): the new page opens the same category from those links.
+- 2026-12-03 (user, sign-off): every open default settled: at the push the live page keeps its own Yoast title and takes
+  the draft's meta description and keyphrase; stand-in photos until Stage 4, on the user's word.

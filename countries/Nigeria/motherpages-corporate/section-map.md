@@ -61,7 +61,7 @@ Leadership · Mentoring & Coaching · Marketing · Organisational Skills (hub: "
 Development · Problem Solving & Decision Making · Sales · Strategy Tools · Teamwork & Collaboration. Each has one new
 line (in the catalogue under its heading).
 
-## Open questions (the build uses the default)
+## Open questions (the build uses the default; all settled with their defaults at the sign-off, 2026-12-03)
 1. **Category lines**: the 14 new one-line descriptions in `course-catalogue.md`. Default: **as written**.
 2. **Popular six** (§4): default **the starter's six** above (user's kickoff: "as the starter picks").
 3. **Stand-in photos**: default **8490** (hero) and **8448** (CTA), different from the leadership page's. Stage 4 only

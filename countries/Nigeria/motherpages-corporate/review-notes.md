@@ -1,5 +1,8 @@
 # Nigeria · Corporate mother page · review notes
 
+Signed off: 2026-12-03 (user: "/motherpages-corporate Nigeria — signed off") · draft 11871 sha ffc06ec952e831f7, stand-in photos until Stage 4; live 120 unchanged until "push to live"
+Settled at sign-off: push → the live page keeps its own Yoast title and takes the draft's meta description and keyphrase (section-map Q6); photos → stand-ins 8490 / 8448 until Stage 4, on the user's word (section-map Q3); phone chip row cut off at the edge (320 / 375) → kept, it scrolls sideways (DESIGN.md)
+
 ## Stage 2 · build (2026-12-03) · draft 11871, sha ffc06ec952e831f7
 
 No mock-ups (user, 2026-12-03): the look is the Nigeria leadership mother page, read at build time (`kti_mother.py`);
