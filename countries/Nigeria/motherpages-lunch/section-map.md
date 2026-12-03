@@ -1,7 +1,5 @@
 # Nigeria · Lunch mother page · section map
 
-Approved: — (waits for the user's answer with the next session's command)
-
 Stage 1, 2026-12-03 (Intake). **No mock-ups** (user, 2026-12-03): the **structure** is the Nigeria leadership mother page
 (`countries/Nigeria/motherpages-leadership/build-page.py`, read at build time by `shared/tools/kti_mother.py`, `ml-` →
 `mlt-`), the **theme** is this page's own (**palette A**, midnight + tangerine + sunflower on warm cream, picked by the
