@@ -3,7 +3,8 @@
 Signed off: 2026-12-03 (user: "/motherpages-corporate Nigeria — signed off") · draft 11871 sha ffc06ec952e831f7, stand-in photos until Stage 4; live 120 unchanged until "push to live"
 Settled at sign-off: push → the live page keeps its own Yoast title and takes the draft's meta description and keyphrase (section-map Q6); photos → stand-ins 8490 / 8448 until Stage 4, on the user's word (section-map Q3); phone chip row cut off at the edge (320 / 375) → kept, it scrolls sideways (DESIGN.md)
 Pushed to live: 2026-12-03 (user: "push the draft to the live page") · draft 11871 sha ffc06ec952e831f7 → live 120; checked logged out at 5 widths (clean but the phone chip row, as at Stage 2); link sweep 138 × 520/522 (server load), a sample re-read one by one: all serve the course page
-Stage 4 reopened: 2026-12-03 (user: "No photo session.", then "Wait. Can we start a photo session?"): the Photos session is next
+Stage 4 skipped: 2026-12-03 (user: "No photo session."; reopened, then in the Photos session "Actually, nevermind. Stop the photo session."): the stand-in photos stay; page done; no image-prompts.md
+Slots measured for a later round (`kti.slotsAt` on live 120 = draft 11871, sha ffc06ec952e831f7; w×h px, ratio): IMG-01 hero 820 377×782 0.48 · 1024 471×655 0.72 · 1280 589×601 0.98 · 1440 662×601 1.10 · 1920 883×601 1.47 · 2560 1178×601 1.96 (cover, `object-position` 60% 35%) · IMG-02 CTA 820 377×466 0.81 · 1024 471×386 1.22 · 1280 589×402 1.47 · 1440 662×402 1.65 · 1920 883×402 2.20 · 2560 1178×402 2.93 (cover, 50% 40%); both masked from the left, clear from the slot's 60%. Planned: hero 2400×1800 (4:3), CTA 2400×1350 (16:9)
 
 ## Stage 2 · build (2026-12-03) · draft 11871, sha ffc06ec952e831f7
 

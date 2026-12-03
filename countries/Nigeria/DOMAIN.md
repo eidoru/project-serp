@@ -119,7 +119,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-03 (live, pushed) |
+| Status | done 2026-12-03 (Stage 4 skipped: stand-in photos kept, user) |
 | Page title (= H1) | Corporate Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ |
 | Live post ID | **120** (publish, published 2024-04-12, modified 2026-11-16; read from the public page 2026-12-03); never edited until the user says "push to live" |
@@ -131,7 +131,7 @@ otherwise; note any other answer here with its date.
 | Pushed to live | **2026-12-03**, draft 11871 sha ffc06ec952e831f7 → live 120 (user: "push the draft to the live page"); before the push the live content was the backup's (e6ef003fe4267cd0); live checked logged out at 5 widths. The draft stays the working copy (later tweaks and photos go on it, then push again with `expectLive` ffc06ec952e831f7) |
 | Enquiry form ID | **11870** "Corporate Enquiry (Nigeria)" (2026-12-03): the leadership form 11723 exported and imported with only its name, slug `corporate-enquiry-nigeria`, subject *Corporate Training Enquiry (Nigeria)* and the email's heading changed; same fields (Name · Email · Contact Number `ng` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 11723 and 8531); `check-form.py` OK; the re-export equals the imported file |
 | Courses and categories | **280 courses in 14 categories** (281 listings: *Project Management Skills* is in Leadership and Organisational Skills): `motherpages-corporate/course-catalogue.md`, checked 2026-12-03 against the backup (every tab's links and names) and every link for content (280 of 280 with content; 2 redirects updated). Setup's count (281/282) had a missed course and two footer links: fixed |
-| Final images | Stage 4 reopened (user, 2026-12-03: "No photo session.", then "Wait. Can we start a photo session?"): stand-ins 8490 / 8448 until the Photos session puts the final photos in |
+| Final images | **Stage 4 skipped** (user, 2026-12-03: "No photo session.", reopened, then stopped in the Photos session: "Actually, nevermind. Stop the photo session."): the hero and CTA keep stand-ins 8490 and 8448; a later photo round needs the user's word (slots already measured: `motherpages-corporate/review-notes.md`) |
 | Featured image · Yoast | **Draft 11871** (2026-12-03, `kti.seoMeta`): title + breadcrumb "Corporate Training Courses in Nigeria", keyphrase "corporate training courses in Nigeria", meta description from `section-map.md` (137 chars). No featured image (Stage 4). **Live 120** (2026-12-03, at the push): meta description + keyphrase from `section-map.md` by `kti.seoMeta`; its own Yoast title kept (already "Corporate Training Courses in Nigeria"), breadcrumb title empty as before |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
