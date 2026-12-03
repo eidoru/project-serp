@@ -148,7 +148,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-03 (draft) |
+| Status | built 2026-12-03 (live, pushed) |
 | Page title (= H1) | **Lunch & Learn Talks in Nigeria** (user, 2026-12-03: "Page title should be Lunch & Learn Talks in Nigeria"); the live hub's WordPress title is "Lunch Talks in Nigeria" |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
@@ -157,12 +157,12 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **11888** (draft, created 2026-12-03 by `kti.elCreate`: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 60; Yoast by `kti.seoMeta`) |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11888&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=11888&preview=true (signed in) |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-03** (user: "push the draft to the live page"): draft 11888 sha 17a657c97999b5f7 → live **60** by `kti.push` (`_elementor_data`, content, template `elementor_header_footer`, Astra meta; Elementor flushed); title "Lunch Talks in Nigeria", slug, status and parent kept. Later tweaks: on the live ID 60 with the same helpers (the draft stays until the user drops it) |
 | Enquiry form ID | **11887** "Lunch Talk Enquiry (Nigeria)" (2026-12-03, Intake): the leadership form 11723 exported (sha 6121c461453ae551, unchanged since the corporate copy) and imported with only its name, slug `lunch-talk-enquiry-nigeria`, subject *Lunch Talk Enquiry (Nigeria)* and the email's heading changed; same fields (Name · Email · Contact Number `ng` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 11723 and 11870); `check-form.py` OK; the re-export equals the imported file (sha a4c7d20b1f4a1c4e). **Same name as the old form 8530** (the earlier single Lunch Talk pages' form, left alone): tell them apart by ID |
 | Talks and areas | **231 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md`. The hub has no categories: 10 areas suggested by `hub-talks.py`, **checked 2026-12-03** (20 rows moved; one line per area). Checked against the backup (the same 231 links) and every link (231/231: 200, no redirect, own H1 and content); seven names follow their page's H1. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
 | Theme | **A · midnight `#1B2440` + tangerine `#C8461B` + sunflower `#FFC043` on warm cream** (user, 2026-12-03, Intake command "Theme: palette A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
 | Final images | |
-| Featured image · Yoast | **Draft 11888** (2026-12-03, `kti.seoMeta`): title + breadcrumb "Lunch & Learn Talks in Nigeria", keyphrase "lunch talks in Nigeria", meta description from `section-map.md` (135 chars), all printed. No featured image (Stage 4). Live 60 keeps its own (empty) Yoast until the push (`section-map.md` Q9) |
+| Featured image · Yoast | **Draft 11888** (2026-12-03, `kti.seoMeta`): title + breadcrumb "Lunch & Learn Talks in Nigeria", keyphrase "lunch talks in Nigeria", meta description from `section-map.md` (135 chars), all printed. No featured image (Stage 4). **Live 60 since the push** (2026-12-03, `kti.seoMeta`): keyphrase "lunch talks in Nigeria" and the draft's meta description; Yoast title and breadcrumb kept empty (Q9), so the page prints "Lunch Talks in Nigeria - Knowles Training Institute Nigeria" |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

@@ -1,5 +1,25 @@
 # Nigeria · Lunch mother page · review notes
 
+## Push 1 (2026-12-03) · draft 11888 → live 60, sha 17a657c97999b5f7
+
+User: *"push the draft to the live page"* (`/motherpages-lunch Nigeria push`). Before: draft 17a657c97999b5f7 (= the last
+audit row), live 60 content ffad01703aa4b5e7, modified 2026-11-13 (= the backup: nobody had changed it).
+- `kti.push(11888, 60, …)`: live reads 17a657c97999b5f7; template `elementor_header_footer`, nothing missing in the
+  layout; title "Lunch Talks in Nigeria", slug `lunch-talks-in-nigeria`, status and parent kept.
+- **Fixed after the push:** the push's Elementor flush had filled live 60's empty Yoast title and breadcrumb with the
+  draft's ("Lunch & Learn Talks in Nigeria"), against Q9. Put back to empty by `kti.seoMeta`; the meta description and
+  keyphrase set the same way (Q9). Cause fixed in `kti-browser.js` (2026-12-03e, `shared/ideas.md` #56; the push guide
+  says so).
+- **Checks (logged out, the live URL):** `kti.report` at 320 / 375 / 768 and `kti.layoutAt` at 1440 / 1920 with the
+  directory filters: no problems at any width. One H1, form 11887 with reCAPTCHA, no WPForms, no `<p>`/`<br>` added,
+  10 FAQs closed, description 135 characters, og image = the hero stand-in, title "Lunch Talks in Nigeria - Knowles
+  Training Institute Nigeria". Links: 235; the sweep met 117 × HTTP 520 (Cloudflare, many at once); fetched three at a
+  time all 117 answer 200 with content.
+
+**Still open** (default · where recorded): photos (stand-ins 8447 hero and 8446 CTA until Stage 4, on the user's word ·
+`section-map.md` Q6) · the featured six, the form name, the "Top 33" band (as at Stage 2 · Q4, Q7, Q8) · the draft
+11888: keep or drop (default: keep until the user says · `DOMAIN.md`) · after the sign-off: the starter builder.
+
 ## Tweaks 1 (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462 → 17a657c97999b5f7
 
 The list (user): *"1. Fix the look of the search field. 2. Can you propose an alternate look of mlt-dir? I'd like to see

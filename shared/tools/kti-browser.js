@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-03d';
+kti.version = '2026-12-03e';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -452,7 +452,10 @@ kti.push = async (draftId, liveId, { expectSha, expectLive, formId = null, featu
     // the live page keeps its own Yoast: where REST exposes the Yoast keys (Nigeria, 2026-12-03) they came along with the
     // theme meta and the push set the draft's breadcrumb title on live 120 (put back by hand); SEO is kti.seoMeta's job
     for (const k of Object.keys(json.meta)) if (/^_yoast_wpseo_/.test(k)) delete json.meta[k];
-    layout = { template: blank(d.template) ? EL_HOUSE.template : d.template, meta: theme };
+    // nor through elFlush's put-back: it fills every BLANK key of the live page from layout.meta, so the draft's Yoast
+    // title and breadcrumb landed on live 60's empty ones (Nigeria lunch hub, 2026-12-03; put back by kti.seoMeta)
+    layout = { template: blank(d.template) ? EL_HOUSE.template : d.template,
+      meta: Object.fromEntries(Object.entries(theme).filter(([k]) => !/^_yoast_wpseo_/.test(k))) };
     json.template = layout.template;
   }
   if (featured && d.featured_media) json.featured_media = d.featured_media;

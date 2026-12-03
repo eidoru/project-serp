@@ -112,8 +112,9 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
     the edit page's meta-box forms (the block editor's own meta-box save) with the Yoast fields, never the content, and
     puts back anything else that changed; it returns what the page now prints.
 - **Never** open the live page in Elementor's editor during the job, and never save the live page except by the push.
-- **SEO** on the draft: `kti.seoMeta` (above; Nigeria's Yoast fields are not exposed by REST). The push copies them to the live page only if the live page has none (the live page keeps its own Yoast
-  title until the user says otherwise: an open question).
+- **SEO** on the draft: `kti.seoMeta` (above; Nigeria's Yoast fields are not exposed by REST). The push copies **no** Yoast field (kti 2026-12-03e: before that, its Elementor flush filled the live page's blank Yoast
+  title and breadcrumb from the draft, Nigeria lunch hub 60): after the push, `kti.seoMeta(live, {…})` sets what the live page
+  takes (the mother pages: the description and keyphrase; the live page keeps its own Yoast title unless the user says otherwise).
 
 ## Push to live (only when the user says "push to live")
 1. `kti.page` on the draft (sha = the last audit row) and on the live page (its `_elementor_data` sha = the backup's, or a
