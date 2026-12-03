@@ -54,6 +54,8 @@ upload them, then:
 
 ## Other
 - Status: `/customized-page <Country> status` · audit (read-only): `/customized-page <Country> audit`.
+- SVG-style cards for a tedious section (e.g. a topic or course grid): `Apply SVG style <A wave banner | B scene tile |
+  C course card | D icon scene> on <section>` (`shared/rules/svg-style-guide.md`; D is drawn by `shared/tools/kti_cardart.py`).
 - A rule mid-job: `New rule (all products | Customized | <Country> only): <rule>.`
 - The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).
 - Token tips: `products/lunch-talks/PROMPT.md` → Tips that save tokens.

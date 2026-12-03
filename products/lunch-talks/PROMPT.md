@@ -58,7 +58,7 @@ The agent puts them in, sets the featured image and the alt text, runs the final
 
 ## Other
 - Status: `/lunch-talk <Country> status` · audit (read-only): `/lunch-talk <Country> audit`.
-- SVG-style cards for a tedious section: `Apply SVG style <A wave banner | B scene tile | C course card> on <section>`
+- SVG-style cards for a tedious section: `Apply SVG style <A wave banner | B scene tile | C course card | D icon scene> on <section>`
   (+ a reference image for a new style; `shared/rules/svg-style-guide.md`).
 - A rule mid-job: `New rule (all products | Lunch Talks | <Country> only): <rule>.`
 - The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).

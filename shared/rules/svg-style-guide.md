@@ -8,11 +8,11 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - Typical targets: Top 6 Courses cards, Course Overview, Benefits, and other card-based sections
   (on Lunch Talks: Related Topics, Who Should Attend, Workplace Application, Delivery Options…).
 - Change **only the named section**. Everything else stays as built.
-- The user attaches a reference image, which is one of the three styles below or a new one. Match that style.
+- The user attaches a reference image, which is one of the styles below or a new one. Match that style.
 - A card converted to SVG style has **no photo**, so its `IMG-xx` slot (and stand-in image) and its image prompt are
   removed (renumbering isn't needed; mark the ID as "retired" in `image-prompts.md`).
 
-## The three reference styles (`shared/rules/reference/`)
+## The reference styles (`shared/rules/reference/`)
 
 ### Style A — Wave banner (`svg-style-a-wave-banner.png`)
 - The card's top ~45% is a **soft gradient banner** in a pale tint of the card colour, with a
@@ -42,11 +42,32 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - White body: a one-line description + a full-width outlined **"View Course →"** button.
 - Suited to course/topic link cards (e.g. Related Topics).
 
+### Style D — Icon scene banner (`svg-style-d-hills.png`, `svg-style-d-city.png`; user, 2026-12-03, for every product)
+- The card's top band is a **drawn backdrop** in one deep colour with **one big flat topic icon** in the centre:
+  rolling **hills** (layered hills in a mid tone and a warm ground accent, small clouds, dot columns at both edges),
+  a **city** (low building silhouettes with window dots and a ground wave) or **waves** (faint rings behind the icon
+  and two waves: no scenery). Faint horizontal light bands across the sky.
+- The icon: a white or cream glyph, a pale second tone (beige, lilac, pale coral) for its secondary parts, cut-outs
+  in the backdrop colour. Meaningful to the card (chess = strategy, hourglass = time, heart + pulse = emotional
+  intelligence, shield ! = crisis, lock = cybersecurity, network = AI…).
+- A **category pill** at the top left (pale glass, small icon dot + label) is HTML text, never text inside the SVG.
+- White body: bold title, a line or two of grey description, a coloured "View talk / View course" link (and an arrow
+  at the right in the references).
+- Suited to topic / talk / course link grids on **any product** (Related Topics, Top 6 Courses, the leadership
+  catalogue).
+- **Use `shared/tools/kti_cardart.py`** (40 icons, the three scenes, `palette(deep, ground)` from the domain's
+  colours, `pick_icon(title)`, `banner()` + `css(scope)`). Check a new palette with
+  `python3 -I shared/tools/kti_cardart.py gallery <scratch>.html <deep> <ground>` (never inside `countries/`).
+  Add a new icon to the module (100×100 box, colours `g` / `g2` / `d`) rather than drawing one in a builder.
+- **Design rule U22 does not apply inside a Style D banner** (user, 2026-12-03: the reference cards' hills and
+  city are part of the requested look). It still applies everywhere else on the page; the `waves` scene keeps U22.
+- One scene and one palette per card set (U25): only the icon and the pill change from card to card.
+
 ## Build rules (all styles)
 - **Inline SVG** in the HTML (no image files and nothing to download), with a `viewBox`, so it scales.
   Decorative SVGs get `aria-hidden="true"`.
 - Flat shapes only: rounded corners, 2–3 tints of one hue per card, no gradients inside the shapes
-  (gradients only for the banner background in A and C), no outlines except line icons.
+  (gradients only for the banner background in A, C and D), no outlines except line icons.
 - Colours come from the **domain's palette** (adapt the reference hues), with enough contrast for
   text (design rule D3).
 - Icon badges use the card's deep colour, which also drives the **hover shadow colour** (D4).
