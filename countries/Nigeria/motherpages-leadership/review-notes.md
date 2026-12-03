@@ -251,6 +251,6 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
 - **Browser:** mid-round the site answered every request with *400 · Size of a request header field exceeds server limit*:
   the pane held ~8 KB of cookies, 28 of them Tawk chat visitor ids (`twk_uuid_*`, one per knowlesti.com site). Cleared
   those only (sign-in kept): `shared/PIPELINE.md` → Every session starts the same.
-- **Where the lessons went:** this page's fix → here; the input-drawn dial code for every page's form → `shared/ideas.md`
-  #54 (say "rule" to make it part of `shared/rules/forms.md` now); the cookie fix → `shared/PIPELINE.md`.
+- **Where the lessons went:** this page's fix → here; the input-drawn dial code → a rule for new tasks (user, 2026-12-03:
+  "You can write it as a rule, but don't check other pages"): `shared/rules/forms.md` → Around the form; idea 54 done; the cookie fix → `shared/PIPELINE.md`.
 

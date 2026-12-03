@@ -64,6 +64,16 @@ References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk
   reset Forminator's padding and background, bold 13px labels, coloured required asterisks, 42px inputs and selects with
   a 6px radius, a full-width 46px submit button in the brand colour (darker on hover), the phone flag picker (`.iti`)
   with left padding for the dial code, select2 matched to the inputs, small error text in the accent colour.
+- **Phone dial code on the number's baseline** (user, 2026-12-03: a rule for new tasks; pages already built are not
+  re-checked). Where the Phone field shows a separate dial code ("+234") beside the number, CSS alone cannot keep the two
+  level: the number is an input's text and the code is plain text, which round to pixels differently, so at some zoom
+  levels the code sits 1px high. Draw the code as an input too: a small page script puts a read-only, `aria-hidden`,
+  `tabindex=-1`, unnamed `<input class="…-dial">` holding the dial code over Forminator's `.iti__selected-dial-code`
+  (same font, line height and full field height as the number field, 1px transparent top/bottom border,
+  `pointer-events:none`, below the dropdown's z-index), follows country changes (MutationObserver on the code), refits on
+  load / resize / fonts ready, and only then makes Forminator's code transparent. Only the drawing changes: no field,
+  label or order of any form. Working example: `countries/Nigeria/motherpages-leadership/build-page.py` (`ml-dial`,
+  `mlDialInit`); measured level in 28/28 cases at 7 scales (Nigeria leadership Tweaks 7).
 - Under the button: "We use your details only to respond to this enquiry. See our privacy policy." (link to the privacy
   page; leave the link out while the site has none).
 - **Lunch Talks** (§13): label "Enquiry Form" + "Tell us about your lunch talk." · the "We're here to help" panel
