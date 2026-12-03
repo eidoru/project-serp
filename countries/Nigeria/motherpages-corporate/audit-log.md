@@ -9,3 +9,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live hub 120; the d
 | 3 | 2026-12-03 | 3 | Signed off by the user (no tweaks); open defaults settled (push keeps the live Yoast title; stand-ins until Stage 4); draft 11871 sha ffc06ec952e831f7 unchanged | nothing |
 | 4 | 2026-12-03 | push | Push 1: draft 11871 sha ffc06ec952e831f7 → live 120 (rawSha ffc06ec952e831f7; before e6ef003fe4267cd0 = backup); Yoast desc + keyphrase by `kti.seoMeta`, title kept; push had copied the draft breadcrumb title → put back from backup (kti 2026-12-03c fix); live report logged out clean at 5 widths | live |
 | 5 | 2026-12-03 | 4 | Stage 4 skipped (user: "No photo session."): stand-ins 8490 / 8448 kept; page done; live 120 sha ffc06ec952e831f7 unchanged | nothing |
+| 6 | 2026-12-03 | 4 | Stage 4 reopened (user: "Wait. Can we start a photo session?"): row 5 withdrawn; Photos session next; live 120 sha ffc06ec952e831f7 unchanged | nothing |
