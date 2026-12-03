@@ -217,7 +217,10 @@ def one(key, a, show=True):
         rows = {nc.norm(f): v for _, f, v in nc.rows(parts.get(P["nc"], ""))}
         crow = {nc.norm(f): v for _, f, v in nc.rows(parts.get("country", ""))}
         site = re.search(r"https://[^\s)`|]+", crow.get("site url", "")) if crow else None
-        pid = lambda v: (re.search(r"\d{3,}", v or "") or [None])[0]
+        # the bolded ID first, else the first number of 2+ digits that is not part of a date (2026-12-03: the Nigeria
+        # lunch hub is post **60**, and "\d{3,}" took the year of "published 2024-04-12")
+        pid = lambda v: (re.search(r"\*\*(\d+)\*\*", v or "") or re.search(r"(?<![\d-])(\d{2,})(?![\d-])", v or "")
+                         or [None, None])[1]
         drow = rows.get("draft post id", "")
         draft = None if re.search(r"\btrash|\bdeleted\b|\bnone\b|^\s*n/?a\b", drow.lower()) else pid(drow)
         live = pid(rows.get(P["live"], ""))

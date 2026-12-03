@@ -9,9 +9,16 @@ page is similar."* So: the **structure** is the Nigeria leadership mother page's
 layouts** are this page's own layer, modelled on the Afghanistan lunch page's parts
 (`products/motherpages-lunch/reference/afghanistan-lunch-reference.html`).
 
-## Theme (proposed 2026-12-03, not yet picked: the user picks at Stage 1, A is the default)
-The Nigeria leadership and corporate pages are **deep green `#034836` + amber `#E3A21A` on pale green `#F9FBFA`**: a
-theme must share none of those families. Contrast checked (WCAG, 2026-12-03).
+## Theme: **A · Midnight & tangerine, picked** (user, 2026-12-03, Intake command: "Theme: palette A")
+Proposed at setup with B and C (kept below for the record). The Nigeria leadership and corporate pages are **deep green
+`#034836` + amber `#E3A21A` on pale green `#F9FBFA`**: a theme must share none of those families. Contrast checked (WCAG,
+2026-12-03; rechecked at Intake for A: white on primary 4.83 · accent on white 5.58 / on cream 5.31 · sunflower on deep
+9.38 · body 11.29 · muted 5.42 on cream, 5.03 on tint · area accents on white: teal 5.21, berry 5.85, indigo 6.49, gold
+4.73, tangerine 4.83). **Gold `#9A6A00` is exactly 4.5:1 on cream `#FFF8F2`:** use it as text only on white (or as a
+mark, not text) — and tangerine on cream is 4.59, fine for text ≥ 14px.
+
+Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC043` sunflower · ■ `#FFF8F2` warm cream ·
+■ `#0B7A70` teal · ■ `#B4316B` berry · ■ `#4A4FC7` indigo · ■ `#9A6A00` gold.
 
 | | A · Midnight & tangerine (default) | B · Afghanistan's violet | C · Teal & coral |
 |---|---|---|---|
@@ -24,7 +31,7 @@ theme must share none of those families. Contrast checked (WCAG, 2026-12-03).
 | Area accents | tangerine `#C8461B` · teal `#0B7A70` · berry `#B4316B` · indigo `#4A4FC7` · gold `#9A6A00` | as the Afghanistan page | coral `#BF4A36` · ocean `#1F6FA8` · plum `#7A3E8E` · mustard `#9A6A00` · slate `#4A5A6A` |
 | Why | warm lunchtime colours, far from green + amber; a clear second look on the same site | the knowlesti.com lunch page's own look: the two lunch pages would match | calm and fresh; teal is near the leadership green's family, so less distinct than A |
 
-## Look (palette A until the user picks)
+## Look (palette A)
 - **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's: the structure's type stays).
 - **From the leadership structure, recoloured:** midnight photo hero (photo right, copy beside it), white H1 with "in
   Nigeria" in sunflower, a sunflower pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a tangerine second
@@ -40,7 +47,7 @@ theme must share none of those families. Contrast checked (WCAG, 2026-12-03).
     page's tailored cards), on warm cream.
   - **CTA band:** midnight with a photo, a row of four small feature chips under the buttons.
 
-## Build values (read by `build-page.py`; palette A until the user picks)
+## Build values (read by `build-page.py`; palette A)
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"deep": "#1B2440", "deep2": "#111833", "navy": "#1B2440", "ink": "#3A3542", "mut": "#6B6470", "bg": "#FFF8F2", "tint": "#FDEEE3", "line": "#F1DFD2", "primary": "#C8461B", "accent": "#B93E14", "sun": "#FFC043", "tangerine": "#C8461B", "teal": "#0B7A70", "berry": "#B4316B", "indigo": "#4A4FC7", "gold": "#9A6A00"}` | colours of this page's own layer |

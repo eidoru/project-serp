@@ -148,19 +148,19 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | setup 2026-12-03 (files only: product part, `talk-catalogue.md`, theme proposal in `DESIGN.md`; the form, the backup and the section map are the Intake's) |
+| Status | stage 1 2026-12-03 (Intake: form 11887 imported, live hub 60 backed up, catalogue checked, theme A picked, `section-map.md` written; waits for the user's approval) |
 | Page title (= H1) | Lunch Talks in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
-| Live page builder | Elementor (public page, 2026-12-03): 9 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (76: the "Top 33 Corporate Lunch & Learn Talks" download, Name + Email; 80: a contact form). Text: a banner, the intro ("Over 100 … topics", the 34 cities), *What are lunch time talks*, 12 *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (231 talks, each with a struck list price and a USD price)**, a summary, a booking line (+65 phone, an old email), the office address and a keyword list. Backup at Stage 1 → `motherpages-lunch/live-page.json` |
+| Live page builder | Elementor (public page, 2026-12-03): 9 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (76: the "Top 33 Corporate Lunch & Learn Talks" download, Name + Email; 80: a contact form). Text: a banner, the intro ("Over 100 … topics", the 34 cities), *What are lunch time talks*, 12 *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (231 talks, each with a struck list price and a USD price)**, a summary, a booking line (+65 phone, an old email), the office address and a keyword list. Backed up 2026-12-03 → `motherpages-lunch/live-page.json` (file sha 0fab6999f7679bbd; `_elementor_data` 103,520 chars, sha 7a832fbb04f47a6a; content sha ffad01703aa4b5e7; modified 2026-11-13T06:59:02; template default; **Yoast title, description, keyphrase and breadcrumb all empty**). Revisions on (77) |
 | Draft slug | lunch-talks-in-nigeria-draft |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | (a copy of the domain's leadership enquiry form with its own name and subject: `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` → Defaults) |
-| Talks and areas | **231 talks** (public hub, 2026-12-03), no categories on the hub: 10 areas **suggested** by `hub-talks.py` (none left in Other) → `motherpages-lunch/talk-catalogue.md`; every row checked at Stage 1. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
-| Theme | proposed at setup (`motherpages-lunch/DESIGN.md` → Theme: A midnight + tangerine + sunflower, the default; B Afghanistan's violet; C teal + coral); the user picks at Stage 1 |
+| Enquiry form ID | **11887** "Lunch Talk Enquiry (Nigeria)" (2026-12-03, Intake): the leadership form 11723 exported (sha 6121c461453ae551, unchanged since the corporate copy) and imported with only its name, slug `lunch-talk-enquiry-nigeria`, subject *Lunch Talk Enquiry (Nigeria)* and the email's heading changed; same fields (Name · Email · Contact Number `ng` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 11723 and 11870); `check-form.py` OK; the re-export equals the imported file (sha a4c7d20b1f4a1c4e). **Same name as the old form 8530** (the earlier single Lunch Talk pages' form, left alone): tell them apart by ID |
+| Talks and areas | **231 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md`. The hub has no categories: 10 areas suggested by `hub-talks.py`, **checked 2026-12-03** (20 rows moved; one line per area). Checked against the backup (the same 231 links) and every link (231/231: 200, no redirect, own H1 and content); seven names follow their page's H1. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
+| Theme | **A · midnight `#1B2440` + tangerine `#C8461B` + sunflower `#FFC043` on warm cream** (user, 2026-12-03, Intake command "Theme: palette A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
 | Final images | |
 | Featured image · Yoast | |
 
@@ -170,3 +170,5 @@ otherwise; note any other answer here with its date.
   wholly different theme ("a different color palette, different card layouts"), as the Afghanistan lunch page is to the
   Afghanistan leadership page; its form is a copy of the mother pages' form; edited with Elementor. Setup done in the
   product's setup session from the public hub (nothing changed on the website).
+- 2026-12-03 (user, Intake command): theme palette A; prices: none; every other answer the guide's default (H1 "Lunch
+  Talks in Nigeria", areas as suggested then checked, featured six picked by the agent, download band dropped).
