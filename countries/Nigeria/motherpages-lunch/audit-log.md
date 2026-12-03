@@ -10,3 +10,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live hub 60; the dr
 | 4 | 2026-12-03 | 3 | Tweaks 1 follow-up: lunch menu declined (user); three more directory looks (A colour blocks · B lunch tickets · C midnight board) shown as one comparison image, DOM only; CSS in `review-notes.md` | nothing |
 | 5 | 2026-12-03 | 3 | Tweaks 1 follow-up 2: four area-filter looks that are not chips (D area cards · E colour bar · F word list · G area dropdown) shown as one comparison image, DOM only; CSS in `review-notes.md` | nothing |
 | 6 | 2026-12-03 | 3 | Tweaks 1 follow-up 3: skins declined (user); three directory redesigns (1 area mosaic · 2 A–Z index · 3 area shelves) built from the real talks in the page tab, DOM only, shown as one comparison image | nothing |
+| 7 | 2026-12-03 | 3 | Tweaks 1 closed: the current directory stays (user: "keep the current one"); every proposal declined. Draft 11888 sha 17a657c97999b5f7 | nothing |

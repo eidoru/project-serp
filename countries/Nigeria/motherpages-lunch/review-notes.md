@@ -189,8 +189,9 @@ the jump bar scrolls; 3 → the header above its track.
 no border or fill of its own at every width.
 
 **Still open** (default · where recorded): 1–6 as in Stage 2 below, plus 7. the directory look: keep the current one
-until the user picks a redesign (1 mosaic / 2 index / 3 shelves); the skins A–G and the lunch menu were
-declined (default: keep · here).
+settled: **keep the current directory** (user, 2026-12-03: *"None satisfy me still. Let's just keep the
+current one."*). The lunch menu, skins A–G and redesigns 1–3 were all declined; their CSS and notes above stay for the
+record only.
 
 ## Stage 2 · build (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462
 
