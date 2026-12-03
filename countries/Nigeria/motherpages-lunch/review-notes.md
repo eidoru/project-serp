@@ -101,11 +101,76 @@ Each is only CSS on top of the current layer (same markup, JS, 12 a page). Phone
 .mlt-page .mlt-dir .mlt-empty{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
 ```
 
+**Follow-up 2 (same day):** still no pick (user: *"I still don't have a choice. Can you suggest more? Perhaps a
+different way of displaying mlt-chips so they don't look like chips?"*). Four ways to show the **area filter** that are
+not chips, each with the current tiles (any of them goes with tiles A / B / C above), DOM only, one comparison image
+(now · D · E · F · G at 1440); nothing saved. The leadership page's left-hand area list was ruled out (this page must not
+share its layout).
+- **D · Area cards:** a 6-column grid of small cards: a tinted square with an icon per area, the name, "40 talks";
+  the chosen one midnight with a sunflower icon. Two rows at 1440 (one empty cell).
+- **E · Colour bar:** one bar split by talk count (Communication widest), the name and count under each piece; a click
+  thickens that piece and fades the rest. Doubles as "what we teach most". Narrow pieces wrap their names to 2 lines.
+- **F · Word list:** "Browse by area", then the areas in large type with slashes between and the count raised; the
+  chosen one gets a sunflower highlighter stroke.
+- **G · Area dropdown:** the chips go; an "Area" menu sits beside a full-width search on a toolbar row under the
+  heading. Most compact; the areas are no longer visible at a glance.
+```css
+/* D · area cards (+ one icon mask per chip: .mlt-chip[data-area=all|a1…a10]::after{mask:<svg>}; glyphs: all grid · a1 speech bubble · a2 flag · a3 clock · a4 heart · a5 bulb · a6 trend-up · a7 people · a8 bag · a9 shield · a10 briefcase) */
+.mlt-page .mlt-dir .mlt-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.mlt-page .mlt-dir .mlt-chip{position:relative;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;align-content:center;min-height:64px;padding:10px 12px;border:1px solid #F1DFD2;border-radius:14px;background:#fff;text-align:left;font-size:14px;line-height:1.2;white-space:normal}
+.mlt-page .mlt-dir .mlt-chip i{display:none}
+.mlt-page .mlt-dir .mlt-chip::before{content:"";grid-row:1/3;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c,#1B2440) 13%,#fff)}
+.mlt-page .mlt-dir .mlt-chip::after{content:"";position:absolute;left:23px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--c,#1B2440)}
+.mlt-page .mlt-dir .mlt-chip b{grid-column:2;font-size:12.5px;font-weight:600}
+.mlt-page .mlt-dir .mlt-chip b::after{content:" talks"}
+.mlt-page .mlt-dir .mlt-chip:hover{border-color:var(--c,#1B2440)}
+.mlt-page .mlt-dir .mlt-chip.is-on{background:#1B2440;border-color:#1B2440;color:#fff}
+.mlt-page .mlt-dir .mlt-chip.is-on::before{background:rgba(255,255,255,.12)}
+.mlt-page .mlt-dir .mlt-chip.is-on::after{background:#FFC043}
+.mlt-page .mlt-dir .mlt-chip.is-on b{color:#FFC043}
+/* E · colour bar (each area li gets style="flex:<count> 1 0"; All is 92px) */
+.mlt-page .mlt-dir .mlt-chips{flex-wrap:nowrap;gap:4px;align-items:stretch;margin:0 0 24px}
+.mlt-page .mlt-dir .mlt-chips>li{display:flex;min-width:0}
+.mlt-page .mlt-dir .mlt-chips>li:first-child{flex:0 0 92px}
+.mlt-page .mlt-dir .mlt-chip{position:relative;width:100%;flex-direction:column;align-items:flex-start;gap:2px;padding:20px 4px 0 0;border:0;border-radius:0;background:none;color:#1B2440;font-size:12.5px;line-height:1.25;text-align:left;white-space:normal}
+.mlt-page .mlt-dir .mlt-chip::before{content:"";position:absolute;left:0;right:0;top:2px;height:12px;background:var(--c,#1B2440);transition:height .2s,top .2s}
+.mlt-page .mlt-dir .mlt-chips>li:first-child .mlt-chip::before{border-radius:7px 0 0 7px}
+.mlt-page .mlt-dir .mlt-chips>li:last-child .mlt-chip::before{border-radius:0 7px 7px 0}
+.mlt-page .mlt-dir .mlt-chip i{display:none}
+.mlt-page .mlt-dir .mlt-chip b{font-size:12.5px;color:#6B6470}
+.mlt-page .mlt-dir .mlt-chip:hover{transform:none;border:0}
+.mlt-page .mlt-dir .mlt-chip:hover::before,.mlt-page .mlt-dir .mlt-chip.is-on::before{top:0;height:16px}
+.mlt-page .mlt-dir .mlt-chip.is-on{background:none;color:#1B2440;text-decoration:underline 2px #C8461B;text-underline-offset:4px}
+.mlt-page .mlt-dir .mlt-chip.is-on b{color:#B93E14}
+.mlt-page .mlt-dir .mlt-chips:has(.is-on:not([data-area=all])) .mlt-chip:not(.is-on){opacity:.4}
+/* F · word list */
+.mlt-page .mlt-dir .mlt-chips{display:block;margin:0 0 22px;padding:16px 0 18px;border-top:1px solid #F1DFD2;border-bottom:1px solid #F1DFD2;line-height:1.75}
+.mlt-page .mlt-dir .mlt-chips::before{content:"Browse by area";display:block;margin-bottom:4px;font:800 12px/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B93E14}
+.mlt-page .mlt-dir .mlt-chips>li{display:inline}
+.mlt-page .mlt-dir .mlt-chips>li+li::before{content:"/";margin:0 10px;color:#E2C9B8;font:400 22px/1 "Plus Jakarta Sans",sans-serif}
+.mlt-page .mlt-dir .mlt-chip{display:inline;padding:0 3px;border:0;border-radius:0;background:none;font:800 21px/1.5 "Plus Jakarta Sans",Inter,sans-serif;color:#1B2440}
+.mlt-page .mlt-dir .mlt-chip i{display:none}
+.mlt-page .mlt-dir .mlt-chip b{margin-left:3px;font:700 13px Inter,sans-serif;color:#6B6470;vertical-align:super}
+.mlt-page .mlt-dir .mlt-chip:hover{transform:none;color:#B93E14}
+.mlt-page .mlt-dir .mlt-chip.is-on{color:#1B2440;background:linear-gradient(transparent 56%,#FFC043 56%,#FFC043 90%,transparent 90%)}
+.mlt-page .mlt-dir .mlt-chip.is-on b{color:#B93E14}
+/* G · area dropdown (new markup: <label class="alt-sel"><span>Area</span><select> one option per area "Name (n)" </select></label> first in .kaf-search; change → the chip's filter; the chips hidden) */
+.mlt-page .mlt-dir .mlt-chips{display:none}
+.mlt-page .kaf-headrow--search{flex-wrap:wrap}
+.mlt-page .kaf-search.kaf-search{display:flex;gap:10px;align-items:center;flex:1 1 100%;width:100%;max-width:none;margin-top:4px}
+.mlt-page .kaf-search .kaf-sform{flex:1 1 auto;width:auto}
+.mlt-page .alt-sel{position:relative;flex:0 0 280px}
+.mlt-page .alt-sel span{position:absolute;left:16px;top:9px;font:800 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B93E14;pointer-events:none}
+.mlt-page .alt-sel select{width:100%;height:56px;margin:0;padding:20px 40px 6px 15px;border:1px solid #E7DDD6;border-radius:12px;background:#fff CHEVRON right 14px center/18px no-repeat;box-shadow:0 10px 24px -18px rgba(29,39,78,.45);font:700 15px Inter,sans-serif;color:#1B2440;appearance:none;-webkit-appearance:none;cursor:pointer}
+.mlt-page .alt-sel select:focus{outline:0;border-color:#B1370B;box-shadow:0 0 0 3px rgba(177,55,11,.18)}
+```
+
 **Checks:** `kti.layoutAt` (signed in) at 375 / 768 / 1440 with the directory filters: no problems; the search input has
 no border or fill of its own at every width.
 
 **Still open** (default · where recorded): 1–6 as in Stage 2 below, plus 7. the directory look: keep the current one
-until the user picks one of A / B / C (the lunch menu was declined) (default: keep · here).
+until the user picks tiles (A / B / C) and a filter (D / E / F / G) (the lunch menu was declined) (default:
+keep · here).
 
 ## Stage 2 · build (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462
 
