@@ -11,3 +11,5 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live hub 120; the d
 | 5 | 2026-12-03 | 4 | Stage 4 skipped (user: "No photo session."): stand-ins 8490 / 8448 kept; page done; live 120 sha ffc06ec952e831f7 unchanged | nothing |
 | 6 | 2026-12-03 | 4 | Stage 4 reopened (user: "Wait. Can we start a photo session?"): row 5 withdrawn; Photos session next; live 120 sha ffc06ec952e831f7 unchanged | nothing |
 | 7 | 2026-12-03 | 4 | Stage 4 skipped again (user, in the Photos session: "Stop the photo session."): slots measured (review-notes), no prompts written; stand-ins 8490 / 8448 kept; page done; draft 11871 and live 120 sha ffc06ec952e831f7 unchanged | nothing |
+| 8 | 2026-12-03 | 4 | Yoast checked on live 120 + draft 11871 (all set); featured image 8490 set on both (user: "Yes, set it"), content sha ffc06ec952e831f7 unchanged, og:image = hero | **live** |
+| 9 | 2026-12-03 | 4 | Draft 11871 moved to the trash (user: "delete the draft page"; not deleted permanently); live 120 unchanged (sha ffc06ec952e831f7, featured 8490); later tweaks go on 120 | draft trashed |
