@@ -1,6 +1,6 @@
 # Nigeria · Corporate mother page · section map
 
-Approved: (waiting for the user)
+Approved: 2026-12-03 (user: "Start the next session" at the section-map checkpoint; every open question takes its default)
 
 Stage 1, 2026-12-03. **No mock-ups** (user, 2026-12-03): the look is the Nigeria leadership mother page
 (`countries/Nigeria/motherpages-leadership/build-page.py`, read at build time by `shared/tools/kti_mother.py`); the

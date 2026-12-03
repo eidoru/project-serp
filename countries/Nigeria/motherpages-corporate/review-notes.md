@@ -1,0 +1,36 @@
+# Nigeria · Corporate mother page · review notes
+
+## Stage 2 · build (2026-12-03) · draft 11871, sha ffc06ec952e831f7
+
+No mock-ups (user, 2026-12-03): the look is the Nigeria leadership mother page, read at build time (`kti_mother.py`);
+the sections and words are `section-map.md` (approved 2026-12-03, every default). So there is no slice-by-slice
+comparison; the page was checked by the report and by hand.
+
+**Checks** (draft preview, signed in): `kti.report` at 320 / 375 / 768 / 1440 / 1920 with the catalogue filters: one H1,
+form 11870 with reCAPTCHA, no `<p>`/`<br>` added, Yoast title + description printed, no sideways scroll, nothing too wide,
+no spill / dead space / formSide / textStarts / filterSizes after the fixes below. By hand: a category card opens its
+category and scrolls to the catalogue; `#elementor-tab-title-20113` opens Strategy Tools (8) and scrolls there; search
+for "emotional intelligence" with Sales chosen finds the 2 courses (the list goes back to All).
+
+**Fixed during the build** (each saved, audit row 2):
+- 1440 / 1920: two names (Dealing with Sexual Harassment in the Workplace · Intercultural Communication Fundamentals)
+  ran to 3 lines and out of their 60px row → names clamp at 2 lines (full name in the link text and its title).
+- 320: list rows changed height between categories (57 vs 77px) → on phones every view keeps the full list's row height.
+- §17 In Nigeria, 1440 / 1920: "From an hour to several days" took 2 lines, so its line started 20px lower (U14) → title
+  **Flexible duration**, line "From a one-hour session to a multi-day programme."
+- Search stayed inside the chosen category → search covers every course (typing goes back to All), as the job guide says.
+
+**Differs on purpose** (the user decides):
+- 320 / 375: `outOfBox .kaf-side ← .kaf-fb (cut off)`: on phones the 15 category buttons are one row of chips that
+  scrolls sideways (DESIGN.md), so the last chips sit past the edge until scrolled.
+
+**Not a page fault:**
+- The report's link sweep met 218 × HTTP 522 (Cloudflare timeouts from checking 285 links at once on this server) and the
+  admin bar's `/wp-admin/admin.php` 404 (signed in only). Intake checked every course link (280/280 with content).
+- The report reads `faq: 0`: `kti.check` counts `details.mc-faq`, the page uses the leadership `klw-faq` (10 there, all
+  closed): `shared/ideas.md` 55.
+
+**Still open** (default · where recorded):
+1. Push to live: only on the user's word; the live page keeps its Yoast title and takes the draft's meta description and
+   keyphrase (default · `section-map.md` Q6).
+2. Photos: stand-ins 8490 (hero) and 8448 (CTA) stay until Stage 4, on the user's word (default · `section-map.md` Q3).

@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-03a';
+kti.version = '2026-12-03b';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -602,9 +602,14 @@ kti.seoMeta = async (id, { title, description, keyphrase, breadcrumbs }) => {
   const fix = {}, metaFix = {};
   if (dp.kind === 'elementor' && after.content?.raw !== before.content?.raw) fix.content = before.content.raw;
   if (after.template !== before.template) fix.template = before.template;
-  for (const [k, v] of Object.entries(before.meta || {})) if (!/^_elementor_(css|element_cache)$|^footnotes$/.test(k) && v != null && JSON.stringify(after.meta?.[k]) !== JSON.stringify(v)) metaFix[k] = v;
+  // the Yoast keys this call sets are not "changed by accident": where REST exposes them (Nigeria since 2026-12-03, and a
+  // draft made by elCreate copies the live page's), putting them back undid the SEO just saved (Nigeria 11871, 2026-12-03)
+  const setNow = new Set(Object.entries(want).filter(([, v]) => v != null).map(([k]) => '_' + k));
+  for (const [k, v] of Object.entries(before.meta || {})) if (!/^_elementor_(css|element_cache)$|^footnotes$/.test(k) && !setNow.has(k) && v != null && JSON.stringify(after.meta?.[k]) !== JSON.stringify(v)) metaFix[k] = v;
   if (Object.keys(metaFix).length) fix.meta = metaFix;
   if (Object.keys(fix).length) await kti.rest(`${base}/${id}`, { method: 'POST', json: fix });
+  const yo = after.meta || {}, notSet = [...setNow].filter(k => k in yo && yo[k] !== want[k.slice(1)]);
+  if (notSet.length) throw new Error(`Yoast did not take ${notSet.join(', ')} on ${id}: check the edit page`);
   if (after.status !== before.status) throw new Error(`the status of ${id} changed: ${before.status} → ${after.status}: check it`);
   const pg = await kti.page(id);
   // what Yoast now prints (a draft: through the preview, signed in)
