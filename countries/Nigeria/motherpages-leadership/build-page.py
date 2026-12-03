@@ -665,6 +665,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-form .forminator-ui .iti{display:block!important;width:100%!important}
 .ml-page .ml-form .forminator-ui .iti input[type=text],.ml-page .ml-form .forminator-ui .iti input[type=tel]{padding-left:92px!important;padding-top:0!important}
 .ml-page .ml-form .forminator-ui .iti .iti__selected-dial-code{font-family:Inter,sans-serif!important;font-size:15.5px!important;line-height:20.15px!important;color:#0f2235!important}   /* +234 on the number's baseline (user, 2026-12-02) */
+.ml-page .ml-form .forminator-ui .iti.ml-dialx .iti__selected-dial-code{color:transparent!important}
+.ml-page .ml-form .forminator-ui .iti input.ml-dial{position:absolute!important;top:0!important;bottom:auto!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;font-family:Inter,sans-serif!important;font-size:15.5px!important;font-weight:400!important;letter-spacing:normal!important;line-height:20.15px!important;color:#0f2235!important;pointer-events:none!important;z-index:1!important}   /* +234 drawn as an input, so it rounds like the number at every scale (Tweaks 7) */
 .ml-page .ml-form .forminator-ui .forminator-checkbox-box{border-color:#065c40!important}
 .ml-page .ml-form .forminator-ui .forminator-button-submit{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;background:#b8740c!important;color:#fff!important;border:0!important;border-radius:10px!important;font-size:16.5px!important;font-weight:700!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;box-shadow:0 16px 30px -16px rgba(184,116,12,.9);transition:background .2s}
 .ml-page .ml-form .forminator-ui .forminator-button-submit:hover{background:#065c40!important}
@@ -834,6 +836,13 @@ btns.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribut
 q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e.preventDefault();apply();});
 document.querySelector('.ml-page .kaf-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
 apply();
+})();
+(function(){
+if(window.mlDialInit)return;window.mlDialInit=1;
+function fit(){document.querySelectorAll('.ml-page .ml-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code');if(!dc)return;var o=it.querySelector('input.ml-dial');if(!o){o=document.createElement('input');o.type='text';o.className='ml-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('ml-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
+o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect();o.style.left=(r.left-ir.left)+'px';o.style.width=(r.width+4)+'px';});}
+var n=0,iv=setInterval(function(){fit();if(document.querySelector('.ml-page .ml-form input.ml-dial')||++n>60)clearInterval(iv);},250);
+window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>"""
 

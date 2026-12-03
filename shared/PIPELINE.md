@@ -57,6 +57,9 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
 3. Tell the user in one line, e.g. *"Malaysia · Lunch Talk: Stage 2 (build). Section map approved 2026-11-27."*, then work.
 4. First browser step on a site: `eval(localStorage.ktiTools); kti.version`. Missing, or older than the
    `kti.version` line in `shared/tools/kti-browser.js` → install it with the bridge (below).
+   A site that answers **400 · Size of a request header field exceeds server limit** has too many cookies in the browser:
+   delete only the Tawk chat ids (`twk_uuid_*`, one per knowlesti.com site, ~260 bytes each) from that page's
+   `document.cookie` (no domain, `.knowlesti.com`, the host), never the sign-in cookies, and reload (2026-12-03).
 5. Before the first change of a session: `kti.page(<ID>)`. Its `sha` must be the last sha in `P/audit-log.md`; if not,
    someone changed the page: say so in one line and work from what is saved now.
 

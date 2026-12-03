@@ -237,3 +237,20 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
   line more than its neighbour. It did before this round too; left as it is (user, 2026-12-02: "Leave it").
 - **Where the lesson went:** `shared/rules/design-rules.md` U14 (shorten the one title that wraps more, before sharing
   rows) · `DESIGN.md` parts line · the builder's title.
+
+## Tweaks 7 (2026-12-03) · live 5739, sha 946d3c438e4e9358
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | enquire | the phone number preview (placeholder) does not sit on the "+234" baseline at different resolutions | Measured: both are Inter 15.5px / 20.15px with the same line box, yet at 80 / 110 / 125 / 175 % scale (and at some sub-pixel positions of the field) "+234" sat 1px above the number, level at 90 / 100 / 150 % (screenshot ink edges, matched digits "234": 10 of 14 test fields off). The browser draws an input's text in its own box, rounded to whole pixels; Forminator's "+234" is plain text, rounded another way. Line-height 46px on both, a scroll container or own layer for "+234", and a fixed 0.4–0.5px nudge all left 3–9 of 14 off. **Fix:** a small script puts a read-only, `aria-hidden`, untabbable `<input class="ml-dial">` with the dial code over Forminator's (same font, line box and 48px height as the number field; Forminator's text turns transparent only once the copy exists), so both texts go through the same input drawing: 28 of 28 test fields level (within 0.05px) at 7 scales × 4 sub-pixel positions, placeholder and typed number. Follows country changes (+44 tested), the dropdown opens over it, no name (not submitted) |
+
+- **Saved** by one `kti.edit` on live 5739 (CSS after the dial-code rule; a second IIFE `mlDialInit` after the catalogue
+  script), flushed: content, template and `site-post-title` were put back by `kti.elFlush` (idea 47) and read back in step.
+- **Report** (logged out, 320 / 375 / 1440 / 1920 clean; filter check with `.kaf-side button` + `.kaf-list li`): 768
+  flags the insights' 23px (card 4, left as it is, Tweaks 6). Form 11723, reCAPTCHA, no WPForms, one H1, 10 FAQs.
+- **Browser:** mid-round the site answered every request with *400 · Size of a request header field exceeds server limit*:
+  the pane held ~8 KB of cookies, 28 of them Tawk chat visitor ids (`twk_uuid_*`, one per knowlesti.com site). Cleared
+  those only (sign-in kept): `shared/PIPELINE.md` → Every session starts the same.
+- **Where the lessons went:** this page's fix → here; the input-drawn dial code for every page's form → `shared/ideas.md`
+  #54 (say "rule" to make it part of `shared/rules/forms.md` now); the cookie fix → `shared/PIPELINE.md`.
+

@@ -8,6 +8,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 ## Open
 | # | Idea | From | Status |
 |---|---|---|---|
+| 54 | **Phone dial code on the number's baseline at every scale.** Forminator's separate dial code ("+234") is plain text; the number is an input's text, rounded to whole pixels another way, so at 80/110/125/175 % scale the code sits 1px high (CSS alone could not fix it: line boxes, scroll container, layer, nudges). Nigeria leadership Tweaks 7: a script lays a read-only, `aria-hidden` `<input class="ml-dial">` with the code over Forminator's (same font, line box, height), level in 28/28 cases. If the user agrees: `shared/rules/forms.md` → Around the form, and the starter's form CSS/JS (with idea 42) | Nigeria leadership Tweaks 7, 2026-12-03 | open |
 | 15 | Re-check Pakistan's Gujranwala pin with Nominatim (placed by hand) | map merge, 2026-11-21 | **open** |
 | 22 | After `/send/<key>` the tab may land on `robots.txt`: there `kti.receive` works but `kti.nonce` says "not signed in" (and a long call timed out with the pane hidden). Save from a page tab of the site; maybe make `receive` go back to the page it came from | India Customized Tweaks 4, 2026-11-26 | **open** |
 | 17 | A skill that starts a new country (instead of `new-country.py` + `job.py` by hand) | stage review | **open** (low value now: `job.py` names every step) |
