@@ -104,7 +104,7 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 | Topic | Lunch mother page |
 |---|---|
 | Page | the domain's lunch talks hub; draft first, "push to live" onto it |
-| H1 | "Lunch Talks in [Country]" (the hub's title; two lines, "in [Country]" in the highlight colour); eyebrow "Corporate lunch & learn talks" (U23: product label). Open question: "Corporate Lunch & Learn Talks in [Country]" (Afghanistan's wording) |
+| H1 | "Lunch Talks in [Country]" (Nigeria: **"Lunch & Learn Talks in Nigeria"**, user 2026-12-03; then the pill reads "Corporate lunchtime talks") (the hub's title; two lines, "in [Country]" in the highlight colour); eyebrow "Corporate lunch & learn talks" (U23: product label). Open question: "Corporate Lunch & Learn Talks in [Country]" (Afghanistan's wording) |
 | Look | the leadership page's **structure**, **its own theme** (palette + card layouts: About the look) |
 | Sections | 16 + enquiry + footer (`rules/lunch-mother-checklist.md`); the leadership-only sections (compare, journey, skills, insights, applications, facilitators, practice, custom) are left out; *tailored*, *benefits* and *how a talk runs* are this page's |
 | Talks | every talk of the hub, in this page's areas, from `P/talk-catalogue.md` (the build's only source); no levels, no prices |

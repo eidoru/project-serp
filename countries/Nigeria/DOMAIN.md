@@ -149,7 +149,7 @@ otherwise; note any other answer here with its date.
 | Field | Value |
 |---|---|
 | Status | stage 1 2026-12-03 (Intake: form 11887 imported, hub 60 backed up, catalogue checked, theme A picked, `section-map.md` written; waits for the user's approval) |
-| Page title (= H1) | Lunch Talks in Nigeria |
+| Page title (= H1) | **Lunch & Learn Talks in Nigeria** (user, 2026-12-03: "Page title should be Lunch & Learn Talks in Nigeria"); the live hub's WordPress title is "Lunch Talks in Nigeria" |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
 | Live page builder | Elementor (public page, 2026-12-03): 9 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (76: the "Top 33 Corporate Lunch & Learn Talks" download, Name + Email; 80: a contact form). Text: a banner, the intro ("Over 100 … topics", the 34 cities), *What are lunch time talks*, 12 *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (231 talks, each with a struck list price and a USD price)**, a summary, a booking line (+65 phone, an old email), the office address and a keyword list. Backed up 2026-12-03 → `motherpages-lunch/live-page.json` (file sha 0fab6999f7679bbd; `_elementor_data` 103,520 chars, sha 7a832fbb04f47a6a; content sha ffad01703aa4b5e7; modified 2026-11-13T06:59:02; template default; **Yoast title, description, keyphrase and breadcrumb all empty**). Revisions on (77) |
@@ -172,3 +172,5 @@ otherwise; note any other answer here with its date.
   product's setup session from the public hub (nothing changed on the website).
 - 2026-12-03 (user, Intake command): theme palette A; prices: none; every other answer the guide's default (H1 "Lunch
   Talks in Nigeria", areas as suggested then checked, featured six picked by the agent, download band dropped).
+- 2026-12-03 (user, at the Stage 1 checkpoint): "Page title should be Lunch & Learn Talks in Nigeria": H1, SEO title, breadcrumb
+  and draft title use it; the hero pill becomes "Corporate lunchtime talks" so it does not repeat the H1.

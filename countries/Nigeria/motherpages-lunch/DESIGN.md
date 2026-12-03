@@ -17,6 +17,9 @@ Proposed at setup with B and C (kept below for the record). The Nigeria leadersh
 4.73, tangerine 4.83). **Gold `#9A6A00` is exactly 4.5:1 on cream `#FFF8F2`:** use it as text only on white (or as a
 mark, not text) — and tangerine on cream is 4.59, fine for text ≥ 14px.
 
+Preview (2026-12-03, user asked for one): private artifact *Lunch Theme A*, https://claude.ai/artifact/PVUgGfaRY8ihs2UuSmY7FN
+(hero, swatches, featured cards, topic directory, benefit cards, CTA band, side by side with the green pages' colours).
+
 Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC043` sunflower · ■ `#FFF8F2` warm cream ·
 ■ `#0B7A70` teal · ■ `#B4316B` berry · ■ `#4A4FC7` indigo · ■ `#9A6A00` gold.
 

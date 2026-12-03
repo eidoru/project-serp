@@ -13,13 +13,14 @@ except the hero: eyebrow + H2 with an accent second half + intro (the leadership
 download (WPForms 76), the +65 phone, the Singapore office address and the `.com.ng` / `.pk` emails are not reused.
 
 ## SEO
-- H1: Lunch Talks in Nigeria
-- SEO title: Lunch Talks in Nigeria
+- H1: Lunch & Learn Talks in Nigeria (user, 2026-12-03: "Page title should be Lunch & Learn Talks in Nigeria")
+- SEO title: Lunch & Learn Talks in Nigeria
 - Keyphrase: lunch talks in Nigeria
 - Meta description: Lunch talks in Nigeria: 231 practical topics in 10 areas, 60-minute sessions delivered onsite or live online and tailored to your team. (135 characters)
-- Breadcrumb title: Lunch Talks in Nigeria
+- Breadcrumb title: Lunch & Learn Talks in Nigeria
+- Draft: title "Lunch & Learn Talks in Nigeria (Draft)", slug `lunch-talks-in-nigeria-draft` (the slug keeps the hub's)
 
-The live hub's Yoast fields are all empty today (title, description, keyphrase, breadcrumb: backup, 2026-12-03). The
+The keyphrase stays "lunch talks in Nigeria" (the guide's default and the hub's slug; all its words are in the H1); open question 11. The live hub's Yoast fields are all empty today (title, description, keyphrase, breadcrumb: backup, 2026-12-03). The
 draft carries the four above; at the push the live page takes the description and keyphrase, and its Yoast title stays
 as it is (empty = the site pattern) unless the user says otherwise (open question 9).
 
@@ -35,7 +36,7 @@ sheet: not the reviews page's logos), 72 (the KTI logo).
 ## Sections
 | # | id | Takes the place of (leadership section) · layout from (reference part) | Words from |
 |---|---|---|---|
-| 1 | `mlt-hero` | hero · Afghanistan lunch hero | breadcrumb Home › Lunch Talks in Nigeria · sunflower pill "Corporate lunch & learn talks" · **H1 "Lunch Talks in Nigeria"** (two lines, "in Nigeria" in sunflower) · "Practical lunchtime learning for Nigerian organisations" · new intro: 60-minute talks on 231 workplace topics, onsite or live online, short enough for the working day · **Browse all 231 topics** → `#mlt-topics` · **Request a proposal** → `#mlt-enquire` · 4 fact chips: 60-minute talks · Longer sessions on request · 231 topics in 10 areas · Onsite or live online across Nigeria · IMG-01 |
+| 1 | `mlt-hero` | hero · Afghanistan lunch hero | breadcrumb Home › Lunch & Learn Talks in Nigeria · sunflower pill "Corporate lunchtime talks" (not "lunch & learn": the H1 says it) · **H1 "Lunch & Learn Talks in Nigeria"** (two lines: "Lunch & Learn Talks" / "in Nigeria" in sunflower) · "Practical lunchtime learning for Nigerian organisations" · new intro: 60-minute talks on 231 workplace topics, onsite or live online, short enough for the working day · **Browse all 231 topics** → `#mlt-topics` · **Request a proposal** → `#mlt-enquire` · 4 fact chips: 60-minute talks · Longer sessions on request · 231 topics in 10 areas · Onsite or live online across Nigeria · IMG-01 |
 | 2 | `mlt-featured` | featured · featured topics (top-strip picture cards, rows of 3) | 6 real talks from 6 areas (open question 4), one new line each: **Presentation Skills** (Communication) · **Change Management** (Leadership) · **Time Management** (Productivity) · **Stress Management** (Well-being) · **Emotional Intelligence** (Mindset) · **Customer Service** (Customers) · "View talk", the whole card one link |
 | 3 | `mlt-topics` | catalogue · topic directory (chips + search + tiles) | the catalogue: search over all 231 · chips All (231) + the 10 areas with counts · talk tiles A–Z (area mark + label, name ≤ 2 lines, "View talk", new tab), 12 a page at 1440 (3 × 4), 2 columns on tablets, 8 on phones · pager · "Showing n of 231" · empty-search message with a reset |
 | 4 | `mlt-what` | what is | the hub's description, re-written: a short talk in the lunch hour (the hub: 60 to 90 minutes), relaxed and less formal, in a cafeteria, conference room or auditorium, lunch provided by the company or brought by staff · 4 numbered cards: Fits the lunch hour · Relaxed and open · Learn together · Use it the same week · facts strip (6): Length 60 minutes, longer on request · When: the lunch hour · Where: your office, online or a venue · Who: any team, any level · Lunch: provided or brought · Tailoring: examples from your workplace |
@@ -75,8 +76,7 @@ Each area has one new line (in the catalogue under its heading). 20 rows moved f
 
 ## Open questions (the build uses the default)
 1. **Theme**: palette **A** (picked in the Intake command; recorded).
-2. **H1**: default **"Lunch Talks in Nigeria"** (the hub's title); alternative "Corporate Lunch & Learn Talks in Nigeria"
-   (the Afghanistan page's wording).
+2. **H1**: **"Lunch & Learn Talks in Nigeria"** (user, 2026-12-03). Recorded.
 3. **Areas**: default **the 10 areas and 231 rows above**, with their one-line descriptions as written in the catalogue.
 4. **Featured six** (§2): default **Presentation Skills · Change Management · Time Management · Stress Management ·
    Emotional Intelligence · Customer Service**.
@@ -92,3 +92,7 @@ Each area has one new line (in the catalogue under its heading). 20 rows moved f
 10. **Talk names**: seven follow their talk page's own H1 (Organisational Skills, Call/Contact Centre Training,
     Developing Corporate Behaviour, Health, Preventing Sexual Harassment in the Workplace, Being Friendly but Staying
     Professional). Default: **as in the catalogue**.
+11. **Keyphrase**: default **"lunch talks in Nigeria"** (in the meta description; every word of it is in the new H1).
+    Alternative: "lunch and learn talks in Nigeria".
+12. **Live page's WordPress title at the push**: default **keep "Lunch Talks in Nigeria"** and its slug (the push keeps
+    them; the page shows the new H1). Say if the live title should also become "Lunch & Learn Talks in Nigeria".
