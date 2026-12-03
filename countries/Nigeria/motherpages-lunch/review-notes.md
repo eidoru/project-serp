@@ -272,3 +272,14 @@ and live 60 both at sha 17a657c97999b5f7 (pushed earlier the same day). Slots me
    them on 60 instead.
 2. Featured six (default · `section-map.md` Q4). 3. Form name, keep (Q7). 4. Download band, dropped (Q8).
 5. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
+
+## Tweaks 2 (2026-12-03, session "Lunch Mother · Tweaks 2") · draft 11888, sha 17a657c97999b5f7 → 46e53475e46a0f73
+1. *"In mobile, the directory list items when the header title wraps to 2 lines, the 2nd line barely displays."* Cause:
+   phone tiles were a fixed 104px, but area label (16) + 5 + two name lines (40) + "View talk" (28) + padding/border (26)
+   = 115px; the flex column shrank the name to 30px, so line 2 was half cut (13 of 231 names at 375, 47 at 320; tablets
+   and desktop fine). Fix: phone tiles (`@container klw` ≤767) 118px, the name `flex-shrink:0`. Measured on the saved
+   draft at 320 / 375 / 414 / 768 (one column, 118px, 0 names cut) and 1009 (2 columns, 124px, unchanged); the 8-tile
+   phone page grows from 902 to 1014px. Builder changed the same way. **Draft only: live 60 still shows the cut names
+   until "push to live".**
+   Written: `DESIGN.md` (tile heights), `shared/ideas.md` #57 (`kti.layoutAt` should catch clipped text). One-off
+   otherwise (say "rule" to make "fixed-height cards are sized from their content at every width" a rule).
