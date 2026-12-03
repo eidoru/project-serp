@@ -325,3 +325,19 @@ the public page re-checked from the shell, 3 at a time: all 200 with content. St
 2. Featured six (default · `section-map.md` Q4). 3. Form name, keep (Q7). 4. Download band, dropped (Q8).
 5. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
 6. Draft 11888 stays the working copy for later tweaks; trash it only on the user's word.
+
+## Yoast check and draft dropped (2026-12-03, after Push 3)
+- User: "Can you check the Yoast SEO?" Live 60, logged out: keyphrase, meta description (135), canonical, index/follow,
+  og/X image = the hero (2400×1600) and the sitemap entry were right; the title and breadcrumb printed the WordPress title
+  "Lunch Talks in Nigeria" (Q9 default: Yoast fields kept empty at the push). User: "Yes, match the H1" →
+  `kti.seoMeta(60)`: title `Lunch & Learn Talks in Nigeria %%sep%% %%sitename%%`, breadcrumb "Lunch & Learn Talks in
+  Nigeria"; read back from the public page (title, og:title, schema WebPage and BreadcrumbList). Content sha unchanged.
+  Q9 is settled: the H1 wins. The Yoast scores in wp-admin stay 0 / 30 (Yoast scores only in the editor; not public).
+- User: "delete the draft page" → draft 11888 moved to the **trash** (restorable; a permanent delete only on the user's
+  word). Later tweak rounds edit live 60 (`job.py` follows the *Draft post ID* row).
+
+**Still open** (default · where recorded):
+1. Layout sign-off: none recorded; a sign-off settles 2–4 below (default · `PIPELINE.md` → Sessions).
+2. Featured six (default · `section-map.md` Q4). 3. Form name, keep (Q7). 4. Download band, dropped (Q8).
+5. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
+6. Draft 11888 in the trash: empty it only on the user's word.
