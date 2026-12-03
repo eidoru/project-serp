@@ -56,7 +56,7 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - Suited to topic / talk / course link grids on **any product** (Related Topics, Top 6 Courses, the leadership
   catalogue).
 - **The icons are a guide, not the set** (user, 2026-12-03: "I don't want you to use these SVG icons as the
-  definitive icons … just use them as a reference or a guide"). The 116 icons in `shared/tools/kti_cardart.py` (and
+  definitive icons … just use them as a reference or a guide"). The 156 icons in `shared/tools/kti_cardart.py` (and
   its gallery) show the style: big flat glyph, two tones, cut-outs, the little spark strokes. **Set 2** (36, user's
   request 2026-12-03) is drawn independently of the reference cards (key, anchor, lighthouse, magnifier, paper plane,
   ladder, signpost, funnel, briefcase, ID badge, org chart, medal, thumbs-up, umbrella, battery, magnet, telescope,
@@ -67,7 +67,15 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
   clapper, database, dice, factory, flask, gavel, gem, gift, raised hand, ship's helm, house, kanban board, kite,
   layers, lectern, magic wand, microscope, paint palette, piggy bank, sailboat, shopping bag, stethoscope, storefront,
   sun, tent, tools, traffic light, wallet, water drop, wifi, wind turbine). A new set must not repeat a subject or
-  motif already in the gallery (`SET2`, `SET3` and the rest of `ICONS` list them). For each card, **draw
+  motif already in the gallery (`SET2`, `SET3`, `SET4` and the rest of `ICONS` list them).
+  **Set 4** (40, user's request 2026-12-03: "independent of the gallery designs and its color palette") is new
+  subjects again (apple, backpack, bicycle, butterfly, chain, cupcake, open door, fire extinguisher, flower, gamepad,
+  gauge, glasses, honeycomb, inbox tray, lifebuoy, mouse, music notes, newspaper, noodle bowl, office chair, owl,
+  paperclip, party popper, passport, pizza, planet, plug, printer, QR code, rainbow, satellite, scissors, set square,
+  snowflake, stamp, thermometer, ticket, toggle, tree, watering can) in **four palettes of its own** (`PRESETS4`):
+  ink + saffron, plum + rose, slate + lime and a light **daylight** look (pale sky, dark navy icons, coral second
+  tone, pale cut-outs), which shows that `palette(deep, ground, glyph, glyph2)` also works light-on-dark reversed.
+  The second tone in these palettes is a vivid accent, not a pale one. For each card, **draw
   an icon for that card's own topic** in this style, in the page's builder, and pass it to the module; reuse a
   library icon as it is only when it truly fits that card. `pick_icon(title)` is a suggestion to look at, never the
   answer.
