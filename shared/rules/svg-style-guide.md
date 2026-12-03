@@ -56,8 +56,13 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - Suited to topic / talk / course link grids on **any product** (Related Topics, Top 6 Courses, the leadership
   catalogue).
 - **The icons are a guide, not the set** (user, 2026-12-03: "I don't want you to use these SVG icons as the
-  definitive icons … just use them as a reference or a guide"). The 40 icons in `shared/tools/kti_cardart.py` (and
-  its gallery) show the style: big flat glyph, two tones, cut-outs, the little spark strokes. For each card, **draw
+  definitive icons … just use them as a reference or a guide"). The 76 icons in `shared/tools/kti_cardart.py` (and
+  its gallery) show the style: big flat glyph, two tones, cut-outs, the little spark strokes. **Set 2** (36, user's
+  request 2026-12-03) is drawn independently of the reference cards (key, anchor, lighthouse, magnifier, paper plane,
+  ladder, signpost, funnel, briefcase, ID badge, org chart, medal, thumbs-up, umbrella, battery, magnet, telescope,
+  map + pin, cloud, phone, robot, coffee, lunch cloche, folder, cube, infinity, balanced stones, moon, dumbbell,
+  eye, fingerprint, sticky notes, hard hat, first-aid kit, truck, price tag); in set 1, ten icons (◆ in the gallery)
+  redraw the reference cards' own motifs, so lean on the rest. For each card, **draw
   an icon for that card's own topic** in this style, in the page's builder, and pass it to the module; reuse a
   library icon as it is only when it truly fits that card. `pick_icon(title)` is a suggestion to look at, never the
   answer.

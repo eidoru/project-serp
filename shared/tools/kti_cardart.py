@@ -3,7 +3,8 @@
 The user's two references (shared/rules/reference/svg-style-d-hills.png and svg-style-d-city.png, 2026-12-03) and the
 rules: shared/rules/svg-style-guide.md → Style D. Every product's builder can use it.
 
-The 40 icons here are a REFERENCE for the style, not the icon set to use (user, 2026-12-03): draw each card's icon for
+The 76 icons here (set 1: 40, ten of them redrawn from the reference cards; set 2: 36, drawn independently of
+them) are a REFERENCE for the style, not the icon set to use (user, 2026-12-03): draw each card's icon for
 its own topic in this style (a function f(g, g2, d) → SVG markup in a 100×100 box, in the page's builder) and pass it in
 place of a name. Use a library icon as it is only when it truly fits that card; `pick_icon` only suggests a starting
 point.
@@ -22,7 +23,7 @@ Scenes: "hills" (rolling hills, dot columns, clouds), "city" (building silhouett
 Icons are drawn in a 100×100 box in three colours: g (the glyph, white or cream), g2 (a pale second tone) and d (cut-outs
 and details, the deep backdrop colour). Text never goes inside the SVG: the pill and the card words stay HTML.
 
-  python3 -I shared/tools/kti_cardart.py gallery <out.html> [deep ground [glyph]]   every icon on every scene
+  python3 -I shared/tools/kti_cardart.py gallery <out.html> [deep ground [glyph]]   the sample cards and every icon, per scene
   python3 -I shared/tools/kti_cardart.py icons                                      the icon names
 """
 import colorsys, html, math, sys, zlib
@@ -466,10 +467,365 @@ def _i_handshake(g, g2, d):
             f'stroke-linecap="round"/>')
 
 
+# ---------------------------------------------------------------- icons, set 2 (2026-12-03): independent of the
+# user's reference cards (no chess, trophy, arrows-and-gear, heart, shield, bubbles, hourglass, bulb, screen, gears)
+def crescent(cx, cy, R, ox, oy, r):
+    """The part of circle (cx, cy, R) outside circle (ox, oy, r), as a path (the two circles must cross)."""
+    dx, dy = ox - cx, oy - cy
+    dd = math.hypot(dx, dy)
+    a = (R * R - r * r + dd * dd) / (2 * dd)
+    h = math.sqrt(max(R * R - a * a, 0))
+    mx, my = cx + a * dx / dd, cy + a * dy / dd
+    p1 = (mx + h * dy / dd, my - h * dx / dd)
+    p2 = (mx - h * dy / dd, my + h * dx / dd)
+    return (f"M{_f(p1[0])} {_f(p1[1])} A{_f(R)} {_f(R)} 0 1 0 {_f(p2[0])} {_f(p2[1])} "
+            f"A{_f(r)} {_f(r)} 0 0 1 {_f(p1[0])} {_f(p1[1])} Z")
+
+
+def _i_key(g, g2, d):
+    return (f'<g transform="rotate(-32 50 50)"><rect x="38" y="44" width="56" height="12" rx="4" fill="{g}"/>'
+            f'<rect x="72" y="55" width="9" height="16" rx="2" fill="{g2}"/>'
+            f'<rect x="84" y="55" width="8" height="11" rx="2" fill="{g2}"/>'
+            f'<circle cx="24" cy="50" r="21" fill="{g}"/><circle cx="24" cy="50" r="9" fill="{d}"/>'
+            f'<circle cx="24" cy="50" r="15" fill="none" stroke="{g2}" stroke-width="2.5" stroke-dasharray="2 4.5" '
+            f'stroke-linecap="round"/></g>')
+
+
+def _i_anchor(g, g2, d):
+    return (f'<circle cx="50" cy="14" r="8" fill="none" stroke="{g}" stroke-width="6"/>'
+            f'<rect x="45" y="22" width="10" height="64" rx="3" fill="{g}"/>'
+            f'<path d="M18 58 Q20 88 50 90 Q80 88 82 58" fill="none" stroke="{g}" stroke-width="8" '
+            f'stroke-linecap="round"/>'
+            f'<polygon points="8,64 18,46 28,64" fill="{g}" stroke="{g}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<polygon points="72,64 82,46 92,64" fill="{g}" stroke="{g}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<rect x="28" y="32" width="44" height="9" rx="4.5" fill="{g2}"/>')
+
+
+def _i_lighthouse(g, g2, d):
+    return (f'<polygon points="61,27 97,15 97,41" fill="{g2}" opacity=".5"/>'
+            f'<polygon points="39,27 3,15 3,41" fill="{g2}" opacity=".5"/>'
+            f'<path d="M38 40 H62 L68 90 H32 Z" fill="{g}"/>'
+            f'<polygon points="36.3,54 63.7,54 64.6,62 35.4,62" fill="{g2}"/>'
+            f'<polygon points="34.4,71 65.6,71 66.5,79 33.5,79" fill="{g2}"/>'
+            f'<rect x="39" y="20" width="22" height="16" rx="2" fill="{d}"/><circle cx="50" cy="28" r="5" fill="{g2}"/>'
+            f'<polygon points="34,21 50,8 66,21" fill="{g}" stroke="{g}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<rect x="32" y="35" width="36" height="6" rx="2" fill="{g}"/>'
+            f'<path d="M45 90 V82 Q45 77 50 77 Q55 77 55 82 V90 Z" fill="{d}"/>'
+            f'<rect x="22" y="88" width="56" height="7" rx="3.5" fill="{g2}"/>')
+
+
+def _i_magnifier(g, g2, d):
+    return (f'<line x1="64" y1="64" x2="88" y2="88" stroke="{g}" stroke-width="13" stroke-linecap="round"/>'
+            f'<line x1="61" y1="61" x2="67" y2="67" stroke="{g2}" stroke-width="15"/>'
+            f'<circle cx="42" cy="42" r="32" fill="{g}"/><circle cx="42" cy="42" r="24" fill="{d}"/>'
+            f'<rect x="27" y="44" width="7" height="12" rx="2" fill="{g2}"/>'
+            f'<rect x="38" y="36" width="7" height="20" rx="2" fill="{g2}"/>'
+            f'<rect x="49" y="28" width="7" height="28" rx="2" fill="{g}"/>')
+
+
+def _i_paper_plane(g, g2, d):
+    return (f'<path d="M4 88 Q18 72 34 78" fill="none" stroke="{g}" stroke-width="3" stroke-dasharray="4 6" '
+            f'stroke-linecap="round" opacity=".8"/>'
+            f'<polygon points="6,46 94,10 40,58" fill="{g}" stroke="{g}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<polygon points="40,58 94,10 64,88" fill="{g2}" stroke="{g2}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<polygon points="40,58 46,80 56,67" fill="{g}" stroke="{g}" stroke-width="3" stroke-linejoin="round"/>')
+
+
+def _i_ladder(g, g2, d):
+    rungs = "".join(f'<rect x="30" y="{y}" width="32" height="7" rx="2" fill="{g2}"/>' for y in (22, 40, 58, 76))
+    return (rungs + f'<rect x="22" y="8" width="9" height="88" rx="3" fill="{g}"/>'
+            f'<rect x="61" y="8" width="9" height="88" rx="3" fill="{g}"/>'
+            f'<path d="M86 62 V26" stroke="{g2}" stroke-width="5" stroke-linecap="round"/>'
+            f'<polygon points="78,30 86,17 94,30" fill="{g2}" stroke="{g2}" stroke-width="3" stroke-linejoin="round"/>')
+
+
+def _i_signpost(g, g2, d):
+    return (f'<rect x="46" y="12" width="8" height="80" rx="2" fill="{g}"/>'
+            f'<rect x="32" y="88" width="36" height="7" rx="3.5" fill="{g2}"/>'
+            f'<path d="M16 18 H76 L88 29 L76 40 H16 Z" fill="{g}" stroke="{g}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path d="M84 48 H24 L12 59 L24 70 H84 Z" fill="{g2}" stroke="{g2}" stroke-width="4" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M26 29 H64 M36 59 H74" stroke="{d}" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>'
+            f'<circle cx="50" cy="11" r="5" fill="{g}"/>')
+
+
+def _i_funnel(g, g2, d):
+    return (f'<path d="M10 20 H90 L58 56 V80 L42 88 V56 Z" fill="{g}" stroke="{g}" stroke-width="3" '
+            f'stroke-linejoin="round"/>'
+            f'<rect x="6" y="10" width="88" height="12" rx="6" fill="{g2}"/>'
+            f'<path d="M24 34 H76 M36 47 H64" stroke="{d}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<path d="M50 90 Q56 96 50 100 Q44 96 50 90 Z" fill="{g2}"/>'
+            f'<circle cx="30" cy="5" r="3.5" fill="{g2}"/><circle cx="52" cy="3" r="3" fill="{g2}"/>'
+            f'<circle cx="72" cy="6" r="3.5" fill="{g2}"/>')
+
+
+def _i_briefcase(g, g2, d):
+    return (f'<path d="M36 26 V18 Q36 12 42 12 H58 Q64 12 64 18 V26" fill="none" stroke="{g2}" stroke-width="6"/>'
+            f'<rect x="8" y="24" width="84" height="64" rx="9" fill="{g}"/>'
+            f'<path d="M8 52 H92" stroke="{d}" stroke-width="3"/>'
+            f'<rect x="41" y="44" width="18" height="16" rx="3" fill="{g2}" stroke="{d}" stroke-width="2.5"/>')
+
+
+def _i_id_badge(g, g2, d):
+    return (f'<path d="M28 2 L50 20 L72 2" fill="none" stroke="{g2}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="20" y="24" width="60" height="72" rx="9" fill="{g}"/>'
+            f'<rect x="41" y="17" width="18" height="12" rx="3" fill="{g2}" stroke="{d}" stroke-width="2.5"/>'
+            f'<circle cx="50" cy="49" r="10" fill="{d}"/>'
+            f'<path d="M33 78 Q33 62 50 62 Q67 62 67 78 Z" fill="{d}"/>'
+            f'<rect x="32" y="84" width="36" height="5" rx="2.5" fill="{g2}"/>')
+
+
+def _i_org_chart(g, g2, d):
+    boxes = "".join(f'<rect x="{x}" y="60" width="26" height="24" rx="6" fill="{g}"/>'
+                    f'<circle cx="{x + 13}" cy="72" r="5" fill="{d}"/>' for x in (5, 37, 69))
+    return (f'<path d="M50 32 V46 M18 46 H82 M18 46 V60 M50 46 V60 M82 46 V60" fill="none" stroke="{g2}" '
+            f'stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<rect x="34" y="6" width="32" height="28" rx="7" fill="{g}"/><circle cx="50" cy="20" r="6" fill="{d}"/>'
+            + boxes)
+
+
+def _i_medal(g, g2, d):
+    return (f'<polygon points="26,4 44,4 58,44 40,44" fill="{g2}"/>'
+            f'<polygon points="74,4 56,4 42,44 60,44" fill="{g}"/>'
+            f'<circle cx="50" cy="66" r="28" fill="{g}"/>'
+            f'<circle cx="50" cy="66" r="20" fill="none" stroke="{d}" stroke-width="3"/>'
+            f'<polygon points="{star(50, 67, 12, 5)}" fill="{g2}" stroke="{g2}" stroke-width="2" '
+            f'stroke-linejoin="round"/>')
+
+
+def _i_thumbs_up(g, g2, d):
+    return (f'<rect x="8" y="44" width="20" height="48" rx="5" fill="{g2}"/>'
+            f'<path d="M32 46 L46 16 Q50 7 58 11 Q64 15 61 27 L57 42 H83 Q93 42 91 53 L85 84 Q83 92 73 92 H32 Z" '
+            f'fill="{g}" stroke="{g}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M60 56 H86 M60 69 H84 M60 81 H81" stroke="{d}" stroke-width="3" stroke-linecap="round" '
+            f'opacity=".5"/><circle cx="18" cy="82" r="3.5" fill="{d}"/>' + sparks(66, 14, g, 0.8))
+
+
+def _i_umbrella(g, g2, d):
+    return (f'<rect x="48" y="4" width="4" height="10" rx="2" fill="{g}"/>'
+            f'<path d="M50 52 V82 Q50 92 41 92 Q33 92 33 84" fill="none" stroke="{g2}" stroke-width="6" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M6 52 Q8 12 50 12 Q92 12 94 52 Q83 44 72 52 Q61 44 50 52 Q39 44 28 52 Q17 44 6 52 Z" '
+            f'fill="{g}"/>'
+            f'<path d="M50 13 Q38 28 28 51 M50 13 Q62 28 72 51" fill="none" stroke="{d}" stroke-width="2.5" '
+            f'opacity=".5"/>')
+
+
+def _i_battery(g, g2, d):
+    cells = "".join(f'<rect x="{x}" y="38" width="12" height="26" rx="2.5" fill="{g2}"/>' for x in (18, 34, 50))
+    return (f'<rect x="6" y="26" width="78" height="50" rx="9" fill="{g}"/>'
+            f'<rect x="84" y="39" width="9" height="24" rx="3" fill="{g}"/>'
+            f'<rect x="13" y="33" width="64" height="36" rx="5" fill="{d}"/>' + cells +
+            f'<polygon points="58,10 46,24 54,24 48,36 62,20 54,20" fill="{g2}" stroke="{g2}" stroke-width="2" '
+            f'stroke-linejoin="round" transform="translate(16 -6)"/>')
+
+
+def _i_magnet(g, g2, d):
+    return (f'<path d="M26 26 V50 Q26 76 50 76 Q74 76 74 50 V26" fill="none" stroke="{g}" stroke-width="20"/>'
+            f'<rect x="16" y="8" width="20" height="20" rx="3" fill="{g2}"/>'
+            f'<rect x="64" y="8" width="20" height="20" rx="3" fill="{g2}"/>'
+            f'<path d="M30 92 Q50 100 70 92" fill="none" stroke="{g2}" stroke-width="4" stroke-linecap="round" '
+            f'opacity=".8"/>'
+            f'<path d="M6 40 Q2 54 8 68 M94 40 Q98 54 92 68" fill="none" stroke="{g}" stroke-width="3.5" '
+            f'stroke-linecap="round" opacity=".7"/>')
+
+
+def _i_telescope(g, g2, d):
+    return (f'<path d="M50 52 L32 94 M50 52 L68 94 M50 52 V90" stroke="{g2}" stroke-width="5" stroke-linecap="round"/>'
+            f'<g transform="rotate(-24 50 46)"><rect x="14" y="37" width="62" height="18" rx="4" fill="{g}"/>'
+            f'<rect x="5" y="40" width="11" height="12" rx="2" fill="{g2}"/>'
+            f'<rect x="74" y="32" width="16" height="28" rx="4" fill="{g2}"/>'
+            f'<rect x="40" y="37" width="5" height="18" fill="{d}" opacity=".6"/></g>'
+            f'<circle cx="50" cy="52" r="5" fill="{g}"/>'
+            f'<polygon points="{star(86, 82, 8, 2.6, 4)}" fill="{g}"/>'
+            f'<polygon points="{star(14, 14, 6, 2, 4)}" fill="{g2}"/>')
+
+
+def _i_map_pin(g, g2, d):
+    return (f'<polygon points="6,32 34,22 66,32 94,22 94,84 66,94 34,84 6,94" fill="{g2}" stroke="{g2}" '
+            f'stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M34 22 V84 M66 32 V94" stroke="{d}" stroke-width="2.5" opacity=".35"/>'
+            f'<path d="M14 80 Q26 66 40 74 Q52 80 58 70" fill="none" stroke="{d}" stroke-width="3" '
+            f'stroke-dasharray="4 5" stroke-linecap="round" opacity=".6"/>'
+            f'<path d="M58 6 C44 6 36 16 36 28 C36 46 58 64 58 64 C58 64 80 46 80 28 C80 16 72 6 58 6 Z" fill="{g}"/>'
+            f'<circle cx="58" cy="28" r="8" fill="{d}"/>')
+
+
+def _i_cloud(g, g2, d):
+    return (f'<g fill="{g}"><circle cx="30" cy="60" r="19"/><circle cx="54" cy="44" r="25"/>'
+            f'<circle cx="76" cy="60" r="18"/><rect x="30" y="54" width="46" height="25"/></g>'
+            f'<path d="M54 74 V50" stroke="{d}" stroke-width="7" stroke-linecap="round"/>'
+            f'<polygon points="43,54 54,40 65,54" fill="{d}" stroke="{d}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M16 90 H40 M50 90 H62 M72 90 H86" stroke="{g2}" stroke-width="4" stroke-linecap="round"/>')
+
+
+def _i_smartphone(g, g2, d):
+    return (f'<rect x="26" y="4" width="48" height="92" rx="10" fill="{g}"/>'
+            f'<rect x="31" y="14" width="38" height="68" rx="3" fill="{d}"/>'
+            f'<rect x="44" y="8" width="12" height="3" rx="1.5" fill="{d}"/><circle cx="50" cy="89" r="3.5" fill="{d}"/>'
+            f'<rect x="35" y="20" width="22" height="10" rx="4" fill="{g2}"/>'
+            f'<rect x="43" y="34" width="22" height="10" rx="4" fill="{g}"/>'
+            f'<rect x="35" y="58" width="13" height="13" rx="3" fill="{g2}"/>'
+            f'<rect x="52" y="58" width="13" height="13" rx="3" fill="{g2}"/>' + sparks(80, 10, g, 0.8))
+
+
+def _i_robot(g, g2, d):
+    return (f'<path d="M50 9 V20" stroke="{g2}" stroke-width="4" stroke-linecap="round"/>'
+            f'<circle cx="50" cy="8" r="5" fill="{g2}"/>'
+            f'<rect x="8" y="36" width="10" height="20" rx="4" fill="{g2}"/>'
+            f'<rect x="82" y="36" width="10" height="20" rx="4" fill="{g2}"/>'
+            f'<path d="M28 96 Q28 76 50 76 Q72 76 72 96 Z" fill="{g2}"/>'
+            f'<rect x="17" y="18" width="66" height="54" rx="15" fill="{g}"/>'
+            f'<circle cx="36" cy="42" r="8" fill="{d}"/><circle cx="64" cy="42" r="8" fill="{d}"/>'
+            f'<circle cx="38" cy="40" r="2.8" fill="{g2}"/><circle cx="66" cy="40" r="2.8" fill="{g2}"/>'
+            f'<rect x="38" y="56" width="24" height="6" rx="3" fill="{d}"/>')
+
+
+def _i_coffee(g, g2, d):
+    steam = "".join(f'<path d="M{x} 28 Q{x - 6} 22 {x} 16 Q{x + 6} 10 {x} 4" fill="none" stroke="{g2}" '
+                    f'stroke-width="4" stroke-linecap="round"/>' for x in (32, 46, 60))
+    return (steam + f'<path d="M70 42 H76 Q88 42 88 54 Q88 66 74 66" fill="none" stroke="{g}" stroke-width="7"/>'
+            f'<path d="M16 34 H72 V62 Q72 86 48 86 H40 Q16 86 16 62 Z" fill="{g}"/>'
+            f'<rect x="16" y="44" width="56" height="10" fill="{g2}"/>'
+            f'<rect x="6" y="86" width="84" height="8" rx="4" fill="{g2}"/>')
+
+
+def _i_cloche(g, g2, d):
+    return (f'<rect x="47" y="28" width="6" height="8" fill="{g}"/><circle cx="50" cy="26" r="6" fill="{g}"/>'
+            f'<path d="M12 78 Q12 36 50 36 Q88 36 88 78 Z" fill="{g}"/>'
+            f'<path d="M24 68 Q26 52 40 46" fill="none" stroke="{d}" stroke-width="4" stroke-linecap="round" '
+            f'opacity=".3"/>'
+            f'<rect x="4" y="77" width="92" height="9" rx="4.5" fill="{g2}"/>' + sparks(74, 12, g, 0.85))
+
+
+def _i_folder(g, g2, d):
+    return (f'<path d="M8 22 Q8 16 14 16 H38 L46 24 H86 Q92 24 92 30 V80 Q92 86 86 86 H14 Q8 86 8 80 Z" '
+            f'fill="{g2}"/>'
+            f'<rect x="18" y="28" width="64" height="30" rx="3" fill="{g}" stroke="{d}" stroke-width="2.5"/>'
+            f'<path d="M26 36 H58 M26 43 H50" stroke="{d}" stroke-width="3" stroke-linecap="round" opacity=".55"/>'
+            f'<path d="M6 48 Q6 42 12 42 H88 Q94 42 94 48 L90 80 Q89 86 83 86 H17 Q11 86 10 80 Z" fill="{g}"/>'
+            f'<rect x="40" y="56" width="20" height="6" rx="3" fill="{d}" opacity=".45"/>')
+
+
+def _i_cube(g, g2, d):
+    return (f'<polygon points="50,10 88,30 50,50 12,30" fill="{g}"/>'
+            f'<polygon points="12,30 50,50 50,92 12,72" fill="{g2}"/>'
+            f'<polygon points="88,30 50,50 50,92 88,72" fill="{mix(g, d, 0.22)}"/>'
+            f'<path d="M50 50 V92 M12 30 L50 50 L88 30" fill="none" stroke="{d}" stroke-width="2.5" '
+            f'stroke-linejoin="round"/>' + sparks(80, 6, g, 0.8))
+
+
+def _i_infinity(g, g2, d):
+    return (f'<path d="M50 50 C38 30 10 30 10 50 C10 70 38 70 50 50" fill="none" stroke="{g}" stroke-width="12" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M50 50 C62 30 90 30 90 50 C90 70 62 70 50 50" fill="none" stroke="{g2}" stroke-width="12" '
+            f'stroke-linecap="round"/>'
+            f'<polygon points="{star(50, 18, 7, 2.4, 4)}" fill="{g}"/>'
+            f'<polygon points="{star(50, 84, 5, 1.8, 4)}" fill="{g2}"/>')
+
+
+def _i_balance(g, g2, d):
+    stones = [(50, 84, 38, 11, g2), (50, 63, 28, 10, g), (50, 45, 19, 8, g2), (50, 30, 11, 7, g)]
+    return ("".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{c}" stroke="{d}" stroke-width="2.5"/>'
+                    for x, y, rx, ry, c in stones) +
+            f'<path d="M62 22 Q66 10 80 8 Q80 22 66 24 Z" fill="{g2}"/>'
+            f'<polygon points="{star(18, 18, 7, 2.4, 4)}" fill="{g}"/>')
+
+
+def _i_moon(g, g2, d):
+    return (f'<path d="{crescent(46, 54, 38, 68, 36, 30)}" fill="{g}"/>'
+            f'<polygon points="{star(78, 24, 9, 3, 4)}" fill="{g2}"/>'
+            f'<polygon points="{star(90, 50, 5, 1.8, 4)}" fill="{g}"/>'
+            f'<polygon points="{star(62, 8, 4.5, 1.6, 4)}" fill="{g2}"/>')
+
+
+def _i_dumbbell(g, g2, d):
+    return (f'<g transform="rotate(-22 50 50)"><rect x="24" y="46" width="52" height="8" rx="3" fill="{g2}"/>'
+            f'<rect x="7" y="31" width="12" height="38" rx="4" fill="{g}"/>'
+            f'<rect x="18" y="23" width="11" height="54" rx="4" fill="{g}" stroke="{d}" stroke-width="2"/>'
+            f'<rect x="71" y="23" width="11" height="54" rx="4" fill="{g}" stroke="{d}" stroke-width="2"/>'
+            f'<rect x="81" y="31" width="12" height="38" rx="4" fill="{g}"/></g>')
+
+
+def _i_eye(g, g2, d):
+    return (f'<path d="M4 50 Q50 2 96 50 Q50 98 4 50 Z" fill="{g}"/>'
+            f'<circle cx="50" cy="50" r="21" fill="{g2}"/><circle cx="50" cy="50" r="10" fill="{d}"/>'
+            f'<circle cx="57" cy="43" r="4.5" fill="{g}"/>'
+            f'<path d="M22 20 L17 12 M50 12 V3 M78 20 L83 12" stroke="{g}" stroke-width="3.5" stroke-linecap="round"/>')
+
+
+def _i_fingerprint(g, g2, d):
+    rows = [("M42 62 Q42 50 50 50 Q58 50 58 62 Q58 76 52 86", g),
+            ("M34 64 Q34 42 50 42 Q66 42 66 62 Q66 80 60 92", g2),
+            ("M26 70 Q24 34 50 34 Q76 34 74 62 Q74 74 70 82", g),
+            ("M20 56 Q24 26 50 26 Q76 26 80 50", g2),
+            ("M28 16 Q50 6 72 16", g),
+            ("M50 60 Q50 74 44 88", g2), ("M26 82 Q30 76 31 68", g2)]
+    return "".join(f'<path d="{p}" fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round"/>'
+                   for p, c in rows)
+
+
+def _i_sticky_notes(g, g2, d):
+    return (f'<rect x="8" y="14" width="46" height="46" rx="4" fill="{g2}" transform="rotate(-9 31 37)"/>'
+            f'<rect x="38" y="34" width="50" height="50" rx="4" fill="{g}" transform="rotate(6 63 59)"/>'
+            f'<path d="M50 54 H76 M49 64 H72 M48 74 H64" stroke="{d}" stroke-width="3.5" stroke-linecap="round" '
+            f'opacity=".6" transform="rotate(6 63 59)"/>'
+            f'<circle cx="64" cy="36" r="6" fill="{g2}" stroke="{d}" stroke-width="2.5"/>' + sparks(84, 10, g, 0.8))
+
+
+def _i_hard_hat(g, g2, d):
+    return (f'<path d="M14 70 Q14 26 50 24 Q86 26 86 70 Z" fill="{g}"/>'
+            f'<path d="M43 25 Q50 21 57 25 V66 H43 Z" fill="{g2}"/>'
+            f'<path d="M30 64 Q30 44 38 34 M70 64 Q70 44 62 34" fill="none" stroke="{d}" stroke-width="3" '
+            f'stroke-linecap="round" opacity=".4"/>'
+            f'<rect x="4" y="66" width="92" height="12" rx="6" fill="{g2}"/>')
+
+
+def _i_first_aid(g, g2, d):
+    return (f'<path d="M38 24 V16 Q38 11 43 11 H57 Q62 11 62 16 V24" fill="none" stroke="{g2}" stroke-width="6"/>'
+            f'<rect x="8" y="22" width="84" height="68" rx="10" fill="{g}"/>'
+            f'<rect x="8" y="22" width="84" height="12" rx="6" fill="{g2}"/>'
+            f'<rect x="43" y="42" width="14" height="40" rx="3" fill="{d}"/>'
+            f'<rect x="30" y="55" width="40" height="14" rx="3" fill="{d}"/>')
+
+
+def _i_truck(g, g2, d):
+    wheel = lambda x: (f'<circle cx="{x}" cy="78" r="11" fill="{g}" stroke="{d}" stroke-width="4"/>'
+                       f'<circle cx="{x}" cy="78" r="3.5" fill="{d}"/>')
+    return (f'<rect x="4" y="24" width="60" height="50" rx="5" fill="{g}"/>'
+            f'<path d="M14 38 H46 M14 48 H36" stroke="{d}" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>'
+            f'<path d="M64 38 H80 L95 54 V74 H64 Z" fill="{g2}" stroke="{g2}" stroke-width="2" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M70 44 H78 L87 54 H70 Z" fill="{d}"/>' + wheel(24) + wheel(78))
+
+
+def _i_price_tag(g, g2, d):
+    return (f'<path d="M54 8 H92 V46 L48 92 L8 52 Z" fill="{g}" stroke="{g}" stroke-width="8" '
+            f'stroke-linejoin="round"/>'
+            f'<circle cx="76" cy="24" r="7" fill="{d}"/>'
+            f'<path d="M76 24 Q90 2 99 9" fill="none" stroke="{g2}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<circle cx="40" cy="50" r="6" fill="none" stroke="{d}" stroke-width="3.5"/>'
+            f'<circle cx="58" cy="68" r="6" fill="none" stroke="{d}" stroke-width="3.5"/>'
+            f'<path d="M62 44 L36 74" stroke="{d}" stroke-width="4" stroke-linecap="round"/>')
+
+
+# set 2's names, and the first set's icons that redraw the user's two reference cards (both 2026-12-03)
+SET2 = ("anchor balance battery briefcase cloche cloud coffee cube dumbbell eye fingerprint first-aid folder funnel "
+        "hard-hat id-badge infinity key ladder lighthouse magnet magnifier map-pin medal moon org-chart paper-plane "
+        "price-tag robot signpost smartphone sticky-notes telescope thumbs-up truck umbrella").split()
+FROM_REFERENCE = {"chess", "trophy", "cycle", "heart", "shield-alert", "chat", "hourglass", "bulb", "monitor", "gears"}
+
+
 ICONS = {n[3:].replace("_", "-"): f for n, f in sorted(globals().items()) if n.startswith("_i_")}
 
 # keyword → icon; the first match in the title wins (lower case, whole title searched)
 KEYWORDS = [
+    ("health and safety", "hard-hat"), ("workplace safety", "hard-hat"), ("first aid", "first-aid"),
+    ("supply chain", "truck"), ("logistic", "truck"), ("work-life", "balance"), ("burnout", "battery"),
+    ("lunch", "cloche"), ("onboard", "id-badge"), ("induction", "id-badge"), ("automat", "robot"),
+    ("cloud", "cloud"), ("mobile", "smartphone"), ("social media", "smartphone"), ("brainstorm", "sticky-notes"),
+    ("continuous improvement", "infinity"), ("kaizen", "infinity"), ("lean", "infinity"), ("pipeline", "funnel"),
+    ("prospect", "funnel"), ("lead generation", "funnel"),
     ("cyber", "lock"), ("password", "lock"), ("data privacy", "lock"), ("phishing", "lock"),
     ("artificial intelligence", "network"), ("ai ", "network"), (" ai", "network"), ("chatgpt", "network"),
     ("digital", "monitor"), ("technolog", "monitor"), ("excel", "pie"), ("data", "pie"), ("analytic", "pie"),
@@ -489,6 +845,25 @@ KEYWORDS = [
     ("leader", "crown"), ("manag", "compass"), ("supervis", "compass"), ("mindset", "mindset"),
     ("personal develop", "plant"), ("career", "summit"), ("success", "summit"), ("learn", "book"),
     ("train", "cap"), ("skill", "cap"),
+    ("unlock", "key"), ("access", "key"), ("stabil", "anchor"), ("vision", "lighthouse"), ("mentor", "lighthouse"),
+    ("research", "magnifier"), ("analysis", "magnifier"), ("audit", "magnifier"), ("investigat", "magnifier"),
+    ("initiative", "paper-plane"), ("launch", "paper-plane"), ("promotion", "ladder"), ("progress", "ladder"),
+    ("direction", "signpost"), ("choice", "signpost"), ("business", "briefcase"), ("professional", "briefcase"),
+    ("corporate", "briefcase"), ("office", "briefcase"), ("recruit", "id-badge"), ("organi", "org-chart"),
+    ("structure", "org-chart"), ("delegat", "org-chart"), ("succession", "org-chart"), ("recogni", "medal"),
+    ("award", "medal"), ("reward", "medal"), ("engag", "thumbs-up"), ("positiv", "thumbs-up"),
+    ("insur", "umbrella"), ("protect", "umbrella"), ("continuity", "umbrella"), ("energy", "battery"),
+    ("fatigue", "battery"), ("attract", "magnet"), ("retention", "magnet"), ("influenc", "magnet"),
+    ("persua", "magnet"), ("foresight", "telescope"), ("future", "telescope"), ("trend", "telescope"),
+    ("travel", "map-pin"), ("location", "map-pin"), ("field", "map-pin"), ("robot", "robot"), ("break", "coffee"),
+    ("coffee", "coffee"), ("hospitality", "cloche"), ("food", "cloche"), ("admin", "folder"),
+    ("document", "folder"), ("record", "folder"), ("product", "cube"), ("improvement", "infinity"),
+    ("balance", "balance"), ("mindful", "balance"), ("wellness", "balance"), ("sleep", "moon"), ("rest", "moon"),
+    ("fitness", "dumbbell"), ("health", "dumbbell"), ("exercise", "dumbbell"), ("aware", "eye"),
+    ("observ", "eye"), ("attention", "eye"), ("identity", "fingerprint"), ("biometric", "fingerprint"),
+    ("fraud", "fingerprint"), ("idea", "sticky-notes"), ("workshop", "sticky-notes"), ("facilitat", "sticky-notes"),
+    ("construct", "hard-hat"), ("ppe", "hard-hat"), ("medical", "first-aid"), ("deliver", "truck"),
+    ("pricing", "price-tag"), ("price", "price-tag"), ("retail", "price-tag"), ("discount", "price-tag"),
 ]
 
 
@@ -634,12 +1009,17 @@ def gallery(pals):
             out.append(f'<article class="card">{banner(icon, pal, scene, tag=tag, tag_icon=icon)}<div class="body">'
                        f'<h3>{html.escape(title)}</h3><p>One plain line on what the talk covers, wrapping onto a '
                        f'second line in the card.</p><span class="more">View talk</span></div></article>')
-        out.append('</div><div class="grid">')
-        for icon in ICONS:
-            kw = ", ".join(k.strip() for k, v in KEYWORDS if v == icon) or "(no keyword)"
-            out.append(f'<figure>{svg(icon, pal, scene)}<figcaption><b>{icon}</b> {html.escape(kw)}</figcaption>'
-                       '</figure>')
-        out.append("</div>")
+        out.append('</div>')
+        first = [n for n in ICONS if n not in SET2]
+        for head, names in (("Set 2: drawn independently of the reference cards", SET2),
+                            ("Set 1 (◆ = redrawn from your reference cards)", first)):
+            out.append(f'<h3 class="set">{head}</h3><div class="grid">')
+            for icon in names:
+                kw = ", ".join(k.strip() for k, v in KEYWORDS if v == icon) or "(no keyword)"
+                mark = "◆ " if icon in FROM_REFERENCE else ""
+                out.append(f'<figure>{svg(icon, pal, scene)}<figcaption><b>{mark}{icon}</b> {html.escape(kw)}'
+                           '</figcaption></figure>')
+            out.append("</div>")
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
             'content="width=device-width,initial-scale=1"><title>SVG Style D gallery</title><style>'
             '*{box-sizing:border-box;min-width:0}body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px '
@@ -653,11 +1033,12 @@ def gallery(pals):
             'line-height:1.3}p{margin:0 0 10px;font-size:14px;color:#5A5F70}.more{color:#E5533D;font-weight:600;'
             'font-size:14px}figure{margin:0;background:#fff;border:1px solid #E4E4EC;border-radius:10px;overflow:hidden}'
             'figure svg{display:block;width:100%;height:auto}figcaption{padding:6px 10px;font-size:13px;color:#5A5F70}'
-            'figcaption b{color:#1E2230;margin-right:4px}@media(prefers-reduced-motion:reduce){.card{transition:none}}'
+            'h3.set{font-size:15px;margin:22px 0 10px;color:#5A5F70}figcaption b{color:#1E2230;margin-right:4px}@media(prefers-reduced-motion:reduce){.card{transition:none}}'
             + css() + '</style></head><body><h1>SVG Style D: card art</h1><p class="lede">One flat topic icon on a '
             'drawn backdrop, for the cards of every product. Built by shared/tools/kti_cardart.py. These icons are '
             'a reference for the style, not the set to use: each page draws its own icons for its own topics. '
-            'Each icon is shown with the title keywords that suggest it.</p>' + "".join(out) + '</body></html>')
+            'Set 2 is drawn independently of the reference cards. Each icon is shown with the title keywords that '
+            'suggest it.</p>' + "".join(out) + '</body></html>')
 
 
 if __name__ == "__main__":
