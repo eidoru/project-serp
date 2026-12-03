@@ -72,6 +72,8 @@ The site footer (Elementor theme footer) is the global KTI footer: Follow Us · 
 - **Yoast fields are in REST page meta** (`_yoast_wpseo_title`, `_metadesc`, `_focuskw`, `_bctitle`; seen 2026-12-03), and
   `kti.elCreate` copies the live page's into the draft. `kti.seoMeta` before 2026-12-03b put those copied values back
   over the ones it had just set (draft 11871): fixed in kti 2026-12-03b, which also refuses when Yoast did not take them.
+  `kti.push` (before 2026-12-03c) copied them too, with the theme meta: the first corporate push set the draft's
+  breadcrumb title on live 120; put back from the backup the same minute, and kti 2026-12-03c leaves Yoast out of a push.
 - **Elementor element caching is on** (Elementor → Settings → Performance → Element Caching: 24 h, 2026-12-02): Elementor
   keeps a rendered copy of each page that a REST save does not clear, so a saved change did not show. `kti.elFlush`
   (called by every Elementor save in `kti-browser.js`) clears it with Elementor's own save (~20 s on this server) and puts
@@ -117,7 +119,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-03 |
+| Status | built 2026-12-03 (live, pushed) |
 | Page title (= H1) | Corporate Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ |
 | Live post ID | **120** (publish, published 2024-04-12, modified 2026-11-16; read from the public page 2026-12-03); never edited until the user says "push to live" |
@@ -126,11 +128,11 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **11871** (draft, created 2026-12-03 by `kti.elCreate`: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 120; Yoast by `kti.seoMeta`) |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11871&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=11871&preview=true (signed in) |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-03**, draft 11871 sha ffc06ec952e831f7 → live 120 (user: "push the draft to the live page"); before the push the live content was the backup's (e6ef003fe4267cd0); live checked logged out at 5 widths. The draft stays the working copy (later tweaks and photos go on it, then push again with `expectLive` ffc06ec952e831f7) |
 | Enquiry form ID | **11870** "Corporate Enquiry (Nigeria)" (2026-12-03): the leadership form 11723 exported and imported with only its name, slug `corporate-enquiry-nigeria`, subject *Corporate Training Enquiry (Nigeria)* and the email's heading changed; same fields (Name · Email · Contact Number `ng` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 11723 and 8531); `check-form.py` OK; the re-export equals the imported file |
 | Courses and categories | **280 courses in 14 categories** (281 listings: *Project Management Skills* is in Leadership and Organisational Skills): `motherpages-corporate/course-catalogue.md`, checked 2026-12-03 against the backup (every tab's links and names) and every link for content (280 of 280 with content; 2 redirects updated). Setup's count (281/282) had a missed course and two footer links: fixed |
 | Final images | |
-| Featured image · Yoast | **Draft 11871** (2026-12-03, `kti.seoMeta`): title + breadcrumb "Corporate Training Courses in Nigeria", keyphrase "corporate training courses in Nigeria", meta description from `section-map.md` (137 chars). No featured image (Stage 4). Live 120 keeps its own Yoast until the push |
+| Featured image · Yoast | **Draft 11871** (2026-12-03, `kti.seoMeta`): title + breadcrumb "Corporate Training Courses in Nigeria", keyphrase "corporate training courses in Nigeria", meta description from `section-map.md` (137 chars). No featured image (Stage 4). **Live 120** (2026-12-03, at the push): meta description + keyphrase from `section-map.md` by `kti.seoMeta`; its own Yoast title kept (already "Corporate Training Courses in Nigeria"), breadcrumb title empty as before |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

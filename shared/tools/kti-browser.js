@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-03b';
+kti.version = '2026-12-03c';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -449,6 +449,9 @@ kti.push = async (draftId, liveId, { expectSha, expectLive, formId = null, featu
     const theme = elWant(d).meta;                         // the draft's Astra meta, with the house floor
     json.meta = { ...theme, _elementor_data: d.meta._elementor_data, _elementor_edit_mode: 'builder', _elementor_template_type: 'wp-page' };
     for (const k of Object.keys(json.meta)) if (!(k in (l.meta || {}))) delete json.meta[k];   // only keys this site registers
+    // the live page keeps its own Yoast: where REST exposes the Yoast keys (Nigeria, 2026-12-03) they came along with the
+    // theme meta and the push set the draft's breadcrumb title on live 120 (put back by hand); SEO is kti.seoMeta's job
+    for (const k of Object.keys(json.meta)) if (/^_yoast_wpseo_/.test(k)) delete json.meta[k];
     layout = { template: blank(d.template) ? EL_HOUSE.template : d.template, meta: theme };
     json.template = layout.template;
   }
