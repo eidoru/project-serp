@@ -1,5 +1,53 @@
 # Nigeria · Lunch mother page · review notes
 
+## Tweaks 1 (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462 → 17a657c97999b5f7
+
+The list (user): *"1. Fix the look of the search field. 2. Can you propose an alternate look of mlt-dir? I'd like to see
+a before and after preview image."*
+
+1. **Search field fixed** (saved). The input carried only `mlt-q`, so the reference stylesheet's reset
+   (`.kaf .kaf-sform input.kaf-q`: no border, transparent, full height) missed it and Astra's input style drew a grey
+   2px-cornered box with its own border inside the rounded search bar. Now `class="kaf-q mlt-q"` (the leadership and
+   corporate pages already use `kaf-q`); `build-page.py` too. One-off (a slip in this builder).
+2. **Alternate directory look: proposed, not saved** (the user asked for a before/after image, so this round did it in
+   the page tab, DOM only, instead of options on the draft). *"The lunch menu":* the chips, tiles and pager sit in one
+   white panel (22px corners, soft shadow); the chips sit on a **midnight bar** (glass chips, the chosen one sunflower);
+   the tiles become **talk lines** without boxes, dashed rules between them: a tinted rounded square with a talk-bubble
+   icon in the area colour, area label, name, and a round arrow on the right that fills tangerine on hover; the pager
+   becomes the panel's cream footer. Same JS, the same 12 a page at 3 columns; the panel is ~130px shorter at 1440.
+   Not yet done: per-area icons (one bubble icon for all now), the last row's dashed rule, the phone and tablet widths.
+   If picked, the CSS below goes into the builder's `OWN` layer and the draft by `kti.edit`:
+   ```css
+   .mlt-page .mlt-dir{margin-top:10px;background:#fff;border:1px solid #F1DFD2;border-radius:22px;overflow:hidden;box-shadow:0 28px 50px -40px rgba(27,36,64,.5)}
+   .mlt-page .mlt-dir .mlt-chips{margin:0;padding:16px 22px;gap:8px;background:#1B2440 radial-gradient(circle at 100% 0,rgba(200,70,27,.38),transparent 42%)}
+   .mlt-page .mlt-dir .mlt-chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
+   .mlt-page .mlt-dir .mlt-chip b{color:rgba(255,255,255,.7)}
+   .mlt-page .mlt-dir .mlt-chip i{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+   .mlt-page .mlt-dir .mlt-chip:hover{border-color:#FFC043}
+   .mlt-page .mlt-dir .mlt-chip.is-on{background:#FFC043;border-color:#FFC043;color:#1B2440}
+   .mlt-page .mlt-dir .mlt-chip.is-on b{color:#1B2440}
+   .mlt-page .mlt-dir .mlt-chip.is-on i{box-shadow:0 0 0 2px #1B2440}
+   .mlt-page .mlt-dir .mlt-tiles{--th:92px;gap:0 34px;padding:10px 28px 6px}
+   .mlt-page .mlt-dir .mlt-tiles.is-full{min-height:calc(var(--rows)*var(--th) + 16px)}
+   .mlt-page .mlt-dir .mlt-tile{justify-content:center;padding:10px 46px 10px 62px;border:0;border-bottom:1px dashed #EAD3C3;border-radius:0;background:transparent;overflow:visible}
+   .mlt-page .mlt-dir .mlt-tile::before{left:0;top:50%;bottom:auto;width:46px;height:46px;margin-top:-23px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,#fff)}
+   .mlt-page .mlt-dir .mlt-tile::after{content:"";position:absolute;left:12px;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--c);-webkit-mask:ICON center/contain no-repeat;mask:ICON center/contain no-repeat}
+   .mlt-page .mlt-dir .mlt-tile:hover{transform:none;box-shadow:none;border-color:#EAD3C3}
+   .mlt-page .mlt-dir .mlt-tile:hover b{color:#B93E14}
+   .mlt-page .mlt-dir .mlt-tile b{margin-top:3px;font-size:15.5px;transition:color .2s}
+   .mlt-page .mlt-dir .mlt-tile em{position:absolute;right:0;top:50%;width:34px;height:34px;margin:-17px 0 0;padding:0;gap:0;justify-content:center;border-radius:50%;font-size:0;background:#FDEEE3;color:#B93E14;transition:background .2s,color .2s}
+   .mlt-page .mlt-dir .mlt-tile:hover em{background:#C8461B;color:#fff}
+   .mlt-page .mlt-dir .mlt-pg{margin:0;padding:14px 28px;background:#FFF8F2;border-top:1px solid #F1DFD2}
+   .mlt-page .mlt-dir .mlt-empty{margin:14px 28px}
+   ```
+   `ICON` = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-4.6A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z'/%3E%3Cpath d='M8 10h8M8 14h5'/%3E%3C/svg%3E")`
+
+**Checks:** `kti.layoutAt` (signed in) at 375 / 768 / 1440 with the directory filters: no problems; the search input has
+no border or fill of its own at every width.
+
+**Still open** (default · where recorded): 1–6 as in Stage 2 below, plus 7. the directory look: keep the current one
+until the user picks the proposal (default: keep · here).
+
 ## Stage 2 · build (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462
 
 No mock-ups (user, 2026-12-03): the structure is the Nigeria leadership mother page, read at build time (`kti_mother.py`)

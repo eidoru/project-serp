@@ -192,7 +192,7 @@ def tile(t):
 tiles = "".join(tile(t) for t in sorted(BY_URL.values(), key=lambda t: t["name"].lower()))
 sec("topics", f'''<div class="kaf-headrow kaf-headrow--search">{head("Topic directory", two(f"Browse all {N}", "lunch talk topics"),
         f"Every lunch talk we run in {COUNTRY}, A to Z. Choose an area or search by name, then open any talk to see its outline and delivery options.")}
-<div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="mlt-q">Search the {N} lunch talks</label><span class="kaf-sform__ic">{I("search", 18)}</span><input id="mlt-q" class="mlt-q" type="search" placeholder="Search talks…" autocomplete="off"><button type="submit">Search</button></form></div></div>
+<div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="mlt-q">Search the {N} lunch talks</label><span class="kaf-sform__ic">{I("search", 18)}</span><input id="mlt-q" class="kaf-q mlt-q" type="search" placeholder="Search talks…" autocomplete="off"><button type="submit">Search</button></form></div></div>
 <div class="mlt-dir"><ul class="mlt-chips" aria-label="Talk areas">{chips}</ul>
 <ul class="mlt-tiles" aria-label="Lunch talks">{tiles}</ul>
 <div class="mlt-pg"><p class="mlt-status" aria-live="polite">Showing <b class="mlt-count">{N}</b> of {N} talks</p><div class="mlt-nav"><button type="button" class="mlt-pgprev" aria-label="Previous talks" disabled>{I("chevl", 18)}</button><span class="mlt-dots" role="group" aria-label="Pages of talks"></span><button type="button" class="mlt-pgnext" aria-label="Next talks">{I("chevr", 18)}</button></div></div>
