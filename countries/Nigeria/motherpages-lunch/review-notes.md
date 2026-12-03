@@ -312,3 +312,16 @@ re-checked from the shell 3 at a time (every link of the hub page, both webp fil
 2. Layout sign-off: none recorded yet; a sign-off settles 3–5 below (default · `PIPELINE.md` → Sessions).
 3. Featured six (default · `section-map.md` Q4). 4. Form name, keep (Q7). 5. Download band, dropped (Q8).
 6. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
+
+## Push 3 (2026-12-03, user: "Push to live") · draft 11888 sha 1277122e2b4aa45c → live 60
+`kti.push` (`expectLive` 46e53475e46a0f73, the Push 2 sha): live reads 1277122e2b4aa45c, featured image 11912, template
+`elementor_header_footer`, title "Lunch Talks in Nigeria" and slug kept, Elementor flushed, Yoast untouched. `kti.report`
+logged out at 320 / 375 / 768 / 1440 / 1920: 1 H1, 10 FAQs closed, form 11887 with reCAPTCHA, contact@knowlesti.sg,
+meta 135, `ogIsHero`, 0 stand-ins, layout clean at every width, both photos load. The sweep met 216 × 522; every link of
+the public page re-checked from the shell, 3 at a time: all 200 with content. Status **done 2026-12-03**.
+
+**Still open** (default · where recorded):
+1. Layout sign-off: none recorded; a sign-off settles 2–4 below (default · `PIPELINE.md` → Sessions).
+2. Featured six (default · `section-map.md` Q4). 3. Form name, keep (Q7). 4. Download band, dropped (Q8).
+5. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
+6. Draft 11888 stays the working copy for later tweaks; trash it only on the user's word.
