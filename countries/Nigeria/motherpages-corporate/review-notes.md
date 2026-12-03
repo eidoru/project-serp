@@ -3,6 +3,7 @@
 Signed off: 2026-12-03 (user: "/motherpages-corporate Nigeria — signed off") · draft 11871 sha ffc06ec952e831f7, stand-in photos until Stage 4; live 120 unchanged until "push to live"
 Settled at sign-off: push → the live page keeps its own Yoast title and takes the draft's meta description and keyphrase (section-map Q6); photos → stand-ins 8490 / 8448 until Stage 4, on the user's word (section-map Q3); phone chip row cut off at the edge (320 / 375) → kept, it scrolls sideways (DESIGN.md)
 Pushed to live: 2026-12-03 (user: "push the draft to the live page") · draft 11871 sha ffc06ec952e831f7 → live 120; checked logged out at 5 widths (clean but the phone chip row, as at Stage 2); link sweep 138 × 520/522 (server load), a sample re-read one by one: all serve the course page
+Stage 4 skipped: 2026-12-03 (user: "No photo session."): the stand-in photos stay; page done
 
 ## Stage 2 · build (2026-12-03) · draft 11871, sha ffc06ec952e831f7
 
