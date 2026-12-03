@@ -283,3 +283,11 @@ and live 60 both at sha 17a657c97999b5f7 (pushed earlier the same day). Slots me
    until "push to live".**
    Written: `DESIGN.md` (tile heights), `shared/ideas.md` #57 (`kti.layoutAt` should catch clipped text). One-off
    otherwise (say "rule" to make "fixed-height cards are sized from their content at every width" a rule).
+
+## Push 2 (2026-12-03, user: "push to live") · draft 11888 sha 46e53475e46a0f73 → live 60
+`kti.push` (live was 17a657c97999b5f7, the Push 1 sha): live reads 46e53475e46a0f73, template and Astra meta kept,
+Elementor flushed, Yoast untouched (title still "Lunch Talks in Nigeria - Knowles Training Institute Nigeria",
+description 135). `kti.report` logged out: 1 H1, form 11887, reCAPTCHA, contact@knowlesti.sg, layout clean at 320 / 375 /
+768; the pane was hidden, so 1440 / 1920 ran at 1009 (`.mlt-reqf li` dead space 42px and `.klw-g3` text start 22px
+flagged there, parts this push did not change). 98 talk links answered 522 (Cloudflare timeout under the burst); re-checked one by
+one: all 98 answer 200, so 235/235.
