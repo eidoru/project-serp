@@ -1,6 +1,6 @@
 # The pipeline: how every page job runs (every product, every agent)
 
-One procedure for Lunch Talks, Customized, course pages and the leadership (2026-12-02) and corporate (2026-12-03) mother pages. Each product's job guide (`products/<product>/<JOB>.md`)
+One procedure for Lunch Talks, Customized, course pages and the leadership (2026-12-02), corporate and lunch (2026-12-03) mother pages. Each product's job guide (`products/<product>/<JOB>.md`)
 adds only what is special to it. `C` = `countries/<Country>/`, `P` = `C/<product>/`. Written 2026-11-26 from the
 pipeline audit (user): it replaces `shared/rules/stages.md`, `shared/rules/token-saving.md`, the three `WORKFLOW.md`
 files and the shared half of the job guides. `shared/tools/job.py` names the parts of this file each session reads.
@@ -329,16 +329,16 @@ most (2026-11-26).
 - Start new countries from the starters and the shared modules, never by rewriting a builder from scratch.
 
 ## Products at a glance
-| | Lunch Talks | Customized | Corporate Training Courses | Leadership mother page | Corporate mother page |
-|---|---|---|---|---|---|
-| Page (new countries: a **draft page**, pushed onto the live page on the user's word) | live page: the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | live page: the domain's Customized page, if any (none: the draft is published) | live page: the *21st Century Skills in the Workplace* course page | live page: *Leadership Training Courses in [Country]* | live page: *Corporate Training Courses in [Country]* (the courses hub) |
-| Words | the staging post (mock-ups = design only) | the checklist + mock-up copy for gaps | the checklist + the old page's course facts + mock-up copy | the checklist + the live page's real course list + mock-up copy | the live hub's courses and categories + the leadership page's wording; **no mock-ups** (the domain's leadership page is the design) |
-| Checklist | `lunch-talk-checklist.md` (13) | `customized-checklist.md` (12) | `course-checklist.md` (28 + footer) | `leadership-checklist.md` (20 + enquiry + footer) | `corporate-checklist.md` (19 + enquiry + footer) |
-| Wrapper · ids | `.lt-page` · `lt-…` | `.ct-page` · `ct-…` | `.ctc-page` · `ctc-…` | `.ml-page` · `ml-…` | `.mc-page` · `mc-…` |
-| H1 | "[Topic] Lunch Talk in [Country]" | "Customized Corporate Training in [Country]" | "[Course] Training Course in [Country]" | "Leadership Training Courses in [Country]" | "Corporate Training Courses in [Country]" |
-| Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" | "Leadership development for [Country] organisations" | "Corporate training for [demonym] organisations" |
-| Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` | "leadership training courses in [Country]" | "corporate training courses in [Country]" |
-| Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) | the domain's Customized form, reused | a copy of the leadership form with its own subject |
-| Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` | `leadership-training-<country>-<section>.webp` | `corporate-training-<country>-<section>.webp` |
-| Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) | ~6 per page | 2 (hero, CTA) |
-| Saving | draft saves; `kti.push` on "push to live" (pages built before 2026-12-02: Update the live page) | draft saves; push (or publish) on the user's word | as Lunch Talks | as Lunch Talks | as the leadership page |
+| | Lunch Talks | Customized | Corporate Training Courses | Leadership mother page | Corporate mother page | Lunch mother page |
+|---|---|---|---|---|---|---|
+| Page (new countries: a **draft page**, pushed onto the live page on the user's word) | live page: the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* | live page: the domain's Customized page, if any (none: the draft is published) | live page: the *21st Century Skills in the Workplace* course page | live page: *Leadership Training Courses in [Country]* | live page: *Corporate Training Courses in [Country]* (the courses hub) | live page: *Lunch Talks in [Country]* (the lunch talks hub) |
+| Words | the staging post (mock-ups = design only) | the checklist + mock-up copy for gaps | the checklist + the old page's course facts + mock-up copy | the checklist + the live page's real course list + mock-up copy | the live hub's courses and categories + the leadership page's wording; **no mock-ups** (the domain's leadership page is the design) | the live hub's talks (in this page's own areas) and its facts + the leadership page's wording; **no mock-ups** (the leadership page's structure, a theme of its own) |
+| Checklist | `lunch-talk-checklist.md` (13) | `customized-checklist.md` (12) | `course-checklist.md` (28 + footer) | `leadership-checklist.md` (20 + enquiry + footer) | `corporate-checklist.md` (19 + enquiry + footer) | `lunch-mother-checklist.md` (16 + enquiry + footer) |
+| Wrapper · ids | `.lt-page` · `lt-…` | `.ct-page` · `ct-…` | `.ctc-page` · `ctc-…` | `.ml-page` · `ml-…` | `.mc-page` · `mc-…` | `.mlt-page` · `mlt-…` |
+| H1 | "[Topic] Lunch Talk in [Country]" | "Customized Corporate Training in [Country]" | "[Course] Training Course in [Country]" | "Leadership Training Courses in [Country]" | "Corporate Training Courses in [Country]" | "Lunch Talks in [Country]" |
+| Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" | "Leadership development for [Country] organisations" | "Corporate training for [demonym] organisations" | "Corporate lunch & learn talks" |
+| Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` | "leadership training courses in [Country]" | "corporate training courses in [Country]" | "lunch talks in [Country]" |
+| Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) | the domain's Customized form, reused | a copy of the leadership form with its own subject | a copy of the leadership form with its own name and subject |
+| Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` | `leadership-training-<country>-<section>.webp` | `corporate-training-<country>-<section>.webp` | `lunch-talks-<country>-<section>.webp` |
+| Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) | ~6 per page | 2 (hero, CTA) | 2 (hero, CTA) |
+| Saving | draft saves; `kti.push` on "push to live" (pages built before 2026-12-02: Update the live page) | draft saves; push (or publish) on the user's word | as Lunch Talks | as Lunch Talks | as the leadership page | as the leadership page |

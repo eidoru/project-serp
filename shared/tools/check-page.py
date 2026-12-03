@@ -24,7 +24,7 @@ import kti_build as kb
 
 FORM_ROW = {"lunch-talks": "lunch talk form id", "customized-corporate": "customized form id",
             "corporate-training": "course form id", "motherpages-leadership": "enquiry form id",
-            "motherpages-corporate": "enquiry form id"}
+            "motherpages-corporate": "enquiry form id", "motherpages-lunch": "enquiry form id"}
 COPYRIGHT = "2026–2027"     # every page, product and domain (user, 2026-11-24); change it here and in shared/rules/footer.md
 OTHER = ["Nigeria", "Seychelles", "Qatar", "Pakistan", "Malaysia", "Mongolia", "Croatia", "Austria", "Botswana",
          "Tanzania", "UAE", "United Arab Emirates", "Saudi Arabia", "Philippines", "Kenya", "Ghana"]
@@ -42,7 +42,7 @@ def main():
     html = open(path, encoding="utf-8").read()
     pdir = os.path.dirname(path)
     root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-    m_out = re.match(r"(.+)-(lunch-talks|customized-corporate|corporate-training|motherpages-leadership|motherpages-corporate)\.html$", os.path.basename(path))
+    m_out = re.match(r"(.+)-(lunch-talks|customized-corporate|corporate-training|motherpages-leadership|motherpages-corporate|motherpages-lunch)\.html$", os.path.basename(path))
     if given:
         pdir = os.path.abspath(given)
     elif m_out and not os.path.exists(os.path.join(pdir, "..", "DOMAIN.md")):

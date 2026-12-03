@@ -16,8 +16,10 @@ lists what to read. This file holds only what is special to the leadership mothe
   <Country>*, usual slug `leadership-training-courses-in-<country>`. It lists and links every leadership course page of
   the domain (Nigeria: 44) and sells leadership training as a whole. One per domain; other categories may get their own
   mother page product later (`motherpages-<category>`). The first: **`motherpages-corporate`** (2026-12-03), the
-  domain's corporate training courses hub in this page's look (`products/motherpages-corporate/CORPORATE-PAGE.md`). It
-  reads its design from this product's builder (`shared/tools/kti_mother.py`): keep the names it reads (`P`, `BIG`, `NG`,
+  domain's corporate training courses hub in this page's look (`products/motherpages-corporate/CORPORATE-PAGE.md`); then
+  **`motherpages-lunch`** (2026-12-03), the lunch talks hub on this page's structure in a theme of its own
+  (`products/motherpages-lunch/LUNCH-MOTHER-PAGE.md`). Both read
+  their design from this product's builder (`shared/tools/kti_mother.py`): keep the names it reads (`P`, `BIG`, `NG`,
   `FIXED`, `TV`, `FONTS`, the `recolour_*` functions) when a builder changes, or that build stops with the name missing.
 - **Two pages** (user, 2026-12-02):
   - the **draft page**: a new page the agent creates (`Draft` status, slug `leadership-training-courses-in-<country>-draft`).

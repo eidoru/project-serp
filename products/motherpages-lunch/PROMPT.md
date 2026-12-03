@@ -1,0 +1,56 @@
+# Kickoff prompts — Lunch mother page (for the user)
+
+Each prompt starts a **fresh session** at the project root. Put every answer in the prompt: the agent uses the defaults
+(`LUNCH-MOTHER-PAGE.md` → Defaults) for anything you leave out and asks nothing midway. A checkpoint's answer goes into the
+**next** session's prompt. Any agent: write `Lunch mother page job: <Country> …` instead of `/motherpages-lunch <Country> …`.
+There are **no mock-ups**: the page takes the **structure** of the domain's leadership mother page (build that one
+first) and a **theme of its own** (palette and card layouts), proposed at Intake.
+
+## 1 · Intake (Stage 0 if needed + the backup + the talk catalogue + the theme + the section map)
+```
+/motherpages-lunch <Country> — new job.
+Answers (leave a line out to use the default):
+- Theme: palette A as proposed (default) | <colours you want> | Afghanistan's violet
+- H1: "Lunch Talks in <Country>" (default) | "Corporate Lunch & Learn Talks in <Country>"
+- Areas: as the tool suggests, checked (default) | <renames, merges>
+- Featured six: as the agent picks (default) | <six talk names>
+- Prices: none on the page (default) | show the hub's prices
+- Notes: <anything different>
+```
+Ends with the live hub backed up, `talk-catalogue.md` checked, the theme proposals in `DESIGN.md` and `section-map.md`
+(SEO included) with open questions. Add `go through to the build` to approve the section map and theme A with the
+defaults and build in the same session.
+
+## 2 · Build the draft (Stage 2)
+```
+/motherpages-lunch <Country> — section map approved; theme A. <Changes …>
+```
+The agent creates the **draft page**, saves it, sets SEO and page options, and checks it at 5 widths through the preview
+link (the area chips, search and pager of the topic directory included). The live hub is not touched.
+
+## 3 · Tweaks (Stage 3; one numbered list per session)
+```
+/motherpages-lunch <Country> tweaks — full check
+1. Theme — …
+2. Topics — …
+```
+Every tweak is saved on the draft. Add `push to live` as a last line when you are satisfied. A structure change wanted on
+**every** mother page goes in a leadership tweak list: this page picks it up at its next build (its colours stay its own).
+
+## 4 · Push to live
+```
+/motherpages-lunch <Country> push — push the draft to the live page.
+```
+The draft's content replaces the live hub's content (the old one stays in `live-page.json` / `live-page.html` and in
+WordPress revisions). The live slug and Yoast title stay unless you say otherwise.
+
+## 5 · Photos (Stage 4, the last; optional)
+```
+/motherpages-lunch <Country> — layout signed off; write the image prompts.
+/motherpages-lunch <Country> — images uploaded.
+```
+
+## Other
+- Status: `/motherpages-lunch <Country> status` · audit (read-only): `/motherpages-lunch <Country> audit`.
+- SVG-style cards for a tedious section: `Apply SVG style <A | B | C | D> on <section>` (`shared/rules/svg-style-guide.md`).
+- The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).

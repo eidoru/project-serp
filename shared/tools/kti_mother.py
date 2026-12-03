@@ -1,4 +1,4 @@
-"""The mother pages' shared look: one design for the leadership and corporate mother pages of a domain (2026-12-03).
+"""The mother pages' shared look: one design for the leadership, corporate and lunch mother pages of a domain (2026-12-03).
 
 User, 2026-12-03 (motherpages-corporate): "Just follow the look and feel of
 https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ as I was told to just replicate the design."
@@ -12,6 +12,16 @@ reaches the corporate page at its next build, and the two pages of a domain cann
     M.css                                     # the reference stylesheet recoloured + the leadership layer, ml- → mc-
     M.I("users"), M.BIGI("found"), M.head(eye, h2, lead), M.gband(…), M.cv("amber") …   the leadership markup helpers
     M.source                                  # which builder the look came from
+
+The lunch mother page (products/motherpages-lunch, user 2026-12-03) takes the same structure and parts but a WHOLLY
+DIFFERENT THEME ("a different color palette, different card layouts, but the overall structure of the page is
+similar"): its builder passes its own colour function, applied after the leadership recolouring to the whole stylesheet,
+
+    M = km.Mother(country_folder, "mlt", recolour=theme)   # theme("#034836") → the lunch page's colour for it
+    M.retheme(text)                                        # the same function on any other CSS / markup (its own layer)
+
+so the leadership page's palette never shows on the lunch page, and its card layouts live in the lunch builder's own
+layer. Without `recolour` the page keeps the leadership page's colours (the corporate mother page).
 
 Nothing of the leadership builder runs: its literal values (icons, CSS layer, colour table) and its colour functions
 are read with `ast`, so reading it never writes its page. Only names listed in LITERALS / FUNCS are taken.
@@ -32,9 +42,14 @@ def leadership_source(country_folder):
     return own if own.exists() else STARTER
 
 
+HEX = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])")
+RGBA = re.compile(r"rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)")
+
+
 class Mother:
-    def __init__(self, country_folder, prefix):
+    def __init__(self, country_folder, prefix, recolour=None):
         self.prefix = prefix
+        self.theme = recolour                       # the page's own palette (the lunch mother page), else None
         self.source = leadership_source(country_folder)
         text = self.source.read_text(encoding="utf-8")
         ns = {"colorsys": colorsys, "re": re}
@@ -54,9 +69,21 @@ class Mother:
         self.recolour_hex = ns["recolour_hex"]
         ref = REF.read_text(encoding="utf-8")
         refcss = ref[ref.index("<style>") + 7:ref.index("</style>")]
-        refcss = re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])", lambda m: ns["recolour_hex"](m.group(0)), refcss)
-        refcss = re.sub(r"rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)", ns["recolour_rgba"], refcss)
-        self.css = refcss + self.swap(ns["NG"])
+        refcss = HEX.sub(lambda m: ns["recolour_hex"](m.group(0)), refcss)
+        refcss = RGBA.sub(ns["recolour_rgba"], refcss)
+        self.css = self.retheme(refcss + self.swap(ns["NG"]))
+
+    def retheme(self, text):
+        """The page's own theme on a text (every #hex and rgba()): the lunch mother page's palette over the leadership
+        page's colours. No theme: the text as it is."""
+        if not self.theme:
+            return text
+        f, hx, out = self.theme, self.ns["_hex"], self.ns["_out"]
+        text = HEX.sub(lambda m: f(m.group(0)), text)
+        def rgba(m):
+            r, g, b = hx(f(out((int(m.group(1)), int(m.group(2)), int(m.group(3))))))
+            return f"rgba({r},{g},{b},{m.group(4)})"
+        return RGBA.sub(rgba, text)
 
     # ------------------------------------------------------------ the leadership page's names → this page's prefix
     def swap(self, text):

@@ -1,0 +1,53 @@
+# Nigeria design system (nigeria.knowlesti.com) · Lunch Mother Page
+
+Written at setup (2026-12-03). The current look only. **No mock-ups** for this product. User, 2026-12-03: *"you base your
+page structure on the leadership page … for lunch talks, the overall "theme" of the web page is wholly different from
+both pages. That means, it has a different color palette, different card layouts, but the overall structure of the
+page is similar."* So: the **structure** is the Nigeria leadership mother page's, read at build time from
+`countries/Nigeria/motherpages-leadership/build-page.py` by `shared/tools/kti_mother.py` (`ml-` → `mlt-`); the
+**colours** are this page's own theme, applied to all of it by `recolour=theme` (the `THEME` table below); the **card
+layouts** are this page's own layer, modelled on the Afghanistan lunch page's parts
+(`products/motherpages-lunch/reference/afghanistan-lunch-reference.html`).
+
+## Theme (proposed 2026-12-03, not yet picked: the user picks at Stage 1, A is the default)
+The Nigeria leadership and corporate pages are **deep green `#034836` + amber `#E3A21A` on pale green `#F9FBFA`**: a
+theme must share none of those families. Contrast checked (WCAG, 2026-12-03).
+
+| | A · Midnight & tangerine (default) | B · Afghanistan's violet | C · Teal & coral |
+|---|---|---|---|
+| Deep (hero, bands, panel) | `#1B2440` / `#111833` | `#252A48` / `#161934` | `#0F3B44` / `#0A2A31` |
+| Primary (buttons; white text on it) | `#C8461B` (4.8:1) | `#7A3FE4` (5.7:1) | `#BF4A36` (4.9:1) |
+| Accent text (H2 second half) | `#B93E14` (5.6:1 on white) | `#642EC2` | `#B8402E` |
+| Highlight (on deep: H1 country, pill) | `#FFC043` (9.4:1 on `#1B2440`) | `#F5A524` | `#FFD166` |
+| Backgrounds (page · tint · line) | `#FFF8F2` · `#FDEEE3` · `#F1DFD2` | `#F6F3FE` · `#EDE6FD` · `#E0D5FA` | `#F4FAF9` · `#E3F1EF` · `#CFE3E0` |
+| Text (headings · body · muted) | `#1B2440` · `#3A3542` (11.3:1) · `#6B6470` (5.7:1) | `#101226` · `#383A50` · `#61637C` | `#0F2A30` · `#33464A` · `#5E6F72` |
+| Area accents | tangerine `#C8461B` · teal `#0B7A70` · berry `#B4316B` · indigo `#4A4FC7` · gold `#9A6A00` | as the Afghanistan page | coral `#BF4A36` · ocean `#1F6FA8` · plum `#7A3E8E` · mustard `#9A6A00` · slate `#4A5A6A` |
+| Why | warm lunchtime colours, far from green + amber; a clear second look on the same site | the knowlesti.com lunch page's own look: the two lunch pages would match | calm and fresh; teal is near the leadership green's family, so less distinct than A |
+
+## Look (palette A until the user picks)
+- **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's: the structure's type stays).
+- **From the leadership structure, recoloured:** midnight photo hero (photo right, copy beside it), white H1 with "in
+  Nigeria" in sunflower, a sunflower pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a tangerine second
+  half) · the area colours on cards and tags · FAQ in two columns · the enquiry form card beside one midnight panel ·
+  the map block (the country's one map, zones in the area accents).
+- **This page's own card layouts** (the builder's `OWN` layer; the leadership page's compact left-strip cards and its
+  numbered list are **not** used):
+  - **Picture cards with the strip on top** (`#mlt-featured`): a midnight strip with a soft skyline, a white + sunflower
+    icon and the area pill, then name, line and "View talk" below; rows of three.
+  - **Topic directory** (`#mlt-topics`): area chips with counts in one row (scrolling on phones) beside the search; a grid
+    of talk tiles (area colour bar on the left, area label, name, "View talk"), 3 × 4 a page, a pager under it.
+  - **Benefit and tailored cards:** round tinted icon on the left, title and line on the right (the Afghanistan lunch
+    page's tailored cards), on warm cream.
+  - **CTA band:** midnight with a photo, a row of four small feature chips under the buttons.
+
+## Build values (read by `build-page.py`; palette A until the user picks)
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"deep": "#1B2440", "deep2": "#111833", "navy": "#1B2440", "ink": "#3A3542", "mut": "#6B6470", "bg": "#FFF8F2", "tint": "#FDEEE3", "line": "#F1DFD2", "primary": "#C8461B", "accent": "#B93E14", "sun": "#FFC043", "tangerine": "#C8461B", "teal": "#0B7A70", "berry": "#B4316B", "indigo": "#4A4FC7", "gold": "#9A6A00"}` | colours of this page's own layer |
+| `THEME` | `{"#034836": "#1B2440", "#065c40": "#0B7A70", "#0b5640": "#111833", "#0f2235": "#1B2440", "#33424f": "#3A3542", "#5f6d78": "#6B6470", "#f9fbfa": "#FFF8F2", "#eef5f1": "#FDEEE3", "#dcebf0": "#FDEEE3", "#d3e0d9": "#F1DFD2", "#e3a21a": "#FFC043", "#b8740c": "#B93E14", "#c27c0e": "#C8461B", "#f2b33d": "#FFC043", "#3d3fb8": "#4A4FC7", "#e5534b": "#B4316B", "#d2413a": "#B4316B", "#1c9d84": "#0B7A70"}` | the leadership page's named colours → this theme; every other colour by hue: greens (h 140–185) → midnight (h 228, same lightness), dark ambers (h 25–50, L < .5) → tangerine (h 16), light ambers → sunflower (h 42), pale greens (L > .85) → warm cream (h 25) |
+| `ICONS` | `{"g": "#FFFFFF", "g2": "#FFC043", "d": "#1B2440"}` | the card art: glyph, second tone, cut-outs (white + sunflower on midnight) |
+| `ROT` | `["tangerine", "teal", "berry", "indigo", "gold"]` | area colour rotation |
+| `ZONE` | `["tangerine", "teal", "berry", "indigo", "gold", "tangerine"]` | map region colours |
+
+The topic directory's selectors for `kti.report` (`filters: [{buttons: …, items: …}]`) are written here by the Stage 2
+build.

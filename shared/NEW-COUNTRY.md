@@ -29,6 +29,7 @@ It never prompts and never touches a website; `new` and `add-product` never over
 | `courses` | `countries/<C>/corporate-training/` | Taiwan **82783** (the course form) | live page: the *21st Century Skills in the Workplace* course page; the work: a new draft page, pushed onto it |
 | `leadership` | `countries/<C>/motherpages-leadership/` | none: reuses the domain's Customized form | a new draft page (Stage 2); the live *Leadership Training Courses in <Country>* page is backed up and only replaced on "push to live" |
 | `corporate` | `countries/<C>/motherpages-corporate/` | a copy of the domain's leadership enquiry form, own subject | a new draft page (Stage 2); the live *Corporate Training Courses in <Country>* hub is backed up and only replaced on "push to live"; **no mock-ups** (the leadership page is the design) |
+| `lunch-mother` | `countries/<C>/motherpages-lunch/` | a copy of the domain's leadership enquiry form, own name and subject | a new draft page (Stage 2); the live *Lunch Talks in <Country>* hub is backed up and only replaced on "push to live"; **no mock-ups** (the leadership page's structure, a theme of its own) |
 
 ## Guardrails
 - Stage 0 changes one thing on the website: it imports the enquiry form (N6). A session the user calls "setup" changes
@@ -108,6 +109,10 @@ If the country already has a map, check its cities match the *Cities* row and yo
   the draft slug `corporate-training-courses-in-<country>-draft` free, `course-catalogue.md` from the hub
   (`products/motherpages-corporate/tools/hub-catalogue.py`), the corporate form (N6: the leadership form copied with its
   own name and subject). The map is the country's one map (it is on the page). Best after the domain's leadership page.
+- `lunch-mother` (2026-12-03): the live *Lunch Talks in <Country>* hub (post ID, builder, what it holds), the draft slug
+  `lunch-talks-in-<country>-draft` free, `talk-catalogue.md` from the hub (`products/motherpages-lunch/tools/hub-talks.py`:
+  the hub has no categories, the tool suggests areas), the lunch form (N6: the leadership form copied with its own name
+  and subject). The map is the country's one map. Best after the domain's leadership page.
 - `courses`: the domain's live *21st Century Skills in the Workplace Training Course in <Country>* page: post ID, edit
   URL, status, template (not found → ask); the draft slug `<its slug>-draft` free. The per-country content of its part: currency and the 4 prices from the
   domain's own course pages (**never invented**; none published → ask), and the top 6 course category pages.

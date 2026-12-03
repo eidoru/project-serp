@@ -1,0 +1,1217 @@
+<!-- reference: https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/ (read 2026-12-03, page sha cbd4f419412b6f2f; user 2026-12-03: "See how they kind of look similar but the theme is different for motherpages-lunch"); post 18298, Elementor + Astra; roots .klw .kaf .kal; style blocks: 2; fonts: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap -->
+<style>
+/* Leadership Training Courses (knowlesti.com, worldwide), new design: draft, 30 Nov 2026. Root .klw. Astra + Elementor (full width, no sidebar). */
+.elementor .e-con:has(.klw),.elementor .e-con:has(.klw)>.elementor-widget,.elementor .e-con:has(.klw)>.e-con-inner{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+.elementor .e-con:has(.klw){--gap:0px!important;--row-gap:0px!important;--column-gap:0px!important;gap:0!important}
+.elementor .e-con:has(.klw) .elementor-widget:not(:last-child){margin-bottom:0!important}
+.klw{--blue:#7a3fe4;--blue2:#7b3fe4;--navy:#252a48;--navy2:#161934;--ink:#101226;--text:#383a50;--muted:#61637c;--line:#e0d5fa;--bg:#f6f3fe;--bg2:#ede6fd;
+  --green:#5c7a34;--orange:#f5a524;--purple:#2a6fd6;--teal:#19b2a5;--red:#f0625a;--pink:#e5484d;
+  font-family:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:#fff;overflow-x:clip;container:klw/inline-size;width:100%}
+.klw *,.klw *::before,.klw *::after{box-sizing:border-box}
+.klw h1,.klw h2,.klw h3,.klw h4{font-family:"Plus Jakarta Sans","Inter",sans-serif;color:var(--ink);margin:0;letter-spacing:-.02em;line-height:1.15}
+.klw p{margin:0}
+.klw ul,.klw ol{list-style:none;margin:0;padding:0}
+.klw li{margin:0}
+.klw a{text-decoration:none;color:inherit}
+.klw svg{flex:none}
+.klw br{display:none}
+.klw p:empty{display:none}
+.klw .klw-wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+/* sections: 24px top and bottom */
+.klw .klw-sec{padding:24px 0;scroll-margin-top:24px}
+.klw .klw-sec--tint{background:linear-gradient(180deg,var(--bg) 0,#fff 100%)}
+.klw .klw-sec--blue{background:var(--bg)}
+/* headings: blue bar and eyebrow, as in the pictures */
+.klw .klw-head{max-width:900px;margin-bottom:20px}
+.klw .klw-eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.klw .klw-eyebrow::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--blue)}
+.klw .klw-head h2{margin-top:8px;font-size:clamp(26px,3.3cqw,40px);font-weight:800}
+.klw .klw-lead{margin-top:8px;font-size:16.5px;color:var(--muted)}
+/* buttons */
+.klw .klw-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.klw .klw-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff!important;font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.klw .klw-btn:hover{background:var(--navy);border-color:var(--navy)}
+.klw .klw-btn--line{background:#fff;color:var(--blue)!important}
+.klw .klw-btn--line:hover{background:var(--bg2);border-color:var(--blue)}
+.klw .klw-btn--white{background:#fff;border-color:#fff;color:var(--blue)!important}
+.klw .klw-btn--white:hover{background:var(--bg2);border-color:var(--bg2)}
+.klw .klw-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--blue)!important}
+.klw .klw-link:hover{text-decoration:underline}
+/* cards stand out; 3px lift with a shadow in the icon colour */
+.klw .klw-card{position:relative;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(33,37,76,.07);transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px color-mix(in srgb,var(--c,#7a3fe4) 24%,transparent)}
+.klw .klw-ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.klw .klw-ic--plain{background:none;width:auto;height:auto;border-radius:0}
+.klw .klw-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+/* image placeholders */
+.klw .klw-ph{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:220px;padding:14px;border:2px dashed #b994f9;border-radius:14px;text-align:center;color:#642ec2;
+  background:repeating-linear-gradient(135deg,#f4effe 0 14px,#ece4fd 14px 28px)}
+.klw .klw-ph__in{display:flex;flex-direction:column;align-items:center;gap:6px}
+.klw .klw-ph__in b{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+/* band (pale bar with a button) */
+.klw .klw-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 24px;margin-top:18px;padding:16px 24px;border-radius:16px;background:linear-gradient(90deg,var(--bg2),#faf8fe 50%,var(--bg2));border:1px solid var(--line)}
+.klw .klw-band__q{display:flex;align-items:center;gap:14px;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:20px;font-weight:800;color:var(--ink)}
+.klw .klw-band__ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 4px 12px rgba(123,63,228,.15)}
+/* 1 hero */
+.klw .klw-hero{position:relative;overflow:hidden;padding:24px 0;background:linear-gradient(180deg,#f9f7fe 0,#fff 100%)}
+.klw .klw-hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center}
+.klw .klw-hero h1{margin-top:10px;font-size:clamp(34px,4.8cqw,58px);font-weight:800;line-height:1.04}
+.klw .klw-hero__sub{margin-top:12px;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:19px;font-weight:700;color:var(--ink)}
+.klw .klw-hero__p{margin-top:10px;font-size:16.5px;color:var(--text)}
+.klw .klw-hero__media{min-height:420px;height:100%}
+.klw .klw-hfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.klw .klw-hfacts li{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:14.5px;line-height:1.3;color:var(--ink);font-weight:600}
+.klw .klw-hfacts svg{color:var(--c)}
+.klw .klw-trust{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font-size:16px;color:var(--ink)}
+.klw .klw-trust::before,.klw .klw-trust::after{content:"";flex:0 1 120px;height:1px;background:var(--line)}
+.klw .klw-trust svg{color:var(--blue)}
+.klw .klw-trust b{color:var(--blue)}
+/* 2 what leadership training helps achieve */
+.klw .klw-achieve{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.klw .klw-achieve__txt p+p{margin-top:12px}
+.klw .klw-quads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.klw .klw-quad{display:flex;gap:14px;align-items:flex-start;padding:18px}
+.klw .klw-quad h3{font-size:18px;font-weight:800}
+.klw .klw-quad p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.klw .klw-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:20px;padding:16px 8px}
+.klw .klw-strip li{padding:4px 16px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.klw .klw-strip li+li{border-left:1px solid var(--line)}
+.klw .klw-strip svg{color:var(--c);margin-bottom:6px}
+.klw .klw-strip b{display:block;margin-bottom:3px;font-size:15px;color:var(--ink)}
+.klw .klw-avail{margin-top:14px;text-align:center;font-size:16px}
+.klw .klw-avail a{color:var(--blue)!important;text-decoration:underline}
+/* problem, featured, skills, functions, related: card grids */
+.klw .klw-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.klw .klw-prob{display:flex;gap:16px;align-items:flex-start;padding:18px 20px}
+.klw .klw-prob h3,.klw .klw-skill h3{margin-top:6px;font-size:18px;font-weight:800;line-height:1.25}
+.klw .klw-prob p,.klw .klw-skill p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.klw .klw-prob .klw-link,.klw .klw-skill .klw-link{margin-top:8px}
+.klw .klw-feat{display:flex;flex-direction:column;padding:18px 20px 16px}
+.klw .klw-feat__top{display:flex;gap:16px;align-items:flex-start}
+.klw .klw-feat h3{margin-top:6px;font-size:19px;font-weight:800}
+.klw .klw-feat p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.klw .klw-feat__meta{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+.klw .klw-feat__meta span{display:flex;align-items:center;gap:8px}
+.klw .klw-feat__meta span+span{padding-left:14px;border-left:1px solid var(--line)}
+.klw .klw-feat__meta svg{color:var(--blue)}
+.klw .klw-feat>p{flex:1}
+.klw .klw-feat .klw-link{align-self:center;margin-top:10px}
+.klw .klw-feat__body{flex:1;margin-bottom:14px}
+/* browse all: accordion by capability area */
+.klw .klw-acc{display:grid;gap:10px}
+.klw .klw-acc details{border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(33,37,76,.06)}
+.klw .klw-acc summary{display:flex;align-items:center;gap:16px;padding:14px 20px;cursor:pointer;list-style:none;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:19px;font-weight:800;color:var(--ink)}
+.klw .klw-acc summary::-webkit-details-marker{display:none}
+.klw .klw-acc summary>svg:first-child{color:var(--c)}
+.klw .klw-acc summary>span:nth-child(2){flex:1}
+.klw .klw-acc__n{padding:4px 14px;border-radius:999px;background:var(--bg2);color:var(--blue);font-family:"Inter",sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap}
+.klw .klw-acc__chev{display:flex;color:var(--ink);transition:transform .25s ease}
+.klw .klw-acc details[open]{background:linear-gradient(180deg,var(--bg) 0,#fff 70px)}
+.klw .klw-acc details[open] .klw-acc__chev{transform:rotate(180deg)}
+.klw .klw-acc__body{padding:0 20px 18px}
+.klw .klw-acc__body>p{font-size:15px;color:var(--muted)}
+.klw .klw-acc__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.klw .klw-acc__list li{display:flex}
+.klw .klw-acc__list a{display:flex;flex-direction:column;gap:4px;width:100%;padding:14px 16px}
+.klw .klw-acc__list b{font-size:15.5px;line-height:1.3;color:var(--ink)}
+.klw .klw-acc__list small{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.klw .klw-acc__list em{margin-top:auto;padding-top:4px;font-style:normal;font-size:13.5px;font-weight:700;color:var(--blue)}
+/* who it's for: pathways */
+.klw .klw-path{display:flex;flex-direction:column;overflow:hidden}
+.klw .klw-path__top{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:color-mix(in srgb,var(--c) 7%,#fff)}
+.klw .klw-path__top h3{font-size:19px;font-weight:800}
+.klw .klw-path__top p{margin-top:4px;font-size:14px;color:var(--muted)}
+.klw .klw-path__top .klw-tag{margin-left:auto;align-self:flex-start}
+.klw .klw-path__h{padding:14px 20px 6px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.klw .klw-path ol{display:grid;gap:8px;padding:4px 20px 20px}
+.klw .klw-path ol a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+.klw .klw-path ol a:hover{border-color:var(--blue);color:var(--blue)}
+.klw .klw-num{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg2);color:var(--blue);font-size:13px;font-weight:800}
+.klw .klw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:16px;padding:14px 22px;font-size:14px;color:var(--muted)}
+.klw .klw-legend>b{font-size:16px;color:var(--ink)}
+.klw .klw-legend span{display:flex;align-items:center;gap:10px}
+.klw .klw-legend strong{color:var(--ink)}
+.klw .klw-bars{display:inline-flex;align-items:flex-end;gap:2px;height:20px}
+.klw .klw-bars i{width:5px;border-radius:1px;background:#d4c5f6}
+.klw .klw-bars i:nth-child(1){height:8px}.klw .klw-bars i:nth-child(2){height:13px}.klw .klw-bars i:nth-child(3){height:19px}
+.klw .klw-bars--1 i:nth-child(1),.klw .klw-bars--2 i:nth-child(-n+2),.klw .klw-bars--3 i{background:var(--c)}
+/* compare table */
+.klw .klw-cmp{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 18px rgba(33,37,76,.07)}
+.klw .klw-cmp table{width:100%;min-width:760px;border-collapse:collapse;margin:0;font-size:14.5px}
+.klw .klw-cmp th,.klw .klw-cmp td{padding:14px 16px;border:0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;background:none;color:var(--text)}
+.klw .klw-cmp tr:last-child td,.klw .klw-cmp tr:last-child th{border-bottom:0}
+.klw .klw-cmp td+td,.klw .klw-cmp th+th,.klw .klw-cmp th+td{border-left:1px solid var(--line)}
+.klw .klw-cmp thead th{text-align:center;vertical-align:bottom;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:16.5px;font-weight:800;color:var(--ink)}
+.klw .klw-cmp thead th a{display:flex;flex-direction:column;align-items:center;gap:8px}
+.klw .klw-cmp thead th a:hover{color:var(--blue)}
+.klw .klw-cmp thead svg{color:var(--c)}
+.klw .klw-cmp tbody th{white-space:nowrap;font-weight:800;color:var(--ink)}
+.klw .klw-cmp tbody th span{display:flex;align-items:center;gap:10px}
+.klw .klw-cmp tbody th svg{color:var(--blue)}
+.klw .klw-cmp .klw-hl{background:#f4effe}
+/* development journey */
+.klw .klw-journey{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.9fr);gap:20px;align-items:stretch}
+.klw .klw-steps5{display:flex;align-items:stretch;gap:6px}
+.klw .klw-steps5>li:not(.klw-arr){flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 18px;text-align:center}
+.klw .klw-steps5 .klw-num{width:30px;height:30px;background:var(--c);color:#fff;margin-top:-30px;box-shadow:0 0 0 4px #fff}
+.klw .klw-steps5 svg{color:var(--c)}
+.klw .klw-steps5 h3{font-size:16.5px;font-weight:800}
+.klw .klw-steps5 p{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.klw .klw-arr{display:flex;align-items:center;color:var(--blue)}
+.klw .klw-outc{padding:16px 18px}
+.klw .klw-outc h3{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--bg2);font-size:20px;font-weight:800}
+.klw .klw-outc h3 svg{color:var(--blue)}
+.klw .klw-outc ul{display:grid;margin-top:8px}
+.klw .klw-outc li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink)}
+.klw .klw-outc li:last-child{border-bottom:0}
+.klw .klw-tick{display:grid;place-items:center;flex:none;width:20px;height:20px;margin-top:1px;border-radius:5px;background:var(--green);color:#fff}
+/* knowledge to capability strip */
+.klw .klw-k2c{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 26px;margin-top:18px;padding:18px 26px;border-radius:16px;background:linear-gradient(90deg,var(--bg2),#faf8fe 50%,var(--bg2));border:1px solid var(--line)}
+.klw .klw-k2c>svg{color:var(--blue)}
+.klw .klw-k2c b{padding-right:26px;border-right:1px solid #b994f9;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:24px;font-weight:800;color:var(--ink)}
+.klw .klw-k2c span{max-width:440px;font-size:15px;color:var(--text)}
+/* functions */
+.klw .klw-fn{padding:18px 20px}
+.klw .klw-fn__h{display:flex;align-items:center;gap:14px}
+.klw .klw-fn__h h3{font-size:20px;font-weight:800}
+.klw .klw-fn ul{display:grid;gap:6px;margin-top:12px}
+.klw .klw-fn li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45;color:var(--text)}
+.klw .klw-fn li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.klw .klw-fn .klw-link{margin-top:10px}
+/* global reach */
+.klw .klw-reach{position:relative;background:linear-gradient(180deg,#f4effe,#f8fbff)}
+.klw .klw-reach__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:20px;align-items:stretch}
+.klw .klw-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.klw .klw-rc{padding:18px}
+.klw .klw-rc>svg{color:var(--c)}
+.klw .klw-rc h3{margin-top:10px;font-size:17.5px;font-weight:800}
+.klw .klw-rc p{margin-top:6px;font-size:14px;color:var(--muted)}
+.klw .klw-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;padding:16px 10px}
+.klw .klw-stats li{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;font-size:16px;font-weight:600;color:var(--ink)}
+.klw .klw-stats li+li{border-left:1px solid var(--line)}
+.klw .klw-stats svg{color:var(--blue)}
+.klw .klw-stats b{display:block;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:38px;font-weight:800;line-height:1;color:var(--blue)}
+.klw .klw-reach__media{min-height:320px}
+.klw .klw-reach .klw-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* delivery process */
+.klw .klw-proc{display:flex;align-items:stretch;gap:6px}
+.klw .klw-proc>li:not(.klw-arr){flex:1 1 0;min-width:0;padding:18px 16px}
+.klw .klw-proc svg{color:var(--c)}
+.klw .klw-proc h3{margin-top:10px;font-size:18px;font-weight:800}
+.klw .klw-proc p{margin-top:6px;font-size:14px;color:var(--muted)}
+.klw .klw-expect{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:24px;margin-top:16px;padding:20px 26px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.klw .klw-expect>svg{color:var(--blue)}
+.klw .klw-expect>b{padding-right:24px;border-right:1px solid #b994f9;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:26px;font-weight:800;line-height:1.15;color:var(--ink)}
+.klw .klw-expect ul{display:grid;gap:8px}
+.klw .klw-expect li{display:flex;gap:10px;align-items:center;font-size:15.5px;color:var(--ink)}
+.klw .klw-expect li svg{color:var(--blue)}
+/* formats table */
+.klw .klw-fmt th:first-child,.klw .klw-fmt td:first-child{white-space:nowrap}
+.klw .klw-fmt thead th{text-align:left;font-size:15.5px;background:var(--bg2)}
+.klw .klw-fmt thead th span{display:flex;align-items:center;gap:10px}
+.klw .klw-fmt thead svg,.klw .klw-fmt tbody th svg{color:var(--blue)}
+.klw .klw-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.klw .klw-chip--on{background:#ece4fd;color:var(--blue)}
+.klw .klw-chip--off{background:#efe7fd;color:var(--purple)}
+.klw .klw-fmt ul{display:grid;gap:3px}
+.klw .klw-fmt td li{position:relative;padding-left:14px;font-size:14px}
+.klw .klw-fmt td li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+/* standard and customise */
+.klw .klw-std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.klw .klw-std__box{overflow:hidden;padding:0}
+.klw .klw-std__h{display:flex;align-items:center;gap:16px;padding:14px 20px;background:color-mix(in srgb,var(--c) 10%,#fff)}
+.klw .klw-std__h .klw-ic{background:var(--c);color:#fff}
+.klw .klw-std__h h3{font-size:22px;font-weight:800}
+.klw .klw-std ul{display:grid;gap:9px;padding:16px 20px 20px}
+.klw .klw-std li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink)}
+.klw .klw-std li svg{margin-top:2px;color:var(--c)}
+.klw .klw-ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px;padding:18px 8px}
+.klw .klw-ways li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 14px;text-align:center;font-size:13.5px;color:var(--muted)}
+.klw .klw-ways li+li{border-left:1px solid var(--line)}
+.klw .klw-ways svg{color:var(--c);margin-bottom:4px}
+.klw .klw-ways b{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:17px;color:var(--ink)}
+/* facilitation */
+.klw .klw-fac{display:flex;gap:16px;align-items:flex-start;padding:18px 20px}
+.klw .klw-fac>svg{color:var(--c)}
+.klw .klw-fac h3{font-size:18px;font-weight:800}
+.klw .klw-fac p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.klw .klw-rule{display:flex;align-items:center;gap:18px;margin-top:18px;text-align:center;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:18px;font-weight:800;color:var(--ink)}
+.klw .klw-rule::before,.klw .klw-rule::after{content:"";flex:1;height:1px;background:var(--line)}
+/* reviews: the rule above each name lines up across the cards */
+.klw .klw-facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.klw .klw-facts3 li{display:flex;align-items:center;gap:14px;padding:14px 18px;font-size:15px;font-weight:600;color:var(--ink)}
+.klw .klw-facts3 svg{color:var(--c)}
+.klw .klw-rv{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:20px 22px}
+.klw .klw-rvs{grid-auto-rows:auto}
+.klw .klw-rv__q{font:800 52px/.7 Georgia,serif;color:var(--blue)}
+.klw .klw-rv blockquote{margin:8px 0 0;padding:0;border:0;background:none!important;font-size:16px;line-height:1.55;color:var(--ink);font-style:normal;quotes:none}
+.klw .klw-rv blockquote::before,.klw .klw-rv blockquote::after{content:none}
+.klw .klw-rv__by{align-self:start;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.klw .klw-rv__by b{display:block;font-size:15.5px;color:var(--ink)}
+.klw .klw-rv__by small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.klw .klw-rv__course{display:block;margin-top:12px;padding:7px 12px;border-radius:999px;background:var(--bg2);text-align:center;font-size:14px;font-weight:700;color:var(--blue)}
+.klw .klw-center{margin-top:16px;text-align:center}
+/* training in practice */
+.klw .klw-case{overflow:hidden;padding:0}
+.klw .klw-case__h{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.klw .klw-case__h>svg{color:var(--c)}
+.klw .klw-case__h small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.klw .klw-case__h b{display:block;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:17px;line-height:1.3;color:var(--ink)}
+.klw .klw-case dl{margin:0}
+.klw .klw-case dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.klw .klw-case dl>div:last-child{border-bottom:0}
+.klw .klw-case dt{display:flex;align-items:center;gap:8px;padding:12px 14px 12px 18px;font-size:14.5px;font-weight:800;color:var(--ink)}
+.klw .klw-case dt svg{color:var(--c)}
+.klw .klw-case dd{margin:0;padding:12px 16px;border-left:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--text)}
+.klw .klw-case dd a{color:var(--blue)!important;font-weight:700}
+/* insights */
+.klw .klw-ins{display:flex;gap:16px;align-items:flex-start;padding:20px}
+.klw .klw-ins h3{font-size:18.5px;font-weight:800;line-height:1.25}
+.klw .klw-ins p{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.klw .klw-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+/* related topics */
+.klw .klw-rel{display:flex;gap:16px;align-items:flex-start;padding:16px 18px}
+.klw .klw-rel h3{font-size:17.5px;font-weight:800}
+.klw .klw-rel p{margin-top:4px;font-size:14px;color:var(--muted)}
+.klw .klw-rel .klw-link{margin-top:6px}
+.klw .klw-bro{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:16px;padding:16px 26px;border-radius:16px;background:linear-gradient(90deg,var(--bg2),#faf8fe);border:1px solid var(--line)}
+.klw .klw-bro>svg{color:var(--blue)}
+.klw .klw-bro>span{flex:1 1 300px;padding-left:22px;border-left:1px solid #b994f9;font-size:15px}
+.klw .klw-bro b{display:block;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:21px;color:var(--ink)}
+/* FAQ: four groups, exactly 10 questions */
+.klw .klw-faqg{display:grid;gap:12px}
+.klw .klw-faqrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:14px;padding:10px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(33,37,76,.05)}
+.klw .klw-faqcat{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--c) 7%,#fff)}
+.klw .klw-faqcat>svg{color:var(--c)}
+.klw .klw-faqcat h3{font-size:19px;font-weight:800}
+.klw .klw-faqcat p{margin-top:4px;font-size:14px;color:var(--muted)}
+.klw .klw-faqq{display:grid;gap:8px;align-content:start}
+.klw .klw-faq{border:1px solid var(--line);border-radius:10px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.klw .klw-faq[open]{border-color:#b994f9;background:var(--bg);box-shadow:0 8px 20px rgba(123,63,228,.1)}
+.klw .klw-faq summary{display:flex;align-items:center;gap:14px;padding:10px 16px;cursor:pointer;list-style:none;font-size:15.5px;font-weight:700;color:var(--ink)}
+.klw .klw-faq summary::-webkit-details-marker{display:none}
+.klw .klw-faq summary span{flex:1}
+.klw .klw-faq summary svg{color:var(--ink);transition:transform .25s ease}
+.klw .klw-faq[open] summary svg{transform:rotate(180deg);color:var(--blue)}
+.klw .klw-faq__a{padding:0 16px 12px;font-size:15px;color:var(--text)}
+/* call to action (navy) */
+.klw .klw-cta{position:relative;overflow:hidden;padding:24px 0;background:radial-gradient(120% 140% at 100% 100%,#7b3fe4 0,transparent 55%),linear-gradient(160deg,#252a48 0,#161934 100%);color:#e4d9fc;text-align:center}
+.klw .klw-cta::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:180px;border-radius:50%;border-top:2px solid rgba(255,255,255,.08);pointer-events:none}
+.klw .klw-cta .klw-eyebrow{justify-content:center;color:#fff}
+.klw .klw-cta .klw-eyebrow::before{background:#fff}
+.klw .klw-cta h2{margin:10px auto 0;max-width:820px;font-size:clamp(28px,3.6cqw,44px);font-weight:800;color:#fff}
+.klw .klw-cta>div>p{margin:12px auto 0;max-width:720px;font-size:17px}
+.klw .klw-cta__pts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin-top:20px}
+.klw .klw-cta__pts li{display:flex;align-items:center;gap:10px;padding:0 22px;font-weight:700;color:#fff}
+.klw .klw-cta__pts li+li{border-left:1px solid rgba(255,255,255,.25)}
+.klw .klw-cta .klw-btns{justify-content:center}
+.klw .klw-cta .klw-btn:not(.klw-btn--white){background:#7b3fe4;border-color:#b994f9}
+.klw .klw-cta .klw-btn:not(.klw-btn--white):hover{background:#7a3fe4}
+.klw .klw-cta__row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin-top:20px;font-size:14.5px}
+.klw .klw-cta__row li{display:flex;align-items:center;gap:10px;padding:0 22px}
+.klw .klw-cta__row li+li{border-left:1px solid rgba(255,255,255,.25)}
+/* enquiry */
+.klw .klw-enq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.klw .klw-enq__info{padding:22px}
+.klw .klw-enq__info ul{display:grid;gap:14px;margin-top:16px}
+.klw .klw-enq__info li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.klw .klw-enq__info li b{display:block;color:var(--ink)}
+.klw .klw-enq__info li a{color:var(--blue)!important;font-weight:700}
+.klw .klw-formbox{padding:22px 24px}
+.klw .klw-formbox>h3{font-size:22px;font-weight:800}
+.klw .klw-formbox>p{margin:4px 0 12px;font-size:14.5px;color:var(--muted)}
+.klw .klw-formbox .wpforms-container{margin:0!important}
+.klw .klw-formbox .wpforms-field{padding:0 0 12px!important}
+.klw .klw-formbox .wpforms-field-medium,.klw .klw-formbox .wpforms-field-large,.klw .klw-formbox .wpforms-field-small{max-width:100%!important;width:100%!important}
+.klw .klw-formbox .wpforms-submit-container{padding-top:6px!important}
+.klw .klw-formbox .wpforms-field-label{font-size:14.5px!important;font-weight:700!important;color:var(--ink)!important;margin-bottom:6px!important}
+.klw .klw-formbox input[type=text],.klw .klw-formbox input[type=email],.klw .klw-formbox input[type=tel],.klw .klw-formbox input[type=number],.klw .klw-formbox textarea{width:100%!important;max-width:100%!important;min-height:46px;padding:10px 14px!important;border:1px solid #b994f9!important;border-radius:8px!important;background:#fff!important;font-size:15px!important;color:var(--ink)!important;box-shadow:none!important}
+.klw .klw-formbox textarea{min-height:120px!important}
+.klw .klw-formbox input:focus,.klw .klw-formbox textarea:focus{outline:0!important;border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(123,63,228,.18)!important}
+.klw .klw-formbox button[type=submit]{width:100%!important;min-height:50px!important;border:0!important;border-radius:8px!important;background:var(--blue)!important;color:#fff!important;font-size:16.5px!important;font-weight:800!important;cursor:pointer}
+.klw .klw-formbox button[type=submit]:hover{background:var(--navy)!important}
+.klw .klw-formbox__note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.klw .klw-formbox__note svg{color:var(--green);margin-top:2px}
+/* sizes follow the space the page gets */
+@container klw (max-width:1100px){
+  .klw .klw-strip{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  .klw .klw-strip li:nth-child(4){border-left:0}
+  .klw .klw-hfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-journey,.klw .klw-reach__grid{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-reach__media{min-height:260px}
+  .klw .klw-proc,.klw .klw-steps5{flex-wrap:wrap;row-gap:26px}
+  .klw .klw-proc>li:not(.klw-arr),.klw .klw-steps5>li:not(.klw-arr){flex:1 1 30%}
+  .klw .klw-proc .klw-arr,.klw .klw-steps5 .klw-arr{display:none}
+  .klw .klw-ways{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  .klw .klw-ways li:nth-child(4){border-left:0}
+  .klw .klw-acc__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container klw (max-width:900px){
+  .klw .klw-hero__grid,.klw .klw-achieve,.klw .klw-std,.klw .klw-enq,.klw .klw-faqrow{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-hero__media{min-height:260px;order:2}
+  .klw .klw-g3,.klw .klw-facts3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-expect{grid-template-columns:minmax(0,1fr);gap:12px}
+  .klw .klw-expect>b{padding-right:0;border-right:0}
+  .klw .klw-k2c b,.klw .klw-bro>span{padding-right:0;border-right:0;padding-left:0;border-left:0}
+  .klw .klw-rvs{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-rv{grid-row:auto;display:block}
+}
+@container klw (max-width:640px){
+  .klw .klw-wrap{padding:0 16px}
+  .klw .klw-g3,.klw .klw-g2,.klw .klw-g4,.klw .klw-quads,.klw .klw-facts3,.klw .klw-acc__list,.klw .klw-hfacts,.klw .klw-stats{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-strip,.klw .klw-ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-strip li,.klw .klw-ways li{border-left:0!important}
+  .klw .klw-stats li+li{border-left:0;margin-top:14px}
+  .klw .klw-proc>li:not(.klw-arr),.klw .klw-steps5>li:not(.klw-arr){flex-basis:100%}
+  .klw .klw-btn{width:100%}
+  .klw .klw-acc summary{font-size:16.5px;padding:12px 14px;gap:10px}
+  .klw .klw-acc__body{padding:0 14px 14px}
+  .klw .klw-case dl>div{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-case dd{border-left:0;padding-top:0;padding-left:18px}
+  .klw .klw-trust::before,.klw .klw-trust::after{display:none}
+  .klw .klw-cta__pts li,.klw .klw-cta__row li{border-left:0!important;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){.klw .klw-card{transition:none}.klw .klw-card:hover{transform:none}}
+/* ---------------- round 2 (1 Dec 2026): the look of the knowlesti.com home page and the user's reference pictures ---------------- */
+.klw{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sky:#ede6fd;--navy:#151832;--navy0:#0f1124}
+.klw h1,.klw h2,.klw h3,.klw h4{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.klw .klw-sec--soft{background:radial-gradient(120% 90% at 0% 0%,#f2eefc 0,rgba(242,238,252,0) 45%),linear-gradient(160deg,#f7f4fe 0,#f4effe 55%,#f9f7fe 100%)}
+.klw .klw-grad{background:linear-gradient(90deg,#7b3fe4,#7b3fe4);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* gradient icon circle with a soft glow (home page category cards) */
+.klw .klw-gic{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:50%;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 100%);box-shadow:0 12px 22px -8px color-mix(in srgb,var(--c) 70%,transparent)}
+/* 1 hero: dark navy */
+.klw .klw-hero{position:relative;isolation:isolate;overflow:hidden;padding:24px 0;background:linear-gradient(105deg,#0f1124 0,#151832 52%,#21254c 100%)}
+.klw .klw-hero__bg{position:absolute;top:0;right:0;bottom:0;width:52cqw;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.klw .klw-ph--hero{min-height:100%;border:0;border-radius:0;color:#b994f9;background:repeating-linear-gradient(135deg,#20244a 0 14px,#1b1f3f 14px 28px)}
+.klw .klw-ph--hero .klw-ph__in svg{color:#b994f9}
+.klw .klw-hero__in{display:block}
+.klw .klw-hero__copy{max-width:min(660px,58cqw);padding:34px 0 26px}
+.klw .klw-hero__eye{margin:0;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#b994f9}
+.klw .klw-hero h1{margin-top:16px;font-size:clamp(38px,5.2cqw,66px);font-weight:800;line-height:1.02;letter-spacing:-.035em;color:#fff}
+.klw .klw-hero h1 span{display:block;color:#b994f9}
+.klw .klw-hero__sub{margin-top:16px;font-size:20px;font-weight:700;color:#fff}
+.klw .klw-hero__p{margin-top:10px;font-size:16.5px;line-height:1.6;color:#d7cbf4}
+.klw .klw-hero__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.klw .klw-hbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 30px;border-radius:10px;font-size:16.5px;font-weight:700;line-height:1;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.klw .klw-hbtn svg{transition:transform .2s}
+.klw .klw-hbtn:hover svg{transform:translateX(3px)}
+.klw .klw-hbtn--fill{background:#7b3fe4;color:#fff!important;box-shadow:0 16px 30px -16px rgba(123,63,228,.9)}
+.klw .klw-hbtn--fill:hover{background:#7b3fe4}
+.klw .klw-hbtn--line{border:1px solid rgba(211,195,250,.45);background:rgba(255,255,255,.06);color:#fff!important}
+.klw .klw-hbtn--line:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.klw .klw-hfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.klw .klw-hfacts li{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(185,148,249,.25);border-radius:10px;background:rgba(15,17,36,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 30px -18px rgba(0,0,0,.6);font-size:15px;font-weight:700;line-height:1.3;color:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-hfacts li:hover{transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(123,63,228,.35)}
+.klw .klw-hfacts svg{color:#7b3fe4}
+.klw .klw-hero .klw-trust{color:#b994f9}
+.klw .klw-hero .klw-trust::before,.klw .klw-hero .klw-trust::after{background:rgba(185,148,249,.25)}
+.klw .klw-hero .klw-trust b,.klw .klw-hero .klw-trust svg{color:#b994f9}
+/* 2 intro text, category-style cards, translucent strip */
+.klw .klw-achieve{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.klw .klw-intro__h{margin-top:10px;font-size:clamp(30px,3.6cqw,46px);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:#111327}
+.klw .klw-intro__rule{display:block;width:50px;height:3px;margin:22px 0 20px;border-radius:2px;background:linear-gradient(90deg,#642ec2,#7b3fe4)}
+.klw .klw-intro>p:not(.klw-eyebrow){margin-top:14px;font-size:17px;line-height:1.75;color:#4c4e67}
+.klw .klw-ticks{display:grid;gap:12px;margin-top:22px}
+.klw .klw-ticks li{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:600;color:#111327}
+.klw .klw-tick2{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));box-shadow:0 6px 14px -6px var(--c)}
+.klw .klw-cats2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.klw .klw-cat{display:flex;gap:18px;align-items:flex-start;padding:26px 24px;border:1px solid #e9e2f9;border-radius:16px;background:#fff;box-shadow:0 14px 34px -22px rgba(33,37,76,.35);transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-cat:hover{transform:translateY(-3px);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.klw .klw-cat h3{font-size:19px;font-weight:800;line-height:1.25;color:#111327}
+.klw .klw-cat p{margin-top:8px;font-size:15px;line-height:1.55;color:#6c6e85}
+.klw .klw-glass{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 40px -28px rgba(33,37,76,.45),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:16px}
+.klw .klw-strip.klw-glass li+li{border-left-color:rgba(185,148,249,.35)}
+/* picture cards with a glass label (featured, problems, browse) */
+.klw .klw-pcard{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #e6def8;border-radius:16px;background:#fff;box-shadow:0 14px 32px -22px rgba(33,37,76,.4);color:var(--text)!important;transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-pcard:hover{transform:translateY(-3px);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.klw .klw-pcard__img{position:relative;display:block;height:170px}
+.klw .klw-ph--card{min-height:0;height:100%;border:0;border-radius:0}
+.klw .klw-pill{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -8px rgba(33,37,76,.4);font-size:13px;font-weight:700;color:#111327}
+.klw .klw-pill__ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.klw .klw-pcard__b{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:14px;align-items:center;flex:1;padding:16px 16px 18px}
+.klw .klw-pcard__b>svg{color:#111327}
+.klw .klw-sq{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.klw .klw-pcard__b b{display:block;font-size:16.5px;font-weight:800;line-height:1.3;color:#111327}
+.klw .klw-pcard__b small{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:#6c6e85}
+.klw .klw-pcard__b em{display:block;margin-top:8px;font-style:normal;font-size:13.5px;font-weight:700;color:var(--c)}
+.klw .klw-pcard--sm .klw-pcard__img{height:120px}
+.klw .klw-pcard--sm .klw-pcard__b{grid-template-columns:minmax(0,1fr) 18px}
+.klw .klw-acc__list{gap:14px}
+.klw .klw-acc__list li{display:block}
+.klw .klw-acc__list a.klw-pcard{display:flex;padding:0;gap:0}
+.klw .klw-ph .klw-ph__in b{font-size:12px!important;font-weight:800!important;color:inherit!important;margin:0!important}
+.klw .klw-expect>b{max-width:170px}
+/* the card band: a glass panel on deep blue */
+.klw .klw-gband{margin-top:20px;padding:26px;border-radius:22px;background:radial-gradient(90% 140% at 100% 0,#7b3fe4 0,rgba(123,63,228,0) 55%),linear-gradient(120deg,#20244a 0,#642ec2 60%,#292f60 100%);box-shadow:0 20px 40px -24px rgba(32,36,74,.8)}
+.klw .klw-gband__in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;padding:20px 26px;border:1px solid rgba(185,148,249,.45);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 30px -10px rgba(185,148,249,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.klw .klw-gband__ic{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 30%,#b994f9,#7b3fe4 70%);box-shadow:0 8px 20px -6px rgba(123,63,228,.8)}
+.klw .klw-gband__sep{align-self:stretch;width:1px;background:rgba(185,148,249,.35)}
+.klw .klw-gband__t{flex:1 1 300px;font-size:15px;line-height:1.5;color:#d1c0f8}
+.klw .klw-gband__t b{display:block;margin-bottom:4px;font-size:21px;font-weight:800;line-height:1.25;color:#fff}
+.klw .klw-gband__btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:12px;background:linear-gradient(180deg,#fff,#eee8fd);color:#642ec2!important;font-size:16px;font-weight:800;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(0,0,0,.5);transition:transform .2s}
+.klw .klw-gband__btn:hover{transform:translateY(-2px)}
+.klw .klw-gband__note{display:flex;align-items:center;gap:12px;max-width:230px;font-size:14.5px;line-height:1.45;color:#e4dafc}
+.klw .klw-gband__note svg{color:#fff}
+/* 6 pathways: glass cards */
+.klw .klw-path{border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(248,245,254,.7));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 40px -26px rgba(33,37,76,.45),inset 0 1px 0 #fff;border-radius:18px}
+.klw .klw-path__top{margin:10px 10px 0;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,#fff),color-mix(in srgb,var(--c) 5%,#fff))}
+.klw .klw-path__ic{display:flex;color:var(--c)}
+.klw .klw-path__ic svg{fill:color-mix(in srgb,var(--c) 85%,#fff);stroke:var(--c)}
+.klw .klw-path__top .klw-tag{border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.klw .klw-path__h{color:#642ec2}
+.klw .klw-path ol a{border:1px solid rgba(255,255,255,.9);border-radius:12px;background:linear-gradient(180deg,#fff,#f6f2fe);box-shadow:0 6px 14px -10px rgba(33,37,76,.45),inset 0 1px 0 #fff}
+.klw .klw-path ol .klw-num{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+/* 7 compare cards */
+.klw .klw-ccards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.klw .klw-ccard{display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 16px 36px -24px rgba(33,37,76,.45);color:var(--text)!important;transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-ccard:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(33,37,76,.5)}
+.klw .klw-ccard__h{display:flex;flex-direction:column;gap:14px;padding:22px 22px 24px;background:linear-gradient(160deg,#1b1f40 0,#151831 100%)}
+.klw .klw-ccard__h .klw-gic{width:50px;height:50px}
+.klw .klw-ccard__h b{font-size:20px;font-weight:800;line-height:1.2;color:#fff}
+.klw .klw-ccard__b{display:grid;padding:6px 22px 16px}
+.klw .klw-ccard__r{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ebe5f9;font-size:14px;line-height:1.45;color:#4c4e67}
+.klw .klw-ccard__r:last-child{border-bottom:0}
+.klw .klw-ccard__r svg{margin-top:2px;color:#642ec2}
+.klw .klw-ccard__r strong{display:block;font-size:14.5px;color:#111327}
+/* 8 journey: no empty space under the steps */
+.klw .klw-steps5>li:not(.klw-arr){justify-content:center;gap:10px}
+.klw .klw-steps5 h3{font-size:17px}
+.klw .klw-steps5 p{font-size:14px}
+/* 9 skills: category-style cards */
+.klw .klw-skill h3{margin-top:6px;font-size:18px}
+.klw .klw-skill .klw-link{margin-top:10px}
+/* 10 where these skills show up: light glass cards */
+.klw .klw-sec--work{background:linear-gradient(160deg,#f1ecfd 0,#f8f6fe 60%,#f2edfe 100%)}
+.klw .klw-fn{position:relative;overflow:hidden;padding:20px 22px 24px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 16px 36px -26px rgba(33,37,76,.5);transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-fn:hover{transform:translateY(-3px);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.klw .klw-fn::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--c)}
+.klw .klw-fn__h .klw-gic{width:50px;height:50px}
+.klw .klw-fn__h h3{font-size:20px}
+.klw .klw-fn li::before{background:var(--c)}
+/* 11 global reach */
+.klw .klw-reach{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#f4effe 0,#faf8fe 100%)}
+.klw .klw-reach__bg{position:absolute;top:0;right:0;bottom:0;width:44%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.klw .klw-ph--reach{min-height:100%;border:0;border-radius:0}
+.klw .klw-reach__in{max-width:min(860px,70cqw)}
+.klw .klw-rcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.klw .klw-rc{padding:18px 16px 20px;border:1px solid rgba(255,255,255,.95);border-radius:14px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -22px rgba(33,37,76,.45);transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-rc:hover{transform:translateY(-3px);box-shadow:0 18px 34px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.klw .klw-rc>svg{color:var(--c)}
+.klw .klw-rc h3{margin-top:12px;font-size:17px;font-weight:800;line-height:1.25}
+.klw .klw-rc p{margin-top:6px;font-size:13.5px;line-height:1.5;color:#4c4e67}
+.klw .klw-rstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-top:14px;padding:18px 10px;border:1px solid rgba(255,255,255,.95);border-radius:14px;background:rgba(255,255,255,.85);box-shadow:0 14px 30px -22px rgba(33,37,76,.45)}
+.klw .klw-rstats li{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;font-size:17px;font-weight:700;color:#111327}
+.klw .klw-rstats li+li{border-left:1px solid #ddd2f7}
+.klw .klw-rstats svg{color:#642ec2}
+.klw .klw-rstats b{display:block;font-size:40px;font-weight:800;line-height:1;color:#642ec2}
+/* 12 delivery steps panel */
+.klw .klw-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #e6def8;border-radius:22px;background:#fff;box-shadow:0 22px 44px -30px rgba(33,37,76,.5)}
+.klw .klw-steps>li{position:relative;padding:26px 22px 28px}
+.klw .klw-steps>li+li{border-left:1px solid #ebe5f9}
+.klw .klw-step__top{display:flex;gap:14px;align-items:flex-start}
+.klw .klw-tile3d{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:13px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 70%);box-shadow:0 10px 18px -8px color-mix(in srgb,var(--c) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.12)}
+.klw .klw-step__top small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.klw .klw-step__top b{display:block;margin-top:2px;font-size:17px;font-weight:800;line-height:1.25;color:#111327}
+.klw .klw-step__d{display:block;margin-top:14px;font-size:14.5px;line-height:1.55;color:#6c6e85}
+.klw .klw-step__chev{position:absolute;top:36px;right:-14px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border:1px solid #e0d6f6;border-radius:8px;background:#fff;color:#642ec2;box-shadow:0 4px 10px -6px rgba(33,37,76,.4)}
+.klw .klw-proc{display:none}
+/* 13 formats: navy head with gradient circles */
+.klw .klw-fmt{border-radius:20px}
+.klw .klw-fmt thead th{background:linear-gradient(160deg,#1b1f40,#151831)!important;color:#fff!important;font-size:16.5px;padding:16px}
+.klw .klw-fmt thead th span{gap:12px}
+.klw .klw-fmt thead .klw-gic{width:40px;height:40px;box-shadow:none}
+.klw .klw-fmt thead th+th{border-left-color:rgba(255,255,255,.12)}
+.klw .klw-fmt tbody tr:nth-child(even) td,.klw .klw-fmt tbody tr:nth-child(even) th{background:#f8f5fe}
+/* 16 reviews */
+.klw .klw-rvs2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-auto-rows:auto}
+.klw .klw-rv2{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:24px 22px 22px;border:1px solid #e4dcf8;border-radius:18px;background:#f4f0fe;transition:transform .25s ease,box-shadow .25s ease}
+.klw .klw-rv2:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px color-mix(in srgb,var(--c) 45%,transparent)}
+.klw .klw-rv2__h{display:flex;align-items:center;gap:14px}
+.klw .klw-rv2__h .klw-gic{width:48px;height:48px}
+.klw .klw-rv2__h b{font-size:16px;font-weight:700;line-height:1.3;color:#642ec2}
+.klw .klw-rv2 blockquote{margin:18px 0 0;padding:0;border:0;background:none!important;font-size:17px;line-height:1.55;color:#111327;font-style:normal;quotes:none}
+.klw .klw-rv2 blockquote::before,.klw .klw-rv2 blockquote::after{content:none}
+.klw .klw-rv2__by{display:flex;align-items:center;gap:14px;align-self:start;margin-top:20px;padding-top:18px;border-top:1px solid #e1d7f7}
+.klw .klw-rv2__logo{display:grid;place-items:center;flex:none;width:64px;height:64px;padding:6px;border:1px solid #e6def8;border-radius:12px;background:#fff}
+.klw .klw-rv2__logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.klw .klw-rv2__by b{font-size:15.5px;line-height:1.3;color:#111327}
+/* 17 cases */
+.klw .klw-case{border-radius:18px;box-shadow:0 18px 40px -26px rgba(33,37,76,.45)}
+.klw .klw-case__h{padding:20px 20px 18px;background:linear-gradient(180deg,#faf8fe,#fff)}
+.klw .klw-case__h>svg{width:44px;height:44px;color:#7b3fe4}
+.klw .klw-case__h b{font-size:18px;font-weight:800}
+.klw .klw-case dt{font-size:15px}
+.klw .klw-case dt svg{width:26px;height:26px;padding:4px;border-radius:8px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.klw .klw-case dd{font-size:14.5px}
+/* 20 FAQ: no white box round each group */
+.klw .klw-faqrow{padding:0;border:0;background:none;box-shadow:none;gap:20px}
+.klw .klw-faqg{gap:22px}
+.klw .klw-faqcat{border:1px solid rgba(255,255,255,.9);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,#fff),color-mix(in srgb,var(--c) 4%,#fff));box-shadow:0 16px 34px -24px rgba(33,37,76,.45);padding:22px}
+.klw .klw-faqcat h3{font-size:22px}
+.klw .klw-faqq{gap:10px}
+.klw .klw-faq{border:0;border-radius:14px;background:#fff;box-shadow:0 8px 22px -14px rgba(33,37,76,.4)}
+.klw .klw-faq summary{padding:14px 20px;font-size:16px}
+/* sizes */
+@container klw (max-width:1100px){
+  .klw .klw-achieve{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-ccards,.klw .klw-rvs2,.klw .klw-rcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .klw .klw-steps>li:nth-child(4){border-left:0}
+  .klw .klw-steps>li:nth-child(-n+3){border-bottom:1px solid #ebe5f9}
+  .klw .klw-step__chev{display:none}
+  .klw .klw-hfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-reach__in{max-width:none}
+  .klw .klw-reach__bg{opacity:.35}
+}
+@container klw (max-width:900px){
+  .klw .klw-hero__copy{max-width:none}
+  .klw .klw-hero__bg{width:100%;opacity:.3;-webkit-mask-image:none;mask-image:none}
+  .klw .klw-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .klw .klw-steps>li{border-left:0!important;border-bottom:1px solid #ebe5f9}
+  .klw .klw-rv2{grid-row:auto;display:block}
+  .klw .klw-gband__sep{display:none}
+  .klw .klw-gband__note{max-width:none}
+}
+@container klw (max-width:640px){
+  .klw .klw-hfacts,.klw .klw-cats2,.klw .klw-ccards,.klw .klw-rvs2,.klw .klw-rcs,.klw .klw-steps,.klw .klw-rstats{grid-template-columns:minmax(0,1fr)}
+  .klw .klw-rstats li+li{border-left:0;margin-top:14px}
+  .klw .klw-hbtn{width:100%}
+  .klw .klw-gband{padding:14px}
+  .klw .klw-gband__in{padding:18px}
+  .klw .klw-gband__btn{width:100%;justify-content:center}
+}
+/* pictures in place (30 Nov 2026): the user's uploads replace the hero and global reach placeholders; the "Next step" band gets its picture as a background under a navy tint */
+.klw .klw-img{display:block;width:100%;height:100%;object-fit:cover}
+.klw .klw-cta{isolation:isolate}
+.klw .klw-cta__bg{position:absolute;inset:0;z-index:-1}
+.klw .klw-cta__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,25,52,.5) 0,rgba(22,25,52,.84) 30%,rgba(22,25,52,.84) 70%,rgba(22,25,52,.5) 100%)}
+@container klw (max-width:900px){
+  .klw .klw-cta__bg::after{background:rgba(22,25,52,.82)}
+}
+/* round 4 (30 Nov 2026) */
+/* 1 problem cards in the stage-card format */
+.klw .klw-prob2 .klw-rec{display:block;margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8f91a6}
+.klw .klw-prob2 .klw-link{margin-top:4px}
+/* 2 SVG banners on the course cards; 2.1 lighter capsules */
+.klw .klw-ban{position:absolute;inset:0;display:block;width:100%;height:100%}
+.klw .klw-pcard__img{overflow:hidden;background:#642ec2}
+.klw .klw-pcard:hover .klw-ban{transform:scale(1.03)}
+.klw .klw-ban{transition:transform .4s ease}
+.klw .klw-pill{z-index:1;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.55);box-shadow:0 6px 16px -10px rgba(19,21,43,.6)}
+/* 3 pathways: matching heads (subgrid rows) and a one-line legend */
+.klw .klw-path__top .klw-tag{margin:0 0 8px}
+.klw .klw-g3:has(>.klw-path){grid-template-rows:auto auto auto}
+.klw .klw-path{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:0;align-content:start}
+.klw .klw-path ol{align-content:start}
+.klw .klw-legend{flex-wrap:nowrap;justify-content:center;gap:10px 22px;padding:14px 18px;font-size:13.5px;white-space:nowrap}
+.klw .klw-legend>b{font-size:15px}
+.klw .klw-legend span{gap:8px}
+/* 4 and 6: the card band is one blue panel, without the outer frame */
+.klw .klw-gband{padding:0;border-radius:20px;background:none;box-shadow:none}
+.klw .klw-gband__in{border:0;border-radius:20px;background:radial-gradient(90% 140% at 100% 0,#7b3fe4 0,rgba(123,63,228,0) 55%),linear-gradient(120deg,#20244a 0,#642ec2 60%,#292f60 100%);box-shadow:0 20px 40px -24px rgba(32,36,74,.8),inset 0 1px 0 rgba(255,255,255,.18)}
+/* 5 training in practice: no row lines, smaller labels so they clear the column line */
+.klw .klw-case__h{border-bottom:0}
+.klw .klw-case dl>div{grid-template-columns:136px minmax(0,1fr);border-bottom:0}
+.klw .klw-case dt{gap:7px;padding:10px 10px 10px 16px;font-size:13.5px}
+.klw .klw-case dt svg{width:24px;height:24px}
+.klw .klw-case dd{padding:10px 16px;font-size:14px}
+/* 7 FAQ: the category box contents sit in the middle of the box */
+.klw .klw-faqcat{align-items:center}
+/* 8 and 9 get in touch: the home page's own section padding (60px), so the heading and form clear the sections around them */
+#klw-enquiry.kw-contact{padding-top:60px!important;padding-bottom:60px!important}
+/* round 5: comparison cards share rows, so the navy heads and the four rows line up across the cards */
+.klw .klw-ccards>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.klw .klw-ccard{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;height:auto}
+.klw .klw-ccard__b{display:contents}
+.klw .klw-ccard__r{margin:0 22px}
+.klw .klw-ccard__r:first-child{padding-top:18px}
+.klw .klw-ccard__r:last-child{padding-bottom:22px}
+/* round 5: the icon sits in the middle of its circle in the formats table head */
+.klw .klw-fmt thead th span.klw-gic{display:grid;place-items:center;flex:none}
+@container klw (max-width:1150px){
+  .klw .klw-legend{flex-wrap:wrap;white-space:normal;justify-content:flex-start}
+}
+@container klw (max-width:900px){
+  .klw .klw-g3:has(>.klw-path){grid-template-rows:none}
+  .klw .klw-path{grid-row:auto;grid-template-rows:none}
+  #klw-enquiry.kw-contact{padding-top:40px!important;padding-bottom:40px!important}
+}
+/* Corporate Leadership Training Courses in Afghanistan (knowlesti.com), draft, 1 Dec 2026: this page's own blocks (.kaf-*),
+   on top of the Leadership Training Courses draft 432905 stylesheets (root .klw). Sections keep 24px top and bottom. */
+.kaf [hidden]{display:none!important}
+.kaf .kaf-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kaf button{font-family:inherit}
+/* hero: breadcrumb above the copy */
+.kaf .kaf-bc{padding-top:6px}
+.kaf .kaf-bc ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:#b994f9}
+.kaf .kaf-bc li{display:inline-flex;align-items:center;gap:8px}
+.kaf .kaf-bc a{color:#daccfb!important}
+.kaf .kaf-bc a:hover{color:#fff!important;text-decoration:underline}
+.kaf .kaf-bc svg{color:#7b3fe4}
+.kaf .kaf-bc [aria-current]{color:#b994f9;font-weight:600}
+.kaf .kaf-hero .klw-hero__copy{padding-top:22px}
+.kaf .kaf-hero .klw-hfacts{margin-bottom:6px}
+/* section head with a link or a search on the right */
+.kaf .kaf-headrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:20px}
+.kaf .kaf-headrow .klw-head{margin-bottom:0}
+.kaf .kaf-headrow--search{flex-wrap:nowrap;align-items:flex-end}
+.kaf .kaf-headrow--search .klw-head{flex:1 1 auto;max-width:720px}
+/* explore: heading + search card, then ten area tiles */
+.kaf .kaf-explore{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-bottom:22px}
+.kaf .kaf-explore .klw-head{margin-bottom:0}
+.kaf .kaf-search{padding:22px 22px 18px}
+.kaf .kaf-search--sm{flex:0 1 440px;padding:0;background:none;border:0;box-shadow:none}
+.kaf .kaf-sform{display:flex;align-items:center;height:56px;border:1px solid #d5c7f6;border-radius:12px;background:#fff;box-shadow:0 10px 24px -18px rgba(33,37,76,.45);overflow:hidden}
+.kaf .kaf-sform:focus-within{border-color:#7b3fe4;box-shadow:0 0 0 3px rgba(123,63,228,.18)}
+.kaf .kaf-sform__ic{display:grid;place-items:center;width:50px;color:#61637c}
+.kaf .kaf-sform input.kaf-q{flex:1;min-width:0;height:100%;margin:0;padding:0 8px 0 0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font:500 15.5px/1.2 inherit;color:var(--ink)}
+.kaf .kaf-sform input.kaf-q::-webkit-search-cancel-button{cursor:pointer}
+.kaf .kaf-sform button{flex:none;height:calc(100% - 10px);margin:5px;padding:0 24px;border:0;border-radius:9px;background:#7b3fe4;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;transition:background .2s}
+.kaf .kaf-sform button:hover{background:#252a48}
+.kaf .kaf-popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:#61637c}
+.kaf .kaf-popular>span{margin-right:2px;font-weight:600}
+.kaf .kaf-chip{padding:6px 12px;border:1px solid #d9cafb;border-radius:999px;background:#f7f4fe;color:#642ec2;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.kaf .kaf-chip:hover{background:#ece5fd;border-color:#b994f9;transform:translateY(-2px)}
+.kaf .kaf-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kaf .kaf-cat{display:flex;align-items:center;gap:14px;height:100%;padding:18px 16px;border:1px solid #e4dcf8;border-radius:16px;background:#fff;box-shadow:0 12px 26px -20px rgba(33,37,76,.45);transition:transform .25s ease,box-shadow .25s ease}
+.kaf .kaf-cat:hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.kaf .kaf-cat .klw-gic{width:50px;height:50px}
+.kaf .kaf-cat b{display:block;font-size:15px;font-weight:800;line-height:1.3;color:#111327}
+.kaf .kaf-cat small{display:block;margin-top:3px;font-size:13px;color:#6c6e85}
+/* popular courses: five picture cards */
+.kaf .kaf-fcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.kaf .kaf-fc .klw-pcard__img{height:150px}
+.kaf .kaf-fc__b{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px}
+.kaf .kaf-fc__b b{font-size:16px;font-weight:800;line-height:1.3;color:#111327}
+.kaf .kaf-fc__b small{margin-top:8px;font-size:13.5px;line-height:1.5;color:#61637c}
+.kaf .kaf-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:14px;font-size:12.5px;font-weight:600;color:#4a4c65}
+.kaf .kaf-meta span{display:inline-flex;align-items:center;gap:6px}
+.kaf .kaf-meta svg{color:var(--c)}
+.kaf .kaf-fc__b em{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #e9e2fa;font-style:normal;font-size:14.5px;font-weight:800;color:#642ec2}
+.kaf .kaf-fc:hover .kaf-fc__b em svg{transform:translateX(3px)}
+.kaf .kaf-fc__b em svg{transition:transform .2s}
+/* guidance band: picture placeholder left, navy panel right */
+.kaf .kaf-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:300px;background:linear-gradient(105deg,#0f1124 0,#151832 52%,#21254c 100%)}
+.kaf .kaf-guide__ph .klw-ph{min-height:100%;border-radius:0}
+.kaf .kaf-guide__panel{display:flex;flex-direction:column;justify-content:center;padding:36px max(24px,calc((100cqw - 1240px) / 2 + 24px)) 36px 44px}
+.kaf .kaf-guide h2,.kaf .kaf-cta h2{margin-top:12px;font-size:clamp(28px,3.2cqw,40px);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:#fff}
+.kaf .kaf-guide h2 span,.kaf .kaf-cta h2 span{color:#b994f9}
+.kaf .kaf-guide__panel>p:not(.klw-hero__eye),.kaf .kaf-cta__in>p:not(.klw-hero__eye){margin-top:12px;max-width:620px;font-size:16.5px;line-height:1.6;color:#d7cbf4}
+.kaf .kaf-mail{display:inline-flex;align-items:center;gap:12px;color:#fff!important}
+.kaf .kaf-mail svg{color:#b994f9}
+.kaf .kaf-mail span{display:flex;flex-direction:column;font-size:13px;line-height:1.3;color:#b994f9}
+.kaf .kaf-mail b{font-size:15.5px;color:#fff}
+.kaf .kaf-mail:hover b{text-decoration:underline}
+/* all 44 courses: area list on the left, numbered list on the right */
+.kaf .kaf-all{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+.kaf .kaf-side{position:sticky;top:90px;display:grid;gap:6px;padding:10px;border:1px solid #e4dcf8;border-radius:16px;background:#fff;box-shadow:0 12px 26px -20px rgba(33,37,76,.45)}
+.kaf .kaf-fb{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#252949;font-size:14px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.kaf .kaf-fb svg{color:var(--c)}
+.kaf .kaf-fb b{min-width:28px;padding:2px 8px;border-radius:999px;background:#f0ebfd;font-size:12.5px;text-align:center;color:#4a4c65}
+.kaf .kaf-fb:hover{background:#f4f0fe}
+.kaf .kaf-fb.is-on{background:#252a48;color:#fff}
+.kaf .kaf-fb.is-on svg{color:#b994f9}
+.kaf .kaf-fb.is-on b{background:rgba(255,255,255,.16);color:#fff}
+.kaf .kaf-status{margin-bottom:10px;font-size:14px;color:#61637c}
+.kaf .kaf-status b{color:#111327}
+.kaf .kaf-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kaf .kaf-list a{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:10px;height:100%;padding:11px 14px;border:1px solid #e4dcf8;border-radius:12px;background:#fff;font-size:14.5px;font-weight:600;line-height:1.35;color:#111327!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.kaf .kaf-list a:hover{transform:translateY(-3px);border-color:#b994f9;box-shadow:0 12px 22px -14px rgba(123,63,228,.55)}
+.kaf .kaf-list a>svg{color:#642ec2}
+.kaf .kaf-n{padding-right:10px;border-right:1px solid #e4dcf8;font-size:15px;font-weight:800;color:#f5a524}
+.kaf .kaf-empty{margin-top:12px;padding:16px 18px;border-radius:12px;background:#fff;border:1px dashed #b994f9;color:#4a4c65}
+.kaf .kaf-reset{margin-left:6px;padding:0;border:0;background:none;color:#642ec2;font-weight:700;text-decoration:underline;cursor:pointer}
+/* organisations and client feedback */
+.kaf .kaf-trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.kaf .kaf-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kaf .kaf-logo{display:grid;place-items:center;height:96px;padding:10px 16px;border:1px solid #e4dcf8;border-radius:14px;background:#fff;box-shadow:0 10px 22px -18px rgba(33,37,76,.45);transition:transform .25s ease,box-shadow .25s ease}
+.kaf .kaf-logo:hover{transform:translateY(-3px);box-shadow:0 16px 28px -16px rgba(123,63,228,.45)}
+.kaf .kaf-logo img{max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.kaf .kaf-fb2{padding:22px}
+.kaf .kaf-fb2__top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.kaf .kaf-fb2 .klw-head{margin-bottom:0}
+.kaf .kaf-arrows{display:flex;gap:8px}
+.kaf .kaf-arrows button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #d5c7f6;border-radius:10px;background:#fff;color:#252a48;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.kaf .kaf-arrows button:hover{background:#252a48;color:#fff;transform:translateY(-2px)}
+.kaf .kaf-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px) / 2);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
+.kaf .kaf-track::-webkit-scrollbar{display:none}
+.kaf .kaf-rv{display:flex;flex-direction:column;scroll-snap-align:start;padding:20px;border:1px solid #e4dcf8;border-radius:16px;background:#fff;transition:box-shadow .25s ease}
+.kaf .kaf-rv:hover{box-shadow:0 16px 28px -18px color-mix(in srgb,var(--c) 50%,transparent)}
+.kaf .kaf-rv__q{color:var(--c)}
+.kaf .kaf-rv blockquote{flex:1;margin:10px 0 0;padding:0;border:0;background:none!important;font-size:15.5px;line-height:1.55;font-style:normal;color:#111327;quotes:none}
+.kaf .kaf-rv blockquote::before,.kaf .kaf-rv blockquote::after{content:none}
+.kaf .kaf-rv__by{margin-top:16px;padding-top:14px;border-top:1px solid #e9e2fa}
+.kaf .kaf-rv__by b{display:block;font-size:14.5px;line-height:1.35;color:#111327}
+.kaf .kaf-rv__by span{display:block;margin-top:2px;font-size:13px;color:#6c6e85}
+.kaf .kaf-rvnote{margin-top:12px}
+/* flexible delivery: text and four cards, map, cities */
+.kaf .kaf-del{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,.9fr);gap:22px;align-items:start}
+.kaf .kaf-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kaf .kaf-way{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:18px}
+.kaf .kaf-way .klw-gic{width:44px;height:44px}
+.kaf .kaf-way h3{font-size:15.5px;font-weight:800;line-height:1.3}
+.kaf .kaf-way p{margin-top:4px;font-size:13.5px;line-height:1.5;color:#61637c}
+.kaf .kaf-del__map{display:flex;align-items:center;justify-content:center;align-self:center}
+.kaf .kaf-map{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 26px rgba(33,37,76,.18))}
+.kaf .kaf-pin__p{fill:#252a48}
+.kaf .kaf-pin__halo{fill:rgba(123,63,228,.22)}
+.kaf .kaf-pin--cap .kaf-pin__p{fill:#7b3fe4}
+.kaf .kaf-map__t{font:700 15px "Plus Jakarta Sans","Inter",sans-serif;fill:#111327;paint-order:stroke;stroke:#f4effe;stroke-width:4px}
+.kaf .kaf-mini{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#642ec2}
+.kaf .kaf-cities{padding:16px}
+.kaf .kaf-cities ul{display:grid;gap:10px;margin-top:12px}
+.kaf .kaf-cities li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.kaf .kaf-city__ph{display:block;height:56px}
+.kaf .kaf-city__ph .klw-ph{min-height:0;height:100%;padding:4px;border-width:1px;border-radius:8px}
+.kaf .kaf-city__ph .klw-ph__in svg{display:none}
+.kaf .kaf-city__ph .klw-ph__in b{font-size:8.5px!important;letter-spacing:.06em!important;line-height:1.2}
+.kaf .kaf-cities b{display:block;font-size:15.5px;font-weight:800;color:#111327}
+.kaf .kaf-cities small{display:block;font-size:13px;color:#61637c}
+.kaf .kaf-world{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:16px}
+.kaf .kaf-world .klw-gic{width:46px;height:46px}
+.kaf .kaf-world p:not(.kaf-mini){margin:4px 0 8px;font-size:14px;line-height:1.5;color:#4a4c65}
+/* FAQ: two columns of five */
+.kaf .kaf-faq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;align-items:start}
+.kaf .kaf-faq2>div{display:grid;gap:12px}
+/* call to action and the closing band: navy, picture placeholder on the right */
+.kaf .kaf-cta{position:relative;isolation:isolate;overflow:hidden;padding:24px 0;background:linear-gradient(105deg,#0f1124 0,#151832 52%,#21254c 100%)}
+.kaf .kaf-cta__ph{position:absolute;top:0;right:0;bottom:0;width:50cqw;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.kaf .kaf-cta__in{padding-top:30px;padding-bottom:30px}
+.kaf .kaf-cta__in>*{max-width:min(640px,56cqw)}
+.kaf .kaf-cta__in>.kaf-cta__row{max-width:none}
+.kaf .kaf-cta__row{display:flex;flex-wrap:wrap;gap:12px 0;margin-top:24px}
+.kaf .kaf-cta__row li{display:flex;align-items:center;gap:12px;padding:0 22px;font-size:14.5px;font-weight:600;line-height:1.35;color:#fff}
+.kaf .kaf-cta__row li:first-child{padding-left:0}
+.kaf .kaf-cta__row li+li{border-left:1px solid rgba(185,148,249,.3)}
+.kaf .kaf-cta__row svg{color:#b994f9}
+.kaf .kaf-range{background:linear-gradient(105deg,#161934 0,#20244b 55%,#2a2f62 100%)}
+/* request a proposal: form card left, picture and navy panel right */
+.khw .kaf-req{padding:24px 0}
+.khw .kaf-req__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(30,34,70,.55)}
+.khw .kaf-req .kaf-req__card{border:0;border-radius:0;box-shadow:none;padding:32px 32px 26px}
+.khw .kaf-req .kaf-req__card>p.kw-eye{margin:0 0 6px;font-size:13px}
+.khw .kaf-req .kaf-req__card>.kw-h2{margin:0;font-size:clamp(26px,2.6vw,36px)}
+.khw .kaf-req .kaf-req__card>p.kw-sub{margin:10px 0 20px;font-size:15px}
+.khw .kaf-req__side{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(160deg,#151832 0,#161934 100%)}
+.khw .kaf-req__ph{background:transparent!important;container:none}
+.khw .kaf-req__ph .klw-ph{min-height:100%}
+.khw .kaf-req__panel{padding:30px 24px;color:#d7cbf4}
+.khw .kaf-req__eye{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#b994f9}
+.khw .kaf-req__panel h3{margin:10px 0 18px;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#fff}
+.khw .kaf-req__panel h3 span{color:#b994f9}
+.khw .kaf-req__panel ul{display:grid;gap:16px;margin:0;padding:0 0 0 0;list-style:none}
+.khw .kaf-req__panel li{display:flex;gap:12px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.45}
+.khw .kaf-req__panel li b{display:block;font-size:15px;color:#fff}
+.khw .kaf-req__panel .klw-gic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 100%);box-shadow:0 10px 18px -8px color-mix(in srgb,var(--c) 70%,transparent)}
+.khw .kaf-req__mail{display:flex;align-items:center;gap:10px;margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(185,148,249,.25);font-size:14.5px}
+.khw .kaf-req__mail svg{color:#b994f9}
+.khw .kaf-req__mail a{color:#fff!important;font-weight:700}
+/* sizes follow the page width (the styling page's container queries) */
+@container klw (max-width:1150px){
+  .kaf .kaf-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kaf .kaf-fcs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kaf .kaf-del{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .kaf .kaf-del__l{grid-column:1/-1}
+  .kaf .kaf-ways{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kaf .kaf-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container klw (max-width:900px){
+  .kaf .kaf-explore,.kaf .kaf-trust{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-headrow--search{flex-wrap:wrap}
+  .kaf .kaf-search--sm{flex:1 1 100%}
+  .kaf .kaf-cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaf .kaf-fcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaf .kaf-ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaf .kaf-all{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaf .kaf-guide{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-guide__ph{height:220px}
+  .kaf .kaf-guide__panel{padding:28px 24px}
+  .kaf .kaf-cta__ph{width:100cqw;opacity:.25}
+  .kaf .kaf-cta__in>*{max-width:none}
+}
+@container klw (max-width:640px){
+  .kaf .kaf-cats,.kaf .kaf-fcs,.kaf .kaf-list,.kaf .kaf-side,.kaf .kaf-ways,.kaf .kaf-faq2,.kaf .kaf-del{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaf .kaf-track{grid-auto-columns:88%}
+  .kaf .kaf-fb2__top{flex-direction:column}
+  .kaf .kaf-guide__panel{padding:24px 16px}
+  .kaf .kaf-cta__row{flex-direction:column;gap:10px}
+  .kaf .kaf-cta__row li{padding:0!important;border:0!important}
+  .kaf .kaf-sform button{padding:0 16px}
+}
+@media (max-width:1000px){
+  .khw .kaf-req__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .khw .kaf-req__side{grid-template-columns:minmax(0,1fr)}
+  .khw .kaf-req__ph{height:200px}
+  .khw .kaf-req .kaf-req__card{padding:24px 18px}
+}
+/* round 2 (1 Dec 2026): after afg.css. Colours follow the Change Management and Leadership course page in Afghanistan
+   (deep green, rust, gold, cream); build.py also recolours the reused blue styles. */
+.kaf .klw-eyebrow{color:#f0625a}
+.kaf .klw-eyebrow::before{background:#f5a524}
+.kaf .klw-grad{background:linear-gradient(90deg,#f0625a,#d08a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* all 44 courses: the list is as tall as the area box and moves sideways (carousel with arrows) */
+.kaf .kaf-all{align-items:stretch}
+.kaf .kaf-side{position:static;align-self:start}
+.kaf .kaf-listwrap{display:flex;flex-direction:column;min-width:0;height:0;min-height:100%}
+.kaf .kaf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.kaf .kaf-bar .kaf-status{margin:0}
+.kaf .kaf-page{align-self:center;margin-right:6px;font-size:13.5px;font-weight:700;color:#666b88}
+.kaf .kaf-arrows button:disabled{opacity:.38;cursor:default;transform:none;background:#fff;color:#252a48}
+.kaf .kaf-list{flex:1;min-height:0;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px) / 3);grid-template-rows:repeat(8,minmax(0,1fr));gap:10px;align-content:start;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px}
+.kaf .kaf-list::-webkit-scrollbar{display:none}
+.kaf .kaf-list li{min-height:0;scroll-snap-align:start}
+.kaf .kaf-list a{padding:8px 14px}
+/* featured courses: the styling page's SVG banners */
+.kaf .kaf-fc .klw-pcard__img{height:150px;overflow:hidden}
+.kaf .kaf-fc .klw-ban{display:block;width:100%;height:100%;transition:transform .3s ease}
+.kaf .kaf-fc:hover .klw-ban{transform:scale(1.03)}
+/* "Not sure which course to choose?" with the client feedback on the left */
+.kaf .kaf-guide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(105deg,#12152b 0,#252a48 52%,#7a3fe4 100%)}
+.kaf .kaf-guide__rv{display:flex;flex-direction:column;justify-content:center;padding:28px 32px 26px max(24px,calc((100cqw - 1240px) / 2 + 24px));background:#ece7fb}
+.kaf .kaf-guide__rv .klw-head{margin-bottom:0}
+.kaf .kaf-guide__rv .klw-head h2{font-size:clamp(26px,2.8cqw,36px)}
+.kaf .kaf-guide__rv .kaf-rv{background:#fffdf8;border-color:#e8decc}
+/* organisations: big logo tiles in a slowly moving carousel */
+.kaf .kaf-trust2{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:18px}
+.kaf .kaf-trust2 .klw-head{margin-bottom:0}
+.kaf .kaf-mq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.kaf .kaf-mq__track{display:flex;gap:20px;width:max-content;padding:8px 0 18px;animation:kafMarquee 70s linear infinite}
+.kaf .kaf-mq:hover .kaf-mq__track,.kaf .kaf-mq:focus-within .kaf-mq__track{animation-play-state:paused}
+.kaf .kaf-mq__i{flex:none;display:grid;place-items:center;width:260px;height:170px;padding:18px 28px;border:1px solid #e8decc;border-radius:18px;background:#fffdf8;
+  box-shadow:0 14px 30px -22px rgba(24,27,56,.55);transition:transform .25s ease,box-shadow .25s ease}
+.kaf .kaf-mq__i:hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px rgba(100,46,194,.4)}
+.kaf .kaf-mq__i img{max-width:100%;max-height:118px;width:auto;height:auto;object-fit:contain}
+@keyframes kafMarquee{to{transform:translateX(calc(-50% - 10px))}}
+@media (prefers-reduced-motion:reduce){
+  .kaf .kaf-mq{-webkit-mask-image:none;mask-image:none}
+  .kaf .kaf-mq__track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}
+  .kaf .kaf-mq__i[aria-hidden]{display:none}
+}
+/* flexible delivery: text and four ways on the left, the relief map and its legend on the right */
+.kaf .kaf-del2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:center}
+.kaf .kaf-del2 .kaf-ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kaf .kaf-mapbox{max-width:660px;margin:0 auto}
+.kaf .kaf-map2{display:block;width:100%;height:auto;overflow:visible}
+.kaf .kaf-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;max-width:660px;margin:8px auto 0}
+.kaf .kaf-legend li{display:flex;align-items:flex-start;gap:6px;line-height:1.3}
+.kaf .kaf-lg__pin{margin-top:1px;color:var(--c)}
+.kaf .kaf-legend b{display:block;font-size:13px;font-weight:800;color:var(--c)}
+.kaf .kaf-legend small{display:block;font-size:11.5px;color:color-mix(in srgb,var(--c) 65%,#666b88)}
+@container klw (max-width:1150px){
+  .kaf .kaf-list{grid-auto-columns:calc((100% - 10px) / 2)}
+  .kaf .kaf-del2{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-del2 .kaf-ways{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container klw (max-width:900px){
+  .kaf .kaf-listwrap{height:auto;min-height:0}
+  .kaf .kaf-guide{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-guide__rv{padding:24px}
+  .kaf .kaf-del2 .kaf-ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kaf .kaf-mq__i{width:210px;height:140px}
+}
+@container klw (max-width:640px){
+  .kaf .kaf-list{grid-auto-columns:100%}
+  .kaf .kaf-guide__rv{padding:22px 16px}
+  .kaf .kaf-del2 .kaf-ways{grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-mq__i{width:170px;height:118px;padding:12px 18px}
+  .kaf .kaf-mq__i img{max-height:84px}
+  .kaf .kaf-legend{justify-content:flex-start}
+}
+/* fixes after the first look (1 Dec 2026) */
+.kaf .kaf-del2 .kaf-del__map{display:block;width:100%}
+.kaf .kaf-mapbox{width:100%}
+.kaf .kaf-guide .kaf-guide__rv .klw-head h2{margin-top:8px;color:#14173a}
+.kaf .kaf-guide .kaf-guide__rv .klw-head h2 span{color:transparent}
+.kaf .kaf-fc .klw-pill{max-width:calc(100% - 28px);font-size:12px;line-height:1.25}
+/* round 3 (1 Dec 2026): after afg-round2.css */
+/* featured courses: a smaller capsule that stays clear of the drawing */
+.kaf .kaf-fc .kaf-pill{top:10px;left:10px;gap:6px;max-width:calc(100% - 20px);padding:3px 10px 3px 3px;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap}
+.kaf .kaf-fc .kaf-pill .klw-pill__ic{width:18px;height:18px}
+.kaf .kaf-fc__b small{min-height:0}
+/* client feedback: full width, three boxes */
+.kaf .kaf-sec--cream{background:#ece7fb}
+.kaf .kaf-rv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kaf .kaf-rv3 .kaf-rv{padding:24px 24px 22px;border:1px solid #e8decc;border-radius:16px;background:#fffdf8;box-shadow:0 14px 30px -24px rgba(24,27,56,.5);transition:transform .25s ease,box-shadow .25s ease}
+.kaf .kaf-rv3 .kaf-rv:hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.kaf .kaf-rv3 blockquote{font-size:16.5px}
+/* organisations: the reviews page link inside the text */
+.kaf .kaf-inl{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#f0625a!important;text-decoration:underline;text-underline-offset:3px}
+.kaf .kaf-inl svg{transition:transform .2s}
+.kaf .kaf-inl:hover svg{transform:translateX(3px)}
+/* flexible delivery: the legend in one column at the lower right of the map */
+.kaf .kaf-del__map--r3{position:relative;padding-bottom:6px}
+.kaf .kaf-del__map--r3 .kaf-mapbox{width:84%;max-width:none;margin:0}
+.kaf .kaf-legend--v{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;width:auto;max-width:230px;margin:0}
+.kaf .kaf-legend--v li{gap:8px}
+@container klw (max-width:900px){
+  .kaf .kaf-rv3{grid-template-columns:minmax(0,1fr)}
+}
+@container klw (max-width:640px){
+  .kaf .kaf-del__map--r3 .kaf-mapbox{width:100%}
+  .kaf .kaf-legend--v{position:static;max-width:none;margin-top:12px}
+}
+/* the legend no longer covers the map: wider map column, the map on the left 70%, the legend in the right 28% */
+.kaf .kaf-del2:has(.kaf-del__map--r3){grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
+.kaf .kaf-del__map--r3 .kaf-mapbox{width:71%}
+.kaf .kaf-legend--v{width:28%;max-width:none;bottom:4%}
+@container klw (max-width:1150px){
+  .kaf .kaf-del2:has(.kaf-del__map--r3){grid-template-columns:minmax(0,1fr)}
+  .kaf .kaf-del__map--r3{max-width:820px;margin:0 auto}
+}
+@container klw (max-width:640px){
+  .kaf .kaf-del__map--r3 .kaf-mapbox{width:100%}
+  .kaf .kaf-legend--v{width:auto}
+}
+/* round 4 (1 Dec 2026): the uploaded pictures fill their frames */
+.kaf .kaf-cta__ph .klw-img{display:block;width:100%;height:100%;object-fit:cover}
+.khw .kaf-req__ph{position:relative;min-height:100%}
+.khw .kaf-req__ph .klw-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+/* round 5 (1 Dec 2026): the map back to its earlier size (the full width of its column, as in round 2); the legend lower,
+   in the empty south-east corner of the map box, so it no longer overlaps the land */
+.kaf .kaf-del__map--r3 .kaf-mapbox{width:100%}
+.kaf .kaf-legend--v{width:27%;bottom:0;gap:9px}
+@container klw (max-width:640px){
+  .kaf .kaf-legend--v{width:auto}
+}
+.kaf .kaf-del__map--r3{padding-bottom:30px}
+@container klw (max-width:640px){
+  .kaf .kaf-del__map--r3{padding-bottom:0}
+}
+/* Corporate Lunch and Learn Talks in Afghanistan (knowlesti.com), draft, 1 Dec 2026: this page's own blocks (.kal-*), on top of
+   the Corporate Leadership Training Courses in Afghanistan styles (.klw, .kaf). Colours: deep green, rust, gold, cream. */
+.kal .kal-hnote{margin:10px 0 4px;text-align:center;font-size:14px;font-style:italic;color:#cbccd4}
+/* topic cards: icon tile, area label, title, first sentence, View Talk */
+.kal .kal-tcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kal .kal-tc{display:flex;gap:16px;align-items:flex-start;height:100%;padding:20px;color:inherit!important}
+.kal .kal-tc__ic{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:16px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.kal .kal-tc__b{display:flex;flex-direction:column;flex:1;min-width:0}
+.kal .kal-tag{align-self:flex-start;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:12px;font-weight:800;line-height:1.3}
+.kal .kal-tc__b b{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:18px;font-weight:800;line-height:1.25;color:#14173a}
+.kal .kal-tc__b small{margin-top:8px;font-size:14px;line-height:1.5;color:#666b88}
+.kal .kal-tc__b em{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font-style:normal;font-size:14.5px;font-weight:800;color:#f0625a}
+.kal .kal-tc__b em svg{transition:transform .2s}
+.kal .kal-tc:hover .kal-tc__b em svg{transform:translateX(3px)}
+.kal .kal-tc--sm{padding:16px;gap:12px}
+.kal .kal-tc--sm .kal-tc__ic{width:46px;height:46px;border-radius:12px}
+.kal .kal-tc--sm .kal-tc__ic svg{width:24px;height:24px}
+.kal .kal-tc--sm .kal-tc__b b{font-size:15.5px}
+.kal .kal-tc--sm .kal-tc__b small{font-size:13px}
+.kal .kal-tcs--sm{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px 16px 18px}
+/* topic directory: search, chips, groups */
+.kal .kal-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:10px}
+.kal .kal-sform{flex:1 1 380px;max-width:520px}
+.kal .kal-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 400px}
+.kal .kal-chip{padding:8px 14px;border:1px solid #e3d8c4;border-radius:999px;background:#fffdf8;color:#14173a;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.kal .kal-chip:hover{transform:translateY(-2px);border-color:#f5a524}
+.kal .kal-chip.is-on{background:#252a48;border-color:#252a48;color:#fff}
+.kal .kal-status{margin:4px 0 12px;font-size:14px;color:#666b88}
+.kal .kal-status b{color:#14173a}
+.kal .kal-grps{display:grid;gap:12px}
+.kal .kal-grp{border:1px solid #e8decc;border-radius:16px;background:#fff;box-shadow:0 12px 26px -22px rgba(24,27,56,.5);overflow:hidden}
+.kal .kal-grp[open]{background:#f3f0fc}
+.kal .kal-grp summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none}
+.kal .kal-grp summary::-webkit-details-marker{display:none}
+.kal .kal-grp__ic{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.kal .kal-grp__t{flex:1;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:17.5px;font-weight:800;color:#14173a}
+.kal .kal-grp__n{font-weight:600;color:#666b88}
+.kal .kal-grp summary>svg{transition:transform .25s;color:#666b88}
+.kal .kal-grp[open] summary>svg{transform:rotate(180deg)}
+.kal .kal-empty{margin-top:12px;padding:16px 18px;border-radius:12px;background:#fff;border:1px dashed #d9ccb4;color:#3f4466}
+.kal .kal-reset{margin-left:6px;padding:0;border:0;background:none;color:#f0625a;font-weight:700;text-decoration:underline;cursor:pointer}
+/* tailored to your team */
+.kal .kal-tail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kal .kal-tail__i{display:flex;gap:16px;align-items:flex-start;padding:22px}
+.kal .kal-tail__i h3{font-size:18px;font-weight:800;line-height:1.25}
+.kal .kal-tail__i p{margin-top:6px;font-size:14.5px;line-height:1.55;color:#666b88}
+.kal .kal-pill{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:18px auto 0;padding:12px 24px;border-radius:999px;background:#e9e4f4;border:1px solid #d4d4db;color:#252a48;font-size:15.5px;font-weight:700;text-align:center}
+.kal .kal-pill svg{color:#7a3fe4}
+/* delivery: map with its legend on the left, four ways on the right */
+.kal .kal-del{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
+.kal .kal-ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* next step band and contact checks */
+.kal .kal-row li{font-size:14px}
+.khw .kal-checks{display:grid;gap:10px;margin:22px 0 0;padding:18px 0 0;border-top:1px solid #e8decc;list-style:none}
+.khw .kal-checks li{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;color:#14173a}
+.khw .kal-checks svg{flex:none;width:22px;height:22px;padding:3px;border-radius:50%;border:2px solid #7a3fe4;color:#7a3fe4}
+@container klw (max-width:1150px){
+  .kal .kal-tcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kal .kal-tcs--sm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kal .kal-del{grid-template-columns:minmax(0,1fr)}
+}
+@container klw (max-width:900px){
+  .kal .kal-tail{grid-template-columns:minmax(0,1fr)}
+}
+@container klw (max-width:640px){
+  .kal .kal-tcs,.kal .kal-tcs--sm,.kal .kal-ways{grid-template-columns:minmax(0,1fr)}
+  .kal .kal-tcs--sm{padding:4px 12px 14px}
+  .kal .kal-pill{border-radius:16px;padding:12px 16px}
+}
+/* fixes after the first look (1 Dec 2026) */
+.kal .kal-tools{flex-direction:column;align-items:stretch}
+.kal .kal-sform{flex:none;width:100%;max-width:640px}
+.kal .kal-chips{flex:none}
+/* the lunch talk form 421886 (Forminator "basic" design) inside the home page's enquiry card */
+.khw .kw-ct__card .forminator-custom-form-421886 .forminator-row{display:flex!important;flex-wrap:wrap;gap:0 14px;margin-bottom:0!important}
+.khw .kw-ct__card .forminator-custom-form-421886 .forminator-col{flex:1 1 100%;max-width:100%;padding:0!important}
+.khw .kw-ct__card .forminator-custom-form-421886 .forminator-col-6{flex:1 1 calc(50% - 7px);max-width:calc(50% - 7px)}
+.khw .kw-ct__card .forminator-custom-form-421886 .select2-container .select2-selection--single{display:flex;align-items:center;height:46px;border:1px solid #ece4d5;border-radius:8px;background:#f9f7fe}
+.khw .kw-ct__card .forminator-custom-form-421886 .select2-selection__rendered{padding-left:14px;color:#666b88}
+@media (max-width:640px){
+  .khw .kw-ct__card .forminator-custom-form-421886 .forminator-col-6{flex-basis:100%;max-width:100%}
+}
+.khw .kw-ct__card .forminator-ui.forminator-custom-form-421886{display:block!important}
+.khw .kw-ct__card .forminator-custom-form-421886 .forminator-row{width:100%}
+.khw .kw-contact .kw-ct__card .forminator-ui.forminator-custom-form.forminator-custom-form-421886{display:block!important}
+.khw .kw-contact .kw-ct__card .forminator-custom-form-421886>.forminator-row{width:100%!important;max-width:none!important}
+/* round 2 (1 Dec 2026): after lunch.css */
+/* topic boxes in the leadership pages' card style (banner, capsule, title, description, View talk, chevron) */
+.kal .kal-pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kal .kal-pc{height:100%}
+.kal .kal-pc .klw-pcard__img{height:130px;overflow:hidden}
+.kal .kal-pc .kaf-pill{top:10px;left:10px;gap:6px;max-width:calc(100% - 20px);padding:3px 10px 3px 3px;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap}
+.kal .kal-pc .kaf-pill .klw-pill__ic{width:18px;height:18px}
+.kal .kal-pc .klw-pcard__b{align-items:center}
+.kal .kal-pc .klw-pcard__b b{font-size:16px;color:#14173a}
+.kal .kal-pc .klw-pcard__b small{color:#666b88}
+.kal .kal-pc .klw-pcard__b em{color:#f0625a}
+.kal .kal-pc .klw-pcard__b>svg{color:#14173a;transition:transform .2s}
+.kal .kal-pc:hover .klw-pcard__b>svg{transform:translateX(3px)}
+/* directory: area filters on one line, boxes in a sideways carousel */
+.kal .kal-chips--line{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px 2px 4px}
+.kal .kal-chips--line::-webkit-scrollbar{display:none}
+.kal .kal-chips--line .kal-chip{flex:none;white-space:nowrap}
+.kal #klw-topics .kaf-bar{margin-bottom:10px}
+.kal #klw-topics .kal-status{margin:0}
+.kal .kal-track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 32px) / 3);gap:16px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:4px 2px 10px;list-style:none}
+.kal .kal-track::-webkit-scrollbar{display:none}
+.kal .kal-track li{min-width:0;scroll-snap-align:start}
+/* delivery: the legend in one column under the map */
+.kal .kal-mapcol{min-width:0}
+.kal .kal-mapcol .kaf-mapbox{width:100%;max-width:620px;margin:0 auto}
+.kal .kal-legend{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:fit-content;max-width:100%;margin:12px auto 0;padding:0;list-style:none}
+.kal .kal-legend li{display:flex;align-items:flex-start;gap:8px}
+@container klw (max-width:1150px){
+  .kal .kal-pcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kal .kal-track{grid-auto-columns:calc((100% - 16px) / 2)}
+}
+@container klw (max-width:640px){
+  .kal .kal-pcs{grid-template-columns:minmax(0,1fr)}
+  .kal .kal-track{grid-auto-columns:100%}
+  .kal .kal-legend{margin-left:0}
+}
+</style>
+<style>
+.kal .klw-grad{background:linear-gradient(90deg,#7a3fe4,#9b62f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kal .klw-eyebrow{color:#7a3fe4}
+.kal .klw-eyebrow::before{background:#f0625a}
+.kal .klw-hero h1 span,.kal .kaf-cta h2 span{color:#f8c444}
+.kal .klw-hero__eye{display:inline-block;padding:6px 14px;border-radius:999px;background:#f8c444;color:#1c2040!important;letter-spacing:.14em}
+.kal .klw-hbtn--fill{background:linear-gradient(135deg,#7a3fe4,#9b62f6)!important;box-shadow:0 16px 30px -16px rgba(122,63,228,.9)}
+.kal .klw-hbtn--fill:hover{background:linear-gradient(135deg,#5b2bc6,#7a3fe4)!important}
+.kal .kal-chip.is-on{background:#7a3fe4;border-color:#7a3fe4}
+.kal .kaf-sec--cream{background:#f7f5fe}
+.khw .kw-ct__card .forminator-button-submit{background:linear-gradient(135deg,#7a3fe4,#9b62f6)!important;border-color:#7a3fe4!important}
+.kal .kal-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.kal .kal-nav .kal-prev,.kal .kal-nav .kal-next{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #e6e3f3;border-radius:12px;background:#fff;color:#252a48;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.kal .kal-nav .kal-prev:hover:not(:disabled),.kal .kal-nav .kal-next:hover:not(:disabled){background:#7a3fe4;border-color:#7a3fe4;color:#fff;transform:translateY(-2px)}
+.kal .kal-nav button:disabled{opacity:.4;cursor:default}
+.kal .kal-dots{display:flex;align-items:center;gap:8px}
+.kal .kal-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#d9d5ec;cursor:pointer;transition:width .35s ease,background .35s ease}
+.kal .kal-dot.is-on{width:28px;background:#7a3fe4}
+.kal .kal-legend{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px 28px;width:auto;max-width:none;margin:16px auto 0}
+.kal .kal-tools2{display:flex;align-items:center;gap:16px;margin:0 0 12px}
+.kal .kal-tools2 .kal-chips--line{flex:0 1 auto;min-width:0;margin:0}
+.kal .kal-tools2 .kal-chips--line{gap:7px}
+.kal .kal-tools2 .kal-sform{flex:1 1 260px;width:auto;min-width:260px;max-width:380px;margin-left:auto;height:50px;border-color:#e6e3f3}
+.kal .kal-tools2 .kaf-sform__ic{width:44px}
+.kal .kal-tools2 .kaf-sform input.kaf-q{font-size:15px}
+.kal .kal-tools2 .kaf-sform button{padding:0 20px;font-size:14.5px;background:linear-gradient(135deg,#7a3fe4,#9b62f6)}
+.kal .kal-tools2 .kaf-sform button:hover{background:linear-gradient(135deg,#5b2bc6,#7a3fe4)}
+.kal .kal-empty{margin:4px 0 12px;padding:16px 18px;border:1px dashed #d5c7f6;border-radius:14px;background:#f7f5fe;color:#3f4466;font-size:15px}
+.kal .kal-empty[hidden]{display:none}
+.kal .kal-reset{margin-left:6px;padding:0;border:0;background:none;color:#7a3fe4;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+@container klw (max-width:1239px){.kal .kal-tools2{flex-direction:column;align-items:stretch;gap:12px}.kal .kal-tools2 .kal-sform{flex:none;width:100%;max-width:560px;margin:0;order:-1}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<svg class="klw-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="klw-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252a57"/><stop offset="1" stop-color="#642ec2"/></linearGradient><symbol id="klw-scene" viewBox="0 0 400 170"><rect width="400" height="170" fill="url(#klw-sky)"/><g fill="#fff" opacity=".1"><path d="M300 46a14 14 0 0 1 26-6 10 10 0 0 1 14 8h-40z"/><path d="M60 64a12 12 0 0 1 22-5 9 9 0 0 1 12 7H60z"/></g><g fill="#272d5c"><rect x="14" y="78" width="26" height="72"/><rect x="44" y="96" width="20" height="54"/><rect x="68" y="70" width="30" height="80"/><rect x="102" y="104" width="18" height="46"/><rect x="282" y="100" width="22" height="50"/><rect x="308" y="66" width="30" height="84"/><rect x="342" y="90" width="22" height="60"/><rect x="366" y="74" width="26" height="76"/></g><g fill="#642ec2" opacity=".55"><rect x="19" y="86" width="4" height="5"/><rect x="19" y="98" width="4" height="5"/><rect x="19" y="110" width="4" height="5"/><rect x="19" y="122" width="4" height="5"/><rect x="29" y="86" width="4" height="5"/><rect x="29" y="98" width="4" height="5"/><rect x="29" y="110" width="4" height="5"/><rect x="29" y="122" width="4" height="5"/><rect x="74" y="86" width="4" height="5"/><rect x="74" y="98" width="4" height="5"/><rect x="74" y="110" width="4" height="5"/><rect x="74" y="122" width="4" height="5"/><rect x="86" y="86" width="4" height="5"/><rect x="86" y="98" width="4" height="5"/><rect x="86" y="110" width="4" height="5"/><rect x="86" y="122" width="4" height="5"/><rect x="314" y="86" width="4" height="5"/><rect x="314" y="98" width="4" height="5"/><rect x="314" y="110" width="4" height="5"/><rect x="314" y="122" width="4" height="5"/><rect x="326" y="86" width="4" height="5"/><rect x="326" y="98" width="4" height="5"/><rect x="326" y="110" width="4" height="5"/><rect x="326" y="122" width="4" height="5"/><rect x="372" y="86" width="4" height="5"/><rect x="372" y="98" width="4" height="5"/><rect x="372" y="110" width="4" height="5"/><rect x="372" y="122" width="4" height="5"/><rect x="382" y="86" width="4" height="5"/><rect x="382" y="98" width="4" height="5"/><rect x="382" y="110" width="4" height="5"/><rect x="382" y="122" width="4" height="5"/></g><path d="M0 150Q90 108 200 136T400 120V170H0z" fill="#642ec2"/><path d="M150 170Q280 112 400 132V170z" fill="#642ec2"/><path d="M0 170Q60 140 140 152T260 170z" fill="#642ec2" opacity=".9"/></symbol><symbol id="klw-m-mountain" viewBox="-4 -6 128 106" overflow="visible"><path d="M6 98L50 30l16 24 10-12 38 56z" fill="#b994f9"/><path d="M50 30l10 16-7-2-5 7-5-9z" fill="#ffffff"/><path d="M76 42l6 8-5-1-3 4z" fill="#ffffff"/><rect x="48.5" y="4" width="3.5" height="28" fill="#ffffff"/><path d="M52 4h24l-6 7 6 7H52z" fill="#ffffff"/></symbol><symbol id="klw-m-chat" viewBox="-4 -6 128 106" overflow="visible"><rect x="10" y="14" width="68" height="48" rx="12" fill="#ffffff"/><path d="M24 60l-6 16 20-14z" fill="#ffffff"/><circle cx="29" cy="38" r="5" fill="#642ec2"/><circle cx="44" cy="38" r="5" fill="#642ec2"/><circle cx="59" cy="38" r="5" fill="#642ec2"/><rect x="62" y="44" width="48" height="36" rx="10" fill="#b994f9"/><path d="M96 78l8 14-18-12z" fill="#b994f9"/><path d="M92 14l4-10M100 22l9-6M104 34h10" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/></symbol><symbol id="klw-m-chess" viewBox="-4 -6 128 106" overflow="visible"><path d="M46 96l5-42h18l5 42z" fill="#ffffff"/><rect x="42" y="90" width="36" height="9" rx="3" fill="#ffffff"/><rect x="47" y="46" width="26" height="8" rx="3" fill="#ffffff"/><path d="M50 46c0-9 4-14 10-14s10 5 10 14z" fill="#ffffff"/><rect x="58" y="12" width="4" height="18" fill="#ffffff"/><rect x="53" y="17" width="14" height="4" fill="#ffffff"/><circle cx="18" cy="62" r="8" fill="#e2d7fc"/><path d="M11 96l4-26h6l4 26z" fill="#e2d7fc"/><rect x="8" y="92" width="20" height="7" rx="3" fill="#e2d7fc"/><circle cx="102" cy="62" r="8" fill="#e2d7fc"/><path d="M95 96l4-26h6l4 26z" fill="#e2d7fc"/><rect x="92" y="92" width="20" height="7" rx="3" fill="#e2d7fc"/><path d="M92 14l4-10M100 22l9-6M104 34h10" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/></symbol><symbol id="klw-m-cycle" viewBox="-4 -6 128 106" overflow="visible"><path d="M20 50a40 40 0 0 1 70-26" fill="none" stroke="#e2d7fc" stroke-width="9" stroke-linecap="round"/><path d="M82 10l12 16-20 3z" fill="#e2d7fc"/><path d="M100 52a40 40 0 0 1-70 26" fill="none" stroke="#e2d7fc" stroke-width="9" stroke-linecap="round"/><path d="M38 92l-12-16 20-3z" fill="#e2d7fc"/><path d="M79.7 47.5L79.7 54.5L75.2 54.3L73.1 59.4L76.4 62.4L71.4 67.4L68.4 64.1L63.3 66.2L63.5 70.7L56.5 70.7L56.7 66.2L51.6 64.1L48.6 67.4L43.6 62.4L46.9 59.4L44.8 54.3L40.3 54.5L40.3 47.5L44.8 47.7L46.9 42.6L43.6 39.6L48.6 34.6L51.6 37.9L56.7 35.8L56.5 31.3L63.5 31.3L63.3 35.8L68.4 37.9L71.4 34.6L76.4 39.6L73.1 42.6L75.2 47.7Z" fill="#ffffff"/><circle cx="60" cy="51" r="6.8" fill="#642ec2"/></symbol><symbol id="klw-m-people" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="29.5" r="11.5" fill="#ffffff"/><path d="M40.5 68.6a19.5 19.5 0 0 1 39.1 0z" fill="#ffffff"/><circle cx="26" cy="43.0" r="9.0" fill="#e2d7fc"/><path d="M10.7 73.6a15.3 15.3 0 0 1 30.6 0z" fill="#e2d7fc"/><circle cx="94" cy="43.0" r="9.0" fill="#e2d7fc"/><path d="M78.7 73.6a15.3 15.3 0 0 1 30.6 0z" fill="#e2d7fc"/><path d="M50 6l4-6M60 2V-4M70 6l-4-6" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol><symbol id="klw-m-laptop" viewBox="-4 -6 128 106" overflow="visible"><rect x="14" y="14" width="80" height="56" rx="5" fill="#ffffff"/><rect x="20" y="20" width="68" height="44" fill="#642ec2"/><rect x="28" y="46" width="8" height="12" fill="#b994f9"/><rect x="40" y="38" width="8" height="20" fill="#b994f9"/><rect x="52" y="30" width="8" height="28" fill="#e2d7fc"/><path d="M4 74h100l-8 9H12z" fill="#e2d7fc"/><path d="M112.8 57.4L112.8 62.6L109.4 62.5L107.9 66.3L110.3 68.6L106.6 72.3L104.3 69.9L100.5 71.4L100.6 74.8L95.4 74.8L95.5 71.4L91.7 69.9L89.4 72.3L85.7 68.6L88.1 66.3L86.6 62.5L83.2 62.6L83.2 57.4L86.6 57.5L88.1 53.7L85.7 51.4L89.4 47.7L91.7 50.1L95.5 48.6L95.4 45.2L100.6 45.2L100.5 48.6L104.3 50.1L106.6 47.7L110.3 51.4L107.9 53.7L109.4 57.5Z" fill="#ffffff"/><circle cx="98" cy="60" r="5.1" fill="#642ec2"/></symbol><symbol id="klw-m-stairs" viewBox="-4 -6 128 106" overflow="visible"><path d="M8 96V80h24V64h24V48h24V32h28v64z" fill="#b994f9"/><path d="M8 80h24V64h24V48h24V32h28" fill="none" stroke="#ffffff" stroke-width="4"/><circle cx="94" cy="4.0" r="8.0" fill="#ffffff"/><path d="M80.4 31.2a13.6 13.6 0 0 1 27.2 0z" fill="#ffffff"/></symbol><symbol id="klw-m-idperson" viewBox="-4 -6 128 106" overflow="visible"><circle cx="52" cy="27.0" r="13.0" fill="#ffffff"/><path d="M29.9 71.2a22.1 22.1 0 0 1 44.2 0z" fill="#ffffff"/><circle cx="90" cy="30" r="15" fill="#e2d7fc"/><path d="M90 20l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7-5.5-4.5 7-.5z" fill="#642ec2"/></symbol><symbol id="klw-m-puzzle" viewBox="-4 -6 128 106" overflow="visible"><path d="M14 30h28v-4a8 8 0 1 1 16 0v4h20v24h-4a8 8 0 1 0 0 16h4v24H14z" fill="#ffffff"/><path d="M78 30h28v64H78V70h4a8 8 0 1 0 0-16h-4z" fill="#b994f9"/></symbol><symbol id="klw-m-clock" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="50" r="42" fill="#ffffff"/><circle cx="60" cy="50" r="34" fill="#e2d7fc"/><path d="M60 26v24l16 10" stroke="#642ec2" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="60" cy="50" r="4" fill="#642ec2"/></symbol><symbol id="klw-m-hourglass" viewBox="-4 -6 128 106" overflow="visible"><rect x="28" y="4" width="64" height="9" rx="4" fill="#ffffff"/><rect x="28" y="87" width="64" height="9" rx="4" fill="#ffffff"/><path d="M36 13h48c0 22-16 28-16 37s16 15 16 37H36c0-22 16-28 16-37S36 35 36 13z" fill="#e2d7fc"/><path d="M46 80c4-10 24-10 28 0zM50 26h20c-2 8-8 12-10 16-2-4-8-8-10-16z" fill="#642ec2"/></symbol><symbol id="klw-m-lotus" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 90C44 78 40 54 60 26c20 28 16 52 0 64z" fill="#ffffff"/><path d="M58 90C36 86 22 68 22 44c20 6 34 24 36 46zM62 90c22-4 36-22 36-46-20 6-34 24-36 46z" fill="#e2d7fc"/><path d="M14 92h92" stroke="#b994f9" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="klw-m-heart" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 92S16 66 16 36a22 22 0 0 1 44-8 22 22 0 0 1 44 8c0 30-44 56-44 56z" fill="#ffffff"/><path d="M26 52h18l6-12 10 24 8-16h26" fill="none" stroke="#642ec2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="klw-m-share" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 30L22 74M60 30l38 44M60 30v46" stroke="#e2d7fc" stroke-width="5"/><circle cx="60" cy="13.0" r="9.0" fill="#ffffff"/><path d="M44.7 43.6a15.3 15.3 0 0 1 30.6 0z" fill="#ffffff"/><circle cx="22" cy="80" r="13" fill="#b994f9"/><circle cx="60" cy="84" r="13" fill="#b994f9"/><circle cx="98" cy="80" r="13" fill="#b994f9"/></symbol><symbol id="klw-m-scale" viewBox="-4 -6 128 106" overflow="visible"><rect x="57" y="12" width="6" height="74" fill="#ffffff"/><rect x="36" y="86" width="48" height="9" rx="4" fill="#ffffff"/><path d="M16 26h88" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M8 56l14-28 14 28z" fill="#e2d7fc"/><path d="M84 56l14-28 14 28z" fill="#e2d7fc"/><path d="M6 56h32a16 9 0 0 1-32 0zM82 56h32a16 9 0 0 1-32 0z" fill="#b994f9"/><circle cx="60" cy="14" r="7" fill="#b994f9"/></symbol><symbol id="klw-m-shield" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 4l40 14v30c0 26-18 42-40 50C38 90 20 74 20 48V18z" fill="#ffffff"/><path d="M60 14l30 10v24c0 20-13 32-30 39z" fill="#e2d7fc"/><path d="M42 50l12 12 24-26" fill="none" stroke="#642ec2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="klw-m-trophy" viewBox="-4 -6 128 106" overflow="visible"><path d="M34 8h52v26a26 26 0 0 1-52 0z" fill="#ffffff"/><path d="M34 16H18v8a16 16 0 0 0 18 16M86 16h16v8a16 16 0 0 1-18 16" fill="none" stroke="#e2d7fc" stroke-width="6"/><rect x="54" y="58" width="12" height="18" fill="#e2d7fc"/><rect x="38" y="76" width="44" height="14" rx="3" fill="#b994f9"/><path d="M60 18l4 8 9 1-6.5 6 1.5 9-8-4-8 4 1.5-9-6.5-6 9-1z" fill="#642ec2"/></symbol><symbol id="klw-m-video" viewBox="-4 -6 128 106" overflow="visible"><rect x="10" y="10" width="100" height="64" rx="6" fill="#ffffff"/><rect x="16" y="16" width="42" height="24" fill="#b994f9"/><rect x="62" y="16" width="42" height="24" fill="#e2d7fc"/><rect x="16" y="44" width="42" height="24" fill="#e2d7fc"/><rect x="62" y="44" width="42" height="24" fill="#b994f9"/><circle cx="37" cy="24" r="5" fill="#642ec2"/><path d="M28 38a9 9 0 0 1 18 0z" fill="#642ec2"/><circle cx="83" cy="24" r="5" fill="#642ec2"/><path d="M74 38a9 9 0 0 1 18 0z" fill="#642ec2"/><circle cx="37" cy="52" r="5" fill="#642ec2"/><path d="M28 66a9 9 0 0 1 18 0z" fill="#642ec2"/><circle cx="83" cy="52" r="5" fill="#642ec2"/><path d="M74 66a9 9 0 0 1 18 0z" fill="#642ec2"/><path d="M48 78h24l4 14H44z" fill="#e2d7fc"/></symbol><symbol id="klw-m-calendar" viewBox="-4 -6 128 106" overflow="visible"><rect x="10" y="14" width="100" height="80" rx="8" fill="#ffffff"/><rect x="10" y="14" width="100" height="20" rx="8" fill="#b994f9"/><rect x="30" y="6" width="7" height="16" rx="3" fill="#e2d7fc"/><rect x="83" y="6" width="7" height="16" rx="3" fill="#e2d7fc"/><rect x="18" y="44" width="12" height="12" rx="2" fill="#642ec2"/><rect x="36" y="44" width="12" height="12" rx="2" fill="#642ec2"/><rect x="54" y="44" width="12" height="12" rx="2" fill="#642ec2"/><rect x="72" y="44" width="12" height="12" rx="2" fill="#642ec2"/><rect x="90" y="44" width="12" height="12" rx="2" fill="#642ec2"/><rect x="18" y="64" width="12" height="12" rx="2" fill="#e2d7fc"/><rect x="36" y="64" width="12" height="12" rx="2" fill="#e2d7fc"/><rect x="54" y="64" width="12" height="12" rx="2" fill="#e2d7fc"/><rect x="72" y="64" width="12" height="12" rx="2" fill="#e2d7fc"/><rect x="90" y="64" width="12" height="12" rx="2" fill="#e2d7fc"/></symbol><symbol id="klw-m-rocket" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 4c18 14 24 34 20 60H40C36 38 42 18 60 4z" fill="#ffffff"/><circle cx="60" cy="34" r="9" fill="#642ec2"/><path d="M40 52L24 70l18-2zM80 52l16 18-18-2z" fill="#b994f9"/><path d="M48 66h24l-12 30z" fill="#e2d7fc"/></symbol><symbol id="klw-m-bulb" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 4a32 32 0 0 0-19 58c4 3 6 8 6 13v4h26v-4c0-5 2-10 6-13A32 32 0 0 0 60 4z" fill="#ffffff"/><rect x="47" y="82" width="26" height="7" rx="3.5" fill="#e2d7fc"/><rect x="51" y="92" width="18" height="6" rx="3" fill="#e2d7fc"/><path d="M50 60l10-16 10 16" fill="none" stroke="#642ec2" stroke-width="4" stroke-linejoin="round"/><path d="M92 14l4-10M100 22l9-6M104 34h10" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/></symbol><symbol id="klw-m-leaf" viewBox="-4 -6 128 106" overflow="visible"><circle cx="54" cy="56" r="40" fill="#b994f9"/><path d="M26 40c10-6 18 4 26 0s10-14 18-12M22 68c10 2 14-8 24-6s12 12 22 8" fill="none" stroke="#e2d7fc" stroke-width="5" stroke-linecap="round"/><path d="M88 6c-26 0-40 18-34 40 22 2 38-14 34-40z" fill="#ffffff"/><path d="M58 44c8-10 16-18 26-30" stroke="#642ec2" stroke-width="3" fill="none"/></symbol><symbol id="klw-m-compass" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="50" r="44" fill="#ffffff"/><circle cx="60" cy="50" r="36" fill="#e2d7fc"/><path d="M60 18l10 32-10 32-10-32z" fill="#642ec2"/><path d="M60 18l10 32H50z" fill="#ffffff"/><circle cx="60" cy="50" r="5" fill="#b994f9"/></symbol><symbol id="klw-m-sprout" viewBox="-4 -6 128 106" overflow="visible"><path d="M36 70h48l-6 26H42z" fill="#b994f9"/><rect x="32" y="64" width="56" height="10" rx="3" fill="#e2d7fc"/><path d="M60 64V34" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M60 40c0-18 12-30 32-30 0 18-12 30-32 30zM60 48c0-14-10-24-26-24 0 14 10 24 26 24z" fill="#ffffff"/></symbol><symbol id="klw-m-bars" viewBox="-4 -6 128 106" overflow="visible"><rect x="10" y="64" width="18" height="30" rx="3" fill="#e2d7fc"/><rect x="36" y="48" width="18" height="46" rx="3" fill="#b994f9"/><rect x="62" y="32" width="18" height="62" rx="3" fill="#e2d7fc"/><rect x="88" y="14" width="18" height="80" rx="3" fill="#ffffff"/><path d="M12 46L44 22l20 12L98 4" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="klw-m-globe" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="50" r="44" fill="#ffffff"/><g fill="none" stroke="#b994f9" stroke-width="4"><path d="M16 50h88M60 6c18 22 18 66 0 88M60 6c-18 22-18 66 0 88M24 26h72M24 74h72"/></g><circle cx="100" cy="62.0" r="6.0" fill="#e2d7fc"/><path d="M89.8 82.4a10.2 10.2 0 0 1 20.4 0z" fill="#e2d7fc"/></symbol><symbol id="klw-m-circle" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="54" r="30" fill="none" stroke="#b994f9" stroke-width="5"/><circle cx="60" cy="9.0" r="7.0" fill="#ffffff"/><path d="M48.1 32.8a11.9 11.9 0 0 1 23.8 0z" fill="#ffffff"/><circle cx="22" cy="53.0" r="7.0" fill="#e2d7fc"/><path d="M10.1 76.8a11.9 11.9 0 0 1 23.8 0z" fill="#e2d7fc"/><circle cx="98" cy="53.0" r="7.0" fill="#e2d7fc"/><path d="M86.1 76.8a11.9 11.9 0 0 1 23.8 0z" fill="#e2d7fc"/><circle cx="60" cy="73.0" r="7.0" fill="#b994f9"/><path d="M48.1 96.8a11.9 11.9 0 0 1 23.8 0z" fill="#b994f9"/><path d="M60 64s-10-6-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 6-10 12-10 12z" fill="#ffffff"/></symbol><symbol id="klw-m-star" viewBox="-4 -6 128 106" overflow="visible"><circle cx="50" cy="26.5" r="12.5" fill="#ffffff"/><path d="M28.8 69.0a21.2 21.2 0 0 1 42.5 0z" fill="#ffffff"/><path d="M92 8l6 13 14 1.5-10.5 9.5 3 14L92 39l-12.5 7 3-14L72 22.5 86 21z" fill="#e2d7fc"/></symbol><symbol id="klw-m-alert" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 4l40 14v30c0 26-18 42-40 50C38 90 20 74 20 48V18z" fill="#ffffff"/><rect x="55" y="24" width="10" height="36" rx="5" fill="#642ec2"/><circle cx="60" cy="72" r="6" fill="#642ec2"/></symbol><symbol id="klw-m-buoy" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="50" r="44" fill="#ffffff"/><circle cx="60" cy="50" r="20" fill="#642ec2"/><g fill="#b994f9"><path d="M60 6a44 44 0 0 1 31 13L74 36a20 20 0 0 0-14-6z"/><path d="M104 50a44 44 0 0 1-13 31L74 64a20 20 0 0 0 6-14z"/><path d="M60 94a44 44 0 0 1-31-13l17-17a20 20 0 0 0 14 6z"/><path d="M16 50a44 44 0 0 1 13-31l17 17a20 20 0 0 0-6 14z"/></g></symbol><symbol id="klw-m-sales" viewBox="-4 -6 128 106" overflow="visible"><rect x="10" y="62" width="16" height="32" rx="3" fill="#e2d7fc"/><rect x="34" y="48" width="16" height="46" rx="3" fill="#b994f9"/><rect x="58" y="34" width="16" height="60" rx="3" fill="#e2d7fc"/><circle cx="94" cy="66" r="18" fill="#ffffff"/><circle cx="94" cy="66" r="11" fill="#b994f9"/><path d="M12 40L40 18l16 10 30-24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 4h14v14" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="klw-m-megaphone" viewBox="-4 -6 128 106" overflow="visible"><path d="M24 38h18l48-26v76L42 62H24z" fill="#ffffff"/><rect x="12" y="38" width="16" height="24" rx="4" fill="#e2d7fc"/><path d="M42 62l8 28H36l-6-28z" fill="#b994f9"/><path d="M98 34a18 18 0 0 1 0 32M106 24a32 32 0 0 1 0 52" fill="none" stroke="#e2d7fc" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="klw-m-network" viewBox="-4 -6 128 106" overflow="visible"><g stroke="#e2d7fc" stroke-width="4"><path d="M60 50L22 22M60 50L98 22M60 50L22 82M60 50L98 82"/></g><circle cx="60" cy="50" r="18" fill="#ffffff"/><circle cx="22" cy="22" r="11" fill="#b994f9"/><circle cx="98" cy="22" r="11" fill="#b994f9"/><circle cx="22" cy="82" r="11" fill="#b994f9"/><circle cx="98" cy="82" r="11" fill="#b994f9"/><circle cx="60" cy="50" r="7" fill="#642ec2"/></symbol><symbol id="klw-m-idcard" viewBox="-4 -6 128 106" overflow="visible"><rect x="8" y="18" width="104" height="70" rx="8" fill="#ffffff"/><rect x="8" y="18" width="104" height="16" rx="8" fill="#b994f9"/><circle cx="38" cy="58" r="11" fill="#e2d7fc"/><path d="M22 82a16 16 0 0 1 32 0z" fill="#e2d7fc"/><rect x="62" y="50" width="38" height="6" rx="3" fill="#b994f9"/><rect x="62" y="62" width="28" height="6" rx="3" fill="#e2d7fc"/><rect x="62" y="74" width="34" height="6" rx="3" fill="#e2d7fc"/></symbol><symbol id="klw-m-code" viewBox="-4 -6 128 106" overflow="visible"><rect x="10" y="10" width="100" height="66" rx="6" fill="#ffffff"/><rect x="16" y="16" width="88" height="54" fill="#642ec2"/><path d="M44 32L32 43l12 11M76 32l12 11-12 11M64 28L56 58" fill="none" stroke="#b994f9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 80h28l4 12H42z" fill="#e2d7fc"/></symbol><symbol id="klw-m-coins" viewBox="-4 -6 128 106" overflow="visible"><ellipse cx="44" cy="86" rx="30" ry="9" fill="#e2d7fc"/><ellipse cx="44" cy="74" rx="30" ry="9" fill="#ffffff"/><ellipse cx="44" cy="62" rx="30" ry="9" fill="#e2d7fc"/><ellipse cx="44" cy="50" rx="30" ry="9" fill="#ffffff"/><ellipse cx="44" cy="38" rx="30" ry="9" fill="#e2d7fc"/><ellipse cx="88" cy="86" rx="24" ry="8" fill="#e2d7fc"/><ellipse cx="88" cy="74" rx="24" ry="8" fill="#b994f9"/><ellipse cx="88" cy="62" rx="24" ry="8" fill="#e2d7fc"/></symbol><symbol id="klw-m-gears" viewBox="-4 -6 128 106" overflow="visible"><path d="M75.6 53.0L75.6 63.0L68.5 62.8L65.8 70.1L71.4 74.5L65.0 82.2L59.7 77.4L52.9 81.3L54.4 88.3L44.6 90.0L43.6 83.0L35.9 81.6L32.5 87.9L23.9 82.9L27.6 76.8L22.6 70.9L16.0 73.5L12.6 64.1L19.3 61.9L19.3 54.1L12.6 51.9L16.0 42.5L22.6 45.1L27.6 39.2L23.9 33.1L32.5 28.1L35.9 34.4L43.6 33.0L44.6 26.0L54.4 27.7L52.9 34.7L59.7 38.6L65.0 33.8L71.4 41.5L65.8 45.9L68.5 53.2Z" fill="#ffffff"/><circle cx="44" cy="58" r="10.9" fill="#642ec2"/><path d="M111.7 24.5L111.7 31.5L107.2 31.3L105.1 36.4L108.4 39.4L103.4 44.4L100.4 41.1L95.3 43.2L95.5 47.7L88.5 47.7L88.7 43.2L83.6 41.1L80.6 44.4L75.6 39.4L78.9 36.4L76.8 31.3L72.3 31.5L72.3 24.5L76.8 24.7L78.9 19.6L75.6 16.6L80.6 11.6L83.6 14.9L88.7 12.8L88.5 8.3L95.5 8.3L95.3 12.8L100.4 14.9L103.4 11.6L108.4 16.6L105.1 19.6L107.2 24.7Z" fill="#b994f9"/><circle cx="92" cy="28" r="6.8" fill="#642ec2"/></symbol><symbol id="klw-m-medical" viewBox="-4 -6 128 106" overflow="visible"><circle cx="60" cy="50" r="44" fill="#ffffff"/><path d="M50 20h20v20h20v20H70v20H50V60H30V40h20z" fill="#b994f9"/><path d="M14 78h22l8-12 10 20 8-14h44" fill="none" stroke="#e2d7fc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="klw-m-grad" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 12l54 24-54 24L6 36z" fill="#ffffff"/><path d="M28 48v24c16 14 48 14 64 0V48L60 62z" fill="#b994f9"/><path d="M106 40v30" stroke="#e2d7fc" stroke-width="5" stroke-linecap="round"/><circle cx="106" cy="74" r="6" fill="#e2d7fc"/></symbol><symbol id="klw-m-giving" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 58S36 44 36 28a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ffffff"/><path d="M8 72c14-8 26-8 36-2h18a7 7 0 0 1 0 14H44M62 84l32-12a8 8 0 0 1 8 12L66 98H8" fill="none" stroke="#e2d7fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="klw-m-bag" viewBox="-4 -6 128 106" overflow="visible"><path d="M22 34h76l8 62H14z" fill="#ffffff"/><path d="M42 40V26a18 18 0 0 1 36 0v14" fill="none" stroke="#b994f9" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="44" r="4" fill="#642ec2"/><circle cx="78" cy="44" r="4" fill="#642ec2"/><path d="M48 66l8 8 16-16" fill="none" stroke="#b994f9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="klw-m-medal" viewBox="-4 -6 128 106" overflow="visible"><path d="M36 4h18l12 34H48zM84 4H66L54 38h18z" fill="#b994f9"/><circle cx="60" cy="64" r="30" fill="#ffffff"/><circle cx="60" cy="64" r="21" fill="#e2d7fc"/><path d="M60 50l4.5 9 10 1.5-7.2 7 1.7 10-9-4.7-9 4.7 1.7-10-7.2-7 10-1.5z" fill="#642ec2"/></symbol><symbol id="klw-m-palette" viewBox="-4 -6 128 106" overflow="visible"><path d="M60 8C30 8 8 28 8 54c0 22 18 38 34 38 10 0 12-8 8-14s0-14 10-14h18c18 0 34-10 34-28C112 22 88 8 60 8z" fill="#ffffff"/><circle cx="34" cy="46" r="8" fill="#b994f9"/><circle cx="50" cy="26" r="8" fill="#e2d7fc"/><circle cx="74" cy="24" r="8" fill="#b994f9"/><circle cx="92" cy="40" r="8" fill="#e2d7fc"/></symbol></defs></svg>
+<div class="klw kaf kal"><section class="klw-hero kaf-hero" aria-labelledby="klw-h1">
+<div class="klw-hero__bg"><img fetchpriority="high" class="klw-img" src="https://knowlesti.com/wp-content/uploads/2026/12/corporate-lunch-learn-talks-afghanistan-hero.webp" alt="A facilitator leading a lunchtime talk for colleagues around a table with tea, fruit and bread, with the mountains around Kabul through the window" width="1600" height="1200" style="object-position:64% 55%" fetchpriority="high" decoding="async"></div>
+<div class="klw-wrap klw-hero__in">
+<nav class="kaf-bc" aria-label="Breadcrumb"><ol><li><a href="https://knowlesti.com/" target="_blank" rel="noopener">Home</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></li><li><a href="https://knowlesti.com/corporate-training-courses-in-afghanistan/" target="_blank" rel="noopener">Afghanistan</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></li><li aria-current="page">Corporate Lunch and Learn Talks in Afghanistan</li></ol></nav>
+<div class="klw-hero__copy">
+<p class="klw-hero__eye">Short sessions. Practical impact.</p>
+<h1 id="klw-h1">Corporate Lunch &amp; Learn Talks <span>in Afghanistan</span></h1>
+<p class="klw-hero__sub">Practical lunchtime learning for organisations in Afghanistan.</p>
+<p class="klw-hero__p">Concise workplace talks that build practical skills, share fresh ideas and spark action, delivered onsite or live online and short enough to fit into the working day.</p>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="#klw-topics">Browse All Topics <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="klw-hbtn klw-hbtn--line" href="#klw-enquiry">Request a Proposal <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<ul class="klw-hfacts"><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>30 to 120 minutes</span></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.2A5 5 0 0 1 8 13.8h2a5 5 0 0 1 5 5V20"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a4 4 0 0 1 5 3.9V20"/></svg><span>1 to 25 participants</span></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Onsite or live online</span></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Tailored to your team</span></li></ul>
+<p class="kal-hnote">Designed for organisations that want practical, low-disruption learning.</p>
+</div>
+</section>
+<section class="klw-sec klw-sec--tint" id="klw-featured">
+<div class="klw-wrap">
+<div class="klw-head"><p class="klw-eyebrow">Featured topics</p><h2>Start with these <span class="klw-grad">lunch talks</span></h2></div>
+<ul class="kal-pcs"><li><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/effective-workplace-communication-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#7a3fe4"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-chat" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#7a3fe4"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Communication</span></span><span class="klw-pcard__b"><span><b>Effective Workplace Communication</b><small>Say what you mean, listen properly and get your message understood, whether you are talking to one colleague or the whole team.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/time-management-for-busy-professionals-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f0625a"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-hourglass" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f0625a"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Productivity</span></span><span class="klw-pcard__b"><span><b>Time Management for Busy Professionals</b><small>Take back control of a crowded day by choosing what matters most, planning your time and protecting it from constant demands.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/critical-thinking-and-problem-solving-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f0625a"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-bulb" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f0625a"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Productivity</span></span><span class="klw-pcard__b"><span><b>Critical Thinking and Problem-Solving</b><small>Learn to question assumptions, weigh the evidence and choose a sensible next step when a problem has no obvious answer.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/emotional-intelligence-for-teams-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f5a524"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-heart" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f5a524"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span>Mindset &amp; Teamwork</span></span><span class="klw-pcard__b"><span><b>Emotional Intelligence for Teams</b><small>Understand your own reactions, read the mood of others and build a team where people feel able to speak up.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/cybersecurity-awareness-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#e5484d"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-code" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#e5484d"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>Technology</span></span><span class="klw-pcard__b"><span><b>Cybersecurity Awareness</b><small>Spot phishing, protect your passwords and handle data with care, so one careless click does not become a problem for the team.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/ai-tools-for-workplace-productivity-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#e5484d"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-gears" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#e5484d"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>Technology</span></span><span class="klw-pcard__b"><span><b>AI Tools for Workplace Productivity</b><small>Learn to hand the repetitive parts of your workday to AI tools, and keep the thinking that matters for yourself.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li></ul>
+</div>
+</section></div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-a1e8c02 elementor-widget elementor-widget-html" data-id="a1e8c02" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+<div class="klw kaf kal"><section class="klw-sec" id="klw-topics">
+<div class="klw-wrap">
+<div class="klw-head"><p class="klw-eyebrow">Topic directory</p><h2>Browse all <span class="klw-grad">lunch talk topics</span></h2><p class="klw-lead">Explore all 20 Lunch &amp; Learn talks for teams in Afghanistan. Choose an area, then use the arrows to see more.</p></div>
+<div class="kal-tools2"><div class="kal-chips kal-chips--line" role="group" aria-label="Filter by area"><button type="button" class="kal-chip is-on" data-g="all">All Topics</button><button type="button" class="kal-chip" data-g="communication">Communication</button><button type="button" class="kal-chip" data-g="productivity">Productivity</button><button type="button" class="kal-chip" data-g="mindset">Mindset &amp; Teamwork</button><button type="button" class="kal-chip" data-g="wellbeing">Well-being</button><button type="button" class="kal-chip" data-g="finance">Finance</button><button type="button" class="kal-chip" data-g="technology">Technology</button></div><form class="kaf-sform kal-sform" role="search"><label class="kaf-sr" for="kal-q">Search lunch talk topics</label><span class="kaf-sform__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><input id="kal-q" class="kaf-q kal-q" type="search" placeholder="Search lunch talks..." autocomplete="off"><button type="submit">Search</button></form></div>
+<div class="kaf-bar"><p class="kal-status" aria-live="polite">Showing <b class="kal-count">20</b> of 20 lunch talks</p>
+</div>
+<p class="kal-empty" hidden>No lunch talk matches your search. <button type="button" class="kal-reset">Show all 20 topics</button></p>
+<ul class="kal-track" tabindex="0" aria-label="Lunch talk topics"><li data-g="communication"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/effective-workplace-communication-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#7a3fe4"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-chat" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#7a3fe4"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Communication</span></span><span class="klw-pcard__b"><span><b>Effective Workplace Communication</b><small>Say what you mean, listen properly and get your message understood, whether you are talking to one colleague or the whole team.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="communication"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/business-writing-and-email-etiquette-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#7a3fe4"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-share" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#7a3fe4"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Communication</span></span><span class="klw-pcard__b"><span><b>Business Writing and Email Etiquette</b><small>Write emails and short documents that get read, understood and answered, in a tone that suits the person on the other end.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="communication"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/public-speaking-confidence-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#7a3fe4"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-megaphone" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#7a3fe4"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Communication</span></span><span class="klw-pcard__b"><span><b>Public Speaking Confidence</b><small>Feel calmer and more in control when you have to speak up in a meeting, present to a team or answer questions on the spot.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="productivity"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/time-management-for-busy-professionals-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f0625a"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-hourglass" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f0625a"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Productivity</span></span><span class="klw-pcard__b"><span><b>Time Management for Busy Professionals</b><small>Take back control of a crowded day by choosing what matters most, planning your time and protecting it from constant demands.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="productivity"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/overcoming-procrastination-and-distractions-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f0625a"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-clock" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f0625a"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Productivity</span></span><span class="klw-pcard__b"><span><b>Overcoming Procrastination and Distractions</b><small>Stop putting off important work and learn to protect your attention from the interruptions that pull you off task every day.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="productivity"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/critical-thinking-and-problem-solving-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f0625a"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-bulb" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f0625a"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Productivity</span></span><span class="klw-pcard__b"><span><b>Critical Thinking and Problem-Solving</b><small>Learn to question assumptions, weigh the evidence and choose a sensible next step when a problem has no obvious answer.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="productivity"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/project-management-basics-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f0625a"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-calendar" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f0625a"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Productivity</span></span><span class="klw-pcard__b"><span><b>Project Management Basics</b><small>Get a clear, simple way to take a piece of work from first idea to finished result, with fewer surprises along the way.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="mindset"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/growth-mindset-at-work-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f5a524"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-sprout" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f5a524"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span>Mindset &amp; Teamwork</span></span><span class="klw-pcard__b"><span><b>Growth Mindset at Work</b><small>Treat setbacks as information, welcome feedback and keep learning, so a hard task becomes a chance to improve.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="mindset"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/emotional-intelligence-for-teams-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f5a524"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-heart" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f5a524"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span>Mindset &amp; Teamwork</span></span><span class="klw-pcard__b"><span><b>Emotional Intelligence for Teams</b><small>Understand your own reactions, read the mood of others and build a team where people feel able to speak up.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="mindset"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/building-resilience-under-pressure-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#f5a524"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-shield" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#f5a524"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span>Mindset &amp; Teamwork</span></span><span class="klw-pcard__b"><span><b>Building Resilience Under Pressure</b><small>Find steadier ways to respond when deadlines, change and difficult days pile up, and recover faster afterwards.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="wellbeing"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/managing-stress-and-burnout-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#19b2a5"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-lotus" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#19b2a5"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>Well-being</span></span><span class="klw-pcard__b"><span><b>Managing Stress and Burnout</b><small>Spot the early signs of stress before they become burnout, and learn small habits that help you recover in a busy week.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="wellbeing"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/mental-health-awareness-at-work-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#19b2a5"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-buoy" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#19b2a5"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>Well-being</span></span><span class="klw-pcard__b"><span><b>Mental Health Awareness at Work</b><small>Build the confidence to talk about mental health, notice when a colleague may be struggling, and know how to respond with care.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="wellbeing"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/desk-ergonomics-and-back-pain-prevention-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#19b2a5"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-laptop" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#19b2a5"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>Well-being</span></span><span class="klw-pcard__b"><span><b>Desk Ergonomics and Back Pain Prevention</b><small>Set up your desk, chair and screen so long days at a computer are kinder to your back, neck and shoulders.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="wellbeing"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/post-workout-nutrition-and-office-fitness-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#19b2a5"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-medal" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#19b2a5"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span>Well-being</span></span><span class="klw-pcard__b"><span><b>Post-Workout Nutrition and Office Fitness</b><small>Learn what to eat after exercise and how to fit short bursts of movement into a desk-based working day without needing a gym.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="finance"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/smart-budgeting-and-saving-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#2a6fd6"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-coins" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#2a6fd6"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>Finance</span></span><span class="klw-pcard__b"><span><b>Smart Budgeting and Saving</b><small>See where your money goes each month, build a simple budget you can keep to, and start saving with more confidence.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="finance"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/introduction-to-investing-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#2a6fd6"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-bars" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#2a6fd6"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>Finance</span></span><span class="klw-pcard__b"><span><b>Introduction to Investing</b><small>Understand the basic ideas behind investing, from risk and return to time and diversification, before you make a decision.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="finance"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/salary-structures-and-employee-benefits-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#2a6fd6"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-sales" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#2a6fd6"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>Finance</span></span><span class="klw-pcard__b"><span><b>Salary Structures and Employee Benefits</b><small>Understand how pay is structured, what employee benefits can include and how to read your own package with confidence.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="finance"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/retirement-planning-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#2a6fd6"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-compass" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#2a6fd6"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>Finance</span></span><span class="klw-pcard__b"><span><b>Retirement Planning</b><small>Start thinking now about the life you want in later years, and take a first step towards a plan that fits your needs.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="technology"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/cybersecurity-awareness-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#e5484d"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-code" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#e5484d"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>Technology</span></span><span class="klw-pcard__b"><span><b>Cybersecurity Awareness</b><small>Spot phishing, protect your passwords and handle data with care, so one careless click does not become a problem for the team.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li><li data-g="technology"><a class="klw-pcard klw-pcard--sm kal-pc" href="https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/ai-tools-for-workplace-productivity-lunch-and-learn-in-afghanistan/" target="_blank" rel="noopener" style="--c:#e5484d"><span class="klw-pcard__img"><svg class="klw-ban" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#klw-scene"/><use href="#klw-m-gears" x="143" y="40" width="114" height="114"/></svg><span class="klw-pill kaf-pill" style="--c:#e5484d"><span class="klw-pill__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>Technology</span></span><span class="klw-pcard__b"><span><b>AI Tools for Workplace Productivity</b><small>Learn to hand the repetitive parts of your workday to AI tools, and keep the thinking that matters for yourself.</small><em>View talk</em></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></a></li></ul>
+<div class="kal-nav"><button type="button" class="kal-prev" aria-label="Previous lunch talks"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></button><span class="kal-dots" role="tablist" aria-label="Pages"></span><button type="button" class="kal-next" aria-label="Next lunch talks"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div>
+</section>
+<section class="klw-sec kaf-sec--cream" id="klw-tailored">
+<div class="klw-wrap">
+<div class="klw-head"><p class="klw-eyebrow">Tailored to your team</p><h2>A lunch talk shaped around <span class="klw-grad">your team&rsquo;s goals</span></h2><p class="klw-lead">Topics can be adapted to your organisational goals, industry context and participant needs.</p></div>
+<ul class="kal-tail"><li class="klw-card kal-tail__i" style="--c:#7a3fe4"><span class="klw-gic" style="--c:#7a3fe4"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span><h3>Choose the right topic</h3><p>We help you select a talk that fits your team&rsquo;s goals and current priorities, from 20 topics across communication, productivity, mindset, well-being, finance and technology.</p></span></li><li class="klw-card kal-tail__i" style="--c:#f5a524"><span class="klw-gic" style="--c:#f5a524"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><span><h3>Contextualise the examples</h3><p>Content, examples and activities can be adapted to your industry, participant level, workplace scenarios and language.</p></span></li><li class="klw-card kal-tail__i" style="--c:#f0625a"><span class="klw-gic" style="--c:#f0625a"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/><path d="M17 3v4h4"/><path d="M12 12l8-8"/></svg></span><span><h3>Make it practical</h3><p>Each session builds in discussion, a workplace scenario, takeaways and Q&amp;A your team can use straight away.</p></span></li></ul>
+<p class="kal-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.2A5 5 0 0 1 8 13.8h2a5 5 0 0 1 5 5V20"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a4 4 0 0 1 5 3.9V20"/></svg><span>Available onsite at your office, live online, or at a venue arranged for your team</span></p>
+</div>
+</section></div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-a1e8c03 elementor-widget elementor-widget-html" data-id="a1e8c03" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+<div class="klw kaf kal"><section class="klw-sec klw-sec--soft" id="klw-delivery">
+<div class="klw-wrap">
+<div class="klw-head"><p class="klw-eyebrow">Delivery across Afghanistan</p><h2>Lunch &amp; Learn talks for teams <span class="klw-grad">across Afghanistan</span></h2><p class="klw-lead">We deliver lunch talks in key cities and business hubs across Afghanistan, with live online sessions for teams anywhere.</p></div>
+<div class="kal-del">
+<div class="kal-mapcol"><div class="kaf-mapbox"><svg class="kaf-map2" viewBox="0 0 575 459" role="img" aria-labelledby="kaf-map-t"><title id="kaf-map-t">Map of Afghanistan marking Kabul, Herat, Mazar-i-Sharif, Jalalabad and Kandahar</title><defs><path id="kaf-mp" d="M50.4 147.3 L87.1 163.6 L114.1 158.1 L121.6 138.3 L150.1 131.8 L170.6 118.9 L177.8 84.5 L208.0 75.9 L213.8 60.9 L230.7 72.5 L241.5 73.8 L261.7 73.8 L288.7 83.2 L299.8 88.4 L325.8 74.6 L338.0 82.8 L349.5 63.0 L371.1 63.9 L376.5 57.4 L380.5 40.2 L396.0 25.2 L415.4 35.1 L411.4 48.4 L422.2 50.1 L419.0 86.2 L433.0 100.4 L445.6 91.4 L461.8 87.1 L484.2 67.8 L509.0 71.2 L546.1 71.2 L552.6 83.7 L513.3 96.1 L471.9 101.3 L433.4 110.3 L412.2 129.2 L420.8 147.3 L424.8 168.8 L406.8 186.9 L408.6 203.2 L398.5 218.7 L364.3 217.4 L378.3 245.8 L355.6 256.5 L340.2 282.8 L342.3 308.6 L317.5 316.7 L300.9 311.6 L287.2 322.3 L283.3 334.3 L256.6 334.3 L236.5 358.4 L235.4 395.0 L188.6 413.0 L163.4 409.2 L156.2 418.6 L134.6 413.0 L98.6 419.5 L38.1 397.6 L66.9 330.9 L37.4 325.8 L37.8 296.5 L26.2 262.1 L41.4 238.5 L25.9 232.4 L35.6 201.1 Z"/><clipPath id="kaf-land-clip"><use href="#kaf-mp"/></clipPath><filter id="kaf-terrain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="5" seed="11" result="n"/><feDiffuseLighting in="n" surfaceScale="4" lighting-color="#eae5fa" result="l"><feDistantLight azimuth="225" elevation="46"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in"/></filter><filter id="kaf-lift" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3a2e1a" flood-opacity=".28"/></filter><linearGradient id="kaf-land" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d6c08f"/><stop offset=".55" stop-color="#e4d3ab"/><stop offset="1" stop-color="#d2b986"/></linearGradient><linearGradient id="kaf-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#696d96"/><stop offset="1" stop-color="#7a6040"/></linearGradient></defs><g filter="url(#kaf-lift)"><use href="#kaf-mp" fill="url(#kaf-side)" transform="translate(0 12)"/><use href="#kaf-mp" fill="#b89a68" transform="translate(0 6)"/><use href="#kaf-mp" fill="url(#kaf-land)"/></g><use href="#kaf-mp" fill="#cdb789" filter="url(#kaf-terrain)" opacity=".5"/><g clip-path="url(#kaf-land-clip)" fill="none" stroke-linecap="round"><path d="M64.4 222.6 Q150.8 244.1 197.6 250.5 L244.4 256.9" stroke="#64678d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/><path d="M165.2 132.2 Q194.0 192.4 208.4 235.4 L222.8 278.4" stroke="#64678d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/><path d="M273.2 132.2 Q305.6 179.6 316.4 218.2 L327.2 256.9" stroke="#64678d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/><path d="M352.4 93.6 Q374.0 149.4 390.2 160.2 L406.4 170.9" stroke="#64678d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/><path d="M114.8 308.6 L194.0 351.6" stroke="#64678d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/><path d="M316.4 198.9 Q266.0 213.9 237.2 231.2 Q208.4 248.4 190.4 269.9 Q172.4 291.4 165.2 315.0 Q158.0 338.7 140.0 344.0 Q122.0 349.4 98.6 344.0 L75.2 338.7" stroke="#62a8c9" stroke-width="2" opacity=".85"/><path d="M302.0 194.6 Q336.9 193.3 360.0 195.0 Q383.0 196.8 394.7 201.1 L406.4 205.4" stroke="#62a8c9" stroke-width="2" opacity=".85"/><path d="M230.0 194.6 Q172.4 198.9 143.6 202.1 Q114.8 205.4 89.6 201.1 Q64.4 196.8 55.4 181.7 L46.4 166.6" stroke="#62a8c9" stroke-width="2" opacity=".85"/><path d="M336.9 195.5 Q330.8 166.6 325.4 151.6 Q320.0 136.6 291.4 119.1 L262.8 101.7" stroke="#efebfc" stroke-width="1.8" opacity=".95"/><path d="M262.8 101.7 Q215.6 115.1 192.2 125.8 Q168.8 136.6 145.4 149.5 Q122.0 162.4 104.0 182.8 L86.0 203.2" stroke="#efebfc" stroke-width="1.8" opacity=".95"/><path d="M86.0 203.2 Q82.4 252.6 91.4 272.0 Q100.4 291.4 131.0 304.3 Q161.6 317.2 187.0 319.1 L212.4 321.0" stroke="#efebfc" stroke-width="1.8" opacity=".95"/><path d="M212.4 321.0 Q255.2 291.4 282.2 264.5 Q309.2 237.6 323.1 216.5 L336.9 195.5" stroke="#efebfc" stroke-width="1.8" opacity=".95"/><path d="M336.9 195.5 Q359.6 198.9 371.3 199.3 L383.0 199.8" stroke="#efebfc" stroke-width="1.8" opacity=".95"/></g><use href="#kaf-mp" fill="none" stroke="#efebfc" stroke-width="1.4" stroke-linejoin="round" opacity=".9"/><g font-size="15" font-weight="600" fill="#14173a" paint-order="stroke" stroke="#eeeafb" stroke-width="4" stroke-linejoin="round"><g transform="translate(336.9 195.5) scale(1.3)" stroke="none"><path d="M0 0C-2-6-9-10-9-17A9 9 0 1 1 9-17C9-10 2-6 0 0Z" fill="#252a48"/><circle cy="-17" r="3.6" fill="#fff"/></g><text x="320.9" y="201.5" text-anchor="end" font-weight="800" font-size="17">Kabul</text><g transform="translate(86.0 203.2) scale(1)" stroke="none"><path d="M0 0C-2-6-9-10-9-17A9 9 0 1 1 9-17C9-10 2-6 0 0Z" fill="#f0625a"/><circle cy="-17" r="3.6" fill="#fff"/></g><text x="98.0" y="208.2" text-anchor="start">Herat</text><g transform="translate(262.8 101.7) scale(1)" stroke="none"><path d="M0 0C-2-6-9-10-9-17A9 9 0 1 1 9-17C9-10 2-6 0 0Z" fill="#f5a524"/><circle cy="-17" r="3.6" fill="#fff"/></g><text x="262.8" y="125.7" text-anchor="middle">Mazar-i-Sharif</text><g transform="translate(383.0 199.8) scale(1)" stroke="none"><path d="M0 0C-2-6-9-10-9-17A9 9 0 1 1 9-17C9-10 2-6 0 0Z" fill="#19b2a5"/><circle cy="-17" r="3.6" fill="#fff"/></g><text x="383.0" y="223.8" text-anchor="middle">Jalalabad</text><g transform="translate(212.4 321.0) scale(1)" stroke="none"><path d="M0 0C-2-6-9-10-9-17A9 9 0 1 1 9-17C9-10 2-6 0 0Z" fill="#2a6fd6"/><circle cy="-17" r="3.6" fill="#fff"/></g><text x="224.4" y="326.0" text-anchor="start">Kandahar</text></g></svg></div></div>
+<ul class="kaf-ways kal-ways"><li class="klw-card kaf-way" style="--c:#f0625a"><span class="klw-gic" style="--c:#f0625a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 9h1M14 9h1M9 13h1M14 13h1"/></svg></span><span><h3>Onsite sessions</h3><p>A face-to-face session at your own office, with in-person interaction and discussion.</p></span></li><li class="klw-card kaf-way" style="--c:#7a3fe4"><span class="klw-gic" style="--c:#7a3fe4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><span><h3>Live online talks</h3><p>A live, online session with the same practical learning, wherever your team works.</p></span></li><li class="klw-card kaf-way" style="--c:#f5a524"><span class="klw-gic" style="--c:#f5a524"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><h3>An arranged venue</h3><p>A session at a venue arranged with you, away from day-to-day office interruptions.</p></span></li><li class="klw-card kaf-way" style="--c:#2a6fd6"><span class="klw-gic" style="--c:#2a6fd6"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span><h3>Central coordination</h3><p>Planned and managed by Knowles Training Institute from Singapore.</p></span></li></ul>
+</div>
+<ul class="kaf-legend kal-legend" aria-label="Map legend"><li style="--c:#252a48"><span class="kaf-lg__pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Kabul</b><small>Training in Kabul and surrounding areas</small></span></li><li style="--c:#f0625a"><span class="kaf-lg__pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Herat</b><small>Training in Herat and the west</small></span></li><li style="--c:#f5a524"><span class="kaf-lg__pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Mazar-i-Sharif</b><small>Training in Mazar-i-Sharif and the north</small></span></li><li style="--c:#19b2a5"><span class="kaf-lg__pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Jalalabad</b><small>Training in Jalalabad and the east</small></span></li><li style="--c:#2a6fd6"><span class="kaf-lg__pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Kandahar</b><small>Training in Kandahar and the south</small></span></li></ul>
+</div>
+</section>
+<section class="kaf-cta" aria-labelledby="kal-next-h">
+<div class="kaf-cta__ph"><img loading="lazy" class="klw-img" src="https://knowlesti.com/wp-content/uploads/2026/12/corporate-lunch-learn-talks-afghanistan-next-step.webp" alt="Three colleagues talking over tea and a light lunch by an office window after a lunchtime talk" width="1600" height="800" style="object-position:70% 40%" loading="lazy" decoding="async"></div>
+<div class="klw-wrap kaf-cta__in">
+<p class="klw-hero__eye">Next step</p>
+<h2 id="kal-next-h">Bring practical learning into <span>your next lunch session</span></h2>
+<p>Tell us what your team needs, and we will recommend the right Lunch &amp; Learn talk or a tailored format.</p>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="#klw-enquiry">Request a Lunch Talk Proposal <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="klw-hbtn klw-hbtn--line" href="#klw-enquiry">Discuss a Tailored Topic <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<ul class="kaf-cta__row kal-row"><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg><span>Quick response</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span>Flexible delivery</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span>Practical topics</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.2A5 5 0 0 1 8 13.8h2a5 5 0 0 1 5 5V20"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a4 4 0 0 1 5 3.9V20"/></svg><span>Tailored recommendations</span></li></ul>
+</div>
+</section></div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-a1e8c04 elementor-widget elementor-widget-html" data-id="a1e8c04" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+<div class="klw kaf kal"><section class="klw-sec kaf-sec--cream" id="klw-faq">
+<div class="klw-wrap">
+<div class="klw-head"><p class="klw-eyebrow">FAQ</p><h2>Common questions about <span class="klw-grad">Corporate Lunch &amp; Learn talks</span></h2></div>
+<div class="kaf-faq2"><div><details class="klw-faq"><summary><span>What is a Corporate Lunch &amp; Learn talk?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>A short, practical learning session designed to fit into the working day. Your team explores one focused topic, discusses it and leaves with takeaways they can use straight away, without the time commitment of a full course.</p></div></details><details class="klw-faq"><summary><span>How long does a typical session last?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Lunch talks run for 30 to 120 minutes, so you can choose a length that suits your team&rsquo;s schedule.</p></div></details><details class="klw-faq"><summary><span>Who are these talks suitable for?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Anyone in your organisation. Each talk page describes who will benefit most, from office and client-facing staff to team and meeting leaders.</p></div></details><details class="klw-faq"><summary><span>Can the talk be tailored to our organisation?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Yes. We can adapt the learning goal, industry context, participant level, workplace scenarios, language and delivery needs to your team.</p></div></details><details class="klw-faq"><summary><span>Do you offer onsite and live online delivery?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Yes. Talks can run onsite at your office, live online, or at a venue arranged for your team.</p></div></details></div><div><details class="klw-faq"><summary><span>How many participants can join a session?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>A lunch talk is designed for groups of 1 to 25 participants.</p></div></details><details class="klw-faq"><summary><span>Can you help us choose the right topic?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Yes. Tell us about your team and goals in the form below and we will recommend a suitable talk.</p></div></details><details class="klw-faq"><summary><span>What information do you need to prepare a proposal?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Your team size, the topics you are interested in, your goals and your preferred format. The enquiry form asks for each of these.</p></div></details><details class="klw-faq"><summary><span>Which lunch talk topics are available?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>There are 20 topics for teams in Afghanistan, covering communication, productivity and thinking, mindset and teamwork, well-being, personal finance and technology.</p></div></details><details class="klw-faq"><summary><span>How do we book a Lunch &amp; Learn talk?</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="klw-faq__a"><p>Fill in the form on this page or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5635393822373522163d3839213a3325223f782531">[email&#160;protected]</a>. We will get back to you in less than 1 working day.</p></div></details></div></div>
+</div>
+</section></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){var root=document.querySelector('.klw');if(!root)return;var items=document.querySelectorAll('.klw .klw-faq');Array.prototype.forEach.call(items,function(d){d.open=false;d.addEventListener('toggle',function(){if(!d.open)return;Array.prototype.forEach.call(items,function(o){if(o!==d)o.open=false;});});});var areas=document.querySelectorAll('.klw .klw-acc details');Array.prototype.forEach.call(areas,function(d){d.addEventListener('toggle',function(){if(!d.open)return;Array.prototype.forEach.call(areas,function(o){if(o!==d)o.open=false;});});});var native='scrollBehavior' in document.documentElement.style;function glide(y){if(native){window.scrollTo({top:y,behavior:'smooth'});return;}var y0=window.pageYOffset,t0=null;function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/450);var e=p*(2-p);window.scrollTo(0,y0+(y-y0)*e);if(1>p)window.requestAnimationFrame(step);}window.requestAnimationFrame(step);}document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('.klw a[href^="#klw-"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);var t=document.getElementById(id);if(!t)return;e.preventDefault();var bar=document.getElementById('wpadminbar');var off=(bar?bar.offsetHeight:0)+10;glide(t.getBoundingClientRect().top+window.pageYOffset-off);if(history.replaceState)history.replaceState(null,'','#'+id);});})();(function(){var root=document;var tr=root.querySelector('.kal-track');if(!tr)return;var items=[].slice.call(tr.querySelectorAll('li'));var chips=[].slice.call(root.querySelectorAll('.kal-chip'));var cnt=root.querySelector('.kal-count');var dots=root.querySelector('.kal-dots');var nd=-1;var pv=root.querySelector('.kal-prev'),nx=root.querySelector('.kal-next');var g='all';var q=root.querySelector('.kal-q');var em=root.querySelector('.kal-empty');function pages(){var w=tr.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((tr.scrollWidth+16)/(w+16)));var cur=Math.min(tot,Math.round(tr.scrollLeft/(w+16))+1);if(nd!==tot){nd=tot;dots.innerHTML='';for(var k=0;k!==tot;k++){var b=document.createElement('button');b.type='button';b.className='kal-dot';b.setAttribute('aria-label','Page '+(k+1));(function(n){b.addEventListener('click',function(){tr.scrollTo({left:n*(tr.clientWidth+16),behavior:'smooth'});});})(k);dots.appendChild(b);}}[].slice.call(dots.children).forEach(function(b,k){var on=k===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});pv.disabled=cur===1;nx.disabled=cur===tot;}function apply(){var n=0;var s=q?q.value.trim().toLowerCase():'';items.forEach(function(li){var ok=g==='all'?true:li.getAttribute('data-g')===g;if(s){if(li.textContent.toLowerCase().indexOf(s)===-1)ok=false;}li.hidden=!ok;if(ok)n++;});if(em)em.hidden=n!==0;tr.style.gridTemplateRows=n>3?'repeat(2,auto)':'auto';cnt.textContent=n;tr.scrollLeft=0;chips.forEach(function(c){var on=c.getAttribute('data-g')===g;c.classList.toggle('is-on',on);c.setAttribute('aria-pressed',on?'true':'false');});pages();}chips.forEach(function(c){c.addEventListener('click',function(){g=c.getAttribute('data-g');if(q)q.value='';apply();});});function step(d){tr.scrollBy({left:d*(tr.clientWidth+16),behavior:'smooth'});}pv.addEventListener('click',function(){step(-1);});nx.addEventListener('click',function(){step(1);});var sf=root.querySelector('.kal-sform');if(sf){sf.addEventListener('submit',function(e){e.preventDefault();g='all';apply();});q.addEventListener('input',function(){g='all';apply();});}var rs=root.querySelector('.kal-reset');if(rs)rs.addEventListener('click',function(){q.value='';g='all';apply();});tr.addEventListener('scroll',pages);window.addEventListener('resize',pages);apply();})();(function(){function inst(p){var gl=window.intlTelInput;var i=gl?(gl.getInstance?gl.getInstance(p):null):null;if(!i){if(window.intlTelInputGlobals)i=window.intlTelInputGlobals.getInstance(p);}return i;}function af(){var p=document.querySelector('.forminator-custom-form-421886 input[name=phone-1]');if(!p)return;if(p.value)return;var i=inst(p);if(!i)return;var c=i.getSelectedCountryData?i.getSelectedCountryData():null;if(c){if(c.iso2==='af')return;}i.setCountry('af');p.placeholder='Phone number';}var tries=0;var tm=setInterval(function(){tries++;af();if(tries===32)clearInterval(tm);},250);})();</script>				</div>
+				</div>
+				<div class="elementor-element elementor-element-a1e8c05 elementor-widget elementor-widget-shortcode" data-id="a1e8c05" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">

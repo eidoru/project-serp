@@ -6,6 +6,8 @@
             · leadership (ml, motherpages-leadership): the leadership mother page (2026-12-02)
             · corporate (mc, motherpages-corporate): the corporate training courses hub, the corporate mother page
               (2026-12-03; no mock-ups: the domain's leadership mother page is its design)
+            · lunch-mother (mlt, motherpages-lunch): the lunch talks hub, the lunch mother page (2026-12-03; no
+              mock-ups: the leadership page's structure in a wholly different theme of its own)
             · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
 
 It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
@@ -39,7 +41,13 @@ PRODUCTS = {
                   "guide": "products/motherpages-corporate/CORPORATE-PAGE.md",
                   "checklist": "products/motherpages-corporate/rules/corporate-checklist.md", "cmd": "/motherpages-corporate",
                   "live": "live post id", "form": "enquiry form id", "nc": "corporate", "mockups": False},
+    "lunch-mother": {"dir": "motherpages-lunch", "title": "Lunch Mother Page",
+                     "guide": "products/motherpages-lunch/LUNCH-MOTHER-PAGE.md",
+                     "checklist": "products/motherpages-lunch/rules/lunch-mother-checklist.md", "cmd": "/motherpages-lunch",
+                     "live": "live post id", "form": "enquiry form id", "nc": "lunch-mother", "mockups": False,
+                     "catalogue": "talk-catalogue.md"},
 }
+MOTHERS = ("leadership", "corporate", "lunch-mother")          # the mother pages: draft + push, Elementor saving
 ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
            "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
@@ -47,7 +55,9 @@ ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized",
            "ml": "leadership", "motherpages-leadership": "leadership", "leadership-page": "leadership",
            "mother": "leadership", "motherpage": "leadership", "motherpages": "leadership",
            "mc": "corporate", "motherpages-corporate": "corporate", "corporate-mother": "corporate",
-           "corporate-hub": "corporate", "hub": "corporate"}
+           "corporate-hub": "corporate", "hub": "corporate",
+           "mlt": "lunch-mother", "motherpages-lunch": "lunch-mother", "lunch-hub": "lunch-mother",
+           "lunch-mother-page": "lunch-mother", "lunchmother": "lunch-mother"}
 STAGES = {0: "set up country", 1: "read mock-ups", 2: "build and save", 3: "review and tweaks", 4: "photos (last)"}
 
 
@@ -145,7 +155,7 @@ def main():
     if key == "all":
         return all_products(a)
     if key not in PRODUCTS:
-        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership, corporate or all"); sys.exit(2)
+        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership, corporate, lunch-mother or all"); sys.exit(2)
     one(key, a)
 
 
@@ -255,7 +265,7 @@ def one(key, a, show=True):
                 res.update(stage=1, state=("read mock-ups" if P.get("mockups", True) else "intake (no mock-ups)")
                            if not sm.exists() else "section map written, not approved",
                            next=("write section-map.md" if P.get("mockups", True) else
-                                 "back up the live page, check course-catalogue.md against it, write section-map.md")
+                                 f"back up the live page, check {P.get('catalogue', 'course-catalogue.md')} against it, write section-map.md")
                            if not sm.exists() else
                            "the command approves it? record `Approved: <date> (user: …)` and go to Stage 2; else stop for it")
             else:
@@ -292,7 +302,7 @@ def one(key, a, show=True):
     r = ranges(G, guide_secs)
     reads.append(r if st not in (0, 1) else G)
     domp = str(C / "DOMAIN.md")
-    if key == "corporate" and st >= 2:              # saving and the push are the leadership mother page's (Elementor)
+    if key in ("corporate", "lunch-mother") and st >= 2:   # saving and the push are the leadership mother page's (Elementor)
         reads.append(ranges(PRODUCTS["leadership"]["guide"], ["Saving on an Elementor", "Push to live"] if st >= 3
                             else ["Saving on an Elementor"]))
     if st == 0:
@@ -305,9 +315,18 @@ def one(key, a, show=True):
                   part_ranges(domp, ["Country part", P["title"]])]
         if key == "courses":
             reads.append("products/corporate-training/fixed-content.json")
-        if key in ("leadership", "corporate") and (ROOT / Pd / "course-catalogue.md").exists():
-            reads.append(str(Pd / "course-catalogue.md"))
-        if key == "corporate":                      # no mock-ups: the domain's leadership page is the design
+        cat = P.get("catalogue", "course-catalogue.md")
+        if key in MOTHERS and (ROOT / Pd / cat).exists():
+            reads.append(str(Pd / cat))
+        if key == "lunch-mother":                   # no mock-ups: the leadership page's structure, a theme of its own
+            lp = C / "motherpages-leadership"
+            reads.append(str(lp / "section-map.md") if (ROOT / lp / "section-map.md").exists()
+                         else "products/motherpages-leadership/rules/leadership-checklist.md")
+            if (ROOT / Pd / "DESIGN.md").exists():
+                reads.append(str(Pd / "DESIGN.md"))
+            res["warnings"].append("the Afghanistan lunch reference (products/motherpages-lunch/reference/, 186 KB) is "
+                                   "for the parts and the theme method: grep the block you need, never read it whole")
+        elif key == "corporate":                    # no mock-ups: the domain's leadership page is the design
             lp = C / "motherpages-leadership"
             reads.append(str(lp / "DESIGN.md") if (ROOT / lp / "DESIGN.md").exists()
                          else "products/motherpages-leadership/tools/starter-build.py (no leadership page on this domain yet: its look, Nigeria's)")
@@ -326,14 +345,23 @@ def one(key, a, show=True):
                   part_ranges(domp, ["Country part", P["title"]])]
         if (ROOT / builder).exists():
             res["warnings"].append(f"{builder} exists: read only the parts you change (grep its section markers), never all of it")
-        else:
+        elif (ROOT / "products" / P["dir"] / "tools" / "starter-build.py").exists():
             reads.append(f"products/{P['dir']}/tools/starter-build.py")
             ref = closest_builder(P["dir"], folder)
             if ref:
                 res["warnings"].append(f"closest finished builder (techniques only, read the parts you need): {ref}")
+        else:                                       # the first domain of a product: no starter yet
+            reads.append("products/motherpages-corporate/tools/starter-build.py")
+            res["warnings"].append(f"no {P['dir']} starter yet (this is its first domain): write {builder} on the "
+                                   "corporate starter's skeleton (kti_mother, the catalogue, the Elementor parts) as the "
+                                   "job guide's Stage 2 says; after the sign-off it becomes the product's starter")
         if key == "corporate":
             res["warnings"].append("the look comes from the domain's leadership builder (else its starter) through "
                                    "shared/tools/kti_mother.py: never copy its CSS by hand")
+        if key == "lunch-mother":
+            res["warnings"].append("the structure comes from the leadership builder through shared/tools/kti_mother.py "
+                                   "with recolour=<the lunch theme> (DESIGN.md → Build values); the lunch card layouts "
+                                   "are this builder's own layer: never copy the leadership CSS by hand")
     elif st == 3:
         reads += [str(Pd / "DESIGN.md"), last_round(str(Pd / "review-notes.md"))]
         res["warnings"].append("design-rules.md / the checklist only if a tweak touches a rule")
@@ -348,7 +376,7 @@ def one(key, a, show=True):
         if not prompts.exists():                          # writing the prompts: the rules and the photo notes
             reads.append("shared/rules/image-prompt-rules.md")
             if key != "lunch-talks":
-                reads.append(ranges(P["checklist"] if key in ("courses", "leadership", "corporate") else "products/customized-corporate/rules/customized-checklist.md",
+                reads.append(ranges(P["checklist"] if key in ("courses",) + MOTHERS else "products/customized-corporate/rules/customized-checklist.md",
                                     ["Images", "Photos"]))
             if key == "courses":
                 reads.append(ranges("products/customized-corporate/rules/customized-checklist.md", ["Photos"]))

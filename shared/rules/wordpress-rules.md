@@ -7,7 +7,7 @@ Qatar. Each site's own facts (versions, template names, header, fonts) are in it
 - **Avada** theme + the **classic editor with Avada Builder** on every old domain (`shared/domains.md`). Elementor
   domains have no pipeline yet: stop at Stage 0 and tell the user (user, 2026-11-21). Exception: the leadership mother
   page (user, 2026-12-02), saved as `products/motherpages-leadership/LEADERSHIP-PAGE.md` → *Saving on an Elementor site*,
-  and the corporate mother page (user, 2026-12-03), saved the same way.
+  and the corporate and lunch mother pages (user, 2026-12-03), saved the same way.
 - The login may be hidden (WPS Hide Login: `/wp-admin/` is a 404 while signed out). The user signs in.
 - The theme supplies the site header, nav and footer; they are shared by every page: report problems, never change them
   without the user's OK. **Never build the logo / menu top bar** shown in mock-ups (user, 2026-11-18).

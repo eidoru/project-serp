@@ -39,7 +39,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 |---|---|
 | Corporate training courses hub | https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ (categories are Elementor tabs) |
 | Customized page | https://nigeria.knowlesti.com/customized-corporate-training-in-nigeria/ (8417, publish, Elementor; form 8531) |
-| Lunch talks hub | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
+| Lunch talks hub | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ (60, publish, Elementor; the lunch mother page's live page, 2026-12-03) |
 | Contact · About | https://nigeria.knowlesti.com/contact/ (email + WPForms 206 only: no phone or address shown) · https://nigeria.knowlesti.com/about-us/ |
 | Privacy · Terms | none: `/privacy-policy/` and `/terms-and-conditions/` are 404 (2026-12-02) → privacy line without a link |
 | Reviews (real testimonials) | none on this site (`/reviews/`, `/testimonials/` 404). The Customized page 8417 quotes knowlesti.sg reviews (Alexandra Hospital, Singapore Police Force, Gammon Construction) |
@@ -142,3 +142,31 @@ otherwise; note any other answer here with its date.
   tabs (`#elementor-tab-title-<n>`): the new page opens the same category from those links.
 - 2026-12-03 (user, sign-off): every open default settled: at the push the live page keeps its own Yoast title and takes
   the draft's meta description and keyphrase; stand-in photos until Stage 4, on the user's word.
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | setup 2026-12-03 (files only: product part, `talk-catalogue.md`, theme proposal in `DESIGN.md`; the form, the backup and the section map are the Intake's) |
+| Page title (= H1) | Lunch Talks in Nigeria |
+| Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
+| Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
+| Live page builder | Elementor (public page, 2026-12-03): 9 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (76: the "Top 33 Corporate Lunch & Learn Talks" download, Name + Email; 80: a contact form). Text: a banner, the intro ("Over 100 … topics", the 34 cities), *What are lunch time talks*, 12 *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (231 talks, each with a struck list price and a USD price)**, a summary, a booking line (+65 phone, an old email), the office address and a keyword list. Backup at Stage 1 → `motherpages-lunch/live-page.json` |
+| Draft slug | lunch-talks-in-nigeria-draft |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://nigeria.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | (a copy of the domain's leadership enquiry form with its own name and subject: `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` → Defaults) |
+| Talks and areas | **231 talks** (public hub, 2026-12-03), no categories on the hub: 10 areas **suggested** by `hub-talks.py` (none left in Other) → `motherpages-lunch/talk-catalogue.md`; every row checked at Stage 1. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
+| Theme | proposed at setup (`motherpages-lunch/DESIGN.md` → Theme: A midnight + tangerine + sunflower, the default; B Afghanistan's violet; C teal + coral); the user picks at Stage 1 |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-03 (user): new product *motherpages-lunch*: this hub rebuilt on the Nigeria leadership page's structure in a
+  wholly different theme ("a different color palette, different card layouts"), as the Afghanistan lunch page is to the
+  Afghanistan leadership page; its form is a copy of the mother pages' form; edited with Elementor. Setup done in the
+  product's setup session from the public hub (nothing changed on the website).

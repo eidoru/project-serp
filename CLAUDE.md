@@ -7,7 +7,7 @@ Claude Code reads this file at the start of every session. The project's rules a
 
 ## Claude-specific notes
 - **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page`, `/course-page`, `/motherpages-leadership` (was
-  `/leadership-page` until 2026-12-03) or `/motherpages-corporate`
+  `/leadership-page` until 2026-12-03), `/motherpages-corporate` or `/motherpages-lunch`
   `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
   a country: `/all-pages <Country> [tweaks | status | audit] [list]`.
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the

@@ -2,7 +2,7 @@
 """Set up and check a country for any KTI page product (Stage 0, see shared/NEW-COUNTRY.md).
 
   python3 -I shared/tools/new-country.py new "<Country>" [--subdomain S] [--iso2 xx --iso3 XXX] [--dry-run] [--json]
-  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership|corporate> "<Country>" [--templates DIR] [--dry-run] [--json]
+  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership|corporate|lunch-mother> "<Country>" [--templates DIR] [--dry-run] [--json]
   python3 -I shared/tools/new-country.py check "<Country>" [--json]
 
 new          country part: countries/<Country>/DOMAIN.md (from shared/DOMAIN-TEMPLATE.md) + map/map-config.json
@@ -59,13 +59,23 @@ PRODUCTS = {
         "form": {"enquiry form id"},
         "mockups": False,          # no template images: the domain's leadership mother page is the design (user)
     },
+    # Lunch mother page (products/motherpages-lunch, user 2026-12-03): the domain's lunch talks hub rebuilt on the
+    # leadership mother page's structure in a wholly different theme; draft page first, pushed to the live hub on the
+    # user's word.
+    "lunch-mother": {
+        "dir": "motherpages-lunch", "title": "Lunch Mother Page",
+        "later": {"status", "draft post id", "draft edit url", "draft preview url", "pushed to live", "final images",
+                  "featured image · yoast"},
+        "form": {"enquiry form id"},
+        "mockups": False,          # no template images: the leadership page's structure, the theme set at Stage 1 (user)
+    },
 }
 TITLES = {p["title"]: k for k, p in PRODUCTS.items()}
 # Country-part rows that only some products need (checked when one of those products is on the country).
 NEEDED_BY = {"contact details": {"courses"}, "national goal or vision": {"courses"}, "key sectors": {"courses"}}
 # Products whose pages draw the country map (N7). A country with only other products (the leadership mother page has no
 # map, 2026-12-02) reports a missing map as info, not as an open item.
-MAP_NEEDED_BY = {"lunch-talks", "customized", "courses", "corporate"}
+MAP_NEEDED_BY = {"lunch-talks", "customized", "courses", "corporate", "lunch-mother"}
 # Country-part rows that may stay open (info only).
 OPTIONAL = {"wordpress", "other plugins", "photo style", "new page url (create)", "new page url",
             "page option field names", "map borders approved", "revisions"}
