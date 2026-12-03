@@ -2,9 +2,9 @@
 
 Every course of the live corporate training courses hub, in its own categories and order (read by `products/motherpages-corporate/tools/hub-catalogue.py`). Names without "Training Course in Nigeria"; the line is the first sentence of the hub's own description. **The build reads this file**: change it here, never in the builder. `Tab` = the hub's old tab number (`#elementor-tab-title-<tab>` links still open the category). A course listed in two categories appears in both; the page counts it once.
 
-Written 2026-12-03 at setup from the public hub page (https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/, post 120). Category names shortened from the hub's tab titles ("… Training Courses in Nigeria"); "Conflict Resolution and **Meditation**" → **Mediation** (its courses are mediation and conflict courses: content-rules correction); "Organisational Level" → Organisational Skills. Category lines are new copy (an *Open question* at Stage 1). Stage 1 checks this file against the live page's backup and every link for content (`kti.siteCheck`).
+Written 2026-12-03 at setup from the public hub page (https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/, post 120). Category names shortened from the hub's tab titles ("… Training Courses in Nigeria"); "Conflict Resolution and **Meditation**" → **Mediation** (its courses are mediation and conflict courses: content-rules correction); "Organisational Level" → Organisational Skills. Category lines are new copy (an *Open question* at Stage 1). Checked at Stage 1 (2026-12-03) against the backup `live-page.json` (toggle widget c0434bf, 14 tabs, 281 links): every tab's links and names match; two setup errors fixed: *Digital Storytelling* (Marketing, a heading the public-page parse missed) added, and the site footer's *Corporate Training Courses* and *Leadership Training* links removed from Teamwork. Course lines are the hub's own first sentences (some are copied from a neighbouring course on the hub); the page does not show them. Every link checked for content the same day (280 of 280: 200, each with its course page's H1); two hub links that redirect now point to their final URL (Intercultural Fluency, Managing Email Effectively). Names set to the course page's own title where the hub's differed: Cultural Sensitive Business → Cultural Sensitivity Business, Succession Planning → Business Succession Planning, Search Engine Optimization → Optimisation and Lunch and Learn Talk Program → Programme (UK spelling); kept against the page title: Empathic Listening, Women in Leadership Skills, Effective Business Writing Skills (the page titles' typos) and Customer Service Skills (the hub's name).
 
-**281 courses in 14 categories** (282 listings).
+**280 courses in 14 categories** (281 listings: *Project Management Skills* is in Leadership and Organisational Skills).
 
 ## 1 · Career Skills (29)
 Tab 2011. Workplace essentials, etiquette and the skills that build a career.
@@ -22,15 +22,15 @@ Tab 2011. Workplace essentials, etiquette and the skills that build a career.
 | Business Etiquette | `/business-etiquette-training-course-in-nigeria/` | Business Etiquette is the set of expected behaviour exhibited by business professionals to build a reputable first impression. |
 | Cloud Computing | `/cloud-computing-training-course-in-nigeria/` | Cloud technology has gained much favor since its invention for its convenience, efficiency, and the absence of a local server. |
 | Cross Cultural Intelligence | `/cross-cultural-intelligence-training-course-in-nigeria/` | Cultural intelligence or cultural quotient is a definition used in business worldwide. |
-| Cultural Sensitive Business | `/cultural-sensitivity-business-training-course-in-nigeria/` | Contact Management simply means meeting new people who can be prospective customers that can shore up revenues. |
+| Cultural Sensitivity Business | `/cultural-sensitivity-business-training-course-in-nigeria/` | Contact Management simply means meeting new people who can be prospective customers that can shore up revenues. |
 | Diplomacy & Tact in the Workplace | `/diplomacy-tact-in-the-workplace-training-course-in-nigeria/` | Diplomacy and tact are two of the keys to a harmonious work environment. |
 | Empathy at Work | `/empathy-at-work-training-course-in-nigeria/` | Empathy is an emotional capability to relate to a person’s feelings. |
 | Event Management Skills | `/event-management-skills-training-course-in-nigeria/` | Event management is the employment of project management to the production and development of large-scale events such as festivals, corporate conferences, ceremonies,… |
 | Innovation Skills | `/innovation-skills-training-course-in-nigeria/` | Innovation, or being innovative, is a critical and top skill that most ambitious companies or organizations look for in an employee. |
-| Intercultural Fluency | `/intercultural-fluency-training-course/` | Intercultural fluency has become a vital skill for a globally competitive company. |
+| Intercultural Fluency | `/intercultural-fluency-training-course-in-nigeria/` | Intercultural fluency has become a vital skill for a globally competitive company. |
 | Job Interview Preparation Skills | `/job-interview-preparation-skills-training-course-in-nigeria/` | In the quest of job hunting, an interview can make or break an application. |
 | Job Searching Skills | `/job-searching-skills-training-course-in-nigeria/` | Before the accessibility of the Internet, job searching is only possible through newspapers, TV and radio ads, or word of mouth. |
-| Managing Email Effectively | `/managing-email-effectively-training-course/` | Before the accessibility of the Internet, job searching is only possible through newspapers, TV and radio ads, or word of mouth. |
+| Managing Email Effectively | `/managing-email-effectively-training-course-in-nigeria/` | Before the accessibility of the Internet, job searching is only possible through newspapers, TV and radio ads, or word of mouth. |
 | Multigenerational Working | `/multigenerational-working-training-course-in-nigeria/` | In a work setting, it is important to surround yourself with familiar people who have the same interests and ethics as you. |
 | MYOB | `/myob-training-course-in-nigeria/` | MYOB (Mind Your Own Business) is an Australia-based accounting software company founded by Tim Reed. |
 | Preventing a Job Burnout | `/preventing-a-job-burnout-training-course-in-nigeria/` | Job burnout is the condition of exhaustion—mentally, physically, and/or emotionally—and unfulfillment in the workplace. |
@@ -166,7 +166,7 @@ Tab 2016. Lead people, teams and change at every level.
 | Self-Leadership Skills | `/self-leadership-skills-training-course-in-nigeria/` | Effective leaders are those who can lead themselves first, meaning that they can influence themselves in achieving the goals they set. |
 | Servant Leadership Skills | `/servant-leadership-skills-training-course-in-nigeria/` | “A servant leader is one who is a servant first and who has a natural feeling to serve first,” said Robert Greenleaf who coined the term “servant leadership”. |
 | Storytelling for Leaders and Managers | `/storytelling-for-leaders-and-managers-training-course-in-nigeria/` | All leaders and managers have something in common whether they are small retail store managers, fast food chain supervisors, or, well-known CEOs. |
-| Succession Planning | `/business-succession-planning-training-course-in-nigeria/` | Looking ahead into a company’s future involves planning the succession of positions, particularly the high-level ones. |
+| Business Succession Planning | `/business-succession-planning-training-course-in-nigeria/` | Looking ahead into a company’s future involves planning the succession of positions, particularly the high-level ones. |
 | The Adaptive Leader | `/the-adaptive-leader-training-course-in-nigeria/` | The adaptive leader operates based on how to keep up with constantly changing environments and in turn, the corresponding problems. |
 | The Approachable Leader | `/the-approachable-leader-training-course-in-nigeria/` | Be the one to open the lines of communication in the workplace by being an approachable leader. |
 | The Authentic Leader | `/the-authentic-leader-training-course-in-nigeria/` | An authentic leader is one who is honest, aware of his/her strengths and deficiencies, and freely admits mistakes. |
@@ -187,7 +187,7 @@ Tab 2017. Coach and mentor others to grow their performance.
 | Mentoring | `/mentoring-training-course-in-nigeria/` | Mentorship is a long-term relationship that brings many rewards to both the mentor and the mentee. |
 | One on One Coaching | `/one-on-one-coaching-training-course-in-nigeria/` | Having one-on-one coaching sessions provides for more open communication between a coach and a coachee. |
 
-## 8 · Marketing (14)
+## 8 · Marketing (15)
 Tab 2018. Plan campaigns, build brands and market online.
 
 | Course | URL | Line |
@@ -198,13 +198,14 @@ Tab 2018. Plan campaigns, build brands and market online.
 | Copywriting | `/copywriting-training-course-in-nigeria/` |  |
 | Creating and Using Infographics | `/creating-and-using-infographics-training-course-in-nigeria/` | Information graphics also known as “infographics are visual depictions of information and data created to captivate audiences while delivering effective communications. |
 | Digital Branding: Build a Winning Brand Online | `/digital-branding-build-a-winning-brand-online-training-course-in-nigeria/` | If you’re a business owner and you feel it’s time to make your brand to be known and felt online, you might find it quite baffling to figure out where to start. |
+| Digital Storytelling | `/digital-storytelling-training-course-in-nigeria/` | With advanced channels of online communication, several unique platforms and increased access to information, brands must take their stories online. |
 | Email Marketing | `/email-marketing-training-course-in-nigeria/` | Some might think that with the fast-paced technology, email would soon be obsolete. |
 | Google Adwords | `/google-adwords-training-course-in-nigeria/` | Google Adwords is most commonly used by advertisers to appear in Google search results. |
 | How to Create a Marketing Plan | `/how-to-create-a-marketing-plan-training-course-in-nigeria/` | A marketing plan is the backbone of all your marketing strategies, goals, and activities on a product or service. |
 | Marketing Skills | `/marketing-skills-training-course-in-nigeria/` | What does it take to be a top-notch marketing expert? |
 | Online Marketing Skills | `/online-marketing-skills-training-course-in-nigeria/` | As technology seems to improve, the demand for more skilled workers also increases. |
 | Public Relations | `/public-relations-training-course-in-nigeria/` | Public image is important if you want an increased revenue in your company. |
-| Search Engine Optimization (SEO) | `/search-engine-optimization-seo-training-course-in-nigeria/` | SEO is one of the most significant techniques employed by online advertisers to create strong search engine ranking results. |
+| Search Engine Optimisation (SEO) | `/search-engine-optimization-seo-training-course-in-nigeria/` | SEO is one of the most significant techniques employed by online advertisers to create strong search engine ranking results. |
 | Visual Storytelling | `/visual-storytelling-training-course-in-nigeria/` | This course will guide individuals and marketers in using Visual Storytelling for future marketing advantages. |
 
 ## 9 · Organisational Skills (39)
@@ -220,7 +221,7 @@ Tab 2019. Projects, processes, HR and the systems that run a business.
 | Change Management Skills | `/change-management-skills-training-course-in-nigeria/` | Change management is the method used in every company undertaking a new project, implementing new policies, or intentionally conducting a change program. |
 | Communicating Change | `/communicating-change-training-course-in-nigeria/` | Organizational change in the workplace is vital for the improvement of the business and the key to its successful implementation is communication. |
 | Developing Adaptable Employees | `/developing-adaptable-employees-training-course-in-nigeria/` | The business world is continuously faced with countless changes in every area—technology, market trends, customer needs, to name a few. |
-| Developing a Lunch and Learn Talk Program | `/developing-a-lunch-and-learn-talk-program-training-course-in-nigeria/` | Discussing ideas over meals is often a stimulating and free-flowing session. |
+| Developing a Lunch and Learn Talk Programme | `/developing-a-lunch-and-learn-talk-program-training-course-in-nigeria/` | Discussing ideas over meals is often a stimulating and free-flowing session. |
 | Diversity and Inclusion in the Workplace | `/diversity-and-inclusion-in-the-workplace-training-course-in-nigeria/` | Knowles Training Institute Workplace Diversity & Inclusion Training equips training participants with a meticulous understanding of their role in producing and… |
 | Employee Engagement | `/employee-engagement-training-course-in-nigeria/` | Having engaged employees in the workplace is a sign of how employees are connected to a company. |
 | Employee Motivation | `/employee-motivation-training-course-in-nigeria/` | The right kind of motivation can go a long way towards achieving a goal. |
@@ -356,7 +357,7 @@ Tab 20113. Proven tools for analysis, planning and better business decisions.
 | The Business Model Canvas | `/the-business-model-canvas-training-course-in-nigeria/` | Owning or starting a business could be overwhelming for most entrepreneurs with a constant demand for decision-making. |
 | Understanding Game Theory | `/understanding-game-theory-training-course-in-nigeria/` | If a company decides to get involved in the business playing field, it needs to know the game, how it is played, and how to win. |
 
-## 14 · Teamwork & Collaboration (10)
+## 14 · Teamwork & Collaboration (8)
 Tab 20114. Build trust and work better together across teams.
 
 | Course | URL | Line |
@@ -369,5 +370,3 @@ Tab 20114. Build trust and work better together across teams.
 | Teamwork | `/teamwork-training-course-in-nigeria/` | Teamwork is a collaborative effort that helps an organization to come up with creative ideas, and solve problems with unique solutions. |
 | Team Building | `/team-building-training-course-in-nigeria/` | For relatively new teams, collaboration is important. |
 | Teamwork Communication | `/teamwork-communication-training-course-in-nigeria/` | A team is made up of individuals with different personalities. |
-| Corporate Training Courses | `/corporate-training-courses-in-nigeria/` |  |
-| Leadership Training | `/leadership-training-courses-in-nigeria/` |  |

@@ -114,18 +114,18 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | Stage 1: section map written 2026-12-03, awaiting the user's approval |
 | Page title (= H1) | Corporate Training Courses in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ |
 | Live post ID | **120** (publish, published 2024-04-12, modified 2026-11-16; read from the public page 2026-12-03); never edited until the user says "push to live" |
-| Live page builder | Elementor: 2 text-editor widgets (H1 + an intro still written for **Austria**: Vienna, Graz… the Alps: never reused) + a **tabs/toggle widget, 14 tabs** `elementor-tab-title-2011`…`20114` (one per category, each course a paragraph + link) + **WPForms 246**. Backup at Stage 1 (`motherpages-corporate/live-page.json`, through the bridge) |
+| Live page builder | Elementor: 2 text-editor widgets (H1 + an intro still written for **Austria**: Vienna, Graz… the Alps: never reused) + a **tabs/toggle widget, 14 tabs** `elementor-tab-title-2011`…`20114` (one per category, each course a paragraph + link) + **WPForms 246**; template default, slug `corporate-training-courses-in-nigeria`. Backed up 2026-12-03 → `motherpages-corporate/live-page.json` (file sha ce03b92bbdbfbb10; `_elementor_data` 219,737 chars, sha bafa9350369ef700, toggle widget c0434bf; content sha e6ef003fe4267cd0; modified 2026-11-16T02:50:55) |
 | Draft slug | corporate-training-courses-in-nigeria-draft |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | (not made yet, Stage 0 N6: export the leadership enquiry form, give it the subject *Corporate Training Enquiry (Nigeria)* and the name *Corporate Enquiry (Nigeria)*, import; test builds use the leadership form until then) |
-| Courses and categories | **281 courses in 14 categories** (282 listings: *Project Management Skills* is in Leadership and Organisational) from the public hub, 2026-12-03: `motherpages-corporate/course-catalogue.md` (links not yet checked for content: Stage 1) |
+| Enquiry form ID | **11870** "Corporate Enquiry (Nigeria)" (2026-12-03): the leadership form 11723 exported and imported with only its name, slug `corporate-enquiry-nigeria`, subject *Corporate Training Enquiry (Nigeria)* and the email's heading changed; same fields (Name · Email · Contact Number `ng` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 11723 and 8531); `check-form.py` OK; the re-export equals the imported file |
+| Courses and categories | **280 courses in 14 categories** (281 listings: *Project Management Skills* is in Leadership and Organisational Skills): `motherpages-corporate/course-catalogue.md`, checked 2026-12-03 against the backup (every tab's links and names) and every link for content (280 of 280 with content; 2 redirects updated). Setup's count (281/282) had a missed course and two footer links: fixed |
 | Final images | |
 | Featured image · Yoast | |
 
