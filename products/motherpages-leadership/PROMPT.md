@@ -48,5 +48,5 @@ WordPress revisions). The live slug and Yoast fields stay unless you say otherwi
 ## Other
 - Status: `/leadership-page <Country> status` · audit (read-only): `/leadership-page <Country> audit`.
 - SVG-style cards for a tedious section (e.g. a topic or course grid): `Apply SVG style <A wave banner | B scene tile |
-  C course card | D icon scene> on <section>` (`shared/rules/svg-style-guide.md`; D is drawn by `shared/tools/kti_cardart.py`).
+  C course card | D icon scene> on <section>` (`shared/rules/svg-style-guide.md`; D: backdrop by `shared/tools/kti_cardart.py`, icons drawn per topic, its library only a guide).
 - The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).

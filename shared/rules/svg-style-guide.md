@@ -49,16 +49,22 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
   and two waves: no scenery). Faint horizontal light bands across the sky.
 - The icon: a white or cream glyph, a pale second tone (beige, lilac, pale coral) for its secondary parts, cut-outs
   in the backdrop colour. Meaningful to the card (chess = strategy, hourglass = time, heart + pulse = emotional
-  intelligence, shield ! = crisis, lock = cybersecurity, network = AI…).
+  intelligence, shield ! = crisis, lock = cybersecurity, network = AI… in the references).
 - A **category pill** at the top left (pale glass, small icon dot + label) is HTML text, never text inside the SVG.
 - White body: bold title, a line or two of grey description, a coloured "View talk / View course" link (and an arrow
   at the right in the references).
 - Suited to topic / talk / course link grids on **any product** (Related Topics, Top 6 Courses, the leadership
   catalogue).
-- **Use `shared/tools/kti_cardart.py`** (40 icons, the three scenes, `palette(deep, ground)` from the domain's
-  colours, `pick_icon(title)`, `banner()` + `css(scope)`). Check a new palette with
+- **The icons are a guide, not the set** (user, 2026-12-03: "I don't want you to use these SVG icons as the
+  definitive icons … just use them as a reference or a guide"). The 40 icons in `shared/tools/kti_cardart.py` (and
+  its gallery) show the style: big flat glyph, two tones, cut-outs, the little spark strokes. For each card, **draw
+  an icon for that card's own topic** in this style, in the page's builder, and pass it to the module; reuse a
+  library icon as it is only when it truly fits that card. `pick_icon(title)` is a suggestion to look at, never the
+  answer.
+- **`shared/tools/kti_cardart.py`** draws the rest: the three scenes, `palette(deep, ground)` from the domain's
+  colours, `svg(icon, …)` / `banner(icon, …, tag=…)` (`icon` = a library name or the page's own function
+  `f(g, g2, d)` → markup in a 100×100 box) and `css(scope)`. Check a new palette or icon with
   `python3 -I shared/tools/kti_cardart.py gallery <scratch>.html <deep> <ground>` (never inside `countries/`).
-  Add a new icon to the module (100×100 box, colours `g` / `g2` / `d`) rather than drawing one in a builder.
 - **Design rule U22 does not apply inside a Style D banner** (user, 2026-12-03: the reference cards' hills and
   city are part of the requested look). It still applies everywhere else on the page; the `waves` scene keeps U22.
 - One scene and one palette per card set (U25): only the icon and the pill change from card to card.

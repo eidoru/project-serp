@@ -1,14 +1,21 @@
 """SVG Style D card art: one flat topic icon on a drawn backdrop, the banner of a card (written 2026-12-03).
 
 The user's two references (shared/rules/reference/svg-style-d-hills.png and svg-style-d-city.png, 2026-12-03) and the
-rules: shared/rules/svg-style-guide.md → Style D. Every product's builder can use it:
+rules: shared/rules/svg-style-guide.md → Style D. Every product's builder can use it.
+
+The 40 icons here are a REFERENCE for the style, not the icon set to use (user, 2026-12-03): draw each card's icon for
+its own topic in this style (a function f(g, g2, d) → SVG markup in a 100×100 box, in the page's builder) and pass it in
+place of a name. Use a library icon as it is only when it truly fits that card; `pick_icon` only suggests a starting
+point.
+
 
     import kti_cardart as ca
     pal = ca.palette("#0A4D5C", "#F35C46")             # deep backdrop colour + ground accent (from DESIGN.md)
-    ca.svg("chess", pal, "hills")                      # the inline <svg> alone
+    ca.svg("chess", pal, "hills")                      # the inline <svg> alone (a library icon, by name)
+    ca.svg(my_icon, pal, "hills")                      # …or the page's own icon: my_icon(g, g2, d) → markup
     ca.banner("chess", pal, "hills", tag="Strategic")  # <div class="kca"> svg + the category pill (HTML text)
     ca.css(".lt-page")                                 # the banner and pill CSS, scoped to the page wrapper
-    ca.pick_icon("Time Management for Busy Professionals")   # → "hourglass"
+    ca.pick_icon("Time Management for Busy Professionals")   # → "hourglass" (a suggestion to look at)
 
 Scenes: "hills" (rolling hills, dot columns, clouds), "city" (building silhouettes, a ground wave) and "waves"
 (abstract rings and waves: no scenery, for pages that keep design rule U22 strictly).
@@ -486,7 +493,8 @@ KEYWORDS = [
 
 
 def pick_icon(title, default="star"):
-    """A fitting icon for a talk / course / topic title (KEYWORDS); `default` when nothing matches."""
+    """A suggestion only: the library icon nearest a talk / course / topic title (KEYWORDS), `default` when nothing
+    matches. Look at it as a guide; draw the card's own icon when the suggestion does not fit the topic exactly."""
     t = f" {title.lower()} "
     for k, icon in KEYWORDS:
         if k in t:
@@ -556,12 +564,22 @@ SCENES = {"hills": _scene_hills, "city": _scene_city, "waves": _scene_waves}
 
 
 # ---------------------------------------------------------------- output
-def svg(icon, pal, scene="hills", uid=None, label=None):
-    """The banner as one inline <svg> (decorative: aria-hidden unless a `label` is given)."""
+def _icon(icon):
+    """A library icon by name, or the page's own icon: a function f(g, g2, d) → markup in a 100×100 box."""
+    if callable(icon):
+        return icon
     if icon not in ICONS:
-        raise KeyError(f"no icon '{icon}': {', '.join(ICONS)}")
+        raise KeyError(f"no library icon '{icon}' (draw the page's own and pass the function): {', '.join(ICONS)}")
+    return ICONS[icon]
+
+
+def svg(icon, pal, scene="hills", uid=None, label=None):
+    """The banner as one inline <svg> (decorative: aria-hidden unless a `label` is given).
+    `icon`: a library icon's name or the page's own icon function (see the module notes)."""
+    draw = _icon(icon)
     p = pal if isinstance(pal, dict) else PRESETS[pal]
-    uid = uid or "kca%x" % (zlib.crc32(f"{icon}|{scene}|{sorted(p.items())}".encode()) & 0xFFFFFF)
+    key = icon if isinstance(icon, str) else draw(p["g"], p["g2"], p["d"])
+    uid = uid or "kca%x" % (zlib.crc32(f"{key}|{scene}|{sorted(p.items())}".encode()) & 0xFFFFFF)
     s = ICON_BOX / 100
     x = (W - ICON_BOX) / 2
     aria = f'role="img" aria-label="{html.escape(label)}"' if label else 'aria-hidden="true" focusable="false"'
@@ -570,7 +588,7 @@ def svg(icon, pal, scene="hills", uid=None, label=None):
             f'<defs><linearGradient id="{uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p["sky"]}"/>'
             f'<stop offset="1" stop-color="{p["sky2"]}"/></linearGradient></defs>'
             f'<rect width="{W}" height="{H}" fill="url(#{uid}s)"/>' + SCENES[scene](p, uid) +
-            f'<g transform="translate({_f(x)} {ICON_Y}) scale({_f(s)})">{ICONS[icon](p["g"], p["g2"], p["d"])}</g>'
+            f'<g transform="translate({_f(x)} {ICON_Y}) scale({_f(s)})">{draw(p["g"], p["g2"], p["d"])}</g>'
             '</svg>')
 
 
@@ -579,7 +597,7 @@ def banner(icon, pal, scene="hills", tag=None, tag_icon=None):
     p = pal if isinstance(pal, dict) else PRESETS[pal]
     pill = ""
     if tag:
-        dot = (f'<svg viewBox="0 0 100 100" aria-hidden="true">{ICONS[tag_icon](p["d"], p["tagdot"], p["g"])}</svg>'
+        dot = (f'<svg viewBox="0 0 100 100" aria-hidden="true">{_icon(tag_icon)(p["d"], p["tagdot"], p["g"])}</svg>'
                if tag_icon else "")
         pill = f'<span class="kca-tag"><i style="--kca-dot:{p["tagdot"]}">{dot}</i>{html.escape(tag)}</span>'
     return f'<div class="kca">{svg(icon, p, scene)}{pill}</div>'
@@ -637,8 +655,9 @@ def gallery(pals):
             'figure svg{display:block;width:100%;height:auto}figcaption{padding:6px 10px;font-size:13px;color:#5A5F70}'
             'figcaption b{color:#1E2230;margin-right:4px}@media(prefers-reduced-motion:reduce){.card{transition:none}}'
             + css() + '</style></head><body><h1>SVG Style D: card art</h1><p class="lede">One flat topic icon on a '
-            'drawn backdrop, for the cards of every product. Built by shared/tools/kti_cardart.py; each icon is '
-            'shown with the title keywords that pick it.</p>' + "".join(out) + '</body></html>')
+            'drawn backdrop, for the cards of every product. Built by shared/tools/kti_cardart.py. These icons are '
+            'a reference for the style, not the set to use: each page draws its own icons for its own topics. '
+            'Each icon is shown with the title keywords that suggest it.</p>' + "".join(out) + '</body></html>')
 
 
 if __name__ == "__main__":
