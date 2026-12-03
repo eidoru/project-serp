@@ -70,7 +70,10 @@ every fix under *Corrections*:
   business school or other organisation (e.g. "the Harvard Method" → "the Principled Method"). The same goes for the H1,
   course-name rows, headings, body text, disclaimers (write "not affiliated with any university or business school"
   without naming one) and the Yoast keyphrase and meta description. A published page's slug stays as it is unless the
-  user asks.
+  user asks; when they do (user, 2026-12-03: "change the URL slug to reflect the new course title"), add a 301 redirect
+  from the old path to the new one straight after the save. WordPress makes no old-slug redirect for **pages**, and on
+  knowlesti.sg the Redirection plugin does not watch permalink changes. Then point the site's own links (listing
+  pages, brochure page) at the new URL.
 
 ## Placeholders in rules and prompts
 `[Country]` = the domain's country · `[Cities]` = the domain's city list (`DOMAIN.md`).
