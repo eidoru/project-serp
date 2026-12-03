@@ -12,7 +12,9 @@ Claude Code reads this file at the start of every session. The project's rules a
   a country: `/all-pages <Country> [tweaks | status | audit] [list]`.
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
   user signs in. Page JavaScript: `javascript_tool` (`javascript_exec`). A hidden pane: `innerWidth` reads 0 → set a
-  viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it).
+  viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it). To screenshot a part
+  further down, scroll with `scrollTo({top, behavior: 'instant'})`: the pages' smooth scroll leaves a plain `scrollTo` /
+  `scrollIntoView` at the top (2026-12-03).
 - **The bridge** (`shared/PIPELINE.md` → The bridge): `preview_start` with the name **`kti-bridge`** (`.claude/launch.json`),
   then `navigate` a tab to the `/send/<key>` URL that `bridge.py send` prints. The pane cannot fetch a local server from a
   site's page, but it can open one, and a site's page can open it back (tested 2026-11-24 and 2026-11-26). If `preview_start` refuses (5 dev servers per folder,

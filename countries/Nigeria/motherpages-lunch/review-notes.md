@@ -291,3 +291,24 @@ description 135). `kti.report` logged out: 1 H1, form 11887, reCAPTCHA, contact@
 768; the pane was hidden, so 1440 / 1920 ran at 1009 (`.mlt-reqf li` dead space 42px and `.klw-g3` text start 22px
 flagged there, parts this push did not change). 98 talk links answered 522 (Cloudflare timeout under the burst); re-checked one by
 one: all 98 answer 200, so 235/235.
+
+## Stage 4 · Photos, part 2 (2026-12-03, session "Lunch Mother · 3 Photos (part 2)") · draft 11888, sha 46e53475e46a0f73 → 1277122e2b4aa45c
+User: "images are uploaded". `check-photos.py`: both files named, `.webp`, exact sizes (one unrelated error: a stray
+`countries/Taiwan/map/taiwan-map-preview.png` from 2026-12-01, left alone). Uploads found once each: hero **11912**
+(2400×1600), CTA **11913** (2400×1350). One `kti.finalPhotos` call on the draft (key
+`nigeria-motherpages-lunch-images`): IMG-01 and IMG-02 swapped, Media Library alt text set, featured image 11912,
+0 stand-ins left, Elementor flushed. **Draft only: live 60 still shows stand-ins 8447 / 8446 until "push to live".**
+Final check, `kti.report` on the preview (signed in), 320 / 375 / 768 / 1440 / 1920 (the pane was visible: real wide
+widths): 1 H1, SEO title = H1, 10 FAQs all closed, form 11887 with reCAPTCHA, contact@knowlesti.sg only, meta 135,
+`ogIsHero` (og:image = the hero webp), 0 stand-ins / placeholders / bad words, layout clean at every width, both photos
+load (hidden ≤767 as designed; 1440 slots 662×601 and 662×490). Looked at both bands at 1440: the faces sit in the clear
+right part, the fade covers only blurred office. Links: the sweep met 200 × Cloudflare 522 again;
+re-checked from the shell 3 at a time (every link of the hub page, both webp files): all 200 with content, 0 dead
+(`shared/ideas.md` #58). The extra 236th link on the preview is the admin bar's, signed in only.
+
+**Still open** (default · where recorded):
+1. Push to live: draft 11888 sha 1277122e2b4aa45c → live 60 (`expectLive` 46e53475e46a0f73) only on the user's "push to
+   live"; the push carries the featured image; then Status `done` (default · `shared/PIPELINE.md` → Stage 4).
+2. Layout sign-off: none recorded yet; a sign-off settles 3–5 below (default · `PIPELINE.md` → Sessions).
+3. Featured six (default · `section-map.md` Q4). 4. Form name, keep (Q7). 5. Download band, dropped (Q8).
+6. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
