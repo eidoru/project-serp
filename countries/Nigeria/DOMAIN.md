@@ -148,21 +148,21 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | stage 1 2026-12-03 (Intake: form 11887 imported, hub 60 backed up, catalogue checked, theme A picked, `section-map.md` written; waits for the user's approval) |
+| Status | built 2026-12-03 (draft) |
 | Page title (= H1) | **Lunch & Learn Talks in Nigeria** (user, 2026-12-03: "Page title should be Lunch & Learn Talks in Nigeria"); the live hub's WordPress title is "Lunch Talks in Nigeria" |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
 | Live page builder | Elementor (public page, 2026-12-03): 9 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (76: the "Top 33 Corporate Lunch & Learn Talks" download, Name + Email; 80: a contact form). Text: a banner, the intro ("Over 100 … topics", the 34 cities), *What are lunch time talks*, 12 *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (231 talks, each with a struck list price and a USD price)**, a summary, a booking line (+65 phone, an old email), the office address and a keyword list. Backed up 2026-12-03 → `motherpages-lunch/live-page.json` (file sha 0fab6999f7679bbd; `_elementor_data` 103,520 chars, sha 7a832fbb04f47a6a; content sha ffad01703aa4b5e7; modified 2026-11-13T06:59:02; template default; **Yoast title, description, keyphrase and breadcrumb all empty**). Revisions on (77) |
 | Draft slug | lunch-talks-in-nigeria-draft |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://nigeria.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **11888** (draft, created 2026-12-03 by `kti.elCreate`: one container → HTML · shortcode · HTML widgets, template `elementor_header_footer`, Astra meta copied from 60; Yoast by `kti.seoMeta`) |
+| Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=11888&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
+| Draft preview URL | https://nigeria.knowlesti.com/?page_id=11888&preview=true (signed in) |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **11887** "Lunch Talk Enquiry (Nigeria)" (2026-12-03, Intake): the leadership form 11723 exported (sha 6121c461453ae551, unchanged since the corporate copy) and imported with only its name, slug `lunch-talk-enquiry-nigeria`, subject *Lunch Talk Enquiry (Nigeria)* and the email's heading changed; same fields (Name · Email · Contact Number `ng` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Nigeria · it@ssgc.group (as 11723 and 11870); `check-form.py` OK; the re-export equals the imported file (sha a4c7d20b1f4a1c4e). **Same name as the old form 8530** (the earlier single Lunch Talk pages' form, left alone): tell them apart by ID |
 | Talks and areas | **231 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md`. The hub has no categories: 10 areas suggested by `hub-talks.py`, **checked 2026-12-03** (20 rows moved; one line per area). Checked against the backup (the same 231 links) and every link (231/231: 200, no redirect, own H1 and content); seven names follow their page's H1. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
 | Theme | **A · midnight `#1B2440` + tangerine `#C8461B` + sunflower `#FFC043` on warm cream** (user, 2026-12-03, Intake command "Theme: palette A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
 | Final images | |
-| Featured image · Yoast | |
+| Featured image · Yoast | **Draft 11888** (2026-12-03, `kti.seoMeta`): title + breadcrumb "Lunch & Learn Talks in Nigeria", keyphrase "lunch talks in Nigeria", meta description from `section-map.md` (135 chars), all printed. No featured image (Stage 4). Live 60 keeps its own (empty) Yoast until the push (`section-map.md` Q9) |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
