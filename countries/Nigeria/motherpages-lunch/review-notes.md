@@ -258,3 +258,17 @@ card layouts: featured cards with the strip on top (the leadership cards have it
 4. Form name "Lunch Talk Enquiry (Nigeria)", the same as the old form 8530 (default: keep · `section-map.md` Q7).
 5. The "Top 33" download band: dropped until the user supplies the PDF (default · `section-map.md` Q8).
 6. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py` (job guide → Stage 2).
+
+## Stage 4 · Photos, part 1 (2026-12-03, session "Lunch Mother · 3 Photos")
+Started on the user's word ("Let's start a photo session"), before a layout sign-off: no sign-off recorded. Draft 11888
+and live 60 both at sha 17a657c97999b5f7 (pushed earlier the same day). Slots measured on live 60 logged out
+(`kti.slotsAt`, same saved page): IMG-01 hero 0.51–1.96 (1440: 662×601), object-position 55% 40%; IMG-02 CTA 0.71–2.40
+(1440: 662×490), 50% 40%; both masked from the left (clear from 60% of the slot) and hidden ≤767 px. Prompts: hero 3:2
+2400×1600, CTA 16:9 2400×1350, faces kept in the clear part (`image-prompts.md`). `DOMAIN.md` → Photo style written.
+
+**Still open** (default · where recorded):
+1. Where the photos go: default **draft 11888 by `kti.finalPhotos`, then a second push to live 60 only on the user's
+   "push to live"** (`shared/PIPELINE.md` → Stage 4: the draft while it exists). Say "put them on the live page" to save
+   them on 60 instead.
+2. Featured six (default · `section-map.md` Q4). 3. Form name, keep (Q7). 4. Download band, dropped (Q8).
+5. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
