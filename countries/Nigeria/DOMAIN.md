@@ -148,7 +148,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | stage 1 2026-12-03 (Intake: form 11887 imported, live hub 60 backed up, catalogue checked, theme A picked, `section-map.md` written; waits for the user's approval) |
+| Status | stage 1 2026-12-03 (Intake: form 11887 imported, hub 60 backed up, catalogue checked, theme A picked, `section-map.md` written; waits for the user's approval) |
 | Page title (= H1) | Lunch Talks in Nigeria |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
