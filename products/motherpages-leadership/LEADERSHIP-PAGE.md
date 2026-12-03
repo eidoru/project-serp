@@ -1,7 +1,7 @@
 # Leadership mother page job (any country, any agent)
 
 **Start:** `Leadership page job: <Country> [stage 0–4 | tweaks | push | status | audit] [answers]` (Claude Code:
-`/leadership-page <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-leadership/PROMPT.md`.
+`/motherpages-leadership <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-leadership/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py leadership <Country>` finds the stage and
 lists what to read. This file holds only what is special to the leadership mother page. `C` = `countries/<Country>/`,
 `P` = `C/motherpages-leadership/`. First written 2026-12-02 from the user's request (Nigeria):
@@ -15,7 +15,10 @@ lists what to read. This file holds only what is special to the leadership mothe
 - **What it is:** the category "mother page" of every leadership course on a domain: *Leadership Training Courses in
   <Country>*, usual slug `leadership-training-courses-in-<country>`. It lists and links every leadership course page of
   the domain (Nigeria: 44) and sells leadership training as a whole. One per domain; other categories may get their own
-  mother page product later (`motherpages-<category>`).
+  mother page product later (`motherpages-<category>`). The first: **`motherpages-corporate`** (2026-12-03), the
+  domain's corporate training courses hub in this page's look (`products/motherpages-corporate/CORPORATE-PAGE.md`). It
+  reads its design from this product's builder (`shared/tools/kti_mother.py`): keep the names it reads (`P`, `BIG`, `NG`,
+  `FIXED`, `TV`, `FONTS`, the `recolour_*` functions) when a builder changes, or that build stops with the name missing.
 - **Two pages** (user, 2026-12-02):
   - the **draft page**: a new page the agent creates (`Draft` status, slug `leadership-training-courses-in-<country>-draft`).
     **Every change of the job is saved here**, never on the live page. It is not public; check it through its preview link.

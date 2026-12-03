@@ -4,6 +4,8 @@
   python3 -I shared/tools/job.py <product> <Country> [--tweaks | --audit | --stage N] [--json]
   products: lunch-talks (lt) · customized (ct, customized-corporate) · courses (ctc, corporate-training)
             · leadership (ml, motherpages-leadership): the leadership mother page (2026-12-02)
+            · corporate (mc, motherpages-corporate): the corporate training courses hub, the corporate mother page
+              (2026-12-03; no mock-ups: the domain's leadership mother page is its design)
             · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
 
 It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
@@ -31,15 +33,21 @@ PRODUCTS = {
                 "live": "course staging post id", "form": "course form id", "nc": "courses"},
     "leadership": {"dir": "motherpages-leadership", "title": "Leadership Mother Page",
                    "guide": "products/motherpages-leadership/LEADERSHIP-PAGE.md",
-                   "checklist": "products/motherpages-leadership/rules/leadership-checklist.md", "cmd": "/leadership-page",
+                   "checklist": "products/motherpages-leadership/rules/leadership-checklist.md", "cmd": "/motherpages-leadership",
                    "live": "live post id", "form": "enquiry form id", "nc": "leadership"},
+    "corporate": {"dir": "motherpages-corporate", "title": "Corporate Mother Page",
+                  "guide": "products/motherpages-corporate/CORPORATE-PAGE.md",
+                  "checklist": "products/motherpages-corporate/rules/corporate-checklist.md", "cmd": "/motherpages-corporate",
+                  "live": "live post id", "form": "enquiry form id", "nc": "corporate", "mockups": False},
 }
 ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
            "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
            "customized-page": "customized", "all-pages": "all", "every": "all",
            "ml": "leadership", "motherpages-leadership": "leadership", "leadership-page": "leadership",
-           "mother": "leadership", "motherpage": "leadership", "motherpages": "leadership"}
+           "mother": "leadership", "motherpage": "leadership", "motherpages": "leadership",
+           "mc": "corporate", "motherpages-corporate": "corporate", "corporate-mother": "corporate",
+           "corporate-hub": "corporate", "hub": "corporate"}
 STAGES = {0: "set up country", 1: "read mock-ups", 2: "build and save", 3: "review and tweaks", 4: "photos (last)"}
 
 
@@ -137,7 +145,7 @@ def main():
     if key == "all":
         return all_products(a)
     if key not in PRODUCTS:
-        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership or all"); sys.exit(2)
+        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership, corporate or all"); sys.exit(2)
     one(key, a)
 
 
@@ -240,12 +248,15 @@ def one(key, a, show=True):
                            next="images uploaded? → final photos; else measure the slots and write image-prompts.md" + push)
             elif built:
                 res.update(stage=3, state="built, in review", next="a tweak list (one per session) or the sign-off" + push)
-            elif not any((ROOT / Pd / "templates").glob("template-*.png")):
+            elif P.get("mockups", True) and not any((ROOT / Pd / "templates").glob("template-*.png")):
                 res.update(stage=1, state="waiting for mock-ups",
                            next=f"ask the user to put the mock-ups in {Pd}/templates/ (or pass --templates to add-product)")
             elif not approved:
-                res.update(stage=1, state="read mock-ups" if not sm.exists() else "section map written, not approved",
-                           next="write section-map.md" if not sm.exists() else
+                res.update(stage=1, state=("read mock-ups" if P.get("mockups", True) else "intake (no mock-ups)")
+                           if not sm.exists() else "section map written, not approved",
+                           next=("write section-map.md" if P.get("mockups", True) else
+                                 "back up the live page, check course-catalogue.md against it, write section-map.md")
+                           if not sm.exists() else
                            "the command approves it? record `Approved: <date> (user: …)` and go to Stage 2; else stop for it")
             else:
                 res.update(stage=2, state="section map approved", next="build, check, save, page options + SEO, report")
@@ -281,6 +292,9 @@ def one(key, a, show=True):
     r = ranges(G, guide_secs)
     reads.append(r if st not in (0, 1) else G)
     domp = str(C / "DOMAIN.md")
+    if key == "corporate" and st >= 2:              # saving and the push are the leadership mother page's (Elementor)
+        reads.append(ranges(PRODUCTS["leadership"]["guide"], ["Saving on an Elementor", "Push to live"] if st >= 3
+                            else ["Saving on an Elementor"]))
     if st == 0:
         reads += ["shared/NEW-COUNTRY.md", "shared/rules/forms.md", ranges("shared/rules/wordpress-rules.md", ["The sites"])]
         if (folder / "DOMAIN.md").exists():
@@ -291,10 +305,15 @@ def one(key, a, show=True):
                   part_ranges(domp, ["Country part", P["title"]])]
         if key == "courses":
             reads.append("products/corporate-training/fixed-content.json")
-        if key == "leadership" and (ROOT / Pd / "course-catalogue.md").exists():
+        if key in ("leadership", "corporate") and (ROOT / Pd / "course-catalogue.md").exists():
             reads.append(str(Pd / "course-catalogue.md"))
-        idx = Pd / "templates" / "sections" / "index.md"
-        reads.append(str(idx) if (ROOT / idx).exists() else f"(run first: python3 -I shared/tools/slice-mockups.py {Pd})")
+        if key == "corporate":                      # no mock-ups: the domain's leadership page is the design
+            lp = C / "motherpages-leadership"
+            reads.append(str(lp / "DESIGN.md") if (ROOT / lp / "DESIGN.md").exists()
+                         else "products/motherpages-leadership/tools/starter-build.py (no leadership page on this domain yet: its look, Nigeria's)")
+        else:
+            idx = Pd / "templates" / "sections" / "index.md"
+            reads.append(str(idx) if (ROOT / idx).exists() else f"(run first: python3 -I shared/tools/slice-mockups.py {Pd})")
         if (ROOT / Pd / "section-map.md").exists():
             reads.append(str(Pd / "section-map.md"))
     elif st == 2:
@@ -312,6 +331,9 @@ def one(key, a, show=True):
             ref = closest_builder(P["dir"], folder)
             if ref:
                 res["warnings"].append(f"closest finished builder (techniques only, read the parts you need): {ref}")
+        if key == "corporate":
+            res["warnings"].append("the look comes from the domain's leadership builder (else its starter) through "
+                                   "shared/tools/kti_mother.py: never copy its CSS by hand")
     elif st == 3:
         reads += [str(Pd / "DESIGN.md"), last_round(str(Pd / "review-notes.md"))]
         res["warnings"].append("design-rules.md / the checklist only if a tweak touches a rule")
@@ -326,7 +348,7 @@ def one(key, a, show=True):
         if not prompts.exists():                          # writing the prompts: the rules and the photo notes
             reads.append("shared/rules/image-prompt-rules.md")
             if key != "lunch-talks":
-                reads.append(ranges(P["checklist"] if key in ("courses", "leadership") else "products/customized-corporate/rules/customized-checklist.md",
+                reads.append(ranges(P["checklist"] if key in ("courses", "leadership", "corporate") else "products/customized-corporate/rules/customized-checklist.md",
                                     ["Images", "Photos"]))
             if key == "courses":
                 reads.append(ranges("products/customized-corporate/rules/customized-checklist.md", ["Photos"]))

@@ -1,4 +1,4 @@
-// KTI browser helpers: one file for every product (Lunch Talks, Customized, course pages, leadership mother pages).
+// KTI browser helpers: one file for every product (Lunch Talks, Customized, course pages, leadership and corporate mother pages).
 // kti.help() lists them. Avada sites: one Code Block per page. Elementor sites (Nigeria, 2026-12-02): kti.el* below.
 //
 // Install once per site origin (it lives in localStorage, so it survives reloads) with the bridge, never by retyping:
@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-02g';
+kti.version = '2026-12-03a';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -617,7 +617,7 @@ kti.seoMeta = async (id, { title, description, keyphrase, breadcrumbs }) => {
 // Loads the page (logged out, cache-busted) into same-origin iframes of each width and measures inside them.
 const measure = (win, doc) => {
   const vw = doc.documentElement.clientWidth, x = kti.prefix(doc), page = x && doc.querySelector(`.${x}-page`);
-  if (!page) return { width: vw, error: 'no .lt-page / .ct-page / .ctc-page / .ml-page here' };
+  if (!page) return { width: vw, error: 'no .lt-page / .ct-page / .ctc-page / .ml-page / .mc-page here' };
   const pages = [...doc.querySelectorAll(`.${x}-page`)], qa = s => pages.flatMap(p => [...p.querySelectorAll(s)]);   // Elementor: one wrapper per widget
   const name = e => e.id ? '#' + e.id : (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName.toLowerCase());
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && win.getComputedStyle(e).visibility !== 'hidden'; };
@@ -715,7 +715,7 @@ const measure = (win, doc) => {
       return r.width && r.height ? [e.dataset.img, Math.round(r.width), Math.round(r.height)] : null; }).filter(Boolean) };
 };
 kti.prefix = (root = document) => root.querySelector('.ctc-page') ? 'ctc' : root.querySelector('.ct-page') ? 'ct'
-  : root.querySelector('.lt-page') ? 'lt' : root.querySelector('.ml-page') ? 'ml' : null;
+  : root.querySelector('.lt-page') ? 'lt' : root.querySelector('.ml-page') ? 'ml' : root.querySelector('.mc-page') ? 'mc' : null;
 kti.layout = () => measure(window, document);          // this tab, at its own width
 kti.go = sel => { document.querySelector(sel)?.scrollIntoView({ behavior: 'instant', block: 'start' }); return scrollY; };   // before a screenshot (smooth scrolling would show the wrong place)
 // 6 · one item size and one start position in every state of a filtered list (idea 49: Nigeria's course list changed
@@ -820,7 +820,7 @@ kti.check = async (url, { loggedOut = true } = {}) => {
   const og = d.querySelector('meta[property="og:image"]')?.content || null;
   const hero = d.querySelector(`${P} [data-img="IMG-01"] img`)?.getAttribute('src') || null;
   const out = {
-    product: { lt: 'lunch-talks', ct: 'customized-corporate', ctc: 'corporate-training', ml: 'motherpages-leadership' }[x], http: r.status,
+    product: { lt: 'lunch-talks', ct: 'customized-corporate', ctc: 'corporate-training', ml: 'motherpages-leadership', mc: 'motherpages-corporate' }[x], http: r.status,
     wrappers: pages.length, elementor: !!d.querySelector('.elementor-widget-html, .elementor-widget-shortcode'),
     h1: q('h1'), h1text: d.querySelector('h1')?.textContent.trim(), title: d.title,
     faq: q(`details.${x}-faq`), faqOpen: q(`details.${x}-faq[open]`), standins: mine('[data-standin]'), placeholders: mine('[data-placeholder]'),

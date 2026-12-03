@@ -5,7 +5,8 @@ pipeline isn't built yet, so every job guide and tool here assumes Avada. On an 
 tell the user. Don't improvise an Elementor build.
 **Exception (user, 2026-12-02):** the leadership mother page (`products/motherpages-leadership/`) starts on Nigeria, an
 Elementor domain: its job guide → *Saving on an Elementor site* is the one Elementor method so far (a draft page of
-Elementor HTML / shortcode widgets, the Nigeria Customized page's pattern). The other products still stop.
+Elementor HTML / shortcode widgets, the Nigeria Customized page's pattern). The corporate mother page
+(`products/motherpages-corporate/`, user 2026-12-03) saves the same way. The other products still stop.
 
 **User, 2026-11-21:** the builder is the only difference between old and new domains. It doesn't affect which site is
 used as a reference (e.g. the Nigeria Customized form, the Pakistan exports): forms, content and other references work

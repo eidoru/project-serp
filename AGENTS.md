@@ -10,7 +10,8 @@ root, and every path in every file is written from here.**
 | Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/lunch-talk <Country> …` |
 | Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> […]` | `/customized-page <Country> …` |
 | Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> […]` | `/course-page <Country> …` |
-| Leadership mother page (*motherpages-leadership*) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/leadership-page <Country> …` |
+| Leadership mother page (*motherpages-leadership*) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-leadership <Country> …` |
+| Corporate mother page (*motherpages-corporate*: the corporate training courses hub, no mock-ups) | `products/motherpages-corporate/CORPORATE-PAGE.md` | `Corporate page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-corporate <Country> …` |
 | **All three pages of a country** (one change list) | `shared/PIPELINE.md` → All three pages at once | `All pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-pages <Country> …` |
 
 Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
@@ -44,7 +45,7 @@ shared/
 ├── rules/             ← design, layout, content, fidelity, footer, forms, image prompts, WordPress, SVG styles
 ├── tools/             ← job.py, bridge.py, kti-browser.js, new-country.py, the builders' modules, the checkers
 └── archive/           ← finished project documents
-products/<product>/    ← lunch-talks · customized-corporate · corporate-training · motherpages-leadership
+products/<product>/    ← lunch-talks · customized-corporate · corporate-training · motherpages-leadership · motherpages-corporate
 ├── <JOB>.md           ← this product's specifics: page, words, defaults, stage notes
 ├── PROMPT.md          ← kickoff prompts for the user
 ├── rules/             ← the checklist (and fixed words: fixed-content.json for courses)

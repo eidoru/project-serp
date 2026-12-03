@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Corporate mother page: the course catalogue from the domain's live corporate training courses hub (Stage 0 / 1).
+
+  python3 -I products/motherpages-corporate/tools/hub-catalogue.py <Country> <hub.html> [--write]
+
+<hub.html> is the hub page as served (saved with curl, or the backup's rendered HTML). The hub lists every course of
+the domain in category tabs (Nigeria: Elementor toggle/tabs widget, 14 tabs, ids elementor-tab-title-<n>). Prints a
+summary; --write writes countries/<Country>/motherpages-corporate/course-catalogue.md (never over an existing one).
+Each course: its name (the link text without "Training Course in <Country>"), its URL and the first sentence of the
+hub's own description. Categories keep the hub's order and its tab number (the old #elementor-tab-title-<n> links of
+the site footer and other pages still open that category on the new page). Written 2026-12-03 (user: motherpages-corporate).
+"""
+import html, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def clean(s):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def first_sentence(s, limit=170):
+    s = re.sub(r"\s*Click here for a complete course overview.*$", "", s).strip()
+    m = re.match(r"(.+?[.!?])(\s|$)", s)
+    out = (m.group(1) if m else s).strip()
+    return out if len(out) <= limit else out[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with", "vs"}
+UPPER = {"abc", "abcd", "b2b", "b2c", "crm", "hr", "it", "kpi", "kpis", "ms", "pr", "roi", "seo", "smart", "swot", "pestle",
+         "ai", "csr", "esg", "okr", "okrs", "ux", "ui", "nlp", "sop", "sops", "pmp", "tqm", "myob", "eq"}
+
+
+def tidy(name):
+    """The hub's names are Title Cased by hand ("Coaching, Counselling And Mentoring"): small words lower case (not the
+    first), known acronyms upper case, "21’St" → "21st". Kept otherwise as the hub writes them."""
+    name = re.sub(r"\b([A-Z]) ([a-z]{2,})", r"\1\2", name)        # "H andling" (split by the hub's markup)
+    name = re.sub(r"(\d+)[’']?\s*(st|nd|rd|th)\b", lambda m: m.group(1) + m.group(2).lower(), name, flags=re.I)
+    out = []
+    for i, w in enumerate(name.split(" ")):
+        core = re.sub(r"[^\w&]", "", w).lower()
+        if core in UPPER:
+            w = re.sub(re.escape(core), core.upper(), w, flags=re.I)
+        elif i and core in SMALL and not out[-1].endswith((":", "–", "-")):
+            w = w.lower()
+        out.append(w)
+    name = " ".join(out)
+    name = re.sub(r"([’'])S\b", r"\1s", name)                             # "Team’S" → "Team’s"
+    return re.sub(r"\b(OKR|KPI|SOP)S\b", r"\1s", name)                       # "OKRS" → "OKRs"
+
+
+def parse(text, country):
+    tail = re.compile(rf"\s*(Training\s*C\s*ourse|Course)(\s+in\s+{re.escape(country)})?\.?\s*$", re.I)
+    titles = dict(re.findall(r'id="elementor-tab-title-(\d+)"[^>]*>(.*?)</div>', text, re.S))
+    cats = []
+    for tab, body in re.findall(r'id="elementor-tab-content-(\d+)"[^>]*>(.*?)(?=<div[^>]*id="elementor-tab-(?:title|content)-|</section>|\Z)', text, re.S):
+        name = re.sub(rf"\s*(Skills?\s+)?Training\s+Courses\s+in\s+{re.escape(country)}\s*$", "", clean(titles.get(tab, "")), flags=re.I)
+        courses, seen = [], set()
+        for li in re.findall(r"<li\b[^>]*>(.*?)</li>", body, re.S):
+            a = re.search(r'<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', li, re.S)
+            if not a or "training-course" not in a.group(1):
+                continue
+            url = re.sub(r"^https?://[^/]+", "", a.group(1).strip())
+            if url in seen:
+                continue
+            seen.add(url)
+            cname = tidy(tail.sub("", clean(a.group(2)).rstrip(". ")))
+            courses.append({"name": cname, "url": url, "line": first_sentence(clean(li[:a.start()]))})
+        cats.append({"tab": tab, "name": name, "courses": courses})
+    return cats
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 2:
+        sys.exit(__doc__)
+    country, src = args
+    cats = parse(Path(src).read_text(encoding="utf-8"), country)
+    urls = [c["url"] for k in cats for c in k["courses"]]
+    uniq = len(set(urls))
+    for k in cats:
+        print(f'{k["tab"]:>6} {len(k["courses"]):3}  {k["name"]}')
+    print(f"{len(cats)} categories · {len(urls)} listings · {uniq} unique courses")
+    if "--write" not in sys.argv:
+        return
+    out = ROOT / "countries" / country.replace(" ", "-") / "motherpages-corporate" / "course-catalogue.md"
+    if out.exists():
+        sys.exit(f"{out.relative_to(ROOT)} exists: edit it by hand (it is the build's only source)")
+    lines = [f"# {country} · corporate course catalogue", "",
+             f"Every course of the live corporate training courses hub, in its own categories and order (read by "
+             f"`products/motherpages-corporate/tools/hub-catalogue.py`). Names without \"Training Course in {country}\"; "
+             "the line is the first sentence of the hub's own description. **The build reads this file**: change it here, "
+             "never in the builder. `Tab` = the hub's old tab number (`#elementor-tab-title-<tab>` links still open the "
+             "category). A course listed in two categories appears in both; the page counts it once.", "",
+             f"**{uniq} courses in {len(cats)} categories** ({len(urls)} listings).", ""]
+    for i, k in enumerate(cats, 1):
+        lines += [f"## {i} · {k['name']} ({len(k['courses'])})", f"Tab {k['tab']}. (one line about the category: written at Stage 1)", "",
+                  "| Course | URL | Line |", "|---|---|---|"]
+        lines += [f"| {c['name']} | `{c['url']}` | {c['line'].replace('|', '/')} |" for c in k["courses"]]
+        lines.append("")
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print("wrote", out.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

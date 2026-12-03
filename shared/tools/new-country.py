@@ -2,7 +2,7 @@
 """Set up and check a country for any KTI page product (Stage 0, see shared/NEW-COUNTRY.md).
 
   python3 -I shared/tools/new-country.py new "<Country>" [--subdomain S] [--iso2 xx --iso3 XXX] [--dry-run] [--json]
-  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership> "<Country>" [--templates DIR] [--dry-run] [--json]
+  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership|corporate> "<Country>" [--templates DIR] [--dry-run] [--json]
   python3 -I shared/tools/new-country.py check "<Country>" [--json]
 
 new          country part: countries/<Country>/DOMAIN.md (from shared/DOMAIN-TEMPLATE.md) + map/map-config.json
@@ -50,13 +50,22 @@ PRODUCTS = {
                   "featured image · yoast"},
         "form": {"enquiry form id"},
     },
+    # Corporate mother page (products/motherpages-corporate, user 2026-12-03): the domain's corporate training courses hub
+    # rebuilt in the leadership mother page's look; draft page first, pushed to the live hub on the user's word.
+    "corporate": {
+        "dir": "motherpages-corporate", "title": "Corporate Mother Page",
+        "later": {"status", "draft post id", "draft edit url", "draft preview url", "pushed to live", "final images",
+                  "featured image · yoast"},
+        "form": {"enquiry form id"},
+        "mockups": False,          # no template images: the domain's leadership mother page is the design (user)
+    },
 }
 TITLES = {p["title"]: k for k, p in PRODUCTS.items()}
 # Country-part rows that only some products need (checked when one of those products is on the country).
 NEEDED_BY = {"contact details": {"courses"}, "national goal or vision": {"courses"}, "key sectors": {"courses"}}
 # Products whose pages draw the country map (N7). A country with only other products (the leadership mother page has no
 # map, 2026-12-02) reports a missing map as info, not as an open item.
-MAP_NEEDED_BY = {"lunch-talks", "customized", "courses"}
+MAP_NEEDED_BY = {"lunch-talks", "customized", "courses", "corporate"}
 # Country-part rows that may stay open (info only).
 OPTIONAL = {"wordpress", "other plugins", "photo style", "new page url (create)", "new page url",
             "page option field names", "map borders approved", "revisions"}
@@ -234,7 +243,8 @@ def cmd_add(a):
                 if not a.dry_run:
                     shutil.copy2(f, dst)
     elif not any((p / "templates").glob("template-*.png")) if (p / "templates").exists() else True:
-        warn.append(f"no mock-ups yet: put them in {(p / 'templates').relative_to(ROOT)}/ (or pass --templates)")
+        if prod.get("mockups", True):
+            warn.append(f"no mock-ups yet: put them in {(p / 'templates').relative_to(ROOT)}/ (or pass --templates)")
     if a.product == "customized" and re.search(r"customized-corporate-training-in-", dom):
         warn.append("DOMAIN.md already names a Customized page URL: check none exists before building (N5)")
     emit({"ok": True, "exit": 0, "country": country, "folder": str(p.relative_to(ROOT)), "info": o.info,
@@ -320,7 +330,7 @@ def check_result(folder):
         if not p.exists():
             issues.append({"part": key, "step": "N1", "msg": f"folder {p.relative_to(ROOT)}/ is missing: run add-product"})
             continue
-        if not any(p.glob("templates/template-*.png")):
+        if prod.get("mockups", True) and not any(p.glob("templates/template-*.png")):
             warn.append(f"{key}: no mock-ups in {(p / 'templates').relative_to(ROOT)}/ (needed for Stage 1)")
         status = next((v for _, f, v in rows(text) if norm(f) == "status"), "")
         if re.search(r"\b(live|built|draft|signed off|done)\b", status, re.I) and not (p / "audit-log.md").exists():

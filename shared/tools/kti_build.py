@@ -18,7 +18,7 @@ import json, math, os, re
 GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"   # stand-in src before lazy load
 PRODUCT_TITLES = {"lunch-talks": "Lunch Talks", "customized-corporate": "Customized Corporate Training",
                   "corporate-training": "Corporate Training Courses",
-                  "motherpages-leadership": "Leadership Mother Page"}
+                  "motherpages-leadership": "Leadership Mother Page", "motherpages-corporate": "Corporate Mother Page"}
 
 
 # ---------------------------------------------------------------- DOMAIN.md

@@ -153,3 +153,26 @@ any other answer here with its date.
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+
+---
+
+# Corporate Mother Page
+| Field | Value |
+|---|---|
+| Status | not started |
+| Page title (= H1) | Corporate Training Courses in <Country> |
+| Live page URL | https://<country>.knowlesti.com/corporate-training-courses-in-<country-slug>/ |
+| Live post ID | ← the existing hub page, look it up (Stage 0); never edited until the user says "push to live" |
+| Live page builder | (Elementor / Avada Code Block / other: how the live page is stored; Nigeria: Elementor toggle widget, one tab per category) |
+| Draft slug | corporate-training-courses-in-<country-slug>-draft |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://<country>.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://<country>.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | (a copy of the domain's leadership enquiry form with its own subject: `products/motherpages-corporate/CORPORATE-PAGE.md` → Defaults) |
+| Courses and categories | (the live hub's courses and categories: counts + `P/course-catalogue.md`) |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.

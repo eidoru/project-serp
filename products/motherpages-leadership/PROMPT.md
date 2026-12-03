@@ -2,11 +2,11 @@
 
 Each prompt starts a **fresh session** at the project root. Put every answer in the prompt: the agent uses the defaults
 (`LEADERSHIP-PAGE.md` → Defaults) for anything you leave out and asks nothing midway. A checkpoint's answer goes into
-the **next** session's prompt. Any agent: write `Leadership page job: <Country> …` instead of `/leadership-page <Country> …`.
+the **next** session's prompt. Any agent: write `Leadership page job: <Country> …` instead of `/motherpages-leadership <Country> …`.
 
 ## 1 · Intake (Stage 0 if needed + the backup + the section map)
 ```
-/leadership-page <Country> — new job.
+/motherpages-leadership <Country> — new job.
 Mock-ups: countries/<Country>/motherpages-leadership/templates/ (or "use the Nigeria design").
 Answers (leave a line out to use the default):
 - Look: the Nigeria page in this domain's colours (default) | like <reference page URL> (structure / colours / both)
@@ -19,14 +19,14 @@ Ends with the live page backed up, `course-catalogue.md` and `section-map.md` (S
 
 ## 2 · Build the draft (Stage 2)
 ```
-/leadership-page <Country> — section map approved. <Changes …>
+/motherpages-leadership <Country> — section map approved. <Changes …>
 ```
 The agent creates the **draft page**, saves it, sets SEO and page options, and checks it at 5 widths through the preview
 link. The live page is not touched.
 
 ## 3 · Tweaks (Stage 3; one numbered list per session)
 ```
-/leadership-page <Country> tweaks — full check
+/motherpages-leadership <Country> tweaks — full check
 1. Hero — …
 2. Catalogue — …
 ```
@@ -34,19 +34,19 @@ Every tweak is saved on the draft. Add `push to live` as a last line when you ar
 
 ## 4 · Push to live
 ```
-/leadership-page <Country> push — push the draft to the live page.
+/motherpages-leadership <Country> push — push the draft to the live page.
 ```
 The draft's content replaces the live page's content (the old one stays in `live-page.json` / `live-page.html` and in
 WordPress revisions). The live slug and Yoast fields stay unless you say otherwise.
 
 ## 5 · Photos (Stage 4, the last)
 ```
-/leadership-page <Country> — layout signed off; write the image prompts.
-/leadership-page <Country> — images uploaded.
+/motherpages-leadership <Country> — layout signed off; write the image prompts.
+/motherpages-leadership <Country> — images uploaded.
 ```
 
 ## Other
-- Status: `/leadership-page <Country> status` · audit (read-only): `/leadership-page <Country> audit`.
+- Status: `/motherpages-leadership <Country> status` · audit (read-only): `/motherpages-leadership <Country> audit`.
 - SVG-style cards for a tedious section (e.g. a topic or course grid): `Apply SVG style <A wave banner | B scene tile |
   C course card | D icon scene> on <section>` (`shared/rules/svg-style-guide.md`; D: backdrop by `shared/tools/kti_cardart.py`, icons drawn per topic, its library only a guide).
 - The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).

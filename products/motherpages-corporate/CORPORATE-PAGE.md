@@ -1,0 +1,119 @@
+# Corporate mother page job (any country, any agent)
+
+**Start:** `Corporate page job: <Country> [stage 0–4 | tweaks | push | status | audit] [answers]` (Claude Code:
+`/motherpages-corporate <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-corporate/PROMPT.md`.
+Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py corporate <Country>` finds the stage and
+lists what to read. This file holds only what is special to the corporate mother page. `C` = `countries/<Country>/`,
+`P` = `C/motherpages-corporate/`. First written 2026-12-03 from the user's request (Nigeria):
+
+> *"Just like /leadership-page this one is called motherpages-corporate … You will work on
+> https://nigeria.knowlesti.com/corporate-training-courses-in-nigeria/ and you will base those contents for the new
+> design. Just follow the look and feel of https://nigeria.knowlesti.com/leadership-training-courses-in-nigeria/ as I was
+> told to just replicate the design … although there are several links grouped into categories, I hope you can find a good
+> way of displaying it while keeping the style look similar … motherpages-corporate does not have a template images,
+> unless specified by the user."*
+
+## About the corporate mother page
+- **What it is:** the domain's **corporate training courses hub**, *Corporate Training Courses in <Country>* (usual slug
+  `corporate-training-courses-in-<country>`): the mother page of **every** course of the domain, grouped in categories
+  (Nigeria: 281 courses in 14 categories, post 120). The site footer, the menus and other pages link to it, some to its
+  category tabs (`#elementor-tab-title-<n>`). One per domain.
+- **Two pages**, as the leadership mother page (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → About): a **draft
+  page** the agent creates (`corporate-training-courses-in-<country>-draft`, title "Corporate Training Courses in
+  <Country> (Draft)"), where every change is saved; the **live page**, backed up at Stage 1 and untouched until the user
+  says **"push to live"**.
+- **No mock-ups** (user, 2026-12-03). The design is the **domain's leadership mother page**, replicated: same sections
+  where they fit, same parts, same colours, same fonts. Mock-ups come only if the user supplies them (then they win for
+  the look, as in the other products). `P/templates/` stays empty otherwise.
+- **The words:** the checklist (`rules/corporate-checklist.md`) decides what each section holds · the **live hub** gives
+  the real courses and categories → `P/course-catalogue.md` (made by `tools/hub-catalogue.py`, then checked) · the
+  leadership page's wording where a section is the same, re-written for corporate training as a whole · new copy only to
+  fill a gap. The live hub's intro text is **never reused** (Nigeria's still describes Austria: Vienna, the Alps).
+- **Never invent proof** (`shared/rules/content-rules.md` → Honesty): no client counts, ratings or results; the course and
+  category counts are the real counts; the reviews are the real ones the leadership page uses.
+
+## About the look: how it stays the leadership page’s
+- `shared/tools/kti_mother.py` reads the design **at build time** from `C/motherpages-leadership/build-page.py` (the
+  domain's own leadership builder), else from `products/motherpages-leadership/tools/starter-build.py`: the reference
+  stylesheet recoloured to the domain (`recolour_hex`), the leadership CSS layer with `ml-` renamed `mc-`, the icons and
+  the markup helpers. **Never copy that CSS into the corporate builder.** A leadership tweak reaches this page at its next
+  build; the corporate builder's own layer (`OWN`) holds only what the leadership page has no part for.
+- So the order on a new domain is: **the leadership page first** (its look settled and signed off), then this page. If a
+  domain has no leadership page, the leadership starter's look (Nigeria's, recoloured by its starter's palette mapping)
+  is used and the Intake report says so.
+- A later leadership look tweak does not change the corporate page on the site by itself: rebuilding and saving it is a
+  corporate tweak round (Stage 3), on the user's word.
+
+## About the categories: how ~280 courses are shown (user, 2026-12-03: "find a good way of displaying it")
+1. **Category cards** right under the hero (`#mc-categories`): one card per hub category in the leadership featured
+   cards' shape (deep strip with a white + amber icon, course count, name, one line); a card opens its category in the
+   catalogue below (no page load). A last card in deep green, *Not sure where to start?*, goes to the enquiry.
+2. **The catalogue** (`#mc-catalogue`): the leadership area list + paged list, scaled up. All + every category on the
+   left (the list's height: `ROWS` = about 0.75 × the buttons, Nigeria 11), every course **once**, A–Z, numbered per view,
+   paged sideways, search over every course, a pager with dots up to 9 pages and "Page n of N" beyond. Phones: the
+   categories become one scrolling row of chips, 8 rows a page.
+3. **Old links keep working:** `#elementor-tab-title-<tab>` (and `-content-`) opens that category (the tab number is
+   in the catalogue). Check it at Stage 2 with the site footer's "View All Categories" link.
+4. A course in two categories is listed once and shows in both filters; the counts on cards and buttons are per
+   category, the total is unique courses.
+
+## What differs from the leadership mother page
+| Topic | Corporate mother page |
+|---|---|
+| Page | the domain's corporate training courses hub; draft first, "push to live" onto it |
+| H1 | "Corporate Training Courses in [Country]" (two lines, "in [Country]" in the accent); hero eyebrow "Corporate training for [demonym] organisations" (U23: product label) |
+| Sections | 19 + enquiry + footer (`rules/corporate-checklist.md`); the leadership-only sections (compare, journey, skills, insights, level legend) are left out |
+| Courses | every course of the hub, in its own categories, from `P/course-catalogue.md` (the build's only source); no levels |
+| Form | a **new corporate form** per domain: the domain's leadership enquiry form exported, renamed "Corporate Enquiry (<Country>)", subject "Corporate Training Enquiry (<Country>)", imported (`shared/rules/forms.md`); reCAPTCHA kept |
+| Related | "More ways to train": the domain's leadership mother page, Customized page and Lunch Talks hub (real pages) |
+| Wrapper · ids | `.mc-page` · `mc-…` (the leadership classes `klw-` / `kaf-` are shared) |
+| Photos | 2 (hero, CTA band), as the leadership page today |
+
+Everything else is the leadership mother page's: saving on an Elementor site (the three widget parts, `kti.elCreate`,
+`kti.elPut`, `kti.elFlush`, `kti.seoMeta`), the push (`kti.push`), the enquiry block, the FAQ, the map block:
+`products/motherpages-leadership/LEADERSHIP-PAGE.md` → *Saving on an Elementor site* and *Push to live*.
+
+## Defaults (no questions; the job command may change any of them)
+| # | Decision | Default |
+|---|---|---|
+| 1 | Look | the domain's leadership mother page (no mock-ups) |
+| 2 | Draft | a new draft page, slug `corporate-training-courses-in-<country>-draft`, title "Corporate Training Courses in <Country> (Draft)" |
+| 3 | Live page | backed up at Stage 1, untouched until "push to live"; the push keeps its title, slug and Yoast title |
+| 4 | Courses | every course and category of the live hub, the hub's order of categories, courses A–Z; names tidied (`hub-catalogue.py`: small words, acronyms) and obvious typos fixed (Nigeria: "Meditation" → Mediation), each change listed in the catalogue |
+| 5 | Category names and lines | the hub's tab titles without "Training Courses in <Country>"; one new line each (Stage 1 open question) |
+| 6 | Form | the new corporate form (above), before the closing CTA |
+| 7 | Testimonials | the 3 real reviews the domain's leadership page shows |
+| 8 | Stats | none unless published; the course and category counts are real |
+| 9 | Photos | stand-ins from `DOMAIN.md` → Stand-in images, different from the leadership page's where the site has others; Stage 4 on the user's word |
+| 10 | Spelling | the domain's (Nigeria: UK) |
+| 11 | Footer | the site's own footer (Elementor sites); Avada: the in-page global footer |
+
+## Stage notes
+### Stage 0
+- Product part of `DOMAIN.md`: the live hub (post ID, builder, its tabs), the draft slug free, the corporate form (N6).
+- `python3 -I products/motherpages-corporate/tools/hub-catalogue.py <Country> <hub.html> --write`: the catalogue from the
+  hub as served (`curl` of the public page is enough). Look over the names it prints, then fix what it could not (a
+  name split by the hub's markup, an acronym): in the catalogue, never in the builder.
+
+### Stage 1
+- **Back up the live page** first (Elementor: `P/live-page.json`, as the leadership page did; Avada: `P/live-page.html`).
+- Check `P/course-catalogue.md` against the backup (the same courses and tabs) and every link for content
+  (`kti.siteCheck`, the leadership page's way); dead links are listed, not shown.
+- `section-map.md`: no mock-up column; per section the leadership section it copies and the words' source. SEO keyphrase
+  "corporate training courses in <Country>", SEO title and breadcrumb = the H1.
+- Open questions to list (with their defaults): the category lines, the popular six, the stand-in photos, the
+  corporate form's subject.
+
+### Stage 2
+- Copy `products/motherpages-corporate/tools/starter-build.py` to `P/build-page.py` (a test build needs no copy:
+  `python3 -I products/motherpages-corporate/tools/starter-build.py <Country> <out.html>`). Change only the domain's
+  words (`DEMONYM`, places), `PHOTOS` and `CAT_ICON` (a hub with other categories). `DESIGN.md` → *Build values*:
+  `VARS` (this page's own layer), `ICONS`, `ZONE`, the leadership page's colours.
+- Create the draft with `kti.elCreate` (Elementor) / `kti.create` (Avada), then `kti.seoMeta` / the editor once.
+- Every report checks the catalogue: `kti.report(<preview>, widths, {loggedOut: false, filters: [{buttons: '.kaf-fb',
+  items: '.kaf-list li'}]})`. Check by hand once: a category card opens its category; `#elementor-tab-title-<n>` opens
+  it; search finds a course in a closed category.
+
+### Stage 4
+- File names `corporate-training-<country>-<section>.webp`. Photo rules as Customized
+  (`products/customized-corporate/rules/customized-checklist.md` → Photos).
