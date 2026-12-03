@@ -165,12 +165,32 @@ share its layout).
 .mlt-page .alt-sel select:focus{outline:0;border-color:#B1370B;box-shadow:0 0 0 3px rgba(177,55,11,.18)}
 ```
 
+**Follow-up 3 (same day): a redesign, not a re-skin.** User: *"None satisfy me. Can you suggest a redesign of the
+directory look?"* So D–G and A–C (all skins of one idea: a filter row over a paged grid of tiles) are set aside.
+Three new **structures**, built in the page tab from the real 231 talks and 10 areas (DOM only, nothing saved), in one
+comparison image (now · 1 · 2 · 3 at 1440). The heading and search stay as they are in all three.
+1. **Area mosaic:** 10 area cards, 5 × 2 (5px area-colour top line, tinted icon square, "40 TALKS", the area name, its
+   first 3 talks in small grey lines, "See all 40 →"). A click marks the card and opens a **midnight panel** under the
+   grid: icon, area name, "15 lunch talks, A to Z", Close, then every talk of the area as a link with a sunflower arrow
+   in 3 columns. Areas first, talks second; no pager. Search would open a results panel the same way.
+2. **A–Z index:** one white box: a midnight **jump bar** (#, A–Z; letters with no talk greyed, the current one
+   sunflower), a cream **colour key** (dot + area name, a click shows only that area), then every talk as a plain link
+   with an area-colour dot, grouped under big tangerine letters, 3 columns, scrolling inside the box (540px high). All
+   231 talks are one scroll away; no cards, no pager.
+3. **Area shelves:** one row per area: a tinted header block on the left (icon, name, "40 talks", "See all →") and a
+   **sideways track** of that area's talks (cream cards, name + "View talk"), a fade and a midnight arrow on the right.
+   4 areas show, then "Show all 10 areas". Browsing feels like a menu by course.
+Each needs new markup and JS in `build-page.py` (the area and talk data are already in the builder), so a pick is
+built properly there and saved with `kti.elPut` (never re-pasted over tweaks: only the directory part changes, by
+`kti.edit`). Phone and tablet layouts are not drawn yet: 1 → cards 2 a row, the panel 1 column; 2 → one column,
+the jump bar scrolls; 3 → the header above its track.
+
 **Checks:** `kti.layoutAt` (signed in) at 375 / 768 / 1440 with the directory filters: no problems; the search input has
 no border or fill of its own at every width.
 
 **Still open** (default · where recorded): 1–6 as in Stage 2 below, plus 7. the directory look: keep the current one
-until the user picks tiles (A / B / C) and a filter (D / E / F / G) (the lunch menu was declined) (default:
-keep · here).
+until the user picks a redesign (1 mosaic / 2 index / 3 shelves); the skins A–G and the lunch menu were
+declined (default: keep · here).
 
 ## Stage 2 · build (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462
 
