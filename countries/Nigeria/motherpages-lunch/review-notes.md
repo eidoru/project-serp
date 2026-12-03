@@ -42,11 +42,70 @@ a before and after preview image."*
    ```
    `ICON` = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-4.6A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z'/%3E%3Cpath d='M8 10h8M8 14h5'/%3E%3C/svg%3E")`
 
+**Follow-up (same day):** the user did not like the lunch menu (*"I don't like it. Suggest more."*). Three more looks,
+again DOM only in the page tab, shown in one comparison image (now · A · B · C at 1440); nothing saved:
+- **A · Colour blocks:** tiles tinted in their area colour (no border, 18px corners), the area as a white pill, a round
+  arrow in the area colour at the bottom right; the chips become one row of underlined tabs (12.5px to fit all 11 at
+  1440: tight; on smaller widths the row scrolls sideways).
+- **B · Lunch tickets:** each tile a ticket: a 58px stub in the area colour with a white talk-bubble icon, a dashed
+  perforation with two notches, the text on white; chips tinted in their own area colour, the chosen one filled.
+- **C · Midnight board:** the whole directory on a midnight panel (the hero's colour): glass tiles with a 3px area-colour
+  top line, white names, sunflower "View talk", tangerine for the chosen chip; the pager in white.
+Each is only CSS on top of the current layer (same markup, JS, 12 a page). Phone and tablet widths are not drawn yet.
+```css
+/* A */
+.mlt-page .mlt-dir .mlt-chips{flex-wrap:nowrap;gap:0 10px;justify-content:space-between;margin:0 0 22px;padding:0;border-bottom:2px solid #F1DFD2;overflow-x:auto;scrollbar-width:none}
+.mlt-page .mlt-dir .mlt-chips>li{flex:0 0 auto}
+.mlt-page .mlt-dir .mlt-chip{padding:10px 0 12px;font-size:12.5px;margin-bottom:-2px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#6B6470;white-space:nowrap}
+.mlt-page .mlt-dir .mlt-chip i{display:none}
+.mlt-page .mlt-dir .mlt-chip:hover{transform:none;color:#1B2440;border-bottom-color:#F1DFD2}
+.mlt-page .mlt-dir .mlt-chip.is-on{background:none;color:#1B2440;border-bottom-color:#C8461B}
+.mlt-page .mlt-dir .mlt-chip.is-on b{color:#B93E14}
+.mlt-page .mlt-dir .mlt-tiles{gap:16px}
+.mlt-page .mlt-dir .mlt-tile{padding:16px 20px;border:0;border-radius:18px;background:color-mix(in srgb,var(--c) 9%,#fff)}
+.mlt-page .mlt-dir .mlt-tile::before{display:none}
+.mlt-page .mlt-dir .mlt-tile__ar{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#fff;box-shadow:0 1px 0 color-mix(in srgb,var(--c) 20%,#fff)}
+.mlt-page .mlt-dir .mlt-tile b{margin-top:10px;padding-right:40px}
+.mlt-page .mlt-dir .mlt-tile em{position:absolute;right:16px;bottom:16px;width:34px;height:34px;padding:0;gap:0;justify-content:center;border-radius:50%;font-size:0;background:var(--c);color:#fff}
+.mlt-page .mlt-dir .mlt-tile:hover{border-color:transparent;box-shadow:0 18px 30px -22px color-mix(in srgb,var(--c) 75%,transparent)}
+/* B (WICON = ICON above with stroke='white') */
+.mlt-page .mlt-dir .mlt-chip{border-color:transparent;border-radius:10px;background:color-mix(in srgb,var(--c,#1B2440) 11%,#fff);color:#1B2440}
+.mlt-page .mlt-dir .mlt-chip[data-area=all]{background:#F3ECE6}
+.mlt-page .mlt-dir .mlt-chip i{display:none}
+.mlt-page .mlt-dir .mlt-chip b{color:#1B2440;opacity:.6}
+.mlt-page .mlt-dir .mlt-chip:hover{border-color:var(--c,#1B2440)}
+.mlt-page .mlt-dir .mlt-chip.is-on{background:var(--c,#1B2440);border-color:var(--c,#1B2440);color:#fff}
+.mlt-page .mlt-dir .mlt-chip.is-on b{color:#fff;opacity:.85}
+.mlt-page .mlt-dir .mlt-chip[data-area=all].is-on{background:#1B2440}
+.mlt-page .mlt-dir .mlt-tile{padding:14px 18px 14px 80px;border:1px solid #F1DFD2;border-radius:14px;-webkit-mask:radial-gradient(circle 9px at 58px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 58px 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 58px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 58px 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.mlt-page .mlt-dir .mlt-tile::before{width:58px;background:WICON center/26px no-repeat,var(--c)}
+.mlt-page .mlt-dir .mlt-tile::after{content:"";position:absolute;left:58px;top:12px;bottom:12px;border-left:2px dashed #EAD3C3}
+.mlt-page .mlt-dir .mlt-tile:hover{transform:translateY(-3px) rotate(-.4deg)}
+/* C */
+.mlt-page .mlt-dir{padding:26px 28px 20px;border-radius:24px;background:#1B2440 radial-gradient(circle at 100% 0,rgba(200,70,27,.30),transparent 40%)}
+.mlt-page .mlt-dir .mlt-chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.mlt-page .mlt-dir .mlt-chip b{color:rgba(255,255,255,.7)}
+.mlt-page .mlt-dir .mlt-chip i{box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.mlt-page .mlt-dir .mlt-chip:hover{border-color:#FFC043}
+.mlt-page .mlt-dir .mlt-chip.is-on{background:#C8461B;border-color:#C8461B;color:#fff}
+.mlt-page .mlt-dir .mlt-chip.is-on b{color:#FFC043}
+.mlt-page .mlt-dir .mlt-tile{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.05)}
+.mlt-page .mlt-dir .mlt-tile::before{right:0;bottom:auto;width:auto;height:3px}
+.mlt-page .mlt-dir .mlt-tile__ar{color:color-mix(in srgb,var(--c) 40%,#fff)}
+.mlt-page .mlt-dir .mlt-tile b{color:#fff}
+.mlt-page .mlt-dir .mlt-tile em{color:#FFC043}
+.mlt-page .mlt-dir .mlt-tile:hover{background:rgba(255,255,255,.1);border-color:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:none}
+.mlt-page .mlt-dir .mlt-status{color:rgba(255,255,255,.75)} .mlt-page .mlt-dir .mlt-status b{color:#fff}
+.mlt-page .mlt-dir .mlt-pgtxt{color:#fff}
+.mlt-page .mlt-dir .mlt-pgprev,.mlt-page .mlt-dir .mlt-pgnext{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.mlt-page .mlt-dir .mlt-empty{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+```
+
 **Checks:** `kti.layoutAt` (signed in) at 375 / 768 / 1440 with the directory filters: no problems; the search input has
 no border or fill of its own at every width.
 
 **Still open** (default · where recorded): 1–6 as in Stage 2 below, plus 7. the directory look: keep the current one
-until the user picks the proposal (default: keep · here).
+until the user picks one of A / B / C (the lunch menu was declined) (default: keep · here).
 
 ## Stage 2 · build (2026-12-03) · draft 11888, sha bcfcc4e3e3c43462
 
