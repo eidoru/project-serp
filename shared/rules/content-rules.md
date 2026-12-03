@@ -64,6 +64,13 @@ every fix under *Corrections*:
   the Lunch Talk and Customized FAQs). Don't promise prices, guarantees, accreditations or response times KTI hasn't
   published. KTI's standard reply promise: **"within 1 working day"**.
 - **Scenario and example cards** are illustrations of work situations, not case studies: no real company names.
+- **No school or organisation names in course titles or course copy** (user, 2026-12-03, Singapore "Negotiation
+  Mastery: the Harvard Method" page: "Any school/organisation should not be included in our courses due to accreditation
+  conflict, kindly create a neutral course title"): a course is named for what it teaches, never for a university,
+  business school or other organisation (e.g. "the Harvard Method" → "the Principled Method"). The same goes for the H1,
+  course-name rows, headings, body text, disclaimers (write "not affiliated with any university or business school"
+  without naming one) and the Yoast keyphrase and meta description. A published page's slug stays as it is unless the
+  user asks.
 
 ## Placeholders in rules and prompts
 `[Country]` = the domain's country · `[Cities]` = the domain's city list (`DOMAIN.md`).
