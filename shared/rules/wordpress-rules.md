@@ -69,6 +69,10 @@ Qatar. Each site's own facts (versions, template names, header, fonts) are in it
   the H1. The Facebook and X images come from the featured image (Yoast uses it when no social image is set): set the
   **featured image = the hero** at Stage 4 (`kti.finalPhotos` / `kti.settings`). Only if the page has an old Yoast social
   image of its own (the report shows `ogIsHero: false`): clear it or set it to the hero in the editor.
+- **Edits left unsaved for the user are lost on a reload** (knowlesti.sg, 2026-12-03): WordPress's "restore the backup
+  in your browser" brings back only the title and content, never the slug or the Yoast fields, so an Update after a
+  reload saves the text but keeps the old slug and SEO. After the user's Update, read the saved page by REST and set
+  whatever is missing again.
 - **Whenever a featured image is set, Show First Featured Image must be No** (set at Stage 2), or Avada shows the
   featured image as a huge slideshow above the hero (Qatar, 2026-11-18).
 
