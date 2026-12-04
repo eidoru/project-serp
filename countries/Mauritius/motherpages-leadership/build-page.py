@@ -523,12 +523,10 @@ sec("faq", head("Your questions answered", "Frequently asked questions")
 # ================================================================ §21 CTA: the starter's range band (photo right) with the mock-up's words, points and service strip
 cpts = [("layers", f"{N} leadership courses"), ("target", "Practical & relevant"), ("cap", "Experienced facilitators")]
 serv = [("zap", "Fast response"), ("list", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
-# Tweaks 2 (user: "can you redesign ul.mu-serv? It looks odd"): 3 options on the draft (PIPELINE → a redesign item), the
-# next round keeps the pick. A: 4 glass tiles in a row · B: a strip across the band's foot (the mock-up's) · C: 2 × 2 ticks
-SERV_OPTS = "".join(
-    f'<p class="mu-opt">Option {k} · {lab}</p><ul class="mu-serv mu-serv--{k.lower()}">'
-    + "".join(f'<li><span class="mu-serv__ic">{I(i, 20)}</span><span>{x}</span></li>' for i, x in serv) + "</ul>"
-    for k, lab in [("A", "glass tiles"), ("B", "strip across the band"), ("C", "two columns")])
+# Tweaks 2 (user: "can you redesign ul.mu-serv? It looks odd"; picked option C of three, 2026-12-04): two columns of
+# ringed icons under a thin rule
+SERV_OPTS = ('<ul class="mu-serv">' + "".join(f'<li><span class="mu-serv__ic">{I(i, 18)}</span><span>{x}</span></li>' for i, x in serv)
+             + "</ul>")
 sec("cta", f'''<div class="kaf-cta__ph" data-img="BG-01">{pic("BG-01", "50% 45%")}</div><div class="klw-wrap kaf-cta__in">
 <h2>Ready to develop stronger leaders <span>in {COUNTRY}?</span></h2>
 <p>Build leadership capability across your organisation with practical, business-focused training designed for the Mauritian context.</p>
@@ -1039,21 +1037,11 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .kaf-cta__in>.mu-ctas{max-width:none;flex-wrap:nowrap}
 .ml-page .mu-ctas .klw-hbtn{width:auto;padding:0 26px}
 @container klw (max-width:767px){.ml-page .kaf-cta__in>.mu-ctas{flex-wrap:wrap}.ml-page .mu-ctas .klw-hbtn{width:100%}}
-/* Tweaks 2: the service points, 3 options (A glass tiles · B a strip across the band · C two columns) */
-.ml-page .kaf-cta .mu-opt{margin:26px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5fd6d3}
-.ml-page .mu-serv{margin:10px 0 0;padding:0;list-style:none}
+/* Tweaks 2: the service points, two columns of ringed icons under a thin rule (option C, user's pick) */
+.ml-page .mu-serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none}
 .ml-page .mu-serv li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;line-height:1.3;color:#fff}
-.ml-page .mu-serv__ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:rgba(246,107,76,.16);color:#f9a48f}
-.ml-page .mu-serv--a{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ml-page .mu-serv--a li{flex-direction:column;gap:8px;padding:14px 8px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06);text-align:center;font-size:13.5px}
-.ml-page .kaf-cta__in>.mu-serv--b{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;padding:14px 0;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(0,24,50,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ml-page .mu-serv--b li{justify-content:center;padding:4px 16px}
-.ml-page .mu-serv--b li+li{border-left:1px solid rgba(255,255,255,.16)}
-.ml-page .mu-serv--c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
-.ml-page .mu-serv--c .mu-serv__ic{width:30px;height:30px;background:rgba(95,214,211,.14);color:#5fd6d3}
-@container klw (max-width:1000px){.ml-page .mu-serv--a,.ml-page .kaf-cta__in>.mu-serv--b{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.ml-page .mu-serv--b li{justify-content:flex-start;padding:4px 14px}.ml-page .mu-serv--b li+li{border-left:0}}
-@container klw (max-width:640px){.ml-page .kaf-cta__in>.mu-serv--b{grid-template-columns:minmax(0,1fr)}}
-@container klw (max-width:420px){.ml-page .mu-serv--c{grid-template-columns:minmax(0,1fr)}}
+.ml-page .mu-serv__ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(95,214,211,.14);color:#5fd6d3}
+@container klw (max-width:420px){.ml-page .mu-serv{grid-template-columns:minmax(0,1fr)}}
 /* Tweaks 2 (user: "overfitting … very similar sections"): the mock-ups' own shapes, not Nigeria's.
    The tinted sections are the mock-ups' floating rounded panels, inset from the page's edges */
 .ml-page .klw-sec--tint{margin:0 24px;border:1px solid #d9eff3;border-radius:32px;background:linear-gradient(180deg,#e2f5f8 0,#f0fafb 55%,#f7fcfd 100%);box-shadow:0 30px 60px -48px rgba(7,35,70,.45)}

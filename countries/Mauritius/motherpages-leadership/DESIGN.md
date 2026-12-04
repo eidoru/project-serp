@@ -47,8 +47,8 @@ current look only.
 - §11 local: the photo framed on the people (`object-position: 96% 45%`).
 - §12 delivery: an open timeline on the five-colour line (a ringed icon per step, no boxes); phones: the line down the
   left. "What you can expect" stays the starter's panel.
-- §21 CTA: the two buttons on one line (wrapping only under 768px); the service points: **3 options on the draft**
-  (A glass tiles · B a strip across the band · C two columns), the user picks.
+- §21 CTA: the two buttons on one line (wrapping only under 768px); the service points in **two columns** of ringed aqua
+  icons under a thin rule (option C, the user's pick of three; one column ≤420px).
 
 ## Palette (sampled 2026-12-04)
 `pick-colours.py templates/*.png --md`: `#F9FAFC` page (62 %), `#DEF5F8` aqua tint (7.8 %), `#072346` navy (2.7 %),

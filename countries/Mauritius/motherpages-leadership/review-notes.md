@@ -31,8 +31,10 @@ Written down (say "no, one-off" to undo any):
 - `DESIGN.md`: the Tweaks 2 looks (panels, §4, §7, §8, §11, §12, §21).
 - One-off: the compare head height, the photo framing, the CTA button row.
 
-Still open:
-- §21 service points: Option A, B or C (default if not answered: **B**, the mock-up's strip).
+Follow-up (user: *"C"*): the service points keep **option C** (two columns of ringed icons under a thin rule); options
+A and B and the option labels removed. `kti.elPut` 6ea984573de66e85 → **6c047825c6406655**; layout clean at 5 widths.
+
+Still open: nothing.
 
 ## Tweaks 1 (2026-12-04) · session *MP Leadership Training · 2 Build + review* · draft 31314, sha b2e33914b09f5ce2
 
