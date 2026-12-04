@@ -84,7 +84,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
   `motherpages-leadership/live-page.json`, content b1d8521f6809ba1e). `kti.push` lints the draft too: filter only those 2 errors.
   Push 2 2026-12-04: hero photo 12302 (`21st-century-skills-seychelles-hero-v2-scaled.webp`, was 15045 `sc-lead-hero`);
   live rawSha 1aa596a015bd954f. Push 3 2026-12-04: hero eyebrow "Leadership training for every level", no line; live rawSha
-  **c75db732c3441725** (the next push's `expectLive`).
+  **c75db732c3441725**. Tweaks 2 2026-12-04 straight on live (draft trashed): hero fact text "Tailored to your organisation";
+  live sha **ac0df434118d4c9b**.
 
 ---
 

@@ -5,6 +5,17 @@ Stage 4 skipped: 2026-12-04 (user: "No need to write the photo session"): the pa
 15046, CTA backdrop 15047, 3 client logos); no image prompts. Settled at sign-off: the other 18 eyebrows' lines → kept.
 Draft 15039 in the trash: 2026-12-04 (user); later tweaks go straight on live 10624.
 
+## Tweaks 2 (2026-12-04, session *MP Leadership Training · Tweaks 2*), live 10624
+1. *"Shorten the description in Customized to You in the facts strip in the hero so it doesn't wrap to two lines."* →
+   the fourth hero fact's line "Contextualised to your organisation" (209px) wrapped to 2 lines at 320, 1440 and 1920; now
+   **"Tailored to your organisation"** (175px, as wide as "From first-time managers up"). One line at all 5 widths.
+
+Saved straight on live 10624 (draft 15039 is in the trash) with `force` after checking the sha by hand and that the edit adds
+no lint error (the 2 old ones stay). Public page at 320 / 375 / 768 / 1440 / 1920: all four facts on one line, no sideways
+overflow. sha c75db732c3441725 → **ac0df434118d4c9b**.
+**Written down:** this file, `audit-log.md`, `DOMAIN.md` (live sha). One-off: nothing made a rule.
+**Still open:** nothing.
+
 ## Tweaks 1 (2026-12-04, session *MP Leadership Training · Tweaks 1*), draft 15039
 1. *"Change the content width to motherpages-lunch."* → the lunch mother page (draft 15053) keeps `.klw-wrap` at 1240px
    with 24px sides (16px on phones). This page's `.sc2 .w` was 1180px with the same sides: now **1240px**. At 1440 and
