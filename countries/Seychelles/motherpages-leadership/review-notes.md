@@ -36,3 +36,10 @@ Was 15045 `sc-lead-hero.webp` (2400×1000). All three are also used on the 21st 
 **Push 2 (2026-12-04):** draft 1aa596a015bd954f → live 10624 (rawSha acb754e9e48e7c8f → 1aa596a015bd954f). Public page: photo
 12302 at 1440/1920 (hidden at 768 and under, as before), no gap above the hero, 1240px, no overflow.
 **Still open:** nothing.
+
+**Follow-up (same session):** *"Change the eyebrow to fit the contents and remove the horizontal line."* → the hero's eyebrow
+was the only one of the page's 19 that did not describe its section ("Knowles Training Institute"): now **"Leadership
+training for every level"** (the hero copy: new managers through to senior leaders), and its teal line is gone, so the
+eyebrow starts flush with the H1. The other 18 eyebrows keep their line. Wraps to 2 lines at 320/375 (wide letter spacing).
+Draft sha **c75db732c3441725**; live 10624 untouched (1aa596a015bd954f) until "push to live".
+**Still open:** the other 18 eyebrows' lines → default: kept (say so to remove them everywhere).
