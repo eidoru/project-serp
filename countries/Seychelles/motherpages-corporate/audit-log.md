@@ -18,3 +18,5 @@ draft page is created at Stage 2.
 | 11 | 2026-12-04 | 3 | Tweaks 4: hero eyebrow line removed, label "Knowles Training Institute" → "Workplace Training for Teams"; layoutAt clean at 5 widths (sha 4f0e207e305a4778) | draft saved |
 | 12 | 2026-12-04 | 3 | Tweaks 4 follow-up: line removed from all 18 other section labels (user); layoutAt clean at 5 widths (sha 01c541b240226c55) | draft saved |
 | 13 | 2026-12-04 | 3–4 | Signed off (user: "proceed with the other stages"); Stage 4 skipped (user: "No need to write the photo session"), stand-ins 12302 / 12277 / 12280 kept; draft sha 01c541b240226c55 checked, nothing saved; not pushed | nothing |
+| 14 | 2026-12-04 | 3 | Push 1: draft 15057 sha 01c541b240226c55 → live 28 (rawSha 01c541b240226c55, was 93d9533a49cedbce), flushed; Yoast description + keyphrase on 28; report logged out at 5 widths: on-purpose items only | **live** |
+| 15 | 2026-12-04 | 3 | Draft 15057 moved to the trash (user), not deleted permanently; later rounds edit live 28 (sha 01c541b240226c55) | draft trashed |
