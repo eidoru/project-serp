@@ -116,18 +116,18 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 1 done 2026-12-04: section map written, waiting for the user's approval; next: Stage 2 (build the draft) |
+| Status | built 2026-12-04 (draft 15057): Stage 2 done; next: Stage 3 (review and tweaks) |
 | Page title (= H1) | Corporate Training Courses in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/corporate-training-courses-seychelles/ (**no "in"** in the slug; `/corporate-training-courses-in-seychelles/` is a 301 to an old PNG upload, `Corporate-Training-Courses-In-Seychelles.png`). The leadership page and the site footer link to this URL (2026-12-04) |
 | Live post ID | **28** (publish, published 2024-02-15, modified 2026-11-10; WordPress title "Corporate Courses", page `<title>` "Corporate Training Courses in Seychelles"; read from the public REST API 2026-12-04); never edited until the user says "push to live" |
 | Live page builder | Elementor (theme Astra): 3 text-editor widgets (51bc6e5, 6e6ede0, b00d86a: the H1 "Corporate Training Courses in Seychelles" + intro) + a **toggle widget dec563a, 14 tabs** `elementor-tab-title-2331`…`23314` (one per category, each course a paragraph + link: the same 14 tabs as Nigeria's hub) + **WPForms 3582** (2026-12-04); template default. Backed up 2026-12-04 → `motherpages-corporate/live-page.json` (file sha 58b85472148f2d87; `_elementor_data` 218,492 chars, sha b4818f47279fac8e; content sha 93d9533a49cedbce; modified 2026-11-10T06:44:44; Yoast title "Corporate Training Courses in Seychelles", a description, no keyphrase, no breadcrumb title) |
 | Draft slug | corporate-training-courses-in-seychelles-draft (the guide's default; no published page has it, 2026-12-04; drafts are checked signed in at Stage 2) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://seychelles.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **15057** (draft, created 2026-12-04, Stage 2; `kti.elCreate`, layout from 28; Yoast set by `kti.seoMeta`) |
+| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=15057&action=edit |
+| Draft preview URL | https://seychelles.knowlesti.com/?page_id=15057&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **15052** "Corporate Enquiry (Seychelles)" (2026-12-04, user: "form: copy of lunch form 15051"): the live leadership page 10624 has **no form of its own** (its "Send an Enquiry" buttons link to `/contact/`, WPForms 9397), so the lunch mother page's form **15051** was exported (sha 42b4a9d70b88dad1) and imported with only its name, slug `corporate-enquiry-seychelles`, subject *Corporate Training Enquiry (Seychelles)*, the email's heading and its accent colour (#B12F67 → the leadership page's teal #0F8B8D) changed; same fields (Name · Email · Contact Number `sc` · Message · Consent · reCAPTCHA · "Submit enquiry"), to contact@knowlesti.sg, from Knowles Training Institute Seychelles · clyde@ssgc.group; `check-form.py` OK; the re-export equals the imported file (sha 83ae42bf640eccec) |
-| Stand-ins (this page) | 12293 and 12281 (2026-12-04: the lunch mother page uses 12317, 12318, 12301) |
+| Stand-ins (this page) | 12293 (hero) and 12281 (CTA) (2026-12-04: the lunch mother page uses 12317, 12318, 12301); 12283 (La Digue coast, from the Customized page) in the local section, approved with the section map |
 | Map | none (user, 2026-12-04: "map: none, as the leadership page"): the local section shows a photo beside the delivery cards, as the live leadership page's *in the Seychelles context*; so `new-country.py check` needs no country map for this product |
 | Courses and categories | **280 courses in 14 categories** (281 listings: *Project Management Skills* is in Leadership and Organisational Skills; same split as Nigeria): `motherpages-corporate/course-catalogue.md`, from the public hub 2026-12-04 (category names and lines as Nigeria's, the missed *Digital Storytelling* added, the footer's 8 links taken out of Teamwork); checked at Stage 1 against the backup (every tab's links) and every link (280 of 280: 200 with content, no redirects); 5 names aligned |
 | Final images | |
