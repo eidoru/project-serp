@@ -52,5 +52,6 @@ WordPress revisions). The live slug and Yoast title stay unless you say otherwis
 
 ## Other
 - Status: `/motherpages-lunch <Country> status` · audit (read-only): `/motherpages-lunch <Country> audit`.
-- SVG-style cards for a tedious section: `Apply SVG style <A | B | C | D> on <section>` (`shared/rules/svg-style-guide.md`).
+- SVG-style cards for a tedious section (e.g. a topic or course grid): `Apply SVG style <A wave banner | B scene tile |
+  C course card | D icon scene> on <section>` (+ a reference image for a new style; `shared/rules/svg-style-guide.md`; D: backdrop by `shared/tools/kti_cardart.py`, icons drawn per topic, its library only a guide).
 - The enquiry form test is yours, outside the runs (`shared/FORM-TEST.md`).

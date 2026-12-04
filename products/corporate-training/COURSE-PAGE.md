@@ -57,6 +57,7 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
 | 6 | Photos | the full library (11 + 2 optional), landmark slots may share 2–3 images, hidden on phones ≤767px |
 | 7 | Agenda breaks | 10:30–10:45 · 12:15–13:15 · 14:45–15:00 (UAE) |
 | 8 | Prices | the currency and 4 figures the site's own course pages publish (read at Stage 0). Only when no page shows them: ask (the one question of this product) |
+| 9 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in `shared/tools/kti_cardart.py` and its gallery are the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
 
 ## Stage notes
 ### Stage 0

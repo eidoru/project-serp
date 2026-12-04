@@ -151,6 +151,7 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
 | 10 | Photos | ~6 (hero, who-it's-for, workplace, standard-vs-customised, training-in-practice, CTA backdrop), hidden on phones ≤767px |
 | 11 | Footer | the site's own footer (Elementor sites); Avada: the in-page global footer |
 | 12 | Course levels | Foundation / Intermediate / Advanced as `P/course-catalogue.md` sets them |
+| 13 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in `shared/tools/kti_cardart.py` and its gallery are the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
 
 ## Stage notes
 ### Stage 0

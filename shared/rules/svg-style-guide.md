@@ -43,6 +43,10 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - Suited to course/topic link cards (e.g. Related Topics).
 
 ### Style D — Icon scene banner (`svg-style-d-hills.png`, `svg-style-d-city.png`; user, 2026-12-03, for every product)
+- **Shared by every product** (user, 2026-12-04): Lunch Talks, Customized, course pages and the three mother
+  pages (leadership, corporate, lunch). Each job guide's Defaults table and `PROMPT.md` point here.
+- **Gallery:** https://claude.ai/artifact/L7qdbEPLLmBsh1UFq5Qa4j (the user's private artifact page; they share it from claude.ai). It is rebuilt with
+  `python3 -I shared/tools/kti_cardart.py gallery <scratch>.html` and republished after a new icon set.
 - The card's top band is a **drawn backdrop** in one deep colour with **one big flat topic icon** in the centre:
   rolling **hills** (layered hills in a mid tone and a warm ground accent, small clouds, dot columns at both edges),
   a **city** (low building silhouettes with window dots and a ground wave) or **waves** (faint rings behind the icon
@@ -54,7 +58,7 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
 - White body: bold title, a line or two of grey description, a coloured "View talk / View course" link (and an arrow
   at the right in the references).
 - Suited to topic / talk / course link grids on **any product** (Related Topics, Top 6 Courses, the leadership
-  catalogue).
+  catalogue, the corporate hub's categories, the lunch hub's talk areas).
 - **The icons are a guide, not the set** (user, 2026-12-03: "I don't want you to use these SVG icons as the
   definitive icons … just use them as a reference or a guide"). The 156 icons in `shared/tools/kti_cardart.py` (and
   its gallery) show the style: big flat glyph, two tones, cut-outs, the little spark strokes. **Set 2** (36, user's
