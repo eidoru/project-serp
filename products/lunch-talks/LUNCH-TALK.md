@@ -37,7 +37,7 @@ The user answered "use defaults" on every domain so far, so these are standing a
 | 9 | Form "From" address | the site's WP Mail SMTP sender (read at Stage 0, never asked) |
 | 10 | Missing pages (Customized, privacy) | link each page that is published; leave a link out while its page is missing or a draft |
 | 11 | Spelling | the mock-ups' and the site's (UK so far: customisable, organisation, programme) |
-| 12 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in `shared/tools/kti_cardart.py` and its gallery are the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
+| 12 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in **`shared/icons/`** (icon files, gallery, index; drawn by `shared/tools/kti_cardart.py`) is the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
 
 ## Stage notes
 ### Stage 0

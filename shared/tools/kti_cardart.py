@@ -24,8 +24,12 @@ Scenes: "hills" (rolling hills, dot columns, clouds), "city" (building silhouett
 Icons are drawn in a 100×100 box in three colours: g (the glyph, white or cream), g2 (a pale second tone) and d (cut-outs
 and details, the deep backdrop colour). Text never goes inside the SVG: the pill and the card words stay HTML.
 
-  python3 -I shared/tools/kti_cardart.py gallery <out.html> [deep ground [glyph]]   the sample cards and every icon, per scene
+  python3 -I shared/tools/kti_cardart.py export                                     rebuild shared/icons/ (run after
+                                                                                    any icon change, then commit it)
+  python3 -I shared/tools/kti_cardart.py gallery <out.html> [deep ground [glyph]]   a gallery in a domain's colours
   python3 -I shared/tools/kti_cardart.py icons                                      the icon names
+
+The shared copy for every product: shared/icons/ (svg/<name>.svg, icons.json, gallery.html, README.md).
 """
 import colorsys, html, math, sys, zlib
 
@@ -1948,20 +1952,65 @@ def gallery(pals):
             'daylight). Each icon is shown with the title keywords that suggest it.</p>' + "".join(out) + '</body></html>')
 
 
+# ---------------------------------------------------------------- export to shared/icons (2026-12-04)
+EXPORT_DIR = "shared/icons"
+EXPORT_PAL = "daylight"            # dark navy glyph, coral second tone, pale cut-outs: visible on light and dark
+
+
+def icon_set(name):
+    return 4 if name in SET4 else 3 if name in SET3 else 2 if name in SET2 else 1
+
+
+def default_looks():
+    return {"ink-saffron": ("ink-saffron", "hills", "set4"), "plum-rose": ("plum-rose", "city", "set4"),
+            "slate-lime": ("slate-lime", "waves", "set4"), "daylight": ("daylight", "hills", "set4"),
+            "forest-ember": ("forest-ember", "hills", "earlier"), "violet-city": ("violet-city", "city", "earlier"),
+            "palette('#0A4D5C', '#F35C46')": (palette("#0A4D5C", "#F35C46"), "waves", "earlier")}
+
+
+def export(out=EXPORT_DIR):
+    """Write the shared copy every product (and any agent, Python or not) can open: svg/<name>.svg (the icon alone,
+    100×100, in the EXPORT_PAL colours), icons.json (sets, keywords, colours, palettes) and gallery.html."""
+    import json, os
+    p = {**PRESETS, **PRESETS4}[EXPORT_PAL]
+    os.makedirs(os.path.join(out, "svg"), exist_ok=True)
+    for old in os.listdir(os.path.join(out, "svg")):
+        if old.endswith(".svg") and old[:-4] not in ICONS:
+            os.remove(os.path.join(out, "svg", old))
+    for name, draw in ICONS.items():
+        with open(os.path.join(out, "svg", f"{name}.svg"), "w", encoding="utf-8") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" '
+                    f'data-kca-g="{p["g"]}" data-kca-g2="{p["g2"]}" data-kca-d="{p["d"]}">'
+                    f'{draw(p["g"], p["g2"], p["d"])}</svg>\n')
+    index = {
+        "about": "SVG Style D icon library: a style guide, not the icons to use (shared/rules/svg-style-guide.md). "
+                 "Built by shared/tools/kti_cardart.py export; do not edit by hand.",
+        "file_colours": {"g": p["g"], "g2": p["g2"], "d": p["d"]},
+        "palettes": {k: v for k, v in {**PRESETS, **PRESETS4}.items()},
+        "icons": [{"name": n, "set": icon_set(n), "file": f"svg/{n}.svg", "from_reference": n in FROM_REFERENCE,
+                   "keywords": [k.strip() for k, v in KEYWORDS if v == n]} for n in ICONS],
+    }
+    with open(os.path.join(out, "icons.json"), "w", encoding="utf-8") as f:
+        json.dump(index, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    with open(os.path.join(out, "gallery.html"), "w", encoding="utf-8") as f:
+        f.write(gallery(default_looks()))
+    return len(ICONS)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["icons"]:
         print(" ".join(ICONS))
+    elif a[:1] == ["export"]:
+        out = a[1] if len(a) > 1 else EXPORT_DIR
+        print(f"{out}: {export(out)} icons → svg/, icons.json, gallery.html")
     elif a[:1] == ["gallery"] and len(a) >= 2:
         if len(a) >= 4:
             p = palette(a[2], a[3], *(a[4:5] or ["#FFFFFF"]))
             pals = {"custom": (p, "hills", "all"), "custom ": (p, "city", "all"), "custom  ": (p, "waves", "all")}
         else:
-            pals = {"ink-saffron": ("ink-saffron", "hills", "set4"), "plum-rose": ("plum-rose", "city", "set4"),
-                    "slate-lime": ("slate-lime", "waves", "set4"), "daylight": ("daylight", "hills", "set4"),
-                    "forest-ember": ("forest-ember", "hills", "earlier"),
-                    "violet-city": ("violet-city", "city", "earlier"),
-                    "palette('#0A4D5C', '#F35C46')": (palette("#0A4D5C", "#F35C46"), "waves", "earlier")}
+            pals = default_looks()
         open(a[1], "w", encoding="utf-8").write(gallery(pals))
         print(f"{a[1]}: {len(ICONS)} icons × {len(pals)} looks")
     else:

@@ -47,7 +47,7 @@ lists what to read. This file holds only what is special to Customized pages. `C
 | 6 | Photos | ~3–4 (hero, fit-to-team, CTA background, an optional one), hidden on phones ≤767px |
 | 7 | Enquiry panel | the Nigeria-style solid panel, the template's copy |
 | 8 | Form "From" address | the site's WP Mail SMTP sender (read at Stage 0) |
-| 9 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in `shared/tools/kti_cardart.py` and its gallery are the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
+| 9 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in **`shared/icons/`** (icon files, gallery, index; drawn by `shared/tools/kti_cardart.py`) is the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
 
 ## Stage notes
 ### Stage 0

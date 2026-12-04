@@ -45,6 +45,7 @@ shared/
 ├── VISUAL-PATTERNS.md ← the family look of the live pages (reference only)
 ├── FORM-TEST.md       ← the user's own form-test values (agents don't read it)
 ├── rules/             ← design, layout, content, fidelity, footer, forms, image prompts, WordPress, SVG styles
+├── icons/             ← SVG Style D icon library for every product: icon files, gallery, index (see its README)
 ├── tools/             ← job.py, bridge.py, kti-browser.js, new-country.py, the builders' modules, the checkers
 └── archive/           ← finished project documents
 products/<product>/    ← lunch-talks · customized-corporate · corporate-training · motherpages-leadership · motherpages-corporate

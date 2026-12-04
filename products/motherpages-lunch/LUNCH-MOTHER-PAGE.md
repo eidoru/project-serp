@@ -140,7 +140,7 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 | 14 | Photos | stand-ins from `DOMAIN.md` → Stand-in images, different from the leadership and corporate pages'; Stage 4 on the user's word |
 | 15 | Spelling | the domain's (Nigeria: UK) |
 | 16 | Footer | the site's own footer (Elementor sites); Avada: the in-page global footer |
-| 17 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in `shared/tools/kti_cardart.py` and its gallery are the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
+| 17 | Icons and card art (user, 2026-12-04: shared by every product) | SVG Style D (`shared/rules/svg-style-guide.md`): the icon library in **`shared/icons/`** (icon files, gallery, index; drawn by `shared/tools/kti_cardart.py`) is the reference for every icon; each card's icon is drawn for its own topic in that style. Style D banners on a card set only when the user asks or this product's checklist uses them |
 
 ## Stage notes
 ### Stage 0

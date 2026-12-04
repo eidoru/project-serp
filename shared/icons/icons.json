@@ -1,0 +1,1719 @@
+{
+ "about": "SVG Style D icon library: a style guide, not the icons to use (shared/rules/svg-style-guide.md). Built by shared/tools/kti_cardart.py export; do not edit by hand.",
+ "file_colours": {
+  "g": "#1D3557",
+  "g2": "#E76F51",
+  "d": "#CEE8F3"
+ },
+ "palettes": {
+  "forest-ember": {
+   "sky": "#24584A",
+   "sky2": "#2E6656",
+   "far": "#306D5C",
+   "mid": "#3B7A5F",
+   "near": "#B6532F",
+   "near2": "#9D5132",
+   "dots": "#85583B",
+   "cloud": "#367A67",
+   "window": "#3E8B76",
+   "g": "#F3ECE0",
+   "g2": "#E2C49A",
+   "d": "#2B6152",
+   "tagdot": "#B6532F"
+  },
+  "violet-city": {
+   "sky": "#2F3062",
+   "sky2": "#4C3195",
+   "far": "#3A2F6E",
+   "mid": "#514197",
+   "near": "#6432C0",
+   "near2": "#5831AB",
+   "dots": "#5631A8",
+   "cloud": "#4A3995",
+   "window": "#5340A7",
+   "g": "#FFFFFF",
+   "g2": "#B893F9",
+   "d": "#3D2F7B",
+   "tagdot": "#6432C0"
+  },
+  "ink-saffron": {
+   "sky": "#181C32",
+   "sky2": "#272E51",
+   "far": "#252B4C",
+   "mid": "#32385B",
+   "near": "#E8A33D",
+   "near2": "#B6833E",
+   "dots": "#A2773E",
+   "cloud": "#2B3258",
+   "window": "#333B69",
+   "g": "#FFF8EC",
+   "g2": "#F2B84B",
+   "d": "#1C2039",
+   "tagdot": "#E8A33D"
+  },
+  "plum-rose": {
+   "sky": "#3B1831",
+   "sky2": "#5C254C",
+   "far": "#572347",
+   "mid": "#672F56",
+   "near": "#D9577A",
+   "near2": "#B5496B",
+   "dots": "#A74365",
+   "cloud": "#632852",
+   "window": "#763061",
+   "g": "#FFFFFF",
+   "g2": "#F28AA8",
+   "d": "#431B37",
+   "tagdot": "#D9577A"
+  },
+  "slate-lime": {
+   "sky": "#1E272E",
+   "sky2": "#303F49",
+   "far": "#2D3B45",
+   "mid": "#3C4952",
+   "near": "#8CC63F",
+   "near2": "#73A13E",
+   "dots": "#68923D",
+   "cloud": "#344550",
+   "window": "#3E525F",
+   "g": "#F4F7EE",
+   "g2": "#A6D65A",
+   "d": "#222D34",
+   "tagdot": "#8CC63F"
+  },
+  "daylight": {
+   "sky": "#C6E4F1",
+   "sky2": "#EAF6FA",
+   "far": "#BEDDEA",
+   "mid": "#A8D0E2",
+   "near": "#7FB7D1",
+   "near2": "#95C4DA",
+   "dots": "#7FB7D1",
+   "cloud": "#F4FAFC",
+   "window": "#E4F2F8",
+   "g": "#1D3557",
+   "g2": "#E76F51",
+   "d": "#CEE8F3",
+   "tagdot": "#7FB7D1"
+  }
+ },
+ "icons": [
+  {
+   "name": "anchor",
+   "set": 2,
+   "file": "svg/anchor.svg",
+   "from_reference": false,
+   "keywords": [
+    "stabil"
+   ]
+  },
+  {
+   "name": "apple",
+   "set": 4,
+   "file": "svg/apple.svg",
+   "from_reference": false,
+   "keywords": [
+    "apple",
+    "eating",
+    "nutrition"
+   ]
+  },
+  {
+   "name": "backpack",
+   "set": 4,
+   "file": "svg/backpack.svg",
+   "from_reference": false,
+   "keywords": [
+    "student",
+    "graduate"
+   ]
+  },
+  {
+   "name": "balance",
+   "set": 2,
+   "file": "svg/balance.svg",
+   "from_reference": false,
+   "keywords": [
+    "work-life",
+    "balance",
+    "mindful",
+    "wellness"
+   ]
+  },
+  {
+   "name": "balloon",
+   "set": 3,
+   "file": "svg/balloon.svg",
+   "from_reference": false,
+   "keywords": [
+    "aspiration",
+    "ambition",
+    "potential"
+   ]
+  },
+  {
+   "name": "ballot",
+   "set": 3,
+   "file": "svg/ballot.svg",
+   "from_reference": false,
+   "keywords": [
+    "vote",
+    "election"
+   ]
+  },
+  {
+   "name": "bank",
+   "set": 3,
+   "file": "svg/bank.svg",
+   "from_reference": false,
+   "keywords": [
+    "bank",
+    "invest"
+   ]
+  },
+  {
+   "name": "battery",
+   "set": 2,
+   "file": "svg/battery.svg",
+   "from_reference": false,
+   "keywords": [
+    "burnout",
+    "energy",
+    "fatigue"
+   ]
+  },
+  {
+   "name": "bell",
+   "set": 3,
+   "file": "svg/bell.svg",
+   "from_reference": false,
+   "keywords": [
+    "notif",
+    "reminder"
+   ]
+  },
+  {
+   "name": "bicycle",
+   "set": 4,
+   "file": "svg/bicycle.svg",
+   "from_reference": false,
+   "keywords": [
+    "cycling",
+    "bike",
+    "commut"
+   ]
+  },
+  {
+   "name": "board",
+   "set": 1,
+   "file": "svg/board.svg",
+   "from_reference": false,
+   "keywords": [
+    "present"
+   ]
+  },
+  {
+   "name": "book",
+   "set": 1,
+   "file": "svg/book.svg",
+   "from_reference": false,
+   "keywords": [
+    "learn"
+   ]
+  },
+  {
+   "name": "bridge",
+   "set": 3,
+   "file": "svg/bridge.svg",
+   "from_reference": false,
+   "keywords": [
+    "stakeholder",
+    "relationship",
+    "partner"
+   ]
+  },
+  {
+   "name": "briefcase",
+   "set": 2,
+   "file": "svg/briefcase.svg",
+   "from_reference": false,
+   "keywords": [
+    "business",
+    "professional",
+    "corporate",
+    "office"
+   ]
+  },
+  {
+   "name": "bulb",
+   "set": 1,
+   "file": "svg/bulb.svg",
+   "from_reference": true,
+   "keywords": [
+    "critical think",
+    "creativ",
+    "design think"
+   ]
+  },
+  {
+   "name": "butterfly",
+   "set": 4,
+   "file": "svg/butterfly.svg",
+   "from_reference": false,
+   "keywords": [
+    "butterfly",
+    "metamorph"
+   ]
+  },
+  {
+   "name": "calculator",
+   "set": 3,
+   "file": "svg/calculator.svg",
+   "from_reference": false,
+   "keywords": [
+    "tax",
+    "calculat",
+    "numer"
+   ]
+  },
+  {
+   "name": "calendar",
+   "set": 1,
+   "file": "svg/calendar.svg",
+   "from_reference": false,
+   "keywords": [
+    "planning"
+   ]
+  },
+  {
+   "name": "camera",
+   "set": 3,
+   "file": "svg/camera.svg",
+   "from_reference": false,
+   "keywords": [
+    "photo",
+    "media",
+    "content"
+   ]
+  },
+  {
+   "name": "campfire",
+   "set": 3,
+   "file": "svg/campfire.svg",
+   "from_reference": false,
+   "keywords": [
+    "story"
+   ]
+  },
+  {
+   "name": "cap",
+   "set": 1,
+   "file": "svg/cap.svg",
+   "from_reference": false,
+   "keywords": [
+    "train",
+    "skill"
+   ]
+  },
+  {
+   "name": "capsule",
+   "set": 3,
+   "file": "svg/capsule.svg",
+   "from_reference": false,
+   "keywords": [
+    "pharma",
+    "medic",
+    "drug"
+   ]
+  },
+  {
+   "name": "chain",
+   "set": 4,
+   "file": "svg/chain.svg",
+   "from_reference": false,
+   "keywords": [
+    "link",
+    "depend"
+   ]
+  },
+  {
+   "name": "chart",
+   "set": 1,
+   "file": "svg/chart.svg",
+   "from_reference": false,
+   "keywords": [
+    "performance",
+    "growth"
+   ]
+  },
+  {
+   "name": "chat",
+   "set": 1,
+   "file": "svg/chat.svg",
+   "from_reference": true,
+   "keywords": [
+    "communicat",
+    "listen",
+    "feedback"
+   ]
+  },
+  {
+   "name": "chess",
+   "set": 1,
+   "file": "svg/chess.svg",
+   "from_reference": true,
+   "keywords": [
+    "strateg",
+    "decision"
+   ]
+  },
+  {
+   "name": "clapper",
+   "set": 3,
+   "file": "svg/clapper.svg",
+   "from_reference": false,
+   "keywords": [
+    "video",
+    "film"
+   ]
+  },
+  {
+   "name": "clipboard",
+   "set": 1,
+   "file": "svg/clipboard.svg",
+   "from_reference": false,
+   "keywords": [
+    "project"
+   ]
+  },
+  {
+   "name": "cloche",
+   "set": 2,
+   "file": "svg/cloche.svg",
+   "from_reference": false,
+   "keywords": [
+    "lunch",
+    "hospitality",
+    "food"
+   ]
+  },
+  {
+   "name": "clock",
+   "set": 1,
+   "file": "svg/clock.svg",
+   "from_reference": false,
+   "keywords": [
+    "productiv"
+   ]
+  },
+  {
+   "name": "cloud",
+   "set": 2,
+   "file": "svg/cloud.svg",
+   "from_reference": false,
+   "keywords": [
+    "cloud"
+   ]
+  },
+  {
+   "name": "coffee",
+   "set": 2,
+   "file": "svg/coffee.svg",
+   "from_reference": false,
+   "keywords": [
+    "break",
+    "coffee"
+   ]
+  },
+  {
+   "name": "coins",
+   "set": 1,
+   "file": "svg/coins.svg",
+   "from_reference": false,
+   "keywords": [
+    "financ",
+    "budget",
+    "account"
+   ]
+  },
+  {
+   "name": "compass",
+   "set": 1,
+   "file": "svg/compass.svg",
+   "from_reference": false,
+   "keywords": [
+    "manag",
+    "supervis"
+   ]
+  },
+  {
+   "name": "crown",
+   "set": 1,
+   "file": "svg/crown.svg",
+   "from_reference": false,
+   "keywords": [
+    "leader"
+   ]
+  },
+  {
+   "name": "cube",
+   "set": 2,
+   "file": "svg/cube.svg",
+   "from_reference": false,
+   "keywords": [
+    "product"
+   ]
+  },
+  {
+   "name": "cupcake",
+   "set": 4,
+   "file": "svg/cupcake.svg",
+   "from_reference": false,
+   "keywords": [
+    "birthday"
+   ]
+  },
+  {
+   "name": "cycle",
+   "set": 1,
+   "file": "svg/cycle.svg",
+   "from_reference": true,
+   "keywords": [
+    "change",
+    "agil"
+   ]
+  },
+  {
+   "name": "database",
+   "set": 3,
+   "file": "svg/database.svg",
+   "from_reference": false,
+   "keywords": [
+    "database",
+    "sql",
+    "storage"
+   ]
+  },
+  {
+   "name": "dice",
+   "set": 3,
+   "file": "svg/dice.svg",
+   "from_reference": false,
+   "keywords": [
+    "chance",
+    "uncertain",
+    "probabil",
+    "gamif"
+   ]
+  },
+  {
+   "name": "door",
+   "set": 4,
+   "file": "svg/door.svg",
+   "from_reference": false,
+   "keywords": [
+    "open door",
+    "opportunit"
+   ]
+  },
+  {
+   "name": "dumbbell",
+   "set": 2,
+   "file": "svg/dumbbell.svg",
+   "from_reference": false,
+   "keywords": [
+    "fitness",
+    "health",
+    "exercise"
+   ]
+  },
+  {
+   "name": "envelope",
+   "set": 1,
+   "file": "svg/envelope.svg",
+   "from_reference": false,
+   "keywords": [
+    "email"
+   ]
+  },
+  {
+   "name": "eye",
+   "set": 2,
+   "file": "svg/eye.svg",
+   "from_reference": false,
+   "keywords": [
+    "aware",
+    "observ",
+    "attention"
+   ]
+  },
+  {
+   "name": "factory",
+   "set": 3,
+   "file": "svg/factory.svg",
+   "from_reference": false,
+   "keywords": [
+    "manufactur",
+    "production",
+    "industr",
+    "operation"
+   ]
+  },
+  {
+   "name": "fingerprint",
+   "set": 2,
+   "file": "svg/fingerprint.svg",
+   "from_reference": false,
+   "keywords": [
+    "identity",
+    "biometric",
+    "fraud"
+   ]
+  },
+  {
+   "name": "fire-extinguisher",
+   "set": 4,
+   "file": "svg/fire-extinguisher.svg",
+   "from_reference": false,
+   "keywords": [
+    "fire"
+   ]
+  },
+  {
+   "name": "first-aid",
+   "set": 2,
+   "file": "svg/first-aid.svg",
+   "from_reference": false,
+   "keywords": [
+    "first aid",
+    "medical"
+   ]
+  },
+  {
+   "name": "flask",
+   "set": 3,
+   "file": "svg/flask.svg",
+   "from_reference": false,
+   "keywords": [
+    "experiment",
+    "chemi"
+   ]
+  },
+  {
+   "name": "flower",
+   "set": 4,
+   "file": "svg/flower.svg",
+   "from_reference": false,
+   "keywords": [
+    "appreciat",
+    "gratitude"
+   ]
+  },
+  {
+   "name": "folder",
+   "set": 2,
+   "file": "svg/folder.svg",
+   "from_reference": false,
+   "keywords": [
+    "admin",
+    "document",
+    "record"
+   ]
+  },
+  {
+   "name": "funnel",
+   "set": 2,
+   "file": "svg/funnel.svg",
+   "from_reference": false,
+   "keywords": [
+    "pipeline",
+    "prospect",
+    "lead generation"
+   ]
+  },
+  {
+   "name": "gamepad",
+   "set": 4,
+   "file": "svg/gamepad.svg",
+   "from_reference": false,
+   "keywords": [
+    "gaming",
+    "game"
+   ]
+  },
+  {
+   "name": "gauge",
+   "set": 4,
+   "file": "svg/gauge.svg",
+   "from_reference": false,
+   "keywords": [
+    "metric",
+    "kpi",
+    "speed"
+   ]
+  },
+  {
+   "name": "gavel",
+   "set": 3,
+   "file": "svg/gavel.svg",
+   "from_reference": false,
+   "keywords": [
+    "law",
+    "legal",
+    "contract"
+   ]
+  },
+  {
+   "name": "gears",
+   "set": 1,
+   "file": "svg/gears.svg",
+   "from_reference": true,
+   "keywords": []
+  },
+  {
+   "name": "gem",
+   "set": 3,
+   "file": "svg/gem.svg",
+   "from_reference": false,
+   "keywords": [
+    "quality",
+    "value",
+    "premium"
+   ]
+  },
+  {
+   "name": "gift",
+   "set": 3,
+   "file": "svg/gift.svg",
+   "from_reference": false,
+   "keywords": [
+    "incentive",
+    "gift",
+    "bonus",
+    "benefit"
+   ]
+  },
+  {
+   "name": "glasses",
+   "set": 4,
+   "file": "svg/glasses.svg",
+   "from_reference": false,
+   "keywords": [
+    "perspective",
+    "reading"
+   ]
+  },
+  {
+   "name": "globe",
+   "set": 1,
+   "file": "svg/globe.svg",
+   "from_reference": false,
+   "keywords": [
+    "diversity",
+    "cultur",
+    "global"
+   ]
+  },
+  {
+   "name": "hand-raised",
+   "set": 3,
+   "file": "svg/hand-raised.svg",
+   "from_reference": false,
+   "keywords": [
+    "inclusi",
+    "voice",
+    "participat",
+    "speak up"
+   ]
+  },
+  {
+   "name": "handshake",
+   "set": 1,
+   "file": "svg/handshake.svg",
+   "from_reference": false,
+   "keywords": [
+    "negotiat"
+   ]
+  },
+  {
+   "name": "hard-hat",
+   "set": 2,
+   "file": "svg/hard-hat.svg",
+   "from_reference": false,
+   "keywords": [
+    "health and safety",
+    "workplace safety",
+    "construct",
+    "ppe"
+   ]
+  },
+  {
+   "name": "headset",
+   "set": 1,
+   "file": "svg/headset.svg",
+   "from_reference": false,
+   "keywords": [
+    "customer",
+    "service"
+   ]
+  },
+  {
+   "name": "heart",
+   "set": 1,
+   "file": "svg/heart.svg",
+   "from_reference": true,
+   "keywords": [
+    "emotional",
+    "wellbeing",
+    "well-being",
+    "stress",
+    "mental"
+   ]
+  },
+  {
+   "name": "helm",
+   "set": 3,
+   "file": "svg/helm.svg",
+   "from_reference": false,
+   "keywords": [
+    "steer",
+    "captain",
+    "command"
+   ]
+  },
+  {
+   "name": "honeycomb",
+   "set": 4,
+   "file": "svg/honeycomb.svg",
+   "from_reference": false,
+   "keywords": [
+    "hive",
+    "busy"
+   ]
+  },
+  {
+   "name": "hourglass",
+   "set": 1,
+   "file": "svg/hourglass.svg",
+   "from_reference": true,
+   "keywords": [
+    "time"
+   ]
+  },
+  {
+   "name": "house",
+   "set": 3,
+   "file": "svg/house.svg",
+   "from_reference": false,
+   "keywords": [
+    "home",
+    "hybrid"
+   ]
+  },
+  {
+   "name": "id-badge",
+   "set": 2,
+   "file": "svg/id-badge.svg",
+   "from_reference": false,
+   "keywords": [
+    "onboard",
+    "induction",
+    "recruit"
+   ]
+  },
+  {
+   "name": "inbox",
+   "set": 4,
+   "file": "svg/inbox.svg",
+   "from_reference": false,
+   "keywords": [
+    "inbox"
+   ]
+  },
+  {
+   "name": "infinity",
+   "set": 2,
+   "file": "svg/infinity.svg",
+   "from_reference": false,
+   "keywords": [
+    "continuous improvement",
+    "kaizen",
+    "lean",
+    "improvement"
+   ]
+  },
+  {
+   "name": "kanban",
+   "set": 3,
+   "file": "svg/kanban.svg",
+   "from_reference": false,
+   "keywords": [
+    "kanban",
+    "scrum",
+    "workflow",
+    "task"
+   ]
+  },
+  {
+   "name": "key",
+   "set": 2,
+   "file": "svg/key.svg",
+   "from_reference": false,
+   "keywords": [
+    "unlock",
+    "access"
+   ]
+  },
+  {
+   "name": "kite",
+   "set": 3,
+   "file": "svg/kite.svg",
+   "from_reference": false,
+   "keywords": [
+    "freedom",
+    "fun",
+    "play"
+   ]
+  },
+  {
+   "name": "ladder",
+   "set": 2,
+   "file": "svg/ladder.svg",
+   "from_reference": false,
+   "keywords": [
+    "promotion",
+    "progress"
+   ]
+  },
+  {
+   "name": "layers",
+   "set": 3,
+   "file": "svg/layers.svg",
+   "from_reference": false,
+   "keywords": [
+    "architecture",
+    "system",
+    "platform"
+   ]
+  },
+  {
+   "name": "lectern",
+   "set": 3,
+   "file": "svg/lectern.svg",
+   "from_reference": false,
+   "keywords": [
+    "keynote",
+    "speech",
+    "lecture",
+    "debate"
+   ]
+  },
+  {
+   "name": "lifebuoy",
+   "set": 4,
+   "file": "svg/lifebuoy.svg",
+   "from_reference": false,
+   "keywords": [
+    "employee assistance",
+    "support",
+    "help"
+   ]
+  },
+  {
+   "name": "lighthouse",
+   "set": 2,
+   "file": "svg/lighthouse.svg",
+   "from_reference": false,
+   "keywords": [
+    "vision",
+    "mentor"
+   ]
+  },
+  {
+   "name": "lock",
+   "set": 1,
+   "file": "svg/lock.svg",
+   "from_reference": false,
+   "keywords": [
+    "cyber",
+    "password",
+    "data privacy",
+    "phishing"
+   ]
+  },
+  {
+   "name": "magic-wand",
+   "set": 3,
+   "file": "svg/magic-wand.svg",
+   "from_reference": false,
+   "keywords": [
+    "transform",
+    "magic"
+   ]
+  },
+  {
+   "name": "magnet",
+   "set": 2,
+   "file": "svg/magnet.svg",
+   "from_reference": false,
+   "keywords": [
+    "attract",
+    "retention",
+    "influenc",
+    "persua"
+   ]
+  },
+  {
+   "name": "magnifier",
+   "set": 2,
+   "file": "svg/magnifier.svg",
+   "from_reference": false,
+   "keywords": [
+    "research",
+    "analysis",
+    "audit",
+    "investigat"
+   ]
+  },
+  {
+   "name": "map-pin",
+   "set": 2,
+   "file": "svg/map-pin.svg",
+   "from_reference": false,
+   "keywords": [
+    "travel",
+    "location",
+    "field"
+   ]
+  },
+  {
+   "name": "medal",
+   "set": 2,
+   "file": "svg/medal.svg",
+   "from_reference": false,
+   "keywords": [
+    "recogni",
+    "award",
+    "reward"
+   ]
+  },
+  {
+   "name": "megaphone",
+   "set": 1,
+   "file": "svg/megaphone.svg",
+   "from_reference": false,
+   "keywords": [
+    "marketing",
+    "brand"
+   ]
+  },
+  {
+   "name": "mic",
+   "set": 1,
+   "file": "svg/mic.svg",
+   "from_reference": false,
+   "keywords": [
+    "public speak",
+    "speak"
+   ]
+  },
+  {
+   "name": "microscope",
+   "set": 3,
+   "file": "svg/microscope.svg",
+   "from_reference": false,
+   "keywords": [
+    "science",
+    "lab",
+    "detail"
+   ]
+  },
+  {
+   "name": "mindset",
+   "set": 1,
+   "file": "svg/mindset.svg",
+   "from_reference": false,
+   "keywords": [
+    "mindset"
+   ]
+  },
+  {
+   "name": "monitor",
+   "set": 1,
+   "file": "svg/monitor.svg",
+   "from_reference": true,
+   "keywords": [
+    "digital",
+    "technolog"
+   ]
+  },
+  {
+   "name": "moon",
+   "set": 2,
+   "file": "svg/moon.svg",
+   "from_reference": false,
+   "keywords": [
+    "sleep",
+    "rest"
+   ]
+  },
+  {
+   "name": "mouse",
+   "set": 4,
+   "file": "svg/mouse.svg",
+   "from_reference": false,
+   "keywords": [
+    "click"
+   ]
+  },
+  {
+   "name": "music-note",
+   "set": 4,
+   "file": "svg/music-note.svg",
+   "from_reference": false,
+   "keywords": [
+    "music",
+    "song"
+   ]
+  },
+  {
+   "name": "network",
+   "set": 1,
+   "file": "svg/network.svg",
+   "from_reference": false,
+   "keywords": [
+    "artificial intelligence",
+    "ai",
+    "ai",
+    "chatgpt"
+   ]
+  },
+  {
+   "name": "newspaper",
+   "set": 4,
+   "file": "svg/newspaper.svg",
+   "from_reference": false,
+   "keywords": [
+    "news",
+    "public relations"
+   ]
+  },
+  {
+   "name": "noodle-bowl",
+   "set": 4,
+   "file": "svg/noodle-bowl.svg",
+   "from_reference": false,
+   "keywords": [
+    "noodle",
+    "cuisine"
+   ]
+  },
+  {
+   "name": "office-chair",
+   "set": 4,
+   "file": "svg/office-chair.svg",
+   "from_reference": false,
+   "keywords": [
+    "ergonom",
+    "desk"
+   ]
+  },
+  {
+   "name": "org-chart",
+   "set": 2,
+   "file": "svg/org-chart.svg",
+   "from_reference": false,
+   "keywords": [
+    "organi",
+    "structure",
+    "delegat",
+    "succession"
+   ]
+  },
+  {
+   "name": "owl",
+   "set": 4,
+   "file": "svg/owl.svg",
+   "from_reference": false,
+   "keywords": [
+    "wisdom",
+    "wise"
+   ]
+  },
+  {
+   "name": "palette",
+   "set": 3,
+   "file": "svg/palette.svg",
+   "from_reference": false,
+   "keywords": [
+    "art",
+    "graphic",
+    "visual",
+    "colour"
+   ]
+  },
+  {
+   "name": "paper-plane",
+   "set": 2,
+   "file": "svg/paper-plane.svg",
+   "from_reference": false,
+   "keywords": [
+    "initiative",
+    "launch"
+   ]
+  },
+  {
+   "name": "paperclip",
+   "set": 4,
+   "file": "svg/paperclip.svg",
+   "from_reference": false,
+   "keywords": [
+    "attach"
+   ]
+  },
+  {
+   "name": "party-popper",
+   "set": 4,
+   "file": "svg/party-popper.svg",
+   "from_reference": false,
+   "keywords": [
+    "celebrat",
+    "party"
+   ]
+  },
+  {
+   "name": "passport",
+   "set": 4,
+   "file": "svg/passport.svg",
+   "from_reference": false,
+   "keywords": [
+    "passport",
+    "visa"
+   ]
+  },
+  {
+   "name": "pen",
+   "set": 1,
+   "file": "svg/pen.svg",
+   "from_reference": false,
+   "keywords": [
+    "writing",
+    "report"
+   ]
+  },
+  {
+   "name": "people",
+   "set": 1,
+   "file": "svg/people.svg",
+   "from_reference": false,
+   "keywords": [
+    "team",
+    "collaborat",
+    "interpersonal"
+   ]
+  },
+  {
+   "name": "pie",
+   "set": 1,
+   "file": "svg/pie.svg",
+   "from_reference": false,
+   "keywords": [
+    "excel",
+    "data",
+    "analytic"
+   ]
+  },
+  {
+   "name": "piggy-bank",
+   "set": 3,
+   "file": "svg/piggy-bank.svg",
+   "from_reference": false,
+   "keywords": [
+    "saving"
+   ]
+  },
+  {
+   "name": "pizza",
+   "set": 4,
+   "file": "svg/pizza.svg",
+   "from_reference": false,
+   "keywords": [
+    "pizza"
+   ]
+  },
+  {
+   "name": "planet",
+   "set": 4,
+   "file": "svg/planet.svg",
+   "from_reference": false,
+   "keywords": [
+    "big picture",
+    "space"
+   ]
+  },
+  {
+   "name": "plant",
+   "set": 1,
+   "file": "svg/plant.svg",
+   "from_reference": false,
+   "keywords": [
+    "resilien",
+    "personal develop"
+   ]
+  },
+  {
+   "name": "plug",
+   "set": 4,
+   "file": "svg/plug.svg",
+   "from_reference": false,
+   "keywords": [
+    "unplug",
+    "energy saving"
+   ]
+  },
+  {
+   "name": "price-tag",
+   "set": 2,
+   "file": "svg/price-tag.svg",
+   "from_reference": false,
+   "keywords": [
+    "pricing",
+    "price",
+    "retail",
+    "discount"
+   ]
+  },
+  {
+   "name": "printer",
+   "set": 4,
+   "file": "svg/printer.svg",
+   "from_reference": false,
+   "keywords": [
+    "print"
+   ]
+  },
+  {
+   "name": "puzzle",
+   "set": 1,
+   "file": "svg/puzzle.svg",
+   "from_reference": false,
+   "keywords": [
+    "problem"
+   ]
+  },
+  {
+   "name": "qr-code",
+   "set": 4,
+   "file": "svg/qr-code.svg",
+   "from_reference": false,
+   "keywords": [
+    "qr",
+    "scan"
+   ]
+  },
+  {
+   "name": "rainbow",
+   "set": 4,
+   "file": "svg/rainbow.svg",
+   "from_reference": false,
+   "keywords": [
+    "pride",
+    "lgbt"
+   ]
+  },
+  {
+   "name": "robot",
+   "set": 2,
+   "file": "svg/robot.svg",
+   "from_reference": false,
+   "keywords": [
+    "automat",
+    "robot"
+   ]
+  },
+  {
+   "name": "rocket",
+   "set": 1,
+   "file": "svg/rocket.svg",
+   "from_reference": false,
+   "keywords": [
+    "innovat"
+   ]
+  },
+  {
+   "name": "sailboat",
+   "set": 3,
+   "file": "svg/sailboat.svg",
+   "from_reference": false,
+   "keywords": [
+    "navigat",
+    "journey",
+    "sail"
+   ]
+  },
+  {
+   "name": "satellite",
+   "set": 4,
+   "file": "svg/satellite.svg",
+   "from_reference": false,
+   "keywords": [
+    "satellite",
+    "telecom"
+   ]
+  },
+  {
+   "name": "scales",
+   "set": 1,
+   "file": "svg/scales.svg",
+   "from_reference": false,
+   "keywords": [
+    "ethic",
+    "conflict"
+   ]
+  },
+  {
+   "name": "scissors",
+   "set": 4,
+   "file": "svg/scissors.svg",
+   "from_reference": false,
+   "keywords": [
+    "cost"
+   ]
+  },
+  {
+   "name": "set-square",
+   "set": 4,
+   "file": "svg/set-square.svg",
+   "from_reference": false,
+   "keywords": [
+    "drafting",
+    "measur"
+   ]
+  },
+  {
+   "name": "shield-alert",
+   "set": 1,
+   "file": "svg/shield-alert.svg",
+   "from_reference": true,
+   "keywords": [
+    "crisis",
+    "risk"
+   ]
+  },
+  {
+   "name": "shield-check",
+   "set": 1,
+   "file": "svg/shield-check.svg",
+   "from_reference": false,
+   "keywords": [
+    "safety",
+    "complian"
+   ]
+  },
+  {
+   "name": "shopping-bag",
+   "set": 3,
+   "file": "svg/shopping-bag.svg",
+   "from_reference": false,
+   "keywords": [
+    "shopping",
+    "consumer",
+    "e-commerce"
+   ]
+  },
+  {
+   "name": "signpost",
+   "set": 2,
+   "file": "svg/signpost.svg",
+   "from_reference": false,
+   "keywords": [
+    "direction",
+    "choice"
+   ]
+  },
+  {
+   "name": "smartphone",
+   "set": 2,
+   "file": "svg/smartphone.svg",
+   "from_reference": false,
+   "keywords": [
+    "mobile",
+    "social media"
+   ]
+  },
+  {
+   "name": "snowflake",
+   "set": 4,
+   "file": "svg/snowflake.svg",
+   "from_reference": false,
+   "keywords": [
+    "icebreak",
+    "winter"
+   ]
+  },
+  {
+   "name": "stamp",
+   "set": 4,
+   "file": "svg/stamp.svg",
+   "from_reference": false,
+   "keywords": [
+    "approv",
+    "sign-off"
+   ]
+  },
+  {
+   "name": "star",
+   "set": 1,
+   "file": "svg/star.svg",
+   "from_reference": false,
+   "keywords": [
+    "excellen"
+   ]
+  },
+  {
+   "name": "stethoscope",
+   "set": 3,
+   "file": "svg/stethoscope.svg",
+   "from_reference": false,
+   "keywords": [
+    "healthcare",
+    "nurs",
+    "clinic",
+    "patient"
+   ]
+  },
+  {
+   "name": "sticky-notes",
+   "set": 2,
+   "file": "svg/sticky-notes.svg",
+   "from_reference": false,
+   "keywords": [
+    "brainstorm",
+    "idea",
+    "workshop",
+    "facilitat"
+   ]
+  },
+  {
+   "name": "storefront",
+   "set": 3,
+   "file": "svg/storefront.svg",
+   "from_reference": false,
+   "keywords": [
+    "small business",
+    "shop",
+    "entrepreneur",
+    "startup"
+   ]
+  },
+  {
+   "name": "summit",
+   "set": 1,
+   "file": "svg/summit.svg",
+   "from_reference": false,
+   "keywords": [
+    "career",
+    "success"
+   ]
+  },
+  {
+   "name": "sun",
+   "set": 3,
+   "file": "svg/sun.svg",
+   "from_reference": false,
+   "keywords": [
+    "optimis",
+    "happiness"
+   ]
+  },
+  {
+   "name": "target",
+   "set": 1,
+   "file": "svg/target.svg",
+   "from_reference": false,
+   "keywords": [
+    "sales",
+    "goal"
+   ]
+  },
+  {
+   "name": "telescope",
+   "set": 2,
+   "file": "svg/telescope.svg",
+   "from_reference": false,
+   "keywords": [
+    "foresight",
+    "future",
+    "trend"
+   ]
+  },
+  {
+   "name": "tent",
+   "set": 3,
+   "file": "svg/tent.svg",
+   "from_reference": false,
+   "keywords": [
+    "retreat",
+    "outdoor",
+    "team building"
+   ]
+  },
+  {
+   "name": "thermometer",
+   "set": 4,
+   "file": "svg/thermometer.svg",
+   "from_reference": false,
+   "keywords": [
+    "temperature",
+    "pulse survey"
+   ]
+  },
+  {
+   "name": "thumbs-up",
+   "set": 2,
+   "file": "svg/thumbs-up.svg",
+   "from_reference": false,
+   "keywords": [
+    "engag",
+    "positiv"
+   ]
+  },
+  {
+   "name": "ticket",
+   "set": 4,
+   "file": "svg/ticket.svg",
+   "from_reference": false,
+   "keywords": [
+    "events",
+    "conference"
+   ]
+  },
+  {
+   "name": "toggle",
+   "set": 4,
+   "file": "svg/toggle.svg",
+   "from_reference": false,
+   "keywords": [
+    "switch",
+    "habit"
+   ]
+  },
+  {
+   "name": "tools",
+   "set": 3,
+   "file": "svg/tools.svg",
+   "from_reference": false,
+   "keywords": [
+    "technical",
+    "maintenance",
+    "repair",
+    "engineer"
+   ]
+  },
+  {
+   "name": "traffic-light",
+   "set": 3,
+   "file": "svg/traffic-light.svg",
+   "from_reference": false,
+   "keywords": [
+    "status",
+    "priorit"
+   ]
+  },
+  {
+   "name": "tree",
+   "set": 4,
+   "file": "svg/tree.svg",
+   "from_reference": false,
+   "keywords": [
+    "tree"
+   ]
+  },
+  {
+   "name": "trophy",
+   "set": 1,
+   "file": "svg/trophy.svg",
+   "from_reference": true,
+   "keywords": [
+    "coach",
+    "motivat"
+   ]
+  },
+  {
+   "name": "truck",
+   "set": 2,
+   "file": "svg/truck.svg",
+   "from_reference": false,
+   "keywords": [
+    "supply chain",
+    "logistic",
+    "deliver"
+   ]
+  },
+  {
+   "name": "umbrella",
+   "set": 2,
+   "file": "svg/umbrella.svg",
+   "from_reference": false,
+   "keywords": [
+    "insur",
+    "protect",
+    "continuity"
+   ]
+  },
+  {
+   "name": "wallet",
+   "set": 3,
+   "file": "svg/wallet.svg",
+   "from_reference": false,
+   "keywords": [
+    "money",
+    "payment"
+   ]
+  },
+  {
+   "name": "water-drop",
+   "set": 3,
+   "file": "svg/water-drop.svg",
+   "from_reference": false,
+   "keywords": [
+    "water",
+    "hydrat"
+   ]
+  },
+  {
+   "name": "watering-can",
+   "set": 4,
+   "file": "svg/watering-can.svg",
+   "from_reference": false,
+   "keywords": [
+    "nurtur",
+    "talent"
+   ]
+  },
+  {
+   "name": "wifi",
+   "set": 3,
+   "file": "svg/wifi.svg",
+   "from_reference": false,
+   "keywords": [
+    "remote",
+    "connect",
+    "internet"
+   ]
+  },
+  {
+   "name": "wind-turbine",
+   "set": 3,
+   "file": "svg/wind-turbine.svg",
+   "from_reference": false,
+   "keywords": [
+    "sustainab",
+    "renewable",
+    "green",
+    "esg",
+    "environment"
+   ]
+  }
+ ]
+}
