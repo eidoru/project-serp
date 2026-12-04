@@ -1,5 +1,16 @@
 # Seychelles · Corporate mother page · review notes
 
+## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 4f0e207e305a4778
+
+List (user): *"Remove the horizontal line and change the eyebrow label that fits the page content"*.
+- **Hero eyebrow** (the only eyebrow above the H1): the teal line (`<span class="rule">`) removed; "Knowles Training
+  Institute" → **"Workplace Training for Teams"** (the page is a course hub for teams; the brand is already in the site
+  header). Builder changed the same way. The section heads further down keep their line and labels (the list named one).
+- **Check:** `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1905 (the pane's widest): only the known on-purpose items
+  (phone category chips scroll sideways; hero and CTA headings over their photos). Eyebrow starts at the H1's left edge.
+
+Sorted: one-off (this page's words) → here, and `DESIGN.md` → Hero.
+
 ## Tweaks 3 (2026-12-04) · draft 15057, sha 988534e0b93f451d
 
 Two sessions ran this one-item list at once (*MP Corporate Training · Tweaks 3* and *Tweaks 3 (2)*; there is no

@@ -172,7 +172,7 @@ H.append(f'''<section class="hero sl-hero" id="mc-hero" aria-labelledby="mc-h1">
 <div class="w">
 <div class="hero-g">
 <div>
-<div class="head"><span class="rule"></span><span class="kick">Knowles Training Institute</span></div>
+<div class="head"><span class="kick">Workplace Training for Teams</span></div>
 <h1 id="mc-h1">Corporate Training Courses in {COUNTRY}</h1>
 <p class="sub">Build skilled teams. Drive real business results.</p>
 <p class="lead">Practical corporate training for every level of your organisation, from communication and customer service to leadership, sales and strategy, delivered online or face to face in {COUNTRY}.</p>

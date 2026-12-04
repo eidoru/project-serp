@@ -46,6 +46,8 @@ So, from 2026-12-04:
 - **Sections** alternate `sec` and `sec pale`. Every head (but the hero's):
   `<div class="head"><span class="rule"></span><span class="kick">…</span></div><h2>…</h2><p class="lead">…</p>`.
 - **Hero:** the leadership `sl-hero` (full-bleed photo, heading over its faded left side) + `sl-facts` strip.
+  Its eyebrow has **no line** and reads *Workplace Training for Teams* (Tweaks 4, user 2026-12-04: *"Remove the
+  horizontal line and change the eyebrow label that fits the page content"*); the section heads keep theirs.
   **CTA:** `sl-cta` (dark overlay over a photo). Both put text over a photo by design (`kti.layoutAt` reports
   `headingOverPhoto` at 1440/1920: differs on purpose).
 - **Course directory** (Tweaks 1, user 2026-12-04: *"Replace the course directory with the one in Nigeria's

@@ -15,3 +15,4 @@ draft page is created at Stage 2.
 | 8 | 2026-12-04 | 3 | Tweaks 1 list 2 follow-up: hero "Help Me Choose a Course" opens /contact/ in a new tab (user) (sha fa0b326078aae93a) | draft saved |
 | 9 | 2026-12-04 | 3 | Tweaks 3: content width 1240px as the lunch mother page (`.mc-page.sc2 .w`), saved by the parallel session *Tweaks 3* (sha 373692194c772854) | draft saved |
 | 10 | 2026-12-04 | 3 | Tweaks 3 follow-up: *What it covers* tile text from the top (11px text-start gap after the width change); layoutAt clean at 5 widths (sha 988534e0b93f451d) | draft saved |
+| 11 | 2026-12-04 | 3 | Tweaks 4: hero eyebrow line removed, label "Knowles Training Institute" → "Workplace Training for Teams"; layoutAt clean at 5 widths (sha 4f0e207e305a4778) | draft saved |
