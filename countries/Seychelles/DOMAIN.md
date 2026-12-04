@@ -93,7 +93,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-04 (draft 15053): Stage 2 done; Stage 3 (review and tweaks): Tweaks 3 saved 2026-12-04 |
+| Status | signed off 2026-12-04 (draft 15053; Stage 4 skipped: stand-in photos kept, user); not pushed: live 277 untouched until "push to live" |
 | Page title (= H1) | Lunch & Learn Talks in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
 | Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28, modified 2026-11-10); never edited until the user says "push to live" |
@@ -108,8 +108,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04): checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
 | Map | none (user, 2026-12-04: approved with the section map, as the Seychelles leadership page: §11 is 4 cards + a photo + the places line) |
 | Theme | **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (user, 2026-12-04: "Approve, theme A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
-| Final images | |
-| Featured image · Yoast | |
+| Final images | **Stage 4 skipped** (user, 2026-12-04: "No need to write the photo session"): stand-ins 12317 (hero), 12318 (CTA), 12301 (local) stay; a later photo round needs the user's word |
+| Featured image · Yoast | No featured image (Stage 4 skipped). Draft 15053: the section map's four Yoast fields (`kti.seoMeta`); at the push the live page takes the description and keyphrase only |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

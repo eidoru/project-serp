@@ -1,5 +1,12 @@
 # Seychelles · Lunch mother page · review notes
 
+Signed off: 2026-12-04 (user: "proceed with the other stages") · draft 15053 sha 4468af0d1508c9ee, stand-in photos
+Stage 4 skipped: 2026-12-04 (user: "No need to write the photo session"): the stand-ins stay (12317 hero, 12318 CTA,
+12301 local); no image-prompts.md, no featured image. Not pushed yet: live 277 untouched until "push to live".
+Settled at sign-off: Q8 reCAPTCHA → moot (no form on the page since Tweaks 2; form 15051 unused) · Q9 photos → the
+stand-ins (Stage 4 skipped) · Q10 at the push → live keeps its title "Lunch Talks", slug `lunch-talks-seychelles` and
+its empty Yoast title, takes the description and keyphrase · Q12 the "Top 33" download band → dropped.
+
 ## Tweaks 3 (2026-12-04) · draft 15053, sha df3c4732e499e786 → 357961deadf0e9e9
 
 The user's list (session *MP Lunch Talks · Tweaks 3*), plus one item sent during the round:
