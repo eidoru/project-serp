@@ -1,5 +1,38 @@
 # Seychelles · Corporate mother page · review notes
 
+## Tweaks 1 (2026-12-04) · session *MP Corporate Training · Tweaks 1* · draft 15057, sha d62ddd1c15ec278f
+
+| # | User | Done |
+|---|---|---|
+| 1 | "Find a better hero image and fix the blur." | The stand-in 12293 is a 1254px square stretched over a 1440–1920px hero (the blur). Now **12302** (2560 × 918, a facilitator leading a workshop with a team; the subjects sit right of the faded text side), with WordPress's 1536 / 2048 / 2560 sizes as `srcset`, `object-position: 70% 50%`. Not the home page's hero (14450) or the leadership page's (15045). |
+| 2 | "Replace the course directory with the one in Nigeria's motherpages-corporate. The current pill implementation for the categories look cramped." | Nigeria's directory, drawn in this page's parts and colours: heading left, search right; *All courses* + 14 categories as a list card on the left with tone icons and counts; all 280 courses once, A–Z, numbered per view, 3 columns × 11 rows a page at 1440, paged sideways (9 dots), "Page n of N" past 9 pages; ≤1150 two columns, ≤900 list card on top, ≤767 categories in one scrolling row, ≤640 one column. Old tab links, search (back to All), empty note and reset as before. The pill chips, the card track and `KEYICON` are gone. |
+| 3 | "Find a better image in Local Relevance." | **12280** (two professionals at a table, the Mahé hills and Eden Island marina behind, 1536 × 1024, only on the Customized page so far) instead of the La Digue beach 12283, `object-position: 50% 30%`. |
+| 4 | "Fix the preview in the Contact Number field to match the baseline position of the country specific number prefix. Do this for all resolutions." | "+248" was 16px plain text beside a 14.5px input. Now drawn as a read-only, unnamed, `aria-hidden` input copy over Forminator's (as the Nigeria leadership and Seychelles lunch mother pages), and the script copies the number field's font, line box, padding and height onto it. Measured at 320 / 375 / 768 / 1440 / 1920: same top, height, font size and line height as the number field (0px apart) → the same baseline. First save showed no "+248": the phone plugin pads every text input in the field by 92px → the copy's side padding is now set to 0 inline. |
+| 5 | "Find a better way of displaying the side card in the enquiry section." | A redesign item → **three options on the draft**, headed *Option A / B / C*: **A** one panel (email, the four steps on a connecting line, the three facts) beside the form · **B** email card, a compact steps card, then a photo (12282) with a caption filling the rest (the block's own `ct-pic` ending) · **C** a dark navy panel (email, three facts spread over the height, the reply promise; the steps left to the FAQ). B and C sit beside a dashed placeholder as tall as the form. Each is exactly the form's height at 1440 / 1920 (692px, U28); stacked under the form below 860px. |
+
+**Checks** (draft preview, signed in, viewport 1920 first): `check-page.py` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920
+with the filters (`.mc-fb` / `.mc-list li`): no side scroll, nothing too wide, no spill, dead space, formSide,
+textStarts or filterSizes. By hand at 1440: `#elementor-tab-title-23314` opens Teamwork & Collaboration (8);
+Leadership 33 on one page (arrows hidden); search "emotional intelligence" goes back to All and finds 2; no match shows
+the empty note; reset 280 with 9 dots; next moves one page. The category list and the course list end level (609px).
+
+**Differs on purpose** (as before): 320 / 375 `outOfBox .mc-side ← .mc-fb` (the categories scroll sideways on
+phones, as Nigeria); `headingOverPhoto #mc-h1, #mc-h-cta` at 1440 / 1920 (the leadership hero and CTA).
+
+**Lessons written:** `shared/rules/layout-rules.md` → Image slots (a stand-in at least as wide as its slot at 1920);
+`shared/rules/forms.md` → Phone dial code (the copy's padding set to 0 inline; font copied from the field);
+`products/motherpages-corporate/CORPORATE-PAGE.md` → categories (Nigeria's directory on every domain); `DESIGN.md`;
+`section-map.md` → Photos.
+
+**Still open** (default · where recorded):
+1. Enquiry side: pick A, B or C (default if not said: **A**) · here. The next round keeps it and removes the others and
+   their placeholders (and IMG-04 unless B).
+2. The CTA band's stand-in 12281 is the same kind of 1254px square, under a dark overlay: swap it for a wide photo too?
+   (default: leave until Stage 4) · here.
+3. Push to live: only on the user's word (default · `section-map.md` Q6).
+4. Photos: stand-ins 12302 / 12281 / 12280 until Stage 4 (default · `section-map.md` Q3).
+5. reCAPTCHA keys on this site: the user checks (`section-map.md` Q8).
+
 ## Stage 2 redo · the Seychelles leadership page's own look (2026-12-04) · draft 15057, sha 45cc6cd36e602385
 
 User, on the first build below: *"This does not match the look and feel of the Seychelles's leadership page at all. You

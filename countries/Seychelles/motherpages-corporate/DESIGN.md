@@ -22,9 +22,8 @@ So, from 2026-12-04:
   copied into the builder) and writes every section in **that page's own markup** for the same part (classes `sc2-` /
   `sl-`, root `.sc2`, icons `<use href="#sc2-…">`). It does **not** use `kti_mother.py` or the starter.
 - **This page's own layer** (`<style id="mc-css">`, `OWN` in the builder) holds only what the leadership page has no
-  part for: the 280-course directory's extras (three rows of compact cards, 2 on phones; a status + search bar beside
-  wrapping chips; "Page n of N" past 9 pages; names clamped to 2 lines), section scroll offsets, the enquiry card's inner
-  parts (*What happens next*), the fact strip in one column below 375px.
+  part for: the 280-course directory (below), section scroll offsets, the enquiry side and the phone field's dial code,
+  the fact strip in one column below 375px.
 - **Wrapper:** every widget part is `<div class="mc-page sc2">` (the checkers need a `<prefix>-page` class; `.sc2`
   carries the leadership styles).
 
@@ -46,9 +45,19 @@ So, from 2026-12-04:
 - **Hero:** the leadership `sl-hero` (full-bleed photo, heading over its faded left side) + `sl-facts` strip.
   **CTA:** `sl-cta` (dark overlay over a photo). Both put text over a photo by design (`kti.layoutAt` reports
   `headingOverPhoto` at 1440/1920: differs on purpose).
-- **Categories:** each of the 14 has a tone and a pill icon (`CAT_LOOK` in the builder); course cards take an icon by
-  keyword (`KEYICON`).
+- **Course directory** (Tweaks 1, user 2026-12-04: *"Replace the course directory with the one in Nigeria's
+  motherpages-corporate. The current pill implementation for the categories look cramped"*): Nigeria's layout in this
+  page's parts. Head on the left, the leadership `sl-search` on the right; *All courses* + the 14 categories as a white
+  list card on the left (`mc-fb`: tone icon from `CAT_LOOK`, name, count pill; the chosen one teal); every course once,
+  A–Z, numbered per view (coral numbers, teal arrow), 3 columns × 11 rows a page at 1440 (`ROWS`: the list sets the
+  height), paged sideways with `sl-prev` / `sl-next` and `sl-pdot` dots, "Page n of N" past 9 pages. ≤1150: 2 columns;
+  ≤900: the list card above, 2 columns of categories; ≤767: one scrolling row of categories; ≤640: 1 column.
+- **Photos** (stand-ins, Tweaks 1): hero **12302** (2560 × 918, facilitator and team, `srcset` 1536 / 2048 / 2560);
+  local **12280** (two professionals, Mahé hills and the marina); CTA **12281**; enquiry Option B **12282**.
 - **Enquiry:** the family's *Get in touch* block from the same base sheet (`.ct-g`: `.ct-form` card with the Forminator
-  styles + `.ct-side` cards). The leadership page itself has none (it links `/contact/`).
+  styles + `.ct-side`). The leadership page itself has none (it links `/contact/`). The side: Tweaks 1 options A (one
+  panel: email, the four steps on a line, the three facts) · B (email card, steps card, photo `ct-pic` with a caption) ·
+  C (dark navy panel: email, three facts, the reply promise), each as tall as the form (U28); the user picks.
+  Phone field: "+248" drawn as an input copy (`mcDialInit`, `shared/rules/forms.md`), level with the number at every width.
 - **Local section:** the leadership page's *in the Seychelles context* (`sl-ctx`: 4 cards, places line, `ctxpic`
   photo), no map (user: "map: none").

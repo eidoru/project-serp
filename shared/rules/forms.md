@@ -74,6 +74,11 @@ References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk
   load / resize / fonts ready, and only then makes Forminator's code transparent. Only the drawing changes: no field,
   label or order of any form. Working example: `countries/Nigeria/motherpages-leadership/build-page.py` (`ml-dial`,
   `mlDialInit`); measured level in 28/28 cases at 7 scales (Nigeria leadership Tweaks 7).
+  Two more things (Seychelles corporate mother page, Tweaks 1, 2026-12-04, where the page's own form CSS differs): the
+  script sets the copy's `padding-left` / `padding-right` to 0 inline with `!important` (the phone plugin pads every
+  text input in the field by the flag's width: the copy's "+248" was pushed out of its box and vanished), and copies the
+  number field's font, line box, padding and height from the field itself at each fit, so it matches at every width
+  whatever the page's form CSS. Example: `countries/Seychelles/motherpages-corporate/build-page.py` (`mcDialInit`).
 - Under the button: "We use your details only to respond to this enquiry. See our privacy policy." (link to the privacy
   page; leave the link out while the site has none).
 - **Lunch Talks** (§13): label "Enquiry Form" + "Tell us about your lunch talk." · the "We're here to help" panel

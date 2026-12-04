@@ -15,8 +15,8 @@ markup for the same part (the hero, fact strip, tiles, challenge cards, featured
 compare table, journey, skills, applications, local context, flow, formats table, standard vs customised, facilitators,
 reviews, related cards, FAQ, CTA band) with the corporate words of section-map.md. The enquiry block is the same
 family's "Get in touch" block (.ct-g: form card + side cards; its Forminator styles are in the same stylesheet).
-This page's own layer (OWN) holds only what the leadership page has no part for: the 280-course directory's extras
-(a page counter past 9 pages, three rows of compact cards), a scroll offset, the enquiry card's inner parts.
+This page's own layer (OWN) holds only what the leadership page has no part for: the 280-course directory (Nigeria's
+layout in this page's parts, Tweaks 1), a scroll offset, the enquiry side and the phone field's dial code.
 Elementor: three widget parts joined by markers (kti.elCreate / kti.elPut); each part has its own `mc-page sc2` wrapper,
 the first with data-site-footer (the site's own footer).
 """
@@ -127,34 +127,28 @@ CAT_LOOK = {"Career Skills": ("teal", "sl-brief"), "Communication Skills": ("cor
 for k in CATS:
     k["tone"], k["icon"] = CAT_LOOK[k["name"]]
 CATBY = {k["key"]: k for k in CATS}
-# the card's own icon from its name (the leadership cards each have one), else the category's
-KEYICON = [(r"writ|email|report|correspond|minutes|copy|grammar|proofread|document|procedure", "sc2-doc"),
-           (r"present|speech|speak|voice|storytell|pitch", "sl-pres"), (r"time|procrastinat|productiv|deadline", "sc2-clock"),
-           (r"customer|service|client|call cent|complain", "sl-headset"), (r"sell|sales|negotiat|deal", "sl-hand"),
-           (r"market|brand|seo|adwords|social media|content|advertis", "sc2-share"), (r"coach|mentor|counsel", "sl-sprout"),
-           (r"conflict|anger|bull|difficult|hostile|harass|mediat", "sl-hand"), (r"change|transition|agil|adapt", "sc2-cycle"),
-           (r"strateg|plan|swot|pest|scenario|balanced", "sl-compass"), (r"project|scrum|meeting|organi[sz]", "sl-clip"),
-           (r"creativ|innovat|idea|brainstorm|design thinking", "sc2-bulb"), (r"critical|problem|decision|heuristic|analy", "sl-puzzle"),
-           (r"financ|budget|cost|bookkeep|account|money", "sl-coins"), (r"health|wellness|stress|mindful|wellbeing|empath|emotion", "sl-heart"),
-           (r"cultur|divers|global|cross|inclus", "sc2-globe"), (r"ethic|govern|compliance|risk|safety|security", "sc2-shield"),
-           (r"digital|cloud|comput|cyber|data|online|virtual|remote", "sc2-laptop"), (r"lead|manag|supervis|executive", "sl-mountain"),
-           (r"team|collaborat|group", "sc2-users"), (r"train|learn|facilitat|teach|gamif|lesson", "sc2-book"),
-           (r"confiden|assert|self|personal|career|goal|motivat", "sc2-star"), (r"listen|communicat|feedback|convers|rapport|etiquette", "sc2-chat")]
-def card_icon(c):
-    n = c["name"].lower()
-    return next((ic for rx, ic in KEYICON if re.search(rx, n)), CATBY[c["cats"][0]]["icon"])
 
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos)
-PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-seychelles-scenarios.webp", 12293, 1254, 1254),                  # hero
+# Tweaks 1 (user, 2026-12-04): "Find a better hero image and fix the blur" → the 1254px square 12293 was stretched over a
+# 1440–1920px wide hero; 12302 (2560 × 918, a facilitator leading a workshop) is wider than the hero at every width, with
+# WordPress's own sizes as a srcset. "Find a better image in Local Relevance" → 12280 (two professionals, Mahé hills and
+# the marina behind) instead of the La Digue beach. IMG-04: the photo of enquiry side Option B (Tweaks 1 options).
+PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp", 12302, 2560, 918),                # hero
           "IMG-02": ("2026/11/customised-corporate-training-seychelles-tailoring-session.webp", 12281, 1254, 1254),  # CTA band
-          "IMG-03": ("2026/11/customised-corporate-training-seychelles-la-digue-coast.webp", 12283, 1024, 1536)}     # local
+          "IMG-03": ("2026/11/customised-corporate-training-seychelles-programme-options.webp", 12280, 1536, 1024),  # local
+          "IMG-04": ("2026/11/customised-corporate-training-seychelles-proposal-review.webp", 12282, 1536, 1024)}   # enquiry option B
+SRCSET = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-1536x551.webp 1536w, 2026/11/21st-century-skills-seychelles-hero-v2-2048x735.webp 2048w, "
+                     "2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp 2560w", "100vw")}
 # Stage 4: a final photo is (file, media id, width, height, alt) and gets data-media; a stand-in (no alt) gets data-standin
 def img(slot, hero=False, pos=None):
     src, mid, w, h, *alt = PHOTOS[slot]
     load = 'fetchpriority="high"' if hero else 'loading="lazy"'
     st = f' style="object-position:{pos}"' if pos else ""
     a = f'alt="{alt[0]}" data-media="{mid}"' if alt else f'alt="" data-standin="{mid}"'
-    return f'<img src="{UP}{src}" width="{w}" height="{h}" {a} {load} decoding="async"{st}>'
+    ss = ""
+    if slot in SRCSET:
+        ss = ' srcset="' + ", ".join(UP + x.strip() for x in SRCSET[slot][0].split(",")) + f'" sizes="{SRCSET[slot][1]}"'
+    return f'<img src="{UP}{src}"{ss} width="{w}" height="{h}" {a} {load} decoding="async"{st}>'
 LOGOS = {"FrieslandCampina Development Centre AMEA Pte Ltd": "2026/11/frieslandcampina-logo.webp",    # 12267
          "ITOL ASIA": "2026/11/itol-asia-logo.webp", "Nanyang Polytechnic": "2026/11/nanyang-polytechnic-logo.webp"}  # 12268, 12269
 
@@ -162,7 +156,7 @@ LOGOS = {"FrieslandCampina Development Centre AMEA Pte Ltd": "2026/11/frieslandc
 facts = [("teal", "sc2-book", f"{N} Courses", f"Across {NC} categories"), ("coral", "sc2-users", "New Starters to Leaders", "Every level of your organisation"),
          ("teal", "sc2-laptop", "Online or Face to Face", "Short workshops to multi-day programmes"), ("amber", "sc2-target", "Customised to You", "Contextualised to your organisation")]
 H.append(f'''<section class="hero sl-hero" id="mc-hero" aria-labelledby="mc-h1">
-<div class="hero-pic sl-heropic" data-img="IMG-01">{img("IMG-01", hero=True, pos="60% 40%")}</div>
+<div class="hero-pic sl-heropic" data-img="IMG-01">{img("IMG-01", hero=True, pos="70% 50%")}</div>
 <div class="w">
 <div class="hero-g">
 <div>
@@ -238,27 +232,28 @@ sec("popular", "sec pale", head("popular", "Popular courses", "Popular Corporate
         f"Six courses organisations in {COUNTRY} ask for most, across writing, service, productivity, projects, teamwork and sales.")
     + '<div class="g3 sl-feats">' + "".join(fc(*p) for p in pop) + "</div>")
 
-# ================================================================ 5 COURSE DIRECTORY (the leadership directory, for every course)
-chips = (f'<button type="button" class="sl-chip is-on" data-g="all" aria-pressed="true">All Courses</button>'
-         + "".join(f'<button type="button" class="sl-chip" data-g="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false"{hc(k["tone"])}>{k["name"]}</button>' for k in CATS))
-def cc(c):
-    k = CATBY[c["cats"][0]]
-    inner = (f'<span class="sl-cc__ban t-{k["tone"]}"><span class="sl-cc__pill">{I(k["icon"])}{k["name"]}</span><span class="sl-cc__ic">{I(card_icon(c))}</span>'
-             f'<svg class="sl-cc__wave" aria-hidden="true"><use href="#sc2-wave"/></svg></span>'
-             f'<span class="sl-cc__b"><b>{c["name"]}</b><em>View course</em>{I("sl-chevr", "i sl-cc__go")}</span>')
-    a = A(c["url"], inner, "sl-cc sl-h", hc(k["tone"])).replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1)
-    return f'<li data-g="{" ".join(c["cats"])}">{a}</li>'
-track = "".join(cc(c) for c in sorted(BY_URL.values(), key=lambda c: c["name"].lower()))
-sec("catalogue", "sec", head("catalogue", "Course directory", "Browse All Corporate Training Courses",
-        f"Explore all {N} corporate training courses in {COUNTRY}, organised in {NC} categories. Choose a category or search, then use the arrows to see more.")
-    + f'''<div class="sl-tools">
-<div class="sl-chips" role="group" aria-label="Filter by category">{chips}</div>
-</div>
-<div class="mc-bar"><p class="sl-status" aria-live="polite">Showing <b class="sl-count">{N}</b> of {N} corporate training courses</p>
-<form class="sl-search" role="search"><label class="sl-sr" for="mc-q">Search corporate training courses</label>{I("sc2-search")}<input id="mc-q" class="sl-q" type="search" placeholder="Search courses..." autocomplete="off"><button type="submit">Search</button></form></div>
-<p class="sl-empty" hidden>No course matches your search. <button type="button" class="sl-reset">Show all {N} courses</button></p>
-<ul class="sl-track mc-track" tabindex="0" aria-label="Corporate training courses">{track}</ul>
-<div class="sl-nav"><button type="button" class="sl-prev" aria-label="Previous courses">{I("sl-chevl")}</button><span class="sl-dots" aria-label="Pages"></span><button type="button" class="sl-next" aria-label="Next courses">{I("sl-chevr")}</button></div>''')
+# ================================================================ 5 COURSE DIRECTORY
+# Tweaks 1 (user, 2026-12-04): "Replace the course directory with the one in Nigeria's motherpages-corporate. The current
+# pill implementation for the categories look cramped." → Nigeria's layout (countries/Nigeria/motherpages-corporate:
+# the categories as a list on the left with their counts, every course once in an A–Z numbered list paged sideways,
+# ROWS rows on wide screens, search beside the heading, dots up to 9 pages, "Page n of N" beyond; phones: the categories
+# one scrolling row) drawn in this page's parts and colours (sl-search, sl-prev / sl-next, sl-pdot, sl-status, tones).
+ROWS = max(8, round((NC + 1) * 0.75))       # the category list sets the list's height (Nigeria: 15 buttons = 11 rows)
+side = (f'<li><button type="button" class="mc-fb is-on" data-g="all" aria-pressed="true"{hc("teal")}>{I("sl-layers")}<span>All courses</span><b>{N}</b></button></li>'
+        + "".join(f'<li><button type="button" class="mc-fb" data-g="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false"{hc(k["tone"])}>'
+                  f'{I(k["icon"])}<span>{k["name"]}</span><b>{len(k["courses"])}</b></button></li>' for k in CATS))
+def crow(c):
+    a = A(c["url"], f'<span class="mc-n"></span><span class="mc-t">{c["name"]}</span><i aria-hidden="true"></i>', "mc-c")   # arrow drawn in CSS (280 inline svgs = 65 KB)
+    return f'<li data-g="{" ".join(c["cats"])}">' + a.replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>"
+crows = "".join(crow(c) for c in sorted(BY_URL.values(), key=lambda c: c["name"].lower()))
+sec("catalogue", "sec", '<div class="mc-headrow"><div>' + head("catalogue", "Course directory", "Browse All Corporate Training Courses",
+        f"Every corporate training course we run in {COUNTRY}, A to Z. Choose a category or search, then open any course to see its objectives, outline and delivery options.")
+    + f'''</div>
+<form class="sl-search" role="search"><label class="sl-sr" for="mc-q">Search the {N} courses</label>{I("sc2-search")}<input id="mc-q" class="sl-q" type="search" placeholder="Search courses..." autocomplete="off"><button type="submit">Search</button></form></div>
+<div class="mc-dir"><ul class="mc-side" aria-label="Course categories">{side}</ul>
+<div class="mc-listwrap"><ol class="mc-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{crows}</ol>
+<div class="mc-pager"><p class="sl-status" aria-live="polite">Showing <b class="sl-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="sl-prev" aria-label="Previous courses" disabled>{I("sl-chevl")}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="sl-next" aria-label="Next courses">{I("sl-chevr")}</button></div></div>
+<p class="sl-empty" hidden>No course matches your search. <button type="button" class="sl-reset">Show all {N} courses</button></p></div></div>''')
 
 # ================================================================ 6 WHO IT'S FOR (three audiences, three real courses each)
 whos = [("teal", "sc2-users", "For Every Employee", "Strong foundations: the everyday skills that make work clearer, faster and more professional.",
@@ -337,7 +332,7 @@ places = ", ".join(CITIES[:-1]) + " and " + CITIES[-1]
 sec("local", "sec", head("local", "Local relevance", f"Corporate Training in the {COUNTRY} Context")
     + '<div class="sl-ctx">\n<div class="sl-ctx__l"><div class="g2">' + "".join(f'<div class="card sl-ctxc sl-h"{hc(t)}><span class="it sm t-{t}">{I(i)}</span><div><h3>{a}</h3><p class="t">{b}</p></div></div>' for t, i, a, b in ctx)
     + f'</div>\n<div class="card sl-places"><span class="it sm t-teal">{I("sc2-pin")}</span><div><b>Also available in</b><p class="t">{places}.</p></div></div></div>\n'
-    + f'<div class="sl-ctx__r"><div class="sl-ctxpic" data-img="IMG-03">{img("IMG-03", pos="50% 55%")}</div><p class="sl-note">{I("sc2-shield")}Practical, relevant corporate training for organisations in {COUNTRY}.</p></div>\n</div>')
+    + f'<div class="sl-ctx__r"><div class="sl-ctxpic" data-img="IMG-03">{img("IMG-03", pos="50% 30%")}</div><p class="sl-note">{I("sc2-shield")}Practical, relevant corporate training for organisations in {COUNTRY}.</p></div>\n</div>')
 
 # ================================================================ 12 HOW DELIVERED (the leadership flow + what you can expect)
 flow = [("teal", "sc2-search", "Understand", "We learn about your organisation&rsquo;s goals, challenges and team needs."),
@@ -451,18 +446,43 @@ H.append(f'''<section class="sec cta sl-cta" id="mc-cta" aria-labelledby="mc-h-c
 # ================================================================ ENQUIRY (the shortcode widget): the page family's "Get in touch" block (.ct-g)
 H = H2
 minis = [("sc2-book", f"{N} Courses", f"In {NC} categories"), ("sc2-shield", "Flexible Delivery", "Onsite, online or a venue"), ("sc2-palm", "Tailored Proposal", "Courses, format and a quote")]
-nxt = ["Send your enquiry: your goals, team size and preferred format.", "We reply in less than 1 working day.", "Receive a tailored proposal and quote.", f"Training delivered onsite, online or blended in {COUNTRY}."]
+steps = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply in less than 1 working day", "With questions or a first recommendation."),
+         ("Receive your proposal", "Courses, format, duration and a quote for your team."), ("Training is delivered", f"Onsite, online or blended in {COUNTRY}.")]
+MAIL = '<a class="big" href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'
+def stepol(cls="mc-steps"):
+    return f'<ol class="{cls}">' + "".join(f"<li><span>{k + 1}</span><div><b>{t}</b><small>{d}</small></div></li>" for k, (t, d) in enumerate(steps)) + "</ol>"
+# Tweaks 1 (user, 2026-12-04): "Find a better way of displaying the side card in the enquiry section" (the old side: an
+# email card, a "What happens next" card stretched to the form's height with empty space, three mini cards) → three
+# options on the draft (shared/PIPELINE.md → a redesign item), each as tall as the form (design-rules U28); B and C sit
+# beside a placeholder of the form's height (OPT_JS); the next round keeps the pick and removes the others.
+sideA = (f'<div class="ct-side mc-sa"><div class="card mc-panel"><div class="mc-panel__mail"><span class="it sm t-teal">{I("sc2-mail")}</span><div><small>Email us</small>{MAIL}</div></div>'
+         f'<p class="mc-panel__h">What happens next</p>{stepol()}'
+         '<ul class="mc-panel__facts">' + "".join(f"<li>{I(i)}<span><b>{x}</b>{y}</span></li>" for i, x, y in minis) + "</ul></div></div>")
+sideB = (f'<div class="ct-side mc-sb"><div class="card"><span class="it t-teal">{I("sc2-mail")}</span><div><small>Email us</small>{MAIL}<p class="t">We reply in less than 1 working day.</p></div></div>'
+         f'<div class="card mc-nextb"><small>What happens next</small>{stepol("mc-steps mc-steps--c")}</div>'
+         f'<div class="card ct-pic" data-img="IMG-04">{img("IMG-04", pos="60% 40%")}<p class="mc-cap"><b>{N} courses in {NC} categories</b>Onsite, online or at a venue in {COUNTRY}</p></div></div>')
+sideC = (f'<div class="ct-side mc-sc"><div class="card mc-dark"><p class="mc-dark__k">Prefer to write to us?</p>{MAIL}<p class="mc-dark__t">We reply in less than 1 working day with training options and next steps.</p>'
+         '<ul class="mc-dark__f">' + "".join(f'<li><span class="it sm">{I(i)}</span><span><b>{x}</b>{y}</span></li>' for i, x, y in
+                                            [("sc2-book", f"{N} courses", f"In {NC} categories, from career skills to strategy tools."),
+                                             ("sc2-laptop", "Flexible delivery", f"Onsite in {COUNTRY}, at an arranged venue, or live online."),
+                                             ("sc2-target", "A tailored proposal", "Courses, format, duration and a quote for your team.")])
+         + f'</ul><p class="mc-dark__b">{I("sc2-clock")}Reply in less than 1 working day</p></div></div>')
+ghost = '<div class="card mc-ghost" aria-hidden="true"><span>The enquiry form (Option A) sits here</span></div>'
+def opt(k, name):
+    return f'<p class="mc-opt"><b>Option {k}</b> {name}</p>'
 sec("enquire", "sec pale", head("enquire", "Let&rsquo;s talk", "Request a Proposal",
         "Tell us about your team and your training needs, and we&rsquo;ll get back to you with tailored options and next steps.")
+    + opt("A", "One panel: email, the four steps and the three facts in one card")
     + f'''<div class="ct-g">
 <div class="card ct-form"><p class="fq-eye">Send us an enquiry</p><h3 class="fq-t">Tell us about your team</h3><p class="fq-sub">Fill in the form and we&rsquo;ll reply in less than 1 working day.</p>
 <div class="mc-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="priv">{I("sc2-lock")}Your information will only be used to respond to your enquiry.</p></div>
-<div class="ct-side">
-<div class="card"><span class="it t-teal">{I("sc2-mail")}</span><div><small>Email Us</small><a class="big" href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a><p class="t">We respond in less than one working day with training options and next steps.</p></div></div>
-<div class="card mc-next"><span class="it t-coral">{I("sc2-cycle")}</span><div><small>What happens next</small><ol>{"".join(f"<li>{x}</li>" for x in nxt)}</ol></div></div>
-<div class="minis">
-''' + "\n".join(f'<div class="card">{I(i)}<b>{a}</b><span>{b}</span></div>' for i, a, b in minis) + "\n</div>\n</div>\n</div>")
+{sideA}
+</div>
+''' + opt("B", "Cards and a photo: email, the steps, then a photo that fills the rest (the block&rsquo;s own ending)")
+    + f'<div class="ct-g mc-og">{ghost}{sideB}</div>\n'
+    + opt("C", "Dark panel: email first, then why teams choose us (the steps left to the FAQ)")
+    + f'<div class="ct-g mc-og">{ghost}{sideC}</div>')
 
 ORDER = ["hero", "what", "problems", "popular", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
          "delivery", "formats", "custom", "facilitators", "testimonials", "related", "faq", "cta"]
@@ -470,65 +490,180 @@ _id = lambda h: re.search(r'<section [^>]*id="mc-([a-z]+)"', h).group(1)
 assert list(map(_id, H1)) == ORDER, list(map(_id, H1))
 
 # ================================================================ this page's own layer (what the leadership page has no part for)
+ARROW = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23000\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M5 12h14M13 5l7 7-7 7\'/%3E%3C/svg%3E") center/contain no-repeat'
 OWN = r"""<style id="mc-css">
 /* corporate mother page (Seychelles, 2026-12-04): only what the leadership page has no part for */
 .mc-page section[id]{scroll-margin-top:24px}
 .admin-bar .mc-page section[id]{scroll-margin-top:56px}
-/* the directory: 280 courses, so compact cards (no description: the old hub's lines are unreliable) in three rows */
-.mc-page .mc-track:not(.is-one){grid-template-rows:repeat(3,auto)}
-.mc-page .mc-track .sl-cc__b b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.6em}
-/* 15 category chips: they wrap over the full width; the count and the search share the row under them */
-.mc-page .sl-chips{flex-wrap:wrap;overflow:visible}
-.mc-page .mc-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0 6px}
-.mc-page .mc-bar .sl-status{margin:0}
-.mc-page .mc-bar .sl-search{flex:0 1 360px;margin:0}
-@media (max-width:640px){.mc-page .mc-bar{flex-direction:column-reverse;align-items:stretch}.mc-page .mc-bar .sl-search{flex:none}}
+/* the course directory (Tweaks 1: the sister hub's layout in this page's parts): categories on the left, an A-Z numbered list
+   paged sideways on the right, as many rows as data-rows on wide screens (the category list sets the height) */
+.mc-page .mc-headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:24px}
+.mc-page .mc-headrow>div{flex:1 1 auto;max-width:720px}
+.mc-page .mc-headrow .lead{margin-bottom:0}
+.mc-page .mc-headrow .sl-search{order:0!important;flex:0 1 420px!important;width:auto!important;min-width:0!important;max-width:420px!important;margin:0!important}
+.mc-page .mc-dir{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:stretch}
+.mc-page .mc-side{align-self:start;display:grid;gap:6px;margin:0;padding:12px;list-style:none;border:1px solid #d9e7ea;border-radius:16px;background:#fff;box-shadow:0 10px 24px -14px rgba(16,40,63,.28)}
+.mc-page .mc-side>li{margin:0;padding:0}
+.mc-page .mc-fb{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:0;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:var(--navy);font:600 14px/1.3 Inter,sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.mc-page .mc-fb svg.i{font-size:20px;color:rgb(var(--hc))}
+.mc-page .mc-fb b{min-width:30px;padding:2px 8px;border-radius:999px;background:var(--pale);font-size:12.5px;font-weight:700;text-align:center;color:var(--mut)}
+.mc-page .mc-fb:hover{background:var(--pale)}
+.mc-page .mc-fb.is-on{background:var(--teal);color:#fff}
+.mc-page .mc-fb.is-on svg.i{color:#fff}
+.mc-page .mc-fb.is-on b{background:rgba(255,255,255,.2);color:#fff}
+.mc-page .mc-fb:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.mc-page .mc-listwrap{display:flex;flex-direction:column;min-width:0;height:0;min-height:100%}
+.mc-page .mc-list{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px) / 3);grid-template-rows:repeat(8,minmax(0,1fr));gap:10px;align-content:start;margin:0;padding:4px 2px;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:2px;scrollbar-width:none}
+.mc-page .mc-list::-webkit-scrollbar{display:none}
+.mc-page .mc-list>li{min-height:0;margin:0;padding:0;scroll-snap-align:start}
+.mc-page .mc-list>li[hidden]{display:none}
+.mc-page .mc-c{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;gap:10px;height:100%;padding:8px 14px;border:1px solid #d9e7ea;border-radius:12px;background:#fff;color:var(--navy)!important;font:600 14.5px/1.35 Inter,sans-serif;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.mc-page .mc-c:hover{transform:translateY(-3px);border-color:#b9dcdf;box-shadow:0 12px 22px -14px rgba(15,139,141,.6)}
+.mc-page .mc-n{padding-right:10px;border-right:1px solid #d9e7ea;font-size:15px;font-weight:800;color:var(--coral);font-variant-numeric:tabular-nums}
+/* a long name never takes a third line: the full name stays in the link text and its title */
+.mc-page .mc-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.mc-page .mc-c>i{width:16px;height:16px;background:var(--teal);-webkit-mask:@ARROW@;mask:@ARROW@}
+.mc-page .mc-pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.mc-page .mc-pager .sl-status{margin:0}
+.mc-page .mc-arr{display:flex;align-items:center;gap:14px}
+.mc-page .mc-pager.is-one .mc-arr{visibility:hidden}
+.mc-page .mc-dots{display:flex;align-items:center;gap:8px}
 .mc-page .mc-pg{min-width:110px;font:700 14px/1.2 Inter,sans-serif;text-align:center;color:var(--navy)}
-@media (max-width:860px){.mc-page .sl-chips{flex-wrap:nowrap;overflow-x:auto}}
-@media (max-width:640px){.mc-page .mc-track:not(.is-one){grid-template-rows:repeat(2,auto)}}
-/* the enquiry block: what happens next */
-.mc-page .mc-next ol{margin:6px 0 0;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.55}
-.mc-page .mc-next li{margin:2px 0}
+@media (max-width:1150px){.mc-page .mc-list{grid-auto-columns:calc((100% - 10px) / 2)}}
+@media (max-width:900px){
+ .mc-page .mc-headrow{flex-wrap:wrap}
+ .mc-page .mc-headrow .sl-search{flex:1 1 100%!important;max-width:none!important}
+ .mc-page .mc-dir{grid-template-columns:minmax(0,1fr)}
+ .mc-page .mc-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mc-page .mc-listwrap{height:auto;min-height:0}}
+/* phones and small tablets: the categories are one row that scrolls sideways */
+@media (max-width:767px){
+ .mc-page .mc-side{display:flex;flex-wrap:nowrap;gap:8px;padding:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+ .mc-page .mc-side>li{flex:none;scroll-snap-align:start}
+ .mc-page .mc-fb{width:auto;white-space:nowrap;grid-template-columns:18px auto auto;border:1px solid #d9e7ea}
+ .mc-page .mc-fb.is-on{border-color:transparent}
+ .mc-page .mc-fb[data-g]{scroll-margin-left:12px}}
+@media (max-width:640px){
+ .mc-page .mc-list{grid-auto-columns:100%}
+ .mc-page .mc-pager{flex-direction:column;gap:6px}
+ .mc-page .mc-pager .sl-status{text-align:center}}
+/* the enquiry block: the form's phone field. "+248" is drawn as an input over Forminator's own (shared/rules/forms.md →
+   Phone dial code on the number's baseline; Tweaks 1: it was 16px beside a 14.5px number and sat off its baseline);
+   the script copies the number field's font, line box and height onto it at every width and zoom */
 .mc-page .mc-form{margin-top:8px}
-/* the side column ends level with the form card (the family's block ends it with a photo; this page has none) */
-.mc-page .ct-side .mc-next{flex:1 1 auto;align-items:flex-start}
-.mc-page .ct-side .minis{margin-bottom:0}
-/* the directory: the first card starts at the same place in every category (scroll-snap kept the 2px padding) */
-.mc-page .mc-track{scroll-padding-inline:2px}
+.mc-page .mc-form .iti .iti__selected-dial-code{font-size:14.5px!important;line-height:1.3!important}
+.mc-page .mc-form .iti.mc-dialx .iti__selected-dial-code{color:transparent!important}
+.mc-page .mc-form .iti input.mc-dial{position:absolute!important;top:0!important;left:0;width:auto!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;pointer-events:none!important;z-index:1!important}
+/* the enquiry side, Tweaks 1 options (one is kept next round) */
+.mc-page .mc-opt{display:flex;align-items:baseline;gap:10px;margin:34px 0 0;font-size:14px;color:var(--mut)}
+.mc-page .mc-opt b{flex:none;padding:3px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.04em}
+.mc-page .mc-opt+.ct-g{margin-top:12px}
+.mc-page .ct-g{align-items:stretch}
+.mc-page .ct-side{display:flex;flex-direction:column}
+.mc-page .mc-ghost{display:grid;place-items:center;min-height:300px;border:2px dashed #c3dadf;background:rgba(255,255,255,.5);box-shadow:none;color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:860px){.mc-page .mc-ghost{display:none}}
+/* A: one panel */
+.mc-page .mc-sa .mc-panel{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:26px}
+.mc-page .mc-panel__mail{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.mc-page .mc-panel__mail small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+.mc-page .mc-panel__h{margin:20px 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.mc-page .mc-steps{position:relative;display:flex;flex-direction:column;justify-content:space-around;flex:1 1 auto;gap:14px;margin:0;padding:8px 0;list-style:none}
+.mc-page .mc-steps:before{content:"";position:absolute;left:15px;top:26px;bottom:26px;width:2px;background:linear-gradient(var(--pale2),#bfe3e5,var(--pale2))}
+.mc-page .mc-steps>li{position:relative;display:flex;align-items:flex-start;gap:14px;margin:0}
+.mc-page .mc-steps>li>span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font:800 14px/1 Inter,sans-serif;box-shadow:0 0 0 5px #fff}
+.mc-page .mc-steps b{display:block;font-size:15px;color:var(--navy);line-height:1.35}
+.mc-page .mc-steps small{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.mc-page .mc-panel__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:18px 0 0;list-style:none;border-top:1px solid var(--line)}
+.mc-page .mc-panel__facts li{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.mc-page .mc-panel__facts svg.i{font-size:22px;color:var(--teal)}
+.mc-page .mc-panel__facts b{display:block;font-size:13.5px;color:var(--navy)}
+/* B: cards and a photo (the block's own ending, .ct-pic) */
+.mc-page .mc-sb>.card:not(.ct-pic){display:flex;gap:16px;align-items:center;padding:20px;margin:0 0 14px}
+.mc-page .mc-sb .mc-nextb{display:block!important}
+.mc-page .mc-sb .mc-nextb>small{display:block;margin-bottom:8px;font-weight:600;color:var(--navy);font-size:14px}
+.mc-page .mc-steps--c{flex:none;justify-content:flex-start;gap:10px;padding:0}
+.mc-page .mc-steps--c:before{left:12px;top:14px;bottom:14px}
+.mc-page .mc-steps--c>li>span{width:26px;height:26px;font-size:12.5px}
+.mc-page .mc-steps--c b{font-size:14px}
+.mc-page .mc-steps--c small{font-size:13px}
+.mc-page .mc-sb>.card.ct-pic{min-height:180px}
+.mc-page .mc-sb .ct-pic .mc-cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;margin:0;color:rgba(255,255,255,.9);font-size:13.5px;line-height:1.45}
+.mc-page .mc-sb .ct-pic .mc-cap b{display:block;color:#fff;font-size:17px}
+/* C: dark panel */
+.mc-page .mc-sc .mc-dark{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:30px 28px;border:0;color:rgba(255,255,255,.82);background:radial-gradient(90% 60% at 100% 0,rgba(15,139,141,.45),transparent 70%),linear-gradient(160deg,#143654,var(--navy))}
+.mc-page .mc-dark__k{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fd6d8}
+.mc-page .mc-dark a.big{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:22px;color:#fff;word-break:break-word}
+.mc-page .mc-dark a.big:hover{color:#bfeff0}
+.mc-page .mc-dark__t{margin:6px 0 0;font-size:14px;line-height:1.55}
+.mc-page .mc-dark__f{display:flex;flex-direction:column;justify-content:space-around;flex:1 1 auto;gap:16px;margin:22px 0;padding:0;list-style:none}
+.mc-page .mc-dark__f li{display:flex;align-items:flex-start;gap:14px;margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.5}
+.mc-page .mc-dark__f .it{background:rgba(255,255,255,.1);color:#8fd6d8}
+.mc-page .mc-dark__f b{display:block;font-size:16px;color:#fff}
+.mc-page .mc-dark__b{display:flex;align-items:center;gap:10px;margin:0;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;font-weight:600;color:#fff}
+.mc-page .mc-dark__b svg.i{font-size:18px;color:#8fd6d8}
 /* 320: the info strip in one column (two did not fit "Customisation" beside its icon) */
-@media (max-width:374.98px){.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
-</style>"""
+@media (max-width:374.98px){.mc-page .mc-sa .mc-panel,.mc-page .mc-sc .mc-dark{padding:20px 18px}.mc-page .mc-panel__facts{grid-template-columns:minmax(0,1fr)}.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
+</style>""".replace("@ARROW@", ARROW)
 
-# the directory script: the leadership page's, with categories that overlap (a course in two), the old hub's tab links,
-# search over every course and a page counter instead of dots past 9 pages
+# the directory script: Nigeria's (countries/Nigeria/motherpages-corporate/build-page.py) on this page's classes, with
+# categories that overlap (a course in two), the old hub's tab links, search over every course (typing goes back to All),
+# numbers per view, ROWS rows on wide screens and a page counter past 9 pages; then the phone field's dial code
 JS = r"""<script>
 (function(){
 if(window.mcInit)return;window.mcInit=1;
-var root=document.querySelector('.mc-page .mc-track');if(!root)return;var sec=document.getElementById('mc-catalogue'),tr=root;
-var items=[].slice.call(tr.querySelectorAll('li'));var chips=[].slice.call(sec.querySelectorAll('.sl-chip'));
-var cnt=sec.querySelector('.sl-count'),dots=sec.querySelector('.sl-dots'),pv=sec.querySelector('.sl-prev'),nx=sec.querySelector('.sl-next'),q=sec.querySelector('.sl-q'),em=sec.querySelector('.sl-empty');var g='all',nd=-1;
-function gap(){return parseFloat(getComputedStyle(tr).columnGap)||16;}
-function pages(){var w=tr.clientWidth;if(!w)return;var gp=gap();var tot=Math.max(1,Math.round((tr.scrollWidth+gp)/(w+gp)));var cur=Math.min(tot,Math.round(tr.scrollLeft/(w+gp))+1);
- if(tot>9){var s=dots.querySelector('.mc-pg');if(!s){dots.innerHTML='<span class="mc-pg"></span>';s=dots.firstChild;}nd=tot;s.textContent='Page '+cur+' of '+tot;}
- else{if(nd!==tot||dots.querySelector('.mc-pg')){nd=tot;dots.innerHTML='';for(var k=0;k!==tot;k++){var b=document.createElement('button');b.type='button';b.className='sl-pdot';b.setAttribute('aria-label','Page '+(k+1));
-  (function(n){b.addEventListener('click',function(){tr.scrollTo({left:n*(tr.clientWidth+gap()),behavior:'smooth'});});})(k);dots.appendChild(b);}}
-  [].slice.call(dots.children).forEach(function(b,k){var on=k===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});}
- pv.disabled=cur===1;nx.disabled=cur===tot;}
-function apply(){var n=0;var s=q?q.value.trim().toLowerCase():'';items.forEach(function(li){var ok=g==='all'||(' '+li.getAttribute('data-g')+' ').indexOf(' '+g+' ')!==-1;
- if(s&&li.textContent.toLowerCase().indexOf(s)===-1)ok=false;li.hidden=!ok;if(ok)n++;});
- tr.classList.toggle('is-one',n<=3);cnt.textContent=n;if(em)em.hidden=n!==0;tr.scrollLeft=0;
- chips.forEach(function(c){var on=c.getAttribute('data-g')===g;c.classList.toggle('is-on',on);c.setAttribute('aria-pressed',on?'true':'false');});nd=-1;pages();}
-function pick(v){g=v;if(q)q.value='';apply();}
-chips.forEach(function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-g'));});});
-var sf=sec.querySelector('.sl-search');if(sf){sf.addEventListener('submit',function(e){e.preventDefault();g='all';apply();});q.addEventListener('input',function(){g='all';apply();});}
-var rs=sec.querySelector('.sl-reset');if(rs)rs.addEventListener('click',function(){q.value='';g='all';apply();});
-function step(d){tr.scrollBy({left:d*(tr.clientWidth+gap()),behavior:'smooth'});}
-pv.addEventListener('click',function(){step(-1);});nx.addEventListener('click',function(){step(1);});
-tr.addEventListener('scroll',pages);window.addEventListener('resize',function(){nd=-1;pages();});
+var sec=document.getElementById('mc-catalogue'),list=sec&&sec.querySelector('.mc-list');if(!list)return;
+var ROWS=+list.getAttribute('data-rows')||8,GAP=10;
+var items=[].slice.call(list.children),btns=[].slice.call(sec.querySelectorAll('.mc-fb')),q=sec.querySelector('.sl-q'),
+ cnt=sec.querySelector('.sl-count'),empty=sec.querySelector('.sl-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
+ lp=sec.querySelector('.sl-prev'),ln=sec.querySelector('.sl-next'),cat='all',shown=0;
+function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+GAP))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
+ if(tot>9){var s=dots.querySelector('.mc-pg');if(!s){dots.innerHTML='<span class="mc-pg"></span>';s=dots.firstChild;}s.textContent='Page '+cur+' of '+tot;}
+ else{if(dots.children.length!==tot||dots.querySelector('.mc-pg')){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.className='sl-pdot';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
+  b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+GAP),behavior:'smooth'});});dots.appendChild(b);}}
+  [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});}
+ lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
+function step(d){list.scrollBy({left:d*(list.clientWidth+GAP),behavior:'smooth'});}
+/* narrow screens: rows from the courses shown (at most 8), every view keeping the full list's row height */
+var hAll=0,hW=0;
+function rows(){if(sec.clientWidth>900){list.style.gridTemplateRows='repeat('+ROWS+',minmax(0,1fr))';return;}
+ var li=items.filter(function(x){return !x.hidden;})[0],cols=li?Math.max(1,Math.round((list.clientWidth+GAP)/(li.offsetWidth+GAP))):1,r=Math.min(8,Math.max(1,Math.ceil(shown/cols)));
+ if(cat==='all'&&!(q.value||'').trim()){list.style.gridTemplateRows='repeat('+r+',minmax(57px,1fr))';if(items[0]){hAll=items[0].offsetHeight;hW=list.clientWidth;}}
+ list.style.gridTemplateRows='repeat('+r+',minmax('+(hW===list.clientWidth?Math.max(57,hAll):57)+'px,1fr))';}
+function apply(){var t=(q.value||'').toLowerCase().trim(),vis=[];items.forEach(function(li){var ok=(cat==='all'||(' '+li.getAttribute('data-g')+' ').indexOf(' '+cat+' ')!==-1)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);li.hidden=!ok;if(ok)vis.push(li);});
+ var w=vis.length>99?3:2;vis.forEach(function(li,i){var s=String(i+1);while(s.length<w)s='0'+s;li.querySelector('.mc-n').textContent=s;});
+ shown=vis.length;rows();list.scrollLeft=0;cnt.textContent=shown;empty.hidden=shown!==0;
+ btns.forEach(function(b){var on=b.getAttribute('data-g')===cat,side=b.closest('.mc-side');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  if(on&&side.scrollWidth>side.clientWidth+4)side.scrollTo({left:b.parentNode.offsetLeft-side.offsetLeft-8,behavior:'smooth'});});pages();}
+function pick(c){if(!btns.some(function(b){return b.getAttribute('data-g')===c;}))return;cat=c;q.value='';apply();}
+lp.addEventListener('click',function(){step(-1);});ln.addEventListener('click',function(){step(1);});list.addEventListener('scroll',pages);window.addEventListener('resize',function(){rows();pages();});
+btns.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-g');apply();});});
+function srch(){if((q.value||'').trim()&&cat!=='all')cat='all';apply();}
+q.addEventListener('input',srch);q.form.addEventListener('submit',function(e){e.preventDefault();srch();});
+sec.querySelector('.sl-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
 /* the old hub's tab links (#elementor-tab-title-<tab>) open their category */
-function fromHash(){var m=/^#elementor-tab-(?:title|content)-(\d+)$/.exec(location.hash);if(!m)return;var c=chips.filter(function(x){return x.getAttribute('data-tab')===m[1];})[0];if(!c)return;
- pick(c.getAttribute('data-g'));setTimeout(function(){var bar=document.getElementById('wpadminbar');window.scrollTo({top:sec.getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-10,behavior:'smooth'});},60);}
-window.addEventListener('hashchange',fromHash);apply();fromHash();
+function fromHash(){var m=/^#elementor-tab-(?:title|content)-(\d+)$/.exec(location.hash);if(!m)return;var b=btns.filter(function(x){return x.getAttribute('data-tab')===m[1];})[0];if(!b)return;
+ pick(b.getAttribute('data-g'));setTimeout(function(){var bar=document.getElementById('wpadminbar');window.scrollTo({top:sec.getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-10,behavior:'smooth'});},60);}
+window.addEventListener('hashchange',fromHash);
+apply();fromHash();
+})();
+(function(){
+if(window.mcDialInit)return;window.mcDialInit=1;
+var P=['font-family','font-size','font-weight','line-height','letter-spacing','color','padding-top','padding-bottom','border-top-width','border-bottom-width'];
+function fit(){document.querySelectorAll('.mc-page .mc-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code'),tel=it.querySelector('input.iti__tel-input')||it.querySelector('input[type=tel]');if(!dc||!tel)return;
+ var o=it.querySelector('input.mc-dial');if(!o){o=document.createElement('input');o.type='text';o.className='mc-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('mc-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
+ var cs=getComputedStyle(tel);P.forEach(function(p){o.style.setProperty(p,cs.getPropertyValue(p),'important');});
+ /* the phone plugin pads every text input in the field by the flag's width: none on the copy */
+ o.style.setProperty('padding-left','0px','important');o.style.setProperty('padding-right','0px','important');
+ o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect(),tr=tel.getBoundingClientRect();
+ o.style.setProperty('left',(r.left-ir.left)+'px','important');o.style.setProperty('width',(r.width+4)+'px','important');
+ o.style.setProperty('top',(tr.top-ir.top)+'px','important');o.style.setProperty('height',tr.height+'px','important');});}
+var n=0,iv=setInterval(function(){fit();if(document.querySelector('.mc-page .mc-form input.mc-dial')||++n>60)clearInterval(iv);},250);
+window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+/* Tweaks 1 options: the placeholders beside enquiry Options B and C are as tall as the real form card */
+(function(){
+function sync(){var f=document.querySelector('.mc-page .ct-form');if(!f)return;document.querySelectorAll('.mc-page .mc-ghost').forEach(function(g){g.style.minHeight=f.offsetHeight+'px';});}
+sync();window.addEventListener('load',sync);window.addEventListener('resize',sync);setTimeout(sync,1500);setTimeout(sync,4000);
 })();
 </script>"""
 FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

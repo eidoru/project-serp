@@ -62,6 +62,10 @@ lists what to read. This file holds only what is special to the corporate mother
    categories become one scrolling row of chips, 8 rows a page.
 3. **Old links keep working:** `#elementor-tab-title-<tab>` (and `-content-`) opens that category (the tab number is
    in the catalogue). Check it at Stage 2 with the site footer's "View All Categories" link.
+   **Every domain gets this layout, even one whose leadership page has a directory of its own** (Seychelles, Tweaks 1,
+   user 2026-12-04: *"Replace the course directory with the one in Nigeria's motherpages-corporate. The current pill
+   implementation for the categories look cramped"*: 15 category pills over a card track): drawn in that domain's parts
+   and colours (worked example: `countries/Seychelles/motherpages-corporate/build-page.py` → 5 COURSE DIRECTORY).
 4. A course in two categories is listed once and shows in both filters; the counts on the buttons are per
    category, the total is unique courses.
 

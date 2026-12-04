@@ -43,6 +43,10 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
     stand-in to it, so swapping in the real image never moves the layout.
   - `data-standin` holds the media ID, so the final sweep can confirm none are left.
   - Stand-ins get an empty `alt`. The real alt text comes with the final image.
+- **Wide enough for its slot** (Seychelles corporate mother page, Tweaks 1, user 2026-12-04: *"Find a better hero image
+  and fix the blur"*: a 1254px square stand-in was stretched over a 1440–1920px hero): a stand-in is at least as wide
+  as its slot at 1920 (a full-bleed hero or band: 1920px or more, landscape), with WordPress's own sizes as `srcset`
+  when it has them. Check `media_details.width` before picking.
 - Number slots top to bottom across the whole page (`IMG-01`, `IMG-02`…). Expect about 4 (`fidelity.md`).
 - Record each slot in `section-map.md` / `image-prompts.md` as: ID · section · ratio · stand-in media ID.
 - Final images use the low-end-device technique in design rule D11.

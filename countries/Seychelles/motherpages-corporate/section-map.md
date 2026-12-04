@@ -34,9 +34,10 @@ the draft's description and keyphrase (open question 6).
 ## Photos (stand-ins at Stage 2; none of the leadership page's 15045–15047 or the lunch page's 12317 / 12318 / 12301)
 | Slot | Where | Stand-in | Scene for Stage 4 (first guess) |
 |---|---|---|---|
-| IMG-01 | §1 hero, right | **12293** (team working through a problem, 1254×1254) | a mixed team of Seychellois professionals in a bright Victoria training room, the green hills of Mahé through the window |
+| IMG-01 | §1 hero, right | **12302** (facilitator with a team, 2560×918; Tweaks 1, was 12293, a 1254px square: blurred) | a mixed team of Seychellois professionals in a bright Victoria training room, the green hills of Mahé through the window |
 | IMG-02 | §19 CTA band | **12281** (colleagues planning, 1254×1254) | a facilitator with a small group at a table, mid-discussion, sea light from a terrace |
-| IMG-03 | §11 local, beside the delivery cards (the leadership page's context photo) | **12283** (La Digue coast, from the Customized page) | a Mahé coastline or a Victoria street, no people needed (the leadership page uses a beach) |
+| IMG-03 | §11 local, beside the delivery cards (the leadership page's context photo) | **12280** (two professionals, Mahé hills and the marina, 1536×1024; Tweaks 1, was 12283 La Digue coast) | a Mahé coastline or a Victoria street, no people needed (the leadership page uses a beach) |
+| IMG-04 | enquiry side, **Option B only** (Tweaks 1 options; gone if A or C is picked) | **12282** (proposal review, 1536×1024) | a manager reading a training proposal at a desk, sea light |
 
 ## Sections (the Seychelles leadership page's order)
 | # | id | Copies (leadership section · Seychelles head) | Words from |
@@ -68,7 +69,7 @@ Left out (the Seychelles leadership page has neither): **practice** (example pro
 ## Open questions (the build uses the default)
 1. **Category lines**: Nigeria's 14 one-line descriptions (`course-catalogue.md`). Default: **as written**.
 2. **Popular six, problems, pathways, compare**: Nigeria's picks (every course exists here). Default: **as Nigeria**.
-3. **Stand-in photos**: **12293** hero, **12281** CTA, **12283** local. Stage 4 only on the user's word.
+3. **Stand-in photos**: **12302** hero, **12281** CTA, **12280** local (Tweaks 1; **12282** in enquiry Option B). Stage 4 only on the user's word.
 4. **Course names**: five aligned (Memory Mastery, Cultural Sensitivity Business, Search Engine Optimisation (SEO),
    Developing a Lunch and Learn Talk Programme, Job Interview Preparation Skills). Default: **as in the catalogue**.
 5. **Parts the Seychelles page draws its own way**: ~~the starter's parts in the Seychelles colours~~ → **settled
