@@ -158,14 +158,13 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   six, prices (none), the stand-in photos, the form's subject, the download band (dropped).
 
 ### Stage 2
-- **The first domain (Nigeria) has no starter:** write `P/build-page.py` on the corporate starter's skeleton
-  (`products/motherpages-corporate/tools/starter-build.py`: site facts, `kti_mother`, the catalogue parser, the three
-  Elementor parts, the enquiry, the FAQ, the map), with `km.Mother(..., "mlt", recolour=theme)`, the theme function from
-  `DESIGN.md` → `THEME`, `talk-catalogue.md` as the only source of talks, and the lunch parts in its own layer. After the
-  sign-off, copy it to `products/motherpages-lunch/tools/starter-build.py` (a later domain changes only words, photos and
-  its theme) and say so in the retro. Later domains: copy the starter. **Not made yet (2026-12-04):** until it is, a new
-  domain copies `countries/Nigeria/motherpages-lunch/build-page.py`, which has the 21 sections in the leadership
-  mock-ups' order (`shared/rules/fidelity.md` → Section order), and changes its words, photos, talks and theme.
+- **The starter:** `products/motherpages-lunch/tools/starter-build.py` (made 2026-12-04 from Nigeria's builder, user:
+  "Make the lunch mother page starter"). Copy it to `P/build-page.py` and change only the domain's own, as its docstring
+  lists: `DEMONYM`, `H1_LEAD` (the checklist's "Lunch Talks"; Nigeria's user chose "Lunch &amp; Learn Talks"), the stand-in
+  photos, the reviews' logos, `AREA_META` if the catalogue has other areas, and any talk named in the sections that the
+  domain's hub lacks. The theme comes from `P/DESIGN.md`; the structure from the domain's leadership builder (else the
+  leadership starter). Test it: `python3 -I products/motherpages-lunch/tools/starter-build.py <Country> <out.html>`.
+  (Nigeria, the first domain, was written on the corporate starter's skeleton.)
 - Test build and `python3 -I shared/tools/check-page.py <out.html>` before the first save. Create the draft with
   `kti.elCreate` (Elementor) / `kti.create` (Avada), then `kti.seoMeta`.
 - Every report checks the directory: `kti.report(<preview>, widths, {loggedOut: false, filters: [{buttons: <the area

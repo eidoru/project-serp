@@ -7,3 +7,9 @@
   featured image, flush). Prompts that placed each face by % across kept every face clear of the band's fade.
 - **Next time:** `kti.check` should sweep links a few at a time and retry 52x (`shared/ideas.md` #58); scroll a preview
   with `scrollTo({behavior: 'instant'})` (the page's smooth scroll ignores a plain `scrollTo` in a screenshot batch).
+
+## Starter made (2026-12-04)
+- `products/motherpages-lunch/tools/starter-build.py` made from this builder (user: "Make the lunch mother page starter"),
+  as the guide asks after sign-off. Built for Nigeria it gives the live page 60 (sha 919690e3441388a9) but for the
+  domain's own parts: stand-in photos instead of the finals (11912, 11913), H1 "Lunch Talks" (the checklist's) instead of
+  this site's "Lunch & Learn Talks" (user, 2026-12-03).
