@@ -14,5 +14,5 @@ by hand at 320 / 375 / 768 / 1440 / 1920: hero top = header bottom, no sideways 
 Live 10624 untouched (b1d8521f6809ba1e) until "push to live".
 
 **Written down:** this file and `audit-log.md` (new); `DOMAIN.md` → Notes (draft 15039 takes the leadership tweaks);
-`motherpages-lunch/DESIGN.md` (the leadership page is now 1240px too). One-off: nothing made a rule.
-**Still open:** the corporate mother page draft 15057 is still 1180px (say so if it should follow) → default: left as it is.
+`motherpages-lunch/DESIGN.md` (the leadership draft is now 1240px too). One-off: nothing made a rule.
+**Still open:** nothing (the corporate draft 15057 took 1240px in its own session the same day).
