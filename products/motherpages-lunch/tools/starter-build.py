@@ -527,6 +527,10 @@ OWN = r"""
 /* ---------------------------------------------------------------- lunch mother page layer (2026-12-03): palette A + its own cards */
 .mlt-page.klw{--tangerine:@tangerine@;--teal:@teal@;--berry:@berry@;--indigo:@indigo@;--gold:@gold@;
   --green:@teal@;--orange:@tangerine@;--purple:@indigo@;--red:@accent@;--pink:@berry@}
+/* journey: the Outcomes list fills its card beside the steps, the extra height shared by the rows (user, 2026-12-04) */
+.mlt-page .klw-journey .klw-outc{display:flex;flex-direction:column}
+.mlt-page .klw-journey .klw-outc ul{flex:1 1 auto}
+.mlt-page .klw-journey .klw-outc li{align-items:center}
 /* featured: picture cards with the strip on top (midnight, a soft skyline, the card art, the area pill) */
 .mlt-page .mlt-fcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
 .mlt-page .mlt-fcs>li{min-width:0}

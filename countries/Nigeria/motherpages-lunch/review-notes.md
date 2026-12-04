@@ -422,3 +422,14 @@ User (`/all-motherpages Nigeria tweaks`): *"Remove all enquiry sections. Change 
 - **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at all 5 widths (topic filter check on).
 - **Check** (`kti.check`, logged out): one H1, 10 FAQs closed, no form, no reCAPTCHA, no WPForms, no duplicate ids, 235 links, 0 bad.
 - **Where the lesson went:** this site's three mother pages → the builders (the enquiry CSS left the leadership `NG` layer once) and `DESIGN.md`; `DOMAIN.md` → *Enquiry form ID* = none; `shared/tools/job.py` reads a “none” form row as no form. Not a rule: new domains still get the enquiry section (say "rule" to drop it from the checklists and starters).
+
+## Tweaks 4 (2026-12-04) · live 60, sha 821d83168c2eac07
+
+User (`/motherpages-lunch Nigeria tweaks`): *"Make sure the check list in the Outcomes card in Lunch talk journey fills the whitespace."*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | journey | the Outcomes checklist fills the card's white space | At ≥ 1101px the card stretches to the 5 steps' height (450px at 1920) but the list stopped ~50px short. Now the card is a flex column, the list takes the rest of its height, and each row gets an equal share of the extra space with its tick and text centred (rows 49 / 72px, was 42 / 65), so the last row ends at the card's padding. Stacked (≤ 1100px) nothing changes: the card is as tall as its list |
+
+- **Saved** by one `kti.edit` on live 60 (7b33df75cbee900b → 821d83168c2eac07), flushed; template and Astra meta put back (`layoutMissing` none).
+- **Report** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): layout clean at all 5 widths (topic filter check on); one H1, 10 FAQs closed, no form, no duplicate ids.
+- **Where the lesson went:** the rule is in this page's builder (`OWN` layer) and in the lunch starter (`products/motherpages-lunch/tools/starter-build.py`), so new lunch mother pages get it. Not added to the leadership pages (their Outcomes card has the same gap; say so if you want it there too).
