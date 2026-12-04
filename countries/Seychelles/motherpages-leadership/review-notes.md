@@ -3,6 +3,7 @@
 Signed off: 2026-12-04 (user: "proceed with the other stages", after Push 3)
 Stage 4 skipped: 2026-12-04 (user: "No need to write the photo session"): the page keeps its photos (hero 12302, context
 15046, CTA backdrop 15047, 3 client logos); no image prompts. Settled at sign-off: the other 18 eyebrows' lines → kept.
+Draft 15039 in the trash: 2026-12-04 (user); later tweaks go straight on live 10624.
 
 ## Tweaks 1 (2026-12-04, session *MP Leadership Training · Tweaks 1*), draft 15039
 1. *"Change the content width to motherpages-lunch."* → the lunch mother page (draft 15053) keeps `.klw-wrap` at 1240px

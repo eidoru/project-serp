@@ -76,7 +76,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
   buttons link to `/contact/`) and **no map**; its palette: navy `#0F2B4F`, teal `#0F8B8D`, coral `#E8553F` on aqua
   tints.
 - Editor, Yoast fields in REST meta and Elementor element caching: as Nigeria (check the cache setting at Stage 2).
-- 2026-12-04 (leadership Tweaks 1): leadership tweaks are saved on the draft **15039** (the same content as live 10624 when
+- 2026-12-04 (leadership Tweaks 1): leadership tweaks were saved on the draft **15039** (trashed 2026-12-04: tweaks now go on live 10624) (the same content as live 10624 when
   the round started) and reach 10624 only with "push to live"; log: `motherpages-leadership/audit-log.md`. It is now 1240px wide
   (as the lunch mother page) and its container has no top padding. `kti.lint` stops on its 2 old errors (no `<prefix>-page`
   wrapper, footer ©): save with `force` after checking the sha and that the edit adds no error.
@@ -166,7 +166,8 @@ otherwise; note any other answer here with its date.
 | Live post ID | **10624** (publish, slug `leadership-training-courses-in-seychelles`, 23 revisions; read 2026-12-04); changed only by a push |
 | Live page builder | Elementor, **one HTML widget** (classes `sl-` / `sc2-`, no `<prefix>-page` wrapper), template `elementor_header_footer`, Astra house meta (2026-12-04). Built **outside this project** (redesign 2026-12-03, draft 15039 "(new design)"): no `build-page.py`, section map or catalogue here; the page itself is the source (`reference-10624.html` = its look before the Seychelles tweaks). Backup before the first push: `motherpages-leadership/live-page.json` (content b1d8521f6809ba1e) |
 | Draft slug | none (draft 15039 has no slug; its title is "Leadership Training Courses in Seychelles (new design)") |
-| Draft post ID | **15039** (draft, made outside this project 2026-12-03; every Seychelles leadership tweak is saved here first) |
+| Draft post ID | **15039**, **in the trash since 2026-12-04** (user: "Put the draft page in the trash"; it matched live, c75db732c3441725; not deleted permanently: restorable from Pages → Trash). Was: draft, made outside this project 2026-12-03 |
+| Later tweaks | straight on the live page 10624 (no draft left), or a new draft if the user asks (as Nigeria, `LEADERSHIP-PAGE.md` → Push step 4) |
 | Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=15039&action=edit |
 | Draft preview URL | https://seychelles.knowlesti.com/?page_id=15039&preview=true |
 | Pushed to live | 2026-12-04, three pushes (Tweaks 1 round); live rawSha **c75db732c3441725** = draft 15039 (checked 2026-12-04): the next push's `expectLive` |
@@ -180,5 +181,7 @@ otherwise; note any other answer here with its date.
 - 2026-12-04 (user, `/motherpages-leadership Seychelles proceed with the other stages`): the product part filled in from the
   page as it is (Stage 0); Stages 1–2 not redone (the page was built outside this project, already live, and Tweaks 1 was
   pushed three times). Then (user, same session): *"No need to write the photo session"*: Stage 4 skipped, the page is done.
+- 2026-12-04 (user, same session): *"Put the draft page in the trash"*: draft 15039 trashed (not deleted permanently);
+  later tweaks go on the live page 10624.
 
 ---
