@@ -39,8 +39,8 @@ make it a product rule and a starter default.
 **Still open** (default · where recorded): photos (stand-ins 12317 hero, 12318 CTA, 12301 local until Stage 4 · `section-map.md`
 Q9) · reCAPTCHA keys on this site (the user checks Forminator → Settings → CAPTCHA · Q8) · at the push: live title
 "Lunch Talks", slug `lunch-talks-seychelles` and its empty Yoast title kept, description and keyphrase taken (Q10) · the
-"Top 33" download band (dropped until the user supplies the PDF · Q12) · item 1's wording: "Talks" for the leadership
-page's "Courses" (say if you want "Courses" word for word).
+"Top 33" download band (dropped until the user supplies the PDF · Q12).
+Settled 2026-12-04 (user: *"Keep 'Talks'"*): item 1's wording stays "Browse All Talks" / "Help Me Choose a Talk".
 
 ## Stage 2 (2026-12-04) · draft 15053 created, sha 0f5b6784d0880ba3
 
