@@ -1,6 +1,6 @@
 # Seychelles · Lunch mother page · section map
 
-Approved: (waiting for the user)
+Approved: 2026-12-04 (user: "Approve, theme A" at the Intake checkpoint; every open question takes its default)
 
 Stage 1, 2026-12-04 (Intake). **No mock-ups** for this product. **Structure:** the user's reference, the live **Seychelles
 leadership mother page** (page 10624, https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/, user
@@ -83,7 +83,7 @@ suggestion (the same as Nigeria):
   Management, Project Management, Risk Assessment and Management, Social Media in the Workplace, Supply Chain Management.
 
 ## Open questions (the build uses the default)
-1. **Theme**: default **palette A** (plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand); B (forest
+1. **Theme**: **palette A** (user, 2026-12-04: "Approve, theme A"; was the default) (plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand); B (forest
    green + lime-gold) or C (granite + cinnamon) in `DESIGN.md`.
 2. **H1**: default **"Lunch & Learn Talks in Seychelles"**.
 3. **Areas**: default **the 10 areas and 232 rows above** (Nigeria's), with their one-line descriptions.

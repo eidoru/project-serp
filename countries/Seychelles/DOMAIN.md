@@ -84,7 +84,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 1 done 2026-12-04 (Intake): section map and theme await the user |
+| Status | Stage 1 done 2026-12-04: section map approved with theme A (user); next: Stage 2 (build the draft) |
 | Page title (= H1) | Lunch & Learn Talks in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
 | Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28, modified 2026-11-10); never edited until the user says "push to live" |
@@ -96,7 +96,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **15051** "Lunch Talk Enquiry (Seychelles)" (2026-12-04): the Seychelles leadership page has **no form**, so the mother pages' form was copied from Nigeria: the Nigeria lunch form 11887 exported (sha a4c7d20b1f4a1c4e) and localised (Seychelles, slug `lunch-talk-enquiry-seychelles`, subject *Lunch Talk Enquiry (Seychelles)*, phone `sc`, from Knowles Training Institute Seychelles · clyde@ssgc.group, to contact@knowlesti.sg, email heading in the theme's hibiscus `#B12F67`); same fields (Name · Email · Contact Number · Message · Consent · reCAPTCHA · "Submit enquiry"); `check-form.py` OK; the re-export equals the imported file (sha 42b4a9d70b88dad1). The older **12274** "Lunch Talks Enquiry in Seychelles" (the single Lunch Talk pages' form) is left alone |
 | Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04): checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
-| Theme | proposed 2026-12-04: **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (default), B, C in `motherpages-lunch/DESIGN.md` → Theme; picked by the user with the section map |
+| Theme | **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (user, 2026-12-04: "Approve, theme A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
 | Final images | |
 | Featured image · Yoast | |
 
@@ -106,6 +106,9 @@ otherwise; note any other answer here with its date.
   as a reference and guide" (https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/, page 10624),
   with its mock-ups for anything unclear on the live page. So the section list and order follow that page (the
   checklist's sections less *practice* and *insights*, which it lacks), in this page's own theme.
+- 2026-12-04 (user, at the Intake checkpoint): "Approve, theme A": the section map and every open default (no map, enquiry
+  block kept with form 15051, no prices, Nigeria's featured six, stand-ins 12317 / 12318 / 12301, the live title and slug kept
+  at the push).
 
 ---
 

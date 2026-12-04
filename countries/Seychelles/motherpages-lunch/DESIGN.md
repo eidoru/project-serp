@@ -11,7 +11,7 @@ same section family, in the same order as the Seychelles page (`section-map.md`)
 theme (below); the **card layouts** are this page's own layer (`products/motherpages-lunch/tools/starter-build.py` →
 `OWN`).
 
-## Theme: proposed, **A by default** (the user picks with the section map)
+## Theme: **A · Plum, hibiscus & mango, picked** (user, 2026-12-04: "Approve, theme A"; B and C kept for the record)
 The other Seychelles mother pages: **leadership 10624 = navy `#0F2B4F` + teal `#0F8B8D` + coral `#E8553F` on aqua
 tints** (`#CFEAEB`, `#E4F4F4`); the corporate hub is being rebuilt in the leadership page's look (parallel session,
 2026-12-04), so it shares those colours. A theme must share none of those families (no navy, no teal/aqua, no coral).
