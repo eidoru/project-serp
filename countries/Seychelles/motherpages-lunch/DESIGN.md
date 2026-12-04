@@ -46,7 +46,9 @@ Not proposed: the Afghanistan lunch page's violet (the guide: only if the user p
   Seychelles" in mango, a mango pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a hibiscus second half)
   · the area colours on cards and tags · FAQ in two columns · the enquiry form card beside one plum panel.
 - **Local section (`#mlt-local`) as the Seychelles leadership page's** "in the Seychelles context": 4 cards beside a photo
-  and the places line ("Also available in …"), **no map** (default; `section-map.md` → open question 6).
+  and the places line ("Also available in …"), **no map** (default; `section-map.md` → open question 6). Built 2026-12-04 as
+  `build-page.py`'s own classes: `.mlt-loc` (grid: `.mlt-ways` 2×2 `kaf-way` cards · `.mlt-lph` photo, cover, radius 20) and
+  `.mlt-places` (white pill-box under both); one column from 1023px; the photo hidden on phones.
 - **This page's own card layouts** (the starter's `OWN` layer): featured picture cards with the strip on top (plum strip,
   white + mango icon, area pill), the topic directory (area chips with counts + search + paged talk tiles), tailored
   cards with a round tinted icon, the CTA band's row of four feature chips.

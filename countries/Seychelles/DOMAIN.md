@@ -84,18 +84,19 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 1 done 2026-12-04: section map approved with theme A (user); next: Stage 2 (build the draft) |
+| Status | built 2026-12-04 (draft 15053): Stage 2 done; next: Stage 3 (review and tweaks) |
 | Page title (= H1) | Lunch & Learn Talks in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
 | Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28, modified 2026-11-10); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-04): 8 text-editor, 1 heading, 3 image, 5 spacer widgets + **2 WPForms** (287: the "Top 33 Corporate Lunch & Learn Talks" download; 285: a contact form). Text: the intro ("Over 100 … topics", the 25 places), *What are lunch time talks* ("60-90 minutes"), *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (233 links, 232 talks, each with a struck list price and a USD price)**, a summary, a +65 phone and the email, a keyword list. Backed up 2026-12-04 → `motherpages-lunch/live-page.json` (file sha 30e7ae8fc746b8c9; `_elementor_data` 90,731 chars, sha c4844a138fa6a810; content sha d0bfd623014775a2; modified 2026-11-10T06:45:12; template default; **Yoast title, description, keyphrase and breadcrumb all empty**) |
-| Draft slug | lunch-talks-in-seychelles-draft (free, 2026-12-04; the guide's default) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://seychelles.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft slug | lunch-talks-in-seychelles-draft (2026-12-04) |
+| Draft post ID | **15053** (draft, created 2026-12-04, Stage 2; `kti.elCreate`, layout from 277; Yoast set by `kti.seoMeta`) |
+| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=15053&action=edit |
+| Draft preview URL | https://seychelles.knowlesti.com/?page_id=15053&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **15051** "Lunch Talk Enquiry (Seychelles)" (2026-12-04): the Seychelles leadership page has **no form**, so the mother pages' form was copied from Nigeria: the Nigeria lunch form 11887 exported (sha a4c7d20b1f4a1c4e) and localised (Seychelles, slug `lunch-talk-enquiry-seychelles`, subject *Lunch Talk Enquiry (Seychelles)*, phone `sc`, from Knowles Training Institute Seychelles · clyde@ssgc.group, to contact@knowlesti.sg, email heading in the theme's hibiscus `#B12F67`); same fields (Name · Email · Contact Number · Message · Consent · reCAPTCHA · "Submit enquiry"); `check-form.py` OK; the re-export equals the imported file (sha 42b4a9d70b88dad1). The older **12274** "Lunch Talks Enquiry in Seychelles" (the single Lunch Talk pages' form) is left alone |
 | Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04): checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
+| Map | none (user, 2026-12-04: approved with the section map, as the Seychelles leadership page: §11 is 4 cards + a photo + the places line) |
 | Theme | **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (user, 2026-12-04: "Approve, theme A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
 | Final images | |
 | Featured image · Yoast | |
