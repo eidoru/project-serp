@@ -76,6 +76,10 @@ Model: `countries/Pakistan/DOMAIN.md`.
   buttons link to `/contact/`) and **no map**; its palette: navy `#0F2B4F`, teal `#0F8B8D`, coral `#E8553F` on aqua
   tints.
 - Editor, Yoast fields in REST meta and Elementor element caching: as Nigeria (check the cache setting at Stage 2).
+- 2026-12-04 (leadership Tweaks 1): leadership tweaks are saved on the draft **15039** (the same content as live 10624 when
+  the round started) and reach 10624 only with "push to live"; log: `motherpages-leadership/audit-log.md`. It is now 1240px wide
+  (as the lunch mother page) and its container has no top padding. `kti.lint` stops on its 2 old errors (no `<prefix>-page`
+  wrapper, footer ©): save with `force` after checking the sha and that the edit adds no error.
 
 ---
 

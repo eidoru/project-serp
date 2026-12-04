@@ -1,0 +1,18 @@
+# Review notes · Seychelles · Leadership mother page
+
+## Tweaks 1 (2026-12-04, session *MP Leadership Training · Tweaks 1*), draft 15039
+1. *"Change the content width to motherpages-lunch."* → the lunch mother page (draft 15053) keeps `.klw-wrap` at 1240px
+   with 24px sides (16px on phones). This page's `.sc2 .w` was 1180px with the same sides: now **1240px**. At 1440 and
+   1920 the wrap is 1240px with the same left edge as the lunch draft (93 / 333px).
+2. *"Remove the empty whitespace above the hero."* (sent mid-round) → a 10px white strip between the site header and the
+   hero: Elementor's default padding of the page's one container. Container 5e1c0a1 now has padding-top 0 (right, bottom
+   and left kept at 10px). A push copies the draft's Elementor data, so this goes live with it.
+
+Saved with `force`: `kti.lint` stops on two errors this page already had (it was not built here: no `<prefix>-page`
+wrapper, footer © line); the edit added none. `kti.layoutAt` does not know this page's wrapper (`.sc2`), so the check was
+by hand at 320 / 375 / 768 / 1440 / 1920: hero top = header bottom, no sideways overflow. New sha **acb754e9e48e7c8f**.
+Live 10624 untouched (b1d8521f6809ba1e) until "push to live".
+
+**Written down:** this file and `audit-log.md` (new); `DOMAIN.md` → Notes (draft 15039 takes the leadership tweaks);
+`motherpages-lunch/DESIGN.md` (the leadership page is now 1240px too). One-off: nothing made a rule.
+**Still open:** the corporate mother page draft 15057 is still 1180px (say so if it should follow) → default: left as it is.
