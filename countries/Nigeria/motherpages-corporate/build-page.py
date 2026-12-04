@@ -192,7 +192,8 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <p>Each course is practical and interactive, built around realistic workplace situations, so participants leave with tools they can use the next working day.</p>
 <p>Our courses are designed for real workplace challenges, helping {DEMONYM} organisations build capable teams that deliver consistent results.</p></div>
 <ul class="klw-cats2 mc-caps">{"".join(f"<li class='mc-cap'{cv(t)}><span class='mc-cap__top'>{gic(i, t)}<span class='mc-cap__n'>{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>" for k, (i, t, a, b) in enumerate(caps))}</ul></div>
-<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
+<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>
+<p class="klw-avail mc-avail"><a href="#mc-catalogue">{I("book")}<span>Available courses: {N} courses across {NC} categories</span></a></p>''')
 
 # ================================================================ PROBLEMS (stage cards → a real course each)
 probs = [("msg", "indigo", "Communication", "Our emails and reports are long, and nobody acts on them.", "Write clear, concise messages that get read, understood and acted on.", "Writing Effective Emails"),

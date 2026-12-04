@@ -15,7 +15,7 @@ remove the handwritten taglines in all sections."* The page is built on the refe
   green `#065C40`, amber `#C27C0E`, indigo `#3D3FB8`, teal `#1C9D84`, coral `#D2413A` · headings navy `#0F2235`.
 - **Parts:** deep-green photo hero (photo right, fading in; copy beside it, not over it), white H1 with "in Nigeria" in
   amber, glass fact chips · eyebrows with a short bar, H2 with an amber second half · compact picture cards (a deep-green strip
-  with a two-tone drawing per course on the left, text on the right) · area list (All + 9 areas) beside a numbered, paged course list with search, both the same height · stage cards, glass pathway cards,
+  with a two-tone drawing per course on the left, text on the right) · area list (All + 9 areas) beside a numbered, paged course list with search, both the same height · under the what-is fact strip a centred "Available courses: 44 courses across 9 capability areas" link to the list (book icon, bold italic, green underline; user, 2026-12-04, All mother pages · Tweaks 3: the corporate and lunch pages say theirs) · stage cards, glass pathway cards,
   dark-headed compare cards, journey steps as one-row cards, step panels, a dark-headed formats table · deep-green card
   bands with an amber glow · "real feedback" cards (white logo band on top, quote, organisation; rows lined up) · delivery cards beside the floating country map (no card), legend under it · a deep-green range band with a
   photo · FAQ in two columns · the enquiry form card beside one deep-green panel with no photo (heading, three real facts,

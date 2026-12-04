@@ -217,7 +217,8 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <p>Talks usually run for 60 to 90 minutes in a relaxed, less formal setting: a cafeteria, a conference room or an auditorium. Lunch can be provided by the organisation or brought by each person.</p>
 <p>Each talk centres on one practical topic, with time for questions and discussion, so people go back to work with ideas they can use straight away.</p></div>
 <ul class="klw-cats2 mlt-caps">{"".join(f"<li class='mlt-cap'{cv(t)}><span class='mlt-cap__top'>{gic(i, t)}<span class='mlt-cap__n'>{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>" for k, (i, t, a, b) in enumerate(caps))}</ul></div>
-<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
+<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>
+<p class="klw-avail mlt-avail"><a href="#mlt-topics">{I("book")}<span>Available talks: {N} lunch talks across {K} topic areas</span></a></p>''')
 
 # 5 BENEFITS removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups); ben() stays for the tailored cards
 def ben(i, t, a, b, cls="mlt-ben"):

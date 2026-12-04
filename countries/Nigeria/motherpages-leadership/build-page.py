@@ -238,7 +238,8 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <p>It builds practical skills in delegation, coaching, team leadership, decision-making and change leadership, so leaders at all levels can drive stronger performance.</p>
 <p>Our courses are designed for real workplace challenges, equipping Nigerian organisations with leaders who can build high-performing teams and deliver sustainable results.</p></div>
 <ul class="klw-cats2 ml-caps">{"".join(f"<li class='ml-cap'{cv(t)}><span class='ml-cap__top'>{gic(i, t)}<span class='ml-cap__n'>{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>" for k, (i, t, a, b) in enumerate(caps))}</ul></div>
-<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
+<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>
+<p class="klw-avail ml-avail"><a href="#ml-catalogue">{I("book")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span></a></p>''')
 
 # ================================================================ §3 PROBLEMS (stage cards → a real course each)
 probs = [("users", "green", "New leaders", "Our specialists were promoted but were never taught how to lead.", "Build confidence in delegation, communication and team leadership from the first day.", "Foundations of Leadership"),
@@ -588,6 +589,13 @@ body:has(.ml-page){overflow-x:hidden}
 /* the hero and CTA copy sit beside their photo, not over it (layout check: no heading over a photo); phones: no photo */
 .ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{width:46cqw}
 .ml-page .klw-hero__copy{max-width:min(660px,52cqw)}
+/* "Available courses" line under the what-is strip, linking to the catalogue (user, 2026-12-04, All mother pages · Tweaks 3:
+   back after its removal in Tweaks 3 follow-up; the count is the real one): book icon, bold italic, a green underline */
+.ml-page .klw-avail{margin:28px 0 0;text-align:center;font-size:17px;line-height:1.4}
+.ml-page .klw-avail a{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:0 2px 6px;border-bottom:2px solid #065c40;color:#0f2235!important;text-decoration:none!important;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-weight:700;font-style:italic;transition:color .2s}
+.ml-page .klw-avail a:hover{color:#065c40!important}
+.ml-page .klw-avail svg{flex:none;color:#065c40}
+@container klw (max-width:640px){.ml-page .klw-avail{font-size:15.5px}.ml-page .klw-avail a{align-items:flex-start;text-align:left}}
 .kaf .kaf-hero .klw-hero__copy{padding-top:16px}   /* no breadcrumb, a small top gap (user, 2026-12-04; U36): the eyebrow 40px from the hero top */
 /* Tweaks 4: H1 on two lines ("Leadership Training" / "Courses in Nigeria"), as wide as its text; the photo fades in over a long,
    eased ramp (no blurred copy behind it: it showed as an afterimage, user 2026-12-02) */

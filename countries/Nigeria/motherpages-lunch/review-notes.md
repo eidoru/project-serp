@@ -381,3 +381,15 @@ Asked up front (the user invited questions on major changes), answered: **mock-u
 - **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11887 with reCAPTCHA, no WPForms, no duplicate ids, 234 links, 0 bad.
 - **Where the lesson went:** this site's three mother pages → the builders (`ORDER`, sections) and `DESIGN.md`. Not a rule yet: the product checklists and the starters keep the Afghanistan order and their own section sets (say "rule" to make the mock-up order and the 21 sections the default of every mother page, checklists and starters).
 - **Made a rule** (user, same day: *"The mock-up order and 21 sections are based on the templates. So for new countries, always follow their respective mock-up's section order."*): `shared/rules/fidelity.md` → Section order (every product); `shared/PIPELINE.md` Stage 1 (section map in the mock-ups' order); the three mother page checklists (rows in mock-up order, the new sections, no logo strip / category / benefit cards); `LEADERSHIP-PAGE.md`, `CORPORATE-PAGE.md`, `LUNCH-MOTHER-PAGE.md`; the leadership and corporate starters (both build Nigeria's pages; the lunch product has no starter yet: a new domain copies Nigeria's builder).
+
+## All mother pages · Tweaks 3 (2026-12-04) · live 60, sha 786def7284ba9db2
+
+User (`/all-motherpages Nigeria tweaks`): *"Can you see the "Available course: ..." at the bottom of the section? I want you to add that back to our Nigeria mother pages."* (with a screenshot of the line under the what-is fact strip: book icon, bold italic, underlined, centred)
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | what | add the "Available courses: …" line back | **"Available talks: 231 lunch talks across 10 topic areas"** under the six-fact strip, centred, linking to the topic directory (`#mlt-topics`): the leadership book icon, Plus Jakarta Sans 700 italic, navy text, a 2px green underline (the lunch page: midnight + teal, by its theme); 17px, 15.5px and left-aligned on phones. The count is computed by the builder. |
+
+- **Saved** by one `kti.edit` on live 60 (919690e3441388a9 → 786def7284ba9db2; the line + its CSS after the hero copy rule), flushed (`kti.elFlush`: content, template, `site-post-title` put back). The saved page = this builder's output byte for byte (same sha).
+- **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at all 5. Looked at 1280 (leadership, as the screenshot) and 375 (corporate: two lines, no sideways scroll).
+- **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11887 with reCAPTCHA, no WPForms, no duplicate ids, 234 links, 0 bad.
+- **Where the lesson went:** the line's CSS once in the leadership builder's `NG` layer (`.ml-page .klw-avail`, read by the other two), the markup in each builder; `DESIGN.md`. Not a rule: the starters and checklists don't have the line (say "rule" to add it there for new domains).
