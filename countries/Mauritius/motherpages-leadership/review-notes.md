@@ -1,5 +1,39 @@
 # Mauritius · Leadership mother page · review notes
 
+## Tweaks 1 (2026-12-04) · session *MP Leadership Training · 2 Build + review* · draft 31314, sha b2e33914b09f5ce2
+
+List (user, 7 items) and what changed:
+1. *"Change the layout of section#ml-what"* → copy left, **2×2 capability cards** right (number, icon, title, a line,
+   coloured top edge), the 6 facts as **one strip of six** below (3 + 3 at ≤1000px, 2 columns on phones), the
+   course-count link under it.
+2. *"…Increase the header for 'We need better accountability' to two lines"* → "We need better accountability across
+   our teams." The same gap was in §18 insights: "Lead resilient, adaptable teams" and "Develop your future leaders"
+   now take two lines like the rest of their row. Checked at 1440: no title-to-line gap over 16px left on the page.
+3. *Card bands' upper-left corner design* → removed from every band and from the CTA (no replacement: the navy band,
+   outlined icon and coral button stay).
+4. *Compare: remove the row-head icons, a fixed height* → plain tinted row heads that fill their cell; every body row
+   118px (the tallest, "Best for", needs 116px at 1440).
+5. *Outcomes checklist fills the card* → the six ticks are boxed rows sharing the card's height (17px foot = its padding).
+6. *Fix the "Built for the Mauritius business context" layout; too many locations* → the heading across the top, then
+   photo | 4 cards + the 44 / 33 tiles (photo 415px = the column, U13); the 33 places → **10 main towns as chips + "+ 23
+   more places"** (the 33-place tile and the FAQ answer keep the full count).
+7. *FAQ: the previous mother pages' design, 2 columns of 5* → the starter's two columns of five, numbered, closed, one
+   open at a time; the group list dropped (the mock-up's groups only set the order); "Still have a question?" band kept.
+
+Saved: the builder changed and re-pasted with `kti.elPut` (the saved page was the builder's own output, no hand edits):
+3e82a8623cfacf0c → a4d1df06db6e03c1 → **b2e33914b09f5ce2** (the second save for the insight titles and the row height).
+**Check:** `kti.report` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: no findings; 10 FAQs closed; the links
+the sweep met with Cloudflare 522 (8, all fetched at once) each 200 when fetched one by one.
+
+Written down (say "no, one-off" to undo any):
+- `shared/rules/design-rules.md` U14: a title that keeps one line among two-line titles gets lengthened to two lines.
+- `products/motherpages-leadership/LEADERSHIP-PAGE.md` → FAQ: always the starter's two columns of five, whatever the
+  mock-up's FAQ layout.
+- `DESIGN.md`: no corner swooshes; the new looks of §2, §7, §8, §11, §20. `section-map.md` §11 and §20: the changes.
+- One-off: the compare row heights, the outcomes fill.
+
+Still open: nothing.
+
 ## Stage 2 build (2026-12-04) · session *MP Leadership Training · 2 Build* · draft 31314, sha 3e82a8623cfacf0c
 
 Built from the starter (`products/motherpages-leadership/tools/starter-build.py`) as the approved section map says: the

@@ -192,8 +192,11 @@ sec("hero", f'''<div class="klw-wrap"><div class="mu-hero__top"><div class="mu-h
 <ul class="mu-htiles">{"".join(f'<li{cv(t)}><span class="mu-htiles__ic">{I(i, 26)}</span><span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div>''',
     "klw-sec mu-hero", wrap=False)
 
-# ================================================================ §2 WHAT IS: copy left · 4 capability tiles + 6 facts right · the course-count link
-caps = [("compass", "teal", "Lead yourself"), ("users", "coral", "Lead a team"), ("sprout", "indigo", "Develop others"), ("cycle", "green", "Lead change")]
+# ================================================================ §2 WHAT IS: copy left · 2×2 capability cards right · the 6 facts as one strip · the course-count link (Tweaks 1)
+caps = [("compass", "teal", "Lead yourself", "Build self-awareness, discipline and personal effectiveness."),
+        ("users", "coral", "Lead a team", "Communicate, delegate and create high-performing teams."),
+        ("sprout", "indigo", "Develop others", "Coach, give feedback and grow future leaders."),
+        ("cycle", "green", "Lead change", "Inspire, align and sustain change in a complex environment.")]
 facts = [("target", "coral", "Best for", "Managers, team leaders, high potentials and senior leaders."),
          ("trophy", "orange", "Common goals", "Build leadership capability, drive performance and grow talent."),
          ("chart", "teal", "Learning levels", "Foundation, Intermediate and Advanced."),
@@ -205,13 +208,13 @@ sec("what", head("Build capability, not just knowledge", "What is leadership tra
 <p>Leadership training for organisations develops the mindsets, skills and practical tools that help people lead themselves, lead others and deliver results.</p>
 <p>It builds confident, capable leaders at every level, from new managers to senior leaders, so your organisation can grow, adapt and perform in a changing business environment.</p>
 <p>Our leadership courses are practical, business-focused and designed for the realities of organisations in {COUNTRY}, with approaches that are relevant, applicable and sustainable.</p></div>
-<div class="mu-what__r"><ul class="mu-caps">{"".join(f'<li{cv(t)}>{mic(i, t, 28)}<h3>{a}</h3></li>' for i, t, a in caps)}</ul>
-<ul class="mu-facts">{"".join(f'<li class="klw-card"{cv(t)}>{mic(i, t, 22)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul></div></div>
+<ul class="mu-caps">{"".join(f'<li class="klw-card"{cv(t)}><span class="mu-caps__top">{mic(i, t, 24)}<span class="mu-caps__n">{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>' for k, (i, t, a, b) in enumerate(caps))}</ul></div>
+<ul class="mu-facts klw-card">{"".join(f'<li{cv(t)}>{mic(i, t, 20)}<b>{a}</b><span>{b}</span></li>' for i, t, a, b in facts)}</ul>
 <p class="mu-avail"><a href="#ml-catalogue">{I("book", 20)}<span><b>Available courses:</b> {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS: 6 horizontal cards (icon tile · tag · problem · line · a real course)
 probs = [("users", "teal", "New managers", "New managers lack confidence.", "Build the essential leadership skills to lead with confidence and clarity.", "Leadership Skills for New Managers"),
-         ("target", "coral", "Team performance", "We need better accountability.", "Create ownership, follow-through and a higher-performance culture.", "Leading High-Performance Teams"),
+         ("target", "coral", "Team performance", "We need better accountability across our teams.", "Create ownership, follow-through and a higher-performance culture.", "Leading High-Performance Teams"),
          ("msgs", "indigo", "People development", "Our managers need to be better coaches.", "Learn practical coaching skills to develop people and bring out their best.", "Coaching and Mentoring Skills"),
          ("cycle", "orange", "Change & transformation", "We’re going through change and need stronger leadership.", "Equip leaders to lead through change with confidence, clarity and resilience.", "Change Management and Leadership"),
          ("msg", "sky", "Communication & influence", "There are gaps in communication and influence.", "Build the communication, influencing and stakeholder skills to get things done.", "Leadership and Influence"),
@@ -285,7 +288,7 @@ CROWS = [("chart", "Level"), ("target", "When to choose"), ("layers", "Main purp
 def cvals(c, w, pu, b):
     return [C(c)["level"], w, pu, b]
 thead = "<th></th>" + "".join(f'<th{cv(t)}>' + ext(C(c)["url"], f'{mic(i, t, 26)}<span>{c}</span>') + "</th>" for i, t, c, *_ in cmp)
-tbody = "".join(f'<tr><th><span>{mic(ri, "teal", 18)}{rk}</span></th>' + "".join(f"<td>{cvals(c, w, pu, b)[r]}</td>" for i, t, c, w, pu, b in cmp) + "</tr>"
+tbody = "".join(f'<tr><th><span>{rk}</span></th>' + "".join(f"<td>{cvals(c, w, pu, b)[r]}</td>" for i, t, c, w, pu, b in cmp) + "</tr>"
                 for r, (ri, rk) in enumerate(CROWS))
 def crow(icon, k, v):
     return f'<span class="klw-ccard__r">{I(icon, 18)}<span><strong>{k}</strong>{v}</span></span>'
@@ -347,12 +350,15 @@ local = [("building", "teal", "Real-world examples", "Practical, real-world scen
          ("pin", "green", "Regional reach", f"Onsite across {COUNTRY} ({', '.join(['Port Louis', 'Curepipe', 'Quatre Bornes', 'Grand Baie'])} and more) or live online.")]
 assert all(x in CITIES for x in ["Port Louis", "Curepipe", "Quatre Bornes", "Grand Baie"])
 ltiles = [("layers", "teal", str(N), "leadership courses"), ("pin", "indigo", str(len(CITIES)), f"places across {COUNTRY}")]
-sec("local", f'''<div class="mu-local"><div class="mu-local__head">{head("Leadership training in Mauritius", f"Built for the {COUNTRY} business context",
+PLACES = ["Port Louis", "Beau Bassin-Rose Hill", "Vacoas-Phoenix", "Curepipe", "Quatre Bornes", "Mahebourg", "Grand Baie", "Centre de Flacq",
+          "Goodlands", "Flic-en-Flac"]   # Tweaks 1 (user): the 33 places were too many → the 10 main towns + the count
+assert all(x in CITIES for x in PLACES)
+sec("local", f'''<div class="mu-local__head">{head("Leadership training in Mauritius", f"Built for the {COUNTRY} business context",
         f"Leadership training that understands the realities, opportunities and unique dynamics of doing business in {COUNTRY}.")}</div>
-<div class="mu-local__ph" data-img="IMG-02">{pic("IMG-02", "40% 35%")}</div>
+<div class="mu-local"><div class="mu-local__ph" data-img="IMG-02">{pic("IMG-02", "40% 35%")}</div>
 <div class="mu-local__r"><ul class="mu-lcards">{"".join(f'<li class="klw-card"{cv(t)}>{mic(i, t, 26)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local)}</ul>
 <ul class="mu-ltiles">{"".join(f'<li{cv(t)}>{mic(i, t, 26)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in ltiles)}</ul></div></div>
-<p class="mu-places klw-card">{mic("pin", "coral", 22)}<span><b>Our leadership courses in {COUNTRY} are also available in:</b> {", ".join(CITIES[:-1])} and {CITIES[-1]}.</span></p>''',
+<div class="mu-places klw-card">{mic("pin", "coral", 20)}<b>Also available in</b><ul>{"".join(f"<li>{x}</li>" for x in PLACES)}<li class="mu-places__more">+ {len(CITIES) - len(PLACES)} more places</li></ul></div>''',
     "klw-sec klw-sec--tint")
 
 # ================================================================ §12 DELIVERY: the 5 steps panel + what you can expect
@@ -462,8 +468,8 @@ sec("practice", head("From learning need to workplace action", "Training in prac
 # ================================================================ §18 INSIGHTS: 5 cards
 ins = [("users", "teal", "Build leadership capability", "Key skills and mindsets to lead with confidence and create real business value."),
        ("target", "coral", "Turn training into action", "Simple, practical ways to apply what you learn and drive results at work."),
-       ("shield", "indigo", "Lead resilient teams", "Help your team stay focused, adapt and perform through change and uncertainty."),
-       ("sprout", "green", "Develop future leaders", "Identify, grow and prepare the next generation of leaders in your organisation."),
+       ("shield", "indigo", "Lead resilient, adaptable teams", "Help your team stay focused, adapt and perform through change and uncertainty."),
+       ("sprout", "green", "Develop your future leaders", "Identify, grow and prepare the next generation of leaders in your organisation."),
        ("spark", "sky", "Use AI practically at work", "Explore simple, high-impact ways leaders can use AI to work smarter and lead better.")]
 sec("insights", head("Ideas that shape our programmes", "Leadership insights",
         f"Practical ideas, expert perspectives and fresh thinking to help you build stronger leaders and high-performing teams in {COUNTRY}.")
@@ -481,7 +487,7 @@ sec("related", head("Build the capabilities around leadership", "Related topics"
     + '<ul class="klw-g3">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{mic(i, t, 28)}<span class="ml-relt"><h3>{a}</h3><p>{b}</p><em>Explore {x} courses {I("arrow", 16)}</em></span>', "klw-card klw-rel mu-rel", t) + "</li>"
                                     for i, t, a, b, n_, x in rel) + "</ul>", "klw-sec klw-sec--tint")
 
-# ================================================================ §20 FAQ: exactly 10 in the mock-up's 4 groups (group list left, questions right)
+# ================================================================ §20 FAQ: exactly 10 (the mock-up's 4 groups set the order), two columns of five (Tweaks 1)
 QG = [("book", "teal", "Definition", [
         ("What is leadership training for organisations?", "Leadership training for organisations develops the mindsets, skills and practical tools that help people lead themselves, their teams and change more effectively, for better performance and results."),
         (f"Why is leadership training important for businesses in {COUNTRY}?", f"Strong leaders keep teams focused, develop people and steer change. Training gives managers across {COUNTRY} practical skills in communication, delegation, coaching and decision-making that they can apply to their own teams straight away."),
@@ -501,14 +507,9 @@ assert all(c in CITIES for c in ["Mahebourg", "Flic-en-Flac"])
 def faq(k, q, a):
     return (f'<details class="klw-faq ml-faq" name="ml-faq"><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
-fnav, fgroups, k = [], [], 0
-for g, (i, t, nm, qs) in enumerate(QG):
-    fnav.append(f'<li><a class="mu-fnav__a{" is-on" if g == 0 else ""}" href="#ml-fg{g + 1}"{cv(t)}>{mic(i, t, 22)}<span><b>{nm}</b><small>{len(qs)} questions</small></span>{I("chevr", 18)}</a></li>')
-    items = "".join(faq(k + j + 1, q, a) for j, (q, a) in enumerate(qs))
-    k += len(qs)
-    fgroups.append(f'<div class="mu-fg" id="ml-fg{g + 1}"><p class="mu-fg__h"{cv(t)}>{I(i, 18)}{nm}</p>{items}</div>')
+QA = [qa for g in QG for qa in g[3]]
 sec("faq", head("Your questions answered", "Frequently asked questions")
-    + f'<div class="mu-faq klw-card"><ul class="mu-fnav">{"".join(fnav)}</ul><div class="mu-fqs">{"".join(fgroups)}</div></div>'
+    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
     + gband("msg", "Still have a question?", "Ask us about courses, formats or customisation, and we’ll get back to you in less than 1 working day.", "Ask us anything", CONTACT),
     "klw-sec ml-faqsec")
 
@@ -820,9 +821,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-lv--f{background:#dcf4f3;color:#0b6f6c}
 .ml-page .mu-lv--i{background:#efe3f5;color:#7a2f92}
 .ml-page .mu-lv--a{background:#e3f3d9;color:#3a7a08}
-/* card bands: deep navy, the five-colour swoosh in the corner, an outlined icon, a coral button */
+/* card bands: deep navy, an outlined icon, a coral button (the corner swoosh removed: Tweaks 1, user) */
 .ml-page .klw-gband__in{position:relative;overflow:hidden;background:linear-gradient(110deg,#001e3c 0,#072346 55%,#133a5d 100%)!important}
-.ml-page .klw-gband__in::before{content:"";position:absolute;left:-34px;top:-34px;width:78px;height:78px;border-radius:50%;background:conic-gradient(from 200deg,#14b8b4 0 25%,#f7931a 0 45%,#a045b8 0 70%,#4ca10a 0 85%,transparent 0);opacity:.9;pointer-events:none}
 .ml-page .klw-gband__ic{position:relative;background:none;border:2px solid rgba(255,255,255,.85);box-shadow:none}
 .ml-page .klw-gband__t{position:relative;color:#dce6f2}
 .ml-page .klw-gband__btn{background:#c9452a;color:#fff!important;box-shadow:0 12px 24px -12px rgba(201,69,42,.9)}
@@ -852,23 +852,26 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:767px){.ml-page .mu-hero__ph{display:none}.ml-page .mu-hero__top{min-height:0}.ml-page .mu-hero__copy{max-width:none}.ml-page .mu-btn{width:100%}}
 @container klw (max-width:600px){.ml-page .mu-htiles{grid-template-columns:minmax(0,1fr)}}
 /* §2 what is */
-.ml-page .mu-what{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.ml-page .mu-what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}   /* Tweaks 1: copy left, 2×2 capability cards right, the facts as one strip below */
 .ml-page .mu-what__txt p{margin:0 0 14px;font-size:16.5px;line-height:1.7;color:#3a4357}
 .ml-page .mu-what__txt p:last-child{margin-bottom:0}
-.ml-page .mu-caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.ml-page .mu-caps li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border:1px solid color-mix(in srgb,var(--c) 26%,#fff);border-radius:16px;background:color-mix(in srgb,var(--c) 9%,#fff);text-align:center}
-.ml-page .mu-caps h3{margin:0;font-size:17px;font-weight:800;line-height:1.25}
-.ml-page .mu-caps .mu-ic,.ml-page .mu-ltiles .mu-ic,.ml-page .mu-fnav__a .mu-ic,.ml-page .mu-fn .mu-ic,.ml-page .mu-cmp thead .mu-ic{background:#fff}
-.ml-page .mu-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
-.ml-page .mu-facts li{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.ml-page .mu-caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ml-page .mu-caps li{display:flex;flex-direction:column;padding:18px 20px 20px;border-top:4px solid var(--c)}
+.ml-page .mu-caps__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ml-page .mu-caps__n{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:30px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 30%,#fff)}
+.ml-page .mu-caps h3{margin:0;font-size:18px;font-weight:800;line-height:1.25}
+.ml-page .mu-caps p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#646c80}
+.ml-page .mu-ltiles .mu-ic,.ml-page .mu-fn .mu-ic,.ml-page .mu-cmp thead .mu-ic{background:#fff}
+.ml-page .mu-facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:20px 0 0;padding:18px 0;list-style:none}
+.ml-page .mu-facts li{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;gap:8px;padding:0 14px;text-align:center}
+.ml-page .mu-facts li+li{border-left:1px solid #e6eaf0}
+.ml-page .mu-facts b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:15.5px;line-height:1.3;color:#0a1a33}
 .ml-page .mu-facts span{font-size:13.5px;line-height:1.45;color:#646c80}
-.ml-page .mu-facts b{display:block;margin-bottom:2px;font-size:15px;color:#0a1a33}
 .ml-page .mu-avail{margin:20px 0 0;text-align:center}
 .ml-page .mu-avail a{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#072346!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(7,35,70,.3)}
 .ml-page .mu-avail svg{flex:none;color:#14b8b4}
-@container klw (max-width:1100px){.ml-page .mu-what{grid-template-columns:minmax(0,1fr)}}
-@container klw (max-width:767px){.ml-page .mu-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .mu-caps{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .mu-facts{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:1000px){.ml-page .mu-what{grid-template-columns:minmax(0,1fr)}.ml-page .mu-facts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.ml-page .mu-facts li:nth-child(4){border-left:0}}
+@container klw (max-width:600px){.ml-page .mu-caps{grid-template-columns:minmax(0,1fr)}.ml-page .mu-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .mu-facts li{border-left:0!important}}
 /* §3 problems: icon tile left; tag · problem · line · course, rows shared across a row (U14) */
 .ml-page .mu-probs{row-gap:0}
 .ml-page .mu-prob{display:grid;grid-template-columns:auto minmax(0,1fr);grid-row:span 4;grid-template-rows:subgrid;column-gap:16px;row-gap:0;margin-bottom:16px;padding:20px}
@@ -921,14 +924,20 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-cmp thead th:first-child{width:190px}
 .ml-page .mu-cmp thead th a{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;padding:16px 10px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,#fff);font-size:17px;line-height:1.25;color:#0a1a33}
 .ml-page .mu-cmp thead th a:hover{color:#c9452a}
-.ml-page .mu-cmp tbody th{padding:10px}
-.ml-page .mu-cmp tbody th span{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#eef8fa;font-size:15px;color:#0a1a33}
+.ml-page .mu-cmp tbody tr{height:118px}   /* Tweaks 1: every row one height; the row head fills its cell (no icons) */
+.ml-page .mu-cmp tbody th{position:relative;padding:0}
+.ml-page .mu-cmp tbody th span{position:absolute;inset:8px 10px;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:#eef8fa;font-size:15px;color:#0a1a33;white-space:normal}
 .ml-page .mu-cmp td{font-size:14.5px;line-height:1.5;text-align:center;vertical-align:middle}
 .ml-page .mu-ccards{display:none}
-@container klw (max-width:1000px){.ml-page .mu-cmp thead th:first-child{width:118px}.ml-page .mu-cmp thead th{padding:10px 5px}.ml-page .mu-cmp thead th a{padding:12px 6px;font-size:14.5px}.ml-page .mu-cmp tbody th{padding:8px 5px;white-space:normal}.ml-page .mu-cmp tbody th span{font-size:13.5px;padding:6px 8px}.ml-page .mu-cmp tbody th .mu-ic{display:none}.ml-page .mu-cmp td{padding:10px 8px;font-size:13.5px}}
+@container klw (max-width:1000px){.ml-page .mu-cmp thead th:first-child{width:118px}.ml-page .mu-cmp thead th{padding:10px 5px}.ml-page .mu-cmp thead th a{padding:12px 6px;font-size:14.5px}.ml-page .mu-cmp tbody th span{inset:6px 5px;padding:0 8px;font-size:13.5px}.ml-page .mu-cmp td{padding:10px 8px;font-size:13.5px}}
 @container klw (max-width:767px){.ml-page .mu-cmp{display:none}.ml-page .mu-ccards{display:grid}}
 /* §8 journey */
 .ml-page .mu-outc__p{margin:4px 0 0;font-size:14px;color:#646c80}
+.ml-page .klw-outc{display:flex;flex-direction:column}   /* Tweaks 1: the ticks share the card's height (no empty foot) */
+.ml-page .klw-outc ul{flex:1 1 auto;display:flex;flex-direction:column;gap:8px}
+.ml-page .klw-outc li{flex:1 1 0;align-items:center;padding:8px 12px;border:1px solid #e6eaf0;border-radius:12px;background:#f6fbfc}
+.ml-page .klw-outc li:last-child{border-bottom:1px solid #e6eaf0}
+.ml-page .klw-outc .klw-tick{margin-top:0}
 /* §9 skills: six cards in a row; chip · icon · title · line · link share rows */
 .ml-page .mu-skills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px;margin:0;padding:0;list-style:none}
 .ml-page .mu-skill{display:grid;grid-row:span 5;grid-template-rows:subgrid;justify-items:center;row-gap:0;margin-bottom:14px;padding:18px 14px 16px;text-align:center}
@@ -947,12 +956,11 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-fn li::before{display:none}
 .ml-page .mu-fn li svg{flex:none;margin-top:3px;color:var(--c)}
 /* §11 local: heading + photo left, cards + fact tiles right (the photo ends level with the tiles, U13), the 33 places */
-.ml-page .mu-local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;gap:0 24px}
-.ml-page .mu-local__head{grid-column:1;grid-row:1}
-.ml-page .mu-local__ph{grid-column:1;grid-row:2;min-height:240px;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(7,35,70,.6)}
+.ml-page .mu-local{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:stretch}   /* Tweaks 1: the heading across the top; photo | cards + tiles, the photo as tall as them (U13) */
+.ml-page .mu-local__ph{min-height:280px;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(7,35,70,.6)}
 .ml-page .mu-local__ph picture,.ml-page .mu-local__ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .mu-local__r{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:14px}
-.ml-page .mu-lcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ml-page .mu-local__r{display:flex;flex-direction:column;gap:14px}
+.ml-page .mu-lcards{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;margin:0;padding:0;list-style:none}
 .ml-page .mu-lcards li{display:flex;gap:14px;align-items:flex-start;padding:18px}
 .ml-page .mu-lcards h3{margin:0;font-size:17px;font-weight:800;line-height:1.25}
 .ml-page .mu-lcards p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#646c80}
@@ -960,9 +968,12 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-ltiles li{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid color-mix(in srgb,var(--c) 28%,#fff);border-radius:16px;background:color-mix(in srgb,var(--c) 10%,#fff)}
 .ml-page .mu-ltiles b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:34px;font-weight:800;line-height:1;color:#0a1a33}
 .ml-page .mu-ltiles span{font-size:15px;font-weight:600;line-height:1.35;color:#3a4357}
-.ml-page .mu-places{display:flex;gap:14px;align-items:flex-start;margin:18px 0 0;padding:16px 20px;font-size:14.5px;line-height:1.6;color:#3a4357}
-.ml-page .mu-places b{color:#0a1a33}
-@container klw (max-width:1000px){.ml-page .mu-local{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.ml-page .mu-local__head,.ml-page .mu-local__ph,.ml-page .mu-local__r{grid-column:1;grid-row:auto}.ml-page .mu-local__ph{aspect-ratio:3/2;min-height:0;margin-bottom:16px}}
+.ml-page .mu-places{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0;padding:14px 18px}
+.ml-page .mu-places>b{font-size:15px;color:#0a1a33;white-space:nowrap}
+.ml-page .mu-places ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ml-page .mu-places li{padding:5px 12px;border-radius:99px;background:#eef8fa;font-size:13.5px;font-weight:600;color:#072346;white-space:nowrap}
+.ml-page .mu-places .mu-places__more{background:#fdebe6;color:#a8361f}
+@container klw (max-width:1000px){.ml-page .mu-local{grid-template-columns:minmax(0,1fr)}.ml-page .mu-local__ph{aspect-ratio:3/2;min-height:0}}
 @container klw (max-width:767px){.ml-page .mu-local__ph{display:none}}
 @container klw (max-width:600px){.ml-page .mu-lcards{grid-template-columns:minmax(0,1fr)}}
 @container klw (max-width:400px){.ml-page .mu-ltiles{grid-template-columns:minmax(0,1fr)}}
@@ -1003,22 +1014,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-rel em{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;font-style:normal;font-size:14px;font-weight:700;color:#072346}
 .ml-page .mu-rel:hover em svg{transform:translateX(3px)}
 .ml-page .mu-rel em svg{transition:transform .2s}
-/* §20 FAQ: the groups left, the questions right */
-.ml-page .mu-faq{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;padding:18px}
-.ml-page .mu-fnav{position:sticky;top:100px;align-self:start;display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.ml-page .mu-fnav__a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e6eaf0;border-radius:14px;background:#f6f8fb;color:#0a1a33!important;transition:background .2s,border-color .2s}
-.ml-page .mu-fnav__a:hover,.ml-page .mu-fnav__a.is-on{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 35%,#fff)}
-.ml-page .mu-fnav b{display:block;font-size:16px;line-height:1.3}
-.ml-page .mu-fnav small{display:block;font-size:13px;color:#646c80}
-.ml-page .mu-fqs{display:grid;gap:18px}
-.ml-page .mu-fg{display:grid;gap:10px;scroll-margin-top:100px}
-.ml-page .mu-fg__h{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#0a1a33)}
-.ml-page .mu-fg__h svg{color:var(--c)}
-@container klw (max-width:900px){.ml-page .mu-faq{grid-template-columns:minmax(0,1fr);padding:14px}.ml-page .mu-fnav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:520px){.ml-page .mu-fnav{display:none}}
 /* §21 CTA: the range band on deep navy, the photo right; the mock-up's points and service strip */
 .ml-page .kaf-cta{position:relative;background:radial-gradient(70% 120% at 0% 0%,#133a5d 0,rgba(19,58,93,0) 60%),linear-gradient(100deg,#001e3c 0,#072346 60%,#0b2e52 100%)}
-.ml-page .kaf-cta::before{content:"";position:absolute;left:-46px;top:-46px;z-index:1;width:110px;height:110px;border-radius:50%;background:conic-gradient(from 200deg,#14b8b4 0 25%,#f7931a 0 45%,#a045b8 0 70%,#4ca10a 0 85%,transparent 0);opacity:.9;pointer-events:none}
 .ml-page .kaf-cta__ph::after{background:linear-gradient(90deg,rgb(7,35,70) 0,rgba(8,38,74,.9) 12%,rgba(9,41,77,.66) 26%,rgba(10,43,79,.36) 42%,rgba(10,45,81,.12) 60%,rgba(11,46,82,0) 76%)}
 .ml-page .kaf-cta h2 span{color:#f9a48f}
 .ml-page .mu-cpts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:0;list-style:none}
@@ -1038,8 +1035,7 @@ if(window.mlInit)return;window.mlInit=1;
 var faqs=document.querySelectorAll('.ml-page details.klw-faq');
 faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ml-page a[href^="#ml-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
- e.preventDefault();var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
- if(a.classList.contains('mu-fnav__a'))document.querySelectorAll('.ml-page .mu-fnav__a').forEach(function(x){x.classList.toggle('is-on',x===a);});});
+ e.preventDefault();var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});});
 /* the catalogue accordion: one area open at a time */
 var its=[].slice.call(document.querySelectorAll('.ml-page .mu-acc__it'));
 its.forEach(function(it){it.querySelector('.mu-acc__h').addEventListener('click',function(){var open=!it.classList.contains('is-open');

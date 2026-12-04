@@ -17,14 +17,23 @@ current look only.
 - **The mock-ups' own feel:** light and airy. Near-white page (`#F9FAFC`) with soft aqua gradient bands; white cards
   with a tinted icon tile and a coloured corner swoosh; heavy navy headings; coral solid buttons + navy outline
   buttons; deep-navy card bands (`#001E3C`) with a white icon and a coral button.
-- **Signature motif:** the **five-colour line** under every H2 (teal · orange · purple · magenta · green, equal
-  segments, ~150 × 5 px) and the matching **colour swooshes** in card and band corners. Kept: the line replaces the
-  eyebrow's single-colour bar; the swooshes only as a small corner accent on bands (CSS gradient, no drawing).
+- **Signature motif:** the **five-colour line** under every H2 and the H1 (teal · orange · purple · magenta · green, equal
+  segments, ~150 × 5 px), replacing the eyebrow's single-colour bar. **No corner swooshes** on bands or the CTA (Tweaks 1,
+  2026-12-04, user: removed).
 - **Fonts:** heavy geometric sans headings → **Plus Jakarta Sans 800** (as Nigeria); text **Inter** (on the site).
 - **Icons:** colour-coded, in a soft tint of their own colour, rotating teal · coral · purple · green · blue · orange.
 - **Dropped:** the logo / top bar (the theme's), the "01…" numbers (none shown), the landscape backdrops behind the
   section headers (§4, §10, §16: U22/U24, as Nigeria), the brochure band, the mock-up footer.
 - **No map:** the mock-ups show none (§11 is a photo + 4 cards + 2 tiles).
+
+## Section looks changed in review (Tweaks 1, 2026-12-04, user)
+- §2 what is: copy left, 2×2 capability cards right (number, icon, title, line, a coloured top edge), the 6 facts as one
+  strip of six below, then the course-count link.
+- §7 compare: row heads are plain tinted pills filling their cell (no icons), every body row 118px.
+- §8 outcomes: the ticks are boxed rows sharing the card's height (no empty foot).
+- §11 local: the heading across the top; photo | 4 cards + 2 fact tiles, the photo as tall as them; the places as 10
+  town chips + "+ 23 more places".
+- §20 FAQ: the starter's two columns of five.
 
 ## Palette (sampled 2026-12-04)
 `pick-colours.py templates/*.png --md`: `#F9FAFC` page (62 %), `#DEF5F8` aqua tint (7.8 %), `#072346` navy (2.7 %),

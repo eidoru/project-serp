@@ -107,7 +107,7 @@ organisation" · the mock-up's 6 cards and 4 ticks each: Human resources · Oper
 Project teams (the checklist's "Senior management" → the mock-up's Finance) · **Discuss your use cases** → Contact (new tab).
 No photo (the mock-up's is a header backdrop: dropped).
 
-**§11 Built for the Mauritius business context** (`ml-local`, 4-s02) · intro (mock-up) · IMG-02 · 4 cards:
+**§11 Built for the Mauritius business context** (`ml-local`, 4-s02) · *Tweaks 1 (2026-12-04, user: "the locations … is too much"): the 33 places → 10 main towns as chips + "+ 23 more places" (the 33-place tile stays)* · intro (mock-up) · IMG-02 · 4 cards:
 Industry-relevant examples ("practical, real-world scenarios drawn from Mauritian workplaces"; mock-up "case studies
 from Mauritius-based organisations": not on record) · Leading across cultures (mock-up) · **Experienced facilitators**
 ("facilitators who know the Mauritian business environment"; mock-up "Local facilitators": not confirmed, Q3) · Regional
@@ -168,7 +168,7 @@ intelligence → **Personal development** (`#elementor-tab-title-49510`) · Chan
 (`-49514`; no project category) · Strategic thinking → **Strategy tools** (`-49513`) · Artificial intelligence →
 **Problem solving & decision making** (`-49511`; no AI category). **Brochure band dropped** (no PDF exists, Q7).
 
-**§20 FAQ** (`ml-faq`, 7-s02) · 10, closed on load, one open at a time, the mock-up's 4 groups (mock-up 3 × 4 = 12 → 10):
+**§20 FAQ** (`ml-faq`, 7-s02) · *Tweaks 1 (2026-12-04, user): two columns of five, the groups only set the order* · 10, closed on load, one open at a time, the mock-up's 4 groups (mock-up 3 × 4 = 12 → 10):
 **Definition** What is leadership training for organisations? (the mock-up's answer) · Why is leadership training
 important for businesses in Mauritius? · What outcomes can we expect from leadership training? **Selection** How do I
 choose the right course? · Can you customise a course for our organisation? · Do you offer different levels?

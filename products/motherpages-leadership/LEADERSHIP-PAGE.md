@@ -78,7 +78,7 @@ Flexible delivery: the **country map** (the country's one map, `C/map/`).
 | Courses | every course on the page is a real course page from `P/course-catalogue.md`; the catalogue groups **all** of them into areas (Nigeria: 9 since 2026-12-02, user: *"increase the number of categories"*). On the reference layout the area list sets the course list's height: pick the number of areas so All + the areas is as tall as 8 rows of courses (Nigeria: 10 buttons = 8 rows at 1440), and the section keeps that height whatever is filtered (user, 2026-12-02) |
 | Levels | Foundation · Intermediate · Advanced tags are this page's guidance, set in the catalogue (an *Open question* at Stage 1) |
 | Form | the domain's **Customized form** (`DOMAIN.md`), reused, in an enquiry section before the closing CTA; every "recommendation" button → `#ml-enquire` |
-| FAQ | exactly 10 (D7), the mock-up's 4 groups kept as labels |
+| FAQ | exactly 10 (D7), in the starter's **two columns of five** whatever the mock-up's FAQ layout (user, Mauritius Tweaks 1, 2026-12-04: *"use the design from the previous mother pages in other domains. It should be 2 columns with 5 each FAQ rows"*); a mock-up's groups only set the order |
 | Testimonials | 3 real reviews, word for word: logo + quote + name (no photo, course or date: content-rules) |
 | Stats | only published figures; else the strip shows real facts (course count, formats, delivery across [Country]) |
 | Footer | the **site's own footer** where it already is the global KTI footer (Nigeria, Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
