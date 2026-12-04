@@ -2,7 +2,7 @@
 """Checker for a builder's output before the first save (Stage 2, every product). Later saves run the same checks in
 the browser (kti.lint in shared/tools/kti-browser.js), so a page is never checked against a local copy.
 
-  python3 -I shared/tools/check-page.py <built file> [--dir countries/<Country>/<product>] [--final] [--json]
+  python3 -I shared/tools/check-page.py <built file> [--dir countries/<Country>/<product>] [--final] [--json] [--no-form]
 
 The built file is normally shared/tools/.bridge/out/<country>-<product>.html (kti_starter.out_path): the product folder
 is then found from its name; otherwise give --dir (it holds the DOMAIN.md form ID to check against).
@@ -70,11 +70,15 @@ def main():
 
     forms = re.findall(r'\[forminator_form id="(\d+)"\]', body)
     info["form ids"] = forms
-    try:
+    if "--no-form" in sys.argv:          # a page with no enquiry form (Seychelles corporate hub, user 2026-12-04: its buttons go to /contact/)
+        if forms:
+            errors.append(f"form ids {forms} on a --no-form page")
+    else:
+      try:
         want = str(kb.site(pdir).number(FORM_ROW[product]))
         if forms != [want]:
             errors.append(f"form ids {forms} ≠ DOMAIN.md {want}")
-    except (KeyError, FileNotFoundError, OSError) as e:
+      except (KeyError, FileNotFoundError, OSError) as e:
         warnings.append(f"form id not checked against DOMAIN.md ({e})")
     if re.search(r"\[wpforms\b", body, re.I):
         errors.append("a WPForms shortcode (use Forminator)")

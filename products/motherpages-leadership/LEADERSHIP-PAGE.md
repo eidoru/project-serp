@@ -92,7 +92,9 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
 - **The draft:** one Elementor container (full width, no padding) holding the page. Elementor's HTML widget does not run
   shortcodes, so the page is **HTML widget (everything before the enquiry section) · shortcode widget (the enquiry section's
   HTML with `[forminator_form id]`, as 8417 does) · HTML widget (the rest)**; the `<style>` block sits in the first widget.
-  Check at the first save that the form renders and no `<p>`/`<br>` was added. Saved by REST: `meta._elementor_data` (the widgets as JSON), `meta._elementor_edit_mode = builder`,
+  Check at the first save that the form renders and no `<p>`/`<br>` was added. **A page with no form** (the user's
+  call; Seychelles corporate hub, 2026-12-04): ONE HTML widget, the text without markers (`kti.elEncode` since kti
+  2026-12-04a), checked with `check-page.py --no-form`. Saved by REST: `meta._elementor_data` (the widgets as JSON), `meta._elementor_edit_mode = builder`,
   `meta._elementor_template_type = wp-page`, `template = elementor_header_footer`, the same Astra meta as the live page,
   and `content` = the plain HTML (what Yoast reads). After a save, Elementor's CSS cache for the page is cleared
   (`meta._elementor_css` emptied) so it regenerates.

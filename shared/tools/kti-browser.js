@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-03e';
+kti.version = '2026-12-04a';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -111,7 +111,8 @@ kti.wrap = (html, encoded = true) => '[fusion_builder_container type="flex" hund
 // widgets, in order: HTML widget · shortcode widget (the enquiry, with [forminator_form]) · HTML widget (as Nigeria 8417).
 // On disk and in kti.html/grep/edit the page is ONE text: the widgets' HTML joined by marker comments
 //   <part 1>\n<!--kti:el:shortcode-->\n<part 2>\n<!--kti:el:html-->\n<part 3>
-// (the builder writes it so). The same joined text is saved as the post `content` (what Yoast and search read), so
+// A page with NO form (Seychelles corporate hub, 2026-12-04, user: the enquiry section removed, the buttons go to
+// /contact/) is ONE HTML widget: the text has no markers. (the builder writes it so). The same joined text is saved as the post `content` (what Yoast and search read), so
 // `content` always equals the widgets. Elementor's own editor is never opened on these pages.
 const EL_MARK = /\n?<!--kti:el:(shortcode|html)-->\n?/;
 kti.elSplit = text => {                                 // joined text → [{type, text}]
@@ -135,9 +136,11 @@ kti.elDecode = data => {                                // _elementor_data → t
 // The page's _elementor_data for this joined text. old: the saved data → widget ids and other settings are kept.
 kti.elEncode = (text, old = null) => {
   const parts = kti.elSplit(text), prev = old && elWidgets(old);
-  if (parts.length !== 3 || parts.map(p => p.type).join() !== 'html,shortcode,html')
-    throw new Error(`the page must be 3 parts html · shortcode · html (got ${parts.map(p => p.type).join(' · ')})`);
-  if (/\[forminator_form\b/.test(parts[0].text + parts[2].text)) throw new Error('a [forminator_form] outside the shortcode widget (Elementor HTML widgets do not run shortcodes)');
+  const shape = parts.map(p => p.type).join();
+  if (shape !== 'html,shortcode,html' && shape !== 'html')
+    throw new Error(`the page must be 3 parts html · shortcode · html, or one html part when it has no form (got ${parts.map(p => p.type).join(' · ')})`);
+  if (shape === 'html' && /\[forminator_form\b/.test(text)) throw new Error('a [forminator_form] needs the shortcode widget: html · shortcode · html');
+  if (shape !== 'html' && /\[forminator_form\b/.test(parts[0].text + parts[2].text)) throw new Error('a [forminator_form] outside the shortcode widget (Elementor HTML widgets do not run shortcodes)');
   const box = prev?.tree[0] || { id: elId(), elType: 'container', isInner: false, elements: [], settings: { content_width: 'full', flex_direction: 'column',
     flex_gap: { column: '0', row: '0', isLinked: true, unit: 'px', size: 0 }, padding: { top: '0', right: '0', bottom: '0', left: '0', unit: 'px', isLinked: true } } };
   const elements = parts.map((p, i) => {

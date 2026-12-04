@@ -22,8 +22,8 @@ So, from 2026-12-04:
   copied into the builder) and writes every section in **that page's own markup** for the same part (classes `sc2-` /
   `sl-`, root `.sc2`, icons `<use href="#sc2-…">`). It does **not** use `kti_mother.py` or the starter.
 - **This page's own layer** (`<style id="mc-css">`, `OWN` in the builder) holds only what the leadership page has no
-  part for: the 280-course directory (below), section scroll offsets, the enquiry side and the phone field's dial code,
-  the fact strip in one column below 375px.
+  part for: the 280-course directory (below), section scroll offsets, the handshake icon, the fact strip in one column below
+  375px.
 - **Wrapper:** every widget part is `<div class="mc-page sc2">` (the checkers need a `<prefix>-page` class; `.sc2`
   carries the leadership styles).
 
@@ -53,12 +53,13 @@ So, from 2026-12-04:
   height), paged sideways with `sl-prev` / `sl-next` and `sl-pdot` dots, "Page n of N" past 9 pages. ≤1150: 2 columns;
   ≤900: the list card above, 2 columns of categories; ≤767: one scrolling row of categories; ≤640: 1 column.
 - **Photos** (stand-ins, Tweaks 1): hero **12302** (2560 × 918, facilitator and team, `srcset` 1536 / 2048 / 2560);
-  local **12280** (two professionals, Mahé hills and the marina); CTA **12281**.
-- **Enquiry:** the family's *Get in touch* block from the same base sheet (`.ct-g`: `.ct-form` card with the Forminator
-  styles + `.ct-side`). The leadership page itself has none (it links `/contact/`). The side (Tweaks 1, the user kept
-  Option A of three): **one white panel** as tall as the form (U28): email at the top, *What happens next* with the four
-  numbered steps on a connecting line spread over the height, the three facts in a row at the foot; stacked under the
-  form below 860px.
-  Phone field: "+248" drawn as an input copy (`mcDialInit`, `shared/rules/forms.md`), level with the number at every width.
+  local **12280** (two professionals, Mahé hills and the marina); CTA **12277** (1914 × 822, facilitator with a team,
+  `srcset` 1536 / 1914; list 2).
+- **No enquiry section** (Tweaks 1 list 2, user 2026-12-04): the hero's second button reads **Help Me Choose a Course**
+  and opens the site's Contact page (`/contact/`, same tab), as do *Get a Recommendation*, *Discuss Your Use Cases*,
+  *Help Me Choose* and the CTA's *Request a Proposal*; the page ends with the CTA band, then the site footer. (Before:
+  the family's `.ct-g` block with form 15052 and a one-panel side, Tweaks 1 Option A.)
+- **Own icon:** Popular Courses → Sales uses `mc-handshake` (this page's sprite): a clearer handshake with amber cuffs
+  on the dark banner (user: the white `sl-hand` line icon was hard to read).
 - **Local section:** the leadership page's *in the Seychelles context* (`sl-ctx`: 4 cards, places line, `ctxpic`
   photo), no map (user: "map: none").

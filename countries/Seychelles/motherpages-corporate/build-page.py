@@ -13,12 +13,13 @@ countries/Seychelles/motherpages-leadership/reference-10624.html: its two styles
 script are taken from there as they are (never copied into this file), and every section below uses that page's own
 markup for the same part (the hero, fact strip, tiles, challenge cards, featured cards, course directory, who-it's-for,
 compare table, journey, skills, applications, local context, flow, formats table, standard vs customised, facilitators,
-reviews, related cards, FAQ, CTA band) with the corporate words of section-map.md. The enquiry block is the same
+reviews, related cards, FAQ, CTA band) with the corporate words of section-map.md. No enquiry section since Tweaks 1
+(list 2, user 2026-12-04): the buttons that asked for one go to the site's Contact page. It was the same
 family's "Get in touch" block (.ct-g: form card + side cards; its Forminator styles are in the same stylesheet).
 This page's own layer (OWN) holds only what the leadership page has no part for: the 280-course directory (Nigeria's
-layout in this page's parts, Tweaks 1), a scroll offset, the enquiry side and the phone field's dial code.
-Elementor: three widget parts joined by markers (kti.elCreate / kti.elPut); each part has its own `mc-page sc2` wrapper,
-the first with data-site-footer (the site's own footer).
+layout in this page's parts, Tweaks 1), a scroll offset and one icon of its own (the handshake).
+Elementor: one HTML widget (no form since Tweaks 1, list 2), the wrapper `mc-page sc2` with data-site-footer (the
+site's own footer).
 """
 import html as H_, json, os, re, sys
 
@@ -36,9 +37,11 @@ UP = SITE + "/wp-content/uploads/"
 CUSTOM = S.url("customized page")
 LUNCH = S.url("lunch talks hub")
 LEAD = SITE + "/leadership-training-courses-in-seychelles/"     # page 10624 (DOMAIN.md has no leadership part on this site)
-FORM_ID = S.number("enquiry form id")
 CITIES = [c.strip() for c in re.sub(r"\(\d+\).*", "", S.field("cities")).split(":", 1)[1].split(",")]
-ENQ, CAT = "#mc-enquire", "#mc-catalogue"
+# Tweaks 1, list 2 (user, 2026-12-04): "Change the button label "Request a Proposal" to "Help Me Choose a Course" in the
+# hero which redirects to the Contact Us webpage in Seychelles. Because of this, we will have to remove the enquiry
+# section entirely." → no enquiry section and no form; every button that pointed at it opens /contact/ (same tab).
+CONTACT, CAT = SITE + "/contact/", "#mc-catalogue"
 
 # ---------------------------------------------------------------- the leadership page (the look): read, never copied
 REF = os.path.join(ROOT, "countries", "Seychelles", "motherpages-leadership", "reference-10624.html")
@@ -48,7 +51,14 @@ REF_CSS = re.findall(r"<style\b[^>]*>.*?</style>", _ref[:_w0], re.S)
 assert len(REF_CSS) == 2 and ".sc2{" in REF_CSS[0].replace(" ", "") and 'id="sl-css"' in REF_CSS[1], "reference: the two stylesheets"
 _sv = _ref.rindex('<svg width="0" height="0"', 0, _w0)
 SPRITE = _ref[_sv:_ref.index("</svg>", _ref.rindex("</symbol>", 0, _w0)) + 6]
-SYMBOLS = set(re.findall(r'<symbol id="([^"]+)"', SPRITE))
+# this page's own icon (list 2, user 2026-12-04: "The handshake SVG icon in Popular Courses makes it hard to see the
+# handshake with the all-white color"): a clearer handshake (Lucide's shape, ISC licence) with the cuffs in amber, so
+# the two hands read apart on the dark banner
+OWN_SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mc-handshake" viewBox="0 0 24 24">'
+              '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>'
+              '<path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M21 3l1 11h-2" stroke="#f7c46c"/><path d="M3 4h8" stroke="#f7c46c"/><path d="M2 14 3 3" stroke="#f7c46c"/>'
+              '</symbol></defs></svg>')
+SYMBOLS = set(re.findall(r'<symbol id="([^"]+)"', SPRITE + OWN_SPRITE))
 FAQ_JS = re.findall(r"<script>(.*?)</script>", _ref[_w0:], re.S)
 FAQ_JS = next(s for s in FAQ_JS if "faq-g" in s)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -70,7 +80,7 @@ def hc(t, d=False):
 
 def A(url, inner, cls="", style=""):
     c = f' class="{cls}"' if cls else ""
-    if url.startswith("#"):
+    if url.startswith("#") or url == CONTACT:
         return f'<a{c} href="{url}"{style}>{inner}</a>'
     return f'<a{c} href="{url}" target="_blank" rel="noopener"{style}>{inner}</a>'
 
@@ -132,12 +142,14 @@ CATBY = {k["key"]: k for k in CATS}
 # Tweaks 1 (user, 2026-12-04): "Find a better hero image and fix the blur" → the 1254px square 12293 was stretched over a
 # 1440–1920px wide hero; 12302 (2560 × 918, a facilitator leading a workshop) is wider than the hero at every width, with
 # WordPress's own sizes as a srcset. "Find a better image in Local Relevance" → 12280 (two professionals, Mahé hills and
-# the marina behind) instead of the La Digue beach.
+# the marina behind) instead of the La Digue beach. List 2, "Swap the CTA banner photo for a wide one too" → 12277
+# (1914 × 822, a facilitator with a team; not 209, whose PNG sizes weigh 2.5–4.4 MB).
 PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp", 12302, 2560, 918),                # hero
-          "IMG-02": ("2026/11/customised-corporate-training-seychelles-tailoring-session.webp", 12281, 1254, 1254),  # CTA band
+          "IMG-02": ("2026/11/customised-corporate-training-seychelles-hero-1.webp", 12277, 1914, 822),             # CTA band
           "IMG-03": ("2026/11/customised-corporate-training-seychelles-programme-options.webp", 12280, 1536, 1024)}  # local
 SRCSET = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-1536x551.webp 1536w, 2026/11/21st-century-skills-seychelles-hero-v2-2048x735.webp 2048w, "
-                     "2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp 2560w", "100vw")}
+                     "2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp 2560w", "100vw"),
+          "IMG-02": ("2026/11/customised-corporate-training-seychelles-hero-1-1536x660.webp 1536w, 2026/11/customised-corporate-training-seychelles-hero-1.webp 1914w", "100vw")}
 # Stage 4: a final photo is (file, media id, width, height, alt) and gets data-media; a stand-in (no alt) gets data-standin
 def img(slot, hero=False, pos=None):
     src, mid, w, h, *alt = PHOTOS[slot]
@@ -165,7 +177,7 @@ H.append(f'''<section class="hero sl-hero" id="mc-hero" aria-labelledby="mc-h1">
 <p class="lead">Practical corporate training for every level of your organisation, from communication and customer service to leadership, sales and strategy, delivered online or face to face in {COUNTRY}.</p>
 <div class="btns">
 {A(CAT, f"Browse All Courses {I('sc2-arrow')}", "btn p")}
-{A(ENQ, "Request a Proposal", "btn o")}
+{A(CONTACT, "Help Me Choose a Course", "btn o")}
 </div>
 </div>
 </div>
@@ -209,7 +221,7 @@ probs = [("teal", "Communication", "sc2-doc", "Our emails and reports are long, 
 sec("problems", "sec", head("problems", "Common workplace challenges", "What are you trying to improve in your team?",
         f"Common challenges we help organisations in {COUNTRY} solve, with practical, results-focused training.")
     + '<div class="g3 sl-fixes sl-xcs">' + "".join(xc(t, g, i, p, l, f"Take {c}", U(c)) for t, g, i, p, l, c in probs) + "</div>\n"
-    + band("sl-compass", "Not sure which course is right?", "Tell us about your team&rsquo;s goals and challenges, and we&rsquo;ll recommend the most relevant courses for your organisation.", "Get a Recommendation", ENQ))
+    + band("sl-compass", "Not sure which course is right?", "Tell us about your team&rsquo;s goals and challenges, and we&rsquo;ll recommend the most relevant courses for your organisation.", "Get a Recommendation", CONTACT))
 
 # ================================================================ 4 POPULAR (the leadership featured cards, real courses)
 HILLS = ('<svg class="sl-fc__hills" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C50 14 95 16 140 27s100 17 160-5V60H0z" fill="#17a7a3" fill-opacity=".8"/>'
@@ -219,7 +231,7 @@ pop = [("coral", "Business Writing", "sc2-doc", "Clear, concise writing that get
        ("teal", "Time Management", "sc2-clock", "Plan, prioritise and protect time for the work that matters."),
        ("violet", "Project Management Skills", "sl-clip", "Plan, run and deliver projects on time and on budget."),
        ("blue", "Team Building", "sc2-users", "Build trust and stronger working relationships in a team."),
-       ("green", "Sales Skills", "sl-hand", "Prospect, present and close with a proven sales process.")]
+       ("green", "Sales Skills", "mc-handshake", "Prospect, present and close with a proven sales process.")]
 def fc(t, c, icon, d):
     k = CATBY[C(c)["cats"][0]]
     inner = (f'<span class="sl-fc__ban"><span class="sl-fc__pill"><span class="sl-fc__dot">{I(k["icon"])}</span>{k["name"]}</span>'
@@ -320,7 +332,7 @@ sec("applications", "sec pale", head("applications", "Across your organisation",
         "Our corporate training helps every function apply new skills to its own challenges, improving performance and collaboration across the organisation.")
     + '<div class="g3 sl-apps">' + "".join(f'<div class="card sl-app sl-h"{hc(t)}><h3 class="t-{t}"><span class="it sm t-{t}">{I(i)}</span>{nm}</h3><ul>' + "".join(f"<li>{I('sc2-check')}{x}</li>" for x in bs) + "</ul>"
                                          + A(U(c), f"{c} {I('sc2-arrow')}", "sl-lnk") + "</div>" for t, i, nm, bs, c in apps) + "</div>\n"
-    + f'<div class="btns sl-center">{A(ENQ, "Discuss Your Use Cases " + I("sc2-arrow"), "btn p")}</div>')
+    + f'<div class="btns sl-center">{A(CONTACT, "Discuss Your Use Cases " + I("sc2-arrow"), "btn p")}</div>')
 
 # ================================================================ 11 LOCAL (the leadership "in the Seychelles context": 4 cards, places, photo; no map)
 ctx = [("teal", "sc2-users", "Face-to-Face Training", "At your premises or a suitable venue on Mahé, Praslin or La Digue."),
@@ -359,7 +371,7 @@ sec("formats", "sec", head("formats", "Choose a format", "Programme Formats &amp
     + "".join(f'<tr><th scope="row"><span class="sl-rh"><span class="it sm t-{t}">{I(i)}</span><span>{nm}<small>{sm}</small></span></span></th><td>{du}</td><td>{bf}</td>'
               f'<td><span class="sl-chiplet t-teal">Onsite</span><span class="sl-chiplet t-violet">Online</span></td><td>{kb_}</td></tr>' for t, i, nm, sm, du, bf, kb_ in fmts)
     + "</tbody>\n</table></div>\n"
-    + band("sl-compass", "Help Me Choose the Right Format", "Tell us your goals, team availability and desired outcomes, and we&rsquo;ll recommend the best training format for you.", "Help Me Choose", ENQ))
+    + band("sl-compass", "Help Me Choose the Right Format", "Tell us your goals, team availability and desired outcomes, and we&rsquo;ll recommend the best training format for you.", "Help Me Choose", CONTACT))
 
 # ================================================================ 14 STANDARD VS CUSTOMISED
 std = ["Research-based content and proven frameworks", "A structured learning design and facilitation approach", "Interactive, practical, adult-learning methods",
@@ -412,7 +424,7 @@ QA1 = [("What is corporate training?", "Corporate training is practical learning
        ("Who is corporate training for?", "Anyone in your organisation: new starters, front-line and support staff, specialists, team leaders and senior managers. Courses can run for one team or for groups from several departments."),
        ("Can several courses be combined into one programme?", "Yes. Courses from different categories can be combined into one programme over several sessions, for example communication, teamwork and customer service for a front-line team."),
        ("Is live online training as effective as onsite?", "Live online training is interactive, with facilitated discussion, breakout exercises and practice, and suits teams spread across locations. Onsite training suits teams who can meet in one place; blended programmes combine both.")]
-QA2 = [("How do I choose the right course?", "Start with the problem you want to solve and the people involved, then use the course directory or the &ldquo;Where to Start&rdquo; guide above. If you are unsure, send us your goals in the enquiry form and we will recommend the courses and format that fit."),
+QA2 = [("How do I choose the right course?", "Start with the problem you want to solve and the people involved, then use the course directory or the &ldquo;Where to Start&rdquo; guide above. If you are unsure, send us your goals through our Contact page and we will recommend the courses and format that fit."),
        ("Can you customise a course?", "Yes. Every course can be tailored with examples, scenarios and activities from your industry and organisation, and aligned to your goals."),
        (f"Can you deliver training at our premises in {COUNTRY}?", "Yes. We deliver onsite at your premises on Mahé, Praslin or La Digue, at an arranged venue, or live online for teams in any location."),
        ("What happens after I send an enquiry?", "We reply in less than 1 working day with questions or a first recommendation, then send a tailored proposal with the courses, format, duration and a quote for your team."),
@@ -426,7 +438,7 @@ sec("faq", "sec pale", head("faq", "Support and information", "Frequently Asked 
 
 # ================================================================ 19 CTA (the leadership CTA band with its photo)
 H.append(f'''<section class="sec cta sl-cta" id="mc-cta" aria-labelledby="mc-h-cta">
-<div class="cta-pic sl-ctapic" aria-hidden="true" data-img="IMG-02">{img("IMG-02", pos="50% 40%")}</div>
+<div class="cta-pic sl-ctapic" aria-hidden="true" data-img="IMG-02">{img("IMG-02", pos="60% 35%")}</div>
 <div class="w">
 <div class="cta-g">
 <div class="cta-t">
@@ -434,37 +446,13 @@ H.append(f'''<section class="sec cta sl-cta" id="mc-cta" aria-labelledby="mc-h-c
 <h2 id="mc-h-cta">Build a More Capable Team. Drive Real Business Results.</h2>
 <p class="lead">Practical, hands-on corporate training for teams across {COUNTRY}. Choose from {N} courses, or let us build a programme around your goals.</p>
 <div class="btns">
-{A(ENQ, f"Request a Proposal {I('sc2-arrow')}", "btn p")}
+{A(CONTACT, f"Request a Proposal {I('sc2-arrow')}", "btn p")}
 {A(CAT, f"Browse All {N} Courses", "btn ow")}
 </div>
 </div>
 </div>
 </div>
 </section>''')
-
-# ================================================================ ENQUIRY (the shortcode widget): the page family's "Get in touch" block (.ct-g)
-H = H2
-minis = [("sc2-book", f"{N} Courses", f"In {NC} categories"), ("sc2-shield", "Flexible Delivery", "Onsite, online or a venue"), ("sc2-palm", "Tailored Proposal", "Courses, format and a quote")]
-steps = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply in less than 1 working day", "With questions or a first recommendation."),
-         ("Receive your proposal", "Courses, format, duration and a quote for your team."), ("Training is delivered", f"Onsite, online or blended in {COUNTRY}.")]
-MAIL = '<a class="big" href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'
-def stepol(cls="mc-steps"):
-    return f'<ol class="{cls}">' + "".join(f"<li><span>{k + 1}</span><div><b>{t}</b><small>{d}</small></div></li>" for k, (t, d) in enumerate(steps)) + "</ol>"
-# Tweaks 1 (user, 2026-12-04): "Find a better way of displaying the side card in the enquiry section" (the old side: an
-# email card, a "What happens next" card stretched to the form's height with empty space, three mini cards) → three
-# options on the draft; the user kept Option A (same session): one panel, as tall as the form (design-rules U28), the
-# steps spread over its height on a connecting line.
-sideA = (f'<div class="ct-side mc-sa"><div class="card mc-panel"><div class="mc-panel__mail"><span class="it sm t-teal">{I("sc2-mail")}</span><div><small>Email us</small>{MAIL}</div></div>'
-         f'<p class="mc-panel__h">What happens next</p>{stepol()}'
-         '<ul class="mc-panel__facts">' + "".join(f"<li>{I(i)}<span><b>{x}</b>{y}</span></li>" for i, x, y in minis) + "</ul></div></div>")
-sec("enquire", "sec pale", head("enquire", "Let&rsquo;s talk", "Request a Proposal",
-        "Tell us about your team and your training needs, and we&rsquo;ll get back to you with tailored options and next steps.")
-    + f'''<div class="ct-g">
-<div class="card ct-form"><p class="fq-eye">Send us an enquiry</p><h3 class="fq-t">Tell us about your team</h3><p class="fq-sub">Fill in the form and we&rsquo;ll reply in less than 1 working day.</p>
-<div class="mc-form">[forminator_form id="{FORM_ID}"]</div>
-<p class="priv">{I("sc2-lock")}Your information will only be used to respond to your enquiry.</p></div>
-{sideA}
-</div>''')
 
 ORDER = ["hero", "what", "problems", "popular", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
          "delivery", "formats", "custom", "facilitators", "testimonials", "related", "faq", "cta"]
@@ -529,37 +517,13 @@ OWN = r"""<style id="mc-css">
  .mc-page .mc-list{grid-auto-columns:100%}
  .mc-page .mc-pager{flex-direction:column;gap:6px}
  .mc-page .mc-pager .sl-status{text-align:center}}
-/* the enquiry block: the form's phone field. "+248" is drawn as an input over Forminator's own (shared/rules/forms.md →
-   Phone dial code on the number's baseline; Tweaks 1: it was 16px beside a 14.5px number and sat off its baseline);
-   the script copies the number field's font, line box and height onto it at every width and zoom */
-.mc-page .mc-form{margin-top:8px}
-.mc-page .mc-form .iti .iti__selected-dial-code{font-size:14.5px!important;line-height:1.3!important}
-.mc-page .mc-form .iti.mc-dialx .iti__selected-dial-code{color:transparent!important}
-.mc-page .mc-form .iti input.mc-dial{position:absolute!important;top:0!important;left:0;width:auto!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;pointer-events:none!important;z-index:1!important}
-/* the enquiry side: one panel (Tweaks 1, Option A) */
-.mc-page .ct-g{align-items:stretch}
-.mc-page .ct-side{display:flex;flex-direction:column}
-.mc-page .mc-sa .mc-panel{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:26px}
-.mc-page .mc-panel__mail{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.mc-page .mc-panel__mail small{display:block;font-weight:600;color:var(--mut);font-size:13px}
-.mc-page .mc-panel__h{margin:20px 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
-.mc-page .mc-steps{position:relative;display:flex;flex-direction:column;justify-content:space-around;flex:1 1 auto;gap:14px;margin:0;padding:8px 0;list-style:none}
-.mc-page .mc-steps:before{content:"";position:absolute;left:15px;top:26px;bottom:26px;width:2px;background:linear-gradient(var(--pale2),#bfe3e5,var(--pale2))}
-.mc-page .mc-steps>li{position:relative;display:flex;align-items:flex-start;gap:14px;margin:0}
-.mc-page .mc-steps>li>span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font:800 14px/1 Inter,sans-serif;box-shadow:0 0 0 5px #fff}
-.mc-page .mc-steps b{display:block;font-size:15px;color:var(--navy);line-height:1.35}
-.mc-page .mc-steps small{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--mut)}
-.mc-page .mc-panel__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:18px 0 0;list-style:none;border-top:1px solid var(--line)}
-.mc-page .mc-panel__facts li{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--mut)}
-.mc-page .mc-panel__facts svg.i{font-size:22px;color:var(--teal)}
-.mc-page .mc-panel__facts b{display:block;font-size:13.5px;color:var(--navy)}
 /* 320: the info strip in one column (two did not fit "Customisation" beside its icon) */
-@media (max-width:374.98px){.mc-page .mc-sa .mc-panel{padding:20px 18px}.mc-page .mc-panel__facts{grid-template-columns:minmax(0,1fr)}.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:374.98px){.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
 </style>""".replace("@ARROW@", ARROW)
 
 # the directory script: Nigeria's (countries/Nigeria/motherpages-corporate/build-page.py) on this page's classes, with
 # categories that overlap (a course in two), the old hub's tab links, search over every course (typing goes back to All),
-# numbers per view, ROWS rows on wide screens and a page counter past 9 pages; then the phone field's dial code
+# numbers per view, ROWS rows on wide screens and a page counter past 9 pages
 JS = r"""<script>
 (function(){
 if(window.mcInit)return;window.mcInit=1;
@@ -598,30 +562,15 @@ function fromHash(){var m=/^#elementor-tab-(?:title|content)-(\d+)$/.exec(locati
 window.addEventListener('hashchange',fromHash);
 apply();fromHash();
 })();
-(function(){
-if(window.mcDialInit)return;window.mcDialInit=1;
-var P=['font-family','font-size','font-weight','line-height','letter-spacing','color','padding-top','padding-bottom','border-top-width','border-bottom-width'];
-function fit(){document.querySelectorAll('.mc-page .mc-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code'),tel=it.querySelector('input.iti__tel-input')||it.querySelector('input[type=tel]');if(!dc||!tel)return;
- var o=it.querySelector('input.mc-dial');if(!o){o=document.createElement('input');o.type='text';o.className='mc-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('mc-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
- var cs=getComputedStyle(tel);P.forEach(function(p){o.style.setProperty(p,cs.getPropertyValue(p),'important');});
- /* the phone plugin pads every text input in the field by the flag's width: none on the copy */
- o.style.setProperty('padding-left','0px','important');o.style.setProperty('padding-right','0px','important');
- o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect(),tr=tel.getBoundingClientRect();
- o.style.setProperty('left',(r.left-ir.left)+'px','important');o.style.setProperty('width',(r.width+4)+'px','important');
- o.style.setProperty('top',(tr.top-ir.top)+'px','important');o.style.setProperty('height',tr.height+'px','important');});}
-var n=0,iv=setInterval(function(){fit();if(document.querySelector('.mc-page .mc-form input.mc-dial')||++n>60)clearInterval(iv);},250);
-window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
 </script>"""
 FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": H_.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": H_.unescape(a)}} for q, a in QA1 + QA2]}, ensure_ascii=False)
 
-# ---------------------------------------------------------------- write: three widget parts joined by the markers
-MARK_SC, MARK_HTML = "<!--kti:el:shortcode-->", "<!--kti:el:html-->"
-part1 = FONTS + "\n" + "\n".join(REF_CSS) + "\n" + OWN + "\n" + SPRITE + '\n<div class="mc-page sc2" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
-part2 = '<div class="mc-page sc2">\n' + "\n".join(H2) + "\n</div>"
+# ---------------------------------------------------------------- write: ONE html widget (no form since Tweaks 1, list 2:
+# kti.elEncode takes a page without markers as one HTML widget)
+part1 = FONTS + "\n" + "\n".join(REF_CSS) + "\n" + OWN + "\n" + SPRITE + "\n" + OWN_SPRITE + '\n<div class="mc-page sc2" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
 part3 = f"<script>{FAQ_JS}</script>\n{JS}\n" + f'<script type="application/ld+json">{FAQ_LD}</script>'
-page = f"{part1}\n{MARK_SC}\n{part2}\n{MARK_HTML}\n{part3}\n"
+page = f"{part1}\n{part3}\n"
 
 body = re.sub(r"<style\b.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
@@ -629,8 +578,8 @@ assert len(re.findall(r"<details\b", body)) == 10, "exactly 10 FAQs"
 assert not re.search(r"\[(Country|Course|Cities|City)\]|\bTBD\b|Lorem|undefined|Afghanistan|Nigeria", body), "placeholder or another country left"
 ids = re.findall(r'\sid="([^"]+)"', body)
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert "[forminator_form" not in part1 + part3 and part2.count("[forminator_form") == 1
+assert "[forminator_form" not in page and "<!--kti:el:" not in page and "mc-enquire" not in page
 assert len(BY_URL) == 280 and len(CATS) == 14
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"{OUT}: {len(page.encode())} bytes · {N} courses in {NC} categories · look from {os.path.relpath(REF, ROOT)} · "
-      f"{len(H1) + len(H2)} sections ({', '.join(map(_id, H1 + H2))})")
+      f"{len(H1)} sections ({', '.join(map(_id, H1))})")

@@ -35,7 +35,7 @@ the draft's description and keyphrase (open question 6).
 | Slot | Where | Stand-in | Scene for Stage 4 (first guess) |
 |---|---|---|---|
 | IMG-01 | §1 hero, right | **12302** (facilitator with a team, 2560×918; Tweaks 1, was 12293, a 1254px square: blurred) | a mixed team of Seychellois professionals in a bright Victoria training room, the green hills of Mahé through the window |
-| IMG-02 | §19 CTA band | **12281** (colleagues planning, 1254×1254) | a facilitator with a small group at a table, mid-discussion, sea light from a terrace |
+| IMG-02 | §19 CTA band | **12277** (facilitator with a team, 1914×822; Tweaks 1 list 2, was 12281, a 1254px square) | a facilitator with a small group at a table, mid-discussion, sea light from a terrace |
 | IMG-03 | §11 local, beside the delivery cards (the leadership page's context photo) | **12280** (two professionals, Mahé hills and the marina, 1536×1024; Tweaks 1, was 12283 La Digue coast) | a Mahé coastline or a Victoria street, no people needed (the leadership page uses a beach) |
 
 ## Sections (the Seychelles leadership page's order)
@@ -43,24 +43,24 @@ the draft's description and keyphrase (open question 6).
 |---|---|---|---|
 | 1 | `mc-hero` | hero | new: eyebrow "Corporate training for Seychellois organisations" · H1 (two lines, "in Seychelles" in the accent) · "Build skilled teams. Drive real business results." · intro naming the range and "280 courses in 14 categories" · **Browse all 280 courses** → `#mc-catalogue` · **Request a proposal** → `#mc-enquire` · 4 fact chips (280 courses in 14 categories · onsite, virtual or blended · delivered across Seychelles · customised) · IMG-01 |
 | 2 | `mc-what` | what is · "About corporate training" | leadership wording re-written for corporate training: 3 paragraphs · 4 cards (Build core skills · Work better together · Serve customers · Lead and improve) · 6 facts, duration "Short workshops to multi-day programmes" (no invented figure) |
-| 3 | `mc-problems` | problems · "What are you trying to improve in your team?" | 6 manager problems → one real course each (as Nigeria): Writing Effective Emails · Handling Difficult Customers · Teamwork Communication · Personal Productivity · Dealing with Workplace Conflict · Learning to Lead · band → `#mc-enquire` |
+| 3 | `mc-problems` | problems · "What are you trying to improve in your team?" | 6 manager problems → one real course each (as Nigeria): Writing Effective Emails · Handling Difficult Customers · Teamwork Communication · Personal Productivity · Dealing with Workplace Conflict · Learning to Lead · band → `/contact/` (Tweaks 1 list 2) |
 | 4 | `mc-popular` | featured | the starter's six (as Nigeria): Business Writing · Delivering Service Excellence · Time Management · Project Management Skills · Team Building · Sales Skills |
 | 5 | `mc-catalogue` | browse all · "Course directory" | All + 14 buttons with counts, 280 courses A–Z, numbered per view, paged, search, empty-search reset; `#elementor-tab-title-2331`…`23314` open their category (no page links them today, 2026-12-04; kept for old bookmarks) |
 | 6 | `mc-pathways` | who it's for | 3 audiences, 3 real courses each (as Nigeria): Every employee (Active Listening · Business Etiquette · Goal Setting Skills) · Teams & front-line staff (Team Building · Resolving Team Conflict · Delivering Service Excellence) · Managers & leaders (Transforming a Manager to Leader · Performance Management · Leading Effective Change); intro links the leadership mother page; no level legend |
 | 7 | `mc-compare` | compare | 4 real courses from 4 categories (the starter's), first row = the category |
 | 8 | `mc-journey` | journey | Assess · Build · Collaborate · Apply · Sustain · "Outcomes" (6 lines, aims, no figures) |
 | 9 | `mc-skills` | skills | 6 skill cards (Core skills · Team skills · Leadership, 2 each) · band → `#mc-catalogue` |
-| 10 | `mc-applications` | applications | 6 functions (operations · sales & marketing · customer service · HR & people · project teams · management), 4 bullets each · band → `#mc-enquire` |
+| 10 | `mc-applications` | applications | 6 functions (operations · sales & marketing · customer service · HR & people · project teams · management), 4 bullets each · band → `/contact/` (Tweaks 1 list 2) |
 | 11 | `mc-local` | "Corporate training in Seychelles" (the Seychelles page's *in the Seychelles context*) | 4 delivery cards · **IMG-03 instead of the map** · places: "across Mahé, Praslin and La Digue, including Victoria, Beau Vallon and Anse Royale" (from the 25 cities in `DOMAIN.md`) |
 | 12 | `mc-delivery` | how delivered | Understand · Contextualise · Learn · Practise · Apply · "What you can expect" (8) |
-| 13 | `mc-formats` | formats | 6 rows (lunch & learn · half-day · 1-day · 2-day · multi-session · custom programme), no prices · band → `#mc-enquire` |
+| 13 | `mc-formats` | formats | 6 rows (lunch & learn · half-day · 1-day · 2-day · multi-session · custom programme), no prices · band → `/contact/` (Tweaks 1 list 2) |
 | 14 | `mc-custom` | standard vs customised | 5 + 5 lists, 5 steps · band → `/customized-corporate-training-in-seychelles/` |
-| 15 | `mc-facilitators` | facilitators | 6 criteria ("experienced facilitators", no claim they are Seychellois) · band → `#mc-enquire` |
+| 15 | `mc-facilitators` | facilitators | 6 criteria ("experienced facilitators", no claim they are Seychellois) · band → `/contact/` (Tweaks 1 list 2) |
 | 16 | `mc-testimonials` | "What our participants say" | the leadership page's 3 real knowlesti.sg reviews, word for word (FrieslandCampina Development Centre AMEA · ITOL ASIA · Nanyang Polytechnic; logos 12267–12269 on this site) |
 | 17 | `mc-related` | related topics | Leadership Training Courses in Seychelles (`/leadership-training-courses-in-seychelles/`) · Customized Corporate Training in Seychelles (`/customized-corporate-training-in-seychelles/`) · Lunch Talks in Seychelles (`/lunch-talks-seychelles/`) |
 | 18 | `mc-faq` | FAQ | 10 questions, two columns, one open at a time (as Nigeria; "where and how in Seychelles": Mahé, Praslin, La Digue, live online) · "within 1 working day" · no prices |
 | 19 | `mc-cta` | CTA band | "Build a more capable team across your organisation" · **Request a proposal** · **Browse all 280 courses** · IMG-02 |
-| — | `mc-enquire` | enquiry (the leadership family's block; the Seychelles page has none) | form card with `[forminator_form id="15052"]` + deep panel (280 courses · 14 categories · 3 ways to train; what happens next, 4 steps; contact@knowlesti.sg; no phone line: the site publishes none) · privacy line without a link (no privacy page) |
+| — | ~~`mc-enquire`~~ | **removed** (Tweaks 1 list 2, user 2026-12-04): the hero's second button is "Help Me Choose a Course" → `/contact/`, as every button that pointed here | — |
 | — | — | footer | not built: the site's own Elementor footer |
 
 Left out (the Seychelles leadership page has neither): **practice** (example programmes) and **insights**.
@@ -68,13 +68,12 @@ Left out (the Seychelles leadership page has neither): **practice** (example pro
 ## Open questions (the build uses the default)
 1. **Category lines**: Nigeria's 14 one-line descriptions (`course-catalogue.md`). Default: **as written**.
 2. **Popular six, problems, pathways, compare**: Nigeria's picks (every course exists here). Default: **as Nigeria**.
-3. **Stand-in photos**: **12302** hero, **12281** CTA, **12280** local (Tweaks 1). Stage 4 only on the user's word.
+3. **Stand-in photos**: **12302** hero, **12277** CTA, **12280** local (Tweaks 1). Stage 4 only on the user's word.
 4. **Course names**: five aligned (Memory Mastery, Cultural Sensitivity Business, Search Engine Optimisation (SEO),
    Developing a Lunch and Learn Talk Programme, Job Interview Preparation Skills). Default: **as in the catalogue**.
 5. **Parts the Seychelles page draws its own way**: ~~the starter's parts in the Seychelles colours~~ → **settled
    2026-12-04 (user, Stage 2 redo): every part is the Seychelles leadership page's own** (`DESIGN.md`).
 6. **At the push**: the live page keeps its title "Corporate Courses", slug and Yoast title; takes the draft's meta
    description and keyphrase (default, as Nigeria).
-7. **The enquiry block**: kept with form 15052, after the CTA (default; the leadership page has none and links
-   `/contact/`).
+7. **The enquiry block**: ~~kept with form 15052~~ removed 2026-12-04 (user, Tweaks 1 list 2): buttons go to `/contact/`.
 8. **reCAPTCHA keys**: whether this site has them set is for the user to check (Forminator → Settings → CAPTCHA).

@@ -1,6 +1,6 @@
 # Seychelles · Corporate mother page · review notes
 
-## Tweaks 1 (2026-12-04) · session *MP Corporate Training · Tweaks 1* · draft 15057, sha d62ddd1c15ec278f
+## Tweaks 1 (2026-12-04) · session *MP Corporate Training · Tweaks 1* · draft 15057, sha 6994576ca57ffb96 (two lists)
 
 | # | User | Done |
 |---|---|---|
@@ -14,6 +14,18 @@
 (12282) removed; the side is Option A's one panel. Saved sha **1b4733609d865999**; `kti.layoutAt` at the five widths as
 below (same two on-purpose items); the panel is the form's height at 1440 / 1920 (692px), stacked below 860px; "+248"
 still level with the number.
+
+**List 2 (same session, user):**
+
+| # | User | Done |
+|---|---|---|
+| 1 | "Swap the CTA banner photo for a wide one too." | **12277** (1914 × 822, a facilitator with a team round a table; `srcset` 1536 / 1914, `object-position: 60% 35%`). 209 (the old hub's classroom, 2560px) was tried too but its PNG sizes weigh 2.5–4.4 MB. |
+| 2 | "Change the button label "Request a Proposal" to "Help Me Choose a Course" in the hero which redirects to the Contact Us webpage in Seychelles. Because of this, we will have to remove the enquiry section entirely." | Hero button → **Help Me Choose a Course**, `/contact/`, same tab. The enquiry section, its form, side panel, dial-code script and CSS removed; the four other buttons that pointed at it (*Get a Recommendation*, *Discuss Your Use Cases*, *Help Me Choose*, the CTA's *Request a Proposal*) now open `/contact/`; FAQ "How do I choose…" says "through our Contact page". The page is now one Elementor HTML widget: `kti.elEncode` takes a page without markers (kti **2026-12-04a**, installed on this site), `check-page.py --no-form`. Form 15052 stays in Forminator, unused. |
+| 3 | "The handshake SVG icon in Popular Courses makes it hard to see the handshake with the all-white color." | Sales card: the sprite's thin `sl-hand` lines → this page's own `mc-handshake` (a clearer handshake shape, Lucide's, ISC licence) with the cuffs in amber `#f7c46c`, so the two hands read apart on the dark banner (tried in the tab first, at 2.2×). |
+
+Saved sha **6994576ca57ffb96**. Checks: `check-page.py --no-form` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 with the
+filters: clean but for the same two on-purpose items; the served draft has 1 widget (html), no form, no `#mc-enquire`,
+5 links to `/contact/`, no added `<p>` (the one `<br>` is the testimonials kicker's own); template and Astra layout kept.
 
 **Checks** (draft preview, signed in, viewport 1920 first): `check-page.py` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920
 with the filters (`.mc-fb` / `.mc-list li`): no side scroll, nothing too wide, no spill, dead space, formSide,
@@ -30,12 +42,11 @@ phones, as Nigeria); `headingOverPhoto #mc-h1, #mc-h-cta` at 1440 / 1920 (the le
 `section-map.md` → Photos.
 
 **Still open** (default · where recorded):
-1. ~~Enquiry side~~: Option A kept (user, same session).
-2. The CTA band's stand-in 12281 is the same kind of 1254px square, under a dark overlay: swap it for a wide photo too?
-   (default: leave until Stage 4) · here.
+1. ~~Enquiry side~~: Option A kept, then the whole section removed (list 2). ~~CTA photo~~: 12277 (list 2).
+   ~~reCAPTCHA keys~~: no form on this page any more.
+2. Form 15052 is no longer used by any page: keep it in Forminator (default) or delete it (your OK) · `DOMAIN.md`.
 3. Push to live: only on the user's word (default · `section-map.md` Q6).
-4. Photos: stand-ins 12302 / 12281 / 12280 until Stage 4 (default · `section-map.md` Q3).
-5. reCAPTCHA keys on this site: the user checks (`section-map.md` Q8).
+4. Photos: stand-ins 12302 / 12277 / 12280 until Stage 4 (default · `section-map.md` Q3).
 
 ## Stage 2 redo · the Seychelles leadership page's own look (2026-12-04) · draft 15057, sha 45cc6cd36e602385
 
