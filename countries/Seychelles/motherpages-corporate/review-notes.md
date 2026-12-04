@@ -10,6 +10,11 @@
 | 4 | "Fix the preview in the Contact Number field to match the baseline position of the country specific number prefix. Do this for all resolutions." | "+248" was 16px plain text beside a 14.5px input. Now drawn as a read-only, unnamed, `aria-hidden` input copy over Forminator's (as the Nigeria leadership and Seychelles lunch mother pages), and the script copies the number field's font, line box, padding and height onto it. Measured at 320 / 375 / 768 / 1440 / 1920: same top, height, font size and line height as the number field (0px apart) → the same baseline. First save showed no "+248": the phone plugin pads every text input in the field by 92px → the copy's side padding is now set to 0 inline. |
 | 5 | "Find a better way of displaying the side card in the enquiry section." | A redesign item → **three options on the draft**, headed *Option A / B / C*: **A** one panel (email, the four steps on a connecting line, the three facts) beside the form · **B** email card, a compact steps card, then a photo (12282) with a caption filling the rest (the block's own `ct-pic` ending) · **C** a dark navy panel (email, three facts spread over the height, the reply promise; the steps left to the FAQ). B and C sit beside a dashed placeholder as tall as the form. Each is exactly the form's height at 1440 / 1920 (692px, U28); stacked under the form below 860px. |
 
+**Follow-up (same session), user: "Keep Option A"** → Options B and C, their placeholders, the option labels and IMG-04
+(12282) removed; the side is Option A's one panel. Saved sha **1b4733609d865999**; `kti.layoutAt` at the five widths as
+below (same two on-purpose items); the panel is the form's height at 1440 / 1920 (692px), stacked below 860px; "+248"
+still level with the number.
+
 **Checks** (draft preview, signed in, viewport 1920 first): `check-page.py` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920
 with the filters (`.mc-fb` / `.mc-list li`): no side scroll, nothing too wide, no spill, dead space, formSide,
 textStarts or filterSizes. By hand at 1440: `#elementor-tab-title-23314` opens Teamwork & Collaboration (8);
@@ -25,8 +30,7 @@ phones, as Nigeria); `headingOverPhoto #mc-h1, #mc-h-cta` at 1440 / 1920 (the le
 `section-map.md` → Photos.
 
 **Still open** (default · where recorded):
-1. Enquiry side: pick A, B or C (default if not said: **A**) · here. The next round keeps it and removes the others and
-   their placeholders (and IMG-04 unless B).
+1. ~~Enquiry side~~: Option A kept (user, same session).
 2. The CTA band's stand-in 12281 is the same kind of 1254px square, under a dark overlay: swap it for a wide photo too?
    (default: leave until Stage 4) · here.
 3. Push to live: only on the user's word (default · `section-map.md` Q6).

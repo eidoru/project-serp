@@ -53,11 +53,12 @@ So, from 2026-12-04:
   height), paged sideways with `sl-prev` / `sl-next` and `sl-pdot` dots, "Page n of N" past 9 pages. ≤1150: 2 columns;
   ≤900: the list card above, 2 columns of categories; ≤767: one scrolling row of categories; ≤640: 1 column.
 - **Photos** (stand-ins, Tweaks 1): hero **12302** (2560 × 918, facilitator and team, `srcset` 1536 / 2048 / 2560);
-  local **12280** (two professionals, Mahé hills and the marina); CTA **12281**; enquiry Option B **12282**.
+  local **12280** (two professionals, Mahé hills and the marina); CTA **12281**.
 - **Enquiry:** the family's *Get in touch* block from the same base sheet (`.ct-g`: `.ct-form` card with the Forminator
-  styles + `.ct-side`). The leadership page itself has none (it links `/contact/`). The side: Tweaks 1 options A (one
-  panel: email, the four steps on a line, the three facts) · B (email card, steps card, photo `ct-pic` with a caption) ·
-  C (dark navy panel: email, three facts, the reply promise), each as tall as the form (U28); the user picks.
+  styles + `.ct-side`). The leadership page itself has none (it links `/contact/`). The side (Tweaks 1, the user kept
+  Option A of three): **one white panel** as tall as the form (U28): email at the top, *What happens next* with the four
+  numbered steps on a connecting line spread over the height, the three facts in a row at the foot; stacked under the
+  form below 860px.
   Phone field: "+248" drawn as an input copy (`mcDialInit`, `shared/rules/forms.md`), level with the number at every width.
 - **Local section:** the leadership page's *in the Seychelles context* (`sl-ctx`: 4 cards, places line, `ctxpic`
   photo), no map (user: "map: none").

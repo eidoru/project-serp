@@ -132,11 +132,10 @@ CATBY = {k["key"]: k for k in CATS}
 # Tweaks 1 (user, 2026-12-04): "Find a better hero image and fix the blur" → the 1254px square 12293 was stretched over a
 # 1440–1920px wide hero; 12302 (2560 × 918, a facilitator leading a workshop) is wider than the hero at every width, with
 # WordPress's own sizes as a srcset. "Find a better image in Local Relevance" → 12280 (two professionals, Mahé hills and
-# the marina behind) instead of the La Digue beach. IMG-04: the photo of enquiry side Option B (Tweaks 1 options).
+# the marina behind) instead of the La Digue beach.
 PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp", 12302, 2560, 918),                # hero
           "IMG-02": ("2026/11/customised-corporate-training-seychelles-tailoring-session.webp", 12281, 1254, 1254),  # CTA band
-          "IMG-03": ("2026/11/customised-corporate-training-seychelles-programme-options.webp", 12280, 1536, 1024),  # local
-          "IMG-04": ("2026/11/customised-corporate-training-seychelles-proposal-review.webp", 12282, 1536, 1024)}   # enquiry option B
+          "IMG-03": ("2026/11/customised-corporate-training-seychelles-programme-options.webp", 12280, 1536, 1024)}  # local
 SRCSET = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-1536x551.webp 1536w, 2026/11/21st-century-skills-seychelles-hero-v2-2048x735.webp 2048w, "
                      "2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp 2560w", "100vw")}
 # Stage 4: a final photo is (file, media id, width, height, alt) and gets data-media; a stand-in (no alt) gets data-standin
@@ -453,36 +452,19 @@ def stepol(cls="mc-steps"):
     return f'<ol class="{cls}">' + "".join(f"<li><span>{k + 1}</span><div><b>{t}</b><small>{d}</small></div></li>" for k, (t, d) in enumerate(steps)) + "</ol>"
 # Tweaks 1 (user, 2026-12-04): "Find a better way of displaying the side card in the enquiry section" (the old side: an
 # email card, a "What happens next" card stretched to the form's height with empty space, three mini cards) → three
-# options on the draft (shared/PIPELINE.md → a redesign item), each as tall as the form (design-rules U28); B and C sit
-# beside a placeholder of the form's height (OPT_JS); the next round keeps the pick and removes the others.
+# options on the draft; the user kept Option A (same session): one panel, as tall as the form (design-rules U28), the
+# steps spread over its height on a connecting line.
 sideA = (f'<div class="ct-side mc-sa"><div class="card mc-panel"><div class="mc-panel__mail"><span class="it sm t-teal">{I("sc2-mail")}</span><div><small>Email us</small>{MAIL}</div></div>'
          f'<p class="mc-panel__h">What happens next</p>{stepol()}'
          '<ul class="mc-panel__facts">' + "".join(f"<li>{I(i)}<span><b>{x}</b>{y}</span></li>" for i, x, y in minis) + "</ul></div></div>")
-sideB = (f'<div class="ct-side mc-sb"><div class="card"><span class="it t-teal">{I("sc2-mail")}</span><div><small>Email us</small>{MAIL}<p class="t">We reply in less than 1 working day.</p></div></div>'
-         f'<div class="card mc-nextb"><small>What happens next</small>{stepol("mc-steps mc-steps--c")}</div>'
-         f'<div class="card ct-pic" data-img="IMG-04">{img("IMG-04", pos="60% 40%")}<p class="mc-cap"><b>{N} courses in {NC} categories</b>Onsite, online or at a venue in {COUNTRY}</p></div></div>')
-sideC = (f'<div class="ct-side mc-sc"><div class="card mc-dark"><p class="mc-dark__k">Prefer to write to us?</p>{MAIL}<p class="mc-dark__t">We reply in less than 1 working day with training options and next steps.</p>'
-         '<ul class="mc-dark__f">' + "".join(f'<li><span class="it sm">{I(i)}</span><span><b>{x}</b>{y}</span></li>' for i, x, y in
-                                            [("sc2-book", f"{N} courses", f"In {NC} categories, from career skills to strategy tools."),
-                                             ("sc2-laptop", "Flexible delivery", f"Onsite in {COUNTRY}, at an arranged venue, or live online."),
-                                             ("sc2-target", "A tailored proposal", "Courses, format, duration and a quote for your team.")])
-         + f'</ul><p class="mc-dark__b">{I("sc2-clock")}Reply in less than 1 working day</p></div></div>')
-ghost = '<div class="card mc-ghost" aria-hidden="true"><span>The enquiry form (Option A) sits here</span></div>'
-def opt(k, name):
-    return f'<p class="mc-opt"><b>Option {k}</b> {name}</p>'
 sec("enquire", "sec pale", head("enquire", "Let&rsquo;s talk", "Request a Proposal",
         "Tell us about your team and your training needs, and we&rsquo;ll get back to you with tailored options and next steps.")
-    + opt("A", "One panel: email, the four steps and the three facts in one card")
     + f'''<div class="ct-g">
 <div class="card ct-form"><p class="fq-eye">Send us an enquiry</p><h3 class="fq-t">Tell us about your team</h3><p class="fq-sub">Fill in the form and we&rsquo;ll reply in less than 1 working day.</p>
 <div class="mc-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="priv">{I("sc2-lock")}Your information will only be used to respond to your enquiry.</p></div>
 {sideA}
-</div>
-''' + opt("B", "Cards and a photo: email, the steps, then a photo that fills the rest (the block&rsquo;s own ending)")
-    + f'<div class="ct-g mc-og">{ghost}{sideB}</div>\n'
-    + opt("C", "Dark panel: email first, then why teams choose us (the steps left to the FAQ)")
-    + f'<div class="ct-g mc-og">{ghost}{sideC}</div>')
+</div>''')
 
 ORDER = ["hero", "what", "problems", "popular", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
          "delivery", "formats", "custom", "facilitators", "testimonials", "related", "faq", "cta"]
@@ -554,15 +536,9 @@ OWN = r"""<style id="mc-css">
 .mc-page .mc-form .iti .iti__selected-dial-code{font-size:14.5px!important;line-height:1.3!important}
 .mc-page .mc-form .iti.mc-dialx .iti__selected-dial-code{color:transparent!important}
 .mc-page .mc-form .iti input.mc-dial{position:absolute!important;top:0!important;left:0;width:auto!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;pointer-events:none!important;z-index:1!important}
-/* the enquiry side, Tweaks 1 options (one is kept next round) */
-.mc-page .mc-opt{display:flex;align-items:baseline;gap:10px;margin:34px 0 0;font-size:14px;color:var(--mut)}
-.mc-page .mc-opt b{flex:none;padding:3px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.04em}
-.mc-page .mc-opt+.ct-g{margin-top:12px}
+/* the enquiry side: one panel (Tweaks 1, Option A) */
 .mc-page .ct-g{align-items:stretch}
 .mc-page .ct-side{display:flex;flex-direction:column}
-.mc-page .mc-ghost{display:grid;place-items:center;min-height:300px;border:2px dashed #c3dadf;background:rgba(255,255,255,.5);box-shadow:none;color:var(--mut);font-size:14px;text-align:center}
-@media (max-width:860px){.mc-page .mc-ghost{display:none}}
-/* A: one panel */
 .mc-page .mc-sa .mc-panel{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:26px}
 .mc-page .mc-panel__mail{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .mc-page .mc-panel__mail small{display:block;font-weight:600;color:var(--mut);font-size:13px}
@@ -577,32 +553,8 @@ OWN = r"""<style id="mc-css">
 .mc-page .mc-panel__facts li{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--mut)}
 .mc-page .mc-panel__facts svg.i{font-size:22px;color:var(--teal)}
 .mc-page .mc-panel__facts b{display:block;font-size:13.5px;color:var(--navy)}
-/* B: cards and a photo (the block's own ending, .ct-pic) */
-.mc-page .mc-sb>.card:not(.ct-pic){display:flex;gap:16px;align-items:center;padding:20px;margin:0 0 14px}
-.mc-page .mc-sb .mc-nextb{display:block!important}
-.mc-page .mc-sb .mc-nextb>small{display:block;margin-bottom:8px;font-weight:600;color:var(--navy);font-size:14px}
-.mc-page .mc-steps--c{flex:none;justify-content:flex-start;gap:10px;padding:0}
-.mc-page .mc-steps--c:before{left:12px;top:14px;bottom:14px}
-.mc-page .mc-steps--c>li>span{width:26px;height:26px;font-size:12.5px}
-.mc-page .mc-steps--c b{font-size:14px}
-.mc-page .mc-steps--c small{font-size:13px}
-.mc-page .mc-sb>.card.ct-pic{min-height:180px}
-.mc-page .mc-sb .ct-pic .mc-cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;margin:0;color:rgba(255,255,255,.9);font-size:13.5px;line-height:1.45}
-.mc-page .mc-sb .ct-pic .mc-cap b{display:block;color:#fff;font-size:17px}
-/* C: dark panel */
-.mc-page .mc-sc .mc-dark{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:30px 28px;border:0;color:rgba(255,255,255,.82);background:radial-gradient(90% 60% at 100% 0,rgba(15,139,141,.45),transparent 70%),linear-gradient(160deg,#143654,var(--navy))}
-.mc-page .mc-dark__k{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fd6d8}
-.mc-page .mc-dark a.big{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:22px;color:#fff;word-break:break-word}
-.mc-page .mc-dark a.big:hover{color:#bfeff0}
-.mc-page .mc-dark__t{margin:6px 0 0;font-size:14px;line-height:1.55}
-.mc-page .mc-dark__f{display:flex;flex-direction:column;justify-content:space-around;flex:1 1 auto;gap:16px;margin:22px 0;padding:0;list-style:none}
-.mc-page .mc-dark__f li{display:flex;align-items:flex-start;gap:14px;margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.5}
-.mc-page .mc-dark__f .it{background:rgba(255,255,255,.1);color:#8fd6d8}
-.mc-page .mc-dark__f b{display:block;font-size:16px;color:#fff}
-.mc-page .mc-dark__b{display:flex;align-items:center;gap:10px;margin:0;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;font-weight:600;color:#fff}
-.mc-page .mc-dark__b svg.i{font-size:18px;color:#8fd6d8}
 /* 320: the info strip in one column (two did not fit "Customisation" beside its icon) */
-@media (max-width:374.98px){.mc-page .mc-sa .mc-panel,.mc-page .mc-sc .mc-dark{padding:20px 18px}.mc-page .mc-panel__facts{grid-template-columns:minmax(0,1fr)}.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:374.98px){.mc-page .mc-sa .mc-panel{padding:20px 18px}.mc-page .mc-panel__facts{grid-template-columns:minmax(0,1fr)}.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
 </style>""".replace("@ARROW@", ARROW)
 
 # the directory script: Nigeria's (countries/Nigeria/motherpages-corporate/build-page.py) on this page's classes, with
@@ -659,11 +611,6 @@ function fit(){document.querySelectorAll('.mc-page .mc-form .iti').forEach(funct
  o.style.setProperty('top',(tr.top-ir.top)+'px','important');o.style.setProperty('height',tr.height+'px','important');});}
 var n=0,iv=setInterval(function(){fit();if(document.querySelector('.mc-page .mc-form input.mc-dial')||++n>60)clearInterval(iv);},250);
 window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
-/* Tweaks 1 options: the placeholders beside enquiry Options B and C are as tall as the real form card */
-(function(){
-function sync(){var f=document.querySelector('.mc-page .ct-form');if(!f)return;document.querySelectorAll('.mc-page .mc-ghost').forEach(function(g){g.style.minHeight=f.offsetHeight+'px';});}
-sync();window.addEventListener('load',sync);window.addEventListener('resize',sync);setTimeout(sync,1500);setTimeout(sync,4000);
 })();
 </script>"""
 FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
