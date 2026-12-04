@@ -768,6 +768,12 @@ LOOK = r"""
  .mlt-page .mlt-chips>li{flex:1 1 auto;display:flex}
  .mlt-page .mlt-chip{width:100%;justify-content:center}
 }
+/* Tweaks 4 (user, 2026-12-04: "the top padding in the hero section should match with the other mother pages"): the
+   eyebrow 50px from the hero top (leadership 10624 / corporate 28: 50 from 1280px), 66px on tablets (they: 58–72),
+   24px on phones (they: 24); the starter's 16px gave 40px at every width */
+.mlt-page.klw .kaf-hero .klw-hero__copy{padding-top:26px}
+@container klw (max-width:1023px){.mlt-page.klw .kaf-hero .klw-hero__copy{padding-top:42px}}
+@container klw (max-width:479px){.mlt-page.klw .kaf-hero .klw-hero__copy{padding-top:0}}
 """
 for k, v in V.items():
     LOOK = LOOK.replace(f"@{k}@", v)

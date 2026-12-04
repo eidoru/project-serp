@@ -10,6 +10,21 @@ stand-ins (Stage 4 skipped) · Q10 at the push → live keeps its title "Lunch T
 its empty Yoast title, takes the description and keyphrase · Q12 the "Top 33" download band → dropped.
 
 
+## Tweaks 4 (2026-12-04) · live 277, sha 4468af0d1508c9ee → ecb35335c6536c7c
+
+1. *"Make sure the top padding in the hero section should match with the other mother pages so it is consistent."*
+   Measured (eyebrow top from the hero top, 15 widths): leadership 10624 and corporate 28 are identical: **24** on phones
+   (≤ ~460), **58–72** on tablets (their copy is centred against a 420px photo row), **50** from 1280px; this page was
+   **40 at every width** (section 24 + the starter's copy `padding-top:16px`). Now: copy padding-top 26 (→ 50) ·
+   42 up to a 1023px container (→ 66) · 0 below 480px (→ 24). One `kti.edit` on live 277 (the starter rule replaced),
+   Elementor flushed. Live after: 320/375 **24** · 600/768/1024 **66** · 1280/1440/1920 **50** (leadership: 24 · 72/70/58
+   · 50). `kti.layoutAt` 5 widths (signed in): no problems. Logged out the site answers 522 to this machine (rate-limited,
+   as ideas 58), so the logged-out check could not run.
+   Builder: `LOOK` → Tweaks 4 (a higher-specificity override of the starter's rule).
+
+Written: `DESIGN.md` → Hero (this site's look). Unsure whether it is a rule for every lunch mother page (match the
+leadership hero's top spacing): one-off for now; say "rule" to make it one.
+
 ## Push 1 (2026-12-04) · draft 15053 → live 277, sha 4468af0d1508c9ee
 
 - Before: draft sha 4468af0d (= the last audit row); live 277 rawSha d0bfd623, modified 2026-11-10 (= the backup).

@@ -50,7 +50,8 @@ gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK
   colour (13 %), the icon in that colour; never gradient circles or the filled card art.
 - **Hero:** light: warm sand `#FCF7F2`; the photo starts just after the copy (54%) and fades in over its first quarter
   only, so it sits close to the words (user, 2026-12-04: "closer to the contents"; never under the text, which
-  `headingOverPhoto` flags). Plum H1 with "in Seychelles" in hibiscus,
+  `headingOverPhoto` flags). **Top spacing as the other mother pages** (Tweaks 4, user 2026-12-04): the eyebrow 50px from
+  the hero top on desktops, 66px on tablets, 24px on phones (`LOOK` → Tweaks 4). Plum H1 with "in Seychelles" in hibiscus,
   hibiscus eyebrow and sub line, a floating white facts bar (thin line, soft shadow, dividers, 30px icons in hibiscus · palm
   · amber · indigo). Buttons as the leadership hero: **"Browse All Talks →"** (solid hibiscus) and **"Help Me Choose a
   Talk"** (plum outline on white), 7px radius, weight 600.
