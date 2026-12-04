@@ -75,6 +75,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 - The Seychelles leadership page (`sl-` / `sc2-` classes, one Elementor HTML widget) has **no enquiry form** (its
   buttons link to `/contact/`) and **no map**; its palette: navy `#0F2B4F`, teal `#0F8B8D`, coral `#E8553F` on aqua
   tints.
+- 2026-12-04 (All mother pages Tweaks 1, user: *"Move the contents of the Knowles navigation bar to the content width"*): the three mother pages (10624, 28, 277) put the theme header's row on their 1240px content width with **page CSS** (`#masthead #ast-desktop-header` / `#ast-mobile-header`); the Astra header settings and every other page are unchanged (the header is still full-width there).
 - Editor, Yoast fields in REST meta and Elementor element caching: as Nigeria (check the cache setting at Stage 2).
 - 2026-12-04 (leadership Tweaks 1): leadership tweaks were saved on the draft **15039** (trashed 2026-12-04: tweaks now go on live 10624) (the same content as live 10624 when
   the round started) and reach 10624 only with "push to live"; log: `motherpages-leadership/audit-log.md`. It is now 1240px wide

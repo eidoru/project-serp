@@ -203,3 +203,10 @@ every save ends with `kti.elFlush` (`kti.elCreate` does it). Yoast by `kti.seoMe
 user's word · `section-map.md` Q9) · reCAPTCHA keys on this site (the user checks Forminator → Settings → CAPTCHA ·
 Q8) · at the push: live title "Lunch Talks", slug `lunch-talks-seychelles` and its empty Yoast title kept, description
 and keyphrase taken (Q10) · the "Top 33" download band (dropped until the user supplies the PDF · Q12).
+
+## All mother pages · Tweaks 1 (2026-12-04, session *All mother pages · Tweaks 1*), live 277
+List (user): *"Move the contents of the Knowles navigation bar to the content width."*
+- The site header (Astra: logo left, menu right) ran edge to edge (20px sides; at 1920 the logo sat at 20px, the content at 357px). Page CSS now puts its row on the content width: desktop header (`#ast-desktop-header`, ≥922px) row max 1192px centred = the 1240px wrap less its 24px sides; mobile header (`#ast-mobile-header`) sides 24px, 16px on phones, as the content. Only these three pages change: the theme header of the rest of the site is untouched (`DOMAIN.md` → Notes).
+- This page's `.klw-wrap` is centred in the page (not 100vw), so plain 24px sides, 16px at ≤640 (as `.klw-wrap`). The first save used the leadership page's scrollbar calc (sha d9364199ffae9d62): 7px off at 320–768 with a scrollbar; second save plain px. Also in `build-page.py` → `LOOK`.
+- Checked (signed in, iframes at 320 / 375 / 768 / 1440 / 1920): header edges = content text edges at every width. New sha **8b72518cd6a3a518**.
+**Still open:** nothing.

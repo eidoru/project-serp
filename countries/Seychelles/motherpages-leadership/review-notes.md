@@ -66,3 +66,10 @@ Draft sha **c75db732c3441725**; live 10624 untouched (1aa596a015bd954f) until "p
 **Push 3 (2026-12-04, user: "Push to live"):** live 10624 rawSha 1aa596a015bd954f → c75db732c3441725; the public page shows
 the new eyebrow without its line at 5 widths.
 **Still open:** the other 18 eyebrows' lines → default: kept (say so to remove them everywhere).
+
+## All mother pages · Tweaks 1 (2026-12-04, session *All mother pages · Tweaks 1*), live 10624
+List (user): *"Move the contents of the Knowles navigation bar to the content width."*
+- The site header (Astra: logo left, menu right) ran edge to edge (20px sides; at 1920 the logo sat at 20px, the content at 357px). Page CSS now puts its row on the content width: desktop header (`#ast-desktop-header`, ≥922px) row max 1192px centred = the 1240px wrap less its 24px sides; mobile header (`#ast-mobile-header`) sides 24px, 16px on phones, as the content. Only these three pages change: the theme header of the rest of the site is untouched (`DOMAIN.md` → Notes).
+- `.sc2` is 100vw wide and centred on the window, so its text sits half a scrollbar left of the header's box: the sides are `calc(24px - (100vw - 100%)/2)` (16px on phones, ≤600 as `.sc2 .w`).
+- Checked (signed in, iframes at 320 / 375 / 768 / 1440 / 1920): logo left = text left, last menu item (or the phone toggle) right = text right, at every width (1920: 349 / 1541). Saved with `force` (sha cd7ddb053f74e16c checked first; the 2 old lint errors, none new). New sha **e42d2d192c673478**.
+**Still open:** nothing.

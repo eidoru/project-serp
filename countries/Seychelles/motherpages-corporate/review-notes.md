@@ -215,3 +215,10 @@ All); reset shows 280; 10 FAQs, all closed; *More ways to train* links the leade
 3. Parts the Seychelles leadership page draws its own way (its hero, the handwritten tagline): the starter's parts in the
    Seychelles colours; any part to match more closely → a tweak (default · `section-map.md` Q5).
 4. reCAPTCHA keys on this site: the user checks (Forminator → Settings → CAPTCHA) (`section-map.md` Q8).
+
+## All mother pages · Tweaks 1 (2026-12-04, session *All mother pages · Tweaks 1*), live 28
+List (user): *"Move the contents of the Knowles navigation bar to the content width."*
+- The site header (Astra: logo left, menu right) ran edge to edge (20px sides; at 1920 the logo sat at 20px, the content at 357px). Page CSS now puts its row on the content width: desktop header (`#ast-desktop-header`, ≥922px) row max 1192px centred = the 1240px wrap less its 24px sides; mobile header (`#ast-mobile-header`) sides 24px, 16px on phones, as the content. Only these three pages change: the theme header of the rest of the site is untouched (`DOMAIN.md` → Notes).
+- As the leadership page (`.sc2` centred on 100vw): sides `calc(24px - (100vw - 100%)/2)`, 16px ≤600. Also in `build-page.py` → `OWN` (end of `mc-css`).
+- Checked (signed in, iframes at 320 / 375 / 768 / 1440 / 1920): header edges = content text edges at every width. New sha **4ba29f055aacb8b6**.
+**Still open:** nothing.

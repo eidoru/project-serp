@@ -25,3 +25,4 @@ draft page is created at Stage 2.
 | 18 | 2026-12-04 | 3 | Tweaks 5 follow-up 2: hero stand-in 12302 (= leadership hero) → 12290 (team, Mahé hills); layoutAt signed in clean at 5 widths (sha c171b4f8b03c50ff) | **live** |
 | 19 | 2026-12-04 | 3 | Tweaks 5 follow-up 3: hero fade moved left from 1280px (clear at 51%, was 62%), off the photo's left-hand woman; layoutAt signed in clean at 5 widths (sha 1ae649f534090fda) | **live** |
 | 20 | 2026-12-04 | 3 | Tweaks 5 follow-up 4: hero fade moved right instead (clear at 70%, leadership 62%; row 19 went the wrong way); layoutAt signed in clean at 5 widths (sha 9bc181bb72947a4b) | **live** |
+| 21 | 2026-12-04 | 3 | All mother pages Tweaks 1: site header (logo + menu) on the 1240px content width, page CSS at the end of `mc-css` (+ builder OWN); 5 widths: header edges = content edges | **live** 28, sha 4ba29f055aacb8b6 |
