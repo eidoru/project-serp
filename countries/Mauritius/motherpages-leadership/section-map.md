@@ -207,7 +207,7 @@ Accessibility · Cookies · Legal disclaimer · Trademarks: pages that do not ex
 9. **At the push**: the live page keeps its title "Leadership Training Courses in Mauritius" and slug; it takes the
    draft's Yoast description and keyphrase (its own fields are empty).
 10. **Catalogue areas** (`course-catalogue.md`): default Nigeria's 9 areas and levels (the same 44 courses).
+11. **Draft**: "Leadership Training Courses in Mauritius (Draft)", slug `leadership-training-courses-in-mauritius-draft`.
 12. **The live page's words** (above → Where the words come from): default its facts kept (courses, the 33 places in
     full in §11, online & face to face, half a day to 5 days, reply within 1 working day), its generic prose and the
     Singapore address left out. Say if any of its paragraphs should stay on the page.
-11. **Draft**: "Leadership Training Courses in Mauritius (Draft)", slug `leadership-training-courses-in-mauritius-draft`.
