@@ -6,6 +6,20 @@ Live page 7648 backed up as `live-page.json`; the work goes on a **new draft pag
 mock-ups and the live page: organisation, programme, customised). Every section: eyebrow + H2 + the mock-up's intro, no
 section numbers (D1). Photos: stand-ins from `DOMAIN.md`.
 
+## Where the words come from (job guide → The words; user, 2026-12-04: *"we also have to depend on the contents of the
+live webpage"*)
+1. **The checklist** (`products/motherpages-leadership/rules/leadership-checklist.md`): what each section must hold.
+2. **The live page 7648** (`live-page.json`): the facts. Used: the **44 courses** (names, links, the line under each:
+   `course-catalogue.md`) · the **33 places** (§11 in full, §20) · "available both online & face to face" (§1, §2,
+   §12) · durations "from half a day to five full days" (§2, §20) · "we will get back to you in less than 1 working
+   day" (§12, §20, enquiry) · courses "can be contextualised to meet your organisation's training needs" (§14, §20).
+   Not used: the generic prose paragraphs (two of them are about **Denmark**), the Singapore office address (not a
+   Mauritius office; the email only, as Nigeria), "give us a call" (the site has no phone number), the WPForms form
+   (→ Forminator 31313).
+3. **The mock-ups:** the layout and the wording the checklist and the live page leave open (headings, intros, card
+   lines, labels). Their invented facts (statistics, reviewers, course names) yield to 1 and 2.
+4. New copy only to fill a gap.
+
 ## SEO
 - H1: Leadership Training Courses in Mauritius
 - SEO title: Leadership Training Courses in Mauritius
@@ -96,7 +110,9 @@ from Mauritius-based organisations": not on record) · Leading across cultures (
 ("facilitators who know the Mauritian business environment"; mock-up "Local facilitators": not confirmed, Q3) · Regional
 reach: onsite across Mauritius (Port Louis, Curepipe, Quatre Bornes, Grand Baie and more) or live online (mock-up
 "Africa, Indian Ocean, wider markets": not on record) · stat tiles "1,000+ organisations" / "30+ industries" **replaced**
-by fact tiles: **44 leadership courses** · **33 places** across Mauritius (the live page's list) (Q2). No map.
+by fact tiles: **44 leadership courses** · **33 places** across Mauritius (Q2) · under the cards, the live page's
+**full list of the 33 places** ("Our leadership courses in Mauritius are also available in …", the names corrected:
+Chamarel, Flic-en-Flac) (Q12). No map.
 
 **§12 How the training is delivered** (`ml-delivery`, 4-s03) · 5 steps (mock-up): Understand your needs · Recommend
 suitable options · Customise if needed · Deliver the training · Follow up and support · "What you can expect" (mock-up
@@ -191,4 +207,7 @@ Accessibility · Cookies · Legal disclaimer · Trademarks: pages that do not ex
 9. **At the push**: the live page keeps its title "Leadership Training Courses in Mauritius" and slug; it takes the
    draft's Yoast description and keyphrase (its own fields are empty).
 10. **Catalogue areas** (`course-catalogue.md`): default Nigeria's 9 areas and levels (the same 44 courses).
+12. **The live page's words** (above → Where the words come from): default its facts kept (courses, the 33 places in
+    full in §11, online & face to face, half a day to 5 days, reply within 1 working day), its generic prose and the
+    Singapore address left out. Say if any of its paragraphs should stay on the page.
 11. **Draft**: "Leadership Training Courses in Mauritius (Draft)", slug `leadership-training-courses-in-mauritius-draft`.

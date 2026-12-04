@@ -4,7 +4,8 @@ Written at Stage 1 (2026-12-04) from the 7 Mauritius mock-ups (`templates/`, sli
 current look only.
 
 ## Look
-- **Base (user, 2026-12-04, Intake: *"We have to follow the mock-ups but the look and feel is inspired by Nigeria's page look."*):** the **mock-ups decide** each section's layout and content: its
+- **Base (user, 2026-12-04, Intake: *"We have to follow the mock-ups but the look and feel is inspired by Nigeria's page look."*):** the **mock-ups decide** each section's layout (the words come from the
+  sources in `section-map.md` → Where the words come from: checklist, live page 7648, then the mock-ups' wording): its
   parts, card counts and arrangement, where the photos sit, and the page's light / dark rhythm (light hero with the photo
   right and 4 fact tiles below, the catalogue as an accordion, the pathways' level-guide bar, a photo per practice
   card, the local photo on the left, navy card bands, the navy CTA over a landscape). **Nigeria's page decides the
