@@ -4,9 +4,15 @@ Written at Stage 1 (2026-12-04) from the 7 Mauritius mock-ups (`templates/`, sli
 current look only.
 
 ## Look
-- **Base (default, open question 1 in `section-map.md`):** the Nigeria page's look, as the job guide says (the Afghanistan
-  reference's design system from `products/motherpages-leadership/tools/starter-build.py`), **recoloured to the palette
-  below**: Nigeria's deep green → Mauritius navy, its amber buttons and highlights → coral, its pale greens → pale aqua.
+- **Base (user, 2026-12-04, Intake: *"We have to follow the mock-ups but the look and feel is inspired by Nigeria's page look."*):** the **mock-ups decide** each section's layout and content: its
+  parts, card counts and arrangement, where the photos sit, and the page's light / dark rhythm (light hero with the photo
+  right and 4 fact tiles below, the catalogue as an accordion, the pathways' level-guide bar, a photo per practice
+  card, the local photo on the left, navy card bands, the navy CTA over a landscape). **Nigeria's page decides the
+  finish** (`products/motherpages-leadership/tools/starter-build.py`, the Afghanistan reference's design system): fonts,
+  eyebrows and H2s, card style (radius, border, shadow, tinted icon tiles), buttons, card bands, the compare and formats
+  tables, the FAQ, the enquiry block and the form's styling, **recoloured** to the palette below (Nigeria's deep green →
+  navy, its amber buttons and highlights → coral, its pale greens → pale aqua). Where a Nigeria part has no place in the
+  mock-up's layout it goes; where the mock-up has a part Nigeria lacks, it is drawn in Nigeria's finish.
 - **The mock-ups' own feel:** light and airy. Near-white page (`#F9FAFC`) with soft aqua gradient bands; white cards
   with a tinted icon tile and a coloured corner swoosh; heavy navy headings; coral solid buttons + navy outline
   buttons; deep-navy card bands (`#001E3C`) with a white icon and a coral button.

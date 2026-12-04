@@ -32,7 +32,8 @@ has none) · H1 · subtitle "Build better leaders. Drive real business results."
 leadership training for organisations in Mauritius that helps current and emerging leaders build confidence, improve
 performance, and lead teams effectively." · **Browse all courses** → `#ml-catalogue` · **Help me choose a course** →
 `#ml-enquire` · tiles: **44 courses** (mock-up "20 Courses") · All levels · 3 formats: onsite / virtual / blended ·
-Customised to your organisation · trust line "Trusted by 500+ organisations across Mauritius" **dropped** (Q2). IMG-01.
+Customised to your organisation · layout (Q1): the mock-up's light hero, copy left, photo right, the 4 tiles
+below (not Nigeria's dark hero) · trust line "Trusted by 500+ organisations across Mauritius" **dropped** (Q2). IMG-01.
 
 **§2 What is leadership training for organisations?** (`ml-what`, 1-s02) · the mock-up's 3 paragraphs · 4 cards Lead
 yourself · Lead a team · Develop others · Lead change · strip (6, mock-up): Best for: managers, team leaders, high
@@ -58,8 +59,8 @@ Lecision-Making"; Advanced). Lines: the catalogue's, 2 lines. Simplify: the Le M
 
 **§5 Browse all leadership courses** (`ml-catalogue`, 2-s02) · the catalogue's **9 areas, 44 courses** (5 · 4 · 6 · 3 ·
 4 · 5 · 4 · 6 · 7). The mock-up's 6 areas (12 · 8 · 6 · 5 · 7 · 9 = 47, with Sales, Customer Service and AI, which are
-not leadership courses here) are invented. Layout: the starter's area list beside the course list (the look, Q1); the
-mock-up's accordion is the alternative.
+not leadership courses here) are invented. Layout (Q1, answered): the mock-up's **accordion** (one row per area: icon, name, line, "<n> courses" badge; the first
+open, one open at a time; inside, course cards 4-up with "View course →") in Nigeria's card finish.
 
 **§6 Who it's for and where to start** (`ml-pathways`, 2-s03) · the mock-up's 3 paths, names and copy (Foundation path ·
 Development path · Executive path) · 3 numbered real courses each, catalogue levels: New and transitioning managers:
@@ -171,11 +172,9 @@ reference's format): navy panel + white form card · `[forminator_form id="31313
 Accessibility · Cookies · Legal disclaimer · Trademarks: pages that do not exist) is dropped.
 
 ## Open questions (the build uses the default)
-1. **The look.** Default: the Nigeria page's look (the starter: Afghanistan reference design) **recoloured** to the
-   Mauritius palette (`DESIGN.md`): navy where Nigeria is green, coral buttons, the five-colour heading line. Alternative:
-   a lighter build closer to the mock-ups (white hero over a soft aqua band, pastel-tinted cards with corner swooshes,
-   the catalogue as an accordion): more new builder work. Settle it now: changing the look after the build costs a
-   rebuild (Nigeria's retro).
+1. **The look.** → **Answered 2026-12-04** (user): *"We have to follow the mock-ups but the look and feel is inspired by Nigeria's page look."* The mock-ups give every section's layout
+   and content; Nigeria's page gives the finish (fonts, cards, buttons, bands, tables, FAQ, form), in the Mauritius
+   palette (`DESIGN.md` → Look).
 2. **Statistics** (500+ organisations, 1,000+ organisations, 30+ industries, 50,000+ professionals, 98% satisfaction):
    AI mock-up figures. Default: **none shown**; real facts instead (44 courses, 33 places). Send real figures and a source
    to use them.

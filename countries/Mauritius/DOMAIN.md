@@ -111,5 +111,7 @@ otherwise; note any other answer here with its date.
   appropriate place."*: the 7 mock-ups (`~/Downloads/Mauritius/motherpages-leadership/Template 1–7.png`) copied to
   `motherpages-leadership/templates/template-1…7.png` by `new-country.py add-product --templates`.
 - 2026-12-04 (user): *"Run Stage 0"*.
+- 2026-12-04 (user, Intake, section map Q1): *"We have to follow the mock-ups but the look and feel is inspired by Nigeria's page look."* The mock-ups give each section's layout and content;
+  the Nigeria page (the starter) gives the finish, in the Mauritius palette (`motherpages-leadership/DESIGN.md` → Look).
 
 ---
