@@ -234,15 +234,18 @@ feat = [("teal", "Leadership essentials", "Foundations of Leadership", "New & as
         ("indigo", "People development", "Coaching and Mentoring Skills", "Team leaders & people managers", "coach"),
         ("sky", "Leadership communication", "Leadership Communication", "Managers across functions", "comm"),
         ("orange", "Strategic leadership", "Strategic Leadership", "Senior managers & executives", "strat")]
+# Tweaks 2 (user, 2026-12-04: "overfitting … Nigeria, Seychelles and Mauritius now seem to have very similar sections"): the
+# mock-up's light card (a large tinted icon tile, tag, title, line; audience | level under a rule; View course), not
+# Nigeria's navy-banner card. Five rows shared across a row (subgrid, U14).
+FICON = {"found": "flag", None: "fingerprint", "change": "cycle", "coach": "msgs", "comm": "msg", "strat": "crown"}
 def fcard(t, g, c, a, big):
-    art = BIGI(big, 60) if big else f'<span class="mu-banic">{I("fingerprint", 52)}</span>'
-    inner = (f'<span class="klw-pcard__img"><span class="klw-ban ml-ban">{art}</span></span>'
-             f'<span class="kaf-fc__b"><span class="ml-fcg">{g}</span><b>{c}</b><small>{C(c)["line"]}</small><span class="kaf-meta"><span>{I("users", 15)}{a}</span><span>{I("chart", 15)}{C(c)["level"]} level</span></span>'
-             f'<span class="ml-fcgo" aria-hidden="true">{I("arrow", 18)}</span></span>')
-    return "<li>" + link(C(c)["url"], inner, "klw-pcard kaf-fc", t) + "</li>"
+    inner = (f'{mic(FICON[big], t, 34)}<span class="klw-tag"{cv(t)}>{g}</span><b class="mu-fc__t">{c}</b><small class="mu-fc__l">{C(c)["line"]}</small>'
+             f'<span class="mu-fc__m"><span>{I("users", 17)}{a}</span><span>{I("chart", 17)}{C(c)["level"]} level</span></span>'
+             f'<span class="mu-fc__go">View course {I("arrow", 16)}</span>')
+    return "<li>" + link(C(c)["url"], inner, "klw-card mu-fc", t) + "</li>"
 sec("featured", head("Popular with organisations", "Featured leadership courses",
         "Build essential leadership skills, develop your leadership style and lead change with confidence in today’s dynamic business environment.")
-    + '<ul class="kaf-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
+    + '<ul class="mu-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ §5 CATALOGUE: the mock-up's accordion (one row per area; the first open, one at a time)
 AREA_IC = [("flag", "teal"), ("heart", "coral"), ("users", "indigo"), ("msg", "green"), ("share", "sky"), ("compass", "orange"),
@@ -287,13 +290,14 @@ cmp = [("cap", "teal", "Foundations of Leadership", "When you’re new to leader
 CROWS = [("chart", "Level"), ("target", "When to choose"), ("layers", "Main purpose"), ("users", "Best for")]
 def cvals(c, w, pu, b):
     return [C(c)["level"], w, pu, b]
-thead = "<th></th>" + "".join(f'<th{cv(t)}>' + ext(C(c)["url"], f'{mic(i, t, 26)}<span>{c}</span>') + "</th>" for i, t, c, *_ in cmp)
+# Tweaks 2 (user): the course heads without icons, one fixed height, so every head and cell lines up
+thead = "<th></th>" + "".join(f'<th{cv(t)}>' + ext(C(c)["url"], f'<span>{c}</span>') + "</th>" for i, t, c, *_ in cmp)
 tbody = "".join(f'<tr><th><span>{rk}</span></th>' + "".join(f"<td>{cvals(c, w, pu, b)[r]}</td>" for i, t, c, w, pu, b in cmp) + "</tr>"
                 for r, (ri, rk) in enumerate(CROWS))
 def crow(icon, k, v):
-    return f'<span class="klw-ccard__r">{I(icon, 18)}<span><strong>{k}</strong>{v}</span></span>'
+    return f'<span class="klw-ccard__r"><span><strong>{k}</strong>{v}</span></span>'
 def ccard(i, t, c, w, pu, b):
-    inner = (f'<span class="klw-ccard__h">{mic(i, t, 22)}<b>{c}</b></span><span class="klw-ccard__b">'
+    inner = (f'<span class="klw-ccard__h"><b>{c}</b></span><span class="klw-ccard__b">'
              + "".join(crow(ri, rk, v) for (ri, rk), v in zip(CROWS, cvals(c, w, pu, b))) + "</span>")
     return "<li>" + ext(C(c)["url"], inner, "klw-ccard") + "</li>"
 sec("compare", head("Shortlist with confidence", "Compare popular courses",
@@ -309,12 +313,15 @@ steps = [("list", "teal", "Clarify needs", "Define your leadership goals, challe
          ("trend", "sky", "Review and grow", "Reflect on progress and plan your next development steps.")]
 outcomes = ["Lead with greater confidence and clarity", "Communicate and collaborate more effectively", "Build a more engaged and capable team",
             "Make better, faster decisions", "Drive higher performance", f"Continue to grow as a leader in {COUNTRY}"]
-st = [f'<li class="klw-card"{cv(t)}><span class="ml-jic">{I(i, 26)}<span class="ml-jn">{k + 1}</span></span><span class="ml-jt"><h3>{nm}</h3><p>{d}</p></span></li>'
+# Tweaks 2 (user: less like Nigeria): the mock-up's five numbered step cards across, chevrons between (not Nigeria's
+# rows); the outcomes as one card under them, its ticks in three columns (U26: five cards beside the outcomes would be too narrow)
+st = [f'<li class="klw-card mu-jy"{cv(t)}><span class="mu-jy__n">{k + 1}</span>{mic(i, t, 30)}<h3>{nm}</h3><p>{d}</p>'
+      + (f'<span class="mu-jy__chev" aria-hidden="true">{I("chevr", 18)}</span>' if k < len(steps) - 1 else "") + "</li>"
       for k, (i, t, nm, d) in enumerate(steps)]
 sec("journey", head("From learning to leading", "A practical leadership development journey",
         "A structured, step-by-step journey that turns leadership learning into action at work.")
-    + f'<div class="klw-journey"><ol class="ml-jsteps">{"".join(st)}</ol><div class="klw-card klw-outc"><h3>{I("target", 24)}Outcomes</h3><p class="mu-outc__p">What the training aims for:</p><ul>'
-    + "".join(f'<li><span class="klw-tick">{I("check", 14)}</span>{o}</li>' for o in outcomes) + "</ul></div></div>")
+    + f'<ol class="mu-jys">{"".join(st)}</ol><div class="klw-card mu-jo"><div class="mu-jo__h">{mic("target", "teal", 26)}<span><h3>Outcomes</h3><p>What the training aims for</p></span></div><ul>'
+    + "".join(f'<li><span class="klw-tick">{I("check", 14)}</span>{o}</li>' for o in outcomes) + "</ul></div>")
 
 # ================================================================ §9 SKILLS: 6 cards in a row (level chip · icon · title · line · link) + the knowledge-to-capability band
 skills = [("flag", "teal", "Foundation", "Self-leadership", "Build self-awareness, resilience and the mindset to lead well."),
@@ -344,7 +351,7 @@ sec("applications", head("Leadership where work actually happens", "Workplace ap
     + gband("msgs", "Discuss your use cases", "Tell us which teams you want to develop, and we’ll show how leadership training applies to their work.", "Discuss your use cases", CONTACT))
 
 # ================================================================ §11 LOCAL: heading + photo left · 4 cards + 2 fact tiles right · the 33 places
-local = [("building", "teal", "Real-world examples", "Practical, real-world scenarios drawn from Mauritian workplaces."),
+local = [("building", "teal", "Real-world examples", "Practical, real-world scenarios and examples drawn from Mauritian workplaces."),
          ("users", "coral", "Leading across cultures", f"Build inclusive, respectful and high-performing teams in {COUNTRY}’s diverse workplace."),
          ("user", "indigo", "Experienced facilitators", "Business-savvy facilitators who know the Mauritian business environment."),
          ("pin", "green", "Regional reach", f"Onsite across {COUNTRY} ({', '.join(['Port Louis', 'Curepipe', 'Quatre Bornes', 'Grand Baie'])} and more) or live online.")]
@@ -355,7 +362,7 @@ PLACES = ["Port Louis", "Beau Bassin-Rose Hill", "Vacoas-Phoenix", "Curepipe", "
 assert all(x in CITIES for x in PLACES)
 sec("local", f'''<div class="mu-local__head">{head("Leadership training in Mauritius", f"Built for the {COUNTRY} business context",
         f"Leadership training that understands the realities, opportunities and unique dynamics of doing business in {COUNTRY}.")}</div>
-<div class="mu-local"><div class="mu-local__ph" data-img="IMG-02">{pic("IMG-02", "40% 35%")}</div>
+<div class="mu-local"><div class="mu-local__ph" data-img="IMG-02">{pic("IMG-02", "96% 45%")}</div>
 <div class="mu-local__r"><ul class="mu-lcards">{"".join(f'<li class="klw-card"{cv(t)}>{mic(i, t, 26)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local)}</ul>
 <ul class="mu-ltiles">{"".join(f'<li{cv(t)}>{mic(i, t, 26)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in ltiles)}</ul></div></div>
 <div class="mu-places klw-card">{mic("pin", "coral", 20)}<b>Also available in</b><ul>{"".join(f"<li>{x}</li>" for x in PLACES)}<li class="mu-places__more">+ {len(CITIES) - len(PLACES)} more places</li></ul></div>''',
@@ -371,13 +378,13 @@ expect = [("Practical and relevant learning", "skills you can apply straight awa
           ("Flexible delivery", f"onsite in {COUNTRY}, virtual or blended"), ("Focus on application", "practice aimed at stronger leadership and teamwork"),
           ("Ongoing support", "guidance and recommendations for continued development"), ("A quick reply", "we get back to you in less than 1 working day"),
           ("Clear recommendations", "the right courses and level for each group")]
+# Tweaks 2 (user: less like Nigeria): an open timeline on the five-colour line (a ringed icon per step on the line, no
+# boxes), not Nigeria's steps panel; phones: the line runs down the left
 def dstep(k, i, t, nm, d):
-    chev = f'<span class="klw-step__chev" aria-hidden="true">{I("chevr", 16)}</span>' if k < 4 else ""
-    return (f'<li{cv(t)}><div class="klw-step__top"><span class="klw-tile3d">{I(i, 24)}</span><span><small>Step {k + 1}</small><b>{nm}</b></span></div>'
-            f'<span class="klw-step__d">{d}</span>{chev}</li>')
+    return (f'<li class="mu-tl"{cv(t)}><span class="mu-tl__dot">{I(i, 26)}</span><small>Step {k + 1}</small><h3>{nm}</h3><p>{d}</p></li>')
 sec("delivery", head("A simple, proven process", "How the training is delivered",
         "A simple process that ensures the right training, a great learning experience and practical value for your organisation.")
-    + '<ol class="klw-steps">' + "".join(dstep(k, *s) for k, s in enumerate(dsteps)) + "</ol>"
+    + '<ol class="mu-tls">' + "".join(dstep(k, *s) for k, s in enumerate(dsteps)) + "</ol>"
     + f'<div class="klw-expect">{I("checkc", 40)}<b>What you can expect</b><ul>' + "".join(f"<li>{I('check', 18)}<span><strong>{a}</strong> – {b}</span></li>" for a, b in expect) + "</ul></div>")
 
 # ================================================================ §13 FORMATS: the mock-up's table (no prices)
@@ -516,12 +523,18 @@ sec("faq", head("Your questions answered", "Frequently asked questions")
 # ================================================================ §21 CTA: the starter's range band (photo right) with the mock-up's words, points and service strip
 cpts = [("layers", f"{N} leadership courses"), ("target", "Practical & relevant"), ("cap", "Experienced facilitators")]
 serv = [("zap", "Fast response"), ("list", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
+# Tweaks 2 (user: "can you redesign ul.mu-serv? It looks odd"): 3 options on the draft (PIPELINE → a redesign item), the
+# next round keeps the pick. A: 4 glass tiles in a row · B: a strip across the band's foot (the mock-up's) · C: 2 × 2 ticks
+SERV_OPTS = "".join(
+    f'<p class="mu-opt">Option {k} · {lab}</p><ul class="mu-serv mu-serv--{k.lower()}">'
+    + "".join(f'<li><span class="mu-serv__ic">{I(i, 20)}</span><span>{x}</span></li>' for i, x in serv) + "</ul>"
+    for k, lab in [("A", "glass tiles"), ("B", "strip across the band"), ("C", "two columns")])
 sec("cta", f'''<div class="kaf-cta__ph" data-img="BG-01">{pic("BG-01", "50% 45%")}</div><div class="klw-wrap kaf-cta__in">
 <h2>Ready to develop stronger leaders <span>in {COUNTRY}?</span></h2>
 <p>Build leadership capability across your organisation with practical, business-focused training designed for the Mauritian context.</p>
 <ul class="mu-cpts">{"".join(f"<li>{I(i, 22)}<span>{x}</span></li>" for i, x in cpts)}</ul>
-<div class="klw-hero__ctas">{ext(HUB, "Explore our corporate training courses", "klw-hbtn klw-hbtn--line")}{ext(CONTACT, "Get a recommendation", "klw-hbtn klw-hbtn--fill")}</div>
-<ul class="mu-serv">{"".join(f"<li>{I(i, 20)}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
+<div class="klw-hero__ctas mu-ctas">{ext(HUB, "Explore our corporate training courses", "klw-hbtn klw-hbtn--line")}{ext(CONTACT, "Get a recommendation", "klw-hbtn klw-hbtn--fill")}</div>
+{SERV_OPTS}</div>''',
     "kaf-cta kaf-range", wrap=False)
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md); no enquiry section (user, 2026-12-04)
@@ -922,14 +935,14 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-cmp table{min-width:0;table-layout:fixed}
 .ml-page .mu-cmp thead th{padding:14px 10px;vertical-align:top}
 .ml-page .mu-cmp thead th:first-child{width:190px}
-.ml-page .mu-cmp thead th a{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;padding:16px 10px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,#fff);font-size:17px;line-height:1.25;color:#0a1a33}
+.ml-page .mu-cmp thead th a{display:flex;align-items:center;justify-content:center;height:84px;padding:0 14px;text-align:center;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,#fff);font-size:17px;line-height:1.25;color:#0a1a33}
 .ml-page .mu-cmp thead th a:hover{color:#c9452a}
 .ml-page .mu-cmp tbody tr{height:118px}   /* Tweaks 1: every row one height; the row head fills its cell (no icons) */
 .ml-page .mu-cmp tbody th{position:relative;padding:0}
 .ml-page .mu-cmp tbody th span{position:absolute;inset:8px 10px;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:#eef8fa;font-size:15px;color:#0a1a33;white-space:normal}
 .ml-page .mu-cmp td{font-size:14.5px;line-height:1.5;text-align:center;vertical-align:middle}
 .ml-page .mu-ccards{display:none}
-@container klw (max-width:1000px){.ml-page .mu-cmp thead th:first-child{width:118px}.ml-page .mu-cmp thead th{padding:10px 5px}.ml-page .mu-cmp thead th a{padding:12px 6px;font-size:14.5px}.ml-page .mu-cmp tbody th span{inset:6px 5px;padding:0 8px;font-size:13.5px}.ml-page .mu-cmp td{padding:10px 8px;font-size:13.5px}}
+@container klw (max-width:1000px){.ml-page .mu-cmp thead th:first-child{width:118px}.ml-page .mu-cmp thead th{padding:10px 5px}.ml-page .mu-cmp thead th a{height:96px;padding:0 8px;font-size:14.5px}.ml-page .mu-cmp tbody th span{inset:6px 5px;padding:0 8px;font-size:13.5px}.ml-page .mu-cmp td{padding:10px 8px;font-size:13.5px}}
 @container klw (max-width:767px){.ml-page .mu-cmp{display:none}.ml-page .mu-ccards{display:grid}}
 /* §8 journey */
 .ml-page .mu-outc__p{margin:4px 0 0;font-size:14px;color:#646c80}
@@ -975,6 +988,7 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-places .mu-places__more{background:#fdebe6;color:#a8361f}
 @container klw (max-width:1000px){.ml-page .mu-local{grid-template-columns:minmax(0,1fr)}.ml-page .mu-local__ph{aspect-ratio:3/2;min-height:0}}
 @container klw (max-width:767px){.ml-page .mu-local__ph{display:none}}
+@container klw (max-width:1000px){.ml-page .mu-lcards{grid-auto-rows:auto}}   /* Tweaks 2: no empty foot in the narrower panel */
 @container klw (max-width:600px){.ml-page .mu-lcards{grid-template-columns:minmax(0,1fr)}}
 @container klw (max-width:400px){.ml-page .mu-ltiles{grid-template-columns:minmax(0,1fr)}}
 /* §12 delivery */
@@ -1021,12 +1035,73 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-cpts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:0;list-style:none}
 .ml-page .mu-cpts li{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff}
 .ml-page .mu-cpts svg{flex:none;color:#5fd6d3}
-.ml-page .mu-serv{display:flex;flex-wrap:wrap;gap:10px 0;margin:22px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none}
-.ml-page .mu-serv li{display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px;line-height:1.3;color:#dce6f2}
-.ml-page .mu-serv li:first-child{padding-left:0}
-.ml-page .mu-serv li+li{border-left:1px solid rgba(255,255,255,.2)}
-.ml-page .mu-serv svg{flex:none;color:#f9a48f}
-@container klw (max-width:640px){.ml-page .mu-serv li{padding:0 12px 0 0}.ml-page .mu-serv li+li{border-left:0}}
+/* Tweaks 2: the two buttons on one line */
+.ml-page .kaf-cta__in>.mu-ctas{max-width:none;flex-wrap:nowrap}
+.ml-page .mu-ctas .klw-hbtn{width:auto;padding:0 26px}
+@container klw (max-width:767px){.ml-page .kaf-cta__in>.mu-ctas{flex-wrap:wrap}.ml-page .mu-ctas .klw-hbtn{width:100%}}
+/* Tweaks 2: the service points, 3 options (A glass tiles · B a strip across the band · C two columns) */
+.ml-page .kaf-cta .mu-opt{margin:26px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5fd6d3}
+.ml-page .mu-serv{margin:10px 0 0;padding:0;list-style:none}
+.ml-page .mu-serv li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;line-height:1.3;color:#fff}
+.ml-page .mu-serv__ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:rgba(246,107,76,.16);color:#f9a48f}
+.ml-page .mu-serv--a{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ml-page .mu-serv--a li{flex-direction:column;gap:8px;padding:14px 8px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06);text-align:center;font-size:13.5px}
+.ml-page .kaf-cta__in>.mu-serv--b{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;padding:14px 0;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(0,24,50,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ml-page .mu-serv--b li{justify-content:center;padding:4px 16px}
+.ml-page .mu-serv--b li+li{border-left:1px solid rgba(255,255,255,.16)}
+.ml-page .mu-serv--c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.ml-page .mu-serv--c .mu-serv__ic{width:30px;height:30px;background:rgba(95,214,211,.14);color:#5fd6d3}
+@container klw (max-width:1000px){.ml-page .mu-serv--a,.ml-page .kaf-cta__in>.mu-serv--b{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.ml-page .mu-serv--b li{justify-content:flex-start;padding:4px 14px}.ml-page .mu-serv--b li+li{border-left:0}}
+@container klw (max-width:640px){.ml-page .kaf-cta__in>.mu-serv--b{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:420px){.ml-page .mu-serv--c{grid-template-columns:minmax(0,1fr)}}
+/* Tweaks 2 (user: "overfitting … very similar sections"): the mock-ups' own shapes, not Nigeria's.
+   The tinted sections are the mock-ups' floating rounded panels, inset from the page's edges */
+.ml-page .klw-sec--tint{margin:0 24px;border:1px solid #d9eff3;border-radius:32px;background:linear-gradient(180deg,#e2f5f8 0,#f0fafb 55%,#f7fcfd 100%);box-shadow:0 30px 60px -48px rgba(7,35,70,.45)}
+@container klw (max-width:767px){.ml-page .klw-sec--tint{margin:0 8px;border-radius:22px}}
+/* §4 featured: the mock-up's light card; tag · title · line · meta · link share rows across a row */
+.ml-page .mu-fcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;row-gap:0;margin:0;padding:0;list-style:none}
+.ml-page .mu-fcs>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;margin-bottom:18px}
+.ml-page .mu-fc{display:grid;grid-row:1/-1;grid-template-rows:subgrid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:0;padding:20px;color:inherit!important}
+.ml-page .mu-fc>.mu-ic{grid-column:1;grid-row:1/span 3;align-self:start}
+.ml-page .mu-fc>.klw-tag,.ml-page .mu-fc__t,.ml-page .mu-fc__l{grid-column:2}
+.ml-page .mu-fc>.klw-tag{justify-self:start;align-self:start}
+.ml-page .mu-fc__t{display:block;margin-top:10px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:18px;font-weight:800;line-height:1.28;color:#0a1a33}
+.ml-page .mu-fc__l{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#646c80}
+.ml-page .mu-fc__m{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;padding-top:14px;border-top:1px solid #e6eaf0;font-size:13.5px;line-height:1.35;color:#3a4357}
+.ml-page .mu-fc__m>span{display:flex;align-items:center;gap:8px}
+.ml-page .mu-fc__m>span+span{padding-left:14px;border-left:1px solid #e6eaf0}
+.ml-page .mu-fc__m svg{flex:none;color:var(--c)}
+.ml-page .mu-fc__go{grid-column:1/-1;display:inline-flex;align-items:center;gap:6px;align-self:end;margin-top:14px;font-size:15px;font-weight:800;color:#072346;transition:color .2s}
+.ml-page .mu-fc:hover .mu-fc__go{color:#c9452a}
+@container klw (max-width:1000px){.ml-page .mu-fcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:640px){.ml-page .mu-fcs{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:420px){.ml-page .mu-fcs>li,.ml-page .mu-fc{grid-row:auto;grid-template-rows:none}.ml-page .mu-fc{grid-template-columns:minmax(0,1fr)}.ml-page .mu-fc>.mu-ic{grid-row:auto;margin-bottom:10px}.ml-page .mu-fc>.klw-tag,.ml-page .mu-fc__t,.ml-page .mu-fc__l{grid-column:1}}
+/* §8 journey: five numbered step cards across, chevrons between; the outcomes card under them */
+.ml-page .mu-jys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:26px;row-gap:0;margin:0;padding:0;list-style:none}
+.ml-page .mu-jy{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:0;margin:16px 0 22px;padding:30px 16px 20px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#fff) 0,#fff 75%)}
+.ml-page .mu-jy__n{position:absolute;top:-16px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:32px;height:32px;border:3px solid #fff;border-radius:50%;background:var(--c);color:#fff;font-size:14px;font-weight:800;line-height:1;box-shadow:0 4px 10px rgba(7,35,70,.15)}
+.ml-page .mu-jy h3{margin:14px 0 0;font-size:17px;font-weight:800;line-height:1.28}
+.ml-page .mu-jy p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#646c80}
+.ml-page .mu-jy__chev{position:absolute;top:50%;right:-23px;display:grid;place-items:center;width:20px;transform:translateY(-50%);color:#14b8b4}
+.ml-page .mu-jo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px 28px;align-items:center;padding:22px 26px}
+.ml-page .mu-jo__h{display:flex;align-items:center;gap:14px}
+.ml-page .mu-jo__h h3{margin:0;font-size:20px;font-weight:800}
+.ml-page .mu-jo__h p{margin:2px 0 0;font-size:14px;color:#646c80}
+.ml-page .mu-jo ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;margin:0;padding:0;list-style:none}
+.ml-page .mu-jo li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e6eaf0;border-radius:12px;background:#f6fbfc;font-size:14.5px;line-height:1.4;color:#0a1a33}
+.ml-page .mu-jo .klw-tick{flex:none;margin-top:0}
+@container klw (max-width:1000px){.ml-page .mu-jys{grid-template-columns:repeat(3,minmax(0,1fr))}.ml-page .mu-jy__chev{display:none}.ml-page .mu-jo{grid-template-columns:minmax(0,1fr)}.ml-page .mu-jo ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:640px){.ml-page .mu-jys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:420px){.ml-page .mu-jys,.ml-page .mu-jo ul{grid-template-columns:minmax(0,1fr)}}
+/* §12 delivery: an open timeline on the five-colour line; phones: the line down the left */
+.ml-page .mu-tls{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:24px;row-gap:0;margin:6px 0 28px;padding:0;list-style:none}
+.ml-page .mu-tls::before{content:"";position:absolute;top:35px;left:10%;right:10%;height:4px;border-radius:2px;background:linear-gradient(90deg,#14b8b4,#f7931a,#a045b8,#991ba2,#4ca10a)}
+.ml-page .mu-tl{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;justify-items:center;row-gap:0;text-align:center}
+.ml-page .mu-tl__dot{display:grid;place-items:center;width:74px;height:74px;border:4px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:50%;background:#fff;color:var(--c);box-shadow:0 0 0 6px #f9fafc,0 12px 24px -14px rgba(7,35,70,.5)}
+.ml-page .mu-tl small{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,#0a1a33)}
+.ml-page .mu-tl h3{margin:4px 0 0;font-size:17px;font-weight:800;line-height:1.28}
+.ml-page .mu-tl p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#646c80}
+@container klw (max-width:900px){.ml-page .mu-tls{grid-template-columns:minmax(0,1fr);row-gap:22px}.ml-page .mu-tls::before{top:10px;bottom:10px;left:35px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,#14b8b4,#f7931a,#a045b8,#991ba2,#4ca10a)}.ml-page .mu-tl{grid-row:auto;grid-template-rows:none;grid-template-columns:74px minmax(0,1fr);column-gap:18px;justify-items:start;text-align:left}.ml-page .mu-tl__dot{grid-row:1/span 3}.ml-page .mu-tl>:not(.mu-tl__dot){grid-column:2}.ml-page .mu-tl small{margin-top:6px}}
 """
 
 JS = r"""<script>

@@ -35,6 +35,21 @@ current look only.
   town chips + "+ 23 more places".
 - §20 FAQ: the starter's two columns of five.
 
+## Section looks changed in review (Tweaks 2, 2026-12-04, user: *"overfitting … very similar sections"* to Nigeria and Seychelles)
+- **The tinted sections are the mock-ups' floating panels:** inset 24px from the page edges (8px on phones), 32px
+  corners (22px), a soft aqua gradient, a thin aqua border; the plain sections between them stay on the page colour.
+- §4 featured: the mock-up's light card (a large tinted icon tile, tag, title, line; audience | level under a rule;
+  "View course"), not Nigeria's navy banner.
+- §7 compare: the course heads plain tinted pills (no icons), one fixed height (84px; 96px ≤1000px); no icons in the
+  phone cards either.
+- §8 journey: five numbered step cards across (a number badge on the top edge, a tinted icon, title, line; chevrons in
+  the gaps), the outcomes as one card under them (ticks in three columns).
+- §11 local: the photo framed on the people (`object-position: 96% 45%`).
+- §12 delivery: an open timeline on the five-colour line (a ringed icon per step, no boxes); phones: the line down the
+  left. "What you can expect" stays the starter's panel.
+- §21 CTA: the two buttons on one line (wrapping only under 768px); the service points: **3 options on the draft**
+  (A glass tiles · B a strip across the band · C two columns), the user picks.
+
 ## Palette (sampled 2026-12-04)
 `pick-colours.py templates/*.png --md`: `#F9FAFC` page (62 %), `#DEF5F8` aqua tint (7.8 %), `#072346` navy (2.7 %),
 `#CCEBF4` aqua, `#EAE2F7` lavender, `#050825` text, `#133A5D` navy 2, `#E5F9E2` mint, `#D4D7E0` line. The accents are

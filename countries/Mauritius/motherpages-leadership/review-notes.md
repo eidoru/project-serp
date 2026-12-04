@@ -1,5 +1,39 @@
 # Mauritius · Leadership mother page · review notes
 
+## Tweaks 2 (2026-12-04) · session *MP Leadership Training · Tweaks 2* · draft 31314, sha 6ea984573de66e85
+
+List (user, 4 items) and what changed:
+1. *"The row headers should not have an icon, and make them have a fixed size so each cell are aligned"* → the four
+   course heads of the compare table lose their icons and share one fixed height (84px; 96px at ≤1000px), so every head
+   pill lines up; the phone cards lose their icons too.
+2. *"Fix the image placement in Built for the Mauritius business context"* → the stand-in photo framed on the three
+   people (`object-position` 40% 35% → 96% 45%), not the mountain.
+3. *"CTA buttons in one line … redesign ul.mu-serv"* → the buttons on one line (the button row may run wider than the copy
+   column; wraps only under 768px). The service points: **3 options** on the draft, headed *Option A · glass tiles*,
+   *Option B · strip across the band* (the mock-up's), *Option C · two columns*. **Pick one** next round.
+4. *"You might be overfitting the design … Nigeria, Seychelles, and Mauritius now seem to have very similar sections"* →
+   four of the starter's own components redrawn from the Mauritius mock-ups: the tinted sections become the mock-ups'
+   **rounded floating panels**; §4 featured → the mock-up's **light cards** (no navy banner); §8 journey → **five numbered
+   step cards across** with the outcomes under them; §12 delivery → an **open timeline on the five-colour line**. The
+   section set and order stay (the checklist), and so does the FAQ (Tweaks 1).
+
+Also: the local cards' first line lengthened ("…scenarios and examples drawn from Mauritian workplaces", U14) and the
+cards' rows sized by their content at ≤1000px (the narrower panel left an empty foot at 768).
+Saved: the builder changed and re-pasted with `kti.elPut` (the saved page was the builder's own output):
+b2e33914b09f5ce2 → 347a2a79498cd563 → e81c6c2d293dfa78 → **6ea984573de66e85** (two follow-ups for the narrow widths).
+**Check:** `kti.report` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: no findings; 10 FAQs closed; the one
+link the sweep met with Cloudflare 522 was 200 on a second check.
+
+Written down (say "no, one-off" to undo any):
+- `products/motherpages-leadership/LEADERSHIP-PAGE.md` → Reference page: **each domain its own sections**: the starter
+  gives the finish, the mock-ups give each section's shapes; redraw the starter's own components (navy-banner featured
+  cards, journey rows, delivery panel) where the mock-up draws something else.
+- `DESIGN.md`: the Tweaks 2 looks (panels, §4, §7, §8, §11, §12, §21).
+- One-off: the compare head height, the photo framing, the CTA button row.
+
+Still open:
+- §21 service points: Option A, B or C (default if not answered: **B**, the mock-up's strip).
+
 ## Tweaks 1 (2026-12-04) · session *MP Leadership Training · 2 Build + review* · draft 31314, sha b2e33914b09f5ce2
 
 List (user, 7 items) and what changed:

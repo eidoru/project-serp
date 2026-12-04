@@ -68,6 +68,14 @@ mock-up's section order"*: a domain with its own mock-ups takes their order (`sh
 format with **reCAPTCHA kept**; the contact panel shows the email and **no phone line** (user, 2026-12-02, Nigeria: *"It's
 on the form already"*: the form's Contact Number field carries the country code).
 Flexible delivery: the **country map** (the country's one map, `C/map/`).
+**Each domain its own sections (user, 2026-12-04, Mauritius Tweaks 2):** *"You might be overfitting the design too much.
+Nigeria, Seychelles, and Mauritius now seem to have very similar sections."* The starter gives the **finish** (fonts,
+buttons, card radius and shadow, the table and FAQ mechanics); a domain with its own mock-ups draws each section's
+**shapes** from them, not from the starter's components. Before saving a new domain's build, go through the sections and
+redraw any that is still the starter's own component where the mock-up draws something else: Nigeria's navy-banner
+featured cards, the journey as rows, the delivery steps panel are the usual ones (Mauritius: light featured cards, step
+cards across, a timeline on its five-colour line, the mock-ups' rounded section panels). The checklist (what each section
+holds) and the FAQ's two columns of five stay the same on every domain.
 
 ## What differs from the other products
 | Topic | Leadership mother page |
