@@ -16,3 +16,7 @@ Live 10624 untouched (b1d8521f6809ba1e) until "push to live".
 **Written down:** this file and `audit-log.md` (new); `DOMAIN.md` → Notes (draft 15039 takes the leadership tweaks);
 `motherpages-lunch/DESIGN.md` (the leadership draft is now 1240px too). One-off: nothing made a rule.
 **Still open:** nothing (the corporate draft 15057 took 1240px in its own session the same day).
+
+**Push 1 (2026-12-04, user: "Push to live"):** live 10624 backed up to `live-page.json`, then draft 15039 pushed onto it
+(rawSha b1d8521f6809ba1e → acb754e9e48e7c8f). The public page shows 1240px and no gap above the hero at 5 widths. Draft
+15039 stays the working copy: later tweaks go there, then push again (`expectLive` acb754e9e48e7c8f).

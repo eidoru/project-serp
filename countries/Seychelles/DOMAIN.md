@@ -80,6 +80,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
   the round started) and reach 10624 only with "push to live"; log: `motherpages-leadership/audit-log.md`. It is now 1240px wide
   (as the lunch mother page) and its container has no top padding. `kti.lint` stops on its 2 old errors (no `<prefix>-page`
   wrapper, footer ©): save with `force` after checking the sha and that the edit adds no error.
+  **Pushed to live** 2026-12-04 (Push 1: draft acb754e9e48e7c8f → live 10624, rawSha acb754e9e48e7c8f; backup before it:
+  `motherpages-leadership/live-page.json`, content b1d8521f6809ba1e). `kti.push` lints the draft too: filter only those 2 errors.
 
 ---
 
