@@ -9,6 +9,8 @@
             · lunch-mother (mlt, motherpages-lunch): the lunch talks hub, the lunch mother page (2026-12-03; no
               mock-ups: the leadership page's structure in a wholly different theme of its own)
             · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
+            · all-mothers (all-motherpages): the three mother pages of one country at once (the /all-motherpages job,
+              2026-12-04)
 
 It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
 next step, and the exact files and line ranges to read, all in one go, so a session needs no searching. Read-only.
@@ -49,9 +51,14 @@ PRODUCTS = {
 }
 MOTHERS = ("leadership", "corporate", "lunch-mother")          # the mother pages: draft + push, Elementor saving
 ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
+# the merged jobs: products, title, command, the PIPELINE.md section that says how (all-mothers: user, 2026-12-04)
+GROUPS = {"all": (ALL_PAGES, "all three products", "/all-pages", "All three pages at once"),
+          "all-mothers": (MOTHERS, "all three mother pages", "/all-motherpages", "All three mother pages at once")}
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
            "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
            "customized-page": "customized", "all-pages": "all", "every": "all",
+           "all-motherpages": "all-mothers", "all-mother-pages": "all-mothers", "mothers": "all-mothers",
+           "all-mother": "all-mothers", "am": "all-mothers",
            "ml": "leadership", "motherpages-leadership": "leadership", "leadership-page": "leadership",
            "mother": "leadership", "motherpage": "leadership", "motherpages": "leadership",
            "mc": "corporate", "motherpages-corporate": "corporate", "corporate-mother": "corporate",
@@ -152,21 +159,24 @@ def main():
     ap.add_argument("--stage", type=int, choices=range(5)); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     key = ALIASES.get(a.product.lower(), a.product.lower())
-    if key == "all":
-        return all_products(a)
+    if key in GROUPS:
+        return all_products(a, key)
     if key not in PRODUCTS:
-        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership, corporate, lunch-mother or all"); sys.exit(2)
+        print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership, corporate, lunch-mother, "
+              "all or all-mothers"); sys.exit(2)
     one(key, a)
 
 
-def all_products(a):
-    """`all`: the three products of one country in one go (the /all-pages job, 2026-11-30). One merged read list (the
-    shared PIPELINE.md part once), then per product its stage, facts, last audit row and its own files."""
-    a.all_pages = True
-    out = [one(k, a, show=False) for k in ALL_PAGES]
+def all_products(a, group="all"):
+    """`all`: the three products of one country in one go (the /all-pages job, 2026-11-30); `all-mothers`: the three
+    mother pages (the /all-motherpages job, 2026-12-04). One merged read list (the shared PIPELINE.md part once), then
+    per product its stage, facts, last audit row and its own files."""
+    keys, label, cmd, section = GROUPS[group]
+    a.all_pages = section
+    out = [one(k, a, show=False) for k in keys]
     if a.json:
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
-    print(f"{out[0]['country']} · all three products" + (" · tweak session" if a.tweaks else "")
+    print(f"{out[0]['country']} · {label}" + (" · tweak session" if a.tweaks else "")
           + (" · audit (read-only)" if a.audit else ""))
     reads, seen = [], set()
     for r in out:
@@ -193,8 +203,12 @@ def all_products(a):
             if w not in notes:
                 notes.append(w)
     print("Notes:\n  " + "\n  ".join(notes))
+    if group == "all-mothers":
+        print("Mother pages: the corporate and lunch pages take the leadership builder's parts at build time "
+              "(shared/tools/kti_mother.py; lunch recoloured to its own theme): a shared part changes in the leadership "
+              "builder once, each page still gets its own kti.edit (ml- / mc- / mlt-).")
     print("A product that is not at Stage 3 (or done) is left out of the round: say so, and give its own job command.")
-    print(f"End of the session: commit; per page the website state and the sha; the next command (/all-pages {out[0]['country']} …).")
+    print(f"End of the session: commit; per page the website state and the sha; the next command ({cmd} {out[0]['country']} …).")
 
 
 def one(key, a, show=True):
@@ -297,7 +311,9 @@ def one(key, a, show=True):
     if a.audit:
         pipe_secs += ["Audit"]
     if getattr(a, "all_pages", False):
-        pipe_secs += ["All three pages at once"]
+        pipe_secs += [a.all_pages]
+        if a.all_pages == GROUPS["all-mothers"][3]:
+            pipe_secs += ["Draft page and push"]          # a mother tweak list may end with "push to live"
     reads.append(ranges(PIPE, pipe_secs))
     guide_secs = ["About"] + (["Defaults", "What differs", "Where the words live"] if st <= 2 else []) + [f"Stage {st}"]
     if st in (0, 1):

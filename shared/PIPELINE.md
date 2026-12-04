@@ -256,6 +256,34 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
 - **Never** a stage other than tweaks here: building, publishing or pushing a draft and photos stay in each product's own job.
 - **End:** commit; one line per page: live / draft saved / nothing, and its sha; the next command.
 
+## All three mother pages at once
+One list of changes for the leadership, corporate and lunch mother pages of a country (`/all-motherpages <Country>`, any
+agent: `All mother pages job: <Country> …`; user, 2026-12-04). Read-only modes: `status`, `audit`. Everything in *All
+three pages at once* above holds, with these differences:
+- **Start:** `python3 -I shared/tools/job.py all-mothers <Country> --tweaks`. Session name `All mother pages · Tweaks <n>`
+  (its number counts the country section's `All mother pages · Tweaks <n>` titles).
+- **Scope of an item:** all three mother pages unless it starts `ML:` / `MC:` / `MLT:` (leadership, corporate, lunch;
+  several allowed, e.g. `MC+MLT:`). Class prefixes `ml-` / `mc-` / `mlt-`.
+- **One structure, three pages:** the corporate and lunch pages take the leadership builder's parts at build time
+  (`shared/tools/kti_mother.py`). So, for a part the three share: change it **once** in
+  `C/motherpages-leadership/build-page.py` (never copy its CSS into the other two builders); a part in a builder's own
+  layer (`OWN`: the categories, the catalogue, the lunch cards) changes in that builder. Each page on the site still gets
+  its **own `kti.edit`** with its own prefix and find strings: a builder change reaches the site only through an edit or a
+  rebuild.
+- **Colour items and the lunch theme:** the lunch page has a palette of its own (`P/DESIGN.md` → Theme). A colour item
+  for all three changes the leadership and corporate colour and, on the lunch page, the **lunch theme's matching role**
+  (deep, primary, highlight…), never the leadership colour itself, unless the item names a colour for `MLT`. Keep every
+  text colour ≥ 4.5:1 (`shared/rules/design-rules.md`).
+- **Draft or live:** each page goes where `job.py` → page id says (the draft while one exists, else the live page).
+- **Push:** a list may end with `push to live` (all three) or `ML: push to live` etc.: after the round, `kti.push` each
+  named page that has a draft (*Draft page and push*); a page without a draft is already live, say so. Without those
+  words nothing is pushed.
+- **Learn:** the same item on all three mother pages is usually *every mother page* → the leadership builder (and, when
+  the user said "always" / "never", `products/motherpages-*/rules/` or the starters); a look right for one site → each
+  `P/DESIGN.md`.
+- **Never** a stage other than tweaks (and the push the list asks for): building, photos and a new country stay in each
+  product's own job.
+
 ## Stage 4 · Photos (last)
 - **Skipping the photos is the user's call, page by page, in any product** (user, 2026-12-02: *"from time to time … skip
   the photo session for some of the tasks"*; Nigeria leadership was the first). Never offer it as a default. When the user

@@ -14,6 +14,7 @@ root, and every path in every file is written from here.**
 | Corporate mother page (*motherpages-corporate*: the corporate training courses hub, no mock-ups) | `products/motherpages-corporate/CORPORATE-PAGE.md` | `Corporate page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-corporate <Country> …` |
 | Lunch mother page (*motherpages-lunch*: the lunch talks hub; the leadership page's structure in a theme of its own, no mock-ups) | `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` | `Lunch mother page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-lunch <Country> …` |
 | **All three pages of a country** (one change list) | `shared/PIPELINE.md` → All three pages at once | `All pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-pages <Country> …` |
+| **All three mother pages of a country** (one change list) | `shared/PIPELINE.md` → All three mother pages at once | `All mother pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-motherpages <Country> …` |
 
 Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
 finds the stage from the files and lists what to read. Kickoff prompts that give every answer up front (so the agent asks

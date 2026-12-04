@@ -9,7 +9,8 @@ Claude Code reads this file at the start of every session. The project's rules a
 - **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page`, `/course-page`, `/motherpages-leadership` (was
   `/leadership-page` until 2026-12-03), `/motherpages-corporate` or `/motherpages-lunch`
   `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
-  a country: `/all-pages <Country> [tweaks | status | audit] [list]`.
+  a country: `/all-pages <Country> [tweaks | status | audit] [list]`; for all three mother pages:
+  `/all-motherpages <Country> [tweaks | status | audit] [list]` (2026-12-04).
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
   user signs in. Page JavaScript: `javascript_tool` (`javascript_exec`). A hidden pane: `innerWidth` reads 0 → set a
   viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it). To screenshot a part
