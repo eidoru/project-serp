@@ -433,3 +433,4 @@ User (`/motherpages-lunch Nigeria tweaks`): *"Make sure the check list in the Ou
 - **Saved** by one `kti.edit` on live 60 (7b33df75cbee900b → 821d83168c2eac07), flushed; template and Astra meta put back (`layoutMissing` none).
 - **Report** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): layout clean at all 5 widths (topic filter check on); one H1, 10 FAQs closed, no form, no duplicate ids.
 - **Where the lesson went:** the rule is in this page's builder (`OWN` layer) and in the lunch starter (`products/motherpages-lunch/tools/starter-build.py`), so new lunch mother pages get it. Not added to the leadership pages (their Outcomes card has the same gap; say so if you want it there too).
+- **Follow-up (user: "Yes, leadership too"):** the same rule on the Nigeria leadership hub (live 5739, sha 0f513441b4507c33), its builder and the leadership starter; logged in that page's files.

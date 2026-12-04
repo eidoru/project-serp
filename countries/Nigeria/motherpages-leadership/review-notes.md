@@ -320,3 +320,14 @@ User (`/all-motherpages Nigeria tweaks`): *"Remove all enquiry sections. Change 
 - **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag (card 4, Tweaks 6).
 - **Check** (`kti.check`, logged out): one H1, 10 FAQs closed, no form, no reCAPTCHA, no WPForms, no duplicate ids, 47 links, 0 bad.
 - **Where the lesson went:** this site's three mother pages → the builders (the enquiry CSS left the leadership `NG` layer once) and `DESIGN.md`; `DOMAIN.md` → *Enquiry form ID* = none; `shared/tools/job.py` reads a “none” form row as no form. Not a rule: new domains still get the enquiry section (say "rule" to drop it from the checklists and starters).
+
+## MP Lunch Talks · Tweaks 4 follow-up (2026-12-04) · live 5739, sha 0f513441b4507c33
+
+User (after the lunch hub's Outcomes fix): *"Yes, leadership too"*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | journey | the Outcomes checklist fills its card, as on the lunch hub | The card (as tall as the 5 steps beside it at ≥ 1101px: 477px at 1920) is now a flex column and the list takes the rest of its height, each row a share of it with tick and text centred; the last row ends at the card's padding. Stacked widths unchanged |
+
+- **Saved** by one `kti.edit` on live 5739 (27c5968e3e5e4efd → 0f513441b4507c33), flushed (`layoutMissing` none; the known 2 stand-in photos warning).
+- **Report** (`kti.report`, logged out, 5 widths): clean at 320 / 375 / 1440 / 1920; **768 flags `textStarts` `.klw-g3` 23px**, measured the same with the new rule switched off, so not from this change (a grid outside the journey, likely § practice or § related); left as it was. One H1, 10 FAQs closed, no duplicate ids, 47 links, 0 bad.
+- **Where the lesson went:** this builder and the leadership starter (`products/motherpages-leadership/tools/starter-build.py`). The corporate and lunch hubs read this builder's CSS at build time, so they carry the rule from their next rebuild (the lunch hub has it already in its own layer); the live corporate hub (120) is not changed.

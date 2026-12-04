@@ -698,6 +698,10 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .klw-legend>span>span:last-child{display:block;min-width:0}
 @container klw (max-width:1000px){.ml-page .klw-legend{grid-template-columns:minmax(0,1fr)}}
 /* journey: each step one row (icon · name · line), no tall narrow columns */
+/* journey: the Outcomes list fills its card beside the steps, the extra height shared by the rows (user, 2026-12-04) */
+.ml-page .klw-journey .klw-outc{display:flex;flex-direction:column}
+.ml-page .klw-journey .klw-outc ul{flex:1 1 auto}
+.ml-page .klw-journey .klw-outc li{align-items:center}
 .ml-page .ml-jsteps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .ml-page .ml-jsteps>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:center;padding:14px 20px}
 .ml-page .ml-jic{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff)}
