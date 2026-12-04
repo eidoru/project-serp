@@ -44,6 +44,9 @@ def leadership_source(country_folder):
 
 HEX = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])")
 RGBA = re.compile(r"rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)")
+# the page's own theme also takes plain rgb() (2026-12-04, Seychelles lunch Tweaks 1: the leadership layer's hero and CTA
+# photo fades begin in rgb(4,66,47) / rgb(7,98,71), and retheme() matched only rgba(), so that green reached the lunch page)
+RGB = re.compile(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)")
 
 
 class Mother:
@@ -74,16 +77,16 @@ class Mother:
         self.css = self.retheme(refcss + self.swap(ns["NG"]))
 
     def retheme(self, text):
-        """The page's own theme on a text (every #hex and rgba()): the lunch mother page's palette over the leadership
-        page's colours. No theme: the text as it is."""
+        """The page's own theme on a text (every #hex, rgb() and rgba()): the lunch mother page's palette over the
+        leadership page's colours. No theme: the text as it is."""
         if not self.theme:
             return text
         f, hx, out = self.theme, self.ns["_hex"], self.ns["_out"]
         text = HEX.sub(lambda m: f(m.group(0)), text)
-        def rgba(m):
+        def rgb(m):
             r, g, b = hx(f(out((int(m.group(1)), int(m.group(2)), int(m.group(3))))))
-            return f"rgba({r},{g},{b},{m.group(4)})"
-        return RGBA.sub(rgba, text)
+            return f"rgba({r},{g},{b},{m.group(4)})" if m.group(4) is not None else f"rgb({r},{g},{b})"
+        return RGB.sub(rgb, text)
 
     # ------------------------------------------------------------ the leadership page's names → this page's prefix
     def swap(self, text):

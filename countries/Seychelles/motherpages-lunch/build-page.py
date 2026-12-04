@@ -694,6 +694,15 @@ LOOK = r"""
 /* hero: light, as the leadership hero (the photo on the right, a warm-sand fade behind the copy, a floating white facts bar) */
 .mlt-page.klw .klw-hero{background:@bg@}
 .mlt-page.klw .klw-hero__bg::after{background:linear-gradient(90deg,rgba(252,247,242,.97) 0,rgba(252,247,242,.93) 34%,rgba(252,247,242,.6) 48%,rgba(252,247,242,0) 62%)}
+/* the photo's fade sits close to the copy (user, 2026-12-04, Tweaks 1 follow-up: "move the hero image blur bit further to
+   the left, closer to the contents"): the photo box stays where it starts (54%, just after the copy's text) and fades in
+   over its first quarter instead of ~60%, so the photo is clear ~240px sooner at 1440. (Moving the box under the text
+   instead was tried: kti.layoutAt flags headingOverPhoto.) */
+@container klw (min-width:1024px){
+ .mlt-page.klw .klw-hero__bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 8%,rgba(0,0,0,.85) 16%,#000 24%)!important;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 8%,rgba(0,0,0,.85) 16%,#000 24%)!important}
+ .mlt-page.klw .klw-hero__bg::after{background:linear-gradient(90deg,rgba(252,247,242,.7) 0,rgba(252,247,242,0) 14%)}
+}
 .mlt-page.klw .klw-hero__eye{color:@accent@!important;border-color:@accent@}
 .mlt-page.klw .klw-hero #mlt-h1{color:@navy@!important}
 .mlt-page.klw .klw-hero #mlt-h1 .mlt-l>span{color:@primary@!important}

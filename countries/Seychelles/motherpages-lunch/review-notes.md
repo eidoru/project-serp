@@ -32,7 +32,17 @@ form 15051 with reCAPTCHA, no WPForms, no `<p>` added, description 138. Links un
 Cloudflare 522s in a burst, as at Stage 2). By eye at 1440 beside the leadership page 10624: hero, problems, featured,
 pathways, compare, CTA; at 375: hero, facts bar, featured.
 
-**Written down:** `DESIGN.md` → *Look* (this page's look on this site). Unsure, kept to this site: *"a lunch mother page
+**Follow-up (same session): the hero photo's fade nearer the copy** (user: *"move the hero image blur bit further to the
+left, closer to the contents"*). The photo box already began just after the text (x 770 of 1425), but its mask and the
+sand overlay took ~60 % of it to fade in, so the photo only turned clear near x 1170. Now it fades in over its first
+quarter (mask 0 → full at 24 %, overlay gone by 14 %): clear from about x 930. Moving the box under the text was tried
+first (sha 92f73824): `kti.layoutAt` flagged `headingOverPhoto` at 1440 and 1920, so the box stays put. Saved
+**13e3e9979f2c5f32**; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 (a 1920 viewport, so the wide frames are full
+width): no problems. Also, `kti_mother.retheme()` now recolours plain `rgb()` (the green fades this round's `LOOK`
+covered): the rebuild has no leadership green left. Seen at 1024 only (not one of the five widths, not changed this
+round): dead space in the enquiry panel's fact list `.mlt-reqf`, and text starts in `.mlt-ways` / `.mlt-bens`.
+
+**Written down:** `DESIGN.md` → *Look* (this page's look on this site; the hero fade). Unsure, kept to this site: *"a lunch mother page
 takes the leadership page's look (no colour gradients, tinted icon tiles, light hero) in its own palette"*: say "rule" to
 make it a product rule and a starter default.
 

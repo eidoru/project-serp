@@ -80,6 +80,10 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 - **Card layouts:** the builder's own layer (`OWN`), modelled on the reference's `.kal` parts (above) and re-drawn in
   the theme: top-strip picture cards, talk tiles, area chips, tailored cards, the CTA chip row. Never copy leadership
   CSS into the lunch builder; never copy the reference's CSS whole (take the layout, write the rules).
+- **Swapping markup inside a card: check the old rules that target every `svg` in it** (2026-12-04, Seychelles Tweaks 1).
+  The starter's `.mlt-page .mlt-fc__top svg{position:relative;width:72px;height:72px}` (written for the card art) also
+  caught the new hills graphic, which then sat in the grid as a 72px block and pushed the icon off centre. Give new
+  graphics a class and a rule at least as specific (`.mlt-fc__top svg.mlt-hills`), or narrow the old rule.
 - **Order on a new domain:** the leadership page first (its structure settled), then this page. A domain with no
   leadership page uses the leadership starter's structure, and the Intake report says so.
 

@@ -16,6 +16,8 @@ Claude Code reads this file at the start of every session. The project's rules a
   viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it). To screenshot a part
   further down, scroll with `scrollTo({top, behavior: 'instant'})`: the pages' smooth scroll leaves a plain `scrollTo` /
   `scrollIntoView` at the top (2026-12-03).
+  `kti.layoutAt` / `kti.report` frames are capped at the pane's width (the desktop preset can leave it at ~1009px, so the
+  1440 and 1920 frames silently run narrower): `resize_window` to 1920 × 1000 first, then the preset back (2026-12-04).
 - **The bridge** (`shared/PIPELINE.md` → The bridge): `preview_start` with the name **`kti-bridge`** (`.claude/launch.json`),
   then `navigate` a tab to the `/send/<key>` URL that `bridge.py send` prints. The pane cannot fetch a local server from a
   site's page, but it can open one, and a site's page can open it back (tested 2026-11-24 and 2026-11-26). If `preview_start` refuses (5 dev servers per folder,
