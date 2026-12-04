@@ -121,8 +121,11 @@ def T(name):
     return BY_NAME[name.replace("&", "&amp;")]
 
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos)
-PHOTOS = {"IMG-01": ("2026/10/customized-corporate-training-nigeria-three-ways.webp", 8447, 1672, 941),      # hero
-          "IMG-02": ("2026/10/customized-corporate-training-nigeria-skills-practice.webp", 8446, 1586, 992)}  # CTA band
+# Final photos (Stage 4, 2026-12-03): (file, media id, width, height, alt); a stand-in has no alt (data-standin)
+PHOTOS = {"IMG-01": ("2026/12/lunch-talks-nigeria-hero.webp", 11912, 2400, 1600,
+                     "Colleagues sharing lunch around a table in a bright Lagos office while a speaker leads a lunchtime talk"),  # hero
+          "IMG-02": ("2026/12/lunch-talks-nigeria-cta.webp", 11913, 2400, 1350,
+                     "Colleagues in Nigeria chatting over lunch after a lunchtime talk")}  # CTA band
 STRIP = [("2026/10/frieslandcampina-logo.webp", 200, 150, "FrieslandCampina Development Centre AMEA Pte Ltd"),
          ("2026/10/itol-asia-logo.webp", 200, 150, "ITOL ASIA"), ("2026/10/nanyang-polytechnic-logo.webp", 200, 150, "Nanyang Polytechnic"),
          ("2026/10/alexandra-hospital-logo.webp", 200, 150, "Alexandra Hospital"), ("2026/10/singapore-police-force-logo.webp", 200, 150, "Singapore Police Force"),
@@ -132,9 +135,11 @@ STRIP = [("2026/10/frieslandcampina-logo.webp", 200, 150, "FrieslandCampina Deve
 
 def pic(slot, pos="center", hero=False):
     """A photo slot (a 1×1 GIF on phones, so it is not downloaded there). Stand-in: data-standin."""
-    src, mid, w, h = PHOTOS[slot]
+    src, mid, w, h, *alt = PHOTOS[slot]
     load = 'fetchpriority="high"' if hero else 'loading="lazy"'
-    return (f'<picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img class="klw-img" src="{UP}{src}" alt="" data-standin="{mid}" '
+    img = (f'<img data-media="{mid}" class="klw-img" src="{UP}{src}" alt="{alt[0]}"' if alt
+           else f'<img class="klw-img" src="{UP}{src}" alt="" data-standin="{mid}"')
+    return (f'<picture><source media="(max-width:767px)" srcset="{kb.GIF}">{img} '
             f'width="{w}" height="{h}" {load} decoding="async" style="object-position:{pos}"></picture>')
 
 
@@ -214,18 +219,9 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <ul class="klw-cats2 mlt-caps">{"".join(f"<li class='mlt-cap'{cv(t)}><span class='mlt-cap__top'>{gic(i, t)}<span class='mlt-cap__n'>{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>" for k, (i, t, a, b) in enumerate(caps))}</ul></div>
 <ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
 
-# ================================================================ 5 BENEFITS (round-icon cards; the hub's key benefits, no figures)
-bens = [("coffee", "tangerine", "Easy to attend", "Short, scheduled sessions people can join without rearranging their week."),
-        ("msgs", "teal", "Relaxed, open discussion", "An informal setting makes it easier to ask questions and share experience."),
-        ("sprout", "berry", "Keeps people learning", "Regular short talks build a habit of learning across the organisation."),
-        ("users", "indigo", "Brings teams together", "Colleagues from different departments meet, talk and learn side by side."),
-        ("heart", "gold", "Shows you value your people", "Investing in their development tells people their growth matters."),
-        ("clock", "tangerine", "No time away from work", "Learning happens alongside the working day, not instead of it.")]
+# 5 BENEFITS removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups); ben() stays for the tailored cards
 def ben(i, t, a, b, cls="mlt-ben"):
     return f"<li class='{cls}'{cv(t)}><span class='mlt-ben__ic'>{I(i, 24)}</span><span><h3>{a}</h3><p>{b}</p></span></li>"
-sec("benefits", head("Key benefits", two("Why organisations run", "lunch talks"),
-        "Lunch talks are an easy way to keep learning going all year, without pulling people away from their work.")
-    + '<ul class="mlt-bens">' + "".join(ben(*b) for b in bens) + "</ul>", "klw-sec kaf-sec--cream")
 
 # ================================================================ 6 PROBLEMS (a need → one real talk each, six areas)
 probs = [("Meetings run long and decisions drift.", "Run focused meetings with a clear purpose, agenda and outcome.", "Meeting Management"),
@@ -268,7 +264,7 @@ sec("tailored", head("Tailored to your team", two("A lunch talk shaped around", 
         "Every talk can be adjusted to your people, your sector and the challenges they face.")
     + '<ul class="mlt-bens mlt-bens--3">' + "".join(ben(*b, cls="mlt-ben mlt-ben--card") for b in tail) + "</ul>"
     + f'<p class="mlt-pline">{I("pin", 20)}<span>Available onsite at your office, live online, or at a venue arranged for your team</span></p>',
-    "klw-sec kaf-sec--cream")
+    "klw-sec")
 
 # ================================================================ 9 HOW A TALK RUNS (the steps panel + what your team gets)
 dsteps = [("search", "tangerine", "Choose", "You pick a topic, or we recommend one from your team’s needs."),
@@ -323,14 +319,126 @@ sec("testimonials", head("What our clients say", two("Real feedback.", "Real imp
     + '<ul class="kaf-rv3">' + "".join(f'<li class="kaf-rv mlt-rv"><span class="mlt-rvq">{I("quote", 22)}</span><blockquote>“{q}”</blockquote>'
                                     f'<p class="mlt-rvby"><span class="mlt-rvlogo"><img src="{UP}{LOGO[nm][0]}" alt="{nm} logo" width="{LOGO[nm][1]}" height="{LOGO[nm][2]}" loading="lazy" decoding="async"></span>'
                                     f'<span><b>{nm}</b><small>Course participant</small></span></p></li>' for nm, q in revs) + "</ul>",
+    "klw-sec kaf-sec--cream")
+# the organisations' logo strip (trust) removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups)
+
+# ================================================================ NEW 2026-12-04 (user, All mother pages · Tweaks 2: "If there are missing sections
+# we did not include in the templates, please include them for all the web pages"): the leadership mock-ups' 07 compare ·
+# 08 journey · 09 skills · 10 applications · 15 facilitators · 17 practice · 18 insights, in this page's words and theme
+# 07 COMPARE (the leadership compare cards; first row = the talk's area)
+cmp = [("Active Listening", "Conversations go in circles and people talk past each other",
+        "Listen fully, check understanding and respond with care", "Every team, at any level"),
+       ("Building Resilience", "People are stretched and the pressure keeps building",
+        "Practical habits for coping with pressure and recovering", "Busy, high-pressure teams"),
+       ("Critical Thinking", "Decisions rest on assumptions rather than evidence",
+        "Question assumptions and weigh the evidence before acting", "Specialists, analysts and managers"),
+       ("Change Management", "A new system, structure or way of working is unsettling people",
+        "Help people understand change, accept it and move through it together", "Teams facing a reorganisation or new system")]
+assert len({T(c)["area"]["key"] for c, *_ in cmp}) == 4, "four areas"
+def crow(icon, k, v):
+    return f'<span class="klw-ccard__r">{I(icon, 18)}<span><strong>{k}</strong>{v}</span></span>'
+def ccard(c, w, pu, b):
+    t = T(c); a = t["area"]
+    inner = (f'<span class="klw-ccard__h">{gic(a["icon"], a["tone"], 22)}<b>{t["name"]}</b></span><span class="klw-ccard__b">'
+             + crow("layers", "Area", a["short"]) + crow("target", "When to choose", w) + crow("compass", "Main purpose", pu) + crow("users", "Best for", b) + "</span>")
+    return "<li>" + ext(t["url"], inner, "klw-ccard").replace("<a ", f"<a{cv(a['tone'])} ", 1) + "</li>"
+sec("compare", head("Shortlist with confidence", two("Compare popular", "talks"),
+        "See how four of our most requested lunch talks differ, so you can pick the right one for your team and your goals.")
+    + '<ul class="klw-ccards">' + "".join(ccard(*c) for c in cmp) + "</ul>", "klw-sec klw-sec--tint")
+
+# 08 JOURNEY (the leadership journey steps + outcomes)
+jsteps = [("target", "tangerine", "Start", "Pick one talk on the need your team feels most right now."),
+          ("msgs", "teal", "Discuss", "Questions and open discussion turn the ideas into your team’s own."),
+          ("checkc", "berry", "Try", "People use one idea at work in the same week."),
+          ("cal", "indigo", "Repeat", "A regular series, monthly for example, keeps the learning going."),
+          ("sprout", "gold", "Embed", "Learning becomes part of how your organisation works.")]
+outcomes = ["Practical ideas people use the same week", "More open conversations across teams and levels",
+            "Stronger everyday skills, one topic at a time", "Colleagues from different teams who know each other better",
+            "A visible sign that you invest in your people", "A steady habit of learning, without time away from work"]
+st = [f'<li class="klw-card"{cv(t)}><span class="mlt-jic">{I(i, 26)}<span class="mlt-jn">{k + 1}</span></span><span class="mlt-jt"><h3>{nm}</h3><p>{d}</p></span></li>'
+      for k, (i, t, nm, d) in enumerate(jsteps)]
+sec("journey", head("From one talk to a learning habit", two("Lunch talk", "journey"),
+        "Most organisations start with a single talk. This is how one lunch hour grows into a habit of learning.")
+    + f'<div class="klw-journey"><ol class="mlt-jsteps">{"".join(st)}</ol><div class="klw-card klw-outc"><h3>{I("target", 24)}Outcomes</h3><ul>'
+    + "".join(f'<li><span class="klw-tick">{I("check", 14)}</span>{o}</li>' for o in outcomes) + "</ul></div></div>")
+
+# 09 SKILLS (the leadership skill cards; the tag is a talk area, in its colour)
+AREA = {a["short"]: a for a in AREAS}
+skills = [("Communication", "Communication", "Listen well, speak clearly and handle difficult conversations with confidence."),
+          ("Well-being", "Resilience", "Manage pressure, look after well-being and recover from setbacks."),
+          ("Productivity", "Productivity", "Plan the day, set priorities and get past procrastination."),
+          ("Teamwork", "Collaboration", "Work well with colleagues, resolve friction early and build trust."),
+          ("Thinking", "Problem solving", "Think critically, weigh the options and solve problems creatively."),
+          ("Customers &amp; Sales", "Customer focus", "Serve customers well and handle difficult ones calmly.")]
+def skill(ar, nm, d):
+    a = AREA[ar]
+    return f"<li class='klw-cat klw-skill'{cv(a['tone'])}>{gic(a['icon'], a['tone'])}<div>{tag(a['short'], a['tone'])}<h3>{nm}</h3><p>{d}</p></div></li>"
+sec("skills", head("What your team takes away", two("Skills &amp;", "capabilities"),
+        f"Our lunch talks build the everyday capabilities {DEMONYM} teams use at work, one practical topic at a time.")
+    + '<ul class="klw-g3">' + "".join(skill(*x) for x in skills) + "</ul>"
+    + f'<div class="klw-k2c">{I("chart", 30)}<b>From knowledge to capability</b><span>Short, practical talks people can use the same week, for their team and your organisation.</span>'
+      f'<a class="klw-btn" href="{TOP}">Browse all {N} topics {I("arrow", 18)}</a></div>', "klw-sec klw-sec--tint")
+
+# 10 APPLICATIONS (the leadership function cards)
+apps = [("gear", "tangerine", "Operations", ["Run shorter, sharper meetings", "Plan and prioritise the working week", "Work safely and look out for each other", "Solve everyday problems together"]),
+        ("trend", "teal", "Sales &amp; marketing", ["Open and close conversations with confidence", "Handle objections calmly", "Negotiate agreements both sides accept", "Keep motivation high all quarter"]),
+        ("phone", "berry", "Customer service", ["Handle difficult customers calmly", "Use professional phone and email etiquette", "Listen and respond with empathy", "Recover well when things go wrong"]),
+        ("heart", "indigo", "HR &amp; people teams", ["Support well-being and resilience", "Build respect and inclusion at work", "Introduce new policies and changes", "Encourage a habit of learning"]),
+        ("tree", "gold", "Project teams", ["Take on new tasks with a clear plan", "Communicate clearly across functions", "Give and receive useful feedback", "Keep the team aligned and motivated"]),
+        ("crown", "tangerine", "Management", ["Coach and motivate the team", "Delegate and give feedback well", "Lead people through change", "Manage performance fairly"])]
+sec("applications", head("Lunch talks where work actually happens", two("Workplace", "applications"),
+        "Lunch talks help every function work on its own everyday challenges, one focused topic at a time.")
+    + '<ul class="klw-g3">' + "".join(f"<li class='klw-fn'{cv(t)}><div class='klw-fn__h'>{gic(i, t)}<h3>{nm}</h3></div><ul>" + "".join(f"<li>{x}</li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps) + "</ul>"
+    + gband("msgs", "Discuss your use cases", "Talk to our team about your departments’ challenges and the talks that would help them most.", "Discuss your use cases", ENQ),
+    "klw-sec klw-sec--work")
+
+# 15 FACILITATORS (the leadership criteria cards)
+crit = [("cap", "tangerine", "Subject expertise", "Sound knowledge of the topic, its models and good practice."),
+        ("msg", "teal", "Engaging delivery", "A lively, interactive style that holds attention over lunch."),
+        ("user", "berry", "Audience fit", "Matched to your team’s level, function and learning needs."),
+        ("building", "indigo", "Workplace relevance", "Experience of workplaces like yours, and examples to match."),
+        ("monitor", "gold", "Onsite or online", "At ease leading a talk in the room or live online."),
+        ("gear", "tangerine", "Your requirements", "Matched to your goals, your timetable and your format.")]
+sec("facilitators", head("The right speaker for your team", two("Expert", "facilitators"),
+        "We match every talk with a facilitator who knows the topic, engages a lunchtime audience and suits your team.")
+    + '<ul class="klw-g3">' + "".join(f"<li class='klw-card klw-fac'{cv(t)}>{I(i, 30)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in crit) + "</ul>"
+    + gband("users", "Matched to your team", "We match facilitators to your topic, audience and setting for a relevant, engaging talk.", "Find the right facilitator", ENQ),
     "klw-sec klw-sec--tint")
-def logo(f, w, h, nm, hidden=False):
-    return (f'<li class="kaf-mq__i"' + (' aria-hidden="true"' if hidden else "") + f'><img src="{UP}{f}" alt="{"" if hidden else nm + " logo"}" '
-            f'width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
-sec("trust", head("Trusted by organisations", two("Organisations", "we have trained"),
-        "Knowles Training Institute delivers practical training for organisations across many industries. These are some of the organisations on our "
-        + ext(REVIEWS, f'published reviews page {I("arrow", 14)}', "kaf-inl"))
-    + '<div class="kaf-mq" role="region" aria-label="Client logos"><ul class="kaf-mq__track">' + "".join(logo(*x) for x in STRIP) + "".join(logo(*x, hidden=True) for x in STRIP) + "</ul></div>")
+
+# 17 PRACTICE (example programmes, no results claimed, as the leadership page; the talks named are real)
+for _t in ("Stress Management", "Building Resilience", "Work-Life Balance", "Meeting Management", "Time Management", "Handling a Difficult Customer", "Telephone Etiquette"):
+    T(_t)
+prac = [("heart", "teal", "A monthly well-being series", "Manufacturing organisation",
+         "Long shifts and tight deadlines leave staff tired and stressed.",
+         "Shift supervisors and operations staff across two sites.",
+         "A monthly series: Stress Management, Building Resilience, then Work-Life Balance.",
+         "Teams try one coping habit each month and share what works."),
+        ("clock", "tangerine", "Shorter, sharper meetings", "Financial services organisation",
+         "Meetings run long, decisions drift and calendars are full.",
+         "Team leads and their teams at the head office.",
+         "Two talks a fortnight apart: Meeting Management and Time Management.",
+         "Teams set an agenda, a time limit and clear actions for every meeting."),
+        ("users", "berry", "Calmer customer conversations", "Telecoms contact centre",
+         "Rising complaints and tense calls are wearing agents down.",
+         "Contact-centre agents and their team leaders.",
+         "Handling a Difficult Customer and Telephone Etiquette, live online.",
+         "Agents use one shared approach on calls and review hard cases together.")]
+PROWS = [("alert", "Challenge"), ("users", "Audience"), ("bulb", "Solution"), ("gear", "Application")]
+def case(i, t, nm, s_, *vals):
+    dl = "".join(f"<div><dt>{I(ri, 24)}{rk}</dt><dd>{v}</dd></div>" for (ri, rk), v in zip(PROWS, vals))
+    return f'<li class="klw-card klw-case"{cv(t)}><div class="klw-case__h">{I(i, 44)}<span><small>{s_}</small><b>{nm}</b></span></div><dl>{dl}</dl></li>'
+sec("practice", head("From learning need to workplace action", two("Lunch talks in", "practice"),
+        "Example programmes showing how lunch talks are shaped around an organisation’s needs. Illustrations of our approach, not client case studies.")
+    + '<ul class="klw-g3">' + "".join(case(*p) for p in prac) + "</ul>")
+
+# 18 INSIGHTS (the leadership idea cards, no links)
+ins = [("clock", "tangerine", "Little and often works", "Short, regular talks build more than one long training day a year."),
+       ("msgs", "teal", "Discussion makes it stick", "People remember what they talk through with their colleagues."),
+       ("target", "berry", "One idea, used this week", "A talk works best when everyone leaves with one thing to try."),
+       ("users", "indigo", "Mixed groups learn more", "Colleagues from different teams bring new views to a topic."),
+       ("pin", "gold", "Context changes application", f"Good ideas travel, but how they are applied must reflect {COUNTRY}’s workplaces.")]
+sec("insights", head("Lunch &amp; learn insights", two("Ideas that shape", "our talks"))
+    + '<ul class="klw-g3 mlt-g5">' + "".join(f"<li class='klw-card klw-ins'{cv(t)}>{gic(i, t)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in ins) + "</ul>", "klw-sec klw-sec--tint")
 
 # ================================================================ 14 ACROSS <COUNTRY> (2×2 delivery cards beside the country's one map)
 MAP = kb.country_map(os.path.dirname(HERE))
@@ -394,9 +502,11 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <p class="mlt-reqnh">What happens next</p><ol class="mlt-next">{nxt_}</ol>
 <ul class="mlt-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
 
-# ---------------------------------------------------------------- order (rules/lunch-mother-checklist.md)
-ORDER = ["hero", "featured", "topics", "what", "benefits", "problems", "pathways", "tailored", "how", "formats", "related",
-         "testimonials", "trust", "local", "cta", "faq"]
+# ---------------------------------------------------------------- order: the leadership mock-ups' 01–21 (user, 2026-12-04, All mother pages ·
+# Tweaks 2: "we did not follow the template's order of sections"): topics = 05, tailored = 14 (custom), how = 12 (delivery);
+# the enquiry (H2) after the CTA
+ORDER = ["hero", "what", "problems", "featured", "topics", "pathways", "compare", "journey", "skills", "applications", "local",
+         "how", "formats", "tailored", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="mlt-([a-z]+)"', h).group(1)
 assert sorted(map(_id, H1)) == sorted(ORDER)
 H1.sort(key=lambda h: ORDER.index(_id(h)))

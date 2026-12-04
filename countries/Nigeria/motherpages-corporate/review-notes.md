@@ -62,3 +62,20 @@ User: *"can you reduce the padding above the heading block in all Nigeria pages?
 - User, same message: *"Don't include hero breadcrumbs for new countries. Leave Yoast's hidden breadcrumb listing … alone.
   Add them as a rule."* → `shared/rules/design-rules.md` U36; the mother page checklists and both starters.
 - **Layout check** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 768 / 1440 / 1920; 320 / 375 = the known sideways chip row.
+
+## All mother pages · Tweaks 2 (2026-12-04) · live 120, sha d5e1c5a45a4e4d5a
+
+User (`/all-motherpages Nigeria tweaks`): *"Can you restructure the mother pages? It seems we did not follow the template's order of sections. If there are missing sections we did not include in the templates, please include them for all the web pages. If you have any questions about major changes, let me know."*
+Asked up front (the user invited questions on major changes), answered: **mock-up order 01–21** on all three pages · the enquiry form **after the CTA band** (FAQ → CTA → enquiry → footer) · **add all 11 missing sections** (corporate 4, lunch 7) · **remove** the sections the mock-ups do not have (the logo strip "Organisations we have trained" on all three, the corporate category cards, the lunch benefit cards).
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | order | follow the mock-up's order | the leadership mock-up numbers: popular courses take 04 (featured), the catalogue 05; the rest as the leadership page |
+| 2 | missing sections | add them | **07 Compare popular courses** (Business Writing · Delivering Service Excellence · Time Management · Creative Problem Solving Skills; rows Category · When to choose · Main purpose · Best for: the hub has no levels) · **08 Capability development journey** (Assess · Build · Collaborate · Apply · Sustain + 6 outcomes) · **09 Skills & capabilities** (6 cards tagged Core skills / Team skills / Leadership, as the pathways, + the knowledge-to-capability band → the catalogue) · **18 Insights** (5 idea cards, no links). All in the leadership parts (`kti_mother`), backgrounds alternating as the leadership page |
+| 3 | category cards, logo strip | (answer: remove) | the 14 category cards + "Not sure where to start?" card and their CSS removed (the catalogue's category list and the old `#elementor-tab-title-<tab>` links still open each category); the logo strip removed |
+
+- **Before the change:** each builder's output diffed against the live page (`kti.html`, pulled through the bridge): the same page but for the Tweaks 1 breadcrumb CSS (the live page has the block cut, the builder an override: same rendering) and, on the lunch page, the final photos (11912, 11913), which its builder did not have yet: added to `PHOTOS` with their alt text. So a whole rebuild lost no tweak.
+- **Saved** by `kti.elPut` of the rebuilt page on live 120 (9fd17fda0e32573a → 0169249521b19f79), flushed; then a second `kti.elPut` (0169249521b19f79 → d5e1c5a45a4e4d5a) after the visual check: the compare card Critical Thinking Skills → Creative Problem Solving Skills (it sat in Personal Development, the same category as Time Management). Template, Astra meta and the html · shortcode · html widgets checked (`layoutMissing` none).
+- **Report** (`kti.layoutAt`, logged out, 5 widths): clean at 768 / 1440 / 1920; 320 / 375 = the known sideways chip row. New sections checked at 1440: compare cards 519px each, insight titles all 2 lines.
+- **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11870 with reCAPTCHA, no WPForms, no duplicate ids, 283 links, 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders (`ORDER`, sections) and `DESIGN.md`. Not a rule yet: the product checklists and the starters keep the Afghanistan order and their own section sets (say "rule" to make the mock-up order and the 21 sections the default of every mother page, checklists and starters).

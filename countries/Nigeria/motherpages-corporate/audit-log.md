@@ -15,3 +15,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live hub 120; the d
 | 9 | 2026-12-03 | 4 | Draft 11871 moved to the trash (user: "delete the draft page"; not deleted permanently); live 120 unchanged (sha ffc06ec952e831f7, featured 8490); later tweaks go on 120 | draft trashed |
 | 10 | 2026-12-04 | 3 | All mother pages · Tweaks 1: hero breadcrumb removed (markup + CSS), copy padding-top 50px so the hero keeps its height; report clean (sha 522f99f553dafbda) | **live** |
 | 11 | 2026-12-04 | 3 | All mother pages · Tweaks 1 follow-up: hero copy padding-top 50 → 16px (eyebrow 40px from the hero top), user: too much padding (sha 9fd17fda0e32573a) | **live** |
+| 12 | 2026-12-04 | 3 | All mother pages · Tweaks 2: sections in the mock-up order 01–21, enquiry after the CTA; 4 mock-up sections added (compare, journey, skills, insights), category cards and logo strip removed; rebuilt by `kti.elPut`, then the compare card fix (sha d5e1c5a45a4e4d5a) | **live** |

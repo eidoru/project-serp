@@ -275,3 +275,20 @@ User: *"can you reduce the padding above the heading block in all Nigeria pages?
 - User, same message: *"Don't include hero breadcrumbs for new countries. Leave Yoast's hidden breadcrumb listing … alone.
   Add them as a rule."* → `shared/rules/design-rules.md` U36; the mother page checklists and both starters.
 - **Layout check** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag.
+
+## All mother pages · Tweaks 2 (2026-12-04) · live 5739, sha a2639214f16c81fa
+
+User (`/all-motherpages Nigeria tweaks`): *"Can you restructure the mother pages? It seems we did not follow the template's order of sections. If there are missing sections we did not include in the templates, please include them for all the web pages. If you have any questions about major changes, let me know."*
+Asked up front (the user invited questions on major changes), answered: **mock-up order 01–21** on all three pages · the enquiry form **after the CTA band** (FAQ → CTA → enquiry → footer) · **add all 11 missing sections** (corporate 4, lunch 7) · **remove** the sections the mock-ups do not have (the logo strip "Organisations we have trained" on all three, the corporate category cards, the lunch benefit cards).
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | order | follow the mock-up's order of sections | the sections moved to the mock-up numbers: hero 01 · what is 02 · problems 03 · featured 04 · all courses 05 · pathways 06 · compare 07 · journey 08 · skills 09 · applications 10 · in Nigeria (map) 11 · delivery 12 · formats 13 · standard vs customised 14 · facilitators 15 · testimonials 16 · practice 17 · insights 18 · related 19 · FAQ 20 · CTA 21 · enquiry. Before: featured and the course list came right after the hero, the map near the end, the FAQ after the CTA (the Afghanistan order of Round 3) |
+| 2 | missing sections | include the mock-up sections that are missing | none missing: the page already had all 21 |
+| 3 | logo strip | (answer: remove what the mock-ups do not have) | "Organisations we have trained" removed (the testimonials keep their logos) |
+
+- **Before the change:** each builder's output diffed against the live page (`kti.html`, pulled through the bridge): the same page but for the Tweaks 1 breadcrumb CSS (the live page has the block cut, the builder an override: same rendering) and, on the lunch page, the final photos (11912, 11913), which its builder did not have yet: added to `PHOTOS` with their alt text. So a whole rebuild lost no tweak.
+- **Saved** by `kti.elPut` of the rebuilt page on live 5739 (f7ff454578512689 → a2639214f16c81fa), flushed. Template, Astra meta and the html · shortcode · html widgets checked (`layoutMissing` none).
+- **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag.
+- **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11723 with reCAPTCHA, no WPForms, no duplicate ids, 46 links, 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders (`ORDER`, sections) and `DESIGN.md`. Not a rule yet: the product checklists and the starters keep the Afghanistan order and their own section sets (say "rule" to make the mock-up order and the 21 sections the default of every mother page, checklists and starters).

@@ -46,8 +46,11 @@ Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC0
     icon and the area pill, then name, line and "View talk" below; rows of three.
   - **Topic directory** (`#mlt-topics`): area chips with counts in one row (scrolling on phones) beside the search; a grid
     of talk tiles (area colour bar on the left, area label, name, "View talk"), 3 × 4 a page, a pager under it.
-  - **Benefit and tailored cards:** round tinted icon on the left, title and line on the right (the Afghanistan lunch
-    page's tailored cards), on warm cream.
+  - **Tailored cards:** round tinted icon, title and line (the Afghanistan lunch page's tailored cards), on white.
+- **Order and sections (user, 2026-12-04, All mother pages · Tweaks 2):** the leadership mock-ups' 21 sections in their
+  order (topics = 05, how a talk runs = 12, tailored = 14); compare (first row = the talk's area), journey, skills (tagged
+  with the talk area), applications, facilitators, practice and insights in the leadership parts, in this theme. The
+  benefit cards and the logo strip were removed (not in the mock-ups).
   - **CTA band:** midnight with a photo, a row of four small feature chips under the buttons.
 
 ## Build values (read by `build-page.py`; palette A)

@@ -363,3 +363,20 @@ User: *"can you reduce the padding above the heading block in all Nigeria pages?
 - User, same message: *"Don't include hero breadcrumbs for new countries. Leave Yoast's hidden breadcrumb listing … alone.
   Add them as a rule."* → `shared/rules/design-rules.md` U36; the mother page checklists and both starters.
 - **Layout check** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at all 5 widths.
+
+## All mother pages · Tweaks 2 (2026-12-04) · live 60, sha 919690e3441388a9
+
+User (`/all-motherpages Nigeria tweaks`): *"Can you restructure the mother pages? It seems we did not follow the template's order of sections. If there are missing sections we did not include in the templates, please include them for all the web pages. If you have any questions about major changes, let me know."*
+Asked up front (the user invited questions on major changes), answered: **mock-up order 01–21** on all three pages · the enquiry form **after the CTA band** (FAQ → CTA → enquiry → footer) · **add all 11 missing sections** (corporate 4, lunch 7) · **remove** the sections the mock-ups do not have (the logo strip "Organisations we have trained" on all three, the corporate category cards, the lunch benefit cards).
+
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | order | follow the mock-up's order | the leadership mock-up numbers: topics = 05, how a talk runs = 12 (delivery), tailored = 14 (standard vs customised); tailored now on white, testimonials on cream, so the backgrounds alternate as the leadership page |
+| 2 | missing sections | add them | **07 Compare popular talks** (Active Listening · Building Resilience · Critical Thinking · Change Management, four areas; rows Area · When to choose · Main purpose · Best for) · **08 Lunch talk journey** (Start · Discuss · Try · Repeat · Embed + 6 outcomes) · **09 Skills & capabilities** (6 cards tagged with their talk area, + the band → the directory) · **10 Workplace applications** (6 functions × 4 lines + "Discuss your use cases") · **15 Expert facilitators** (6 criteria + band) · **17 Lunch talks in practice** (3 example programmes naming real talks, said to be illustrations, no results) · **18 Insights** (5 idea cards). Leadership parts in this page's theme (palette A) |
+| 3 | benefit cards, logo strip | (answer: remove) | "Why organisations run lunch talks" removed (`ben()` kept: the tailored cards use it); the logo strip removed |
+
+- **Before the change:** each builder's output diffed against the live page (`kti.html`, pulled through the bridge): the same page but for the Tweaks 1 breadcrumb CSS (the live page has the block cut, the builder an override: same rendering) and, on the lunch page, the final photos (11912, 11913), which its builder did not have yet: added to `PHOTOS` with their alt text. So a whole rebuild lost no tweak.
+- **Saved** by `kti.elPut` of the rebuilt page on live 60 (e0e538ac1a539b56 → 60a01030b4e0920c), flushed; then a second `kti.elPut` (60a01030b4e0920c → 919690e3441388a9) after the visual check: two practice card titles shortened to one line ("A monthly well-being series", "Shorter, sharper meetings"). Template, Astra meta and the html · shortcode · html widgets checked (`layoutMissing` none).
+- **Report** (`kti.layoutAt`, logged out, 5 widths): clean at all 5. New sections checked at 1440: practice rows equal (101px), insight titles all 2 lines, facilitator cards equal.
+- **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11887 with reCAPTCHA, no WPForms, no duplicate ids, 234 links, 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders (`ORDER`, sections) and `DESIGN.md`. Not a rule yet: the product checklists and the starters keep the Afghanistan order and their own section sets (say "rule" to make the mock-up order and the 21 sections the default of every mother page, checklists and starters).

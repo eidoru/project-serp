@@ -17,15 +17,18 @@ remove the handwritten taglines in all sections."* The page is built on the refe
   amber, glass fact chips · eyebrows with a short bar, H2 with an amber second half · compact picture cards (a deep-green strip
   with a two-tone drawing per course on the left, text on the right) · area list (All + 9 areas) beside a numbered, paged course list with search, both the same height · stage cards, glass pathway cards,
   dark-headed compare cards, journey steps as one-row cards, step panels, a dark-headed formats table · deep-green card
-  bands with an amber glow · "real feedback" cards (white logo band on top, quote, organisation; rows lined up) and big logo tiles in a
-  slow strip · delivery cards beside the floating country map (no card), legend under it · a deep-green range band with a
+  bands with an amber glow · "real feedback" cards (white logo band on top, quote, organisation; rows lined up) · delivery cards beside the floating country map (no card), legend under it · a deep-green range band with a
   photo · FAQ in two columns · the enquiry form card beside one deep-green panel with no photo (heading, three real facts,
   "Ask us about" chips, a "What happens next" timeline, contacts in a glass box). Cards in a row share their row lines where they hold rows (practice, feedback: subgrid); where one title wraps more than the rest, that title is shortened instead (insights, Tweaks 6).
 - **Tweaks 4 (2026-12-02):** icons on the featured cards are Phosphor duotone (MIT), white + amber · hero H1 "Leadership
   Training / Courses in Nigeria", the photo blended by a long eased fade (no blurred copy: it doubled the image) · capability cards
   numbered 01–04 · problem cards with a tinted "Recommended course" footer · related cards with a round arrow · feedback
   cards with the logo beside the name · FAQ numbered on a tinted band · course list pager (dots) under the list.
-- **Dropped:** handwritten taglines (user), skyline backdrops, the section photos the reference has no place for, the hero breadcrumb (user, 2026-12-04, all three mother pages; U36): the hero copy has a 16px top padding, the eyebrow 40px from the hero top.
+- **Order (user, 2026-12-04, All mother pages · Tweaks 2):** the mock-ups' numbers 01–21 (hero · what is · problems · featured ·
+  all courses · pathways · compare · journey · skills · applications · in Nigeria · delivery · formats · standard vs customised ·
+  facilitators · testimonials · practice · insights · related · FAQ · CTA), then the enquiry; white and tinted backgrounds
+  alternate. The corporate and lunch mother pages follow the same 21 sections.
+- **Dropped:** the organisations' logo strip (user, 2026-12-04: not in the mock-ups), handwritten taglines (user), skyline backdrops, the section photos the reference has no place for, the hero breadcrumb (user, 2026-12-04, all three mother pages; U36): the hero copy has a 16px top padding, the eyebrow 40px from the hero top.
 
 ## Build values (read by `build-page.py`)
 From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-12-02): `#034836` (3.2 %) and `#065C40` are the

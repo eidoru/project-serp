@@ -28,3 +28,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 5739; the
 | 22 | 2026-12-03 | 3 | Tweaks 7: "+234" drawn as a read-only input over Forminator's (script + CSS), level with the phone placeholder/number at every scale tested (28/28); report clean, 768 = known insights flag (sha 946d3c438e4e9358) | **live** |
 | 23 | 2026-12-04 | 3 | All mother pages · Tweaks 1: hero breadcrumb removed (markup + CSS), copy padding-top 50px so the hero keeps its height; report clean (sha 843ea6e0ad304fee) | **live** |
 | 24 | 2026-12-04 | 3 | All mother pages · Tweaks 1 follow-up: hero copy padding-top 50 → 16px (eyebrow 40px from the hero top), user: too much padding (sha f7ff454578512689) | **live** |
+| 25 | 2026-12-04 | 3 | All mother pages · Tweaks 2: sections in the mock-up order 01–21, enquiry after the CTA; logo strip removed; rebuilt by `kti.elPut` (sha a2639214f16c81fa) | **live** |
