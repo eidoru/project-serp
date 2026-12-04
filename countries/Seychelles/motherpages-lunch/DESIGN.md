@@ -41,16 +41,31 @@ Not proposed: the Afghanistan lunch page's violet (the guide: only if the user p
 (that domain's own lunch theme).
 
 ## Look (palette A)
+**The Seychelles leadership page's look in this palette** (user, 2026-12-04, Tweaks 1: *"match Seychelles's design but
+with a different color palette … the overall vibe. But keep our current structure … we have elements where we use
+gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK`:
+- **No colour gradients:** every gradient background is one flat colour; only the fades that blend a photo in stay
+  (selectors with `__bg`, `__ph`, `::after`, masks). The build asserts it.
+- **Icons:** line icons (stroke 2, round caps), as the leadership page's, in 14px-radius tiles tinted with the icon's
+  colour (13 %), the icon in that colour; never gradient circles or the filled card art.
+- **Hero:** light: warm sand `#FCF7F2` fading over the photo from the left, plum H1 with "in Seychelles" in hibiscus,
+  hibiscus eyebrow and sub line, a floating white facts bar (thin line, soft shadow, dividers, 30px icons in hibiscus · palm
+  · amber · indigo). Buttons as the leadership hero: **"Browse All Talks →"** (solid hibiscus) and **"Help Me Choose a
+  Talk"** (plum outline on white), 7px radius, weight 600.
+- **Cards:** white, 1px `#EBD7E0` line, 14–16px radius, soft shadow; on hover they lift 3px with a shadow in the card's
+  colour. No glass or blur. Table heads pale (`#F8E9EF`, plum text).
+- **Dark parts in flat plum `#2D1B3D`:** the CTA band (its photo fades in from plum), the "Not sure"/"Planning a series"
+  bands, the compare card heads, the enquiry side panel.
 - **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's, already loaded by the theme).
-- **From the leadership structure, recoloured:** plum photo hero (photo right, copy beside it), white H1 with "in
-  Seychelles" in mango, a mango pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a hibiscus second half)
-  · the area colours on cards and tags · FAQ in two columns · the enquiry form card beside one plum panel.
+- **From the leadership structure, recoloured:** section heads (eyebrow + H2 with a hibiscus second half, flat) · the
+  area colours on cards and tags · FAQ in two columns · the enquiry form card beside one plum panel.
 - **Local section (`#mlt-local`) as the Seychelles leadership page's** "in the Seychelles context": 4 cards beside a photo
   and the places line ("Also available in …"), **no map** (default; `section-map.md` → open question 6). Built 2026-12-04 as
   `build-page.py`'s own classes: `.mlt-loc` (grid: `.mlt-ways` 2×2 `kaf-way` cards · `.mlt-lph` photo, cover, radius 20) and
   `.mlt-places` (white pill-box under both); one column from 1023px; the photo hidden on phones.
-- **This page's own card layouts** (the starter's `OWN` layer): featured picture cards with the strip on top (plum strip,
-  white + mango icon, area pill), the topic directory (area chips with counts + search + paged talk tiles), tailored
+- **This page's own card layouts** (the starter's `OWN` layer): featured picture cards with the strip on top (since
+  Tweaks 1 the leadership featured banner in plum: the area's white line icon 54px with a mango spark, flat hills in the
+  area colour · hibiscus · deep hibiscus, a white pill with the area icon in a tinted dot), the topic directory (area chips with counts + search + paged talk tiles), tailored
   cards with a round tinted icon, the CTA band's row of four feature chips.
 
 ## Build values (read by `build-page.py`; palette A; written at Intake, applied at Stage 2)
@@ -62,7 +77,7 @@ gold → granite.
 |---|---|---|
 | `VARS` | `{"deep": "#2D1B3D", "deep2": "#1F1230", "navy": "#2D1B3D", "ink": "#3D3442", "mut": "#6B6070", "bg": "#FCF7F2", "tint": "#F8E9EF", "line": "#EBD7E0", "primary": "#B12F67", "accent": "#A12A5D", "sun": "#FFB547", "tangerine": "#B12F67", "teal": "#2E7D4F", "berry": "#A15C00", "indigo": "#4A4FC7", "gold": "#5A6470"}` | colours of this page's own layer |
 | `THEME` | `{"#034836": "#2D1B3D", "#065c40": "#2E7D4F", "#0b5640": "#1F1230", "#0f2235": "#2D1B3D", "#33424f": "#3D3442", "#5f6d78": "#6B6070", "#f9fbfa": "#FCF7F2", "#eef5f1": "#F8E9EF", "#dcebf0": "#F8E9EF", "#d3e0d9": "#EBD7E0", "#e3a21a": "#FFB547", "#b8740c": "#A12A5D", "#c27c0e": "#B12F67", "#f2b33d": "#FFB547", "#3d3fb8": "#4A4FC7", "#e5534b": "#A15C00", "#d2413a": "#A15C00", "#1c9d84": "#2E7D4F"}` | the leadership starter's named colours → this theme. **Stage 2:** the builder's `theme()` hue rules become: greens (h 140–185) → plum (h 271, same lightness, sat ≤ .40), pale greens (L > .85) → warm sand (h 30), dark ambers (h 25–50, L < .5) → hibiscus (h 334), light ambers → mango (h 36); the map colours line (`map_css`) goes with the map (none by default) |
-| `ICONS` | `{"g": "#FFFFFF", "g2": "#FFB547", "d": "#2D1B3D"}` | the card art: glyph, second tone, cut-outs (white + mango on plum) |
+| `ICONS` | `{"g": "#FFFFFF", "g2": "#FFB547", "d": "#2D1B3D"}` | the card art's colours: **not used since Tweaks 1** (line icons instead) |
 | `ROT` | `["tangerine", "teal", "berry", "indigo", "gold"]` | area colour rotation (slots: hibiscus, palm, amber, indigo, granite) |
 | `ZONE` | `["tangerine", "teal", "berry", "indigo", "gold", "tangerine"]` | map region colours (only if the user wants a map) |
 

@@ -137,10 +137,12 @@ def pic(slot, pos="center", hero=False):
             f'width="{w}" height="{h}" {load} decoding="async" style="object-position:{pos}"></picture>')
 
 
-G = D["ICONS"]
-def ART(name, size=64):
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-            f'{ca.ICONS[name](G["g"], G["g2"], G["d"])}</svg>')
+# the featured strip (Tweaks 1, user 2026-12-04: "icon sets … similar in design to … Seychelles's leadership icons"): the
+# leadership page's featured banner in this theme: the area's LINE icon in white with a mango spark, flat hills at the foot
+# (area colour · hibiscus · deep hibiscus); the filled card art (kti_cardart) is no longer used on this page
+HILLS = ('<svg class="mlt-hills" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+         '<path class="mlt-h1" d="M0 30C50 14 95 16 140 27s100 17 160-5V60H0z"/><path class="mlt-h2" d="M0 42C60 30 120 32 170 40s90 11 130-2V60H0z"/>'
+         '<path class="mlt-h3" d="M0 51C70 45 140 46 200 51s70 4 100 0V60H0z"/></svg>')
 
 
 H1, H2 = [], []
@@ -158,7 +160,7 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "55% 
 <h1 id="mlt-h1"><span class="mlt-l">{H1_LEAD}</span> <span class="mlt-l"><span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Practical lunchtime learning for {DEMONYM} organisations</p>
 <p class="klw-hero__p">Sixty-minute talks on {N} workplace topics, from communication and well-being to leadership and customer service. Delivered onsite at your office or live online, and short enough to fit the working day.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{TOP}">Browse all {N} topics</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Request a proposal</a></div></div>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{TOP}">Browse All Talks {I("arrow", 18)}</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Help Me Choose a Talk</a></div></div>
 <ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
 # ================================================================ 2 FEATURED (picture cards, strip on top)
@@ -171,7 +173,8 @@ feat = [("Presentation Skills", "Plan, structure and deliver a talk with confide
 assert len({T(n)["area"]["key"] for n, _ in feat}) == 6, "six areas"
 def fcard(name, line):
     t = T(name); a = t["area"]
-    inner = (f'<span class="mlt-fc__top">{ART(a["art"])}<span class="mlt-pill"><i></i>{a["short"]}</span></span>'
+    inner = (f'<span class="mlt-fc__top"><span class="mlt-pill"><span class="mlt-pdot">{I(a["icon"], 13)}</span>{a["short"]}</span>'
+             f'<span class="mlt-fc__art">{I(a["icon"], 54)}<span class="mlt-spark">{I("spark", 20)}</span></span>{HILLS}</span>'
              f'<span class="mlt-fc__b"><b>{t["name"]}</b><small>{line}</small><em>View talk {I("arrow", 16)}</em></span>')
     return "<li>" + ext(t["url"], inner, "mlt-fc").replace("<a ", f"<a{cv(a['tone'])} ", 1) + "</li>"
 sec("featured", head("Featured topics", two("Start with these", "lunch talks"),
@@ -643,7 +646,95 @@ window.addEventListener('load',fit);window.addEventListener('resize',fit);if(doc
 })();
 </script>"""
 
-CSS = M.css + OWN
+# ================================================================ THE SEYCHELLES LEADERSHIP LOOK (Tweaks 1, user 2026-12-04)
+# "I want you to match Seychelles's design but with a different color palette. When I mean design, I mean the overall vibe.
+# But keep our current structure. Like currently, we have elements where we use gradients whereas leadership doesn't."
+# So, over the structure and the theme above: (1) no colour gradients: every gradient background becomes one flat colour (its
+# base layer's first stop), except the fades that blend a photo in (__bg, __ph, ::after overlays); (2) the leadership page
+# 10624's parts in palette A: rounded-square icon tiles with a tinted fill and a line icon in the area colour, white cards
+# with a thin line and a soft shadow that lift 3px, 7px-radius buttons (solid hibiscus + navy-outline style in plum), pale
+# table heads, the featured banner (line icon, spark, flat hills), plain plum panels.
+_KEEP = re.compile(r"__bg|__ph|klw-ph|::after|mask")
+def flat(css):
+    def rule(m):
+        sel, body = m.group(1), m.group(2)
+        if "gradient" not in body or _KEEP.search(sel):
+            return m.group(0)
+        def solid(d):
+            base = re.split(r",(?=\s*(?:repeating-)?(?:linear|radial|conic)-gradient)", d.group(2))[-1]
+            stops = re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|var\(--[\w-]+\)|color-mix\((?:[^()]|\([^()]*\))*\)", base)
+            imp = "!important" if "!important" in d.group(2) else ""
+            return f"{d.group(1)}:{stops[0] if stops else 'transparent'}{imp}"
+        return sel + "{" + re.sub(r"(background(?:-image)?)\s*:\s*([^;}]*gradient[^;}]*)", solid, body) + "}"
+    return re.sub(r"([^{}]*)\{([^{}]*)\}", rule, css)
+
+LOOK = r"""
+/* ---------------------------------------------------------------- the Seychelles leadership look, palette A (Tweaks 1) */
+.mlt-page.klw .klw-gic,.mlt-page.klw .klw-tile3d,.mlt-page.klw .mlt-ben__ic{border-radius:14px;background:color-mix(in srgb,var(--c,@primary@) 13%,#fff);color:var(--c,@primary@);box-shadow:none}
+.mlt-page.klw .klw-gic svg,.mlt-page.klw .klw-tile3d svg,.mlt-page.klw .mlt-ben__ic svg{width:56%;height:56%}
+.mlt-page.klw .klw-tick2{background:var(--c);box-shadow:none}
+.mlt-page.klw .klw-gband__ic{border-radius:14px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.mlt-page.klw .klw-card,.mlt-page.klw .klw-path,.mlt-page.klw .mlt-ben,.mlt-page.klw .mlt-tile,.mlt-page.klw .klw-glass,.mlt-page.klw .klw-glass>li{-webkit-backdrop-filter:none;backdrop-filter:none}
+.mlt-page.klw .klw-card,.mlt-page.klw .klw-path,.mlt-page.klw .mlt-ben{border:1px solid @line@;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(45,27,61,.06)}
+.mlt-page.klw .klw-path__top{margin:0;border-radius:0;background:color-mix(in srgb,var(--c) 8%,#fff)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .mlt-page.klw .klw-card,.mlt-page.klw .klw-path,.mlt-page.klw .mlt-ben{transition:transform .15s,box-shadow .15s}
+ .mlt-page.klw :is(.klw-card,.klw-path,.mlt-ben):hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px color-mix(in srgb,var(--c,@primary@) 45%,transparent)}
+}
+.mlt-page.klw .klw-glass{border:1px solid @line@;background:#fff;box-shadow:0 10px 24px -16px rgba(45,27,61,.3)}
+/* buttons: the leadership .btn (7px radius, 600 weight); solid hibiscus + plum outline on light, white outline on plum */
+.mlt-page.klw .klw-hbtn{height:auto;padding:14px 22px;border-radius:7px;font-size:15.5px;font-weight:600;line-height:1.3;gap:10px}
+.mlt-page.klw .klw-hbtn--fill{background:@primary@;color:#fff!important;box-shadow:0 8px 18px color-mix(in srgb,@primary@ 25%,transparent)}
+.mlt-page.klw .klw-hbtn--fill:hover{background:@accent@;transform:translateY(-1px)}
+.mlt-page.klw .klw-hero .klw-hbtn--line{border:1.5px solid @navy@;background:#fff;color:@navy@!important}
+.mlt-page.klw .klw-hero .klw-hbtn--line:hover{background:@tint@}
+.mlt-page.klw .klw-gband__btn,.mlt-page.klw .klw-btn{border-radius:7px;font-weight:600}
+.mlt-page.klw .klw-gband,.mlt-page.klw .klw-gband__in{border-radius:16px;box-shadow:none}
+.mlt-page.klw .klw-gband__in{border:0;background:@deep@}
+/* hero: light, as the leadership hero (the photo on the right, a warm-sand fade behind the copy, a floating white facts bar) */
+.mlt-page.klw .klw-hero{background:@bg@}
+.mlt-page.klw .klw-hero__bg::after{background:linear-gradient(90deg,rgba(252,247,242,.97) 0,rgba(252,247,242,.93) 34%,rgba(252,247,242,.6) 48%,rgba(252,247,242,0) 62%)}
+.mlt-page.klw .klw-hero__eye{color:@accent@!important;border-color:@accent@}
+.mlt-page.klw .klw-hero #mlt-h1{color:@navy@!important}
+.mlt-page.klw .klw-hero #mlt-h1 .mlt-l>span{color:@primary@!important}
+.mlt-page.klw .klw-hero__sub{color:@accent@!important}
+.mlt-page.klw .klw-hero__p{color:@ink@!important}
+.mlt-page.klw .klw-hfacts{padding:8px 6px;border:1px solid @line@;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px -22px rgba(45,27,61,.5);gap:0!important}
+.mlt-page.klw .klw-hfacts li{position:relative;border:0!important;background:none!important;box-shadow:none!important;color:@navy@!important;font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mlt-page.klw .klw-hfacts li+li::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:@line@}
+.mlt-page.klw .klw-hfacts svg{width:30px;height:30px;stroke-width:1.9;color:@primary@}
+.mlt-page.klw .klw-hfacts li:nth-child(2) svg{color:@teal@}
+.mlt-page.klw .klw-hfacts li:nth-child(3) svg{color:@berry@}
+.mlt-page.klw .klw-hfacts li:nth-child(4) svg{color:@indigo@}
+/* the CTA photo fades into plain plum (the leadership layer's fade began in its green) */
+.mlt-page.klw .kaf-cta__ph::after{background:linear-gradient(90deg,@deep@ 0,rgba(45,27,61,.88) 14%,rgba(45,27,61,.5) 34%,rgba(45,27,61,0) 62%)}
+/* pale table heads, as the leadership formats table */
+.mlt-page.klw .klw-fmt thead th{background:@tint@!important;color:@navy@!important}
+.mlt-page.klw .klw-fmt thead th *{color:@navy@}
+/* featured: the leadership banner in plum (line icon + spark, flat hills, a white pill with the area icon) */
+.mlt-page .mlt-fc{border-radius:16px;box-shadow:0 10px 24px -16px rgba(45,27,61,.3)}
+.mlt-page .mlt-fc:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px color-mix(in srgb,var(--c) 50%,transparent)}
+.mlt-page .mlt-fc__top{height:148px;background:@deep@}
+.mlt-page .mlt-fc__top::after{content:none}
+.mlt-page .mlt-fc__art{position:relative;z-index:1;margin-top:-14px;color:#fff;line-height:0}
+.mlt-page .mlt-fc__art>svg{width:54px;height:54px;stroke-width:1.8;filter:none}
+.mlt-page .mlt-fc:hover .mlt-fc__art>svg{transform:none}
+.mlt-page .mlt-spark{position:absolute;right:-22px;top:-8px;color:@sun@;transform:scaleX(-1)}
+.mlt-page .mlt-spark svg{width:20px;height:20px;stroke-width:2.4;filter:none}
+.mlt-page .mlt-fc__top svg.mlt-hills{position:absolute;z-index:0;left:0;right:0;bottom:0;width:100%;height:46px;filter:none}
+.mlt-page .mlt-h1{fill:var(--c);fill-opacity:.85}
+.mlt-page .mlt-h2{fill:@primary@}
+.mlt-page .mlt-h3{fill:@accent@}
+.mlt-page .mlt-pill{top:10px;left:10px;gap:7px;padding:3px 11px 3px 3px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.9)}
+.mlt-page .mlt-pdot{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+.mlt-page .mlt-pdot svg{width:13px;height:13px;stroke-width:2.4}
+"""
+for k, v in V.items():
+    LOOK = LOOK.replace(f"@{k}@", v)
+assert "@" not in re.sub(r"@container|@media", "", LOOK), "a colour in the look layer has no VARS value"
+
+CSS = flat(M.css + OWN) + LOOK
+assert not re.search(r"background(?:-image)?\s*:[^;}]*gradient", re.sub(r"[^{}]*(?:__bg|__ph|klw-ph|::after|mask)[^{}]*\{[^{}]*\}", "", CSS)), "a colour gradient is left"
 assert not re.search(r"#0(34836|65c40|b5640)|#e3a21a|#f9fbfa", CSS, re.I), "a leadership colour reached the page"
 
 # ---------------------------------------------------------------- write: three widget parts joined by the markers
