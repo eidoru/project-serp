@@ -20,3 +20,16 @@ Live 10624 untouched (b1d8521f6809ba1e) until "push to live".
 **Push 1 (2026-12-04, user: "Push to live"):** live 10624 backed up to `live-page.json`, then draft 15039 pushed onto it
 (rawSha b1d8521f6809ba1e → acb754e9e48e7c8f). The public page shows 1240px and no gap above the hero at 5 widths. Draft
 15039 stays the working copy: later tweaks go there, then push again (`expectLive` acb754e9e48e7c8f).
+
+**Follow-up (same session, on the draft only):** *"Can you find a better wide hero image?"* → the Media Library's wide
+photos (≥1600px, ratio ≥ 1.6) looked at; three options saved one under the other on draft 15039, each under a navy
+*Option A/B/C* bar (the copies' H1 is a styled `<p>`, so the page keeps one H1):
+- **A · 12302** `21st-century-skills-seychelles-hero-v2-scaled.webp` (2560×918, the widest): a leader standing over a team at a
+  long table; plain wall on the left behind the text, people on the right. Recommended.
+- **B · 12290** `21st-century-skills-seychelles-who-bg.webp` (1915×821): a manager and colleagues at a standing table, sea view.
+- **C · 12292** `21st-century-skills-seychelles-apply-bg.webp` (1913×822): a team at a round table, shutters open on the sea; the
+  left-hand person sits partly under the text fade.
+Was 15045 `sc-lead-hero.webp` (2400×1000). All three are also used on the 21st Century Skills course draft 12180. New sha
+**39122b8680ab5445**; live 10624 untouched (acb754e9e48e7c8f).
+**Still open:** which option → default: none until the user picks (the next round keeps the pick, removes the other two
+and the bars, then push on the user's word).
