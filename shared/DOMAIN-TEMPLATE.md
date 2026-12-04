@@ -183,7 +183,7 @@ otherwise; note any other answer here with its date.
 | Field | Value |
 |---|---|
 | Status | not started |
-| Page title (= H1) | Lunch Talks in <Country> |
+| Page title (= H1) | Lunch & Learn Talks in <Country> |
 | Live page URL | https://<country>.knowlesti.com/lunch-talks-in-<country-slug>/ |
 | Live post ID | ← the existing lunch talks hub, look it up (Stage 0); never edited until the user says "push to live" |
 | Live page builder | (Elementor / Avada Code Block / other: how the live hub is stored; Nigeria: Elementor text-editor widgets, one A–Z list of talks with prices, WPForms download + contact forms) |

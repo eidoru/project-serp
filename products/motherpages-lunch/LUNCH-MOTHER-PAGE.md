@@ -21,7 +21,7 @@ lists what to read. This file holds only what is special to the lunch mother pag
   **Not the `lunch-talks` product:** `/lunch-talk` builds one talk page (the staging post); this product is the hub
   that lists them all.
 - **Two pages**, as the leadership mother page (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → About): a **draft
-  page** the agent creates (`lunch-talks-in-<country>-draft`, title "Lunch Talks in <Country> (Draft)"), where every
+  page** the agent creates (`lunch-talks-in-<country>-draft`, title "Lunch & Learn Talks in <Country> (Draft)"), where every
   change is saved; the **live hub**, backed up at Stage 1 and untouched until the user says **"push to live"**.
 - **No mock-ups** (user, 2026-12-03). **Structure:** the domain's leadership mother page (its sections, order, section
   heads, hero layout, FAQ, map block, enquiry block). **Theme:** wholly its own: another palette and other card layouts
@@ -104,7 +104,7 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 | Topic | Lunch mother page |
 |---|---|
 | Page | the domain's lunch talks hub; draft first, "push to live" onto it |
-| H1 | "Lunch Talks in [Country]" (Nigeria: **"Lunch & Learn Talks in Nigeria"**, user 2026-12-03; then the pill reads "Corporate lunchtime talks") (the hub's title; two lines, "in [Country]" in the highlight colour); eyebrow "Corporate lunch & learn talks" (U23: product label). Open question: "Corporate Lunch & Learn Talks in [Country]" (Afghanistan's wording) |
+| H1 | **"Lunch & Learn Talks in [Country]"** (user, 2026-12-04: "Lunch & Learn Talks", every domain, as Nigeria since 2026-12-03; the pill then reads "Corporate lunchtime talks") (the hub's title; two lines, "in [Country]" in the highlight colour); eyebrow pill "Corporate lunchtime talks" (U23: product label, not repeating the H1) |
 | Look | the leadership page's **structure**, **its own theme** (palette + card layouts: About the look) |
 | Sections | 16 + enquiry + footer (`rules/lunch-mother-checklist.md`); the leadership-only sections (compare, journey, skills, insights, applications, facilitators, practice, custom) are left out; *tailored*, *benefits* and *how a talk runs* are this page's |
 | Talks | every talk of the hub, in this page's areas, from `P/talk-catalogue.md` (the build's only source); no levels, no prices |
@@ -122,7 +122,7 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 |---|---|---|
 | 1 | Structure | the domain's leadership mother page (no mock-ups) |
 | 2 | Theme | palette A of `P/DESIGN.md` → *Theme* (proposed at Stage 1; Nigeria: midnight navy, tangerine and sunflower on warm cream) and the lunch card layouts |
-| 3 | Draft | a new draft page, slug `lunch-talks-in-<country>-draft`, title "Lunch Talks in <Country> (Draft)" |
+| 3 | Draft | a new draft page, slug `lunch-talks-in-<country>-draft`, title "Lunch & Learn Talks in <Country> (Draft)" |
 | 4 | Live page | backed up at Stage 1, untouched until "push to live"; the push keeps its title, slug and Yoast title |
 | 5 | Talks | every talk of the live hub, A–Z; names without "Lunch Talk / Corporate Talk / Lunch & Learn Talk in <Country>", tidied (`hub-talks.py`), the hub's name kept in the catalogue where it differs |
 | 6 | Areas | the ~10 areas `hub-talks.py` suggests, every row checked at Stage 1; one new line each (an open question) |
@@ -160,7 +160,7 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 ### Stage 2
 - **The starter:** `products/motherpages-lunch/tools/starter-build.py` (made 2026-12-04 from Nigeria's builder, user:
   "Make the lunch mother page starter"). Copy it to `P/build-page.py` and change only the domain's own, as its docstring
-  lists: `DEMONYM`, `H1_LEAD` (the checklist's "Lunch Talks"; Nigeria's user chose "Lunch &amp; Learn Talks"), the stand-in
+  lists: `DEMONYM`, `H1_LEAD` ("Lunch &amp; Learn Talks", the checklist's, user 2026-12-04), the stand-in
   photos, the reviews' logos, `AREA_META` if the catalogue has other areas, and any talk named in the sections that the
   domain's hub lacks. The theme comes from `P/DESIGN.md`; the structure from the domain's leadership builder (else the
   leadership starter). Test it: `python3 -I products/motherpages-lunch/tools/starter-build.py <Country> <out.html>`.

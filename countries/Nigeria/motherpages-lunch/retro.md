@@ -13,3 +13,4 @@
   as the guide asks after sign-off. Built for Nigeria it gives the live page 60 (sha 919690e3441388a9) but for the
   domain's own parts: stand-in photos instead of the finals (11912, 11913), H1 "Lunch Talks" (the checklist's) instead of
   this site's "Lunch & Learn Talks" (user, 2026-12-03).
+- **H1 default** (user, 2026-12-04: "Lunch & Learn Talks"): every domain's lunch mother page is *Lunch & Learn Talks in <Country>*, as this one: the starter (`H1_LEAD`), the checklist, the guide, `PROMPT.md` and `shared/DOMAIN-TEMPLATE.md` changed. The starter now builds this page's H1.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""STARTER builder: Lunch mother page ("Lunch Talks in <Country>", products/motherpages-lunch). Made 2026-12-04 (user:
+"""STARTER builder: Lunch mother page ("Lunch & Learn Talks in <Country>", products/motherpages-lunch). Made 2026-12-04 (user:
 "Make the lunch mother page starter") from the first finished builder, Nigeria's
 (countries/Nigeria/motherpages-lunch/build-page.py, live 60, sha 919690e3441388a9), as LUNCH-MOTHER-PAGE.md → Stage 2 says.
 
@@ -79,7 +79,7 @@ FORM_ID = S.number("enquiry form id")
 REVIEWS = "https://knowlesti.sg/knowles-training-institute-reviews/"
 CITIES = [c.strip() for c in re.sub(r"\(\d+\).*", "", S.field("cities")).split(":", 1)[1].split(",")]
 DEMONYM = "Nigerian"                                       # the domain's own word for its people and organisations
-H1_LEAD = "Lunch Talks"         # the H1 is "<H1_LEAD> in <Country>": the checklist's; Nigeria: "Lunch &amp; Learn Talks" (user, 2026-12-03)
+H1_LEAD = "Lunch &amp; Learn Talks"   # the H1 is "<H1_LEAD> in <Country>" (user, 2026-12-04: every domain, as Nigeria)
 ext = kb.ext
 I, two, head = M.I, M.two, M.head
 def cv(t):                     # this page's area colours (CSS variables in OWN), not the leadership tone names

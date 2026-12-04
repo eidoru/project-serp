@@ -11,7 +11,7 @@ first) and a **theme of its own** (palette and card layouts), proposed at Intake
 /motherpages-lunch <Country> — new job.
 Answers (leave a line out to use the default):
 - Theme: palette A as proposed (default) | <colours you want> | Afghanistan's violet
-- H1: "Lunch Talks in <Country>" (default) | "Corporate Lunch & Learn Talks in <Country>"
+- H1: "Lunch & Learn Talks in <Country>" (default, user 2026-12-04) | "Lunch Talks in <Country>" | <another>
 - Areas: as the tool suggests, checked (default) | <renames, merges>
 - Featured six: as the agent picks (default) | <six talk names>
 - Prices: none on the page (default) | show the hub's prices
