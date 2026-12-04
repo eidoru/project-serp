@@ -20,3 +20,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live hub 60; the dr
 | 14 | 2026-12-03 | 4 | Yoast check (user): live 60 title/breadcrumb set to the H1 by `kti.seoMeta` (user: "Yes, match the H1"); printed title "Lunch & Learn Talks in Nigeria - Knowles Training Institute Nigeria", sha 1277122e2b4aa45c | live |
 | 15 | 2026-12-03 | 4 | Draft 11888 moved to the trash (user: "delete the draft page"); later tweaks edit live 60, sha 1277122e2b4aa45c | draft trashed |
 | 16 | 2026-12-04 | 3 | All mother pages · Tweaks 1: hero breadcrumb removed (markup + CSS), copy padding-top 50px so the hero keeps its height; report clean (sha 77f4b34ceedb6f8f) | **live** |
+| 17 | 2026-12-04 | 3 | All mother pages · Tweaks 1 follow-up: hero copy padding-top 50 → 16px (eyebrow 40px from the hero top), user: too much padding (sha e0e538ac1a539b56) | **live** |

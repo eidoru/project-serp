@@ -8,6 +8,7 @@ without new mock-ups, the Nigeria page's `DESIGN.md` re-coloured for the domain.
 - Placeholders: `[Country]` · `[N]` = the real number of leadership courses on the domain (`P/course-catalogue.md`).
 - Every section except the hero: small uppercase eyebrow with a short line + H2 + intro. **No section numbers** (D1:
   the mock-ups' big "01"…"22" go). One H1 only.
+- **No breadcrumb** in the hero or anywhere on the page (`shared/rules/design-rules.md` U36, user 2026-12-04); Yoast's breadcrumb title and hidden schema stay.
 - **Courses are real:** every course name on the page is a course page of the domain, linked (`P/course-catalogue.md`).
   The mock-up names ("Transforming a Manager to Leader", "Coaching for Leaders"…) are replaced by the closest real course.
 - **Proof is real** (`shared/rules/content-rules.md` → Honesty): no invented counts, ratings, reviewers or results.

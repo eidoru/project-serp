@@ -47,7 +47,7 @@ lists what to read. This file holds only what is special to the leadership mothe
 Its HTML and CSS are saved in `reference/afghanistan-reference.html` (read 2026-12-02, sha 3d50f52e48340b7e; Elementor +
 Astra, root `.klw` + the page's `.kaf-` blocks). Use it for the **structure** (which sections, in which order, how each
 is laid out) and the **enquiry form's format**; never its palette or fonts: each domain keeps its own look
-(`P/DESIGN.md`). Its sections: hero (breadcrumb, 2 buttons, 4 facts) · popular courses (5 picture cards) · all N courses
+(`P/DESIGN.md`). Its sections: hero (breadcrumb: **not ours**, U36; 2 buttons, 4 facts) · popular courses (5 picture cards) · all N courses
 (area list left, numbered course list right) · client feedback (3 quotes) · organisations (logo strip) · flexible
 delivery (4 ways + map + cities) · range CTA (navy band, 2 buttons) · FAQ (two columns of five) · enquiry ("Let's plan
 training for your leaders": form + contact panel). Read the saved file, never the live page again (it may change).

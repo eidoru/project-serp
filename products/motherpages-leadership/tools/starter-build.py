@@ -173,9 +173,8 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 # ================================================================ §1 HERO (the reference's hero)
 hfacts = [("users", "Emerging to senior leaders"), ("monitor", "Onsite, virtual or blended"), ("pin", f"Delivered across {COUNTRY}"),
           ("spark", "Customised to your organisation")]
-crumbs = [("Home", SITE + "/"), ("Corporate Training Courses", HUB)]
 sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 30%", hero=True)}</div>
-<div class="klw-wrap klw-hero__in"><nav class="kaf-bc" aria-label="Breadcrumb"><ol>{"".join(f"<li>{ext(u, t)}{I('chevr', 14)}</li>" for t, u in crumbs)}<li aria-current="page">Leadership Training Courses in {COUNTRY}</li></ol></nav>
+<div class="klw-wrap klw-hero__in">
 <div class="klw-hero__copy"><p class="klw-hero__eye">Leadership development for Nigerian organisations</p>
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Build better leaders. Drive real business results.</p>
@@ -591,6 +590,7 @@ body:has(.ml-page){overflow-x:hidden}
 /* the hero and CTA copy sit beside their photo, not over it (layout check: no heading over a photo); phones: no photo */
 .ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{width:46cqw}
 .ml-page .klw-hero__copy{max-width:min(660px,52cqw)}
+.kaf .kaf-hero .klw-hero__copy{padding-top:16px}   /* no breadcrumb (U36, 2026-12-04): a small top gap, the eyebrow 40px from the hero top */
 /* Tweaks 4: H1 on two lines ("Leadership Training" / "Courses in Nigeria"), as wide as its text; the photo fades in over a long,
    eased ramp (no blurred copy behind it: it showed as an afterimage, user 2026-12-02) */
 .ml-page .klw-hero h1{width:max-content!important;max-width:100%}

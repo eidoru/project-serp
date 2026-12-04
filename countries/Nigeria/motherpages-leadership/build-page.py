@@ -593,7 +593,7 @@ body:has(.ml-page){overflow-x:hidden}
 /* the hero and CTA copy sit beside their photo, not over it (layout check: no heading over a photo); phones: no photo */
 .ml-page .klw-hero__bg,.ml-page .kaf-cta__ph{width:46cqw}
 .ml-page .klw-hero__copy{max-width:min(660px,52cqw)}
-.kaf .kaf-hero .klw-hero__copy{padding-top:50px}   /* no breadcrumb (user, 2026-12-04): the copy keeps its place (22 + the 28px crumb) */
+.kaf .kaf-hero .klw-hero__copy{padding-top:16px}   /* no breadcrumb, a small top gap (user, 2026-12-04; U36): the eyebrow 40px from the hero top */
 /* Tweaks 4: H1 on two lines ("Leadership Training" / "Courses in Nigeria"), as wide as its text; the photo fades in over a long,
    eased ramp (no blurred copy behind it: it showed as an afterimage, user 2026-12-02) */
 .ml-page .klw-hero h1{width:max-content!important;max-width:100%}

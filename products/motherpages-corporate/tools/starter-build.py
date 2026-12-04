@@ -134,7 +134,7 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 hfacts = [("layers", f"{N} courses in {NC} categories"), ("monitor", "Onsite, virtual or blended"), ("pin", f"Delivered across {COUNTRY}"),
           ("spark", "Customised to your organisation")]
 sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 35%", hero=True)}</div>
-<div class="klw-wrap klw-hero__in"><nav class="kaf-bc" aria-label="Breadcrumb"><ol><li>{ext(SITE + "/", "Home")}{I('chevr', 14)}</li><li aria-current="page">Corporate Training Courses in {COUNTRY}</li></ol></nav>
+<div class="klw-wrap klw-hero__in">
 <div class="klw-hero__copy"><p class="klw-hero__eye">Corporate training for {DEMONYM} organisations</p>
 <h1 id="mc-h1"><span class="mc-l">Corporate Training</span> <span class="mc-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Build skilled teams. Drive real business results.</p>

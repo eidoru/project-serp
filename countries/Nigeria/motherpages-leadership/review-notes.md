@@ -266,3 +266,12 @@ User (`/all-motherpages Nigeria tweaks`): *"Remove the breadcrumbs on all mother
 - **Report** (logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag (card 4, Tweaks 6). Form 11723, reCAPTCHA, no WPForms, one H1, links 0 bad.
 - **Where the lesson went:** this site's three mother pages → the builders and `DESIGN.md`. Not a rule: the product
   checklists still list a hero breadcrumb for new domains (say "rule" to drop it there and in the starters).
+
+### All mother pages · Tweaks 1 · follow-up (2026-12-04, same session) · sha f7ff454578512689
+User: *"can you reduce the padding above the heading block in all Nigeria pages? I think it's too big of a padding."*
+- The copy's top padding 50 → **16px**: the eyebrow sits 40px from the hero top (was 74), close to the 30px under the fact
+  chips; the hero 34px shorter at 1440 (628 → 594px). Tried in the page first, then one `kti.edit`
+  (843ea6e0ad304fee → f7ff454578512689), flushed. Leadership builder rule changed to match.
+- User, same message: *"Don't include hero breadcrumbs for new countries. Leave Yoast's hidden breadcrumb listing … alone.
+  Add them as a rule."* → `shared/rules/design-rules.md` U36; the mother page checklists and both starters.
+- **Layout check** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag.
