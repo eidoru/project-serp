@@ -42,4 +42,6 @@ was the only one of the page's 19 that did not describe its section ("Knowles Tr
 training for every level"** (the hero copy: new managers through to senior leaders), and its teal line is gone, so the
 eyebrow starts flush with the H1. The other 18 eyebrows keep their line. Wraps to 2 lines at 320/375 (wide letter spacing).
 Draft sha **c75db732c3441725**; live 10624 untouched (1aa596a015bd954f) until "push to live".
+**Push 3 (2026-12-04, user: "Push to live"):** live 10624 rawSha 1aa596a015bd954f → c75db732c3441725; the public page shows
+the new eyebrow without its line at 5 widths.
 **Still open:** the other 18 eyebrows' lines → default: kept (say so to remove them everywhere).

@@ -83,7 +83,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
   **Pushed to live** 2026-12-04 (Push 1: draft acb754e9e48e7c8f → live 10624, rawSha acb754e9e48e7c8f; backup before it:
   `motherpages-leadership/live-page.json`, content b1d8521f6809ba1e). `kti.push` lints the draft too: filter only those 2 errors.
   Push 2 2026-12-04: hero photo 12302 (`21st-century-skills-seychelles-hero-v2-scaled.webp`, was 15045 `sc-lead-hero`);
-  live rawSha **1aa596a015bd954f** (the next push's `expectLive`).
+  live rawSha 1aa596a015bd954f. Push 3 2026-12-04: hero eyebrow "Leadership training for every level", no line; live rawSha
+  **c75db732c3441725** (the next push's `expectLive`).
 
 ---
 
