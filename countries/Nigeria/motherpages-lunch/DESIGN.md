@@ -37,7 +37,7 @@ Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC0
 ## Look (palette A)
 - **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's: the structure's type stays).
 - **From the leadership structure, recoloured:** midnight photo hero (photo right, copy beside it), white H1 with "in
-  Nigeria" in sunflower, a sunflower pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a tangerine second
+  Nigeria" in sunflower (no breadcrumb above it: user, 2026-12-04), a sunflower pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a tangerine second
   half) · the area colours on cards and tags · FAQ in two columns · the enquiry form card beside one midnight panel ·
   the map block (the country's one map, zones in the area accents).
 - **This page's own card layouts** (the builder's `OWN` layer; the leadership page's compact left-strip cards and its

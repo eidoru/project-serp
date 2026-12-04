@@ -154,7 +154,7 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 hfacts = [("clock", "60-minute talks"), ("cal", "Longer sessions on request"), ("layers", f"{N} topics in {K} areas"),
           ("pin", f"Onsite or live online across {COUNTRY}")]
 sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "55% 40%", hero=True)}</div>
-<div class="klw-wrap klw-hero__in"><nav class="kaf-bc" aria-label="Breadcrumb"><ol><li>{ext(SITE + "/", "Home")}{I('chevr', 14)}</li><li aria-current="page">{H1_TEXT}</li></ol></nav>
+<div class="klw-wrap klw-hero__in">
 <div class="klw-hero__copy"><p class="klw-hero__eye">Corporate lunchtime talks</p>
 <h1 id="mlt-h1"><span class="mlt-l">Lunch &amp; Learn Talks</span> <span class="mlt-l"><span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Practical lunchtime learning for {DEMONYM} organisations</p>

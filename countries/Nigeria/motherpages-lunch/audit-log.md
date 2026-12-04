@@ -19,3 +19,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live hub 60; the dr
 | 13 | 2026-12-03 | 4 | Push 3 (user: "Push to live"): draft 11888 sha 1277122e2b4aa45c → live 60 by `kti.push`, featured 11912; report logged out clean at 5 widths, `ogIsHero`, links all 200 (216 × 522 re-checked). Status done | live |
 | 14 | 2026-12-03 | 4 | Yoast check (user): live 60 title/breadcrumb set to the H1 by `kti.seoMeta` (user: "Yes, match the H1"); printed title "Lunch & Learn Talks in Nigeria - Knowles Training Institute Nigeria", sha 1277122e2b4aa45c | live |
 | 15 | 2026-12-03 | 4 | Draft 11888 moved to the trash (user: "delete the draft page"); later tweaks edit live 60, sha 1277122e2b4aa45c | draft trashed |
+| 16 | 2026-12-04 | 3 | All mother pages · Tweaks 1: hero breadcrumb removed (markup + CSS), copy padding-top 50px so the hero keeps its height; report clean (sha 77f4b34ceedb6f8f) | **live** |

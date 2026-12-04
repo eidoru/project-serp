@@ -341,3 +341,16 @@ the public page re-checked from the shell, 3 at a time: all 200 with content. St
 2. Featured six (default · `section-map.md` Q4). 3. Form name, keep (Q7). 4. Download band, dropped (Q8).
 5. After the sign-off: copy `build-page.py` to `products/motherpages-lunch/tools/starter-build.py`.
 6. Draft 11888 in the trash: empty it only on the user's word.
+
+## All mother pages · Tweaks 1 (2026-12-04) · live 60, sha 77f4b34ceedb6f8f
+
+User (`/all-motherpages Nigeria tweaks`): *"Remove the breadcrumbs on all mother pages."*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | hero | Remove the breadcrumbs on all mother pages | the in-hero breadcrumb (`nav.kaf-bc`, Home › … › the H1) and its CSS block removed; the copy's top padding 22 → 50px (22 + the 28px crumb), so the hero keeps its height and the H1 its place (tried in the page first: hero 628 = 628px, H1 110 → 111px at 1440). The theme prints no other breadcrumb; Yoast's BreadcrumbList schema (not shown) stays |
+
+- **Saved** by one `kti.edit` on the live page (1277122e2b4aa45c → 77f4b34ceedb6f8f), flushed (`kti.elFlush`); the three builders changed the same way
+  (the markup in each builder, the 50px rule once in the leadership builder's `NG` layer, read by the other two).
+- **Report** (logged out, 320 / 375 / 768 / 1440 / 1920): clean at all 5 widths. Form 11887, reCAPTCHA, no WPForms, one H1, links 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders and `DESIGN.md`. Not a rule: the product
+  checklists still list a hero breadcrumb for new domains (say "rule" to drop it there and in the starters).

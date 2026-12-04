@@ -25,7 +25,7 @@ remove the handwritten taglines in all sections."* The page is built on the refe
   Training / Courses in Nigeria", the photo blended by a long eased fade (no blurred copy: it doubled the image) · capability cards
   numbered 01–04 · problem cards with a tinted "Recommended course" footer · related cards with a round arrow · feedback
   cards with the logo beside the name · FAQ numbered on a tinted band · course list pager (dots) under the list.
-- **Dropped:** handwritten taglines (user), skyline backdrops, the section photos the reference has no place for.
+- **Dropped:** handwritten taglines (user), skyline backdrops, the section photos the reference has no place for, the hero breadcrumb (user, 2026-12-04, all three mother pages: the copy keeps its place by a 50px top padding).
 
 ## Build values (read by `build-page.py`)
 From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-12-02): `#034836` (3.2 %) and `#065C40` are the

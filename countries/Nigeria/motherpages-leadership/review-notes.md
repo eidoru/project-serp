@@ -254,3 +254,15 @@ number with its country prefix; fix the CAPTCHA ("it says invalid").
 - **Where the lessons went:** this page's fix → here; the input-drawn dial code → a rule for new tasks (user, 2026-12-03:
   "You can write it as a rule, but don't check other pages"): `shared/rules/forms.md` → Around the form; idea 54 done; the cookie fix → `shared/PIPELINE.md`.
 
+## All mother pages · Tweaks 1 (2026-12-04) · live 5739, sha 843ea6e0ad304fee
+
+User (`/all-motherpages Nigeria tweaks`): *"Remove the breadcrumbs on all mother pages."*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | hero | Remove the breadcrumbs on all mother pages | the in-hero breadcrumb (`nav.kaf-bc`, Home › … › the H1) and its CSS block removed; the copy's top padding 22 → 50px (22 + the 28px crumb), so the hero keeps its height and the H1 its place (tried in the page first: hero 628 = 628px, H1 110 → 111px at 1440). The theme prints no other breadcrumb; Yoast's BreadcrumbList schema (not shown) stays |
+
+- **Saved** by one `kti.edit` on the live page (946d3c438e4e9358 → 843ea6e0ad304fee), flushed (`kti.elFlush`); the three builders changed the same way
+  (the markup in each builder, the 50px rule once in the leadership builder's `NG` layer, read by the other two).
+- **Report** (logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag (card 4, Tweaks 6). Form 11723, reCAPTCHA, no WPForms, one H1, links 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders and `DESIGN.md`. Not a rule: the product
+  checklists still list a hero breadcrumb for new domains (say "rule" to drop it there and in the starters).

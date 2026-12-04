@@ -40,3 +40,16 @@ for "emotional intelligence" with Sales chosen finds the 2 courses (the list goe
 1. Push to live: only on the user's word; the live page keeps its Yoast title and takes the draft's meta description and
    keyphrase (default · `section-map.md` Q6).
 2. Photos: stand-ins 8490 (hero) and 8448 (CTA) stay until Stage 4, on the user's word (default · `section-map.md` Q3).
+
+## All mother pages · Tweaks 1 (2026-12-04) · live 120, sha 522f99f553dafbda
+
+User (`/all-motherpages Nigeria tweaks`): *"Remove the breadcrumbs on all mother pages."*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | hero | Remove the breadcrumbs on all mother pages | the in-hero breadcrumb (`nav.kaf-bc`, Home › … › the H1) and its CSS block removed; the copy's top padding 22 → 50px (22 + the 28px crumb), so the hero keeps its height and the H1 its place (tried in the page first: hero 628 = 628px, H1 110 → 111px at 1440). The theme prints no other breadcrumb; Yoast's BreadcrumbList schema (not shown) stays |
+
+- **Saved** by one `kti.edit` on the live page (ffc06ec952e831f7 → 522f99f553dafbda), flushed (`kti.elFlush`); the three builders changed the same way
+  (the markup in each builder, the 50px rule once in the leadership builder's `NG` layer, read by the other two).
+- **Report** (logged out, 320 / 375 / 768 / 1440 / 1920): clean at 768 / 1440 / 1920; 320 / 375 = the known sideways chip row (on purpose, Stage 2). Form 11870, reCAPTCHA, no WPForms, one H1, links 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders and `DESIGN.md`. Not a rule: the product
+  checklists still list a hero breadcrumb for new domains (say "rule" to drop it there and in the starters).
