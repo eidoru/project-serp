@@ -21,3 +21,4 @@ draft page is created at Stage 2.
 | 14 | 2026-12-04 | 3 | Push 1: draft 15057 sha 01c541b240226c55 → live 28 (rawSha 01c541b240226c55, was 93d9533a49cedbce), flushed; Yoast description + keyphrase on 28; report logged out at 5 widths: on-purpose items only | **live** |
 | 15 | 2026-12-04 | 3 | Draft 15057 moved to the trash (user), not deleted permanently; later rounds edit live 28 (sha 01c541b240226c55) | draft trashed |
 | 16 | 2026-12-04 | 3 | Tweaks 5: hero fact lines 3 and 4 shortened to one line ("Short or multi-day courses", "Tailored to your organisation"); one line at 7 widths (sha 63ab6af251db60bd) | **live** |
+| 17 | 2026-12-04 | 3 | Tweaks 5 follow-up: fact strip spacing as the leadership page (text blocks 175px; fact 2 "New Hires to Leaders" / "Every level of your business"); same at 6 widths (sha f8620245cde9eccd) | **live** |

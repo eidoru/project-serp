@@ -165,7 +165,7 @@ LOGOS = {"FrieslandCampina Development Centre AMEA Pte Ltd": "2026/11/frieslandc
          "ITOL ASIA": "2026/11/itol-asia-logo.webp", "Nanyang Polytechnic": "2026/11/nanyang-polytechnic-logo.webp"}  # 12268, 12269
 
 # ================================================================ 1 HERO (the leadership hero + its fact strip)
-facts = [("teal", "sc2-book", f"{N} Courses", f"Across {NC} categories"), ("coral", "sc2-users", "New Starters to Leaders", "Every level of your organisation"),
+facts = [("teal", "sc2-book", f"{N} Courses", f"Across {NC} categories"), ("coral", "sc2-users", "New Hires to Leaders", "Every level of your business"),
          ("teal", "sc2-laptop", "Online or Face to Face", "Short or multi-day courses"), ("amber", "sc2-target", "Customised to You", "Tailored to your organisation")]
 H.append(f'''<section class="hero sl-hero" id="mc-hero" aria-labelledby="mc-h1">
 <div class="hero-pic sl-heropic" data-img="IMG-01">{img("IMG-01", hero=True, pos="70% 50%")}</div>
@@ -470,6 +470,8 @@ OWN = r"""<style id="mc-css">
 .mc-page.sc2 .w{max-width:1240px}
 /* What it covers: the tile text from the top, so a shorter description does not drop its heading (Tweaks 3, 2026-12-04) */
 .mc-page .sl-tile>div{align-self:flex-start}
+/* hero fact strip: every text block as wide as the leadership page's widest (175px), so each icon sits as far from its divider (Tweaks 5, 2026-12-04) */
+.mc-page .sl-fact>div{min-width:175px}
 /* the course directory (Tweaks 1: the sister hub's layout in this page's parts): categories on the left, an A-Z numbered list
    paged sideways on the right, as many rows as data-rows on wide screens (the category list sets the height) */
 .mc-page .mc-headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:24px}

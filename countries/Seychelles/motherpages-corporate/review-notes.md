@@ -14,7 +14,16 @@ List (user): *"Shorten the descriptions in the facts strip of the hero section s
 - Saved on the live page (draft trashed): `kti.edit` + `kti.elFlush`, sha 01c541b240226c55 → **63ab6af251db60bd**.
 - **Check:** the live page at 320 / 375 / 768 / 1024 / 1280 / 1440 / 1920: every fact's title and line on one line.
 
-Sorted: one-off (this page's words) → here and the builder. Say "rule" to make *hero fact lines fit on one line* a rule.
+- **Follow-up** (user: *"I noticed the padding in the facts strip are not similar to leadership. Change it"*): the boxes
+  and paddings were already the same; each fact's icon + text is centred in its cell, so the space beside it depended on
+  the line lengths (icon 56 / 24 / 35 / 33px from its divider, leadership 43 / 33 / 33 / 33). Now every text block is
+  175px wide (`.mc-page .sl-fact>div{min-width:175px}`, the leadership page's widest), and fact 2, wider than that
+  (title 187px), reads **"New Hires to Leaders" / "Every level of your business"**. Result: 33px on both sides of every
+  fact at 1440 / 1920; strip size and spacing equal to the leadership page's at 320 / 375 / 768 / 1024; no line wraps.
+  Builder changed the same way. Sha **f8620245cde9eccd**.
+
+Sorted: one-off (this page's words) → here and the builder; this page's look (fact text blocks 175px) → `DESIGN.md`. Say
+"rule" to make *hero fact lines fit on one line* a rule.
 
 ## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 01c541b240226c55
 
