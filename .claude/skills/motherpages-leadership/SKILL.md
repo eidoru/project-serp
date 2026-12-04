@@ -10,7 +10,7 @@ Arguments: `$ARGUMENTS` — the country, an optional mode, and the user's answer
 list, "push to live"). Treat every answer in them as given up front: don't ask again later.
 
 1. `python3 -I shared/tools/job.py leadership <Country>` (add `--tweaks` for a tweak session). With `tweaks`, first name
-   and file this session as `CLAUDE.md` → *Sessions in the Claude app* says (`Leadership · Tweaks <n>`).
+   and file this session as `CLAUDE.md` → *Sessions in the Claude app* says (`MP Leadership Training · …`).
 2. Read every file it lists in **one** batch of parallel reads, then follow `shared/PIPELINE.md` and
    `products/motherpages-leadership/LEADERSHIP-PAGE.md` (the agent-neutral rules; don't copy them here).
 3. "The browser" is the built-in browser pane; the bridge is `preview_start` "kti-bridge" (`CLAUDE.md`).

@@ -28,12 +28,28 @@ Claude Code reads this file at the start of every session. The project's rules a
     (`shared/PIPELINE.md` → Sessions). The job command alone is enough to start one: the files say where the job is.
   - **Sidebar:** one section per country (create it at Stage 0 with `create_section`, or reuse it); sessions that are
     not page jobs go in **Project & tools**. Leave the user's own sections (e.g. "Lunch Talks") alone.
-  - **Name and file every job session first:** `<Product> · <n> <stage>` (e.g. "Lunch Talk · 2 Build") with
-    `set_session_title("self", …)`, then `move_sessions(["self"])` into the country's section. **Tweak sessions:**
-    `list_sessions` (`include_archived: true`, `limit: 200`), take the country section's `<Product> · Tweaks <n>`
-    titles, and name this one `Tweaks <highest n + 1>` (none → 1); if the list can't be read, use the next number after
-    the last `Tweaks <n>` row of `P/audit-log.md` and say so. Each tweak round's audit row starts `Tweaks <n>:`. At the
-    end, suggest archiving the session.
+  - **Name and file every job session first:** `<Prefix> · <part>` (e.g. "Lunch Talks Page · 2 Build") with
+    `set_session_title("self", …)`, then `move_sessions(["self"])` into the country's section. The prefixes, spelled
+    exactly like this (user, 2026-12-04; MP = mother page):
+
+    | Job | Prefix | Old prefix (before 2026-12-04) |
+    |---|---|---|
+    | `/lunch-talk` | `Lunch Talks Page` | `Lunch Talk` |
+    | `/customized-page` | `Customized Page` | `Customized` |
+    | `/course-page` (Corporate Training Courses) | `Corporate Page` | `Course page`, `Course Page` |
+    | `/motherpages-leadership` | `MP Leadership Training` | `Leadership` |
+    | `/motherpages-corporate` | `MP Corporate Training` | `Corporate` |
+    | `/motherpages-lunch` | `MP Lunch Talks` | `Lunch Mother` |
+    | `/all-pages` | `All pages` | – |
+    | `/all-motherpages` | `All mother pages` | – |
+
+    The part after the dot is one of `1 Intake` · `2 Build` · `3 Photos` · `Tweaks <n>` · `Audit` · `Status`. A session
+    that also does the next step adds ` + review` or ` + live` (e.g. `2 Build + review`); a second session for the same
+    stage adds ` (2)`. Nothing else goes in the title: details go in the audit log (2026-12-04).
+  - **Tweak sessions:** `list_sessions` (`include_archived: true`, `limit: 200`), take the country section's
+    `<Prefix> · Tweaks <n>` titles **with the old prefix too**, and name this one `Tweaks <highest n + 1>` (none → 1); if
+    the list can't be read, use the next number after the last `Tweaks <n>` row of `P/audit-log.md` and say so. Each
+    tweak round's audit row starts `Tweaks <n>:`. At the end, suggest archiving the session.
   - **Next session:** when the user says "start the next session", `start_session` with `context: "fresh"` and a short
     brief (the job command, the stage, the user's answers or tweak list), then **`detach_session` on it straight away**
     (a nested session wakes this one on every turn), check it is in its country's section, and suggest archiving the old
