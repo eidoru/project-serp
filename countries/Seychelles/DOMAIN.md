@@ -70,8 +70,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
   The other Seychelles pages (the leadership mother page 10624, redesigned 2026-12-03 with draft 15039 "(new design)";
   Customized 12195; the 21st Century Skills course draft 12180; the networking Lunch Talk draft 12190; the home page)
   were built outside this project's folder: references, not jobs here. The leadership page's 7 mock-ups (user, 2026-12-04: "I
-  downloaded its template images") are in `countries/Seychelles/motherpages-leadership/templates/` (no leadership part
-  below: no leadership job yet).
+  downloaded its template images") are in `countries/Seychelles/motherpages-leadership/templates/` (its product part
+  below was added 2026-12-04, from the page as it is).
 - The Seychelles leadership page (`sl-` / `sc2-` classes, one Elementor HTML widget) has **no enquiry form** (its
   buttons link to `/contact/`) and **no map**; its palette: navy `#0F2B4F`, teal `#0F8B8D`, coral `#E8553F` on aqua
   tints.
@@ -152,5 +152,33 @@ otherwise; note any other answer here with its date.
   page leaves something unclear). The live leadership page (10624) was **not built by this pipeline**: its own design
   (classes `sl-` / `sc2-`, no `countries/Seychelles/motherpages-leadership/build-page.py`), so `kti_mother.py` cannot
   read its look yet: an open question for Stage 1 (the look source).
+
+---
+
+---
+
+# Leadership Mother Page
+| Field | Value |
+|---|---|
+| Status | done 2026-12-04 (Stage 4 skipped: stand-in photos kept, user) |
+| Page title (= H1) | Leadership Training Courses in Seychelles |
+| Live page URL | https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/ |
+| Live post ID | **10624** (publish, slug `leadership-training-courses-in-seychelles`, 23 revisions; read 2026-12-04); changed only by a push |
+| Live page builder | Elementor, **one HTML widget** (classes `sl-` / `sc2-`, no `<prefix>-page` wrapper), template `elementor_header_footer`, Astra house meta (2026-12-04). Built **outside this project** (redesign 2026-12-03, draft 15039 "(new design)"): no `build-page.py`, section map or catalogue here; the page itself is the source (`reference-10624.html` = its look before the Seychelles tweaks). Backup before the first push: `motherpages-leadership/live-page.json` (content b1d8521f6809ba1e) |
+| Draft slug | none (draft 15039 has no slug; its title is "Leadership Training Courses in Seychelles (new design)") |
+| Draft post ID | **15039** (draft, made outside this project 2026-12-03; every Seychelles leadership tweak is saved here first) |
+| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=15039&action=edit |
+| Draft preview URL | https://seychelles.knowlesti.com/?page_id=15039&preview=true |
+| Pushed to live | 2026-12-04, three pushes (Tweaks 1 round); live rawSha **c75db732c3441725** = draft 15039 (checked 2026-12-04): the next push's `expectLive` |
+| Enquiry form ID | **none**: the page has no enquiry form (its buttons open `/contact/`, 5 links; only unused Forminator CSS is left in its style block). Stage 0 N6 skipped: no form imported |
+| Leadership courses | **44** (the *Browse All Leadership Courses* list on 10624, 44 unique links, 2026-12-04); no `course-catalogue.md`: the page's own list |
+| Final images | **Stage 4 skipped** (user, 2026-12-04: "No need to write the photo session"): the page keeps its photos as they are: hero 12302 `21st-century-skills-seychelles-hero-v2-scaled.webp`, context 15046 `sc-lead-context.webp`, CTA backdrop 15047 `sc-lead-cta.webp`, 3 client logos. A later photo round needs the user's word |
+| Featured image · Yoast | no featured image (featured 0, 2026-12-04); Yoast as the page had it before this project (unchanged by the pushes) |
+
+Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-04 (user, `/motherpages-leadership Seychelles proceed with the other stages`): the product part filled in from the
+  page as it is (Stage 0); Stages 1–2 not redone (the page was built outside this project, already live, and Tweaks 1 was
+  pushed three times). Then (user, same session): *"No need to write the photo session"*: Stage 4 skipped, the page is done.
 
 ---
