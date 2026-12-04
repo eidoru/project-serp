@@ -28,6 +28,11 @@ List (user): *"Shorten the descriptions in the facts strip of the hero section s
   Media Library that no other hub uses (12300 and 12292 were the other team photos; all three are on the 279 course
   pages). `kti.layoutAt` signed in at 5 widths: only the on-purpose items (the hero shows above 768px only, as before).
   Logged out: Cloudflare 522 on this machine (ideas 58), not the page. Sha **c171b4f8b03c50ff**.
+- **Follow-up 3** (user: *"Move the blur"*): the hero's white fade (`.hero-pic::after`, the leadership page's: .93 to
+  34%, .6 at 48%, clear at 62%) covered the woman on the left of 12290. From 1280px it now runs .93 to 28%, .6 at 40%,
+  clear at 51% (the text column ends at about 50%, her left edge at about 52%), in this page's own layer. Under 1280 the
+  photo is cropped from the sides and sits under the text, so the leadership fade stays. Looked at 1280 / 1440 / 1920;
+  `kti.layoutAt` signed in at 5 widths: the on-purpose items only. Sha **1ae649f534090fda**.
 
 Sorted: one-off (this page's words) → here and the builder; this page's look (fact text blocks 175px; hero 12290, never
 the leadership hero) → `DESIGN.md`. Say "rule" to make *hero fact lines fit on one line* or *a mother page never shares
