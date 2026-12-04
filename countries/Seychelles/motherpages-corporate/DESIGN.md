@@ -62,7 +62,9 @@ So, from 2026-12-04:
   A–Z, numbered per view (coral numbers, teal arrow), 3 columns × 11 rows a page at 1440 (`ROWS`: the list sets the
   height), paged sideways with `sl-prev` / `sl-next` and `sl-pdot` dots, "Page n of N" past 9 pages. ≤1150: 2 columns;
   ≤900: the list card above, 2 columns of categories; ≤767: one scrolling row of categories; ≤640: 1 column.
-- **Photos** (stand-ins, Tweaks 1): hero **12302** (2560 × 918, facilitator and team, `srcset` 1536 / 2048 / 2560);
+- **Photos** (stand-ins, Tweaks 1): hero **12290** (1915 × 821, `21st-century-skills-seychelles-who-bg`: a team round a
+  table, Mahé hills behind; `srcset` 1536 / 1915; Tweaks 5, user 2026-12-04: *"It has the same image with leadership"*:
+  never 12302, the leadership page's hero; 12290 is also a background on the 279 course pages, on no other hub);
   local **12280** (two professionals, Mahé hills and the marina); CTA **12277** (1914 × 822, facilitator with a team,
   `srcset` 1536 / 1914; list 2).
 - **No enquiry section** (Tweaks 1 list 2, user 2026-12-04): the hero's second button reads **Help Me Choose a Course**

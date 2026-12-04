@@ -145,11 +145,10 @@ CATBY = {k["key"]: k for k in CATS}
 # WordPress's own sizes as a srcset. "Find a better image in Local Relevance" → 12280 (two professionals, Mahé hills and
 # the marina behind) instead of the La Digue beach. List 2, "Swap the CTA banner photo for a wide one too" → 12277
 # (1914 × 822, a facilitator with a team; not 209, whose PNG sizes weigh 2.5–4.4 MB).
-PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp", 12302, 2560, 918),                # hero
+PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-seychelles-who-bg.webp", 12290, 1915, 821),                         # hero (Tweaks 5: not 12302, the leadership hero)
           "IMG-02": ("2026/11/customised-corporate-training-seychelles-hero-1.webp", 12277, 1914, 822),             # CTA band
           "IMG-03": ("2026/11/customised-corporate-training-seychelles-programme-options.webp", 12280, 1536, 1024)}  # local
-SRCSET = {"IMG-01": ("2026/11/21st-century-skills-seychelles-hero-v2-1536x551.webp 1536w, 2026/11/21st-century-skills-seychelles-hero-v2-2048x735.webp 2048w, "
-                     "2026/11/21st-century-skills-seychelles-hero-v2-scaled.webp 2560w", "100vw"),
+SRCSET = {"IMG-01": ("2026/11/21st-century-skills-seychelles-who-bg-1536x659.webp 1536w, 2026/11/21st-century-skills-seychelles-who-bg.webp 1915w", "100vw"),
           "IMG-02": ("2026/11/customised-corporate-training-seychelles-hero-1-1536x660.webp 1536w, 2026/11/customised-corporate-training-seychelles-hero-1.webp 1914w", "100vw")}
 # Stage 4: a final photo is (file, media id, width, height, alt) and gets data-media; a stand-in (no alt) gets data-standin
 def img(slot, hero=False, pos=None):

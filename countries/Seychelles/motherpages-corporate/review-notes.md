@@ -22,8 +22,16 @@ List (user): *"Shorten the descriptions in the facts strip of the hero section s
   fact at 1440 / 1920; strip size and spacing equal to the leadership page's at 320 / 375 / 768 / 1024; no line wraps.
   Builder changed the same way. Sha **f8620245cde9eccd**.
 
-Sorted: one-off (this page's words) → here and the builder; this page's look (fact text blocks 175px) → `DESIGN.md`. Say
-"rule" to make *hero fact lines fit on one line* a rule.
+- **Follow-up 2** (user: *"Change the hero image. It has the same image with leadership"*): hero stand-in 12302 (the
+  leadership page's hero since its Push 2) → **12290** `21st-century-skills-seychelles-who-bg.webp` (1915 × 821, a team
+  round a table, Mahé hills behind; `srcset` 1536 / 1915; `object-position` 70% kept). Chosen from the wide photos in the
+  Media Library that no other hub uses (12300 and 12292 were the other team photos; all three are on the 279 course
+  pages). `kti.layoutAt` signed in at 5 widths: only the on-purpose items (the hero shows above 768px only, as before).
+  Logged out: Cloudflare 522 on this machine (ideas 58), not the page. Sha **c171b4f8b03c50ff**.
+
+Sorted: one-off (this page's words) → here and the builder; this page's look (fact text blocks 175px; hero 12290, never
+the leadership hero) → `DESIGN.md`. Say "rule" to make *hero fact lines fit on one line* or *a mother page never shares
+its hero photo with another mother page* a rule.
 
 ## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 01c541b240226c55
 
