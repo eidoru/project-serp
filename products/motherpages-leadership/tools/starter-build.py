@@ -4,10 +4,11 @@ Nigeria's (countries/Nigeria/motherpages-leadership/build-page.py), refreshed 20
 Afghanistan reference's look and structure, recoloured to the domain's palette) plus every tweak through the live tweaks
 (it built the live page 5739 byte for byte, sha 7e7ea59a759e9c5c). Refreshed again 2026-12-03 with Nigeria's
 Tweaks 6–7 (insight title, the "+234" dial drawn as an input): it builds live sha 946d3c438e4e9358's page.
+Refreshed 2026-12-04: the mock-ups' section order, no logo strip (Nigeria live sha a2639214f16c81fa).
 
 On a new domain: copy it to countries/<Country>/motherpages-leadership/build-page.py, then change only what is the
 domain's own: the words that name places or the country's people (hero eyebrow, §11 cards and fact lines),
-the photos (DOMAIN.md → Stand-in images), the reviews and logo strip (§16), the hub tab numbers (§19, DOMAIN.md),
+the photos (DOMAIN.md → Stand-in images), the reviews (§16), the hub tab numbers (§19, DOMAIN.md),
 the country map (countries/<Country>/map, needed by §11), and the look where
 that domain's DESIGN.md differs. Site facts, the course catalogue (P/course-catalogue.md) and the palette (DESIGN.md →
 Build values) are read from the files. Elementor sites: three widget parts joined by markers (kti.elCreate / elPut);
@@ -453,13 +454,7 @@ sec("testimonials", head("What our clients say", two("Real feedback.", "Real imp
                                     f'<p class="ml-rvby"><span class="ml-rvlogo"><img src="{UP}{LOGO[nm][0]}" alt="{nm} logo" width="{LOGO[nm][1]}" height="{LOGO[nm][2]}" loading="lazy" decoding="async"></span>'
                                     f'<span><b>{nm}</b><small>Course participant</small></span></p></li>' for nm, q in revs) + "</ul>",
     "klw-sec kaf-sec--cream")
-def logo(f, w, h, nm, hidden=False):
-    return (f'<li class="kaf-mq__i"' + (' aria-hidden="true"' if hidden else "") + f'><img src="{UP}{f}" alt="{"" if hidden else nm + " logo"}" '
-            f'width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
-sec("trust", head("Trusted by organisations", two("Organisations", "we have trained"),
-        "Knowles Training Institute delivers practical, customised training for organisations across many industries. These are some of the organisations on our "
-        + ext(REVIEWS, f'published reviews page {I("arrow", 14)}', "kaf-inl"))
-    + '<div class="kaf-mq" role="region" aria-label="Client logos"><ul class="kaf-mq__track">' + "".join(logo(*x) for x in STRIP) + "".join(logo(*x, hidden=True) for x in STRIP) + "</ul></div>")
+# the organisations' logo strip (trust) removed 2026-12-04 (user, Nigeria All mother pages · Tweaks 2: not in the mock-ups)
 
 # ================================================================ §11 IN NIGERIA → the reference's flexible-delivery block with the country map
 MAP = kb.country_map(os.path.dirname(HERE))
@@ -524,9 +519,11 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <p class="ml-reqnh">What happens next</p><ol class="ml-next">{nxt_}</ol>
 <ul class="ml-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
 
-# ---------------------------------------------------------------- order (the reference's where the sections overlap)
-ORDER = ["hero", "featured", "catalogue", "what", "problems", "pathways", "compare", "journey", "skills", "applications", "delivery",
-         "formats", "custom", "facilitators", "practice", "insights", "related", "testimonials", "trust", "local", "cta", "faq"]
+# ---------------------------------------------------------------- order: the mock-ups' numbers 01–21 (user, 2026-12-04: "for new countries,
+# always follow their respective mock-up's section order", shared/rules/fidelity.md → Section order). A domain with its own
+# mock-ups: put its sections in their order here (its section map). The enquiry (added, H2) after the CTA.
+ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
+         "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="ml-([a-z]+)"', h).group(1)
 assert sorted(map(_id, H1)) == sorted(ORDER)
 H1.sort(key=lambda h: ORDER.index(_id(h)))

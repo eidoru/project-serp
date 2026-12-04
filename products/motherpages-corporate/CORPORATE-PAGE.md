@@ -45,16 +45,15 @@ lists what to read. This file holds only what is special to the corporate mother
   corporate tweak round (Stage 3), on the user's word.
 
 ## About the categories: how ~280 courses are shown (user, 2026-12-03: "find a good way of displaying it")
-1. **Category cards** right under the hero (`#mc-categories`): one card per hub category in the leadership featured
-   cards' shape (deep strip with a white + amber icon, course count, name, one line); a card opens its category in the
-   catalogue below (no page load). A last card in deep green, *Not sure where to start?*, goes to the enquiry.
+1. **No category cards** (removed 2026-12-04, user: the mock-ups have none; `shared/rules/fidelity.md` → Section order):
+   the catalogue's category list is the way into each category.
 2. **The catalogue** (`#mc-catalogue`): the leadership area list + paged list, scaled up. All + every category on the
    left (the list's height: `ROWS` = about 0.75 × the buttons, Nigeria 11), every course **once**, A–Z, numbered per view,
    paged sideways, search over every course, a pager with dots up to 9 pages and "Page n of N" beyond. Phones: the
    categories become one scrolling row of chips, 8 rows a page.
 3. **Old links keep working:** `#elementor-tab-title-<tab>` (and `-content-`) opens that category (the tab number is
    in the catalogue). Check it at Stage 2 with the site footer's "View All Categories" link.
-4. A course in two categories is listed once and shows in both filters; the counts on cards and buttons are per
+4. A course in two categories is listed once and shows in both filters; the counts on the buttons are per
    category, the total is unique courses.
 
 ## What differs from the leadership mother page

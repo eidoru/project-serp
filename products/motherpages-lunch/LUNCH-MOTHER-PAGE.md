@@ -163,7 +163,9 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   Elementor parts, the enquiry, the FAQ, the map), with `km.Mother(..., "mlt", recolour=theme)`, the theme function from
   `DESIGN.md` → `THEME`, `talk-catalogue.md` as the only source of talks, and the lunch parts in its own layer. After the
   sign-off, copy it to `products/motherpages-lunch/tools/starter-build.py` (a later domain changes only words, photos and
-  its theme) and say so in the retro. Later domains: copy the starter.
+  its theme) and say so in the retro. Later domains: copy the starter. **Not made yet (2026-12-04):** until it is, a new
+  domain copies `countries/Nigeria/motherpages-lunch/build-page.py`, which has the 21 sections in the leadership
+  mock-ups' order (`shared/rules/fidelity.md` → Section order), and changes its words, photos, talks and theme.
 - Test build and `python3 -I shared/tools/check-page.py <out.html>` before the first save. Create the draft with
   `kti.elCreate` (Elementor) / `kti.create` (Avada), then `kti.seoMeta`.
 - Every report checks the directory: `kti.report(<preview>, widths, {loggedOut: false, filters: [{buttons: <the area

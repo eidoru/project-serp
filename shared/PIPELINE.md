@@ -162,7 +162,7 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
     product's formula) · meta description 120–140 characters containing the keyphrase · breadcrumb title = the H1.
     Check it with `python3 -I shared/tools/check-seo.py P/section-map.md --early`. A title wider than 600 px keeps the
     full H1 (user, New Zealand 2026-11-24): the checker reports it, nobody shortens the H1;
-  - one row (or short block) per **checklist section**, in the page's order: mock-up section(s) · words and their source ·
+  - one row (or short block) per **checklist section**, in the **mock-ups' order** (`shared/rules/fidelity.md` → Section order): mock-up section(s) · words and their source ·
     **fixed** (`fixed-content.json`) or **country** words · corrections (`shared/rules/content-rules.md`) · Keep /
     Simplify / Add (`shared/rules/fidelity.md`) · layout · parts · photo slots `IMG-xx` (ratio + one line) · icons;
   - **Open questions**, each with the default the build will use.

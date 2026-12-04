@@ -22,7 +22,7 @@ Add `go through to the build` to approve the section map with the defaults and b
 /motherpages-corporate <Country> — section map approved. <Changes …>
 ```
 The agent creates the **draft page**, saves it, sets SEO and page options, and checks it at 5 widths through the preview
-link (category cards, the catalogue's filters and the old `#elementor-tab-title-…` links included). The live hub is not touched.
+link (the catalogue's filters and the old `#elementor-tab-title-…` links included). The live hub is not touched.
 
 ## 3 · Tweaks (Stage 3; one numbered list per session)
 ```

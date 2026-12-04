@@ -15,6 +15,9 @@ without new mock-ups, the Nigeria page's `DESIGN.md` re-coloured for the domain.
 - Spelling: the domain's (UK on Nigeria). Ids `ml-<name>` in the `.ml-page` wrapper.
 - **Optional** (keep if the domain's mock-ups have them): handwritten taglines (U21 spacing), the skyline art in section
   headers, the small country silhouettes (decorative only, behind content, U24).
+- **Order and sections** (user, 2026-12-04; `shared/rules/fidelity.md` → Section order): the rows below come in the
+  page's order, which is the domain's mock-ups' (01–21, the enquiry after the CTA); no section the mock-ups lack
+  (no logo strip).
 
 | # | id | Section | Must contain |
 |---|---|---|---|
@@ -38,8 +41,8 @@ without new mock-ups, the Nigeria page's `DESIGN.md` re-coloured for the domain.
 | 18 | `ml-insights` | **Insights** | 5 short idea cards (promotion is not preparation · pathways beat one-offs · managers learn through practice · levels need different depth · context changes application); no links unless a real article exists |
 | 19 | `ml-related` | **Related topics** | 6 related categories → **real category pages or the course hub's tabs** (checked for content), icon + name + 1 line · the brochure band only if a real PDF exists |
 | 20 | `ml-faq` | **FAQ** | **exactly 10**, closed on load, one open at a time, in the mock-up's 4 groups (Definition · Selection · Comparison · Commercial & logistics); answers from KTI's published information (no prices, no invented promises; "within 1 working day") · band "Still have a question?" → `#ml-enquire` |
-| — | `ml-enquire` | **Enquiry** (Add: the mock-ups have no form) | the Customized enquiry layout (`shared/rules/forms.md` → Around the form): solid deep-colour panel + white form card · the domain's Customized form · privacy line |
 | 21 | `ml-cta` | **Build better leaders across your organisation** | deep-colour band (skyline art), eyebrow, H2, intro, 3 benefit points (no invented counts), 2 buttons: explore corporate training courses (hub) · get a recommendation (`#ml-enquire`) · 4 service points (fast response · tailored recommendations · flexible delivery · end-to-end support) |
+| — | `ml-enquire` | **Enquiry** (Add: the mock-ups have no form) | the Customized enquiry layout (`shared/rules/forms.md` → Around the form): solid deep-colour panel + white form card · the domain's Customized form · privacy line |
 | 22 | — | **Footer** | the site's own footer where it is the global KTI footer (Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
 
 ## Photos (~6, `shared/rules/fidelity.md`)

@@ -142,19 +142,8 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 
 <div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{CAT}">Browse all {N} courses</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Request a proposal</a></div></div>
 <ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
-# ================================================================ CATEGORIES (the leadership featured cards, one per hub category)
-def catcard(k):
-    inner = (f'<span class="klw-pcard__img"><span class="klw-ban mc-ban">{ART(k["icon"])}</span></span>'
-             f'<span class="kaf-fc__b"><span class="mc-fcg">{len(k["courses"])} courses</span><b>{k["name"]}</b><small>{k["line"]}</small>'
-             f'<span class="mc-fcgo" aria-hidden="true">{I("arrow", 18)}</span></span>')
-    return (f'<li><a class="klw-pcard kaf-fc" href="{CAT}" data-pick="{k["key"]}"{cv(k["tone"])} '
-            f'aria-label="{k["name"]}: show its {len(k["courses"])} courses">{inner}</a></li>')
-catcta = (f'<li><a class="klw-pcard kaf-fc mc-catcta" href="{ENQ}"><span class="klw-pcard__img"><span class="klw-ban mc-ban">{ART("compass")}</span></span>'
-          f'<span class="kaf-fc__b"><span class="mc-fcg">Not sure where to start?</span><b>Get a recommendation</b>'
-          f'<small>Tell us your goals and we’ll suggest the right courses.</small><span class="mc-fcgo" aria-hidden="true">{I("arrow", 18)}</span></span></a></li>')
-sec("categories", head("Explore by category", two("Training categories", f"in {COUNTRY}"),
-        f"{N} courses in {NC} categories. Choose a category to see its courses, or search the full list below.")
-    + '<ul class="kaf-fcs mc-cats">' + "".join(catcard(k) for k in CATS) + catcta + "</ul>")
+# CATEGORIES (one card per hub category) removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups); the catalogue's
+# category list still opens each category
 
 # ================================================================ CATALOGUE (the leadership area list + paged list, scaled up)
 ROWS = max(8, round((NC + 1) * 0.75))       # the area list sets the list's height (leadership: 10 buttons = 8 rows)
@@ -348,7 +337,7 @@ rel = ([("crown", "green", f"Leadership Training Courses in {COUNTRY}", LEAD, "E
 sec("related", head("More ways to train with us", two("Beyond the course", "list"),
         "Explore our other training pages for leadership, fully customised programmes and short lunch talks.")
     + '<ul class="klw-g3">' + "".join("<li>" + ext(u, f'{gic(i, t)}<span class="mc-relt"><h3>{a}</h3><p>{b}</p></span><span class="mc-relgo">{I("arrow", 18)}</span>', "klw-card klw-rel").replace("<a ", f"<a{cv(t)} ", 1) + "</li>"
-                                    for i, t, a, u, b in rel) + "</ul>", "klw-sec klw-sec--tint")
+                                    for i, t, a, u, b in rel) + "</ul>")
 
 # ================================================================ TESTIMONIALS (real feedback) + the organisations' logo strip
 # Source: knowlesti.sg's reviews page, as quoted on this site's course pages (the leadership page's three, read 2026-12-02).
@@ -361,20 +350,74 @@ sec("testimonials", head("What our clients say", two("Real feedback.", "Real imp
                                     f'<p class="mc-rvby"><span class="mc-rvlogo"><img src="{UP}{LOGO[nm][0]}" alt="{nm} logo" width="{LOGO[nm][1]}" height="{LOGO[nm][2]}" loading="lazy" decoding="async"></span>'
                                     f'<span><b>{nm}</b><small>Course participant</small></span></p></li>' for nm, q in revs) + "</ul>",
     "klw-sec kaf-sec--cream")
-def logo(f, w, h, nm, hidden=False):
-    return (f'<li class="kaf-mq__i"' + (' aria-hidden="true"' if hidden else "") + f'><img src="{UP}{f}" alt="{"" if hidden else nm + " logo"}" '
-            f'width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
-sec("trust", head("Trusted by organisations", two("Organisations", "we have trained"),
-        "Knowles Training Institute delivers practical, customised training for organisations across many industries. These are some of the organisations on our "
-        + ext(REVIEWS, f'published reviews page {I("arrow", 14)}', "kaf-inl"))
-    + '<div class="kaf-mq" role="region" aria-label="Client logos"><ul class="kaf-mq__track">' + "".join(logo(*x) for x in STRIP) + "".join(logo(*x, hidden=True) for x in STRIP) + "</ul></div>")
+# the organisations' logo strip (trust) removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups)
+
+# ================================================================ COMPARE (mock-up 07: the leadership compare cards; the hub has no levels, so the
+# first row is the course's category). Added 2026-12-04 (user, All mother pages · Tweaks 2: "include the missing sections")
+CATNAME = {k["key"]: k["name"] for k in CATS}
+cmp = [("doc", "indigo", "Business Writing", "Reports, emails and proposals are long or unclear",
+        "Write clear, concise documents that get read and acted on", "Anyone who writes at work"),
+       ("heart", "teal", "Delivering Service Excellence", "Service is uneven or complaints are rising",
+        "Set service standards customers notice and remember", "Front-line and customer-facing teams"),
+       ("clock", "amber", "Time Management", "Deadlines slip and priorities blur",
+        "Plan, prioritise and protect time for the work that matters", "Busy professionals at any level"),
+       ("bulb", "coral", "Creative Problem Solving Skills", "The usual fixes no longer work",
+        "Generate and test fresh ideas to solve stubborn problems", "Teams facing recurring problems")]
+def crow(icon, k, v):
+    return f'<span class="klw-ccard__r">{I(icon, 18)}<span><strong>{k}</strong>{v}</span></span>'
+def ccard(i, t, c, w, pu, b):
+    inner = (f'<span class="klw-ccard__h">{gic(i, t, 22)}<b>{c}</b></span><span class="klw-ccard__b">'
+             + crow("layers", "Category", CATNAME[C(c)["cats"][0]]) + crow("target", "When to choose", w) + crow("compass", "Main purpose", pu)
+             + crow("users", "Best for", b) + "</span>")
+    return "<li>" + ext(C(c)["url"], inner, "klw-ccard") + "</li>"
+sec("compare", head("Shortlist with confidence", two("Compare popular", "courses"),
+        "See how four of our most requested courses differ, so you can choose the best fit for your goals, your team and your organisation.")
+    + '<ul class="klw-ccards">' + "".join(ccard(*c) for c in cmp) + "</ul>", "klw-sec klw-sec--tint")
+
+# ================================================================ JOURNEY (mock-up 08: the leadership journey steps + outcomes)
+jsteps = [("search", "green", "Assess", "Find the skills your teams need most and where the gaps are."),
+          ("user", "amber", "Build", "Strengthen core skills: communication, productivity and professional effectiveness."),
+          ("users", "indigo", "Collaborate", "Work better together across teams, functions and with customers."),
+          ("gear", "coral", "Apply", "Use the new tools on real work, with practice, feedback and follow-up."),
+          ("trend", "teal", "Sustain", "Turn new skills into habits that keep improving after the course.")]
+outcomes = ["Clearer, more confident communication across teams", "More consistent service for customers and colleagues",
+            "Better planning, prioritising and on-time delivery", "Stronger teamwork and fewer problems passed between teams",
+            "Sounder decisions, based on evidence rather than habit", "Skills that keep growing through practice and feedback"]
+st = [f'<li class="klw-card"{cv(t)}><span class="mc-jic">{I(i, 26)}<span class="mc-jn">{k + 1}</span></span><span class="mc-jt"><h3>{nm}</h3><p>{d}</p></span></li>'
+      for k, (i, t, nm, d) in enumerate(jsteps)]
+sec("journey", head("From everyday skills to organisational capability", two("Capability development", "journey"),
+        "Our corporate training helps people grow step by step, from strong everyday skills to lasting improvement across the organisation.")
+    + f'<div class="klw-journey"><ol class="mc-jsteps">{"".join(st)}</ol><div class="klw-card klw-outc"><h3>{I("target", 24)}Outcomes</h3><ul>'
+    + "".join(f'<li><span class="klw-tick">{I("check", 14)}</span>{o}</li>' for o in outcomes) + "</ul></div></div>")
+
+# ================================================================ SKILLS (mock-up 09: the leadership skill cards; tags = the pathways' three groups)
+skills = [("msg", "green", "Core skills", "Communication", "Speak, write and present with clarity, and listen so people feel heard."),
+          ("clock", "green", "Core skills", "Productivity", "Plan, prioritise and manage time and energy for the work that matters."),
+          ("users", "amber", "Team skills", "Collaboration", "Build trust, share information and solve problems together across teams."),
+          ("heart", "amber", "Team skills", "Customer focus", "Understand customer needs, handle complaints and serve with consistency."),
+          ("bulb", "coral", "Leadership", "Problem solving", "Analyse problems, weigh options and make sound decisions with confidence."),
+          ("crown", "coral", "Leadership", "Leading people", "Lead and motivate teams, give feedback and steer change at every level.")]
+sec("skills", head("The capabilities behind high-performing teams", two("Skills &", "capabilities"),
+        f"Our courses develop the everyday capabilities {DEMONYM} organisations rely on to serve customers, work well together and deliver results.")
+    + '<ul class="klw-g3">' + "".join(f"<li class='klw-cat klw-skill'{cv(t)}>{gic(i, t)}<div>{tag(lv, t)}<h3>{nm}</h3><p>{d}</p></div></li>" for i, t, lv, nm, d in skills) + "</ul>"
+    + f'<div class="klw-k2c">{I("chart", 30)}<b>From knowledge to capability</b><span>Practical, hands-on training that helps people apply what they learn at work, for their team and your organisation.</span>'
+      f'<a class="klw-btn" href="{CAT}">Explore all {N} courses {I("arrow", 18)}</a></div>', "klw-sec klw-sec--tint")
+
+# ================================================================ INSIGHTS (mock-up 18: the leadership idea cards, no links)
+ins = [("gear", "green", "Skills fade without practice", "Learning sticks when people use it at work within days of the course."),
+       ("target", "indigo", "Focused beats general", "A practical course on one clear skill does more than a broad overview."),
+       ("users", "amber", "Teams learn faster together", "Training a whole team builds a shared language and shared habits."),
+       ("crown", "coral", "Managers make it stick", "When managers follow up, new skills become everyday practice."),
+       ("pin", "teal", "Context changes application", f"Good practice travels, but how it is applied must reflect {COUNTRY}’s workplaces.")]
+sec("insights", head("Corporate training insights", two("Ideas that shape", "our programmes"))
+    + '<ul class="klw-g3 mc-g5">' + "".join(f"<li class='klw-card klw-ins'{cv(t)}>{gic(i, t)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in ins) + "</ul>", "klw-sec klw-sec--tint")
 
 # ================================================================ IN <COUNTRY> → the flexible-delivery block with the country map
 MAP = kb.country_map(os.path.dirname(HERE))
 ZONE = D["ZONE"]
 kways = [("users", "green", "Face-to-face training", f"At your premises or a suitable venue across {COUNTRY}."),
          ("monitor", "indigo", "Online training", "Live, interactive sessions for teams wherever they work."),
-         ("clock", "amber", "From an hour to several days", "From a lunch-time session to a multi-day programme."),
+         ("clock", "amber", "Flexible duration", "From a one-hour session to a multi-day programme."),
          ("spark", "coral", "Customised programmes", "Industry-relevant examples for your organisation and your teams.")]
 lg = "".join(f'<li{cv(ZONE[k])}><span class="kaf-lg__pin">{I("pin", 18)}</span><span><b>{cs[0]}</b><small>Training in {cs[0]} and the {z}</small></span></li>'
              for k, (z, cs) in enumerate(MAP.regions))
@@ -430,9 +473,10 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <p class="mc-reqnh">What happens next</p><ol class="mc-next">{nxt_}</ol>
 <ul class="mc-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
 
-# ---------------------------------------------------------------- order
-ORDER = ["hero", "categories", "catalogue", "popular", "what", "problems", "pathways", "applications", "delivery", "formats",
-         "custom", "facilitators", "practice", "related", "testimonials", "trust", "local", "cta", "faq"]
+# ---------------------------------------------------------------- order: the leadership mock-ups' 01–21 (user, 2026-12-04, All mother pages ·
+# Tweaks 2: "we did not follow the template's order of sections"); popular courses take 04 (featured); the enquiry (H2) after the CTA
+ORDER = ["hero", "what", "problems", "popular", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
+         "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="mc-([a-z]+)"', h).group(1)
 assert sorted(map(_id, H1)) == sorted(ORDER)
 H1.sort(key=lambda h: ORDER.index(_id(h)))
@@ -441,18 +485,14 @@ H1.sort(key=lambda h: ORDER.index(_id(h)))
 # ================================================================ CSS: the leadership look (kti_mother) + this page's own layer
 OWN = r"""
 /* ---------------------------------------------------------------- corporate mother page layer (2026-12-03) */
-/* category cards: the leadership featured cards; the strip takes the card art icon; the last card is a deep call to action */
-.mc-page .mc-cats .kaf-fc__b b{font-size:16.5px}
+/* the card strip takes the card art icon (popular courses) */
 .mc-page .mc-ban svg{width:62px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
-.mc-page .mc-catcta{border-color:transparent;background:linear-gradient(160deg,@green2@ 0,@deep@ 100%)}
-.mc-page .mc-catcta .klw-pcard__img .mc-ban{background:radial-gradient(80% 110% at 50% 115%,rgba(242,179,61,.45) 0,transparent 62%),linear-gradient(160deg,@green2@ 0,@deep@ 72%)}
-.mc-page .mc-catcta .kaf-fc__b b{color:#fff}
-.mc-page .mc-catcta .kaf-fc__b small{color:#cfe3d9}
-.mc-page .mc-catcta .mc-fcg{color:@gold@}
-.mc-page .mc-catcta .mc-fcgo{color:@gold@}
 /* the catalogue for a few hundred courses: rows from data-rows (JS), numbers per view, a page counter past 9 pages */
 .mc-page .kaf-list a{grid-template-columns:40px minmax(0,1fr) 16px}
 .mc-page .kaf-n{font-variant-numeric:tabular-nums}
+/* a long name never takes a third line (11 rows of 60px at 1440: two names spilled out of their row, 2026-12-03); the full
+   name stays in the link text (search, screen readers) and its title */
+.mc-page .kaf-list .kaf-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .mc-page .kaf-list a>i{width:16px;height:16px;background:@amber2@;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
 .mc-page .mc-pgtxt{min-width:110px;font-size:14px;font-weight:700;text-align:center;color:@navy@}
 .mc-page .kaf-fb[data-cat]{scroll-margin-left:12px}
@@ -461,14 +501,6 @@ OWN = r"""
  .mc-page .kaf-side>li{flex:none;scroll-snap-align:start}
  .mc-page .kaf-side .kaf-fb{width:auto;white-space:nowrap;grid-template-columns:18px auto auto;border:1px solid @line@}
  .mc-page .kaf-side .kaf-fb.is-on{border-color:transparent}
-}
-/* phones: 15 category cards stay short (smaller strip, no line: the course count and the name are enough) */
-@container klw (max-width:767px){
- .mc-page .mc-cats{gap:10px}
- .mc-page .mc-cats .kaf-fc{grid-template-columns:72px minmax(0,1fr)}
- .mc-page .mc-cats .mc-ban svg{width:44px;height:44px}
- .mc-page .mc-cats .kaf-fc__b{padding:12px 38px 12px 14px}
- .mc-page .mc-cats .kaf-fc__b small{display:none}
 }
 /* more ways to train: three cards in one row */
 .mc-page #mc-related .klw-rel h3{font-size:17px}
@@ -499,7 +531,13 @@ function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.rou
   [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});}
  lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
 function step(d){list.scrollBy({left:d*(list.clientWidth+10),behavior:'smooth'});}
-function rows(){var wide=list.closest('.klw').clientWidth>900,r=ROWS;if(!wide){var li=items.filter(function(x){return !x.hidden;})[0],cols=li?Math.max(1,Math.round((list.clientWidth+10)/(li.offsetWidth+10))):1;r=Math.min(8,Math.max(1,Math.ceil(shown/cols)));}list.style.gridTemplateRows=wide?'repeat('+ROWS+',minmax(0,1fr))':'repeat('+r+',minmax(57px,1fr))';}
+/* phones: every view keeps the row height of the full list (its tallest name), so rows don't change size between
+   categories (320px: 57 vs 77px, 2026-12-03) */
+var hAll=0,hW=0;
+function rows(){var wide=list.closest('.klw').clientWidth>900,r=ROWS;if(wide){list.style.gridTemplateRows='repeat('+ROWS+',minmax(0,1fr))';return;}
+ var li=items.filter(function(x){return !x.hidden;})[0],cols=li?Math.max(1,Math.round((list.clientWidth+10)/(li.offsetWidth+10))):1;r=Math.min(8,Math.max(1,Math.ceil(shown/cols)));
+ if(cat==='all'&&!(q.value||'').trim()){list.style.gridTemplateRows='repeat('+r+',minmax(57px,1fr))';if(items[0]){hAll=items[0].offsetHeight;hW=list.clientWidth;}}
+ list.style.gridTemplateRows='repeat('+r+',minmax('+(hW===list.clientWidth?Math.max(57,hAll):57)+'px,1fr))';}
 function apply(){var t=(q.value||'').toLowerCase().trim(),vis=[];items.forEach(function(li){var ok=(cat==='all'||(' '+li.getAttribute('data-cat')+' ').indexOf(' '+cat+' ')!==-1)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);li.hidden=!ok;if(ok)vis.push(li);});
  var w=vis.length>99?3:2;vis.forEach(function(li,i){var s=String(i+1);while(s.length<w)s='0'+s;li.querySelector('.kaf-n').textContent=s;});
  shown=vis.length;rows();list.scrollLeft=0;cnt.textContent=shown;empty.hidden=shown!==0;
@@ -509,7 +547,9 @@ function pick(c){if(!btns.some(function(b){return b.getAttribute('data-cat')===c
 window.mcPick=pick;
 lp.addEventListener('click',function(){step(-1);});ln.addEventListener('click',function(){step(1);});list.addEventListener('scroll',pages);window.addEventListener('resize',function(){rows();pages();});
 btns.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');apply();});});
-q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e.preventDefault();apply();});
+/* search covers every course: typing goes back to All (Stage 2 hand check, 2026-12-03: inside a category it missed the rest) */
+function srch(){if((q.value||'').trim()&&cat!=='all')cat='all';apply();}
+q.addEventListener('input',srch);q.form.addEventListener('submit',function(e){e.preventDefault();srch();});
 document.querySelector('.mc-page .kaf-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
 /* the old hub's tab links (#elementor-tab-title-<tab>, in the site footer and on other pages) open their category */
 function fromHash(){var m=/^#elementor-tab-(?:title|content)-(\d+)$/.exec(location.hash);if(!m)return;var b=btns.filter(function(x){return x.getAttribute('data-tab')===m[1];})[0];if(!b)return;

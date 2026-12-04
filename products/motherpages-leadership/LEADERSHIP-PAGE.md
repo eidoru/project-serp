@@ -45,8 +45,8 @@ lists what to read. This file holds only what is special to the leadership mothe
 > format."*
 
 Its HTML and CSS are saved in `reference/afghanistan-reference.html` (read 2026-12-02, sha 3d50f52e48340b7e; Elementor +
-Astra, root `.klw` + the page's `.kaf-` blocks). Use it for the **structure** (which sections, in which order, how each
-is laid out) and the **enquiry form's format**; never its palette or fonts: each domain keeps its own look
+Astra, root `.klw` + the page's `.kaf-` blocks). Use it for **how each section is laid out** and the **enquiry form's format**, never for the page's order or its set of
+sections (those are the mock-ups': user, 2026-12-04, below); never its palette or fonts: each domain keeps its own look
 (`P/DESIGN.md`). Its sections: hero (breadcrumb: **not ours**, U36; 2 buttons, 4 facts) · popular courses (5 picture cards) · all N courses
 (area list left, numbered course list right) · client feedback (3 quotes) · organisations (logo strip) · flexible
 delivery (4 ways + map + cities) · range CTA (navy band, 2 buttons) · FAQ (two columns of five) · enquiry ("Let's plan
@@ -59,7 +59,12 @@ handwritten taglines** (U21 does not apply to this product any more), no skyline
 starter and changes only words, photos, links and the palette mapping.
 **Earlier the same day:** *"Keep the 21 sections, but make the structure similar."* The page keeps every
 section of the checklist; where the reference has the same section, that section takes the reference's layout, and the
-page follows the reference's order where they overlap (CTA → FAQ → enquiry at the end). Enquiry form: the reference's
+page followed the reference's order where they overlap (CTA → FAQ → enquiry at the end) until 2026-12-04.
+**2026-12-04 (user, All mother pages · Tweaks 2):** the sections follow the **mock-ups' order** (01–21: hero · what is · problems ·
+featured · all courses · pathways · compare · journey · skills · applications · in [Country] · delivery · formats · standard
+vs customised · facilitators · testimonials · practice · insights · related · FAQ · CTA), the enquiry after the CTA, and
+only the mock-ups' sections (the reference's logo strip is gone). *"for new countries, always follow their respective
+mock-up's section order"*: a domain with its own mock-ups takes their order (`shared/rules/fidelity.md` → Section order). Enquiry form: the reference's
 format with **reCAPTCHA kept**; the contact panel shows the email and **no phone line** (user, 2026-12-02, Nigeria: *"It's
 on the form already"*: the form's Contact Number field carries the country code).
 Flexible delivery: the **country map** (the country's one map, `C/map/`).

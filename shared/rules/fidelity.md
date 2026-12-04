@@ -15,6 +15,20 @@ the **SOP checklist** gives the *content structure* · the
 **design rules** give the *behaviour*. When an exact copy would be slow or fragile, build a clean,
 simpler equivalent that still feels like the template.
 
+## Section order and section set: the mock-ups' (every product, user 2026-12-04)
+User, 2026-12-04 (Nigeria mother pages): *"It seems we did not follow the template's order of sections. If there are
+missing sections we did not include in the templates, please include them"*, then: *"The mock-up order and 21 sections
+are based on the templates. So for new countries, always follow their respective mock-up's section order."*
+- **Order:** a page's sections come in its own mock-ups' order (their numbers, or top to bottom across `template-1…n`).
+  The section map lists them in that order and the builder's order follows the section map. A reference page (e.g. the
+  Afghanistan leadership page) may give a section its layout, never the page its order.
+- **Set:** every section the mock-ups show is built (simplified if need be: SIMPLIFY below); a section the mock-ups do
+  not have is not added, except what the product's checklist requires (the enquiry form, the site footer). Nigeria's
+  mother pages dropped a reference's logo strip and their own category / benefit cards for this.
+- **A product without mock-ups** (the corporate and lunch mother pages) takes the order and the sections of the page whose
+  mock-ups it copies (the domain's leadership mother page): its checklist maps each of its sections to that page's.
+- Not a pixel rule: a section's own layout still only needs the template's feel (below).
+
 ## KEEP — this is the "soul" (someone should recognise the template at a glance)
 1. **Palette and mood.** The template's colour family, used the same way. Seychelles: teal + coral + amber
    on navy text, with pale-teal gradient sections **alternating** with white ones.
