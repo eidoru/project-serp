@@ -6,8 +6,9 @@ a copy of products/motherpages-lunch/tools/starter-build.py with only this domai
   default out: shared/tools/.bridge/out/seychelles-motherpages-lunch.html (the first paste only: after it, the site is the copy)
 
   * STRUCTURE: the user's reference, the live Seychelles leadership mother page (10624, built outside this project): its
-    19 sections in its order (section-map.md), i.e. the starter's less PRACTICE and INSIGHTS; the enquiry block (form
-    15051) kept after the CTA. The markup and stylesheet come from the leadership starter through kti_mother (ml- → mlt-).
+    19 sections in its order (section-map.md), i.e. the starter's less PRACTICE and INSIGHTS. NO ENQUIRY SECTION and no
+    form since Tweaks 2 (user, 2026-12-04): every enquiry button opens the site's Contact page (CONTACT, same tab), as the
+    leadership and corporate mother pages; the page is ONE HTML widget. The markup and stylesheet come from the leadership starter through kti_mother (ml- → mlt-).
   * LOCAL (#mlt-local): NO MAP (section-map.md → open question 6): 4 cards beside a photo (IMG-03) and the places line,
     like the Seychelles leadership page's "in the Seychelles context" section. No kb.country_map / ks.map_css.
   * THEME: palette A (DESIGN.md → Theme): plum, hibiscus and mango on warm sand; theme() hue rules below.
@@ -63,7 +64,6 @@ UP = SITE + "/wp-content/uploads/"
 HUB = S.url("corporate training courses hub")
 CUSTOM = S.url("customized page")
 LEAD = SITE + "/leadership-training-courses-in-seychelles/"   # page 10624 (DOMAIN.md: no leadership part on this site)
-FORM_ID = S.number("enquiry form id")
 REVIEWS = "https://knowlesti.sg/knowles-training-institute-reviews/"
 CITIES = [c.strip() for c in re.sub(r"\(\d+\).*", "", S.field("cities")).split(":", 1)[1].split(",")]
 DEMONYM = "Seychellois"                                       # the domain's own word for its people and organisations
@@ -77,8 +77,12 @@ def gic(icon, t, size=24):
 def tag(text, t):
     return f'<span class="klw-tag"{cv(t)}>{text}</span>'
 def gband(icon, title, line, text, href):
-    return M.gband(icon, title, line, text, href, ext)
-ENQ, TOP = "#mlt-enquire", "#mlt-topics"
+    return M.gband(icon, title, line, text, href, (lambda h, t, c: f'<a class="{c}" href="{h}">{t}</a>') if href == CONTACT else ext)
+# Tweaks 2 (user, 2026-12-04): "The button labeled 'Help Me Choose a Talk' in the hero now redirects to Seychelles's Contact
+# Us webpage. Because of this, we will remove the enquiry section entirely." → every enquiry link opens /contact/ (same tab,
+# as the corporate hub 15057); there is no #mlt-enquire.
+CONTACT, TOP = SITE + "/contact/", "#mlt-topics"
+ENQ = CONTACT
 
 # ---------------------------------------------------------------- talks (talk-catalogue.md: the only source)
 # area: short label, card art (kti_cardart), line icon; colours rotate through DESIGN.md → ROT
@@ -182,9 +186,14 @@ sec("featured", head("Featured topics", two("Start with these", "lunch talks"),
     + '<ul class="mlt-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ 3 TOPIC DIRECTORY (chips + search + paged tiles)
+# Tweaks 2 (user, 2026-12-04): "Reduce the number of mlt-chips such that the entire chips span the content width … the chips
+# width combined fills in the content width." → All + the CHIPS largest areas (ties: catalogue order), one row at 1180 that
+# stretches to the row's width (LOOK); every tile keeps its area label, and search and All still reach every talk.
+CHIPS = 6
+CHIP_AREAS = [a for a in AREAS if a in sorted(AREAS, key=lambda a: -len(a["talks"]))[:CHIPS]]
 chips = (f'<li><button type="button" class="mlt-chip is-on" data-area="all" aria-pressed="true">All topics <b>{N}</b></button></li>'
          + "".join(f'<li><button type="button" class="mlt-chip" data-area="{a["key"]}" aria-pressed="false"{cv(a["tone"])}><i></i>{a["short"]} <b>{len(a["talks"])}</b></button></li>'
-                   for a in AREAS))
+                   for a in CHIP_AREAS))
 def tile(t):
     a = t["area"]
     s = (re.sub(r"&amp;", "&", t["name"]) + " " + t["hub"]).lower().replace("’", "'")
@@ -437,7 +446,7 @@ QA = [
  ("Can you help us choose a topic?", "Yes. Describe your team and the challenge you want to address, and we will recommend the talks that fit, or a series of talks over several weeks."),
  ("What do you need from us for a proposal?", "The topic or the challenge, who will attend and how many, onsite or online, the length you have in mind and your preferred dates."),
  ("Which topics can we choose from?", f"{N} lunch talk topics in {K} areas, from communication and productivity to well-being, leadership, customer service and workplace safety. Browse or search them all in the topic directory above."),
- ("How do we book a lunch talk?", "Send us an enquiry with the form on this page or email contact@knowlesti.sg: we reply within 1 working day with questions or a first recommendation, then send a tailored proposal.")]
+ ("How do we book a lunch talk?", f"Send us an enquiry through our <a href=\"{CONTACT}\">Contact page</a> or email contact@knowlesti.sg: we reply within 1 working day with questions or a first recommendation, then send a tailored proposal.")]
 assert len(QA) == 10
 def faq(k, q, a):
     return (f'<details class="klw-faq mlt-faq" name="mlt-faq"><summary><span class="mlt-qn">{k:02d}</span><span>{q}</span><span class="mlt-qc">{I("chev", 18)}</span></summary>'
@@ -446,27 +455,11 @@ sec("faq", head("Frequently asked questions", two("Common questions about", "lun
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
     "klw-sec klw-sec--tint mlt-faqsec")
 
-# ================================================================ ENQUIRY (the shortcode widget): the leadership request-a-proposal block
-H = H2
-contacts = [("mail", "tangerine", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'), ("clock", "teal", "Quick reply", "In less than 1 working day")]
-rfacts = [(str(N), "lunch talk topics"), ("60", "minute sessions, longer on request"), ("2", "ways to attend: onsite or live online")]
-panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
-nxt = [("Send your enquiry", "Your topic, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
-       ("Receive a tailored proposal", "The talk, its length, the format and a quote."), ("Your talk is delivered", f"Onsite or live online, anywhere in {COUNTRY}.")]
-nxt_ = "".join(f"<li><span class='mlt-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))
-sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Request a proposal</p><h2 class="kw-h2">Send us an enquiry</h2>
-<p class="kw-sub">Fill in the form and we’ll get back to you in less than 1 working day.</p>
-<div class="mlt-form">[forminator_form id="{FORM_ID}"]</div><p class="mlt-formnote">Your information will only be used to respond to your enquiry.</p></div>
-<div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
-<h3>Tell us about <span>your team</span></h3>
-<p class="mlt-reqp">One short form is all it takes. We’ll reply with the talks, length and format that fit your people.</p>
-<ul class="mlt-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
-<p class="mlt-reqnh">What happens next</p><ol class="mlt-next">{nxt_}</ol>
-<ul class="mlt-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
+# ENQUIRY removed (Tweaks 2, user 2026-12-04): no form on this page; the buttons open CONTACT.
 
 # ---------------------------------------------------------------- order: the Seychelles leadership page's 19 (section-map.md; was the leadership mock-ups' 01–21 (user, 2026-12-04, All mother pages ·
 # Tweaks 2: "we did not follow the template's order of sections"): topics = 05, tailored = 14 (custom), how = 12 (delivery);
-# the enquiry (H2) after the CTA
+# no enquiry section since Tweaks 2
 ORDER = ["hero", "what", "problems", "featured", "topics", "pathways", "compare", "journey", "skills", "applications", "local",
          "how", "formats", "tailored", "facilitators", "testimonials", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="mlt-([a-z]+)"', h).group(1)
@@ -637,13 +630,6 @@ dir.querySelector('.mlt-reset').addEventListener('click',function(){q.value='';a
 window.addEventListener('resize',function(){if(cols()!==lastCols)draw();});
 apply();
 })();
-(function(){
-if(window.mltDialInit)return;window.mltDialInit=1;
-function fit(){document.querySelectorAll('.mlt-page .mlt-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code');if(!dc)return;var o=it.querySelector('input.mlt-dial');if(!o){o=document.createElement('input');o.type='text';o.className='mlt-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('mlt-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
-o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect();o.style.left=(r.left-ir.left)+'px';o.style.width=(r.width+4)+'px';});}
-var n=0,iv=setInterval(function(){fit();if(document.querySelector('.mlt-page .mlt-form input.mlt-dial')||++n>60)clearInterval(iv);},250);
-window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
 </script>"""
 
 # ================================================================ THE SEYCHELLES LEADERSHIP LOOK (Tweaks 1, user 2026-12-04)
@@ -737,6 +723,14 @@ LOOK = r"""
 .mlt-page .mlt-pill{top:10px;left:10px;gap:7px;padding:3px 11px 3px 3px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.9)}
 .mlt-page .mlt-pdot{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
 .mlt-page .mlt-pdot svg{width:13px;height:13px;stroke-width:2.4}
+/* Tweaks 2 (user, 2026-12-04): the content width of the Seychelles leadership (10624) and corporate (15057) mother pages:
+   1180px with 24px sides (16px on phones, as the starter) */
+.mlt-page .klw-wrap{max-width:1180px}
+/* Tweaks 2: the area chips (All + CHIPS areas) in one row that fills the content width; phones keep the scrolling row */
+@container klw (min-width:768px){
+ .mlt-page .mlt-chips>li{flex:1 1 auto;display:flex}
+ .mlt-page .mlt-chip{width:100%;justify-content:center}
+}
 """
 for k, v in V.items():
     LOOK = LOOK.replace(f"@{k}@", v)
@@ -747,11 +741,9 @@ assert not re.search(r"background(?:-image)?\s*:[^;}]*gradient", re.sub(r"[^{}]*
 assert not re.search(r"#0(34836|65c40|b5640)|#e3a21a|#f9fbfa", CSS, re.I), "a leadership colour reached the page"
 
 # ---------------------------------------------------------------- write: three widget parts joined by the markers
-MARK_SC, MARK_HTML = "<!--kti:el:shortcode-->", "<!--kti:el:html-->"
 part1 = M.FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="mlt-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
-part2 = '<div class="mlt-page klw kaf">\n' + "\n".join(H2) + "\n</div>"
 part3 = JS
-page = f"{part1}\n{MARK_SC}\n{part2}\n{MARK_HTML}\n{part3}\n"
+page = f"{part1}\n{part3}\n"              # ONE HTML widget: no form, no markers (kti.elEncode, 2026-12-04a)
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
@@ -760,7 +752,7 @@ assert not re.search(r'style="[^"]*url\(\s*["\']?data:', page), 'url(data:) insi
 assert not re.search(r"\[(Country|Course|Cities|City)\]|\bTBD\b|Lorem|undefined|Afghanistan|\bml-|\bmc-|USD|\$\d", body), "placeholder, reference text, another page's id or a price left"
 ids = re.findall(r'\sid="([^"]+)"', body)
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert "[forminator_form" not in part1 + part3 and part2.count("[forminator_form") == 1
+assert "[forminator_form" not in page and "<!--kti:el:" not in page and "mlt-enquire" not in page
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"{OUT}: {len(page.encode())} bytes · {N} talks in {K} areas · look from {os.path.relpath(M.source, ROOT)} · "
-      f"{len(H1) + len(H2)} sections ({', '.join(map(_id, H1 + H2))})")
+      f"{len(H1)} sections ({', '.join(map(_id, H1))})")

@@ -1,5 +1,40 @@
 # Seychelles · Lunch mother page · review notes
 
+## Tweaks 2 (2026-12-04) · draft 15053, sha 13e3e9979f2c5f32 → b6efecc15e9e4592
+
+The user's list (session *MP Lunch Talks · Tweaks 2*):
+1. *"Change the content width of the webpage to align with the leadership and corporate mother pages."* → measured at a
+   1920 viewport: the leadership page 10624 and the corporate draft 15057 both put every section in a `.w` box of
+   **max-width 1180px, 24px sides** (16px under 600px), content 1132px. This page used the starter's `.klw-wrap` 1240px:
+   now 1180px (`LOOK`), so every section, the hero and the CTA line up with the other two.
+2. *"The button labeled 'Help Me Choose a Talk' in the hero now redirects to Seychelles's Contact Us webpage … remove the
+   enquiry section entirely."* → `ENQ = CONTACT` (`/contact/`, same tab, as the corporate hub): the hero button, the five
+   bands (Get a recommendation ×2, Plan a series, Discuss your use cases, Find the right facilitator) and the CTA's
+   "Request a proposal"; the enquiry section, form 15051 and the phone-dial script are gone; the FAQ "How do we book"
+   now says *"through our Contact page"* (linked). The page is one Elementor HTML widget (the shortcode widget dropped).
+3. *"Reduce the number of mlt-chips … such that the entire chips span the content width … the chips width combined fills
+   in the content width."* → 11 chips (All + 10 areas) took two rows. Now **All + the 6 largest areas** (Communication 40,
+   Leadership 29, Productivity 19, Well-being 19, Mindset 27, Career Skills 28; the ties at 19 by catalogue order): one row
+   whose chips stretch to fill it exactly (1132 of 1132px at 1440 and 1920). Thinking, Teamwork, Customers & Sales and
+   Diversity & Safety lost their chip: their talks keep their area label and are found through All and the search.
+   From 768px the chips grow to fill each row; phones keep the scrolling row.
+
+Saved by re-putting the builder's output (`kti.elPut`, expectSha 13e3e997: the builder holds every tweak). **Checks**:
+`check-page.py --no-form` OK; `kti.report` on the draft preview (signed in, 320 / 375 / 768 / 1440 / 1920 at a 1920
+viewport, directory filters): **no layout problems**; one H1, 10 FAQs closed, no form, no WPForms, description 138; every
+section's wrap 1180px; `/contact/` answers 200; no 4xx; the talk links met Cloudflare 522s in a burst, as in earlier rounds
+(unchanged this round). By eye at 1440: the directory's one chip row.
+
+**Written down:** `DESIGN.md` → *Look* (width, no enquiry, the chips); `DOMAIN.md` → *Enquiry on the page* and Status.
+Unsure, kept to this site: *"a mother page's area chips: one row that fills the content width"*: say "rule" to make it a
+product rule and a starter default.
+
+**Still open** (default · where recorded): photos (stand-ins 12317 hero, 12318 CTA, 12301 local until Stage 4 ·
+`section-map.md` Q9) · at the push: live title "Lunch Talks", slug `lunch-talks-seychelles` and its empty Yoast title
+kept, description and keyphrase taken (Q10) · the "Top 33" download band (dropped until the user supplies the PDF · Q12) ·
+form 15051, now unused, stays in Forminator (deleting it needs the user's OK). The reCAPTCHA question (Q8) is moot while
+the page has no form.
+
 ## Tweaks 1 (2026-12-04) · draft 15053, sha 0f5b6784d0880ba3 → 8db54a2b8a741ac0
 
 The user's list (session *MP Lunch Talks · Tweaks 1*):

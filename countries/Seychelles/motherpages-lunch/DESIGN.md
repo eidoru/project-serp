@@ -57,17 +57,22 @@ gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK
 - **Cards:** white, 1px `#EBD7E0` line, 14–16px radius, soft shadow; on hover they lift 3px with a shadow in the card's
   colour. No glass or blur. Table heads pale (`#F8E9EF`, plum text).
 - **Dark parts in flat plum `#2D1B3D`:** the CTA band (its photo fades in from plum), the "Not sure"/"Planning a series"
-  bands, the compare card heads, the enquiry side panel.
+  bands, the compare card heads.
+- **Content width** (user, 2026-12-04, Tweaks 2: *"align with the leadership and corporate mother pages"*): `.klw-wrap` 1180px with 24px
+  sides (16px on phones), as the leadership page 10624's and the corporate draft 15057's `.w` (was the starter's 1240px).
+- **No enquiry section** (Tweaks 2): every enquiry button (hero "Help Me Choose a Talk", the bands, the CTA) opens
+  `/contact/` in the same tab, as the corporate hub (`DOMAIN.md` → Enquiry on the page).
 - **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's, already loaded by the theme).
 - **From the leadership structure, recoloured:** section heads (eyebrow + H2 with a hibiscus second half, flat) · the
-  area colours on cards and tags · FAQ in two columns · the enquiry form card beside one plum panel.
+  area colours on cards and tags · FAQ in two columns.
 - **Local section (`#mlt-local`) as the Seychelles leadership page's** "in the Seychelles context": 4 cards beside a photo
   and the places line ("Also available in …"), **no map** (default; `section-map.md` → open question 6). Built 2026-12-04 as
   `build-page.py`'s own classes: `.mlt-loc` (grid: `.mlt-ways` 2×2 `kaf-way` cards · `.mlt-lph` photo, cover, radius 20) and
   `.mlt-places` (white pill-box under both); one column from 1023px; the photo hidden on phones.
 - **This page's own card layouts** (the starter's `OWN` layer): featured picture cards with the strip on top (since
   Tweaks 1 the leadership featured banner in plum: the area's white line icon 54px with a mango spark, flat hills in the
-  area colour · hibiscus · deep hibiscus, a white pill with the area icon in a tinted dot), the topic directory (area chips with counts + search + paged talk tiles), tailored
+  area colour · hibiscus · deep hibiscus, a white pill with the area icon in a tinted dot), the topic directory (area chips with counts + search + paged talk tiles; since Tweaks 2 the chips are **All + the 6 largest
+  areas**, `CHIPS` in the builder, one row stretched to the content width from 768px, the scrolling row on phones), tailored
   cards with a round tinted icon, the CTA band's row of four feature chips.
 
 ## Build values (read by `build-page.py`; palette A; written at Intake, applied at Stage 2)
