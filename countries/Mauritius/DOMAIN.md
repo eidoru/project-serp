@@ -61,7 +61,7 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
 | Field | Value |
 |---|---|
 | Cities | from the live leadership page 7648 (2026-12-04): Port Louis, Beau Bassin-Rose Hill, Vacoas-Phoenix, Curepipe, Quatre Bornes, Triolet, Goodlands, Centre de Flacq, Mahebourg, Saint Pierre, Rose Belle, Pamplemousses, Bel Air Rivière Sèche, Grand Baie, Plaine Magnien, Rivière des Anguilles, Terre Rouge, Bambous, Surinam, Lalmatie, Nouvelle France, Grand Gaube, Rivière du Rempart, Grand Bois, Grand Bay, Camp Diable, L'Escalier, Baie du Cap, Chamouny, Plaine des Papayes, Flic-en-Flac, Le Morne, Chamarel (33; the page spells "Chamare" and "Flic-en–Flac") |
-| Map | not made yet (2026-12-04). The Customized page 22194 shows a raster map (22318 `mu-map-terrain.webp`). Made when a page that shows it needs it (`shared/NEW-COUNTRY.md` → N7): the leadership mock-ups' delivery section decides at Stage 1 |
+| Map | not made yet (2026-12-04). The Customized page 22194 shows a raster map (22318 `mu-map-terrain.webp`). Made when a page that shows it needs it (`shared/NEW-COUNTRY.md` → N7): the leadership page has none (its mock-ups show none, 2026-12-04) |
 | Map borders approved | (the user's yes to the borders, once per country: date) |
 | Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a WPForms form: no office, phone or hours (2026-12-04) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
@@ -89,11 +89,11 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 0 done 2026-12-04 |
+| Status | Stage 1 done 2026-12-04 (section map written; awaiting the user's approval) |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
 | Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |
-| Live page builder | Elementor (`_elementor_data` 27,379 chars: one container, 2 text-editor widgets + 1 WPForms widget, form 7645), template default, Astra page-builder layout, title disabled, featured image disabled, no featured image (2026-12-04). Backed up at Stage 1 → `motherpages-leadership/live-page.json` |
+| Live page builder | Elementor (`_elementor_data` 27,379 chars: one container, 2 text-editor widgets + 1 WPForms widget, form 7645), template default, Astra page-builder layout, title disabled, featured image disabled, no featured image (2026-12-04). Backed up 2026-12-04 (Stage 1) → `motherpages-leadership/live-page.json` (file sha 5f127baa958d5407; `_elementor_data` 784c322922a48009; content c41f68241d8f92a4 = the first push's `expectLive`) |
 | Draft slug | leadership-training-courses-in-mauritius-draft (free: no page of any status has it, 2026-12-04) |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
@@ -101,6 +101,7 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **31313** "Leadership Enquiry (Mauritius)" (2026-12-04, Stage 0 N6): the Nigeria leadership form 11723 exported (sha 6121c461453ae551, the Afghanistan reference format) and localised: name, slug `leadership-enquiry-mauritius`, subject *Leadership Training Enquiry (Mauritius)*, Contact Number `mu`, from Knowles Training Institute Mauritius · it@ssgc.group, to contact@knowlesti.sg, the email's green `#0f6b4f` → the mock-ups' navy `#072346` (tints `#dbe6ee`, `#eef4f8`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file (sha cf85b92eca12bc27). The Customized form 22384 stays as it is |
 | Leadership courses | **44**, all 200 with content (`kti.siteCheck`, 2026-12-04): `motherpages-leadership/course-catalogue.md`. The same 44 courses as Nigeria (the same slugs, country swapped), so Nigeria's 9 areas and levels are used; lines = the first clause of 7648's descriptions |
+| Map | none (the Mauritius mock-ups show no map: §11 is a photo, 4 cards and 2 tiles; Stage 1, 2026-12-04) |
 | Final images | |
 | Featured image · Yoast | live 7648: no featured image; Yoast title, description and keyphrase all empty (2026-12-04) |
 

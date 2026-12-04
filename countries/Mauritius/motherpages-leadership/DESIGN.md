@@ -1,11 +1,39 @@
 # Mauritius design system (mauritius.knowlesti.com) · Leadership Mother Page
 
-*Stub: written at Stage 1 from this site's own mock-ups (fonts, motifs, one row per section). The current look only.*
+Written at Stage 1 (2026-12-04) from the 7 Mauritius mock-ups (`templates/`, slices in `templates/sections/`). The
+current look only.
+
+## Look
+- **Base (default, open question 1 in `section-map.md`):** the Nigeria page's look, as the job guide says (the Afghanistan
+  reference's design system from `products/motherpages-leadership/tools/starter-build.py`), **recoloured to the palette
+  below**: Nigeria's deep green → Mauritius navy, its amber buttons and highlights → coral, its pale greens → pale aqua.
+- **The mock-ups' own feel:** light and airy. Near-white page (`#F9FAFC`) with soft aqua gradient bands; white cards
+  with a tinted icon tile and a coloured corner swoosh; heavy navy headings; coral solid buttons + navy outline
+  buttons; deep-navy card bands (`#001E3C`) with a white icon and a coral button.
+- **Signature motif:** the **five-colour line** under every H2 (teal · orange · purple · magenta · green, equal
+  segments, ~150 × 5 px) and the matching **colour swooshes** in card and band corners. Kept: the line replaces the
+  eyebrow's single-colour bar; the swooshes only as a small corner accent on bands (CSS gradient, no drawing).
+- **Fonts:** heavy geometric sans headings → **Plus Jakarta Sans 800** (as Nigeria); text **Inter** (on the site).
+- **Icons:** colour-coded, in a soft tint of their own colour, rotating teal · coral · purple · green · blue · orange.
+- **Dropped:** the logo / top bar (the theme's), the "01…" numbers (none shown), the landscape backdrops behind the
+  section headers (§4, §10, §16: U22/U24, as Nigeria), the brochure band, the mock-up footer.
+- **No map:** the mock-ups show none (§11 is a photo + 4 cards + 2 tiles).
+
+## Palette (sampled 2026-12-04)
+`pick-colours.py templates/*.png --md`: `#F9FAFC` page (62 %), `#DEF5F8` aqua tint (7.8 %), `#072346` navy (2.7 %),
+`#CCEBF4` aqua, `#EAE2F7` lavender, `#050825` text, `#133A5D` navy 2, `#E5F9E2` mint, `#D4D7E0` line. The accents are
+too small a share for it: sampled from the pixels of template 1 (buttons, fact-tile icons, the five-colour line) and
+template 3 (journey numbers, stage icons): coral button `#C9452A` (lighter coral `#F66B4C`), teal `#14B8B4`, orange
+`#F7931A`, amber `#FCAA06`, purple `#A045B8`, magenta `#991BA2`, green `#4CA10A`, blue `#0096D8` / `#0672C0`, deep band
+`#001E3C`, H1 navy `#001842`.
 
 ## Build values (read by `build-page.py`)
-Fill from `python3 -I shared/tools/pick-colours.py templates/*.png --md`, then rebuild.
+Key names are the starter's (Nigeria's): `deep` = the dark brand colour, `green` = its mid tone, `amber` = the button /
+highlight colour on this site (coral), `blue` = the pale tint.
 
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"n": "#1F2933", "ink": "#3E4C59", "a": "#52606D", "b": "#7B8794"}` | the page wrapper's colour variables (placeholder greys) |
-| `ROT` | `["a", "b"]` | icon / card colour rotation |
+| `VARS` | `{"deep": "#072346", "green": "#133A5D", "green2": "#0B2E52", "navy": "#0A1A33", "ink": "#3A4357", "mut": "#646C80", "bg": "#F9FAFC", "tint": "#EEF8FA", "blue": "#DEF5F8", "line": "#D4D7E0", "amber": "#C9452A", "indigo": "#A045B8", "coral": "#F66B4C", "teal": "#14B8B4", "lime": "#4CA10A", "orange": "#F7931A", "sky": "#0096D8", "magenta": "#991BA2"}` | the page wrapper's colour variables |
+| `ROT` | `["teal", "coral", "indigo", "lime", "sky", "orange"]` | icon / card colour rotation (the mock-ups' order) |
+| `LINE5` | `["#14B8B4", "#F7931A", "#A045B8", "#991BA2", "#4CA10A"]` | the five-colour heading line |
+| `FONTS` | `{"head": "Plus Jakarta Sans", "body": "Inter"}` | Google Fonts (Inter is already on the site) |
