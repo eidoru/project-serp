@@ -62,7 +62,6 @@ gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK
 - **Content width:** the starter's `.klw-wrap` 1240px with 24px sides (16px on phones). The leadership draft 15039 and the
   corporate draft 15057 took this page's 1240px (2026-12-04; live 10624 stays 1180px until its next push); Tweaks 2 tried 1180px here and the user undid it (2026-12-04: "Undo the content width
   change"), so this page stays at 1240px.
-- **Site header on the content width** (All mother pages Tweaks 1, user 2026-12-04): the Astra header row (logo, menu) on the 1240px `.klw-wrap`: `LOOK` end, desktop row max 1192px, sides 24px, 16px ≤640 (plain px: `.klw` is not centred on 100vw).
 - **No enquiry section** (Tweaks 2): every enquiry button (hero "Help Me Choose a Talk", the bands, the CTA) and the FAQ's
   Contact link open `/contact/` **in a new tab** (Tweaks 3, user 2026-12-04: "just open a new tab"; `NEWTAB` / `kb.ext`).
 - **Type: the leadership 10624 / corporate 15057 scale** (Tweaks 3, user 2026-12-04: "The typography size should be similar

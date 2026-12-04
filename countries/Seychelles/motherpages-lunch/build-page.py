@@ -774,10 +774,6 @@ LOOK = r"""
 .mlt-page.klw .kaf-hero .klw-hero__copy{padding-top:26px}
 @container klw (max-width:1023px){.mlt-page.klw .kaf-hero .klw-hero__copy{padding-top:42px}}
 @container klw (max-width:479px){.mlt-page.klw .kaf-hero .klw-hero__copy{padding-top:0}}
-/* Site header (Knowles nav bar) on the content width (All mother pages Tweaks 1, user 2026-12-04) */
-#masthead #ast-desktop-header .site-primary-header-wrap,#masthead #ast-mobile-header .ast-primary-header-bar{padding-left:24px;padding-right:24px}
-#masthead #ast-desktop-header .ast-builder-grid-row{max-width:1192px;margin-left:auto;margin-right:auto}
-@media(max-width:640px){#masthead #ast-mobile-header .ast-primary-header-bar{padding-left:16px;padding-right:16px}}
 """
 for k, v in V.items():
     LOOK = LOOK.replace(f"@{k}@", v)

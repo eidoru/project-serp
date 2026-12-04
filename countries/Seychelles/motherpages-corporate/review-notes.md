@@ -222,3 +222,5 @@ List (user): *"Move the contents of the Knowles navigation bar to the content wi
 - As the leadership page (`.sc2` centred on 100vw): sides `calc(24px - (100vw - 100%)/2)`, 16px ≤600. Also in `build-page.py` → `OWN` (end of `mc-css`).
 - Checked (signed in, iframes at 320 / 375 / 768 / 1440 / 1920): header edges = content text edges at every width. New sha **4ba29f055aacb8b6**.
 **Still open:** nothing.
+**Follow-up (same session):** *"If the site-wide navbar already fits the contents to the content width, then there's no reason to do the change. Can you check?"* → it does not: the theme header is full width on every page (only the home page 9130 narrows it, by its own page CSS, `DOMAIN.md` → Notes). Then *"Then let's use the site-wide navbar"* → the header CSS removed again; the saved content is the pre-round one (sha **9bc181bb72947a4b**), and the header measures as /about/'s (1920: logo 20px, menu to 1870px; 375: logo 20px). Builder and `DESIGN.md` changes of this round undone too. Nothing kept from the round but the finding.
+**Still open:** nothing.

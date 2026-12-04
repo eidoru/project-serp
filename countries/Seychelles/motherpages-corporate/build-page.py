@@ -527,10 +527,6 @@ OWN = r"""<style id="mc-css">
  .mc-page .mc-pager .sl-status{text-align:center}}
 /* 320: the info strip in one column (two did not fit "Customisation" beside its icon) */
 @media (max-width:374.98px){.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
-/* Site header (Knowles nav bar) on the content width (All mother pages Tweaks 1, user 2026-12-04) */
-#masthead #ast-desktop-header .site-primary-header-wrap,#masthead #ast-mobile-header .ast-primary-header-bar{padding-left:calc(24px - (100vw - 100%)/2);padding-right:calc(24px - (100vw - 100%)/2)}
-#masthead #ast-desktop-header .ast-builder-grid-row{max-width:1192px;margin-left:auto;margin-right:auto}
-@media(max-width:600px){#masthead #ast-mobile-header .ast-primary-header-bar{padding-left:calc(16px - (100vw - 100%)/2);padding-right:calc(16px - (100vw - 100%)/2)}}
 </style>""".replace("@ARROW@", ARROW)
 
 # the directory script: Nigeria's (countries/Nigeria/motherpages-corporate/build-page.py) on this page's classes, with
