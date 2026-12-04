@@ -393,3 +393,17 @@ User (`/all-motherpages Nigeria tweaks`): *"Can you see the "Available course: .
 - **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at all 5. Looked at 1280 (leadership, as the screenshot) and 375 (corporate: two lines, no sideways scroll).
 - **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11887 with reCAPTCHA, no WPForms, no duplicate ids, 234 links, 0 bad.
 - **Where the lesson went:** the line's CSS once in the leadership builder's `NG` layer (`.ml-page .klw-avail`, read by the other two), the markup in each builder; `DESIGN.md`. Not a rule: the starters and checklists don't have the line (say "rule" to add it there for new domains).
+
+## Lunch Mother · Tweaks 3 (2026-12-04) · live 60, sha 4146fc3378cb245d
+
+User (`/motherpages-lunch Nigeria tweaks`): *"Fix the pagination in the topic directory because it is inconsistent. The All topics use a Page 1 of N while other categories use the pagination dots. Also, the pagination dots seem to have no margin. Make sure all topics use dots instead."*
+
+| # | The user | Done |
+|---|---|---|
+| 1 | All: "Page 1 of N", the areas: dots → dots everywhere | dots on every view: at most 9 at a time, a window that slides with the page (the current dot in the middle), the end dots smaller (6px, .7) when more pages lie beyond; each dot labelled "Page n of N". All = 20 pages at 1440, 29 on phones |
+| 2 | the dots have no margin | the leadership layer's `.mlt-dots{gap:0!important}` (its dots are spaced by padding) beat this page's 6px gap → `.mlt-pg .mlt-dots{gap:6px!important}` |
+
+- The page's sha was **786def7284ba9db2**, not the last logged 919690e3441388a9: the *All mother pages · Tweaks 3* session (running at the same time) had saved since. Worked from that.
+- Tried in the page tab, then one `kti.edit` on live 60 (786def7284ba9db2 → 4146fc3378cb245d), flushed.
+- **Check** (logged in, 1440 and 375): All shows 9 dots (pages 1–9 → slides to 12–20 at the end, next disabled on the last), Communication 4 dots, back to All 9; gap 6px; at 375 the pager fits (dots 146px, no sideways scroll).
+- **Where the lesson went:** a product default (the guide said "Page n of N" beyond 9 pages) → `LUNCH-MOTHER-PAGE.md` § talks, the checklist row 5, the starter (`tools/starter-build.py`), this builder, `DESIGN.md`.

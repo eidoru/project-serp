@@ -65,5 +65,5 @@ Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC0
 The topic directory's selectors for `kti.report` (Stage 2, 2026-12-03): `filters: [{buttons: '.mlt-chip', items:
 '.mlt-tiles > li'}]`. Tiles are one fixed height (124px; **118px on phones**, was 104 until Tweaks 2: area label + 2 name lines + "View talk" need 115px, and at 104 the flex column squeezed the name so its 2nd line was cut), names clamp at 2 lines and never shrink (`flex-shrink:0`); a page is 12 tiles at
 3 columns, 8 at 2 or 1 (the JS reads the grid's columns); a multi-page view keeps the full page's height so the pager
-does not move. The pager's buttons are `.mlt-pgprev` / `.mlt-pgnext`: `ol.mlt-next` is the enquiry panel's "What happens
+does not move. The pager is dots on every view (All's 20 pages too: 9 dots at a time, sliding, smaller end dots; 6px apart, the gap set with `!important` over the leadership layer's `.mlt-dots{gap:0!important}`; user, 2026-12-04, Tweaks 3). Its buttons are `.mlt-pgprev` / `.mlt-pgnext`: `ol.mlt-next` is the enquiry panel's "What happens
 next" list from the leadership layer (a `.mlt-next` button rule squashed it on the first save, 2026-12-03).

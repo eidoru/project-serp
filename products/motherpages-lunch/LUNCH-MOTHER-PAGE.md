@@ -94,7 +94,7 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 3. **Topic directory** (`#mlt-topics`): search over every talk · area chips (All + every area, with counts; one
    scrolling row on phones) · a grid of **talk tiles** (area colour mark and label, the name in at most 2 lines, "View
    talk", the whole tile one link opening in a new tab), A–Z, 3 columns × 4 rows a page at 1440 (2 columns on tablets,
-   one column of 8 on phones), a pager (arrows + dots up to 9 pages, "Page n of N" beyond), "Showing n of N", an
+   one column of 8 on phones), a pager (arrows + dots on **every** view, All included: at most 9 dots at a time, sliding with the page, smaller end dots when more lie beyond, 6px apart; never "Page n of N": user, 2026-12-04), "Showing n of N", an
    empty-search message with a reset. Typing a search goes back to All. Every view keeps one tile size and one start
    position (the leadership filter rule).
 4. **Ways in:** the hero button and the problem cards (§ *What does your team need?*) lead into the directory or to one

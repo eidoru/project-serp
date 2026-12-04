@@ -573,7 +573,10 @@ OWN = r"""
 .mlt-page .mlt-dots{display:flex;align-items:center;gap:6px}
 .mlt-page .mlt-dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:@line@;cursor:pointer;transition:width .2s,background .2s}
 .mlt-page .mlt-dots button.is-on{width:26px;background:@primary@}
-.mlt-page .mlt-pgtxt{min-width:110px;font-size:14px;font-weight:700;text-align:center;color:@navy@}
+/* dots on every view (user, 2026-12-04, Lunch Mother · Tweaks 3: "All" showed "Page 1 of N"); the gap beats the leadership
+   layer's .mlt-dots{gap:0!important} (its dots are spaced by padding), which left these dots touching */
+.mlt-page .mlt-pg .mlt-dots{gap:6px!important}
+.mlt-page .mlt-dots button.is-end{width:6px;height:6px;opacity:.7}
 .mlt-page .mlt-pg.is-one .mlt-nav{visibility:hidden}
 .mlt-page .mlt-empty{margin:14px 0 0;padding:16px 18px;border:1px dashed @line@;border-radius:12px;background:#fff;color:@ink@}
 .mlt-page .mlt-reset{margin-left:6px;padding:0;border:0;background:none;color:@accent@;font-weight:800;text-decoration:underline;cursor:pointer}
@@ -631,7 +634,7 @@ function go(t){var bar=document.getElementById('wpadminbar'),off=(bar?bar.offset
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.mlt-page a[href^="#mlt-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
  e.preventDefault();go(t);});
 /* the topic directory: area chips + search over every talk (typing goes back to All) + pages of tiles (3 × 4, 2 × 4, 1 × 8);
-   every view keeps one tile size and one start position; dots up to 9 pages, "Page n of N" beyond */
+   every view keeps one tile size and one start position; dots on every view, at most 9 at a time, sliding with the page (smaller end dots when more lie beyond) */
 var dir=document.querySelector('.mlt-page .mlt-dir');if(!dir)return;
 var grid=dir.querySelector('.mlt-tiles'),items=[].slice.call(grid.children),chips=[].slice.call(dir.querySelectorAll('.mlt-chip')),q=document.getElementById('mlt-q'),
  cnt=dir.querySelector('.mlt-count'),empty=dir.querySelector('.mlt-empty'),dots=dir.querySelector('.mlt-dots'),pg=dir.querySelector('.mlt-pg'),
@@ -640,9 +643,9 @@ function cols(){return getComputedStyle(grid).gridTemplateColumns.split(' ').fil
 function draw(){var c=cols(),n=c>=3?12:8,tot=Math.max(1,Math.ceil(vis.length/n));lastCols=c;if(page>tot-1)page=tot-1;
  items.forEach(function(li){li.hidden=true;});vis.slice(page*n,page*n+n).forEach(function(li){li.hidden=false;});
  grid.classList.toggle('is-full',tot>1);grid.style.setProperty('--rows',Math.ceil(n/c));
- if(tot>9){dots.innerHTML='<span class="mlt-pgtxt">Page '+(page+1)+' of '+tot+'</span>';}
- else{dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
-  if(i===page){b.className='is-on';b.setAttribute('aria-current','true');}dots.appendChild(b);}}
+ var s=tot>9?Math.min(Math.max(0,page-4),tot-9):0,e=Math.min(tot,s+9);dots.innerHTML='';
+ for(var i=s;i<e;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1)+' of '+tot);b.setAttribute('data-p',i);
+  if(i===page){b.className='is-on';b.setAttribute('aria-current','true');}else if((i===s&&s>0)||(i===e-1&&e<tot))b.className='is-end';dots.appendChild(b);}
  prev.disabled=page===0;next.disabled=page>=tot-1;pg.classList.toggle('is-one',tot===1);}
 function turn(p){page=p;draw();var r=dir.getBoundingClientRect();if(r.top<0)go(dir);}
 function apply(){var t=(q.value||'').toLowerCase().replace(/[’]/g,"'").trim();
