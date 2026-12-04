@@ -19,8 +19,9 @@ its empty Yoast title, takes the description and keyphrase · Q12 the "Top 33" d
   and keyphrase *lunch talks in Seychelles*. No featured image (Stage 4 skipped).
 - `kti.report('/lunch-talks-seychelles/')` logged out, 320 / 375 / 768 / 1440 / 1920 at a 1920 viewport, directory
   filters: **no layout problems**; HTTP 200, one H1, 10 FAQs closed, no form / reCAPTCHA / WPForms (as Tweaks 2), only
-  contact@knowlesti.sg, og image = the hero, robots index. 3 stand-ins (Stage 4 skipped). Links: the sweep flagged 116 (Cloudflare 522s from the burst, plus 301s to the slash URL); re-checked from the shell (curl, 1–3 at a time): 184 of 255 links answer 200 so far, none broken; the one 404 is Cloudflare's
-  email-protection link (`/cdn-cgi/l/email-protection`, works only with its script: harmless). The last 70 were still running at the commit.
+  contact@knowlesti.sg, og image = the hero, robots index. 3 stand-ins (Stage 4 skipped). Links: the sweep flagged 116 (Cloudflare 522s from the burst, plus 301s to the slash URL); re-checked from the shell (curl, 1–3 at a time): **253 of 255 answer 200**; the other two are not page links to fix: Cloudflare's
+  email-protection link (`/cdn-cgi/l/email-protection`, 404 without its script) and WordPress's `/xmlrpc.php?rsd` head link (403, blocked by
+  the site's security, as on every page). No broken talk link.
 - Draft 15053 → **trash** (REST DELETE without force; restorable). Later tweaks: `kti.edit` on 277.
 
 ## Tweaks 3 (2026-12-04) · draft 15053, sha df3c4732e499e786 → 357961deadf0e9e9
