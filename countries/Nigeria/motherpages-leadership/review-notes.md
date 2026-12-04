@@ -305,3 +305,18 @@ User (`/all-motherpages Nigeria tweaks`): *"Can you see the "Available course: .
 - **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag (card 4, Tweaks 6). Looked at 1280 (leadership, as the screenshot) and 375 (corporate: two lines, no sideways scroll).
 - **Check** (`kti.check`, logged out): one H1, FAQs closed, form 11723 with reCAPTCHA, no WPForms, no duplicate ids, 46 links, 0 bad.
 - **Where the lesson went:** the line's CSS once in the leadership builder's `NG` layer (`.ml-page .klw-avail`, read by the other two), the markup in each builder; `DESIGN.md`. Not a rule: the starters and checklists don't have the line (say "rule" to add it there for new domains).
+
+
+## All mother pages · Tweaks 4 (2026-12-04) · live 5739, sha 27c5968e3e5e4efd
+
+User (`/all-motherpages Nigeria tweaks`): *"Remove all enquiry sections. Change the button labels in the hero sections: Browse All Courses, Help Me Choose a Course/Talk"*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | enquiry | remove all enquiry sections | the enquiry section (form 11723 with its panel: facts, “What happens next”, contacts) is gone: the page ends FAQ → CTA band → site footer. The page is now **one HTML widget** (no shortcode widget, no markers); the form's CSS and the “+234” dial-code script went with it. Every link that pointed at it now opens the site's **Contact page** (`/contact/`, new tab): the CTA band “Request a proposal”, the 5 “Get a recommendation” / “Discuss your use cases” / “Find the right facilitator” bands. FAQ 04 “How do I choose the right course?”: “in the enquiry form” → “through our Contact page”. Form 11723 stays in Forminator (not deleted) |
+| 2 | hero | buttons “Browse All Courses”, “Help Me Choose a Course/Talk” | **“Browse All Courses”** (was “Browse all 44 courses”, same target) · **“Help Me Choose a Course”** (was “Request a proposal”) → the Contact page |
+
+- **Before the change:** this builder's output = the live page byte for byte (sha 7991864ad01a7aa4).
+- **Saved** by `kti.elPut` of the rebuilt page on live 5739 (7991864ad01a7aa4 → 27c5968e3e5e4efd), flushed; template `elementor_header_footer`, Astra meta in step (`layoutMissing` none).
+- **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 320 / 375 / 1440 / 1920; 768 = the known insights flag (card 4, Tweaks 6).
+- **Check** (`kti.check`, logged out): one H1, 10 FAQs closed, no form, no reCAPTCHA, no WPForms, no duplicate ids, 47 links, 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders (the enquiry CSS left the leadership `NG` layer once) and `DESIGN.md`; `DOMAIN.md` → *Enquiry form ID* = none; `shared/tools/job.py` reads a “none” form row as no form. Not a rule: new domains still get the enquiry section (say "rule" to drop it from the checklists and starters).

@@ -38,7 +38,7 @@ Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC0
 - **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's: the structure's type stays).
 - **From the leadership structure, recoloured:** midnight photo hero (photo right, copy beside it), white H1 with "in
   Nigeria" in sunflower (no breadcrumb above it: user, 2026-12-04), a sunflower pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a tangerine second
-  half) · the area colours on cards and tags · FAQ in two columns · the enquiry form card beside one midnight panel ·
+  half) · the area colours on cards and tags · FAQ in two columns · no enquiry section (user, 2026-12-04: its links open the site's Contact page) ·
   the map block (the country's one map, zones in the area accents).
 - **This page's own card layouts** (the builder's `OWN` layer; the leadership page's compact left-strip cards and its
   numbered list are **not** used):
@@ -65,5 +65,5 @@ Swatch line (A): ■ `#1B2440` midnight · ■ `#C8461B` tangerine · ■ `#FFC0
 The topic directory's selectors for `kti.report` (Stage 2, 2026-12-03): `filters: [{buttons: '.mlt-chip', items:
 '.mlt-tiles > li'}]`. Tiles are one fixed height (124px; **118px on phones**, was 104 until Tweaks 2: area label + 2 name lines + "View talk" need 115px, and at 104 the flex column squeezed the name so its 2nd line was cut), names clamp at 2 lines and never shrink (`flex-shrink:0`); a page is 12 tiles at
 3 columns, 8 at 2 or 1 (the JS reads the grid's columns); a multi-page view keeps the full page's height so the pager
-does not move. The pager is dots on every view (All's 20 pages too: 9 dots at a time, sliding, smaller end dots; 6px apart, the gap set with `!important` over the leadership layer's `.mlt-dots{gap:0!important}`; user, 2026-12-04, Tweaks 3). Its buttons are `.mlt-pgprev` / `.mlt-pgnext`: `ol.mlt-next` is the enquiry panel's "What happens
-next" list from the leadership layer (a `.mlt-next` button rule squashed it on the first save, 2026-12-03).
+does not move. The pager is dots on every view (All's 20 pages too: 9 dots at a time, sliding, smaller end dots; 6px apart, the gap set with `!important` over the leadership layer's `.mlt-dots{gap:0!important}`; user, 2026-12-04, Tweaks 3). Its buttons are `.mlt-pgprev` / `.mlt-pgnext`: `ol.mlt-next` was the enquiry panel's "What happens
+next" list (the panel is gone since 2026-12-04) from the leadership layer (a `.mlt-next` button rule squashed it on the first save, 2026-12-03).

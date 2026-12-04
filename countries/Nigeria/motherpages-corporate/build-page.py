@@ -18,7 +18,7 @@ the style look similar." So:
   * the CATEGORIES (~14, ~280 courses): category cards under the hero (each opens its category in the catalogue), then
     the leadership catalogue scaled up (All + every category on the left, an A–Z list paged sideways on the right, search
     over every course, numbered per view); old hub links #elementor-tab-title-<tab> open their category.
-Elementor sites: three widget parts joined by markers, as the leadership page (kti.elCreate / kti.elPut); the first
+Elementor sites: one HTML widget (no enquiry form since user, 2026-12-04, All mother pages · Tweaks 4), as the leadership page (kti.elCreate / kti.elPut); the first
 wrapper carries data-site-footer (the site's own footer is the global KTI footer). Avada sites: one wrapper, no markers,
 the in-page global footer (kti_starter.site_footer) and kti.put, as the leadership starter says.
 On a new domain: copy this file to P/build-page.py and change only the domain's own words (DEMONYM, the hero eyebrow,
@@ -63,7 +63,7 @@ ext = kb.ext
 I, cv, gic, two, head, tag = M.I, M.cv, M.gic, M.two, M.head, M.tag
 def gband(icon, title, line, text, href):
     return M.gband(icon, title, line, text, href, ext)
-ENQ, CAT = "#mc-enquire", "#mc-catalogue"
+ENQ, CAT = SITE + "/contact/", "#mc-catalogue"   # ENQ: the site's Contact page, the enquiry section was removed (user, 2026-12-04, All mother pages · Tweaks 4)
 
 # ---------------------------------------------------------------- courses (course-catalogue.md: the only source)
 CATS, BY_URL = [], {}
@@ -139,7 +139,7 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 
 <h1 id="mc-h1"><span class="mc-l">Corporate Training</span> <span class="mc-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Build skilled teams. Drive real business results.</p>
 <p class="klw-hero__p">Practical corporate training for every level of your organisation, from communication and customer service to leadership, sales and strategy. Explore {N} courses in {NC} categories, delivered onsite across {COUNTRY} or live online.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{CAT}">Browse all {N} courses</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Request a proposal</a></div></div>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{CAT}">Browse All Courses</a>{ext(ENQ, "Help Me Choose a Course", "klw-hbtn klw-hbtn--line")}</div></div>
 <ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
 # CATEGORIES (one card per hub category) removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups); the catalogue's
@@ -432,7 +432,7 @@ sec("local", f'''<div class="kaf-del2"><div class="kaf-del__l">{head("Built for 
 sec("cta", f'''<div class="kaf-cta__ph" data-img="IMG-02">{pic("IMG-02", "50% 40%")}</div><div class="klw-wrap kaf-cta__in"><p class="klw-hero__eye">Invest in people. Build stronger teams.</p>
 <h2>Build a more capable team <span>across your organisation</span></h2>
 <p>Equip your people with the skills, confidence and habits to communicate, collaborate, serve customers and lead. Choose from {N} courses, or let us build a programme around your goals.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{ENQ}">Request a proposal</a><a class="klw-hbtn klw-hbtn--line" href="{CAT}">Browse all {N} courses</a></div></div>''',
+<div class="klw-hero__ctas">{ext(ENQ, "Request a proposal", "klw-hbtn klw-hbtn--fill")}<a class="klw-hbtn klw-hbtn--line" href="{CAT}">Browse all {N} courses</a></div></div>''',
     "kaf-cta kaf-range", wrap=False)
 
 # ================================================================ FAQ: exactly 10, two columns of five
@@ -440,7 +440,7 @@ QA = [
  ("What is corporate training?", "Corporate training is practical learning for employees, delivered for an organisation, that builds the skills people use at work: communication, customer service, teamwork, problem solving, leadership and more."),
  ("Which courses do you offer?", f"{N} courses in {NC} categories, from career and communication skills to sales, strategy tools and leadership. Use the course list above to browse a category or search for a topic."),
  ("Who is corporate training for?", "Anyone in your organisation: new starters, front-line and support staff, specialists, team leaders and senior managers. Courses can be run for one team or for groups from several departments."),
- ("How do I choose the right course?", "Start with the problem you want to solve and the people involved. Tell us about them in the enquiry form and we will recommend the courses and format that fit."),
+ ("How do I choose the right course?", "Start with the problem you want to solve and the people involved. Tell us about them through our Contact page and we will recommend the courses and format that fit."),
  ("Can you customise a course?", "Yes. Every course can be tailored with examples, scenarios and activities from your industry and organisation, and aligned to your goals."),
  ("Can several courses be combined into one programme?", "Yes. Courses from different categories can be combined into one programme over several sessions, for example communication, teamwork and customer service for a front-line team."),
  ("Is live online training as effective as onsite?", "Live online training is interactive, with facilitated discussion, breakout exercises and practice, and suits teams spread across locations. Onsite training suits teams who can meet in one place; blended programmes combine both."),
@@ -455,24 +455,8 @@ sec("faq", head("Frequently asked questions", two("Common questions about our", 
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
     "klw-sec klw-sec--tint mc-faqsec")
 
-# ================================================================ ENQUIRY (the shortcode widget): the leadership page's request-a-proposal block
-H = H2
-contacts = [("mail", "green", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'), ("clock", "teal", "Quick reply", "In less than 1 working day")]
-rfacts = [(str(N), "corporate training courses"), (str(NC), "course categories"), ("3", "ways to train: onsite, online, blended")]
-panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
-nxt = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
-       ("Receive a tailored proposal", "Courses, format, duration and a quote for your team."),
-       ("Training delivered", f"Onsite, online or blended, anywhere in {COUNTRY}.")]
-nxt_ = "".join(f"<li><span class='mc-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))
-sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Request a proposal</p><h2 class="kw-h2">Send us an enquiry</h2>
-<p class="kw-sub">Fill in the form and we’ll get back to you in less than 1 working day.</p>
-<div class="mc-form">[forminator_form id="{FORM_ID}"]</div><p class="mc-formnote">Your information will only be used to respond to your enquiry.</p></div>
-<div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
-<h3>Tell us about <span>your team</span></h3>
-<p class="mc-reqp">One short form is all it takes. We’ll reply with the courses, format and duration that fit your people.</p>
-<ul class="mc-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
-<p class="mc-reqnh">What happens next</p><ol class="mc-next">{nxt_}</ol>
-<ul class="mc-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
+# (the enquiry section, the shortcode widget with the Forminator form, was removed: user, 2026-12-04, All mother pages · Tweaks 4, "Remove all
+# enquiry sections"; its links go to the site's Contact page, ENQ)
 
 # ---------------------------------------------------------------- order: the leadership mock-ups' 01–21 (user, 2026-12-04, All mother pages ·
 # Tweaks 2: "we did not follow the template's order of sections"); popular courses take 04 (featured); the enquiry (H2) after the CTA
@@ -558,25 +542,15 @@ function fromHash(){var m=/^#elementor-tab-(?:title|content)-(\d+)$/.exec(locati
 window.addEventListener('hashchange',fromHash);
 apply();fromHash();
 })();
-(function(){
-if(window.mcDialInit)return;window.mcDialInit=1;
-function fit(){document.querySelectorAll('.mc-page .mc-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code');if(!dc)return;var o=it.querySelector('input.mc-dial');if(!o){o=document.createElement('input');o.type='text';o.className='mc-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('mc-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
-o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect();o.style.left=(r.left-ir.left)+'px';o.style.width=(r.width+4)+'px';});}
-var n=0,iv=setInterval(function(){fit();if(document.querySelector('.mc-page .mc-form input.mc-dial')||++n>60)clearInterval(iv);},250);
-window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
 </script>"""
 
 CSS = M.css + OWN + ks.map_css("mc", ZONE, land="#E3EFE8", edge="#8FBBA5", text=V["navy"])
 for k in ("green", "amber", "indigo", "coral", "teal"):
     CSS = CSS.replace(f"var(--{k})", M.recolour_hex({"green": "#5c7a34", "amber": "#c98a26", "indigo": "#6d4c6e", "coral": "#a8432f", "teal": "#2f7d6d"}[k]).upper())
 
-# ---------------------------------------------------------------- write: three widget parts joined by the markers
-MARK_SC, MARK_HTML = "<!--kti:el:shortcode-->", "<!--kti:el:html-->"
+# ---------------------------------------------------------------- write: one HTML widget, no markers (no form since 2026-12-04, user, All mother pages · Tweaks 4)
 part1 = M.FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="mc-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
-part2 = '<div class="mc-page klw kaf">\n' + "\n".join(H2) + "\n</div>"
-part3 = JS
-page = f"{part1}\n{MARK_SC}\n{part2}\n{MARK_HTML}\n{part3}\n"
+page = f"{part1}\n{JS}\n"
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
@@ -585,7 +559,7 @@ assert not re.search(r'style="[^"]*url\(\s*["\']?data:', page), 'url(data:) insi
 assert not re.search(r"\[(Country|Course|Cities|City)\]|\bTBD\b|Lorem|undefined|Afghanistan|\bml-", body), "placeholder, reference text or a leadership id left"
 ids = re.findall(r'\sid="([^"]+)"', body)
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert "[forminator_form" not in part1 + part3 and part2.count("[forminator_form") == 1
+assert "[forminator_form" not in page and not H2, "no enquiry form (user, 2026-12-04, All mother pages · Tweaks 4)"
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"{OUT}: {len(page.encode())} bytes · {N} courses in {NC} categories · look from {os.path.relpath(M.source, ROOT)} · "
       f"{len(H1) + len(H2)} sections ({', '.join(map(_id, H1 + H2))})")

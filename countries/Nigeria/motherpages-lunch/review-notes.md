@@ -407,3 +407,18 @@ User (`/motherpages-lunch Nigeria tweaks`): *"Fix the pagination in the topic di
 - Tried in the page tab, then one `kti.edit` on live 60 (786def7284ba9db2 → 4146fc3378cb245d), flushed.
 - **Check** (logged in, 1440 and 375): All shows 9 dots (pages 1–9 → slides to 12–20 at the end, next disabled on the last), Communication 4 dots, back to All 9; gap 6px; at 375 the pager fits (dots 146px, no sideways scroll).
 - **Where the lesson went:** a product default (the guide said "Page n of N" beyond 9 pages) → `LUNCH-MOTHER-PAGE.md` § talks, the checklist row 5, the starter (`tools/starter-build.py`), this builder, `DESIGN.md`.
+
+
+## All mother pages · Tweaks 4 (2026-12-04) · live 60, sha 7b33df75cbee900b
+
+User (`/all-motherpages Nigeria tweaks`): *"Remove all enquiry sections. Change the button labels in the hero sections: Browse All Courses, Help Me Choose a Course/Talk"*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | enquiry | remove all enquiry sections | the enquiry section (form 11887 with its panel: facts, “What happens next”, contacts) is gone: the page ends FAQ → CTA band → site footer. The page is now **one HTML widget** (no shortcode widget, no markers); the form's CSS and the “+234” dial-code script went with it. Every link that pointed at it now opens the site's **Contact page** (`/contact/`, new tab): the CTA band “Request a proposal”, the 5 recommendation / series / format / use-case / facilitator bands. FAQ “How do we book a lunch talk?”: “with the form on this page” → “through our Contact page”. Form 11887 stays in Forminator (not deleted) |
+| 2 | hero | buttons “Browse All Courses”, “Help Me Choose a Course/Talk” | **“Browse All Talks”** (was “Browse all 231 topics”, same target) · **“Help Me Choose a Talk”** (was “Request a proposal”) → the Contact page |
+
+- **Also corrected by the rebuild:** the live page's hero and CTA photo fades started on the leadership greens (`rgb(4,66,47)`, `rgb(7,98,71)`); the builder's midnight stops (`rgb(19,26,51)`, `rgb(29,38,76)`) are now on the page. Nothing else differed between the builder and the live page.
+- **Saved** by `kti.elPut` of the rebuilt page on live 60 (4146fc3378cb245d → 7b33df75cbee900b), flushed; template `elementor_header_footer`, Astra meta in step (`layoutMissing` none).
+- **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at all 5 widths (topic filter check on).
+- **Check** (`kti.check`, logged out): one H1, 10 FAQs closed, no form, no reCAPTCHA, no WPForms, no duplicate ids, 235 links, 0 bad.
+- **Where the lesson went:** this site's three mother pages → the builders (the enquiry CSS left the leadership `NG` layer once) and `DESIGN.md`; `DOMAIN.md` → *Enquiry form ID* = none; `shared/tools/job.py` reads a “none” form row as no form. Not a rule: new domains still get the enquiry section (say "rule" to drop it from the checklists and starters).

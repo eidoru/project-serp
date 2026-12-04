@@ -17,7 +17,7 @@ https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ … Find a way to better d
     on top · a topic directory of area chips + search + paged talk tiles · benefit / tailored cards with a round icon ·
     the CTA band's chip row;
   * TALKS: talk-catalogue.md is the only source (231 talks, 10 areas of this page's own); no prices (user).
-Elementor: three widget parts joined by markers (kti.elCreate / kti.elPut); the first wrapper carries data-site-footer.
+Elementor: one HTML widget (no enquiry form since user, 2026-12-04, All mother pages · Tweaks 4; kti.elCreate / kti.elPut); the first wrapper carries data-site-footer.
 """
 import colorsys, os, re, sys
 
@@ -80,7 +80,7 @@ def tag(text, t):
     return f'<span class="klw-tag"{cv(t)}>{text}</span>'
 def gband(icon, title, line, text, href):
     return M.gband(icon, title, line, text, href, ext)
-ENQ, TOP = "#mlt-enquire", "#mlt-topics"
+ENQ, TOP = SITE + "/contact/", "#mlt-topics"   # ENQ: the site's Contact page, the enquiry section was removed (user, 2026-12-04, All mother pages · Tweaks 4)
 
 # ---------------------------------------------------------------- talks (talk-catalogue.md: the only source)
 # area: short label, card art (kti_cardart), line icon; colours rotate through DESIGN.md → ROT
@@ -164,7 +164,7 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "55% 
 <h1 id="mlt-h1"><span class="mlt-l">Lunch &amp; Learn Talks</span> <span class="mlt-l"><span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Practical lunchtime learning for {DEMONYM} organisations</p>
 <p class="klw-hero__p">Sixty-minute talks on {N} workplace topics, from communication and well-being to leadership and customer service. Delivered onsite at your office or live online, and short enough to fit the working day.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{TOP}">Browse all {N} topics</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Request a proposal</a></div></div>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{TOP}">Browse All Talks</a>{ext(ENQ, "Help Me Choose a Talk", "klw-hbtn klw-hbtn--line")}</div></div>
 <ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
 # ================================================================ 2 FEATURED (picture cards, strip on top)
@@ -461,7 +461,7 @@ cchips = [("clock", "Quick response"), ("monitor", "Flexible delivery"), ("bulb"
 sec("cta", f'''<div class="kaf-cta__ph" data-img="IMG-02">{pic("IMG-02", "50% 40%")}</div><div class="klw-wrap kaf-cta__in"><p class="klw-hero__eye">Invest in your people</p>
 <h2>Bring practical learning <span>into your next lunch hour</span></h2>
 <p>Give your team a focused, practical talk that fits the working day. Choose from {N} topics, or tell us what your team needs and we’ll recommend the right one.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{ENQ}">Request a proposal</a><a class="klw-hbtn klw-hbtn--line" href="{TOP}">Browse all {N} topics</a></div>
+<div class="klw-hero__ctas">{ext(ENQ, "Request a proposal", "klw-hbtn klw-hbtn--fill")}<a class="klw-hbtn klw-hbtn--line" href="{TOP}">Browse all {N} topics</a></div>
 <ul class="mlt-cchips">{"".join(f"<li>{I(i, 18)}<span>{x}</span></li>" for i, x in cchips)}</ul></div>''',
     "kaf-cta kaf-range", wrap=False)
 
@@ -476,7 +476,7 @@ QA = [
  ("Can you help us choose a topic?", "Yes. Describe your team and the challenge you want to address, and we will recommend the talks that fit, or a series of talks over several weeks."),
  ("What do you need from us for a proposal?", "The topic or the challenge, who will attend and how many, onsite or online, the length you have in mind and your preferred dates."),
  ("Which topics can we choose from?", f"{N} lunch talk topics in {K} areas, from communication and productivity to well-being, leadership, customer service and workplace safety. Browse or search them all in the topic directory above."),
- ("How do we book a lunch talk?", "Send us an enquiry with the form on this page or email contact@knowlesti.sg: we reply within 1 working day with questions or a first recommendation, then send a tailored proposal.")]
+ ("How do we book a lunch talk?", "Send us an enquiry through our Contact page or email contact@knowlesti.sg: we reply within 1 working day with questions or a first recommendation, then send a tailored proposal.")]
 assert len(QA) == 10
 def faq(k, q, a):
     return (f'<details class="klw-faq mlt-faq" name="mlt-faq"><summary><span class="mlt-qn">{k:02d}</span><span>{q}</span><span class="mlt-qc">{I("chev", 18)}</span></summary>'
@@ -485,23 +485,8 @@ sec("faq", head("Frequently asked questions", two("Common questions about", "lun
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
     "klw-sec klw-sec--tint mlt-faqsec")
 
-# ================================================================ ENQUIRY (the shortcode widget): the leadership request-a-proposal block
-H = H2
-contacts = [("mail", "tangerine", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'), ("clock", "teal", "Quick reply", "In less than 1 working day")]
-rfacts = [(str(N), "lunch talk topics"), ("60", "minute sessions, longer on request"), ("2", "ways to attend: onsite or live online")]
-panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
-nxt = [("Send your enquiry", "Your topic, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
-       ("Receive a tailored proposal", "The talk, its length, the format and a quote."), ("Your talk is delivered", f"Onsite or live online, anywhere in {COUNTRY}.")]
-nxt_ = "".join(f"<li><span class='mlt-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))
-sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Request a proposal</p><h2 class="kw-h2">Send us an enquiry</h2>
-<p class="kw-sub">Fill in the form and we’ll get back to you in less than 1 working day.</p>
-<div class="mlt-form">[forminator_form id="{FORM_ID}"]</div><p class="mlt-formnote">Your information will only be used to respond to your enquiry.</p></div>
-<div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
-<h3>Tell us about <span>your team</span></h3>
-<p class="mlt-reqp">One short form is all it takes. We’ll reply with the talks, length and format that fit your people.</p>
-<ul class="mlt-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
-<p class="mlt-reqnh">What happens next</p><ol class="mlt-next">{nxt_}</ol>
-<ul class="mlt-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
+# (the enquiry section, the shortcode widget with the Forminator form, was removed: user, 2026-12-04, All mother pages · Tweaks 4, "Remove all
+# enquiry sections"; its links go to the site's Contact page, ENQ)
 
 # ---------------------------------------------------------------- order: the leadership mock-ups' 01–21 (user, 2026-12-04, All mother pages ·
 # Tweaks 2: "we did not follow the template's order of sections"): topics = 05, tailored = 14 (custom), how = 12 (delivery);
@@ -662,24 +647,14 @@ dir.querySelector('.mlt-reset').addEventListener('click',function(){q.value='';a
 window.addEventListener('resize',function(){if(cols()!==lastCols)draw();});
 apply();
 })();
-(function(){
-if(window.mltDialInit)return;window.mltDialInit=1;
-function fit(){document.querySelectorAll('.mlt-page .mlt-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code');if(!dc)return;var o=it.querySelector('input.mlt-dial');if(!o){o=document.createElement('input');o.type='text';o.className='mlt-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('mlt-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
-o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect();o.style.left=(r.left-ir.left)+'px';o.style.width=(r.width+4)+'px';});}
-var n=0,iv=setInterval(function(){fit();if(document.querySelector('.mlt-page .mlt-form input.mlt-dial')||++n>60)clearInterval(iv);},250);
-window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
 </script>"""
 
 CSS = M.css + OWN + ks.map_css("mlt", ZONE, land="#F8E9DD", edge="#D9B8A0", text=V["navy"])
 assert not re.search(r"#0(34836|65c40|b5640)|#e3a21a|#f9fbfa", CSS, re.I), "a leadership colour reached the page"
 
-# ---------------------------------------------------------------- write: three widget parts joined by the markers
-MARK_SC, MARK_HTML = "<!--kti:el:shortcode-->", "<!--kti:el:html-->"
+# ---------------------------------------------------------------- write: one HTML widget, no markers (no form since 2026-12-04, user, All mother pages · Tweaks 4)
 part1 = M.FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="mlt-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
-part2 = '<div class="mlt-page klw kaf">\n' + "\n".join(H2) + "\n</div>"
-part3 = JS
-page = f"{part1}\n{MARK_SC}\n{part2}\n{MARK_HTML}\n{part3}\n"
+page = f"{part1}\n{JS}\n"
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
@@ -688,7 +663,7 @@ assert not re.search(r'style="[^"]*url\(\s*["\']?data:', page), 'url(data:) insi
 assert not re.search(r"\[(Country|Course|Cities|City)\]|\bTBD\b|Lorem|undefined|Afghanistan|\bml-|\bmc-|USD|\$\d", body), "placeholder, reference text, another page's id or a price left"
 ids = re.findall(r'\sid="([^"]+)"', body)
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert "[forminator_form" not in part1 + part3 and part2.count("[forminator_form") == 1
+assert "[forminator_form" not in page and not H2, "no enquiry form (user, 2026-12-04, All mother pages · Tweaks 4)"
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"{OUT}: {len(page.encode())} bytes · {N} talks in {K} areas · look from {os.path.relpath(M.source, ROOT)} · "
       f"{len(H1) + len(H2)} sections ({', '.join(map(_id, H1 + H2))})")

@@ -244,7 +244,8 @@ def one(key, a, show=True):
                         "page id": (draft or live) if rows else None,
                         "draft id": draft if rows and draft and draft != live else None,
                         "live id": live if rows and draft and draft != live else None,
-                        "form id": (re.search(r"\d{3,}", rows.get(P["form"], "")) or [None])[0] if rows else None,
+                        "form id": None if not rows or re.match(r"\W*none\b", rows.get(P["form"], ""), re.I)   # "none": the page has no form (2026-12-04)
+                                   else (re.search(r"\d{3,}", rows.get(P["form"], "")) or [None])[0],
                         "template": (re.search(r"`?([\w-]+\.php)`?", crow.get("full-width template name", "")) or [None, None])[1],
                         "status": rows.get("status", "")[:160] if rows else ""}
         if P["nc"] not in parts:

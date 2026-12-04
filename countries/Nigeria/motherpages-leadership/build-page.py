@@ -8,14 +8,14 @@ User, 2026-12-02: "Can we try emulating Afghanistan's look and structure? But ke
 remove the handwritten taglines in all sections." So the page is built on the reference page's own design system:
   * markup: the reference's classes (`.klw` sections and cards, the page's `.kaf` blocks), Nigeria's words;
   * CSS: the reference stylesheet itself, read from products/motherpages-leadership/reference/afghanistan-reference.html
-    at build time and recoloured to Nigeria's palette (recolour_hex() below), plus a small Nigeria layer (enquiry form,
+    at build time and recoloured to Nigeria's palette (recolour_hex() below), plus a small Nigeria layer (
     picture-card banners, phone tables). Fonts as the reference: Plus Jakarta Sans + Inter.
   * all 21 sections of the approved section map are kept (user, 2026-12-02: "Keep the 21 sections"), in the reference's
     order where they overlap; the organisations' logo strip is its own section, as the reference; no handwritten lines,
     no skyline backdrops.
-Elementor site: three widget parts joined by marker comments (HTML · <!--kti:el:shortcode--> · shortcode · <!--kti:el:html-->
-· HTML), saved with kti.elCreate / kti.elPut (products/motherpages-leadership/LEADERSHIP-PAGE.md → Saving on an Elementor
-site). The first wrapper carries data-site-footer (the site's own footer is the global KTI footer).
+Elementor site: one HTML widget (no enquiry form since user, 2026-12-04, All mother pages · Tweaks 4; before: HTML · shortcode · HTML joined by
+marker comments), saved with kti.elCreate / kti.elPut (products/motherpages-leadership/LEADERSHIP-PAGE.md → Saving on an
+Elementor site). The wrapper carries data-site-footer (the site's own footer is the global KTI footer).
 Round 1 (mock-up look) and round 2 (reference structure, mock-up look) builders: git history (2026-12-02).
 """
 import colorsys, os, re, sys
@@ -165,7 +165,7 @@ def gband(icon, title, line, text, href):
     a = f'<a class="klw-gband__btn" href="{href}">{label}</a>' if href.startswith("#") else ext(href, label, "klw-gband__btn")
     return (f'<div class="klw-gband"><div class="klw-gband__in"><span class="klw-gband__ic">{I(icon, 28)}</span>'
             f'<span class="klw-gband__t"><b>{title}</b>{line}</span>{a}</div></div>')
-ENQ = "#ml-enquire"
+ENQ = SITE + "/contact/"   # the site's Contact page (its own form): the enquiry section was removed (user, 2026-12-04, All mother pages · Tweaks 4)
 
 H1, H2 = [], []
 H = H1
@@ -182,7 +182,7 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="klw-hero__p">Develop leadership capability from emerging supervisors to senior leaders through practical corporate training in communication, coaching, team leadership, strategy, change and performance. Explore {N} leadership courses for organisations in {COUNTRY}, onsite or virtually.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="#ml-catalogue">Browse all {N} courses</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Request a proposal</a></div></div>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="#ml-catalogue">Browse All Courses</a>{ext(ENQ, "Help Me Choose a Course", "klw-hbtn klw-hbtn--line")}</div></div>
 <ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
 # ================================================================ §4 FEATURED → "Popular" picture cards (the reference)
@@ -478,7 +478,7 @@ sec("local", f'''<div class="kaf-del2"><div class="kaf-del__l">{head("Built for 
 sec("cta", f'''<div class="kaf-cta__ph" data-img="IMG-06">{pic("IMG-06", "50% 40%")}</div><div class="klw-wrap kaf-cta__in"><p class="klw-hero__eye">Invest in people. Build a stronger Nigeria.</p>
 <h2>Build better leaders <span>across your organisation</span></h2>
 <p>Equip your people with the skills, confidence and mindset to lead, inspire and deliver sustainable results. Beyond leadership, we offer corporate training in many other areas, each tailored to your organisation.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{ENQ}">Request a proposal</a>{ext(HUB, "Explore our corporate training courses", "klw-hbtn klw-hbtn--line")}</div></div>''',
+<div class="klw-hero__ctas">{ext(ENQ, "Request a proposal", "klw-hbtn klw-hbtn--fill")}{ext(HUB, "Explore our corporate training courses", "klw-hbtn klw-hbtn--line")}</div></div>''',
     "kaf-cta kaf-range", wrap=False)
 
 # ================================================================ §20 FAQ: exactly 10, two columns of five (the reference)
@@ -486,7 +486,7 @@ QA = [
  ("What is leadership training?", "Leadership training helps people develop the skills, behaviours and mindset to lead effectively, influence others and deliver better results in today’s complex work environment."),
  ("Who is leadership training for?", "Anyone who leads people or work: emerging leaders and new supervisors, experienced managers and team leaders, and senior leaders and executives. Our courses are grouped by level so each group gets the right depth."),
  ("What are the main benefits?", "Leaders who communicate clearly, delegate and coach well, make sound decisions and lead change. For the organisation, that means stronger teams, better performance and a pipeline of future leaders."),
- ("How do I choose the right course?", "Start with your goals, your team’s current capability and the skills you want to strengthen. Tell us about them in the enquiry form and we will recommend the courses that fit."),
+ ("How do I choose the right course?", "Start with your goals, your team’s current capability and the skills you want to strengthen. Tell us about them through our Contact page and we will recommend the courses that fit."),
  ("Can you customise a course?", "Yes. Every course can be tailored with examples, scenarios and activities from your industry and organisation, and aligned to your strategic goals."),
  ("Do you offer different levels?", "Yes. Courses are marked Foundation (emerging leaders), Intermediate (managers and team leaders) or Advanced (senior leaders), so you can build a pathway from one level to the next."),
  ("Leadership or management training: what’s the difference?", "Leadership training focuses on influence, strategic thinking and inspiring others, while management training is more about planning, organising and day-to-day execution. Most managers need both."),
@@ -501,26 +501,8 @@ sec("faq", head("Frequently asked questions", two("Common questions about our", 
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
     "klw-sec klw-sec--tint ml-faqsec")
 
-# ================================================================ ENQUIRY (the shortcode widget): the reference's "request a proposal" block, form 11723
-H = H2
-contacts = ([("mail", "green", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>')]
-            + ([("phone", "amber", "Call us", f'<a href="tel:{re.sub(r"[^+0-9]", "", PHONE)}">{PHONE}</a>')] if PHONE else [])
-            + [("clock", "teal", "Quick reply", "In less than 1 working day")])
-rfacts = [(str(N), "leadership courses"), (str(len(CITIES)), f"cities across {COUNTRY}"), ("3", "ways to train: onsite, online, blended")]
-panel = "".join(f"<li><span class='klw-gic'{cv(t)}>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, t, a, b in contacts)
-nxt = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
-       ("Receive a tailored proposal", "Courses, format, duration and a quote for your team."),
-       ("Training delivered", f"Onsite, online or blended, anywhere in {COUNTRY}.")]
-nxt_ = "".join(f"<li><span class='ml-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))
-sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Request a proposal</p><h2 class="kw-h2">Send us an enquiry</h2>
-<p class="kw-sub">Fill in the form and we’ll get back to you in less than 1 working day.</p>
-<div class="ml-form">[forminator_form id="{FORM_ID}"]</div><p class="ml-formnote">Your information will only be used to respond to your enquiry.</p></div>
-<div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
-<h3>Tell us about <span>your leaders</span></h3>
-<p class="ml-reqp">One short form is all it takes. We’ll reply with the courses, format and duration that fit your team.</p>
-<ul class="ml-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
-<p class="ml-reqnh">What happens next</p><ol class="ml-next">{nxt_}</ol>
-<ul class="ml-reqc">{panel}</ul></div></div></div>''', "kaf-req", wrap=False)
+# (the enquiry section, the shortcode widget with the Forminator form, was removed: user, 2026-12-04, All mother pages · Tweaks 4, "Remove all
+# enquiry sections"; its links go to the site's Contact page, ENQ)
 
 # ---------------------------------------------------------------- order: the mock-ups' numbers 01–21 (user, 2026-12-04,
 # All mother pages · Tweaks 2: "we did not follow the template's order of sections"); the enquiry (added, H2) after the CTA
@@ -577,9 +559,9 @@ NG = r"""
 /* ---------------------------------------------------------------- Nigeria layer (round 3, 2026-12-02) */
 html:has(.ml-page){scroll-behavior:smooth}
 body:has(.ml-page){overflow-x:hidden}
-.ml-page .klw-sec,.ml-page .kaf-req{scroll-margin-top:90px}
+.ml-page .klw-sec{scroll-margin-top:90px}
 .ml-page .klw-grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#b8740c}
-.ml-page .klw-hero h1 span,.ml-page .kaf-cta h2 span,.ml-page .kaf-req__panel h3 span{color:#f2b33d}
+.ml-page .klw-hero h1 span,.ml-page .kaf-cta h2 span{color:#f2b33d}
 /* picture-card banners: a deep-green panel with the course area's icon (no drawn scenery, U22) */
 .ml-page .ml-ban{display:flex!important;align-items:flex-end;justify-content:center;padding-bottom:20px;color:#fff;background:radial-gradient(80% 110% at 50% 115%,color-mix(in srgb,var(--c) 75%,#0b6a4a) 0,transparent 62%),linear-gradient(160deg,#0b6a4a 0,#034836 72%)}
 .ml-page .ml-ban svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
@@ -614,7 +596,7 @@ body:has(.ml-page){overflow-x:hidden}
 /* level bars without flex; labels at 12px at least */
 .ml-page .klw-bars,.ml-page .klw-legend .klw-bars{display:inline-block;height:20px;line-height:0;white-space:nowrap}
 .ml-page .klw-bars i{display:inline-block;vertical-align:bottom;margin-right:2px}
-.ml-page .klw-tag,.ml-page .klw-rec,.ml-page .klw-pill,.ml-page .kaf-meta,.ml-page .kaf-req__panel li,.ml-page .klw-step__top small,.ml-page .kaf-legend small{font-size:12px!important}
+.ml-page .klw-tag,.ml-page .klw-rec,.ml-page .klw-pill,.ml-page .kaf-meta,.ml-page .klw-step__top small,.ml-page .kaf-legend small{font-size:12px!important}
 .ml-page .kaf-search,.ml-page .kaf-sform{min-width:0;max-width:100%}
 @container klw (max-width:767px){.ml-page .kaf-search{width:100%;flex:1 1 100%}.ml-page .kaf-sform{width:100%}.ml-page .kaf-sform input{min-width:0;flex:1}}
 .ml-page .ml-g5{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -623,66 +605,9 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .kaf-mapbox{width:100%}
 .ml-page .kaf-mapbox .kti-map{width:100%;max-width:560px;height:auto;margin:0 auto;display:block;overflow:visible}
 .ml-page .kaf-lg__pin{color:var(--c)}
-/* the enquiry block (the home page's kw- classes) */
-.ml-page .kaf-req{padding:24px 0}
-.ml-page .kaf-req__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(3,58,43,.55)}
-.ml-page .kaf-req__card{border:0;border-radius:0;box-shadow:none;padding:32px 32px 26px;background:#fff;container:mlf/inline-size}
-.ml-page .kaf-req__card:hover{transform:none;box-shadow:none}
-.ml-page .kw-eye{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#065c40}
-.ml-page .kw-eye::before{content:"";width:3px;height:16px;border-radius:2px;background:#065c40}
-.ml-page .kw-h2{margin:0;font-size:clamp(26px,2.6cqw,36px);font-weight:800}
-.ml-page .kw-sub{margin:10px 0 20px;font-size:15px;color:#5f6d78}
-/* the side: one deep-green panel (Tweaks 3: no tall photo column); the photo is a tile beside the heading */
-.ml-page .kaf-req__side{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#034836 0,#023b2c 100%)}
-.ml-page .kaf-req__panel{padding:34px 32px;color:#dcebe3}
-/* 2026-12-02 (user: "not too image-focused", no big white space): no photo; intro, three real facts, the next steps as a
-   timeline, the contacts in a glass box at the foot */
-.ml-page .ml-reqp{margin:12px 0 0;font-size:15px;line-height:1.55;color:#dcebe3}
-.ml-page .ml-reqf{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:18px 0 0}
-.ml-page .ml-reqf li{display:block!important;padding:12px 12px 10px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06);font-size:13px!important;line-height:1.35;color:#cfe3d9}
-.ml-page .ml-reqf b{display:block;margin-bottom:4px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:26px!important;font-weight:800;line-height:1;color:#f2b33d!important}
-.ml-page .ml-reqc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px!important;margin:18px 0 0;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}
-.ml-page .ml-reqnh{margin:24px 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
-/* Tweaks 4: the steps are glass cards on an amber line; the list takes the panel's spare height (no gap before the contacts) */
-.ml-page .kaf-req__panel .ml-next{position:relative;flex:1 1 auto;display:flex!important;flex-direction:column;justify-content:flex-start;gap:10px;margin:0;padding:0;list-style:none}
-.ml-page .ml-next::before{content:"";position:absolute;left:29px;top:26px;bottom:26px;width:2px;background:linear-gradient(#f2b33d,rgba(242,179,61,.3))}
-.ml-page .kaf-req__panel .ml-next li{position:relative;z-index:1;flex:1 1 auto;align-items:center;padding:11px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0b5440}
-.ml-page .ml-next b{display:block;font-size:15px;color:#fff}
-.ml-page .ml-nn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f2b33d;color:#0f2235;font-weight:800;font-size:14px}
-.ml-page .kaf-req__eye{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f2c46b}
-.ml-page .kaf-req__panel h3{margin:8px 0 0;font-size:24px;font-weight:800;line-height:1.15;color:#fff}
-.ml-page .kaf-req__panel ul{display:grid;gap:16px}
-.ml-page .kaf-req__panel li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.45}
-.ml-page .kaf-req__panel li b{display:block;font-size:15px;color:#fff}
-.ml-page .kaf-req__panel li>span:last-child{font-size:13.5px}
-.ml-page .kaf-req__panel li a{color:#fff!important;font-weight:700}
-.ml-page .kaf-req__panel .klw-gic{width:42px;height:42px}
-.ml-page .ml-formnote{margin:14px 0 0;font-size:13.5px;color:#5f6d78}
-.ml-page .ml-form .forminator-ui.forminator-custom-form{margin:0!important;padding:0!important;background:none!important;border:0!important}
-.ml-page .ml-form .forminator-ui .forminator-row{margin-bottom:14px!important}
-.ml-page .ml-form .forminator-ui .forminator-label{display:block!important;font-size:14px!important;font-weight:700!important;color:#0f2235!important;margin:0 0 6px!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important}
-.ml-page .ml-form .forminator-ui .forminator-required{color:#c4372f!important}
-.ml-page .ml-form .forminator-ui input.forminator-input,.ml-page .ml-form .forminator-ui textarea.forminator-textarea{width:100%!important;height:48px!important;border:1px solid #cfddd5!important;border-radius:10px!important;background:#fff!important;padding:2px 14px 0!important;font-size:15.5px!important;color:#0f2235!important;font-family:Inter,sans-serif!important;box-shadow:none!important}
-.ml-page .ml-form .forminator-ui textarea.forminator-textarea{height:auto!important;min-height:130px!important;padding:12px 14px!important}
-.ml-page .ml-form .forminator-ui input.forminator-input:focus,.ml-page .ml-form .forminator-ui textarea.forminator-textarea:focus{border-color:#065c40!important;box-shadow:0 0 0 3px rgba(6,92,64,.15)!important;outline:0!important}
-.ml-page .ml-form .forminator-ui .iti{display:block!important;width:100%!important}
-.ml-page .ml-form .forminator-ui .iti input[type=text],.ml-page .ml-form .forminator-ui .iti input[type=tel]{padding-left:92px!important;padding-top:0!important}
-.ml-page .ml-form .forminator-ui .iti .iti__selected-dial-code{font-family:Inter,sans-serif!important;font-size:15.5px!important;line-height:20.15px!important;color:#0f2235!important}   /* +234 on the number's baseline (user, 2026-12-02) */
-.ml-page .ml-form .forminator-ui .iti.ml-dialx .iti__selected-dial-code{color:transparent!important}
-.ml-page .ml-form .forminator-ui .iti input.ml-dial{position:absolute!important;top:0!important;bottom:auto!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;font-family:Inter,sans-serif!important;font-size:15.5px!important;font-weight:400!important;letter-spacing:normal!important;line-height:20.15px!important;color:#0f2235!important;pointer-events:none!important;z-index:1!important}   /* +234 drawn as an input, so it rounds like the number at every scale (Tweaks 7) */
-.ml-page .ml-form .forminator-ui .forminator-checkbox-box{border-color:#065c40!important}
-.ml-page .ml-form .forminator-ui .forminator-button-submit{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:54px!important;background:#b8740c!important;color:#fff!important;border:0!important;border-radius:10px!important;font-size:16.5px!important;font-weight:700!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;box-shadow:0 16px 30px -16px rgba(184,116,12,.9);transition:background .2s}
-.ml-page .ml-form .forminator-ui .forminator-button-submit:hover{background:#065c40!important}
-.ml-page .ml-form .forminator-module-edit-link{display:none!important}
-.ml-page .ml-form .forminator-ui .forminator-field-textarea .forminator-description{display:none!important}
-.ml-page .ml-form .forminator-g-recaptcha iframe{width:304px!important;max-width:none!important}
-@container mlf (max-width:303px){.ml-page .ml-form .forminator-g-recaptcha{transform:scale(.8);transform-origin:0 0;width:243px!important;height:63px!important}}
 @container klw (max-width:1150px){.ml-page .ml-g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container klw (max-width:1000px){.ml-page .kaf-req__grid{grid-template-columns:minmax(0,1fr)}}
 @container klw (max-width:900px){.ml-page .kaf-fcs,.ml-page .ml-g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:767px){
- .ml-page .ml-reqf{grid-template-columns:minmax(0,1fr)}
- .ml-page .kaf-req__card,.ml-page .kaf-req__panel{padding:24px 18px}
  .ml-page .klw-fmt table{min-width:0}
  .ml-page .klw-fmt thead{display:none}
  .ml-page .klw-fmt table,.ml-page .klw-fmt tbody,.ml-page .klw-fmt tr,.ml-page .klw-fmt th,.ml-page .klw-fmt td{display:block;width:100%}
@@ -840,13 +765,6 @@ q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e
 document.querySelector('.ml-page .kaf-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
 apply();
 })();
-(function(){
-if(window.mlDialInit)return;window.mlDialInit=1;
-function fit(){document.querySelectorAll('.ml-page .ml-form .iti').forEach(function(it){var dc=it.querySelector('.iti__selected-dial-code');if(!dc)return;var o=it.querySelector('input.ml-dial');if(!o){o=document.createElement('input');o.type='text';o.className='ml-dial';o.readOnly=true;o.tabIndex=-1;o.setAttribute('aria-hidden','true');it.appendChild(o);it.classList.add('ml-dialx');new MutationObserver(fit).observe(dc,{childList:true,characterData:true,subtree:true});}
-o.value=dc.textContent.trim();var ir=it.getBoundingClientRect(),r=dc.getBoundingClientRect();o.style.left=(r.left-ir.left)+'px';o.style.width=(r.width+4)+'px';});}
-var n=0,iv=setInterval(function(){fit();if(document.querySelector('.ml-page .ml-form input.ml-dial')||++n>60)clearInterval(iv);},250);
-window.addEventListener('load',fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
 </script>"""
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -856,12 +774,9 @@ CSS = REFCSS + NG + ks.map_css("ml", ZONE, land="#E3EFE8", edge="#8FBBA5", text=
 for k, v in {"green": "#065C40", "amber": "#C27C0E", "indigo": "#3D3FB8", "coral": "#D2413A", "teal": "#1C9D84"}.items():
     CSS = CSS.replace(f"var(--{k})", v)       # map_css's region colours: this page has no --green… palette variables of its own
 
-# ---------------------------------------------------------------- write: three widget parts joined by the markers
-MARK_SC, MARK_HTML = "<!--kti:el:shortcode-->", "<!--kti:el:html-->"
+# ---------------------------------------------------------------- write: one HTML widget, no markers (no form since 2026-12-04, user, All mother pages · Tweaks 4)
 part1 = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
-part2 = '<div class="ml-page klw kaf">\n' + "\n".join(H2) + "\n</div>"
-part3 = JS
-page = f"{part1}\n{MARK_SC}\n{part2}\n{MARK_HTML}\n{part3}\n"
+page = f"{part1}\n{JS}\n"
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
@@ -870,7 +785,7 @@ assert not re.search(r'style="[^"]*url\(\s*["\']?data:', page), 'url(data:) insi
 assert not re.search(r"\[(Country|Course|Cities|City)\]|\bTBD\b|Lorem|undefined|Afghanistan", body), "placeholder or reference text left"
 ids = re.findall(r'\sid="([^"]+)"', body)
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert "[forminator_form" not in part1 + part3 and part2.count("[forminator_form") == 1
+assert "[forminator_form" not in page and not H2, "no enquiry form (user, 2026-12-04, All mother pages · Tweaks 4)"
 assert "hand" not in re.findall(r'class="[^"]*"', body).__str__(), "no handwritten lines (user, 2026-12-02)"
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"{OUT}: {len(page.encode())} bytes · {len(H1) + len(H2)} sections ({', '.join(map(_id, H1 + H2))})")
