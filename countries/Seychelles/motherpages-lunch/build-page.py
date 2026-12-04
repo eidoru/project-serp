@@ -77,12 +77,15 @@ def gic(icon, t, size=24):
 def tag(text, t):
     return f'<span class="klw-tag"{cv(t)}>{text}</span>'
 def gband(icon, title, line, text, href):
-    return M.gband(icon, title, line, text, href, (lambda h, t, c: f'<a class="{c}" href="{h}">{t}</a>') if href == CONTACT else ext)
+    return M.gband(icon, title, line, text, href, ext)
 # Tweaks 2 (user, 2026-12-04): "The button labeled 'Help Me Choose a Talk' in the hero now redirects to Seychelles's Contact
 # Us webpage. Because of this, we will remove the enquiry section entirely." → every enquiry link opens /contact/ (same tab,
 # as the corporate hub 15057); there is no #mlt-enquire.
+# Tweaks 3 (user, 2026-12-04): "Instead of redirecting to the Contact Us webpage, just open a new tab." → every /contact/
+# link (hero, bands, CTA, FAQ) opens in a new tab (NEWTAB, as kb.ext); the reader keeps this page.
 CONTACT, TOP = SITE + "/contact/", "#mlt-topics"
 ENQ = CONTACT
+NEWTAB = ' target="_blank" rel="noopener"'
 
 # ---------------------------------------------------------------- talks (talk-catalogue.md: the only source)
 # area: short label, card art (kti_cardart), line icon; colours rotate through DESIGN.md → ROT
@@ -156,16 +159,18 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 
 
 # ================================================================ 1 HERO (the leadership hero, in the theme)
-hfacts = [("clock", "60-minute talks"), ("cal", "Longer sessions on request"), ("layers", f"{N} topics in {K} areas"),
-          ("pin", f"Onsite or live online across {COUNTRY}")]
+# Tweaks 3 (user, 2026-12-04): "Add a description to the facts strip in the hero" → a title and a short line under it, as
+# the Seychelles leadership hero's facts ("44 Courses" / "Across 6 capability areas"). Lengths: the hub's own fact.
+hfacts = [("clock", "60-Minute Talks", "Fits a working lunch hour"), ("cal", "Longer Sessions", "2, 3 or 4 hours on request"),
+          ("layers", f"{N} Talks", f"Across {K} topic areas"), ("pin", "Onsite or Online", f"Anywhere in {COUNTRY}")]
 sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "55% 40%", hero=True)}</div>
 <div class="klw-wrap klw-hero__in">
 <div class="klw-hero__copy"><p class="klw-hero__eye">Corporate lunchtime talks</p>
 <h1 id="mlt-h1"><span class="mlt-l">{H1_LEAD}</span> <span class="mlt-l"><span>in {COUNTRY}</span></span></h1>
 <p class="klw-hero__sub">Practical lunchtime learning for {DEMONYM} organisations</p>
 <p class="klw-hero__p">Sixty-minute talks on {N} workplace topics, from communication and well-being to leadership and customer service. Delivered onsite at your office or live online, and short enough to fit the working day.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{TOP}">Browse All Talks {I("arrow", 18)}</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}">Help Me Choose a Talk</a></div></div>
-<ul class="klw-hfacts">{"".join(f"<li>{I(i)}<span>{t}</span></li>" for i, t in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{TOP}">Browse All Talks {I("arrow", 18)}</a><a class="klw-hbtn klw-hbtn--line" href="{ENQ}"{NEWTAB}>Help Me Choose a Talk</a></div></div>
+<ul class="klw-hfacts">{"".join(f'<li>{I(i)}<span class="mlt-hf"><b>{t}</b><small>{d}</small></span></li>' for i, t, d in hfacts)}</ul></div>''', "klw-hero kaf-hero", wrap=False)
 
 # ================================================================ 2 FEATURED (picture cards, strip on top)
 feat = [("Presentation Skills", "Plan, structure and deliver a talk with confidence, and keep the room with you."),
@@ -431,7 +436,7 @@ cchips = [("clock", "Quick response"), ("monitor", "Flexible delivery"), ("bulb"
 sec("cta", f'''<div class="kaf-cta__ph" data-img="IMG-02">{pic("IMG-02", "50% 40%")}</div><div class="klw-wrap kaf-cta__in"><p class="klw-hero__eye">Invest in your people</p>
 <h2>Bring practical learning <span>into your next lunch hour</span></h2>
 <p>Give your team a focused, practical talk that fits the working day. Choose from {N} topics, or tell us what your team needs and we’ll recommend the right one.</p>
-<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{ENQ}">Request a proposal</a><a class="klw-hbtn klw-hbtn--line" href="{TOP}">Browse all {N} topics</a></div>
+<div class="klw-hero__ctas"><a class="klw-hbtn klw-hbtn--fill" href="{ENQ}"{NEWTAB}>Request a proposal</a><a class="klw-hbtn klw-hbtn--line" href="{TOP}">Browse all {N} topics</a></div>
 <ul class="mlt-cchips">{"".join(f"<li>{I(i, 18)}<span>{x}</span></li>" for i, x in cchips)}</ul></div>''',
     "kaf-cta kaf-range", wrap=False)
 
@@ -446,7 +451,7 @@ QA = [
  ("Can you help us choose a topic?", "Yes. Describe your team and the challenge you want to address, and we will recommend the talks that fit, or a series of talks over several weeks."),
  ("What do you need from us for a proposal?", "The topic or the challenge, who will attend and how many, onsite or online, the length you have in mind and your preferred dates."),
  ("Which topics can we choose from?", f"{N} lunch talk topics in {K} areas, from communication and productivity to well-being, leadership, customer service and workplace safety. Browse or search them all in the topic directory above."),
- ("How do we book a lunch talk?", f"Send us an enquiry through our <a href=\"{CONTACT}\">Contact page</a> or email contact@knowlesti.sg: we reply within 1 working day with questions or a first recommendation, then send a tailored proposal.")]
+ ("How do we book a lunch talk?", f"Send us an enquiry through our <a href=\"{CONTACT}\"{NEWTAB}>Contact page</a> or email contact@knowlesti.sg: we reply within 1 working day with questions or a first recommendation, then send a tailored proposal.")]
 assert len(QA) == 10
 def faq(k, q, a):
     return (f'<details class="klw-faq mlt-faq" name="mlt-faq"><summary><span class="mlt-qn">{k:02d}</span><span>{q}</span><span class="mlt-qc">{I("chev", 18)}</span></summary>'
@@ -723,6 +728,33 @@ LOOK = r"""
 .mlt-page .mlt-pill{top:10px;left:10px;gap:7px;padding:3px 11px 3px 3px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.9)}
 .mlt-page .mlt-pdot{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
 .mlt-page .mlt-pdot svg{width:13px;height:13px;stroke-width:2.4}
+/* Tweaks 3 (user, 2026-12-04): "The check list in the Outcomes card … should fill in the whitespace": the card stretches
+   to the steps beside it, so its list takes the card's height, the items spread evenly from the heading to the bottom */
+.mlt-page.klw .klw-outc{display:flex;flex-direction:column}
+.mlt-page.klw .klw-outc ul{flex:1 1 auto;align-content:space-between;row-gap:10px}
+/* Tweaks 3: hero facts with a line under each title, as the leadership hero's .sl-fact */
+.mlt-page.klw .klw-hfacts .mlt-hf{display:grid;gap:3px;min-width:0}
+.mlt-page.klw .klw-hfacts .mlt-hf b{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:16px;font-weight:700;line-height:1.25;color:@navy@}
+.mlt-page.klw .klw-hfacts .mlt-hf small{font-size:13px;font-weight:400;line-height:1.35;color:@mut@}
+/* Tweaks 3 (user, 2026-12-04): "The typography size should be similar to leadership and corporate mother pages": their
+   scale, measured on 10624 and 15057 at 375 / 768 / 1440: Inter text, Plus Jakarta Sans 800 for H1/H2 and 700 for titles;
+   H1 clamp(34px,4.6vw,54px)/1.08 · H2 28→42px/1.12 · lead 18px/1.6 · hero sub 19px · eyebrow 12px 600 .24em · card
+   titles 16–20px · FAQ question 15px, answer 14.5px */
+.mlt-page.klw{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mlt-page.klw .klw-hero #mlt-h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em}
+.mlt-page.klw .klw-head>h2,.mlt-page.klw .klw-intro__h,.mlt-page.klw .kaf-cta h2,.mlt-page.klw .klw-cta h2{font-size:clamp(28px,3.3cqw,42px);line-height:1.12;letter-spacing:-.02em}
+.mlt-page.klw .klw-lead,.mlt-page.klw .klw-hero__p,.mlt-page.klw .klw-intro>p:not(.klw-eyebrow),.mlt-page.klw .kaf-cta__in>p:not(.klw-hero__eye){font-size:18px;line-height:1.6}
+.mlt-page.klw .klw-hero__sub{font-family:"Inter",sans-serif;font-size:19px;line-height:1.35}
+.mlt-page.klw .klw-eyebrow,.mlt-page.klw .klw-hero__eye{font-size:12px;font-weight:600;letter-spacing:.24em}
+.mlt-page.klw h3,.mlt-page.klw .mlt-fc__b b,.mlt-page.klw .mlt-tile b,.mlt-page.klw .klw-gband__t b,.mlt-page.klw .klw-ccard__h b,
+.mlt-page.klw .klw-expect>b,.mlt-page.klw .klw-k2c b,.mlt-page.klw .klw-ways b,.mlt-page.klw .klw-cmp thead th{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-weight:700}
+.mlt-page.klw .klw-gband__t b,.mlt-page.klw .klw-expect>b,.mlt-page.klw .klw-k2c b,.mlt-page.klw .klw-ccard__h b,.mlt-page.klw .klw-fn__h h3{font-size:20px}
+.mlt-page.klw .mlt-fc__b b{font-size:18px}
+.mlt-page.klw .mlt-tile b{font-size:16px}
+.mlt-page.klw .klw-gband__btn{font-size:15.5px}
+.mlt-page.klw .klw-faq summary,.mlt-page.klw .klw-faq summary span:not(.mlt-qn){font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:15px;font-weight:700}
+.mlt-page.klw .klw-faq__a,.mlt-page.klw .klw-faq__a p{font-size:14.5px;line-height:1.55}
+.mlt-page.klw :is(.klw-tag,.mlt-tile__ar,.klw-path__h,.klw-rec,.mlt-std,.mlt-fc__b em,.mlt-tile em){font-weight:700}
 /* Tweaks 2: the area chips (All + CHIPS areas) in one row that fills the content width; phones keep the scrolling row */
 @container klw (min-width:768px){
  .mlt-page .mlt-chips>li{flex:1 1 auto;display:flex}

@@ -61,9 +61,18 @@ gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK
 - **Content width:** the starter's `.klw-wrap` 1240px with 24px sides (16px on phones). The leadership draft 15039 and the
   corporate draft 15057 took this page's 1240px (2026-12-04; live 10624 stays 1180px until its next push); Tweaks 2 tried 1180px here and the user undid it (2026-12-04: "Undo the content width
   change"), so this page stays at 1240px.
-- **No enquiry section** (Tweaks 2): every enquiry button (hero "Help Me Choose a Talk", the bands, the CTA) opens
-  `/contact/` in the same tab, as the corporate hub (`DOMAIN.md` → Enquiry on the page).
-- **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's, already loaded by the theme).
+- **No enquiry section** (Tweaks 2): every enquiry button (hero "Help Me Choose a Talk", the bands, the CTA) and the FAQ's
+  Contact link open `/contact/` **in a new tab** (Tweaks 3, user 2026-12-04: "just open a new tab"; `NEWTAB` / `kb.ext`).
+- **Type: the leadership 10624 / corporate 15057 scale** (Tweaks 3, user 2026-12-04: "The typography size should be similar
+  to leadership and corporate mother pages"; measured at 375 / 768 / 1440, `LOOK` → Tweaks 3): **Inter** for all text (the
+  starter set Plus Jakarta Sans on the whole page), Plus Jakarta Sans 800 for H1/H2 and **700** for card titles; H1
+  clamp(34px,4.6vw,54px)/1.08 (was 66px) · H2 clamp(28px,3.3cqw,42px)/1.12 (was 26–40, intro 46) · leads and hero text
+  18px/1.6 · hero sub 19px Inter · eyebrows 12px 600 .24em · big panel titles 20px · featured 18px · tiles 16px · FAQ 15px
+  700 / answers 14.5px.
+- **Hero facts strip:** each fact a title and a line under it (Tweaks 3, user: "Add a description to the facts strip in the
+  hero"), as the leadership hero's `.sl-fact`: 16px 700 Plus Jakarta Sans title, 13px Inter muted line (`.mlt-hf`).
+- **Journey Outcomes card:** a flex column whose list fills the card (`align-content:space-between`), level with the steps
+  beside it (Tweaks 3: "should fill in the whitespace").
 - **From the leadership structure, recoloured:** section heads (eyebrow + H2 with a hibiscus second half, flat) · the
   area colours on cards and tags · FAQ in two columns.
 - **Local section (`#mlt-local`) as the Seychelles leadership page's** "in the Seychelles context": 4 cards beside a photo

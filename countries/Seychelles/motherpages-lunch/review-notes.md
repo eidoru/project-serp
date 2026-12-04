@@ -1,5 +1,40 @@
 # Seychelles · Lunch mother page · review notes
 
+## Tweaks 3 (2026-12-04) · draft 15053, sha df3c4732e499e786 → 357961deadf0e9e9
+
+The user's list (session *MP Lunch Talks · Tweaks 3*), plus one item sent during the round:
+1. *"Instead of redirecting to the Contact Us webpage, just open a new tab."* → all 8 `/contact/` links (hero "Help Me
+   Choose a Talk", the 5 bands, the CTA's "Request a proposal", the FAQ's "Contact page") open in a new tab
+   (`target="_blank" rel="noopener"`: `NEWTAB`, and `gband()` now always uses `kb.ext`).
+2. *"The check list in the Outcomes card in 'From One Talk to a Learning Habit' section should fill in the whitespace"* →
+   the card was 450px tall beside the steps, its list ending ~45px above the bottom. Now the card is a flex column and its
+   list (`flex:1`, `align-content:space-between`) fills it: 17px from the last item to the card's edge (= its padding), the
+   card and the steps both 504px at 1920.
+3. *"The typography size should be similar to leadership and corporate mother pages."* → measured on leadership 10624
+   and corporate draft 15057 (the same scale) at 375 / 768 / 1440 and matched (DESIGN.md → Type): Inter text (was Plus
+   Jakarta Sans everywhere), H1 54px at 1440 / 34px on phones (was 66 / 38), H2 42 / 28 (was 40 / 26, intro 46), leads
+   18px (was 16.5), hero sub 19px Inter, eyebrows 12px 600, titles 700 (was 800), FAQ 15px / 14.5px. Read back: every
+   role equal to the leadership page's at the three widths.
+4. *"Add a description to the facts strip in the hero"* → each fact is now a title + a line, as the leadership hero's:
+   60-Minute Talks · *Fits a working lunch hour* / Longer Sessions · *2, 3 or 4 hours on request* (the hub's own fact) /
+   232 Talks · *Across 10 topic areas* / Onsite or Online · *Anywhere in Seychelles*.
+
+Saved by re-putting the builder's output (`kti.elPut`, expectSha df3c4732; flushed). **Checks:** `check-page.py --no-form`
+OK; `kti.report` on the draft preview (signed in, 320 / 375 / 768 / 1440 / 1920 at a 1920 viewport, directory filters):
+**no layout problems**; one H1, 10 FAQs closed, no form, no WPForms, description 138; `/contact/` 200 on its own (the sweep's
+522s are the usual Cloudflare burst). By eye at 1920: the hero strip and the journey row.
+
+**Written down:** `DESIGN.md` → *Look* (new-tab Contact links, the type scale, the facts strip, the Outcomes card);
+`DOMAIN.md` → *Enquiry on the page* and Status. Unsure, kept to this site: *"a mother page's type scale = the leadership
+mother page's of the same domain (Inter text)"* and *"Contact links open in a new tab"*: say "rule" to make either a
+product rule and a starter default (the lunch starter still sets Plus Jakarta Sans on all text).
+
+**Still open** (default · where recorded): photos (stand-ins 12317 hero, 12318 CTA, 12301 local until Stage 4 ·
+`section-map.md` Q9) · at the push: live title "Lunch Talks", slug `lunch-talks-seychelles` and its empty Yoast title
+kept, description and keyphrase taken (Q10) · the "Top 33" download band (dropped until the user supplies the PDF · Q12) ·
+form 15051, unused, stays in Forminator (deleting it needs the user's OK) · the corporate hub's Contact buttons still open
+in the same tab (default: left as they are unless you want them to match).
+
 ## Tweaks 2 (2026-12-04) · draft 15053, sha 13e3e9979f2c5f32 → b6efecc15e9e4592
 
 The user's list (session *MP Lunch Talks · Tweaks 2*):

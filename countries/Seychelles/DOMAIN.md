@@ -90,7 +90,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-04 (draft 15053): Stage 2 done; Stage 3 (review and tweaks): Tweaks 2 saved 2026-12-04 |
+| Status | built 2026-12-04 (draft 15053): Stage 2 done; Stage 3 (review and tweaks): Tweaks 3 saved 2026-12-04 |
 | Page title (= H1) | Lunch & Learn Talks in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
 | Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28, modified 2026-11-10); never edited until the user says "push to live" |
@@ -101,7 +101,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Draft preview URL | https://seychelles.knowlesti.com/?page_id=15053&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **15051** "Lunch Talk Enquiry (Seychelles)" (2026-12-04): the Seychelles leadership page has **no form**, so the mother pages' form was copied from Nigeria: the Nigeria lunch form 11887 exported (sha a4c7d20b1f4a1c4e) and localised (Seychelles, slug `lunch-talk-enquiry-seychelles`, subject *Lunch Talk Enquiry (Seychelles)*, phone `sc`, from Knowles Training Institute Seychelles · clyde@ssgc.group, to contact@knowlesti.sg, email heading in the theme's hibiscus `#B12F67`); same fields (Name · Email · Contact Number · Message · Consent · reCAPTCHA · "Submit enquiry"); `check-form.py` OK; the re-export equals the imported file (sha 42b4a9d70b88dad1). The older **12274** "Lunch Talks Enquiry in Seychelles" (the single Lunch Talk pages' form) is left alone |
-| Enquiry on the page | **None since 2026-12-04** (user, lunch Tweaks 2: *"The button labeled \"Help Me Choose a Talk\" in the hero now redirects to Seychelles's Contact Us webpage. Because of this, we will remove the enquiry section entirely"*): the draft has no form and no enquiry section; every enquiry button opens `/contact/` (same tab), as the corporate hub. Form 15051 stays in Forminator, unused (deleting it needs the user's OK). The page is ONE Elementor HTML widget; `check-page.py --no-form`. |
+| Enquiry on the page | **None since 2026-12-04** (user, lunch Tweaks 2: *"The button labeled \"Help Me Choose a Talk\" in the hero now redirects to Seychelles's Contact Us webpage. Because of this, we will remove the enquiry section entirely"*): the draft has no form and no enquiry section; every enquiry button opens `/contact/` **in a new tab** since lunch Tweaks 3 (user, 2026-12-04: *"Instead of redirecting to the Contact Us webpage, just open a new tab"*; the corporate hub's still open it in the same tab). Form 15051 stays in Forminator, unused (deleting it needs the user's OK). The page is ONE Elementor HTML widget; `check-page.py --no-form`. |
 | Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04): checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
 | Map | none (user, 2026-12-04: approved with the section map, as the Seychelles leadership page: §11 is 4 cards + a photo + the places line) |
 | Theme | **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (user, 2026-12-04: "Approve, theme A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
