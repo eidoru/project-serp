@@ -723,9 +723,6 @@ LOOK = r"""
 .mlt-page .mlt-pill{top:10px;left:10px;gap:7px;padding:3px 11px 3px 3px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.9)}
 .mlt-page .mlt-pdot{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
 .mlt-page .mlt-pdot svg{width:13px;height:13px;stroke-width:2.4}
-/* Tweaks 2 (user, 2026-12-04): the content width of the Seychelles leadership (10624) and corporate (15057) mother pages:
-   1180px with 24px sides (16px on phones, as the starter) */
-.mlt-page .klw-wrap{max-width:1180px}
 /* Tweaks 2: the area chips (All + CHIPS areas) in one row that fills the content width; phones keep the scrolling row */
 @container klw (min-width:768px){
  .mlt-page .mlt-chips>li{flex:1 1 auto;display:flex}

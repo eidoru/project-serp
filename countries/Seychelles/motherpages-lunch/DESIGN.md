@@ -58,8 +58,9 @@ gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK
   colour. No glass or blur. Table heads pale (`#F8E9EF`, plum text).
 - **Dark parts in flat plum `#2D1B3D`:** the CTA band (its photo fades in from plum), the "Not sure"/"Planning a series"
   bands, the compare card heads.
-- **Content width** (user, 2026-12-04, Tweaks 2: *"align with the leadership and corporate mother pages"*): `.klw-wrap` 1180px with 24px
-  sides (16px on phones), as the leadership page 10624's and the corporate draft 15057's `.w` (was the starter's 1240px).
+- **Content width:** the starter's `.klw-wrap` 1240px with 24px sides (16px on phones). The leadership page 10624 and the
+  corporate draft 15057 use 1180px; Tweaks 2 tried 1180px here and the user undid it (2026-12-04: "Undo the content width
+  change"), so this page stays at 1240px.
 - **No enquiry section** (Tweaks 2): every enquiry button (hero "Help Me Choose a Talk", the bands, the CTA) opens
   `/contact/` in the same tab, as the corporate hub (`DOMAIN.md` → Enquiry on the page).
 - **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's, already loaded by the theme).

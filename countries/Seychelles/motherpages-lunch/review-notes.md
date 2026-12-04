@@ -25,7 +25,12 @@ viewport, directory filters): **no layout problems**; one H1, 10 FAQs closed, no
 section's wrap 1180px; `/contact/` answers 200; no 4xx; the talk links met Cloudflare 522s in a burst, as in earlier rounds
 (unchanged this round). By eye at 1440: the directory's one chip row.
 
-**Written down:** `DESIGN.md` → *Look* (width, no enquiry, the chips); `DOMAIN.md` → *Enquiry on the page* and Status.
+**Follow-up (same session): item 1 undone** (user: *"Undo the content width change."*): the 1180px rule removed from
+`LOOK`, so `.klw-wrap` is the starter's 1240px again; items 2 and 3 kept. The chips still fill their one row (1192 of
+1192px at 1920). Saved **df3c4732e499e786** (`kti.elPut`, expectSha b6efecc1); `check-page.py --no-form` OK;
+`kti.layoutAt` 320 / 375 / 768 / 1440 / 1920 at a 1920 viewport: no problems.
+
+**Written down:** `DESIGN.md` → *Look* (width kept at 1240 after the undo, no enquiry, the chips); `DOMAIN.md` → *Enquiry on the page* and Status.
 Unsure, kept to this site: *"a mother page's area chips: one row that fills the content width"*: say "rule" to make it a
 product rule and a starter default.
 
