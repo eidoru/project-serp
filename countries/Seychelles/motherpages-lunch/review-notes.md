@@ -2,10 +2,26 @@
 
 Signed off: 2026-12-04 (user: "proceed with the other stages") · draft 15053 sha 4468af0d1508c9ee, stand-in photos
 Stage 4 skipped: 2026-12-04 (user: "No need to write the photo session"): the stand-ins stay (12317 hero, 12318 CTA,
-12301 local); no image-prompts.md, no featured image. Not pushed yet: live 277 untouched until "push to live".
+12301 local); no image-prompts.md, no featured image.
+Push 1: 2026-12-04 (user: "Push to live now") · draft 15053 sha 4468af0d1508c9ee → live 277 (rawSha 4468af0d; before
+d0bfd623 = the backup) · draft moved to the trash after (user: "Put the draft page in the trash after you're done")
 Settled at sign-off: Q8 reCAPTCHA → moot (no form on the page since Tweaks 2; form 15051 unused) · Q9 photos → the
 stand-ins (Stage 4 skipped) · Q10 at the push → live keeps its title "Lunch Talks", slug `lunch-talks-seychelles` and
 its empty Yoast title, takes the description and keyphrase · Q12 the "Top 33" download band → dropped.
+
+
+## Push 1 (2026-12-04) · draft 15053 → live 277, sha 4468af0d1508c9ee
+
+- Before: draft sha 4468af0d (= the last audit row); live 277 rawSha d0bfd623, modified 2026-11-10 (= the backup).
+- `kti.push(15053, 277, {expectSha, expectLive})`: Elementor widgets, content, template `elementor_header_footer` and
+  Astra meta onto 277, flushed; read back rawSha 4468af0d, `layoutMissing` none. Title "Lunch Talks", slug
+  `lunch-talks-seychelles`, status and the empty Yoast title kept (Q10); `kti.seoMeta(277)` set the description (138)
+  and keyphrase *lunch talks in Seychelles*. No featured image (Stage 4 skipped).
+- `kti.report('/lunch-talks-seychelles/')` logged out, 320 / 375 / 768 / 1440 / 1920 at a 1920 viewport, directory
+  filters: **no layout problems**; HTTP 200, one H1, 10 FAQs closed, no form / reCAPTCHA / WPForms (as Tweaks 2), only
+  contact@knowlesti.sg, og image = the hero, robots index. 3 stand-ins (Stage 4 skipped). Links: the sweep flagged 116 (Cloudflare 522s from the burst, plus 301s to the slash URL); re-checked from the shell (curl, 1–3 at a time): 184 of 255 links answer 200 so far, none broken; the one 404 is Cloudflare's
+  email-protection link (`/cdn-cgi/l/email-protection`, works only with its script: harmless). The last 70 were still running at the commit.
+- Draft 15053 → **trash** (REST DELETE without force; restorable). Later tweaks: `kti.edit` on 277.
 
 ## Tweaks 3 (2026-12-04) · draft 15053, sha df3c4732e499e786 → 357961deadf0e9e9
 
