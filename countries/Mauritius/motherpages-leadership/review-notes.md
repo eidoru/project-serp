@@ -1,5 +1,29 @@
 # Mauritius · Leadership mother page · review notes
 
+## Tweaks 3 (2026-12-04) · session *MP Leadership Training · Tweaks 2* (the same session) · draft 31314, sha 6cf6ec9a20954b2c
+
+List (user, 3 items) and what changed:
+1. *Pathways (photo): "each row must have fixed row heights so it looks consistent"* → every course row is 60px (one-
+   and two-line names alike); at ≤1150px, where three columns get narrow, the level chip sits under the name and every
+   row is 84px. Measured at 10 widths (320–1920): one height each, nothing overflows.
+2. *"Redesign 'Compare popular courses'"* → the table is gone; **3 options** on the draft, one under the other:
+   *Option A · course cards side by side* (a coloured top edge, tinted head with level + name, the three answers as
+   labelled blocks, rows shared) · *Option B · on the level track* (a Foundation · Intermediate · Advanced bar spanning
+   its courses; each card leads with "Choose it when…", then purpose and best for) · *Option C · one strip per course*
+   (the table turned: a course per row, the three answers across under column labels). Each stacks on tablets and
+   phones. **Pick one** next round.
+3. *"Just remove ul.mu-serv"* → the CTA's four service points removed (the checklist lists them; the user's word wins
+   on this page).
+
+Saved: builder → `kti.elPut` 6c047825c6406655 → **6cf6ec9a20954b2c** (the first try met the "not signed in" hiccup right
+after the bridge hand-off again; a second call went through).
+**Check:** `kti.report` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: no findings, 47 links 200, 10 FAQs closed.
+
+Written down: `DESIGN.md` (§6, §7, §21). One-off: all three items.
+
+Still open:
+- §7 compare: Option A, B or C (default if not answered: **A**).
+
 ## Tweaks 2 (2026-12-04) · session *MP Leadership Training · Tweaks 2* · draft 31314, sha 6ea984573de66e85
 
 List (user, 4 items) and what changed:

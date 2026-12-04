@@ -40,15 +40,16 @@ current look only.
   corners (22px), a soft aqua gradient, a thin aqua border; the plain sections between them stay on the page colour.
 - §4 featured: the mock-up's light card (a large tinted icon tile, tag, title, line; audience | level under a rule;
   "View course"), not Nigeria's navy banner.
-- §7 compare: the course heads plain tinted pills (no icons), one fixed height (84px; 96px ≤1000px); no icons in the
-  phone cards either.
+- §7 compare: ~~the table~~ replaced in Tweaks 3 by **3 options on the draft** (A course cards side by side · B the
+  cards under a level track · C one strip per course); the user picks.
 - §8 journey: five numbered step cards across (a number badge on the top edge, a tinted icon, title, line; chevrons in
   the gaps), the outcomes as one card under them (ticks in three columns).
 - §11 local: the photo framed on the people (`object-position: 96% 45%`).
 - §12 delivery: an open timeline on the five-colour line (a ringed icon per step, no boxes); phones: the line down the
   left. "What you can expect" stays the starter's panel.
-- §21 CTA: the two buttons on one line (wrapping only under 768px); the service points in **two columns** of ringed aqua
-  icons under a thin rule (option C, the user's pick of three; one column ≤420px).
+- §21 CTA: the two buttons on one line (wrapping only under 768px); **no service points** (Tweaks 3, user: removed).
+- §6 pathways (Tweaks 3): every course row one fixed height, 60px; at ≤1150px the level chip sits under the course name
+  and the rows are 84px.
 
 ## Palette (sampled 2026-12-04)
 `pick-colours.py templates/*.png --md`: `#F9FAFC` page (62 %), `#DEF5F8` aqua tint (7.8 %), `#072346` navy (2.7 %),
