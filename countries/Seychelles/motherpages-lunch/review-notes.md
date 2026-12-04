@@ -24,7 +24,14 @@ OK; `kti.report` on the draft preview (signed in, 320 / 375 / 768 / 1440 / 1920 
 **no layout problems**; one H1, 10 FAQs closed, no form, no WPForms, description 138; `/contact/` 200 on its own (the sweep's
 522s are the usual Cloudflare burst). By eye at 1920: the hero strip and the journey row.
 
-**Written down:** `DESIGN.md` → *Look* (new-tab Contact links, the type scale, the facts strip, the Outcomes card);
+**Follow-up (same session):** *"Can you add the 'Available courses: ...'"* → the leadership page's `.sl-avail` line under
+its "What is" strip, for talks: **"Available talks: 232 talks across 10 topic areas"** (book icon, Plus Jakarta Sans 700
+italic 17px, plum with a hibiscus underline, centred), linking to the topic directory `#mlt-topics`. Saved
+**4468af0d1508c9ee** (`kti.elPut`, expectSha 357961de); `check-page.py --no-form` OK; `kti.layoutAt` 320 / 375 / 768 /
+1440 / 1920 at a 1920 viewport: no problems.
+
+**Written down:** `DESIGN.md` → *Look* (new-tab Contact links, the type scale, the facts strip, the Outcomes card, the
+Available talks line);
 `DOMAIN.md` → *Enquiry on the page* and Status. Unsure, kept to this site: *"a mother page's type scale = the leadership
 mother page's of the same domain (Inter text)"* and *"Contact links open in a new tab"*: say "rule" to make either a
 product rule and a starter default (the lunch starter still sets Plus Jakarta Sans on all text).

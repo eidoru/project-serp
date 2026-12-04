@@ -71,6 +71,9 @@ gradients whereas leadership doesn't"*). In `build-page.py` → `flat()` + `LOOK
   700 / answers 14.5px.
 - **Hero facts strip:** each fact a title and a line under it (Tweaks 3, user: "Add a description to the facts strip in the
   hero"), as the leadership hero's `.sl-fact`: 16px 700 Plus Jakarta Sans title, 13px Inter muted line (`.mlt-hf`).
+- **"Available talks: N talks across K topic areas"** under the What-is strip (Tweaks 3 follow-up, user: "add the
+  'Available courses: ...'"), as the leadership page's `.sl-avail`: centred, book icon, 17px 700 italic, hibiscus underline,
+  → `#mlt-topics` (`.mlt-avail`).
 - **Journey Outcomes card:** a flex column whose list fills the card (`align-content:space-between`), level with the steps
   beside it (Tweaks 3: "should fill in the whitespace").
 - **From the leadership structure, recoloured:** section heads (eyebrow + H2 with a hibiscus second half, flat) · the

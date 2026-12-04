@@ -228,7 +228,10 @@ sec("what", f'''<div class="klw-achieve"><div class="klw-intro"><p class="klw-ey
 <p>Talks usually run for 60 to 90 minutes in a relaxed, less formal setting: a cafeteria, a conference room or an auditorium. Lunch can be provided by the organisation or brought by each person.</p>
 <p>Each talk centres on one practical topic, with time for questions and discussion, so people go back to work with ideas they can use straight away.</p></div>
 <ul class="klw-cats2 mlt-caps">{"".join(f"<li class='mlt-cap'{cv(t)}><span class='mlt-cap__top'>{gic(i, t)}<span class='mlt-cap__n'>{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>" for k, (i, t, a, b) in enumerate(caps))}</ul></div>
-<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>''')
+<ul class="klw-strip klw-glass">{"".join(f"<li{cv(t)}>{I(i)}<b>{a}</b>{b}</li>" for i, t, a, b in facts)}</ul>
+<p class="mlt-avail"><a href="{TOP}">{I("book", 24)}<span>Available talks: {N} talks across {K} topic areas</span></a></p>''')
+# Tweaks 3 follow-up (user, 2026-12-04: "Can you add the 'Available courses: ...'"): the leadership page's .sl-avail line
+# under its "What is" strip ("Available courses: 44 courses across 6 capability areas" → #sl-browse), for talks → the directory
 
 # 5 BENEFITS removed 2026-12-04 (user, All mother pages · Tweaks 2: not in the mock-ups); ben() stays for the tailored cards
 def ben(i, t, a, b, cls="mlt-ben"):
@@ -755,6 +758,11 @@ LOOK = r"""
 .mlt-page.klw .klw-faq summary,.mlt-page.klw .klw-faq summary span:not(.mlt-qn){font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:15px;font-weight:700}
 .mlt-page.klw .klw-faq__a,.mlt-page.klw .klw-faq__a p{font-size:14.5px;line-height:1.55}
 .mlt-page.klw :is(.klw-tag,.mlt-tile__ar,.klw-path__h,.klw-rec,.mlt-std,.mlt-fc__b em,.mlt-tile em){font-weight:700}
+/* Tweaks 3 follow-up: "Available talks: …" under the What-is strip, as the leadership page's .sl-avail */
+.mlt-page.klw .mlt-avail{margin:16px 0 0;text-align:center}
+.mlt-page.klw .mlt-avail a{display:inline-flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:17px;font-weight:700;font-style:italic;color:@navy@;border-bottom:2px solid @primary@;text-decoration:none}
+.mlt-page.klw .mlt-avail a:hover{color:@primary@}
+.mlt-page.klw .mlt-avail svg{width:24px;height:24px;color:@primary@;flex:none}
 /* Tweaks 2: the area chips (All + CHIPS areas) in one row that fills the content width; phones keep the scrolling row */
 @container klw (min-width:768px){
  .mlt-page .mlt-chips>li{flex:1 1 auto;display:flex}
