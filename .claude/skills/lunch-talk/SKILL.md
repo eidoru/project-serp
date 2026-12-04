@@ -9,8 +9,8 @@ argument-hint: <Country> [stage 0–4 | tweaks | push | status | audit] [— ans
 Arguments: `$ARGUMENTS` — the country, an optional mode, and the user's answers (approvals, decisions, a numbered tweak
 list). Treat every answer in them as given up front: don't ask again later.
 
-1. `python3 -I shared/tools/job.py lunch-talks <Country>` (add `--tweaks` for a tweak session). With `tweaks`, first
-   name and file this session as `CLAUDE.md` → *Sessions in the Claude app* says (`Lunch Talks Page · …`).
+1. `python3 -I shared/tools/job.py lunch-talks <Country>` (add `--tweaks` for a tweak session). **Every job session** (not only
+   `tweaks`; user, 2026-12-04): first name and file this session as `CLAUDE.md` → *Sessions in the Claude app* says (`Lunch Talks Page · …`; a new country: create its sidebar section).
 2. Read every file it lists in **one** batch of parallel reads, then follow `shared/PIPELINE.md` and
    `products/lunch-talks/LUNCH-TALK.md` (the agent-neutral rules; don't copy them here).
 3. "The browser" is the built-in browser pane; the bridge is `preview_start` "kti-bridge" (`CLAUDE.md`).
