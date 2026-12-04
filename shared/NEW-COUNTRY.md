@@ -73,6 +73,10 @@ On a country that already has a product, **recheck** every row and update its da
 and a note of the old one.
 
 ### N7 · Map (`countries/<Country>/map/`): one map for every product
+**A page without a map** (user, Seychelles mother pages 2026-12-04: "map: none, as the leadership page"): put a row
+`| Map | none (<who, date: why>) |` in that product's part of `DOMAIN.md`; `check` then needs no map for it. The map is
+made only when a product of the country shows one.
+
 If the country already has a map, check its cities match the *Cities* row and you're done. Otherwise:
 1. Copy `countries/Qatar/map/map-config.json`; set `iso3`, `iso2`, `out`, the ADM1 → region `groups` and the place names
    (value `null`).

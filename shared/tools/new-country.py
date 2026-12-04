@@ -267,6 +267,11 @@ def check_result(folder):
     parts = split_parts((folder / "DOMAIN.md").read_text(encoding="utf-8"))
     present = [k for k in PRODUCTS if k in parts]
     issues, warn, info = [], [], [f"products: {', '.join(present) or 'none yet'}"]
+    # A product whose part has a "Map" row starting with "none" shows no map (the user's decision, e.g. Seychelles'
+    # mother pages, 2026-12-04: "map: none, as the leadership page"), so it does not need the country's map.
+    no_map = {k for k in present if any(norm(f) == "map" and re.match(r"\W*none\b", v, re.I) for _, f, v in rows(parts[k]))}
+    map_needed = (MAP_NEEDED_BY & set(present)) - no_map
+    info += [f"{k}: no map on this page (its Map row says none)" for k in sorted(no_map)]
     if "country" not in parts:
         issues.append({"part": "country", "step": "N1", "msg": "DOMAIN.md has no '# Country part' section"})
     for heading, f, v in rows(parts.get("country", "")):
@@ -280,7 +285,7 @@ def check_result(folder):
             info.append(f"country: '{f}' not filled yet (needed before {', '.join(sorted(NEEDED_BY[n]))})")
             continue
         step = "N3" if n.startswith("access confirmed") else "N7" if n == "map" else "N4"
-        if step == "N7" and not (MAP_NEEDED_BY & set(present)):
+        if step == "N7" and not map_needed:
             info.append(f"country: '{f}' not filled yet (needed before {', '.join(sorted(MAP_NEEDED_BY))})")
             continue
         issues.append({"part": "country", "step": step, "msg": f"'{f}' ({heading}) is not filled in"})
@@ -322,7 +327,7 @@ def check_result(folder):
         if not page and not reuse:
             warn.append("map: no shared `page` block in map-config.json yet (the drawn map every product uses): "
                         "add it before the next page that shows the map (shared/NEW-COUNTRY.md → N7)")
-    if not (MAP_NEEDED_BY & set(present)):                   # no product here draws the map: info only
+    if not map_needed:                                       # no product here draws the map: info only
         info += [f"map (not needed yet): {i['msg']}" for i in issues[issues_before_map:]]
         del issues[issues_before_map:]
         warn = [w for w in warn if not w.startswith("map: no shared `page` block")]
