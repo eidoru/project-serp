@@ -347,8 +347,14 @@ def one(key, a, show=True):
                                    "for the parts and the theme method: grep the block you need, never read it whole")
         elif key == "corporate":                    # no mock-ups: the domain's leadership page is the design
             lp = C / "motherpages-leadership"
-            reads.append(str(lp / "DESIGN.md") if (ROOT / lp / "DESIGN.md").exists()
-                         else "products/motherpages-leadership/tools/starter-build.py (no leadership page on this domain yet: its look, Nigeria's)")
+            refs = sorted((ROOT / lp).glob("reference-*.html")) if (ROOT / lp).is_dir() else []
+            if (ROOT / lp / "DESIGN.md").exists():
+                reads.append(str(lp / "DESIGN.md"))
+            elif refs:                              # 2026-12-04 (Seychelles): a leadership page built outside the project
+                reads.append(f"{lp / refs[0].name} (the live leadership page as served: ITS look is the design, not the "
+                             "starter's; grep the parts you need, never read it whole)")
+            else:
+                reads.append("products/motherpages-leadership/tools/starter-build.py (no leadership page on this domain yet: its look, Nigeria's)")
         else:
             idx = Pd / "templates" / "sections" / "index.md"
             reads.append(str(idx) if (ROOT / idx).exists() else f"(run first: python3 -I shared/tools/slice-mockups.py {Pd})")
@@ -375,8 +381,16 @@ def one(key, a, show=True):
                                    "corporate starter's skeleton (kti_mother, the catalogue, the Elementor parts) as the "
                                    "job guide's Stage 2 says; after the sign-off it becomes the product's starter")
         if key == "corporate":
-            res["warnings"].append("the look comes from the domain's leadership builder (else its starter) through "
-                                   "shared/tools/kti_mother.py: never copy its CSS by hand")
+            lp = C / "motherpages-leadership"
+            refs = sorted((ROOT / lp).glob("reference-*.html")) if (ROOT / lp).is_dir() else []
+            if refs and not (ROOT / lp / "build-page.py").exists():     # user, 2026-12-04 (Seychelles redo)
+                res["warnings"].append(f"this domain's leadership page was built outside the project: the look is that "
+                                       f"page itself, read at build time from {lp / refs[0].name} (its stylesheets, "
+                                       "sprite and markup; DESIGN.md → Where the look comes from), never the starter's "
+                                       "look recoloured (kti_mother)")
+            else:
+                res["warnings"].append("the look comes from the domain's leadership builder (else its starter) through "
+                                       "shared/tools/kti_mother.py: never copy its CSS by hand")
         if key == "lunch-mother":
             res["warnings"].append("the structure comes from the leadership builder through shared/tools/kti_mother.py "
                                    "with recolour=<the lunch theme> (DESIGN.md → Build values); the lunch card layouts "

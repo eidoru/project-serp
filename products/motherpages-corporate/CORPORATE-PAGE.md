@@ -38,6 +38,15 @@ lists what to read. This file holds only what is special to the corporate mother
   stylesheet recoloured to the domain (`recolour_hex`), the leadership CSS layer with `ml-` renamed `mc-`, the icons and
   the markup helpers. **Never copy that CSS into the corporate builder.** A leadership tweak reaches this page at its next
   build; the corporate builder's own layer (`OWN`) holds only what the leadership page has no part for.
+- **A leadership page built outside this project** (no `C/motherpages-leadership/build-page.py`; user, 2026-12-04,
+  Seychelles: the starter's look recoloured *"does not match the look and feel of the Seychelles's leadership page at
+  all. You overfitted Afghanistan's look and applied it to other country pages"*): **that live page is the design**, not
+  the starter. At Intake save its widget as served → `C/motherpages-leadership/reference-<post id>.html`; the corporate
+  builder reads its stylesheets, icon sprite and scripts from that file at build time and writes every section in that
+  page's own markup and classes (its hero, cards, tables, directory, CTA), with an own layer only for what it has no part
+  for (the 280-course directory's extras, the enquiry block's insides). Never recolour the starter for such a domain.
+  Worked example: `countries/Seychelles/motherpages-corporate/build-page.py` and its `DESIGN.md`. `job.py` points to the
+  reference file when one exists.
 - So the order on a new domain is: **the leadership page first** (its look settled and signed off), then this page. If a
   domain has no leadership page, the leadership starter's look (Nigeria's, recoloured by its starter's palette mapping)
   is used and the Intake report says so.

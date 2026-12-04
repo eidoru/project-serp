@@ -6,8 +6,9 @@ Stage 1, 2026-12-04 (Intake, session *MP Corporate Training · 1 Intake*). **No 
 order:** the user's reference, the live **Seychelles leadership mother page** (page 10624,
 https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/; user 2026-12-04: "Follow its look and feel";
 "look: from the live leadership page"). It is the leadership family's page in Seychelles colours, with **no practice and
-no insights section, no enquiry form and no map**. Built outside this project, so the build reads the leadership starter's
-parts (`kti_mother.py`, `ml-` → `mc-`) recoloured to that page's palette (`DESIGN.md` → `RECOLOUR`). Sections:
+no insights section, no enquiry form and no map**. Built outside this project, so the build reads **that page itself**
+(`countries/Seychelles/motherpages-leadership/reference-10624.html`: its stylesheets, icons and markup; `DESIGN.md`).
+*(Until the Stage 2 redo of 2026-12-04 this said "the leadership starter's parts recoloured"; the user rejected that look.)* Sections:
 `products/motherpages-corporate/rules/corporate-checklist.md`, less practice and insights. Courses: `course-catalogue.md`
 (**280 courses in 14 categories**, 281 listings; checked against the backup and every link, 2026-12-04). Live hub **28**
 backed up as `live-page.json`; the work goes on a **new draft page** (Stage 2: slug
@@ -70,8 +71,8 @@ Left out (the Seychelles leadership page has neither): **practice** (example pro
 3. **Stand-in photos**: **12293** hero, **12281** CTA, **12283** local. Stage 4 only on the user's word.
 4. **Course names**: five aligned (Memory Mastery, Cultural Sensitivity Business, Search Engine Optimisation (SEO),
    Developing a Lunch and Learn Talk Programme, Job Interview Preparation Skills). Default: **as in the catalogue**.
-5. **Parts the Seychelles page draws its own way** (its hero, the handwritten tagline): default **the starter's parts in
-   the Seychelles colours**; any part to match the live page more closely → a tweak.
+5. **Parts the Seychelles page draws its own way**: ~~the starter's parts in the Seychelles colours~~ → **settled
+   2026-12-04 (user, Stage 2 redo): every part is the Seychelles leadership page's own** (`DESIGN.md`).
 6. **At the push**: the live page keeps its title "Corporate Courses", slug and Yoast title; takes the draft's meta
    description and keyphrase (default, as Nigeria).
 7. **The enquiry block**: kept with form 15052, after the CTA (default; the leadership page has none and links

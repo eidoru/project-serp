@@ -1,41 +1,54 @@
 # Seychelles design system (seychelles.knowlesti.com) · Corporate Mother Page
 
-Written at Intake (2026-12-04). The current look only. **No mock-ups** for this product. The user named the reference
-(2026-12-04): *"There's an existing Seychelles motherpages-leadership page on the live web. Use it as a reference and
-guide: https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/. Follow its look and feel."* Its 7
-mock-ups are in `countries/Seychelles/motherpages-leadership/templates/` for anything the live page leaves unclear.
+The current look only. **No mock-ups** for this product. The user named the reference (2026-12-04): *"There's an
+existing Seychelles motherpages-leadership page on the live web. Use it as a reference and guide:
+https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/. Follow its look and feel."* Its 7 mock-ups
+are in `countries/Seychelles/motherpages-leadership/templates/` for anything the live page leaves unclear.
 
-## Where the look comes from (user, 2026-12-04: "look: from the live leadership page")
-The live leadership page (10624, one Elementor HTML widget, classes `sl-` / `sc2-`) was built outside this project, but
-it is **the same family as Nigeria's**: the same 19 sections in the same order, the same heads (eyebrow + H2 + intro), the
-same parts (problem cards, featured cards, a course directory with an area list, pathways, compare, journey, skills,
-applications, formats table, standard vs customised, facilitators, testimonials, related topics, FAQ, CTA band). It has
-no `build-page.py`, so `shared/tools/kti_mother.py` reads the **leadership starter** (the family's parts and stylesheet,
-`ml-` → `mc-`) and the corporate builder passes **`recolour=`** a function that puts the Seychelles page's colours over
-Nigeria's (below). Never copy the Seychelles page's CSS into the builder.
-- **What changes against the starter:** the colours (all), the fonts (as below; the starter's are the same two), the
-  **local section** (a photo beside the delivery cards, as the Seychelles page's *"in the Seychelles context"*, instead of
-  the map), and the sections the Seychelles page lacks (practice, insights: left out).
-- **What stays the starter's:** every part's shape and size. Where the Seychelles page draws a part differently (its
-  hero, its handwritten Caveat tagline, its card details), the starter's part is used unless a tweak round says
-  otherwise (Stage 3 compares the two side by side at 1440 and 375).
+## Where the look comes from (user, 2026-12-04, rewritten at the Stage 2 redo)
+The first build (draft 15057, sha 9c0abd0acd8ca524) used the leadership **starter** (`kti_mother.py`, Nigeria's family
+look) recoloured to the Seychelles palette. The user rejected it: *"This does not match the look and feel of the
+Seychelles's leadership page at all. You overfitted Afghanistan's look and applied it to other country pages … you
+actually followed Seychelles's leadership page look and design?"* The Seychelles leadership page (post 10624) was built
+outside this project and is **not** the Nigeria family in other colours: its hero, fact strip, tiles, wave-topped
+challenge cards, hill-topped featured cards, directory, tables, flow and CTA are its own.
 
-## Look
-- **Fonts:** Plus Jakarta Sans 700/800 for headings, Inter 400–600 for text (both already loaded by the theme and the
-  Seychelles page). No Caveat unless asked (the Seychelles page uses it for one tagline).
-- **Colours** (the Seychelles page's own variables, `.sc2{--teal:#0f8b8d;--teal2:#0b6f73;--navy:#10283f;…}`, read
-  2026-12-04): deep blue `#0C3550` / `#0E4A63` for the deep strips and panels, teal for the accent, coral for the second
-  accent, amber only on the deep colour, aqua tints for the soft sections.
-- **Contrast** (WCAG, 2026-12-04): white on teal2 5.94 (buttons, tags) · white on teal **4.12** (large text and icons only)
-  · white on deep 12.8 · amber on deep 6.41 · ink on bg 9.05 · muted on tint 4.67, on white 5.05 · coral2 on white 4.64
-  (white on coral **3.62**: coral only for icons and lines) · violet on white 4.86 · amber2 on white **2.74** (never text).
-- **Own parts** (this page only): as Nigeria's corporate page (`countries/Nigeria/motherpages-corporate/DESIGN.md` → Own
-  parts): the catalogue for 280 courses, *More ways to train*.
+So, from 2026-12-04:
+- **The reference file:** `countries/Seychelles/motherpages-leadership/reference-10624.html` = page 10624's Elementor
+  widget exactly as served (Google font link, the `sc2` base stylesheet ~74 KB, `<style id="sl-css">` ~28 KB, the SVG
+  icon sprite, the markup, the FAQ and directory scripts, the FAQ JSON-LD). Fetched 2026-12-04. If the leadership page
+  changes on the site, save it again (same file name) and rebuild.
+- **`build-page.py` reads at build time** the two stylesheets, the sprite and the FAQ script from that file (never
+  copied into the builder) and writes every section in **that page's own markup** for the same part (classes `sc2-` /
+  `sl-`, root `.sc2`, icons `<use href="#sc2-…">`). It does **not** use `kti_mother.py` or the starter.
+- **This page's own layer** (`<style id="mc-css">`, `OWN` in the builder) holds only what the leadership page has no
+  part for: the 280-course directory's extras (three rows of compact cards, 2 on phones; a status + search bar beside
+  wrapping chips; "Page n of N" past 9 pages; names clamped to 2 lines), section scroll offsets, the enquiry card's inner
+  parts (*What happens next*), the fact strip in one column below 375px.
+- **Wrapper:** every widget part is `<div class="mc-page sc2">` (the checkers need a `<prefix>-page` class; `.sc2`
+  carries the leadership styles).
 
-## Build values (read by `build-page.py`)
-| Name | Value (JSON) | What it is |
-|---|---|---|
-| `VARS` | `{"deep": "#0C3550", "green": "#0B6F73", "green2": "#0F8B8D", "navy": "#10283F", "ink": "#33475B", "mut": "#5F7180", "bg": "#F2FAFB", "tint": "#EEF8F9", "blue": "#DCEBF2", "line": "#E2ECEF", "amber": "#F2A93B", "amber2": "#D98B14", "gold": "#F2A93B", "indigo": "#6C5CE7", "coral": "#D0432F", "teal": "#0F8B8D"}` | colours of this page's own layer (the starter's names: `green` = the main accent, here teal) |
-| `ICONS` | `{"g": "#FFFFFF", "g2": "#F2A93B", "d": "#0C3550"}` | the card icons: glyph, second tone, cut-outs (white + amber on deep blue) |
-| `ZONE` | `["green", "amber", "indigo", "coral", "teal", "green"]` | colour rotation of the delivery cards (no map) |
-| `RECOLOUR` | `{"#034836": "#0C3550", "#065c40": "#0B6F73", "#0b5640": "#0B6F73", "#0f2235": "#10283F", "#33424f": "#33475B", "#5f6d78": "#5F7180", "#4a5763": "#4A5D6E", "#8a97a0": "#8B9AA6", "#f9fbfa": "#F2FAFB", "#eef5f1": "#EEF8F9", "#d3e0d9": "#E2ECEF", "#e3a21a": "#F2A93B", "#c27c0e": "#D98B14", "#b8740c": "#D98B14", "#f2b33d": "#F2A93B", "#3d3fb8": "#6C5CE7", "#e5534b": "#D0432F", "#d2413a": "#D0432F", "#1c9d84": "#0F8B8D"}` | Nigeria's leadership colours → Seychelles (exact matches); any other green (hue 140–175) moves to teal hue 182 at the same lightness, other colours stay. Written at Stage 2 as the builder's `recolour` function |
+## Look (the leadership page's, read from the reference)
+- **Fonts:** the leadership page's own (its Google font link, taken from the reference).
+- **Colours:** the `.sc2` variables of its base sheet (`--teal:#0f8b8d; --teal2:#0b6f73; --navy:#10283f; …`). Cards
+  take a **tone** through `--hc` / `--hd` (rgb triples) and `t-<tone>` classes:
+
+  | Tone | `--hc` | `--hd` |
+  |---|---|---|
+  | teal | 15,139,141 | 11,111,115 |
+  | coral | 232,85,63 | 196,61,40 |
+  | amber | 217,139,20 | 163,99,4 |
+  | violet | 108,92,231 | 84,68,200 |
+  | blue | 42,118,201 | 30,92,165 |
+  | green | 47,145,80 | 31,112,58 |
+- **Sections** alternate `sec` and `sec pale`. Every head (but the hero's):
+  `<div class="head"><span class="rule"></span><span class="kick">…</span></div><h2>…</h2><p class="lead">…</p>`.
+- **Hero:** the leadership `sl-hero` (full-bleed photo, heading over its faded left side) + `sl-facts` strip.
+  **CTA:** `sl-cta` (dark overlay over a photo). Both put text over a photo by design (`kti.layoutAt` reports
+  `headingOverPhoto` at 1440/1920: differs on purpose).
+- **Categories:** each of the 14 has a tone and a pill icon (`CAT_LOOK` in the builder); course cards take an icon by
+  keyword (`KEYICON`).
+- **Enquiry:** the family's *Get in touch* block from the same base sheet (`.ct-g`: `.ct-form` card with the Forminator
+  styles + `.ct-side` cards). The leadership page itself has none (it links `/contact/`).
+- **Local section:** the leadership page's *in the Seychelles context* (`sl-ctx`: 4 cards, places line, `ctxpic`
+  photo), no map (user: "map: none").
