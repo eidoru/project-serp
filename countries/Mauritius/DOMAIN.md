@@ -14,41 +14,45 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site URL | https://mauritius.knowlesti.com/ |
 | wp-admin | https://mauritius.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://mauritius.knowlesti.com/wp-admin/post-new.php?post_type=page |
-| Login | normal /wp-admin/ or hidden custom login (WPS Hide Login)? |
-| Page builder (`shared/domains.md`) | Avada (old domain) / Elementor (new domain) |
-| Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
-| Code Block encoding | e.g. On (base64) |
-| Page option field names | (only if `kti.options()` reports NOT FOUND: the real `_fusion[…]` names) |
-| Revisions | (on / off: `kti.page(<ID>).revisions` > 0) |
-| WordPress | |
-| Full-width template name | e.g. *100% Width* |
-| Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
-| Header position | top / **left side header** (side header → container queries) |
-| Theme fonts loaded | |
-| Forms plugin | Forminator (confirm installed; the user installs it if not) |
-| reCAPTCHA | v2 Checkbox keys set by the user? |
-| Other plugins | |
+| Login | hidden custom login (WPS Hide Login 1.9.20): the user signs in; the built-in browser was already signed in as `knowlestimu` (2026-12-04) |
+| Page builder (`shared/domains.md`) | **Elementor 4.4.2** (new domain): the leadership page 7648 is 2 Elementor text-editor widgets + 1 WPForms widget (2026-12-04) |
+| Theme · editor | **Astra 4.14.3** + Elementor (2026-12-04) |
+| Code Block encoding | n/a (no Avada): Elementor stores the widgets as JSON in `_elementor_data` |
+| Page option field names | n/a (Astra meta, writable by REST, as Nigeria) |
+| Revisions | on (leadership page 7648 has 16, 2026-12-04) |
+| WordPress | 7.1.5 (2026-12-04) |
+| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), the house pattern as Nigeria; the live leadership page 7648 has the default template (2026-12-04) |
+| Page options to set | template `elementor_header_footer` · Astra: page-builder layout, title disabled, no sidebar, featured image disabled (`ast-featured-img`), as Nigeria (7648 already has the Astra part, 2026-12-04) |
+| Header position | top header (2026-12-04) |
+| Theme fonts loaded | Inter (Google Fonts 400/500/600) · Plus Jakarta Sans named in the theme CSS · Google Sans Text / Display also requested (home page, 2026-12-04) |
+| Forms plugin | Forminator 1.58.6 (active) · WPForms Lite 2.0.5.3 also active (the old pages: leadership 7648 → WPForms 7645, Contact → WPForms 6029): never used by our pages. Forminator forms (2026-12-04): 22384 Mauritius Customized Training Enquiry · 22385 KTI Mauritius Enquiry Form · 22551 KTI Mauritius Lunch Talk Enquiry Form · **31313 Leadership Enquiry (Mauritius)** |
+| reCAPTCHA | v2 Checkbox keys **set** (Forminator → Settings → CAPTCHA: site key and secret filled, 2026-12-04) |
+| Other plugins | Yoast SEO 29.0 · WP Mail SMTP 4.10.5 · WPS Hide Login 1.9.20 · Site Kit 1.193.0 · Joinchat 6.4.5 · Tawk.to 0.9.3 · WP Armour 2.5.1 · Wordfence 9.2.0 · Redirection 5.10.1 · McGinnis Helper 1.2.0 · Import / Export Customizer Settings 1.1.0 (REST plugin list, 2026-12-04) |
 | Contact email | contact@knowlesti.sg |
-| Form "From" | Knowles Training Institute Mauritius · it@ssgc.group or clyde@ssgc.group (= the WP Mail SMTP sender) |
-| Phone default | MU +<dial code> |
-| Server stable? | (repeated HTTP 500s = report before building) |
-| Access confirmed on | <date> — by <agent> in its browser |
+| Form "From" | Knowles Training Institute Mauritius · **it@ssgc.group** (= the WP Mail SMTP sender, mailer SMTP; its from name is "Knowles Training Institute in Mauritius", 2026-12-04) |
+| Phone default | mu +230 |
+| Server stable? | yes: no 5xx while checking 53 pages (the hubs, site pages and the 44 leadership course pages, 2026-12-04) |
+| Access confirmed on | 2026-12-04 — by Claude in the built-in browser (signed in as `knowlestimu`, an administrator); kti-browser 2026-12-04a installed |
 
 ## URLs
 | Page | URL (post ID, status) |
 |---|---|
-| Corporate training courses hub | (categories may be tabs) |
-| Customized page | |
-| Lunch talks hub | |
-| Contact · About | |
-| Privacy · Terms | |
-| Reviews (real testimonials) | (note whose clients they are) |
-| Site logo | |
-| Social | LinkedIn · Facebook · (others only if real) |
+| Corporate training courses hub | https://mauritius.knowlesti.com/corporate-training-courses-in-mauritius/ (**44**, publish, modified 2026-08-06; Elementor toggle tabs `#elementor-tab-title-4951`…`49514`, 14 categories, below). A draft 24536 with the same title also exists (2026-12-04) |
+| Customized page | https://mauritius.knowlesti.com/customized-corporate-training-in-mauritius/ (**22194**, publish, Elementor, modified 2026-11-05; Forminator 22384) (2026-12-04) |
+| Lunch talks hub | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ (**49**, publish) (2026-12-04) |
+| Contact · About | https://mauritius.knowlesti.com/contact/ (51: email + WPForms 6029 only, no phone or address) · https://mauritius.knowlesti.com/about/ (46; `/about-us/` none) (2026-12-04) |
+| Privacy · Terms | none published: *Privacy Policy* (page 3) is a **draft**, so `/privacy-policy/` is a 404; `/terms-and-conditions/` 404 (2026-12-04) → privacy line without a link |
+| Reviews (real testimonials) | none on this site (`/reviews/` 404). The Customized page 22194 shows 3 knowlesti.sg client logos: 22274 FrieslandCampina · 22275 Global PSA · 22276 Singapore Institute of Management (2026-12-04) |
+| Site logo | https://mauritius.knowlesti.com/wp-content/uploads/2024/03/Knowles-Training-Institute-Logo-128x128.jpg |
+| Social | https://www.linkedin.com/company/knowles-training-institute · https://www.facebook.com/KnowlesTrainingInstitute |
 | Footer domain link text | mauritius.knowlesti.com |
 
 ### Category pages and hub tabs
-(real category pages; hub `#tab-…` hashes where there is none)
+The corporate hub 44's Elementor toggle tabs (2026-12-04): `#elementor-tab-title-4951` Career Skill · `-4952` Communication
+Skills (Holistic) (the site: "Communcations") · `-4953` Conflict Resolution and Mediation Skills (the site: "Meditation") · `-4954` Customer Service Skills · `-4955`
+Facilitation, Teaching, Training & Learning Skills · `-4956` Leadership Skills · `-4957` Mentoring & Coaching Skills ·
+`-4958` Marketing Skills · `-4959` Organisational Level · `-49510` Personal Development Skill · `-49511` Problem Solving &
+Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` Teamwork and Collaboration Skills.
 
 ### Footer course links
 (look up on the site; `shared/rules/footer.md`)
@@ -56,17 +60,27 @@ Model: `countries/Pakistan/DOMAIN.md`.
 ## Country content (every product)
 | Field | Value |
 |---|---|
-| Cities | (map + footer + FAQ; grouped by region if many) |
-| Map | `map/mauritius-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`); the drawn map (cities, labels) in its `page` block, the same on every product |
+| Cities | from the live leadership page 7648 (2026-12-04): Port Louis, Beau Bassin-Rose Hill, Vacoas-Phoenix, Curepipe, Quatre Bornes, Triolet, Goodlands, Centre de Flacq, Mahebourg, Saint Pierre, Rose Belle, Pamplemousses, Bel Air Rivière Sèche, Grand Baie, Plaine Magnien, Rivière des Anguilles, Terre Rouge, Bambous, Surinam, Lalmatie, Nouvelle France, Grand Gaube, Rivière du Rempart, Grand Bois, Grand Bay, Camp Diable, L'Escalier, Baie du Cap, Chamouny, Plaine des Papayes, Flic-en-Flac, Le Morne, Chamarel (33; the page spells "Chamare" and "Flic-en–Flac") |
+| Map | not made yet (2026-12-04). The Customized page 22194 shows a raster map (22318 `mu-map-terrain.webp`). Made when a page that shows it needs it (`shared/NEW-COUNTRY.md` → N7): the leadership mock-ups' delivery section decides at Stage 1 |
 | Map borders approved | (the user's yes to the borders, once per country: date) |
-| Contact details | (Contact Us page: office location · phone · business hours + time zone; never invented) |
+| Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a WPForms form: no office, phone or hours (2026-12-04) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
 | Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
-| Stand-in images | (3–4 Media Library IDs with people in them) |
+| Stand-in images | 2026-12-04 (all 1672×941 unless noted): 22293 sunlit waterfront business meeting · 22292 confident team over a seascape · 22288 corporate team by the lagoon · 22282 `mauritius_corporate_hero` · 22279 standing team (1920×1080) · 22378 corporate collaboration. The Customized page uses 22293 and 22315 (1122×1402) |
 
 ## Notes for this site
--
+- 2026-12-04: the first job on this site in the project is the leadership mother page (Stage 0 this day). The other
+  Mauritius pages (Customized 22194, built 2026-11 with Forminator 22384; the 21st Century Skills course drafts 22210 /
+  27371 / 27398; the corporate hub draft 24536; the many `mu-ltn-*` Lunch Talk uploads of 2026-11) were built outside this
+  project's folder: references, not jobs here.
+- The site footer is **one line** ("© 2026 Knowles Training Institute in Mauritius. Powered by …"), not the global KTI
+  footer that Nigeria's site footer is: which footer the leadership page uses is an open question for Stage 1 (default:
+  the site's own footer, as every Elementor mother page so far).
+- The live leadership page 7648's intro says "leadership training courses available in **Denmark**": an old copy slip
+  the new page drops.
+- Editor, Yoast fields in REST meta and Elementor element caching (Elementor → Performance: element cache **1 day**): as
+  Nigeria.
 
 ---
 
@@ -75,22 +89,26 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | Stage 0 done 2026-12-04 |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
-| Live post ID | ← the existing page, look it up (Stage 0); never edited until the user says "push to live" |
-| Live page builder | (Elementor / Avada Code Block / other: how the live page is stored) |
-| Draft slug | leadership-training-courses-in-mauritius-draft |
+| Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |
+| Live page builder | Elementor (`_elementor_data` 27,379 chars: one container, 2 text-editor widgets + 1 WPForms widget, form 7645), template default, Astra page-builder layout, title disabled, featured image disabled, no featured image (2026-12-04). Backed up at Stage 1 → `motherpages-leadership/live-page.json` |
+| Draft slug | leadership-training-courses-in-mauritius-draft (free: no page of any status has it, 2026-12-04) |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | (the domain's Customized form, reused: `products/motherpages-leadership/LEADERSHIP-PAGE.md` → Defaults) |
-| Leadership courses | (the live page's course list: count + `P/course-catalogue.md`) |
+| Enquiry form ID | **31313** "Leadership Enquiry (Mauritius)" (2026-12-04, Stage 0 N6): the Nigeria leadership form 11723 exported (sha 6121c461453ae551, the Afghanistan reference format) and localised: name, slug `leadership-enquiry-mauritius`, subject *Leadership Training Enquiry (Mauritius)*, Contact Number `mu`, from Knowles Training Institute Mauritius · it@ssgc.group, to contact@knowlesti.sg, the email's green `#0f6b4f` → the mock-ups' navy `#072346` (tints `#dbe6ee`, `#eef4f8`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file (sha cf85b92eca12bc27). The Customized form 22384 stays as it is |
+| Leadership courses | **44**, all 200 with content (`kti.siteCheck`, 2026-12-04): `motherpages-leadership/course-catalogue.md`. The same 44 courses as Nigeria (the same slugs, country swapped), so Nigeria's 9 areas and levels are used; lines = the first clause of 7648's descriptions |
 | Final images | |
-| Featured image · Yoast | |
+| Featured image · Yoast | live 7648: no featured image; Yoast title, description and keyphrase all empty (2026-12-04) |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-04 (user): *"I downloaded the image templates for the leadership. It is in my downloads folder. Place it in its
+  appropriate place."*: the 7 mock-ups (`~/Downloads/Mauritius/motherpages-leadership/Template 1–7.png`) copied to
+  `motherpages-leadership/templates/template-1…7.png` by `new-country.py add-product --templates`.
+- 2026-12-04 (user): *"Run Stage 0"*.
 
 ---
