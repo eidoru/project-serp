@@ -1,5 +1,25 @@
 # Seychelles · Corporate mother page · review notes
 
+## Tweaks 3 (2026-12-04) · draft 15057, sha 988534e0b93f451d
+
+Two sessions ran this one-item list at once (*MP Corporate Training · Tweaks 3* and *Tweaks 3 (2)*; there is no
+Tweaks 2 round). The first saved the width; the second was refused by `expectSha`, then added the tile fix, the check
+and these notes (user: "Finish it here").
+
+| # | User | Done |
+|---|---|---|
+| 1 | "Change the content width to motherpages-lunch" | The lunch mother page 15053 is `.klw-wrap` max 1240px, border-box, 24px sides (16px on phones). This page used the leadership page's `.sc2 .w` 1180px with the same sides, so only the maximum changes: `.mc-page.sc2 .w{max-width:1240px}` in `mc-css` (sha 373692194c772854). Every `.w` is 1240px at 1920. |
+| – | (follow-on) | The wider content let *Core Skills* in *What it covers* fit in 2 lines instead of 3; the tiles centre their text, so its heading sat 11px under the next tile's (`textStarts .sl-tiles 11px` at 1440 / 1920). Now the tile text starts at the top: `.mc-page .sl-tile>div{align-self:flex-start}` (icons stay centred). |
+
+**Check** (`kti.layoutAt`, signed in, 320 / 375 / 768 / 1440 / 1920): no sideways scroll, one H1, nothing too wide, no
+spill, dead space, text starts or uneven rows. Differs on purpose, as before: the category chips scroll sideways on
+phones (`outOfBox .mc-side`), the H1 and CTA heading over their photos at 1440 / 1920.
+
+**Learned:** one-off (this page's look on this site) → `DESIGN.md` (content width).
+
+**Still open** (default · where recorded): as in Tweaks 1: push to live on the user's word (`section-map.md` Q6) ·
+stand-in photos 12302 / 12277 / 12280 until Stage 4 (Q3).
+
 ## Tweaks 1 (2026-12-04) · session *MP Corporate Training · Tweaks 1* · draft 15057, sha fa0b326078aae93a (two lists)
 
 | # | User | Done |

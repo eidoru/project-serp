@@ -28,6 +28,9 @@ So, from 2026-12-04:
   carries the leadership styles).
 
 ## Look (the leadership page's, read from the reference)
+- **Content width** (Tweaks 3, user 2026-12-04: *"Change the content width to motherpages-lunch"*): **1240px** as the
+  Seychelles lunch mother page (`.mc-page.sc2 .w`, over the leadership page's 1180px); sides 24px, 16px on phones. The
+  *What it covers* tiles start their text at the top (a 2-line description beside a 3-line one at this width).
 - **Fonts:** the leadership page's own (its Google font link, taken from the reference).
 - **Colours:** the `.sc2` variables of its base sheet (`--teal:#0f8b8d; --teal2:#0b6f73; --navy:#10283f; …`). Cards
   take a **tone** through `--hc` / `--hd` (rgb triples) and `t-<tone>` classes:

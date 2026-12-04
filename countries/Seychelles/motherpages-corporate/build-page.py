@@ -466,6 +466,10 @@ OWN = r"""<style id="mc-css">
 /* corporate mother page (Seychelles, 2026-12-04): only what the leadership page has no part for */
 .mc-page section[id]{scroll-margin-top:24px}
 .admin-bar .mc-page section[id]{scroll-margin-top:56px}
+/* content width 1240px as the Seychelles lunch mother page (Tweaks 3, user 2026-12-04; the leadership page's .w is 1180px) */
+.mc-page.sc2 .w{max-width:1240px}
+/* What it covers: the tile text from the top, so a shorter description does not drop its heading (Tweaks 3, 2026-12-04) */
+.mc-page .sl-tile>div{align-self:flex-start}
 /* the course directory (Tweaks 1: the sister hub's layout in this page's parts): categories on the left, an A-Z numbered list
    paged sideways on the right, as many rows as data-rows on wide screens (the category list sets the height) */
 .mc-page .mc-headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:24px}

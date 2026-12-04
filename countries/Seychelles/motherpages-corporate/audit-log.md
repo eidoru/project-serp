@@ -13,3 +13,5 @@ draft page is created at Stage 2.
 | 6 | 2026-12-04 | 3 | Tweaks 1 follow-up (user: "Keep Option A"): enquiry Options B / C, placeholders and IMG-04 removed; layoutAt clean at 5 widths (sha 1b4733609d865999) | draft saved |
 | 7 | 2026-12-04 | 3 | Tweaks 1 list 2: CTA photo 12277; hero "Help Me Choose a Course" → /contact/, enquiry section and form removed (one HTML widget, kti 2026-12-04a); handshake icon two-tone; layoutAt clean (sha 6994576ca57ffb96) | draft saved |
 | 8 | 2026-12-04 | 3 | Tweaks 1 list 2 follow-up: hero "Help Me Choose a Course" opens /contact/ in a new tab (user) (sha fa0b326078aae93a) | draft saved |
+| 9 | 2026-12-04 | 3 | Tweaks 3: content width 1240px as the lunch mother page (`.mc-page.sc2 .w`), saved by the parallel session *Tweaks 3* (sha 373692194c772854) | draft saved |
+| 10 | 2026-12-04 | 3 | Tweaks 3 follow-up: *What it covers* tile text from the top (11px text-start gap after the width change); layoutAt clean at 5 widths (sha 988534e0b93f451d) | draft saved |
