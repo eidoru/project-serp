@@ -87,7 +87,7 @@ def A(url, inner, cls="", style=""):
 
 
 def head(sid, kick, h2, lead=None, lead_cls="lead"):
-    return (f'<div class="head"><span class="rule"></span><span class="kick">{kick}</span></div>\n<h2 id="mc-h-{sid}">{h2}</h2>\n'
+    return (f'<div class="head"><span class="kick">{kick}</span></div>\n<h2 id="mc-h-{sid}">{h2}</h2>\n'
             + (f'<p class="{lead_cls}">{lead}</p>\n' if lead else ""))
 
 
@@ -443,7 +443,7 @@ H.append(f'''<section class="sec cta sl-cta" id="mc-cta" aria-labelledby="mc-h-c
 <div class="w">
 <div class="cta-g">
 <div class="cta-t">
-<div class="head"><span class="rule"></span><span class="kick">Build stronger teams</span></div>
+<div class="head"><span class="kick">Build stronger teams</span></div>
 <h2 id="mc-h-cta">Build a More Capable Team. Drive Real Business Results.</h2>
 <p class="lead">Practical, hands-on corporate training for teams across {COUNTRY}. Choose from {N} courses, or let us build a programme around your goals.</p>
 <div class="btns">

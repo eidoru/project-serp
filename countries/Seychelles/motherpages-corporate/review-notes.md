@@ -1,6 +1,6 @@
 # Seychelles · Corporate mother page · review notes
 
-## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 4f0e207e305a4778
+## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 01c541b240226c55
 
 List (user): *"Remove the horizontal line and change the eyebrow label that fits the page content"*.
 - **Hero eyebrow** (the only eyebrow above the H1): the teal line (`<span class="rule">`) removed; "Knowles Training
@@ -9,7 +9,11 @@ List (user): *"Remove the horizontal line and change the eyebrow label that fits
 - **Check:** `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1905 (the pane's widest): only the known on-purpose items
   (phone category chips scroll sideways; hero and CTA headings over their photos). Eyebrow starts at the H1's left edge.
 
-Sorted: one-off (this page's words) → here, and `DESIGN.md` → Hero.
+- **Follow-up** (user: *"Yes, remove the line from all sections"*): the line removed from the other 18 section labels
+  too (`kti.edit` 'all', 18 hits; builder's `head()` and the CTA head). No `.rule` left; every label starts at its
+  heading's left edge. `kti.layoutAt` at 5 widths: the same on-purpose items only. Sha **01c541b240226c55**.
+
+Sorted: one-off (this page's words) → here; this page's look (labels without a line) → `DESIGN.md`.
 
 ## Tweaks 3 (2026-12-04) · draft 15057, sha 988534e0b93f451d
 
