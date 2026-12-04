@@ -31,5 +31,8 @@ photos (≥1600px, ratio ≥ 1.6) looked at; three options saved one under the o
   left-hand person sits partly under the text fade.
 Was 15045 `sc-lead-hero.webp` (2400×1000). All three are also used on the 21st Century Skills course draft 12180. New sha
 **39122b8680ab5445**; live 10624 untouched (acb754e9e48e7c8f).
-**Still open:** which option → default: none until the user picks (the next round keeps the pick, removes the other two
-and the bars, then push on the user's word).
+**Picked (user: "Keep A and push"):** option A, photo 12302; B, C and the bars removed (draft 1aa596a015bd954f).
+
+**Push 2 (2026-12-04):** draft 1aa596a015bd954f → live 10624 (rawSha acb754e9e48e7c8f → 1aa596a015bd954f). Public page: photo
+12302 at 1440/1920 (hidden at 768 and under, as before), no gap above the hero, 1240px, no overflow.
+**Still open:** nothing.
