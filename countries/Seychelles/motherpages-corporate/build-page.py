@@ -166,7 +166,7 @@ LOGOS = {"FrieslandCampina Development Centre AMEA Pte Ltd": "2026/11/frieslandc
 
 # ================================================================ 1 HERO (the leadership hero + its fact strip)
 facts = [("teal", "sc2-book", f"{N} Courses", f"Across {NC} categories"), ("coral", "sc2-users", "New Starters to Leaders", "Every level of your organisation"),
-         ("teal", "sc2-laptop", "Online or Face to Face", "Short workshops to multi-day programmes"), ("amber", "sc2-target", "Customised to You", "Contextualised to your organisation")]
+         ("teal", "sc2-laptop", "Online or Face to Face", "Short or multi-day courses"), ("amber", "sc2-target", "Customised to You", "Tailored to your organisation")]
 H.append(f'''<section class="hero sl-hero" id="mc-hero" aria-labelledby="mc-h1">
 <div class="hero-pic sl-heropic" data-img="IMG-01">{img("IMG-01", hero=True, pos="70% 50%")}</div>
 <div class="w">

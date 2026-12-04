@@ -5,6 +5,17 @@ Settled at sign-off: push → the live page keeps its title "Corporate Courses",
 Stage 4 skipped: 2026-12-04 (user: "No need to write the photo session..."): the stand-in photos stay (hero 12302, CTA 12277, local 12280); no image-prompts.md, no slots measured; page done on the draft. Not pushed: the push waits for the user's "push to live"
 Pushed to live: 2026-12-04 (user: "Push to live") · draft 15057 sha 01c541b240226c55 → live 28 (rawSha 01c541b240226c55; title "Corporate Courses", slug and Yoast title kept; description + keyphrase from the draft). Checked logged out at 320 / 375 / 768 / 1440 / 1920: one H1, no sideways scroll, nothing too wide; only the on-purpose items (phone chip row, H1 and CTA heading over their photos at 1440 / 1920); title, 140-char description, og:image = the hero; link sweep 164 × 520/522 (Cloudflare, 284 links at once); the re-fetch met 522 on every page, the home page too: logged-out requests from this machine timed out site-wide while signed-in ones loaded; the user then opened the live page in a private window: it loads fine (2026-12-04), so only this machine was held back. The links are the 280 checked at Stage 1, unchanged since. Draft 15057 then moved to the trash (user)
 
+## Tweaks 5 (2026-12-04) · session *MP Corporate Training · Tweaks 5* · live 28, sha 63ab6af251db60bd
+
+List (user): *"Shorten the descriptions in the facts strip of the hero section so that it does not wrap to two lines."*
+- Two of the four hero facts wrapped (1280–1920: 209px for the line; 320 / 375 too): "Short workshops to multi-day
+  programmes" → **"Short or multi-day courses"**; "Contextualised to your organisation" → **"Tailored to your
+  organisation"**. The same words further down (*Duration*, *Customisation*) unchanged. Builder changed the same way.
+- Saved on the live page (draft trashed): `kti.edit` + `kti.elFlush`, sha 01c541b240226c55 → **63ab6af251db60bd**.
+- **Check:** the live page at 320 / 375 / 768 / 1024 / 1280 / 1440 / 1920: every fact's title and line on one line.
+
+Sorted: one-off (this page's words) → here and the builder. Say "rule" to make *hero fact lines fit on one line* a rule.
+
 ## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 01c541b240226c55
 
 List (user): *"Remove the horizontal line and change the eyebrow label that fits the page content"*.
