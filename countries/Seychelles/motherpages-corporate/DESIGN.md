@@ -65,8 +65,8 @@ So, from 2026-12-04:
 - **Photos** (stand-ins, Tweaks 1): hero **12290** (1915 × 821, `21st-century-skills-seychelles-who-bg`: a team round a
   table, Mahé hills behind; `srcset` 1536 / 1915; Tweaks 5, user 2026-12-04: *"It has the same image with leadership"*:
   never 12302, the leadership page's hero; 12290 is also a background on the 279 course pages, on no other hub);
-  the hero fade ends at 51% from 1280px (`.mc-page .sl-hero .hero-pic::after`, Tweaks 5: "Move the blur"), so the woman on
-  the photo's left stays clear; a new hero photo may need it moved again;
+  the hero fade reaches 8% further right than the leadership page's (`.mc-page .sl-hero .hero-pic::after`: .93 to 42%,
+  .6 at 56%, clear at 70%; Tweaks 5, user: "Move the blur … to the right");
   local **12280** (two professionals, Mahé hills and the marina); CTA **12277** (1914 × 822, facilitator with a team,
   `srcset` 1536 / 1914; list 2).
 - **No enquiry section** (Tweaks 1 list 2, user 2026-12-04): the hero's second button reads **Help Me Choose a Course**

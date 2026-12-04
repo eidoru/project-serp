@@ -33,6 +33,10 @@ List (user): *"Shorten the descriptions in the facts strip of the hero section s
   clear at 51% (the text column ends at about 50%, her left edge at about 52%), in this page's own layer. Under 1280 the
   photo is cropped from the sides and sits under the text, so the leadership fade stays. Looked at 1280 / 1440 / 1920;
   `kti.layoutAt` signed in at 5 widths: the on-purpose items only. Sha **1ae649f534090fda**.
+- **Follow-up 4** (user: *"No no, I want the blur to be moved to the right, not the left."*): follow-up 3 went the wrong
+  way. The fade now runs **further right** than the leadership page's, by 8%, at every width it shows (861px up): .93
+  to 42%, .6 at 56%, clear at 70% (was 34 / 48 / 62%). `kti.layoutAt` signed in at 320 / 375 / 768 / 1440 / 1920: the
+  on-purpose items only (1024, also run: card items in lower sections, not the hero). Sha **9bc181bb72947a4b**.
 
 Sorted: one-off (this page's words) → here and the builder; this page's look (fact text blocks 175px; hero 12290, never
 the leadership hero) → `DESIGN.md`. Say "rule" to make *hero fact lines fit on one line* or *a mother page never shares

@@ -24,3 +24,4 @@ draft page is created at Stage 2.
 | 17 | 2026-12-04 | 3 | Tweaks 5 follow-up: fact strip spacing as the leadership page (text blocks 175px; fact 2 "New Hires to Leaders" / "Every level of your business"); same at 6 widths (sha f8620245cde9eccd) | **live** |
 | 18 | 2026-12-04 | 3 | Tweaks 5 follow-up 2: hero stand-in 12302 (= leadership hero) → 12290 (team, Mahé hills); layoutAt signed in clean at 5 widths (sha c171b4f8b03c50ff) | **live** |
 | 19 | 2026-12-04 | 3 | Tweaks 5 follow-up 3: hero fade moved left from 1280px (clear at 51%, was 62%), off the photo's left-hand woman; layoutAt signed in clean at 5 widths (sha 1ae649f534090fda) | **live** |
+| 20 | 2026-12-04 | 3 | Tweaks 5 follow-up 4: hero fade moved right instead (clear at 70%, leadership 62%; row 19 went the wrong way); layoutAt signed in clean at 5 widths (sha 9bc181bb72947a4b) | **live** |

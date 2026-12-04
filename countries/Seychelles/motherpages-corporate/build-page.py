@@ -471,8 +471,8 @@ OWN = r"""<style id="mc-css">
 .mc-page .sl-tile>div{align-self:flex-start}
 /* hero fact strip: every text block as wide as the leadership page's widest (175px), so each icon sits as far from its divider (Tweaks 5, 2026-12-04) */
 .mc-page .sl-fact>div{min-width:175px}
-/* hero fade ends at 51% from 1280px (Tweaks 5, user 2026-12-04: "Move the blur"): photo 12290's left-hand woman stays clear; under 1280 the photo is cropped from the sides, the leadership fade stays */
-@media (min-width:1280px){.mc-page .sl-hero .hero-pic::after{background:linear-gradient(90deg,rgba(238,248,249,.97) 0,rgba(238,248,249,.93) 28%,rgba(238,248,249,.6) 40%,rgba(238,248,249,0) 51%)}}
+/* hero fade moved right, 8% past the leadership page's (Tweaks 5, user 2026-12-04: "Move the blur … to the right"): clear at 70%, was 62% */
+.mc-page .sl-hero .hero-pic::after{background:linear-gradient(90deg,rgba(238,248,249,.97) 0,rgba(238,248,249,.93) 42%,rgba(238,248,249,.6) 56%,rgba(238,248,249,0) 70%)}
 /* the course directory (Tweaks 1: the sister hub's layout in this page's parts): categories on the left, an A-Z numbered list
    paged sideways on the right, as many rows as data-rows on wide screens (the category list sets the height) */
 .mc-page .mc-headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:24px}
