@@ -89,15 +89,15 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 1 done 2026-12-04 (section map approved) |
+| Status | built 2026-12-04 (draft) |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
 | Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |
 | Live page builder | Elementor (`_elementor_data` 27,379 chars: one container, 2 text-editor widgets + 1 WPForms widget, form 7645), template default, Astra page-builder layout, title disabled, featured image disabled, no featured image (2026-12-04). Backed up 2026-12-04 (Stage 1) → `motherpages-leadership/live-page.json` (file sha 5f127baa958d5407; `_elementor_data` 784c322922a48009; content c41f68241d8f92a4 = the first push's `expectLive`) |
 | Draft slug | leadership-training-courses-in-mauritius-draft (free: no page of any status has it, 2026-12-04) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **31314** (draft, "Leadership Training Courses in Mauritius (Draft)", slug `leadership-training-courses-in-mauritius-draft`; created 2026-12-04, Stage 2, `kti.elCreate`, layout from 7648; ONE Elementor HTML widget; template `elementor_header_footer`; Yoast set by `kti.seoMeta`) |
+| Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=31314&action=edit |
+| Draft preview URL | https://mauritius.knowlesti.com/?page_id=31314&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry on the page | **None** (user, 2026-12-04, at the section map: *"Approve, but don't include forms."*): no form, no enquiry section; every enquiry button opens `/contact/` in a new tab, as Seychelles. The page is ONE Elementor HTML widget; `check-page.py --no-form` |
 | Enquiry form ID | **31313** "Leadership Enquiry (Mauritius)", **unused** since the section map's approval (stays in Forminator; deleting it needs the user's OK) (2026-12-04, Stage 0 N6): the Nigeria leadership form 11723 exported (sha 6121c461453ae551, the Afghanistan reference format) and localised: name, slug `leadership-enquiry-mauritius`, subject *Leadership Training Enquiry (Mauritius)*, Contact Number `mu`, from Knowles Training Institute Mauritius · it@ssgc.group, to contact@knowlesti.sg, the email's green `#0f6b4f` → the mock-ups' navy `#072346` (tints `#dbe6ee`, `#eef4f8`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file (sha cf85b92eca12bc27). The Customized form 22384 stays as it is |
