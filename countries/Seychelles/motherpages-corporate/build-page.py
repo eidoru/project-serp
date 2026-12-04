@@ -40,7 +40,8 @@ LEAD = SITE + "/leadership-training-courses-in-seychelles/"     # page 10624 (DO
 CITIES = [c.strip() for c in re.sub(r"\(\d+\).*", "", S.field("cities")).split(":", 1)[1].split(",")]
 # Tweaks 1, list 2 (user, 2026-12-04): "Change the button label "Request a Proposal" to "Help Me Choose a Course" in the
 # hero which redirects to the Contact Us webpage in Seychelles. Because of this, we will have to remove the enquiry
-# section entirely." → no enquiry section and no form; every button that pointed at it opens /contact/ (same tab).
+# section entirely." → no enquiry section and no form; every button that pointed at it opens /contact/ (same tab; the
+# hero's opens a new tab, user, same session: "Instead of redirecting, open a new tab instead").
 CONTACT, CAT = SITE + "/contact/", "#mc-catalogue"
 
 # ---------------------------------------------------------------- the leadership page (the look): read, never copied
@@ -177,7 +178,7 @@ H.append(f'''<section class="hero sl-hero" id="mc-hero" aria-labelledby="mc-h1">
 <p class="lead">Practical corporate training for every level of your organisation, from communication and customer service to leadership, sales and strategy, delivered online or face to face in {COUNTRY}.</p>
 <div class="btns">
 {A(CAT, f"Browse All Courses {I('sc2-arrow')}", "btn p")}
-{A(CONTACT, "Help Me Choose a Course", "btn o")}
+{A(CONTACT, "Help Me Choose a Course", "btn o").replace("<a ", '<a target="_blank" rel="noopener" ', 1)}
 </div>
 </div>
 </div>

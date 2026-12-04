@@ -12,3 +12,4 @@ draft page is created at Stage 2.
 | 5 | 2026-12-04 | 3 | Tweaks 1: hero 12302 (2560px, srcset), Nigeria's directory in Seychelles parts, local 12280, "+248" drawn as an input level with the number, enquiry side Options A/B/C; layoutAt clean at 5 widths (sha d62ddd1c15ec278f) | draft saved |
 | 6 | 2026-12-04 | 3 | Tweaks 1 follow-up (user: "Keep Option A"): enquiry Options B / C, placeholders and IMG-04 removed; layoutAt clean at 5 widths (sha 1b4733609d865999) | draft saved |
 | 7 | 2026-12-04 | 3 | Tweaks 1 list 2: CTA photo 12277; hero "Help Me Choose a Course" → /contact/, enquiry section and form removed (one HTML widget, kti 2026-12-04a); handshake icon two-tone; layoutAt clean (sha 6994576ca57ffb96) | draft saved |
+| 8 | 2026-12-04 | 3 | Tweaks 1 list 2 follow-up: hero "Help Me Choose a Course" opens /contact/ in a new tab (user) (sha fa0b326078aae93a) | draft saved |

@@ -1,6 +1,6 @@
 # Seychelles · Corporate mother page · review notes
 
-## Tweaks 1 (2026-12-04) · session *MP Corporate Training · Tweaks 1* · draft 15057, sha 6994576ca57ffb96 (two lists)
+## Tweaks 1 (2026-12-04) · session *MP Corporate Training · Tweaks 1* · draft 15057, sha fa0b326078aae93a (two lists)
 
 | # | User | Done |
 |---|---|---|
@@ -22,6 +22,10 @@ still level with the number.
 | 1 | "Swap the CTA banner photo for a wide one too." | **12277** (1914 × 822, a facilitator with a team round a table; `srcset` 1536 / 1914, `object-position: 60% 35%`). 209 (the old hub's classroom, 2560px) was tried too but its PNG sizes weigh 2.5–4.4 MB. |
 | 2 | "Change the button label "Request a Proposal" to "Help Me Choose a Course" in the hero which redirects to the Contact Us webpage in Seychelles. Because of this, we will have to remove the enquiry section entirely." | Hero button → **Help Me Choose a Course**, `/contact/`, same tab. The enquiry section, its form, side panel, dial-code script and CSS removed; the four other buttons that pointed at it (*Get a Recommendation*, *Discuss Your Use Cases*, *Help Me Choose*, the CTA's *Request a Proposal*) now open `/contact/`; FAQ "How do I choose…" says "through our Contact page". The page is now one Elementor HTML widget: `kti.elEncode` takes a page without markers (kti **2026-12-04a**, installed on this site), `check-page.py --no-form`. Form 15052 stays in Forminator, unused. |
 | 3 | "The handshake SVG icon in Popular Courses makes it hard to see the handshake with the all-white color." | Sales card: the sprite's thin `sl-hand` lines → this page's own `mc-handshake` (a clearer handshake shape, Lucide's, ISC licence) with the cuffs in amber `#f7c46c`, so the two hands read apart on the dark banner (tried in the tab first, at 2.2×). |
+
+Follow-up, user: *"Instead of redirecting, open a new tab instead for 'Help Me Choose a Course' in the hero"* → that
+button only gets `target="_blank" rel="noopener"` (the other four contact buttons stay in the same tab); sha
+**fa0b326078aae93a**, the served draft checked.
 
 Saved sha **6994576ca57ffb96**. Checks: `check-page.py --no-form` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 with the
 filters: clean but for the same two on-purpose items; the served draft has 1 widget (html), no form, no `#mc-enquire`,

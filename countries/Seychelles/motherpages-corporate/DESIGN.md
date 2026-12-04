@@ -56,7 +56,7 @@ So, from 2026-12-04:
   local **12280** (two professionals, Mahé hills and the marina); CTA **12277** (1914 × 822, facilitator with a team,
   `srcset` 1536 / 1914; list 2).
 - **No enquiry section** (Tweaks 1 list 2, user 2026-12-04): the hero's second button reads **Help Me Choose a Course**
-  and opens the site's Contact page (`/contact/`, same tab), as do *Get a Recommendation*, *Discuss Your Use Cases*,
+  and opens the site's Contact page (`/contact/`) **in a new tab** (user, 2026-12-04); same tab for *Get a Recommendation*, *Discuss Your Use Cases*,
   *Help Me Choose* and the CTA's *Request a Proposal*; the page ends with the CTA band, then the site footer. (Before:
   the family's `.ct-g` block with form 15052 and a one-panel side, Tweaks 1 Option A.)
 - **Own icon:** Popular Courses → Sales uses `mc-handshake` (this page's sprite): a clearer handshake with amber cuffs
