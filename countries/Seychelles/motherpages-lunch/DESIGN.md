@@ -1,0 +1,67 @@
+# Seychelles design system (seychelles.knowlesti.com) · Lunch Mother Page
+
+Written at Intake (2026-12-04). The current look only. **No mock-ups** for this product. The **structure** is the
+leadership mother page's, and on this domain the user named the reference (2026-12-04): *"There's an existing Seychelles
+motherpages-leadership page on the live web. Use it as a reference and guide"*
+(https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/, page 10624; its 7 mock-ups in
+`countries/Seychelles/motherpages-leadership/templates/` for anything the live page leaves unclear). That page was built
+outside this project (classes `sl-` / `sc2-`, no `build-page.py`), so the build reads the **leadership starter**
+(`products/motherpages-leadership/tools/starter-build.py`) through `shared/tools/kti_mother.py` (`ml-` → `mlt-`): the
+same section family, in the same order as the Seychelles page (`section-map.md`). The **colours** are this page's own
+theme (below); the **card layouts** are this page's own layer (`products/motherpages-lunch/tools/starter-build.py` →
+`OWN`).
+
+## Theme: proposed, **A by default** (the user picks with the section map)
+The other Seychelles mother pages: **leadership 10624 = navy `#0F2B4F` + teal `#0F8B8D` + coral `#E8553F` on aqua
+tints** (`#CFEAEB`, `#E4F4F4`); the corporate hub is being rebuilt in the leadership page's look (parallel session,
+2026-12-04), so it shares those colours. A theme must share none of those families (no navy, no teal/aqua, no coral).
+Contrast checked (WCAG, 2026-12-04):
+- **A:** white on primary 6.05 · accent on white 6.99 / on sand 6.56 · mango on plum 8.95 · body 11.16 · muted 5.58 on
+  sand, 5.07 on tint · area accents on white: hibiscus 6.05, amber 5.19, palm 5.05, indigo 6.49, granite 6.01 (on sand:
+  5.68, 4.87, 4.74, 6.10, 5.65).
+- **B:** white on primary 5.24 · mango-gold on deep 8.75 · muted on tint 4.65 · ochre `#9A6A00` on sand **4.42** (text on
+  white only, or darken to `#8C6100`).
+- **C:** white on primary 5.97 · vanilla on deep 9.12 · muted on tint 4.89 · olive on sand 4.60.
+
+Swatch line (A): ■ `#2D1B3D` plum · ■ `#B12F67` hibiscus · ■ `#FFB547` mango · ■ `#FCF7F2` warm sand ·
+■ `#A15C00` amber · ■ `#2E7D4F` palm · ■ `#4A4FC7` indigo · ■ `#5A6470` granite.
+
+| | **A · Plum, hibiscus & mango (default)** | B · Takamaka forest & lime-gold | C · Granite & cinnamon |
+|---|---|---|---|
+| Deep (hero, bands, panel) | `#2D1B3D` / `#1F1230` | `#17352B` / `#0F2720` | `#2A2420` / `#1C1714` |
+| Primary (buttons; white text on it) | `#B12F67` (6.1:1) | `#2F7A4B` (5.2:1) | `#A6461F` (6.0:1) |
+| Accent text (H2 second half) | `#A12A5D` (7.0:1 on white) | `#276B41` (6.4:1) | `#96401C` (6.9:1) |
+| Highlight (on deep: H1 country, pill) | `#FFB547` (9.0:1 on `#2D1B3D`) | `#E9D25A` (8.8:1) | `#F2C14E` (9.1:1) |
+| Backgrounds (page · tint · line) | `#FCF7F2` · `#F8E9EF` · `#EBD7E0` | `#F6F8F1` · `#E8F0E2` · `#D3E2CB` | `#FBF7F1` · `#F5EBDD` · `#E8DAC6` |
+| Text (headings · body · muted) | `#2D1B3D` · `#3D3442` (11.2:1) · `#6B6070` (5.6:1) | `#17352B` · `#34423B` · `#5F6D66` | `#2A2420` · `#3F3833` · `#6E645C` |
+| Area accents | hibiscus `#B12F67` · palm `#2E7D4F` · amber `#A15C00` · indigo `#4A4FC7` · granite `#5A6470` | palm `#2F7A4B` · ochre `#9A6A00` · plum `#7A3E8E` · ocean `#1F6FA8` · terracotta `#B4532A` | cinnamon `#A6461F` · olive `#5E7A1F` · plum `#7A3E8E` · indigo `#4A4FC7` · ocean `#1F6FA8` |
+| Why | warm tropical-flower colours at lunchtime, far from the leadership page's navy, teal and coral; a clear second look on the same site | Vallée de Mai greens: calm and local, but green sits nearer the leadership teal | Seychelles granite and cinnamon: earthy; the cinnamon is in the coral's red-orange family, so the least distinct |
+
+Not proposed: the Afghanistan lunch page's violet (the guide: only if the user picks it), Nigeria's midnight + tangerine
+(that domain's own lunch theme).
+
+## Look (palette A)
+- **Fonts:** Plus Jakarta Sans 800 headings, Inter text (the leadership page's, already loaded by the theme).
+- **From the leadership structure, recoloured:** plum photo hero (photo right, copy beside it), white H1 with "in
+  Seychelles" in mango, a mango pill eyebrow, glass fact chips · section heads (eyebrow + H2 with a hibiscus second half)
+  · the area colours on cards and tags · FAQ in two columns · the enquiry form card beside one plum panel.
+- **Local section (`#mlt-local`) as the Seychelles leadership page's** "in the Seychelles context": 4 cards beside a photo
+  and the places line ("Also available in …"), **no map** (default; `section-map.md` → open question 6).
+- **This page's own card layouts** (the starter's `OWN` layer): featured picture cards with the strip on top (plum strip,
+  white + mango icon, area pill), the topic directory (area chips with counts + search + paged talk tiles), tailored
+  cards with a round tinted icon, the CTA band's row of four feature chips.
+
+## Build values (read by `build-page.py`; palette A; written at Intake, applied at Stage 2)
+The starter's own layer names its five area slots `tangerine`, `teal`, `berry`, `indigo`, `gold` (Nigeria's colours);
+here those **slot names** carry this theme's colours: tangerine → hibiscus, teal → palm, berry → amber, indigo → indigo,
+gold → granite.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"deep": "#2D1B3D", "deep2": "#1F1230", "navy": "#2D1B3D", "ink": "#3D3442", "mut": "#6B6070", "bg": "#FCF7F2", "tint": "#F8E9EF", "line": "#EBD7E0", "primary": "#B12F67", "accent": "#A12A5D", "sun": "#FFB547", "tangerine": "#B12F67", "teal": "#2E7D4F", "berry": "#A15C00", "indigo": "#4A4FC7", "gold": "#5A6470"}` | colours of this page's own layer |
+| `THEME` | `{"#034836": "#2D1B3D", "#065c40": "#2E7D4F", "#0b5640": "#1F1230", "#0f2235": "#2D1B3D", "#33424f": "#3D3442", "#5f6d78": "#6B6070", "#f9fbfa": "#FCF7F2", "#eef5f1": "#F8E9EF", "#dcebf0": "#F8E9EF", "#d3e0d9": "#EBD7E0", "#e3a21a": "#FFB547", "#b8740c": "#A12A5D", "#c27c0e": "#B12F67", "#f2b33d": "#FFB547", "#3d3fb8": "#4A4FC7", "#e5534b": "#A15C00", "#d2413a": "#A15C00", "#1c9d84": "#2E7D4F"}` | the leadership starter's named colours → this theme. **Stage 2:** the builder's `theme()` hue rules become: greens (h 140–185) → plum (h 271, same lightness, sat ≤ .40), pale greens (L > .85) → warm sand (h 30), dark ambers (h 25–50, L < .5) → hibiscus (h 334), light ambers → mango (h 36); the map colours line (`map_css`) goes with the map (none by default) |
+| `ICONS` | `{"g": "#FFFFFF", "g2": "#FFB547", "d": "#2D1B3D"}` | the card art: glyph, second tone, cut-outs (white + mango on plum) |
+| `ROT` | `["tangerine", "teal", "berry", "indigo", "gold"]` | area colour rotation (slots: hibiscus, palm, amber, indigo, granite) |
+| `ZONE` | `["tangerine", "teal", "berry", "indigo", "gold", "tangerine"]` | map region colours (only if the user wants a map) |
+
+The topic directory's selectors for `kti.report` (as Nigeria): `filters: [{buttons: '.mlt-chip', items: '.mlt-tiles > li'}]`.

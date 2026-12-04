@@ -1,0 +1,141 @@
+# Domain: Seychelles
+
+One file for every product on https://seychelles.knowlesti.com/. **Country part** first (the same for every product),
+then **one part per product**. A site fact found later goes here once, with its date.
+Model: `countries/Pakistan/DOMAIN.md`.
+
+---
+
+# Country part
+
+## Site facts
+| Field | Value |
+|---|---|
+| Site URL | https://seychelles.knowlesti.com/ |
+| wp-admin | https://seychelles.knowlesti.com/wp-admin/ |
+| New page URL (create) | https://seychelles.knowlesti.com/wp-admin/post-new.php?post_type=page |
+| Login | hidden custom login (WPS Hide Login 1.9.20): the user signs in; the built-in browser was already signed in (2026-12-04) |
+| Page builder (`shared/domains.md`) | **Elementor 4.4.2** (new domain, as `shared/domains.md`): the leadership page 10624 is one Elementor HTML widget; the lunch hub 277 is Elementor text-editor / heading / image / spacer widgets + 2 WPForms (2026-12-04) |
+| Theme · editor | **Astra 4.14.3** + Elementor (2026-12-04) |
+| Code Block encoding | n/a (no Avada): Elementor stores the widgets as JSON in `_elementor_data` |
+| Page option field names | n/a (Astra meta, writable by REST, as Nigeria) |
+| Revisions | on (lunch hub 277 has 211, 2026-12-04) |
+| WordPress | 7.1.5 (2026-12-04) |
+| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), as Nigeria |
+| Page options to set | template `elementor_header_footer` · Astra: page-builder layout, title disabled, no sidebar, featured image disabled (`ast-featured-img`), as Nigeria |
+| Header position | top header (2026-12-04) |
+| Theme fonts loaded | Inter · Plus Jakarta Sans (home page, 2026-12-04) |
+| Forms plugin | Forminator 1.58.6 (active) · WPForms Lite 2.0.5.3 also active (the old pages: lunch hub 277 → WPForms 287 + 285, Contact → WPForms): never used by our pages. Forminator forms (2026-12-04): 12253 Customized · 12270 course · 12274 Lunch Talks (single pages) · 15051 lunch mother page |
+| reCAPTCHA | v2 Checkbox field on the forms; whether this site has the keys set: the user checks (Forminator → Settings → CAPTCHA) (2026-12-04) |
+| Other plugins | Yoast SEO 29.0 · WP Mail SMTP 4.10.5 · WPS Hide Login 1.9.20 · Site Kit · Joinchat · WP Armour · Wordfence (admin menu, 2026-12-04) |
+| Contact email | contact@knowlesti.sg |
+| Form "From" | Knowles Training Institute Seychelles · **clyde@ssgc.group** (= the WP Mail SMTP sender, 2026-12-04) |
+| Phone default | sc +248 |
+| Server stable? | yes: no 5xx while checking 232 talk pages and the site pages (2026-12-04) |
+| Access confirmed on | 2026-12-04 — by Claude in the built-in browser (signed in as `knowlesticomsc`, an administrator); kti-browser 2026-12-03e installed |
+
+## URLs
+| Page | URL (post ID, status) |
+|---|---|
+| Corporate training courses hub | https://seychelles.knowlesti.com/corporate-training-courses-seychelles/ (**28**, publish, title "Corporate Courses"; Elementor toggle tabs `#elementor-tab-title-2331`…`23314`: the corporate part below) (2026-12-04) |
+| Customized page | https://seychelles.knowlesti.com/customized-corporate-training-in-seychelles/ (**12195**, publish, Elementor; Forminator 12253) (2026-12-04) |
+| Lunch talks hub | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (**277**, publish, title "Lunch Talks"; **not** `/lunch-talks-in-seychelles/`, a 404) (2026-12-04) |
+| Contact · About | https://seychelles.knowlesti.com/contact/ (78: email + a WPForms form only, no phone or address) · https://seychelles.knowlesti.com/about/ (76; `/about-us/` is a 404) (2026-12-04) |
+| Privacy · Terms | none: `/privacy-policy/` and `/terms-and-conditions/` are 404 (2026-12-04) → privacy line without a link |
+| Reviews (real testimonials) | none on this site. The leadership page 10624 quotes 3 knowlesti.sg reviews (FrieslandCampina Development Centre AMEA Pte Ltd · ITOL ASIA · Nanyang Polytechnic; logos 12267–12269) (2026-12-04) |
+| Site logo | https://seychelles.knowlesti.com/wp-content/uploads/2024/02/cropped-Knowles-Training-Logo-128x128.jpg |
+| Social | https://www.linkedin.com/company/knowles-training-institute · https://www.facebook.com/KnowlesTrainingInstitute |
+| Footer domain link text | seychelles.knowlesti.com |
+
+### Category pages and hub tabs
+(real category pages; hub `#tab-…` hashes where there is none)
+
+### Footer course links
+(look up on the site; `shared/rules/footer.md`)
+
+## Country content (every product)
+| Field | Value |
+|---|---|
+| Cities | from the live hub 277 and the leadership page 10624 (the same list, 2026-12-04): Victoria, Anse Boileau, Beau Vallon, Anse Royale, Cascade, Bel Ombre, Glacis, Grand Anse Mahé, Takamaka, Port Glaud, La Passe, Anse Volbert, Baie Sainte Anne, Bel Air, English River, Mont Fleuri, Plaisance, Pointe Larue, Au Cap, Les Mamelles, Roche Caiman, St. Louis, Anse Etoile, Anse Lazio, Anse Source d'Argent (25). Islands for short lists: Mahé, Praslin and La Digue |
+| Map | not made yet (2026-12-04): the Seychelles leadership page shows a photo, not a map, in its local section; the earlier Seychelles pages used raster maps (12188 `sc-lt-map.webp`, 12155 `sc-cct-map.webp`). Made when a page that shows it needs it (`shared/NEW-COUNTRY.md` → N7) |
+| Map borders approved | (the user's yes to the borders, once per country: date) |
+| Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a WPForms form: no office, phone or hours (2026-12-04) |
+| National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
+| Key sectors | (3–5) |
+| Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
+| Stand-in images | 2026-12-04: 12317 lunch talk at a workplace (`fear-of-networking-lunch-talk-seychelles-delivery`, 1448×1086) · 12318 handshake on a bay terrace (1913×822) · 12301 Victoria clock tower (1254×1254) · 12293 team working through a problem (1254×1254) · 12281 colleagues planning (1254×1254). The leadership page uses 15045 / 15046 / 15047 (`sc-lead-*`) |
+
+## Notes for this site
+- 2026-12-04: the first jobs on this site in the project are the lunch and corporate mother pages (two sessions in parallel).
+  The other Seychelles pages (the leadership mother page 10624, redesigned 2026-12-03 with draft 15039 "(new design)";
+  Customized 12195; the 21st Century Skills course draft 12180; the networking Lunch Talk draft 12190; the home page)
+  were built outside this project's folder: references, not jobs here. The leadership page's 7 mock-ups (user, 2026-12-04: "I
+  downloaded its template images") are in `countries/Seychelles/motherpages-leadership/templates/` (no leadership part
+  below: no leadership job yet).
+- The Seychelles leadership page (`sl-` / `sc2-` classes, one Elementor HTML widget) has **no enquiry form** (its
+  buttons link to `/contact/`) and **no map**; its palette: navy `#0F2B4F`, teal `#0F8B8D`, coral `#E8553F` on aqua
+  tints.
+- Editor, Yoast fields in REST meta and Elementor element caching: as Nigeria (check the cache setting at Stage 2).
+
+---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | Stage 1 done 2026-12-04 (Intake): section map and theme await the user |
+| Page title (= H1) | Lunch & Learn Talks in Seychelles |
+| Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
+| Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28, modified 2026-11-10); never edited until the user says "push to live" |
+| Live page builder | Elementor (2026-12-04): 8 text-editor, 1 heading, 3 image, 5 spacer widgets + **2 WPForms** (287: the "Top 33 Corporate Lunch & Learn Talks" download; 285: a contact form). Text: the intro ("Over 100 … topics", the 25 places), *What are lunch time talks* ("60-90 minutes"), *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (233 links, 232 talks, each with a struck list price and a USD price)**, a summary, a +65 phone and the email, a keyword list. Backed up 2026-12-04 → `motherpages-lunch/live-page.json` (file sha 30e7ae8fc746b8c9; `_elementor_data` 90,731 chars, sha c4844a138fa6a810; content sha d0bfd623014775a2; modified 2026-11-10T06:45:12; template default; **Yoast title, description, keyphrase and breadcrumb all empty**) |
+| Draft slug | lunch-talks-in-seychelles-draft (free, 2026-12-04; the guide's default) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://seychelles.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **15051** "Lunch Talk Enquiry (Seychelles)" (2026-12-04): the Seychelles leadership page has **no form**, so the mother pages' form was copied from Nigeria: the Nigeria lunch form 11887 exported (sha a4c7d20b1f4a1c4e) and localised (Seychelles, slug `lunch-talk-enquiry-seychelles`, subject *Lunch Talk Enquiry (Seychelles)*, phone `sc`, from Knowles Training Institute Seychelles · clyde@ssgc.group, to contact@knowlesti.sg, email heading in the theme's hibiscus `#B12F67`); same fields (Name · Email · Contact Number · Message · Consent · reCAPTCHA · "Submit enquiry"); `check-form.py` OK; the re-export equals the imported file (sha 42b4a9d70b88dad1). The older **12274** "Lunch Talks Enquiry in Seychelles" (the single Lunch Talk pages' form) is left alone |
+| Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04): checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
+| Theme | proposed 2026-12-04: **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (default), B, C in `motherpages-lunch/DESIGN.md` → Theme; picked by the user with the section map |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-04 (user, Intake command): "There's an existing Seychelles motherpages-leadership page on the live web. Use it
+  as a reference and guide" (https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/, page 10624),
+  with its mock-ups for anything unclear on the live page. So the section list and order follow that page (the
+  checklist's sections less *practice* and *insights*, which it lacks), in this page's own theme.
+
+---
+
+# Corporate Mother Page
+| Field | Value |
+|---|---|
+| Status | Stage 0: product part filled from the public site (2026-12-04); the corporate form (N6) and `check` wait for the country part (done in the parallel *motherpages-lunch* Seychelles session) |
+| Page title (= H1) | Corporate Training Courses in Seychelles |
+| Live page URL | https://seychelles.knowlesti.com/corporate-training-courses-seychelles/ (**no "in"** in the slug; `/corporate-training-courses-in-seychelles/` is a 301 to an old PNG upload, `Corporate-Training-Courses-In-Seychelles.png`). The leadership page and the site footer link to this URL (2026-12-04) |
+| Live post ID | **28** (publish, published 2024-02-15, modified 2026-11-10; WordPress title "Corporate Courses", page `<title>` "Corporate Training Courses in Seychelles"; read from the public REST API 2026-12-04); never edited until the user says "push to live" |
+| Live page builder | Elementor (theme Astra): 3 text-editor widgets (51bc6e5, 6e6ede0, b00d86a: the H1 "Corporate Training Courses in Seychelles" + intro) + a **toggle widget dec563a, 14 tabs** `elementor-tab-title-2331`…`23314` (one per category, each course a paragraph + link: the same 14 tabs as Nigeria's hub) + **WPForms 3582** (2026-12-04). Backup: Stage 1 |
+| Draft slug | corporate-training-courses-in-seychelles-draft (the guide's default; no published page has it, 2026-12-04; drafts are checked signed in at Stage 2) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://seychelles.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | (open, 2026-12-04) The live leadership page 10624 has **no form of its own**: its "Send an Enquiry" buttons link to `/contact/` (which has WPForms 9397). Default (changed the same day, so the two Seychelles mother pages share one form layout, as Nigeria's do): export the Seychelles lunch mother page's form **15051** (already localised: phone `sc`, from Knowles Training Institute Seychelles · clyde@ssgc.group) and import it as "Corporate Enquiry (Seychelles)", slug `corporate-enquiry-seychelles`, subject *Corporate Training Enquiry (Seychelles)*, the email's heading changed; `check-form.py` and a re-export check. Next corporate session (Open question at Stage 1). Not the Customized form 12253 (another layout) |
+| Stand-ins (this page) | 12293 and 12281 (2026-12-04: the lunch mother page uses 12317, 12318, 12301) |
+| Map | (open, 2026-12-04) the live leadership page's local section has a photo, not a map; default: follow it (no map on this page), as the lunch page does. N7 is not taken by this product unless the user wants a map |
+| Courses and categories | **280 courses in 14 categories** (281 listings; same split as Nigeria): `motherpages-corporate/course-catalogue.md`, from the public hub 2026-12-04 (category names and lines as Nigeria's, the missed *Digital Storytelling* added, the footer's 8 links taken out of Teamwork). Check against the backup and every link: Stage 1 |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-04 (user, kickoff): *"There's an existing Seychelles motherpages-leadership page on the live web. Use it as a
+  reference and guide: https://seychelles.knowlesti.com/leadership-training-courses-in-seychelles/. Follow its look and
+  feel."* The user's leadership template images (7) are in `motherpages-leadership/templates/` (to consult when the live
+  page leaves something unclear). The live leadership page (10624) was **not built by this pipeline**: its own design
+  (classes `sl-` / `sc2-`, no `countries/Seychelles/motherpages-leadership/build-page.py`), so `kti_mother.py` cannot
+  read its look yet: an open question for Stage 1 (the look source).
+
+---
