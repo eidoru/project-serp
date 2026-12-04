@@ -17,3 +17,4 @@ draft page is created at Stage 2.
 | 10 | 2026-12-04 | 3 | Tweaks 3 follow-up: *What it covers* tile text from the top (11px text-start gap after the width change); layoutAt clean at 5 widths (sha 988534e0b93f451d) | draft saved |
 | 11 | 2026-12-04 | 3 | Tweaks 4: hero eyebrow line removed, label "Knowles Training Institute" → "Workplace Training for Teams"; layoutAt clean at 5 widths (sha 4f0e207e305a4778) | draft saved |
 | 12 | 2026-12-04 | 3 | Tweaks 4 follow-up: line removed from all 18 other section labels (user); layoutAt clean at 5 widths (sha 01c541b240226c55) | draft saved |
+| 13 | 2026-12-04 | 3–4 | Signed off (user: "proceed with the other stages"); Stage 4 skipped (user: "No need to write the photo session"), stand-ins 12302 / 12277 / 12280 kept; draft sha 01c541b240226c55 checked, nothing saved; not pushed | nothing |

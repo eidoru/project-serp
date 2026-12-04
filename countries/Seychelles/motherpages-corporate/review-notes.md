@@ -1,5 +1,9 @@
 # Seychelles · Corporate mother page · review notes
 
+Signed off: 2026-12-04 (user: "/motherpages-corporate Seychelles proceed with the other stages") · draft 15057 sha 01c541b240226c55, stand-in photos; live 28 unchanged until "push to live"
+Settled at sign-off: push → the live page keeps its title "Corporate Courses", slug and Yoast title, and takes the draft's meta description and keyphrase (section-map Q6); photos → stand-ins 12302 / 12277 / 12280 kept (Q3, Stage 4 skipped below); phone category chips cut off at the edge (320 / 375) → kept, the row scrolls sideways (DESIGN.md); hero and CTA headings over their photos at 1440 / 1920 → kept, by design (DESIGN.md); reCAPTCHA (Q8) → nothing to do, the page has no form since Tweaks 1
+Stage 4 skipped: 2026-12-04 (user: "No need to write the photo session..."): the stand-in photos stay (hero 12302, CTA 12277, local 12280); no image-prompts.md, no slots measured; page done on the draft. Not pushed: the push waits for the user's "push to live"
+
 ## Tweaks 4 (2026-12-04) · session *MP Corporate Training · Tweaks 4* · draft 15057, sha 01c541b240226c55
 
 List (user): *"Remove the horizontal line and change the eyebrow label that fits the page content"*.

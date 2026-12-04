@@ -126,7 +126,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-04 (draft 15057): Stage 2 done; next: Stage 3 (review and tweaks) |
+| Status | done 2026-12-04 (Stage 4 skipped: stand-in photos kept, user); signed off 2026-12-04; draft 15057 (sha 01c541b240226c55) **not pushed**: live 28 unchanged until the user says "push to live" |
 | Page title (= H1) | Corporate Training Courses in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/corporate-training-courses-seychelles/ (**no "in"** in the slug; `/corporate-training-courses-in-seychelles/` is a 301 to an old PNG upload, `Corporate-Training-Courses-In-Seychelles.png`). The leadership page and the site footer link to this URL (2026-12-04) |
 | Live post ID | **28** (publish, published 2024-02-15, modified 2026-11-10; WordPress title "Corporate Courses", page `<title>` "Corporate Training Courses in Seychelles"; read from the public REST API 2026-12-04); never edited until the user says "push to live" |
@@ -141,8 +141,8 @@ otherwise; note any other answer here with its date.
 | Stand-ins (this page) | 12293 (hero) and 12281 (CTA) (2026-12-04: the lunch mother page uses 12317, 12318, 12301); 12283 (La Digue coast, from the Customized page) in the local section, approved with the section map |
 | Map | none (user, 2026-12-04: "map: none, as the leadership page"): the local section shows a photo beside the delivery cards, as the live leadership page's *in the Seychelles context*; so `new-country.py check` needs no country map for this product |
 | Courses and categories | **280 courses in 14 categories** (281 listings: *Project Management Skills* is in Leadership and Organisational Skills; same split as Nigeria): `motherpages-corporate/course-catalogue.md`, from the public hub 2026-12-04 (category names and lines as Nigeria's, the missed *Digital Storytelling* added, the footer's 8 links taken out of Teamwork); checked at Stage 1 against the backup (every tab's links) and every link (280 of 280: 200 with content, no redirects); 5 names aligned |
-| Final images | |
-| Featured image · Yoast | |
+| Final images | **Stage 4 skipped** (user, 2026-12-04: "No need to write the photo session..."): the hero, CTA and local section keep stand-ins 12302, 12277 and 12280; a later photo round needs the user's word |
+| Featured image · Yoast | Draft 15057: Yoast title, description, keyphrase and breadcrumb set at Stage 2 (`kti.seoMeta`). No featured image (Stage 4 skipped). At the push the live page takes the description and keyphrase only (`kti.seoMeta(28, …)`) |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
