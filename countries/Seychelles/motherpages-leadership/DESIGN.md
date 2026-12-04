@@ -8,8 +8,8 @@ the Seychelles tweaks is in `reference-10624.html`.
   16px on phones); no `<prefix>-page` wrapper and an in-page © line, so `kti.lint` reports 2 old errors: save with `force`
   after checking the edit adds none; `kti.layoutAt` does not know `.sc2`, so check by hand at 5 widths.
 - **Palette:** navy `#0F2B4F`, teal `#0F8B8D`, coral `#E8553F` on aqua tints.
-- **Hero:** photo 12302 (2560×918, hidden at 768px and under), eyebrow "Leadership training for every level" with no line
-  (the other 18 eyebrows keep their teal line); no gap under the site header (container padding-top 0).
+- **Hero:** photo 12302 (2560×918, hidden at 768px and under), eyebrow "Leadership training for every level"; no eyebrow
+  on the page has a teal line (the 18 others removed 2026-12-04, Tweaks 2; the `.rule` CSS is left unused); no gap under the site header (container padding-top 0).
 - **Photos:** hero 12302, context 15046 `sc-lead-context.webp`, CTA backdrop 15047 `sc-lead-cta.webp`; no map; no form
   (buttons open `/contact/`).
 - The Seychelles corporate (15057) and lunch (15053) mother pages take their look from this page by hand (their own

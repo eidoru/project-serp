@@ -13,7 +13,12 @@ Draft 15039 in the trash: 2026-12-04 (user); later tweaks go straight on live 10
 Saved straight on live 10624 (draft 15039 is in the trash) with `force` after checking the sha by hand and that the edit adds
 no lint error (the 2 old ones stay). Public page at 320 / 375 / 768 / 1440 / 1920: all four facts on one line, no sideways
 overflow. sha c75db732c3441725 → **ac0df434118d4c9b**.
-**Written down:** this file, `audit-log.md`, `DOMAIN.md` (live sha). One-off: nothing made a rule.
+**Follow-up (same session):** *"Can you remove the horizontal teal lines in all section eyebrows?"* → the 18 other
+eyebrows' lines (`<span class="rule">` in each `.head`) removed, as the hero's was; the `.rule` CSS stays, unused. This
+reverses the sign-off default "the other 18 eyebrows' lines → kept". Public page at 5 widths: 0 lines, all 19 eyebrows
+flush with their heading, no overflow. sha ac0df434118d4c9b → **cd7ddb053f74e16c**.
+**Written down:** this file, `audit-log.md`, `DESIGN.md` (no eyebrow lines), `DOMAIN.md` (live sha). One-off for this
+page: nothing made a rule (say "rule" to drop eyebrow lines on every mother page).
 **Still open:** nothing.
 
 ## Tweaks 1 (2026-12-04, session *MP Leadership Training · Tweaks 1*), draft 15039

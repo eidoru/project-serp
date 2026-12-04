@@ -85,7 +85,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
   Push 2 2026-12-04: hero photo 12302 (`21st-century-skills-seychelles-hero-v2-scaled.webp`, was 15045 `sc-lead-hero`);
   live rawSha 1aa596a015bd954f. Push 3 2026-12-04: hero eyebrow "Leadership training for every level", no line; live rawSha
   **c75db732c3441725**. Tweaks 2 2026-12-04 straight on live (draft trashed): hero fact text "Tailored to your organisation";
-  live sha **ac0df434118d4c9b**.
+  live sha ac0df434118d4c9b; then the teal line removed from all 18 other eyebrows: live sha **cd7ddb053f74e16c**.
 
 ---
 
