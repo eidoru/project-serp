@@ -1,5 +1,8 @@
 # Mauritius · Leadership mother page · section map
 
+Approved: 2026-12-04 (user: *"Approve, but don't include forms."*): every open question takes its default; no enquiry form on the page
+(below → Enquiry).
+
 Stage 1, 2026-12-04. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`). The sections come in the
 mock-ups' order (the checklist's 01–21), then the enquiry. Courses: `course-catalogue.md` (44 real courses, 9 areas).
 Live page 7648 backed up as `live-page.json`; the work goes on a **new draft page** (Stage 2). UK spelling (as the
@@ -45,7 +48,7 @@ other mother pages (open question 9).
 has none) · H1 · subtitle "Build better leaders. Drive real business results." · intro (mock-up): "Practical
 leadership training for organisations in Mauritius that helps current and emerging leaders build confidence, improve
 performance, and lead teams effectively." · **Browse all courses** → `#ml-catalogue` · **Help me choose a course** →
-`#ml-enquire` · tiles: **44 courses** (mock-up "20 Courses") · All levels · 3 formats: onsite / virtual / blended ·
+Contact (new tab) · tiles: **44 courses** (mock-up "20 Courses") · All levels · 3 formats: onsite / virtual / blended ·
 Customised to your organisation · layout (Q1): the mock-up's light hero, copy left, photo right, the 4 tiles
 below (not Nigeria's dark hero) · trust line "Trusted by 500+ organisations across Mauritius" **dropped** (Q2). IMG-01.
 
@@ -62,7 +65,7 @@ each to a real course: New managers ("New managers lack confidence") → Leaders
 performance ("We need better accountability") → Leading High-Performance Teams · People development ("Our managers need
 to be better coaches") → Coaching and Mentoring Skills · Change & transformation → Change Management and Leadership ·
 Communication & influence → Leadership and Influence · Strategic leadership → Strategic Leadership. Band "Not sure which
-course is right?" + line (mock-up) + **Get a recommendation** → `#ml-enquire`.
+course is right?" + line (mock-up) + **Get a recommendation** → Contact (new tab).
 
 **§4 Featured leadership courses** (`ml-featured`, 2-s01) · intro (mock-up) · 6 cards, the mock-up's tags and audiences,
 real courses and catalogue levels: Foundations of Leadership (mock-up "Leadership Foundations Course"; Foundation) ·
@@ -101,7 +104,7 @@ project skills · Continuous development; their lines; the "Stage 1–6" tags �
 
 **§10 Workplace applications** (`ml-applications`, 4-s01) · H2 "Workplace applications: practical impact across your
 organisation" · the mock-up's 6 cards and 4 ticks each: Human resources · Operations · Sales · Customer service · Finance ·
-Project teams (the checklist's "Senior management" → the mock-up's Finance) · **Discuss your use cases** → `#ml-enquire`.
+Project teams (the checklist's "Senior management" → the mock-up's Finance) · **Discuss your use cases** → Contact (new tab).
 No photo (the mock-up's is a header backdrop: dropped).
 
 **§11 Built for the Mauritius business context** (`ml-local`, 4-s02) · intro (mock-up) · IMG-02 · 4 cards:
@@ -123,7 +126,7 @@ at stronger leadership and teamwork" (no promised results).
 **§13 Programme formats & duration** (`ml-formats`, 5-s01) · the mock-up's table: Lunch & learn 60–90 minutes · Half-day
 ~3–4 hours · 1-day ~7 hours · 2-day ~14 hours (2 consecutive days) · Multi-session e.g. 3–6 × 2–3 hours (over weeks) ·
 Custom pathway flexible; best for, delivery chips and key benefits as the mock-up; no prices · band **"Help me choose the
-right format."** + line + **Get a format recommendation** → `#ml-enquire`.
+right format."** + line + **Get a format recommendation** → Contact (new tab).
 
 **§14 Standard vs customised: which is right for you?** (`ml-custom`, 5-s02) · the 2 lists (5 + 5, mock-up) · 5 chips
 Contextualise · Personalise · Localise · Align · Measure · **Discuss customised training** → the Customized page
@@ -133,7 +136,7 @@ Contextualise · Personalise · Localise · Align · Measure · **Discuss custom
 experience · Subject expertise · Practical approach · Engaging learning · Results focused ("programmes designed to build
 capability and change behaviour"; mock-up "deliver tangible business impact" softened) · Right fit for your team · band
 "We match the right facilitators to your goals, industry, and team context." + **Find the right facilitator** →
-`#ml-enquire`.
+Contact (new tab).
 
 **§16 What our clients say** (`ml-testimonials`, 6-s01) · intro "Real feedback from organisations that have trained with
 Knowles Training Institute." (mock-up "…transformed their leadership capability with Knowles Training Institute
@@ -173,16 +176,18 @@ choose the right course? · Can you customise a course for our organisation? · 
 as onsite? **Commercial & logistics** Where and how is training delivered in Mauritius? (onsite across the 33 places,
 virtual or blended) · How long are the courses, and what affects the cost? (half a day to 5 days; a quote depends on
 format, numbers and customisation; no prices). Answers from KTI's published course and Customized FAQs, "within 1
-working day" · band "Still have a question?" + **Ask us anything** → `#ml-enquire`.
+working day" · band "Still have a question?" + **Ask us anything** → Contact (new tab).
 
 **§21 CTA** (`ml-cta`, 7-s03) · H2 "Ready to develop stronger leaders in Mauritius?" · intro (mock-up) · 3 points:
 **44 leadership courses** (mock-up "500+ organisations") · Practical & relevant · Experienced facilitators · **Explore our
-corporate training courses** → the hub · **Get a recommendation** → `#ml-enquire` · 4 service points (mock-up): Fast
+corporate training courses** → the hub · **Get a recommendation** → Contact (new tab) · 4 service points (mock-up): Fast
 response · Tailored recommendations · Flexible delivery · End-to-end support. BG-01.
 
-**— Enquiry** (`ml-enquire`, **Add**: the mock-ups have no form) · the starter's enquiry block (the Afghanistan
-reference's format): navy panel + white form card · `[forminator_form id="31313"]` · contact panel with the email only
-(no phone line) · privacy line **without a link** (the site's Privacy Policy is a draft).
+**— Enquiry** · **none** (user, 2026-12-04: *"Approve, but don't include forms."*): no form and no enquiry section, as the Seychelles
+mother pages. Every enquiry button (§1 Help me choose a course, §3, §10, §13, §15, §20, §21 Get a recommendation)
+opens the site's Contact page `/contact/` **in a new tab** (`target="_blank" rel="noopener"`, as Seychelles since
+its lunch Tweaks 3). The page is ONE Elementor HTML widget (no shortcode widget); `check-page.py --no-form`. Form 31313
+stays in Forminator, unused (deleting it needs the user's OK).
 
 **§22 Footer** (7-s04) · not built: the site's own footer (Q8). The mock-up's footer (© 2025, Privacy · Terms ·
 Accessibility · Cookies · Legal disclaimer · Trademarks: pages that do not exist) is dropped.
@@ -211,3 +216,8 @@ Accessibility · Cookies · Legal disclaimer · Trademarks: pages that do not ex
 12. **The live page's words** (above → Where the words come from): default its facts kept (courses, the 33 places in
     full in §11, online & face to face, half a day to 5 days, reply within 1 working day), its generic prose and the
     Singapore address left out. Say if any of its paragraphs should stay on the page.
+
+Settled at approval (2026-12-04): 2 no statistics · 3 "Experienced facilitators" · 4 the 3 knowlesti.sg reviews (SIM,
+Global PSA, FrieslandCampina) · 5 no §14 photo · 6 example programmes with 3 photos · 7 no brochure · 8 the site's own
+footer · 9 the live title and slug kept, Yoast description + keyphrase at the push · 10 Nigeria's 9 areas · 11 the
+draft's title and slug as above · 12 the live page's facts kept, its prose and the Singapore address left out.

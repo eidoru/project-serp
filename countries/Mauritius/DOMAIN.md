@@ -89,7 +89,7 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 1 done 2026-12-04 (section map written; awaiting the user's approval) |
+| Status | Stage 1 done 2026-12-04 (section map approved) |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
 | Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |
@@ -99,7 +99,8 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
 | Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | **31313** "Leadership Enquiry (Mauritius)" (2026-12-04, Stage 0 N6): the Nigeria leadership form 11723 exported (sha 6121c461453ae551, the Afghanistan reference format) and localised: name, slug `leadership-enquiry-mauritius`, subject *Leadership Training Enquiry (Mauritius)*, Contact Number `mu`, from Knowles Training Institute Mauritius · it@ssgc.group, to contact@knowlesti.sg, the email's green `#0f6b4f` → the mock-ups' navy `#072346` (tints `#dbe6ee`, `#eef4f8`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file (sha cf85b92eca12bc27). The Customized form 22384 stays as it is |
+| Enquiry on the page | **None** (user, 2026-12-04, at the section map: *"Approve, but don't include forms."*): no form, no enquiry section; every enquiry button opens `/contact/` in a new tab, as Seychelles. The page is ONE Elementor HTML widget; `check-page.py --no-form` |
+| Enquiry form ID | **31313** "Leadership Enquiry (Mauritius)", **unused** since the section map's approval (stays in Forminator; deleting it needs the user's OK) (2026-12-04, Stage 0 N6): the Nigeria leadership form 11723 exported (sha 6121c461453ae551, the Afghanistan reference format) and localised: name, slug `leadership-enquiry-mauritius`, subject *Leadership Training Enquiry (Mauritius)*, Contact Number `mu`, from Knowles Training Institute Mauritius · it@ssgc.group, to contact@knowlesti.sg, the email's green `#0f6b4f` → the mock-ups' navy `#072346` (tints `#dbe6ee`, `#eef4f8`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file (sha cf85b92eca12bc27). The Customized form 22384 stays as it is |
 | Leadership courses | **44**, all 200 with content (`kti.siteCheck`, 2026-12-04): `motherpages-leadership/course-catalogue.md`. The same 44 courses as Nigeria (the same slugs, country swapped), so Nigeria's 9 areas and levels are used; lines = the first clause of 7648's descriptions |
 | Map | none (the Mauritius mock-ups show no map: §11 is a photo, 4 cards and 2 tiles; Stage 1, 2026-12-04) |
 | Final images | |
@@ -113,5 +114,8 @@ otherwise; note any other answer here with its date.
 - 2026-12-04 (user): *"Run Stage 0"*.
 - 2026-12-04 (user, Intake, section map Q1): *"We have to follow the mock-ups but the look and feel is inspired by Nigeria's page look."* The mock-ups give each section's layout and content;
   the Nigeria page (the starter) gives the finish, in the Mauritius palette (`motherpages-leadership/DESIGN.md` → Look).
+- 2026-12-04 (user): *"we also have to depend on the contents of the live webpage"*: the live page's facts are a
+  source (`section-map.md` → Where the words come from).
+- 2026-12-04 (user): *"Approve, but don't include forms."* Section map approved, every default; no enquiry form or section on the page.
 
 ---
