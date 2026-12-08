@@ -1,36 +1,91 @@
+<div align="center">
+
 # project-serp
 
-Knowles Training Institute page building: turning design mock-ups into live pages on each country's WordPress site
-(`https://<country>.knowlesti.com/`). Eight products, one page each per country: Lunch Talks, Customized Corporate
-Training, Corporate Training Courses, the three mother pages (Leadership Training Courses, Corporate Training Courses
-and Lunch Talks hubs), About Us and Contact Us.
+**Knowles Training Institute page building**<br>
+Design mock-ups → live pages on each country's WordPress site
 
-- **How the project works:** [AGENTS.md](AGENTS.md), then [shared/PIPELINE.md](shared/PIPELINE.md).
-- **Claude Code notes:** [CLAUDE.md](CLAUDE.md).
-- **Start a job** in Claude Code, opened at this folder, with `<Country> [stage | tweaks | push | status | audit] [answers]`:
+![Products](https://img.shields.io/badge/products-8-1f6feb)
+![Stages](https://img.shields.io/badge/stages-0%E2%80%934-8250df)
+![WordPress](https://img.shields.io/badge/WordPress-Avada%20%7C%20Elementor-21759b?logo=wordpress&logoColor=white)
+![Agent](https://img.shields.io/badge/agent-Claude%20Code-d97757)
+![Python](https://img.shields.io/badge/tools-Python%203-3776ab?logo=python&logoColor=white)
 
-  | Product | Command |
-  |---|---|
-  | Lunch Talks | `/lunch-talk` |
-  | Customized Corporate Training | `/customized-page` |
-  | Corporate Training Courses | `/course-page` |
-  | Leadership mother page | `/motherpages-leadership` |
-  | Corporate mother page | `/motherpages-corporate` |
-  | Lunch mother page | `/motherpages-lunch` |
-  | About Us page | `/about-page` |
-  | Contact Us page | `/contact-page` |
-  | One change list on the Lunch Talk, Customized and course pages | `/all-pages` |
-  | One change list on all three mother pages | `/all-motherpages` |
+</div>
 
-  Other agents use the trigger lines in [AGENTS.md](AGENTS.md) → Start a job.
+This project turns template images (full-page design mock-ups) of a Knowles Training Institute page into a working page
+on that country's WordPress site (`https://<country>.knowlesti.com/`). There are eight products, one page each per
+country: Lunch Talks, Customized Corporate Training, Corporate Training Courses, the three mother pages (the Leadership
+Training Courses, Corporate Training Courses and Lunch Talks hubs), About Us and Contact Us. An AI agent builds each
+page on a draft, the user reviews it and says when it goes live, and ChatGPT makes the final photos.
 
-## How to run a job (tutorial)
+> [!NOTE]
+> The rules live in [AGENTS.md](AGENTS.md) (the entry point for any agent) and [shared/PIPELINE.md](shared/PIPELINE.md)
+> (how every job runs). Claude-specific notes: [CLAUDE.md](CLAUDE.md). This README is the user's guide to them.
+
+<a id="contents"></a>
+<table><tr><td>
+
+**Contents**
+
+1&nbsp;&nbsp;[Products and job commands](#products-and-job-commands)<br>
+2&nbsp;&nbsp;[How to run a job](#how-to-run-a-job)<br>
+&emsp;2.1&nbsp;&nbsp;[The life of a page](#the-life-of-a-page)<br>
+&emsp;2.2&nbsp;&nbsp;[Step by step](#step-by-step)<br>
+&emsp;2.3&nbsp;&nbsp;[What is different per job](#what-is-different-per-job)<br>
+3&nbsp;&nbsp;[Sessions: when to start a new one](#sessions-when-to-start-a-new-one)<br>
+4&nbsp;&nbsp;[Where to make the tweaks](#where-to-make-the-tweaks)<br>
+&emsp;4.1&nbsp;&nbsp;[Which command](#which-command)<br>
+&emsp;4.2&nbsp;&nbsp;[Writing the list](#writing-the-list)<br>
+&emsp;4.3&nbsp;&nbsp;[Making it a rule](#making-it-a-rule)<br>
+5&nbsp;&nbsp;[Tips that save tokens](#tips-that-save-tokens)<br>
+6&nbsp;&nbsp;[Backups: what is not in this repository](#backups-what-is-not-in-this-repository)<br>
+7&nbsp;&nbsp;[Setting up on a new PC](#setting-up-on-a-new-pc)<br>
+&emsp;7.1&nbsp;&nbsp;[Arch Linux](#arch-linux)<br>
+&emsp;7.2&nbsp;&nbsp;[Windows](#windows)<br>
+8&nbsp;&nbsp;[Day-to-day Git](#day-to-day-git)
+
+</td></tr></table>
+
+## Products and job commands
+
+Start a job in Claude Code, opened at this folder: the command, then
+`<Country> [stage | tweaks | push | status | audit] [answers]`.
+
+| | Product | Command | Page it builds |
+|---|---|---|---|
+| 🍽️ | Lunch Talks | `/lunch-talk` | a lunch talk page |
+| 🛠️ | Customized Corporate Training | `/customized-page` | *Customized Corporate Training in &lt;Country&gt;* |
+| 🎓 | Corporate Training Courses | `/course-page` | a course page (*21st Century Skills in the Workplace*) |
+| 🧭 | Leadership mother page | `/motherpages-leadership` | *Leadership Training Courses in &lt;Country&gt;* |
+| 🏢 | Corporate mother page | `/motherpages-corporate` | *Corporate Training Courses in &lt;Country&gt;* (the courses hub) |
+| 🥪 | Lunch mother page | `/motherpages-lunch` | *Lunch Talks in &lt;Country&gt;* (the lunch talks hub) |
+| ℹ️ | About Us page | `/about-page` | the domain's *About Us* page |
+| ✉️ | Contact Us page | `/contact-page` | the domain's *Contact Us* page |
+| 📦 | All three pages at once | `/all-pages` | one change list on the Lunch Talk, Customized and course pages |
+| 📦 | All three mother pages at once | `/all-motherpages` | one change list on the three mother pages |
+
+Other agents use the trigger lines in [AGENTS.md](AGENTS.md) → Start a job.
+
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
+
+## How to run a job
 
 Every product runs the same way ([shared/PIPELINE.md](shared/PIPELINE.md)). Below, `/<job>` stands for the product's
 command from the table above, e.g. `/lunch-talk Malaysia …`. Each product's `products/<product>/PROMPT.md` has its
 ready-to-fill kickoff prompts with every answer and its default: copy from there.
 
 ### The life of a page
+
+```mermaid
+flowchart LR
+    A["<b>1 Intake</b><br/>section map + SEO"] --> B["<b>2 Build</b><br/>draft page"]
+    B --> C["<b>Tweaks</b><br/>one list per session"]
+    C -->|next list| C
+    C --> D["<b>Push to live</b><br/>on your word"]
+    D --> E["<b>3 Photos</b><br/>prompts → images"]
+    D -.->|more tweaks| C
+```
 
 | Session | You type | It ends with (the checkpoint) |
 |---|---|---|
@@ -47,12 +102,14 @@ don't answer is settled with its default when you sign off.
 
 ### Step by step
 
-1. **Before the first session:**
-   - Put the mock-ups in `countries/<Country>/<product>/templates/` as `template-1.png`, `template-2.png` … in page
-     order. Two exceptions: the corporate mother page has **no mock-ups** (it copies the domain's leadership page), and
-     for the lunch mother page you can just say where they are (`Templates in ~/Downloads/<Country>/.`).
-   - **New country:** run its **first** session on its own and let Stage 0 finish (`new-country.py check` passes)
-     before you start any other session for that country. Two sessions setting up one country overwrite each other.
+> [!IMPORTANT]
+> **New country:** run its **first** session on its own and let Stage 0 finish (`new-country.py check` passes) before
+> you start any other session for that country. Two sessions setting up one country overwrite each other.
+
+1. **Before the first session:** put the mock-ups in `countries/<Country>/<product>/templates/` as `template-1.png`,
+   `template-2.png` … in page order. Two exceptions: the corporate mother page has **no mock-ups** (it copies the
+   domain's leadership page), and for the lunch mother page you can just say where they are
+   (`Templates in ~/Downloads/<Country>/.`).
 2. **Intake:** open a new session in the Claude app's Code tab at this folder and type the intake prompt from
    `PROMPT.md`, leaving out any line where the default is fine. Sign in to the site's wp-admin in Claude's built-in
    browser when it asks. Then read `section-map.md`. To skip the separate approval, add `go through to the build`: the
@@ -60,9 +117,9 @@ don't answer is settled with its default when you sign off.
 3. **Build:** a new session with `section map approved` plus any changes (e.g. `3: keep the mock-up's order`). The
    agent creates the draft page and gives you its preview link (also in `countries/<Country>/DOMAIN.md`). Close your own
    wp-admin editor tabs of that page while it works.
-4. **Review:** look at the draft (signed in, through the preview link) and write the next tweak list (see *Where to make
-   the tweaks* below). Repeat, one session per list, until you're happy. End a list with `layout signed off` to sign
-   off.
+4. **Review:** look at the draft (signed in, through the preview link) and write the next tweak list (see
+   [Where to make the tweaks](#where-to-make-the-tweaks)). Repeat, one session per list, until you're happy. End a list
+   with `layout signed off` to sign off.
 5. **Push to live** when you're satisfied, in a tweak list's last line or as its own `push` command. Until then the live
    page is untouched (it was backed up into `live-page.html` at intake). After a push, later tweaks still go on the
    draft and are pushed again.
@@ -86,7 +143,9 @@ don't answer is settled with its default when you sign off.
 | `/about-page` | mock-ups | no form: its buttons go to the Contact page; only published company facts |
 | `/contact-page` | mock-ups | Stage 0 imports the contact form; the old Contact page keeps working until the push |
 
-### Sessions: when to start a new one
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
+
+## Sessions: when to start a new one
 
 A session re-sends its whole history with every message, so a long one costs far more than a fresh one.
 
@@ -97,56 +156,77 @@ A session re-sends its whole history with every message, so a long one costs far
   session on its own.
 - **Quick follow-ups stay** in the session that made the change ("a bit more space there"). A **new list** goes in a
   new session.
-- Never fork or hand off a session to carry on a job: both copy the whole history. The command alone is enough: the
-  files say where the job is.
 - **Naming and filing are automatic:** each session names itself `<Prefix> · <part>` (e.g. *Lunch Talks Page · 2
   Build*, *MP Lunch Talks · Tweaks 3*) and moves into its country's section in the sidebar. Archive a session once
   it's done.
 
-### Where to make the tweaks
+> [!CAUTION]
+> Never fork or hand off a session to carry on a job: both copy the whole history. The command alone is enough, since
+> the files say where the job is.
 
-- **Which command:**
-  - One page: that product's job, e.g. `/motherpages-lunch Portugal tweaks — full check`.
-  - The same change on the Lunch Talk, Customized and course pages: `/all-pages <Country> tweaks`. Start an item with
-    `LT:`, `CT:` or `CTC:` to limit it to one page.
-  - The same change on the three mother pages: `/all-motherpages <Country> tweaks`. Start an item with `ML:`, `MC:` or
-    `MLT:` (or e.g. `MC+MLT:`) to limit it; end the list with `push to live` to push them all.
-- **Which page they land on:** the draft page while it exists (pages built from 2026-12-02 on), else the live page.
-  You never edit in WordPress yourself during a job: the agent saves, checks and logs each change.
-- **How to write the list:** numbered, one item per section, e.g.
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
 
-  ```
-  /lunch-talk Malaysia tweaks — full check
-  1. Hero — put the two buttons side by side.
-  2. FAQ — answer 4 in two sentences.
-  3. Related topics — I don't like these cards; redesign them.
-  ```
+## Where to make the tweaks
 
-  - `quick check` checks one screen width, `full check` five (the default when the layout changes).
-  - If you only know what you dislike, say so (item 3). The agent saves 2–3 labelled options (*Option A / B / C*) on
-    the draft for you to look at, and the next list says which to keep.
-- **Making it a rule:** add `always` or `only here` to an item. The agent records each lasting lesson in the project
-  files and lists where; reply `rule` or `no, one-off` to change its choice. A rule outside a list: `New rule (all
-  products | <product> | <Country> only): <rule>.`
+Tweaks land on the **draft page** while it exists (pages built from 2026-12-02 on), else on the live page. You never
+edit in WordPress yourself during a job: the agent saves, checks and logs each change.
 
-### Tips that save tokens
+### Which command
 
-- **Fresh sessions** for each stage and each tweak list (above).
-- **Answer up front:** fill the kickoff prompt's lines, and add `go through to the build` when the defaults are fine.
-  A question asked midway costs a full turn.
-- **Decide the look early:** a reference (*"make the hero like this URL"*) beats rounds of "not quite".
-- **Batch:** one numbered list costs about the same as one item, so gather the changes before you send them. Use
-  `/all-pages` or `/all-motherpages` for a change that applies to several pages.
-- **Point, don't paste:** name the section (*"related cards: smooth hover"*) or select **one** element in the browser.
-  Selecting many pastes all their HTML into the message.
-- **Look at the draft yourself** instead of asking for screenshots: pictures cost far more than text.
-- **`quick check`** when only words or one width changed.
-- **Audits:** ask for the report first, then approve the fixes in a tweak list.
-- **Skip the photos** for a page whose stand-ins are good enough.
+| The change is for… | Command | Limit an item to some pages |
+|---|---|---|
+| one page | that product's job, e.g. `/motherpages-lunch Portugal tweaks — full check` | – |
+| the Lunch Talk, Customized and course pages | `/all-pages <Country> tweaks` | start it with `LT:`, `CT:` or `CTC:` |
+| the three mother pages | `/all-motherpages <Country> tweaks` | start it with `ML:`, `MC:`, `MLT:` (or e.g. `MC+MLT:`); end the list with `push to live` to push them all |
 
-## What is NOT in this repository
+### Writing the list
 
-GitHub has the text, code and records. These live only on this PC, so **back them up separately** before a reset:
+Numbered, one item per section:
+
+```
+/lunch-talk Malaysia tweaks — full check
+1. Hero — put the two buttons side by side.
+2. FAQ — answer 4 in two sentences.
+3. Related topics — I don't like these cards; redesign them.
+```
+
+- `quick check` checks one screen width, `full check` five (the default when the layout changes).
+- If you only know what you dislike, say so (item 3). The agent saves 2–3 labelled options (*Option A / B / C*) on the
+  draft for you to look at, and the next list says which to keep.
+- The list's last line may be `layout signed off` and/or `push to live`.
+
+### Making it a rule
+
+Add `always` or `only here` to an item. The agent records each lasting lesson in the project files and lists where;
+reply `rule` or `no, one-off` to change its choice. A rule outside a list:
+`New rule (all products | <product> | <Country> only): <rule>.`
+
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
+
+## Tips that save tokens
+
+> [!TIP]
+> Every message re-sends the whole session so far. Fewer, bigger messages in shorter sessions cost the least.
+
+| Do | Why |
+|---|---|
+| **Fresh sessions** for each stage and each tweak list | a long history is re-sent every turn |
+| **Answer up front:** fill the kickoff prompt's lines; add `go through to the build` when the defaults are fine | a question asked midway costs a full turn |
+| **Decide the look early:** a reference (*"make the hero like this URL"*) | it beats rounds of "not quite" |
+| **Batch** the changes into one numbered list; use `/all-pages` or `/all-motherpages` for several pages | one list costs about the same as one item |
+| **Point, don't paste:** name the section (*"related cards: smooth hover"*) or select **one** element | selecting many pastes all their HTML into the message |
+| **Look at the draft yourself** instead of asking for screenshots | pictures cost far more than text |
+| **`quick check`** when only words or one width changed | one width instead of five |
+| **Audits:** the report first, then the fixes in a tweak list | no fixes you didn't want |
+| **Skip the photos** where the stand-ins are good enough | a whole session saved |
+
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
+
+## Backups: what is not in this repository
+
+> [!WARNING]
+> GitHub has the text, code and records. The items below live only on this PC, so **back them up separately** before a
+> reset.
 
 | What | Where | Why it matters |
 |---|---|---|
@@ -162,11 +242,16 @@ Simplest image backup (copies only the images, keeping their folders):
 cd ~/Projects/project-serp && find countries -type f \( -name '*.png' -o -name '*.webp' -o -name '*.jpg' \) -print0 | tar --null -czf ~/project-serp-images.tar.gz -T -
 ```
 
-## Setting up again on a fresh PC
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
 
-Arch Linux below; Windows in [Setting up on Windows](#setting-up-on-windows).
+## Setting up on a new PC
 
-1. **Install the tools** (Arch Linux):
+Two ways: [Arch Linux](#arch-linux) or [Windows](#windows). Either way, restore the images from your
+[backup](#backups-what-is-not-in-this-repository).
+
+### Arch Linux
+
+1. **Install the tools:**
 
    ```bash
    sudo pacman -S git github-cli python python-pillow nodejs
@@ -205,7 +290,7 @@ Arch Linux below; Windows in [Setting up on Windows](#setting-up-on-windows).
    cd ~/Projects/project-serp && python3 -I shared/tools/job.py lunch-talks Belize
    ```
 
-## Setting up on Windows
+### Windows
 
 Windows 10 or 11. Run the commands in **PowerShell**. Claude Code on Windows runs its commands in **Git Bash**, so the
 `python3 …` commands in the project files work there unchanged once the setup script has run.
@@ -241,14 +326,7 @@ Windows 10 or 11. Run the commands in **PowerShell**. Claude Code on Windows run
    ```
 
    It installs Python 3.15, Node.js and Pillow, makes `python3` work, and ends by running `job.py`. Then **quit the
-   Claude app completely and close PowerShell**, so both pick up the new `PATH`. Why it does each thing:
-   - **Python 3.15, not older:** 3.15 reads and writes files as UTF-8 by default. Older Pythons on Windows use the
-     cp1252 encoding, which breaks the tools on `—`, `·` and the like, and the project's `python3 -I` commands
-     ignore the `PYTHONUTF8` setting that would otherwise fix it.
-   - **`python3`:** every project file and `.claude/launch.json` call `python3`, but the Python installer only makes
-     `python.exe` (and Windows' own `python3` just opens the Microsoft Store). The script copies `python.exe` to
-     `python3.exe` and puts that Python first on your user `PATH`.
-   - Line endings need nothing: `.gitattributes` keeps every file exactly as committed.
+   Claude app completely and close PowerShell**, so both pick up the new `PATH`.
 
 5. **Put the images back** from your backup (`tar` comes with Windows 10 and 11):
 
@@ -265,8 +343,22 @@ Windows 10 or 11. Run the commands in **PowerShell**. Claude Code on Windows run
 
 7. **Sign in to each country's wp-admin** in Claude's built-in browser when a job asks for it.
 
-Not needed, as on Linux: `cwebp` (Pillow converts the photos instead) and `rsvg-convert` (only for a PNG of the map
-preview; the SVG is always written).
+<details>
+<summary><b>Why the setup script does what it does</b></summary>
+
+- **Python 3.15, not older:** 3.15 reads and writes files as UTF-8 by default. Older Pythons on Windows use the cp1252
+  encoding, which breaks the tools on `—`, `·` and the like, and the project's `python3 -I` commands ignore the
+  `PYTHONUTF8` setting that would otherwise fix it.
+- **`python3`:** every project file and `.claude/launch.json` call `python3`, but the Python installer only makes
+  `python.exe` (and Windows' own `python3` just opens the Microsoft Store). The script copies `python.exe` to
+  `python3.exe` and puts that Python first on your user `PATH`.
+- **Line endings need nothing:** `.gitattributes` keeps every file exactly as committed.
+- **Not needed, as on Linux:** `cwebp` (Pillow converts the photos instead) and `rsvg-convert` (only for a PNG of the
+  map preview; the SVG is always written).
+
+</details>
+
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
 
 ## Day-to-day Git
 
@@ -277,3 +369,5 @@ preview; the SVG is always written).
   ```
 
 - Branch: `main`. Remote: `origin` (private repository on GitHub).
+
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
