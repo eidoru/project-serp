@@ -28,7 +28,10 @@ Shadows and glows use the deep navy `rgba(10,30,60,…)`; icon tints are the sam
 (`kti_cardart.mix`). Orange `#E0601E` is ≈3.6:1 on white: large bold text and fills only.
 
 ## Photos (stand-ins)
-IMG-01 hero 6639 (Lisbon office, castle view) · BG-02 facts backdrop 6641 (Lisbon panorama with the castle and the Tagus).
+IMG-01 hero 6639 (Lisbon office, castle view) · BG-02 facts backdrop 6644 (Porto riverside, Dom Luís I bridge; 6641 was too soft).
+
+## Differs from Mauritius (user, 2026-12-08)
+- **Hero photo edge straight** (*"Don't make it slanted. Just do a straight line"*): no `clip-path` on `.mlt-hero__img`.
 
 ## Selectors
 As Mauritius: `#mlt-hero` (with `#mlt-areas`, `.mlt-atile[data-area]`), `#mlt-topics`, `#mlt-help`, `#mlt-facts`

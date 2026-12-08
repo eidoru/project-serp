@@ -96,7 +96,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital, which has no talk) → `motherpages-lunch/talk-catalogue.md` (2026-12-08): every row checked by hand, checked against the backup (the same 232 links) and every link (232/232 answer 200 with content; 9 redirected links point at their final URLs) |
 | Look | **the Mauritius lunch mother page's look in Portugal's colours** (user, 2026-12-08, Tweaks 2: *"Just copy the entire look and style of Mauritius Lunch Talks Mother Page Draft. Just adapt it to your own colors."*): `motherpages-lunch/DESIGN.md`. Before: the lunch mock-ups' own (`motherpages-lunch/templates/`) |
 | Map | none (the lunch mock-ups show no map, 2026-12-08) |
-| Stand-ins (this page) | IMG-01 hero 6639 (Lisbon office meeting, castle view) · BG-02 facts backdrop 6641 (Lisbon panorama; the leadership draft uses it in §11) (Tweaks 2, 2026-12-08) |
+| Stand-ins (this page) | IMG-01 hero 6639 (Lisbon office meeting, castle view) · BG-02 facts backdrop 6644 (Porto riverside panorama; 6641 too soft; the leadership draft also uses 6644 in §17) (Tweaks 2 follow-up, 2026-12-08) |
 | Final images | |
 | Featured image · Yoast | |
 

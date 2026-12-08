@@ -166,7 +166,17 @@ Written down: `DESIGN.md` (the look is Mauritius's in Portugal's colours; the ma
 `shared/ideas.md` 66 (a shared "copy a page's look to another country" tool). One-off: item 1 (say "rule" to make
 *new lunch mother pages copy the Mauritius look* a rule).
 
+### Tweaks 2 follow-up (2026-12-08) · sha f9c3f4813287689b → **82e098abbd7081f0**
+1. *"Change the hero image's border. Don't make it slanted. Just do a straight line"* → `.mlt-hero__img` loses its
+   `clip-path` slant: the photo's left edge is a straight vertical line (still fading out under the area cards).
+2. *"Find a better quality image for At a Glance since it is low quality"* → BG-02 = **6644** Porto riverside panorama
+   with the Dom Luís I bridge (1672 × 941, 624 KB: the sharpest landscape in the Media Library; 6641's roofs and buildings
+   are smeared). No people; the river and sky sit on the left under the text, the houses on the right. Compared at 1:1
+   with 6641, 6804, 6755. The leadership draft also uses 6644 (§17); the final photo comes at Stage 4.
+
+Checks: `kti.layoutAt` at 5 widths as before (768 footer on purpose); all 5 image sizes answer 200.
+
 ### Still open (each with its default)
 1. **Heading font:** Plus Jakarta Sans as Mauritius (default) · or Portugal's slab serif (Roboto Slab) back.
-2. **Facts backdrop BG-02:** stand-in 6641 Lisbon panorama (default) until the photos.
+2. **Facts backdrop BG-02:** stand-in 6644 Porto riverside (default) until the photos.
 3. **The site footer's broken logo** (`#colophon`, hidden here) is the theme's (default: left as it is; a site change needs your OK).
