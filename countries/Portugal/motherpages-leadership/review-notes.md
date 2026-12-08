@@ -1,5 +1,13 @@
 # Portugal · Leadership mother page · review notes
 
+Signed off: 2026-12-08 (user: "sign off the layout and proceed") · draft 9267 sha e60f78c08cb493d0 (checked) · live
+5008 untouched, not pushed (the push waits for the user's "push to live").
+Stage 4 skipped: 2026-12-08 (user: "No photo sessions", session *MP Leadership Training · 3 Photos*): the stand-ins stay
+(6640 hero, 6641 §11 Portugal context and CTA backdrop); no image-prompts.md, no featured image. Nothing saved.
+Settled at sign-off: the typography → Bricolage Grotesque + Inter (kept) · the 768 footer's 2 × 2 dead space → left as
+it is (the shared footer module, not this page) · stand-ins → kept (Stage 4 skipped) · the unused form 9254 stays in
+Forminator (deleting it needs the user's OK).
+
 ## Stage 2 · first build (2026-12-08, session *MP Leadership Training · 2 Build*)
 Draft **9267**, sha `b1c48e87eff2350f`. `kti.layoutAt` (preview, signed in) clean at 320 / 375 / 768 / 1440 / 1920; 48 links
 200 (checked one by one: all at once gave Cloudflare 522s); accordion and FAQ one open at a time; the 7 Contact buttons open

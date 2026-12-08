@@ -116,7 +116,7 @@ otherwise; note any other answer here with its date.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (draft) |
+| Status | done 2026-12-08 (Stage 4 skipped: stand-ins kept, user); not pushed (live 5008 unchanged) |
 | Page title (= H1) | Leadership Training Courses in Portugal |
 | Live page URL | https://portugal.knowlesti.com/leadership-training-courses-in-portugal/ |
 | Live post ID | **5008** (publish, slug `leadership-training-courses-in-portugal`, modified 2026-11-23, 14 revisions, rawSha `abd5f350f7bd3ad2`; read 2026-12-08); never edited until the user says "push to live" |
@@ -132,7 +132,7 @@ otherwise; note any other answer here with its date.
 | Map | none (the Portugal leadership mock-ups show no map: §11 is a Lisbon photo, 4 cards and 2 tiles; Stage 1, 2026-12-08) |
 | Related topics (§19) | the corporate hub `/corporate-training-courses-in-portugal/` (200, 2026-12-08) has 14 Elementor tabs `#elementor-tab-title-1911` … `-19114` (Career · Communication 1912 · Conflict Resolution · Customer Service · Facilitation · Leadership · Mentoring & Coaching 1917 · Marketing · Organisational Level 1919 · Personal Development 19110 · Problem Solving & Decision Making 19111 · Sales · Strategy Tools 19113 · Teamwork and Collaboration 19114) |
 | Stand-ins (this page) | hero 6640 · §11 6641 · §17 6639, 6644, 6638 · §9 band 6641 · CTA 6641 · review logos SIM 6665, Global PSA 6668, FrieslandCampina 6666 (the Customized page's). Stage 2 (2026-12-08): the section map's 6593 (326px), 6582 (123px) and 6594 (484px) were too narrow for their slots, so 6639 / 6641 (1672px) stand in |
-| Final images | |
+| Final images | **Stage 4 skipped** (user, 2026-12-08: "No photo sessions"): stand-ins 6640 (hero) and 6641 (§11, CTA backdrop) stay; a later photo round needs the user's word |
 | Featured image · Yoast | live 5008: no featured image; Yoast title, description, keyphrase and breadcrumb all empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
