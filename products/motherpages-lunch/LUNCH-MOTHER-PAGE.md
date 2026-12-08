@@ -122,6 +122,10 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
    one column of 8 on phones), a pager (arrows + dots on **every** view, All included: at most 9 dots at a time, sliding with the page, smaller end dots when more lie beyond, 6px apart; never "Page n of N": user, 2026-12-04), "Showing n of N", an
    empty-search message with a reset. Typing a search goes back to All. Every view keeps one tile size and one start
    position (the leadership filter rule).
+3a. **Areas are a guide, not a quota** (user, 2026-12-08, Mauritius Tweaks 1: *"You don't have to follow all 18 categories.
+   They're just a guide. Please reduce. It's too many."*): show **about 8** areas on the page (merge the catalogue's or
+   the mock-up's smaller ones; the catalogue keeps its own as the source, the builder maps them), not every area the
+   mock-up's strip shows.
 4. **Ways in:** the hero button and the problem cards (§ *What does your team need?*) lead into the directory or to one
    talk; every talk named on the page is a real talk page of the domain, linked.
 

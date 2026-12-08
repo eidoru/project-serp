@@ -75,6 +75,12 @@ accent colour.
      `body:has(.lt-page) .fusion-footer{display:none!important}`.
   The theme's copyright bar (legal links) goes with it. The in-page footer is the only footer on the page.
 
+- **A site whose own footer is not the global one** (user, 2026-12-08, Mauritius lunch mother page: *"Apply the global
+  KTI footer. If the live domain does not have it, import it from the other domain"*): Elementor sites whose theme footer
+  already is the global KTI footer (Nigeria) use it (`data-site-footer`, no in-page footer). Where it is not (Mauritius:
+  one © line), the page carries the global footer itself (`kti_starter.site_footer` in the page's last widget) and hides
+  the theme's footer on that page only (Astra: `body:has(.<x>-page) #colophon{display:none!important}`). Never change the
+  site-wide footer for one page: it changes every live page of the domain (ask the user first).
 - Note: on Seychelles the footer is a site-wide footer widget (not in the page), titled "Popular
   Courses" with a copyright bar. **For our builds, follow this file** (in-page, "Course Categories").
 

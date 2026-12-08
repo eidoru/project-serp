@@ -55,7 +55,11 @@ Facilitation, Teaching, Training & Learning Skills · `-4956` Leadership Skills 
 Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` Teamwork and Collaboration Skills.
 
 ### Footer course links
-(look up on the site; `shared/rules/footer.md`)
+(2026-12-08, lunch mother page Tweaks 1) The site has no category pages: the footer's categories link to the corporate hub
+44's tabs: Leadership Training `#elementor-tab-title-4956` · Communication Skills `-4952` · Customer Service `-4954` · Soft
+Skills `-4951` (Career Skill, as Belize) · Problem Solving `-49511` · Teamwork and Collaboration `-49514` · Personal
+Development `-49510` · Conflict Resolution `-4953`. Quick links (checked 200): / · the corporate hub · the lunch hub ·
+the Customized page 22194 · /about/ · /contact/.
 
 ## Country content (every product)
 | Field | Value |
@@ -76,7 +80,9 @@ Decision Making · `-49512` Sales Skills · `-49513` Strategy Tools · `-49514` 
   project's folder: references, not jobs here.
 - The site footer is **one line** ("© 2026 Knowles Training Institute in Mauritius. Powered by …"), not the global KTI
   footer that Nigeria's site footer is: which footer the leadership page uses is an open question for Stage 1 (default:
-  the site's own footer, as every Elementor mother page so far).
+  the site's own footer, as every Elementor mother page so far). **2026-12-08 (user, lunch mother page): "Apply the global KTI
+  footer. If the live domain does not have it, import it from the other domain"** → the lunch mother page carries the global
+  footer in the page and hides `#colophon` (Astra's footer) on that page; the site-wide footer is unchanged.
 - The live leadership page 7648's intro says "leadership training courses available in **Denmark**": an old copy slip
   the new page drops.
 - Editor, Yoast fields in REST meta and Elementor element caching (Elementor → Performance: element cache **1 day**): as

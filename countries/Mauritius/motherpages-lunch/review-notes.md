@@ -1,6 +1,6 @@
 # Mauritius · Lunch mother page · review notes
 
-## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432 → db0ef1688cbdc3ca
+## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432 → db0ef1688cbdc3ca → c3bdae04c5efb56d
 1. *"Redesign the mlt-lib … completely different … Create 2-3 designs for me to choose"* → the 16 area cards are gone;
    **3 options** in the library, one under the other: *Option A · area index* (the 16 areas down the left with counts,
    the chosen area's talks in a white panel, two columns; phones: the areas as a sideways row) · *Option B · area shelves*
@@ -54,14 +54,51 @@ Tested: the hero search and an area tile on D, E, F; D's letters, reset and full
 under the row; F's chips and arrows (1–4 → 5–8 → 9–12; an area with 3 talks: next off). The pane does not animate smooth
 scrolls, so F's arrows were checked by their index and an instant scroll.
 
+Follow-up 2 (user, 2026-12-08, eight items) → draft db0ef1688cbdc3ca → 35d63d668f7d223e → b95f3d37b1ae2e53 → **c3bdae04c5efb56d**:
+1. *"Add search suggestions on the hero search bar"* → a suggestion list under the hero field: on focus six suggested
+   searches; while typing up to 2 areas and 6 talks (names starting with the words first, the match highlighted, the
+   area on the right) and "See all n results"; nothing found → "Ask us about this topic" (Get in Touch). Arrow keys,
+   Enter, Escape; a talk opens in a new tab. A "Try:" row of four searches under the field.
+2. *"You don't have to follow all 18 categories … Please reduce"* → **8 areas** (the catalogue's 16 merged; DESIGN.md →
+   Areas): the strip is one row of 8; the directory's side list 8 + All.
+3. *"Try creating a spin off of Nigeria's directory in their leadership page"* → library options D–F gone; **one
+   directory** after Nigeria's course list: the areas down the left (sticky; two columns of buttons on phones), the talks
+   as numbered cards in columns of 8 (3 columns at desktop, 2 on tablets, 1 on phones), an area-colour edge on each card,
+   orange numbers counted in the current view, a page at a time with arrows and at most 9 dots, a search box in the head.
+4. *"A better version of Option B – Tinted Top Cards where the middle card is more prominent"* → help A–E gone; **2
+   versions**: *Option B1 · the middle card raised and dark* (navy, a lagoon-gradient top, "Tailored to your team", a
+   white Explore Customised Training button at its foot) · *Option B2 · the middle card wider, a gradient edge* (light,
+   1.45× wide, raised 12px, the navy button at its foot). The side cards lead to Get in Touch. **Pick one.**
+5. *"Let's do Option D – Bento Tiles"* → facts keep D only.
+6. *"Remove the unnecessary details in the enquiry form such as Fast Response, No Obligation"* → the three badges are
+   gone. The privacy line under the form stays ("We reply within 1 working day and use your details only…").
+7. *"Redesign the card beside the enquiry form"* → **3 options**: *A · navy card with next steps* (beside the form:
+   contact tiles, "What happens next" in 3 steps, the lagoon wave) · *B · photo card* (the Port Louis stand-in with the
+   words and contacts over its darkened foot) · *C · light card with steps and buttons* (3 numbered steps on a line,
+   Call / Email / Website buttons, the KTI mark). B and C sit under the form row at the same width. **Pick one.**
+8. *"Apply the global KTI footer. If the live domain does not have it, import it from the other domain"* → the site's
+   footer is one line, so the page now carries the global footer itself (`kti_starter.site_footer`, the same footer as
+   Nigeria's site footer; `shared/rules/footer.md`), blue accent `#1554C9`, category links to the corporate hub's tabs;
+   the site's one-line footer (`#colophon`) is hidden on this page. The site-wide footer is untouched (changing it would
+   change every live page of the domain at once: say so if you want that).
+
+Checks: `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 clean but the shared footer's 2 × 2 at 768 (`deadSpace` and
+`textStarts .mlt-fgrid`: its columns differ in length; on purpose). Fixed on the way: the directory's first view counted
+the grid's implicit columns (all 232 shown until a click: the column count now comes from `--cols`), a 3-digit number
+cut off (48px slot), the side list scrolling sideways on phones (now two columns), the directory search 1px too wide at
+320. Tested: suggestions ("lead" → 1 area, 6 talks, "See all 17"; arrow + Enter on the area filters the directory),
+the pager (25–48, 9 dots), an area tile, a "Try" button, the footer's 6 site links (200).
+
+Written down: `shared/rules/footer.md` (a site whose own footer is not the global one: the page carries it and hides the
+site's); `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` (areas: a guide, about 8, not the mock-up's full set);
+`DESIGN.md`; `../DOMAIN.md` (footer course links). One-off: the suggestions, the directory, the help and side-card options.
+
 Still open (each with its default):
-1. Library: D · E · F (default: D).
-2. Help cards: A · B · C · D · E (default: D, the button centred).
-3. Facts: A · B · C · D · E · F (default: A).
-4. Fonts: Plus Jakarta Sans 800 + Inter (not measured by U31).
-5. The two shortened card titles (moot if the library's new option has no card titles).
-6. The KTI mark's tagline "Empowering Potential. Elevating Performance." (the checklist's fixed line) · or drop it.
-7. Stand-ins 22378 and 22287 until Stage 4.
+1. Help cards: B1 · B2 (default: B1).
+2. The card beside the form: A · B · C (default: A).
+3. Fonts: Plus Jakarta Sans 800 + Inter (not measured by U31).
+4. The KTI mark's tagline (only in side-card option C) · or drop it.
+5. Stand-ins 22378 and 22287 until Stage 4 (22287 only if side-card B is picked).
 
 ## Stage 2 · 2026-12-08 (draft 31356, sha 6f728c020492d278)
 Compared with the mock-up slices (`templates/sections/`) at 1440. Report: `kti.layoutAt` at 320 / 375 / 768 / 1440 /

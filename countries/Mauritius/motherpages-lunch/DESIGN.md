@@ -57,12 +57,25 @@ Hero (white → page gradient) · area strip (page colour) · **library on an aq
 beach and lagoon: the aqua help panel sits on it). Panels: `.mlt-panel` inset 24px (8px on phones), 32px corners (22px),
 48px inside (32px). The help cards' old full-width aqua band is gone.
 
-## In review (Tweaks 1, 2026-12-08): options on the draft, the user picks next round
-- Library (replaces the 16 area cards; A–C rejected, user: "I don't like the suggested designs"): D A–Z index (letter
-  bar, letter groups in columns, clamped until "Show the full index") · E area mosaic (big tinted tiles, a drawer of
-  talks opens under the tile's row) · F topic carousel (area chips, a sideways track of talk cards, arrows). Each has
-  its own search; the hero search and the area strip drive all three.
-- Help cards (not the mock-up's): A split panel · B tinted-top cards · C colour cards · D open columns with the button
-  centred under them · E one card in three parts, the button on its bottom edge (user: the button "at the center bottom").
-- Facts (on the navy panel; the 4 figures apart from the 3 phrases): A big figures · B heading and tiles · C one
-  sentence · D bento tiles · E white cards with icon discs on their top edges · F outlined figures.
+## Areas (Tweaks 1, 2026-12-08, user: "You don't have to follow all 18 categories … Please reduce")
+The catalogue's 16 areas are shown as **8** (`build-page.py` → `GROUPS`; `talk-catalogue.md` keeps the 16 as the source):
+Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity &
+Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) ·
+Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). Icon colours: blue, purple,
+green, orange, sky, pink, teal, gold (icons only, never text).
+
+## Changed in review (Tweaks 1, 2026-12-08)
+- **Hero search:** a suggestion list under the field (suggested searches on focus; areas, talks and "See all" while
+  typing) and a "Try:" row of four searches.
+- **Library:** a spin-off of Nigeria's leadership course list (user): the areas down the left (sticky), numbered talk
+  cards in columns of 8 with an area-colour edge and orange numbers, a page at a time (3 / 2 / 1 columns), arrows + dots.
+- **Facts:** bento tiles (the user's pick of six): 230+ as one big gradient tile, the other three figures and the three
+  phrases as glass tiles round it.
+- **Get in Touch:** no badges; the privacy line stays.
+- **Footer:** the global KTI footer in the page (blue accent `#1554C9`); the site's one-line footer hidden here.
+
+## In review: the user picks next round
+- Help cards (option B kept, "the middle card more prominent"): B1 the middle card raised, navy, lagoon top, white
+  button · B2 the middle card 1.45× wide, light with a gradient edge, navy button.
+- The card beside the form: A navy card with contact tiles and next steps · B photo card (IMG-02) · C light card with
+  steps, contact buttons and the KTI mark.
