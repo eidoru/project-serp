@@ -2,11 +2,13 @@
 """Checker for a builder's output before the first save (Stage 2, every product). Later saves run the same checks in
 the browser (kti.lint in shared/tools/kti-browser.js), so a page is never checked against a local copy.
 
-  python3 -I shared/tools/check-page.py <built file> [--dir countries/<Country>/<product>] [--final] [--json] [--no-form]
+  python3 -I shared/tools/check-page.py <built file> [--dir countries/<Country>/<product>] [--final] [--json] [--no-form] [--faq N]
 
 The built file is normally shared/tools/.bridge/out/<country>-<product>.html (kti_starter.out_path): the product folder
 is then found from its name; otherwise give --dir (it holds the DOMAIN.md form ID to check against).
 
+--faq N: the page needs N FAQs instead of 10 (also read from the wrapper's data-faq="N"; the lunch mother page from its own
+mock-ups has none, 2026-12-08: --faq 0).
 Errors (exit 1): no © line with 2026–2027 (shared/rules/footer.md; user, 2026-11-24; not needed when the wrapper has
 data-site-footer: the site's own footer is the global KTI footer, Elementor sites, 2026-12-02) · no `<prefix>-page` wrapper · not exactly one H1 · not 10 FAQs, or one open · the form ID differs from
 DOMAIN.md · any email other than contact@knowlesti.sg · `url(data:…)` inside a style="" attribute (WordPress strips it)
@@ -36,6 +38,9 @@ def main():
     given = None
     if "--dir" in argv:
         i = argv.index("--dir"); given = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
+    want_faq = None
+    if "--faq" in argv:
+        i = argv.index("--faq"); want_faq = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
     args = [a for a in argv if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
@@ -64,8 +69,11 @@ def main():
     if h1 != 1:
         errors.append(f"{h1} H1 headings (need exactly 1)")
     faqs = re.findall(r"<details\b[^>]*>", body)
-    if len(faqs) != 10:
-        errors.append(f"{len(faqs)} FAQs (<details>), need 10")
+    if want_faq is None:
+        mf = re.search(r'class="[a-z]+-page\b[^>]*\sdata-faq="(\d+)"', html)
+        want_faq = int(mf.group(1)) if mf else 10
+    if len(faqs) != want_faq:
+        errors.append(f"{len(faqs)} FAQs (<details>), need {want_faq}")
     if any(re.search(r"\sopen(\s|>|=)", d) for d in faqs):
         errors.append("an FAQ is open by default (all must start closed)")
 

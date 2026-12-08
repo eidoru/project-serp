@@ -68,6 +68,11 @@ Model: `countries/Pakistan/DOMAIN.md`.
 ## Notes for this site
 - 2026-12-08: two sessions started Portugal on the same day (the leadership and the lunch mother pages, in parallel); the
   country part was filled by the lunch session.
+- 2026-12-08 (lunch Build): **`/contact/` is not the Contact page here**: it 301-redirects to
+  `/contact-center-training-lunch-talk-in-portugal/` (WordPress guesses a page from the slug). Enquiry buttons that the
+  user asks to send "to /contact/" link **`/contact-us/`** (200, the menu's Contact Us), on every product of this site.
+- 2026-12-08: the site answers **522** (Cloudflare: origin timed out) when ~200 pages are fetched at once (`kti.check`'s
+  link check): links checked one at a time (curl, 0.15 s apart) all answer 200. Read a 522 list as load, not dead links.
 
 ---
 
@@ -76,17 +81,18 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-08 |
+| Status | built 2026-12-08 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Portugal |
 | Live page URL | https://portugal.knowlesti.com/lunch-talks-in-portugal/ |
 | Live post ID | **53** (publish, title "Lunch Talks", slug `lunch-talks-in-portugal`, modified 2024-09-05, 262 revisions, rawSha `09a5ed33cb3e5833`; read 2026-12-08); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-08): 8 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (the "Top 33 Corporate Lunch & Learn Talks" download; a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1,019.96 against a struck price), the 42 places, *What are lunch time talks* ("60-90 minutes", longer "2 hours, 3 hours and even 4 hours"), benefits, a keyword list; phone +65 6714 6663. No template set, no featured image, Yoast fields empty. Backup: `motherpages-lunch/live-page.json` (sha 2a622970b3134bcb) |
 | Draft slug | lunch-talks-in-portugal-draft (free: no page of any status has it, 2026-12-08) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://portugal.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **9255** (draft, slug `lunch-talks-in-portugal-draft`, title "Lunch & Learn Talks in Portugal (Draft)", template `elementor_header_footer`, Astra meta from 53; ONE Elementor HTML widget; created 2026-12-08) |
+| Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=9255&action=edit |
+| Draft preview URL | https://portugal.knowlesti.com/?page_id=9255&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | none yet: imported at the start of Stage 2 (the section map's open question 2, Intake 8 Dec: the mock-up's form asks other things). Default: a copy of the leadership enquiry form (Leadership part below), named and subjected "Lunch Talk Enquiry (Portugal)" |
+| Enquiry on the page | **None** (user, 2026-12-08, the Build command: *"no form: Get in Touch buttons → /contact/"*): Get in Touch keeps its heading, badges and the "We're Here to Help" panel; the form card is a card with a **Send an Enquiry** button; every enquiry button (hero "Request a Proposal", Get in Touch, the "Suggest another topic" links) opens **`/contact-us/`** in a new tab (`/contact/` redirects to a lunch talk page on this site). `check-page.py --no-form` |
+| Enquiry form ID | none (superseded: no form on the page, above). Was: imported at the start of Stage 2 (the section map's open question 2, Intake 8 Dec: the mock-up's form asks other things). Default: a copy of the leadership enquiry form (Leadership part below), named and subjected "Lunch Talk Enquiry (Portugal)" |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital, which has no talk) → `motherpages-lunch/talk-catalogue.md` (2026-12-08): every row checked by hand, checked against the backup (the same 232 links) and every link (232/232 answer 200 with content; 9 redirected links point at their final URLs) |
 | Look | **the lunch mock-ups' own** (user, 2026-12-08: template images purely for the lunch mother page; `~/Downloads/Portugal/Template 1–2.png` → `motherpages-lunch/templates/`): `motherpages-lunch/DESIGN.md`. No theme options, no leadership structure |
 | Map | none (the lunch mock-ups show no map, 2026-12-08) |

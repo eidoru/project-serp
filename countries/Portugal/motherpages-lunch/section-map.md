@@ -2,6 +2,12 @@
 
 Approved: 2026-12-08 (user: "Approve the defaults"; question 1 answered: H1 "Lunch & Learn Talks in Portugal"; questions 2–9 take their defaults)
 
+Build command, 2026-12-08 (user): *"no form: Get in Touch buttons → /contact/"*: **question 2 changed: no form**. Get in
+Touch keeps its heading, badges and panel; a card with a **Send an Enquiry** button replaces the form; the hero's
+"Request a Proposal" and every enquiry button open the Contact page (`/contact-us/`: `/contact/` redirects to a lunch
+talk page on this site) in a new tab. The promo tile's photo is its own slot **IMG-03** (same stand-in 6641), so the
+final-photo swap can place both.
+
 Stage 1, 2026-12-08 (Intake). **The first lunch mother page built from its own mock-ups** (user, 2026-12-08: *"we will
 use template images that is purely for the Lunch Talks Mother Pages"*): `templates/template-1.png`, `template-2.png`
 (slices in `templates/sections/`), which give the **structure and the look**; no leadership page is read. Sections:
@@ -25,7 +31,8 @@ list, "Top 33" download (WPForms) and contact form (WPForms) are not reused.
 | Slot | Where | Ratio | Stand-in | One line |
 |---|---|---|---|---|
 | IMG-01 | hero, right | ~5:3, rounded, large curve bottom-left | 6639 | a team at a lunchtime talk in a Lisbon office, food on the table, the castle and red roofs behind |
-| IMG-02 | "We're Here to Help" panel foot (also the promo tile's foot, cropped) | ~3.5:1 strip | 6641 | Lisbon's skyline: São Jorge castle, red roofs, greenery, no people |
+| IMG-02 | "We're Here to Help" panel foot | ~3.6:1 strip | 6641 | Lisbon's skyline: São Jorge castle, red roofs, greenery, no people |
+| IMG-03 | the promo tile's foot (library, last tile) | ~5.2:1 strip | 6641 | the same Lisbon skyline (one image may serve both, Stage 4) |
 
 ## Sections (the mock-ups' order)
 | # | Section · id | Mock-up | Words and source | Keep / Simplify / Add | Layout · parts · icons |

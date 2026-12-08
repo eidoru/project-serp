@@ -292,7 +292,8 @@ def write_el_page(out, x, css, before, form, after, js, fonts_link=""):
 
 def _guard_write(out, page):
     assert page.count("<h1") == 1, "exactly one H1"
-    assert len(re.findall(r"<details\b", page)) == 10, "exactly 10 FAQs"
+    mf = re.search(r'class="[a-z]+-page\b[^>]*\sdata-faq="(\d+)"', page)      # data-faq="0": a page with no FAQ (2026-12-08)
+    assert len(re.findall(r"<details\b", page)) == (int(mf.group(1)) if mf else 10), "the FAQ count (10, or the wrapper's data-faq)"
     assert not re.search(r'style="[^"]*url\(\s*["\']?data:', page), "url(data:) inside style=\"\""
     assert not re.search(r"\[(Country|Course|Cities|City)\]|\bTBD\b|Lorem|undefined", page), "placeholder text left"
     ids = re.findall(r'\sid="([^"]+)"', page)

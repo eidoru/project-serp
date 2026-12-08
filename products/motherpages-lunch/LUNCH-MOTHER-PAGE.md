@@ -195,7 +195,10 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   `shared/tools/kti_starter.py` (base CSS, form CSS) with the Elementor saving of the leadership mother page; the
   directory script's search may be reused from `tools/starter-build.py` (grep it), never its look. No `kti_mother`. The
   page has no FAQ: run `check-page.py` / `kti.lint` with the product's no-FAQ option (add it to both tools at this first
-  build: `--faq 0` / `{faq: 0}`). After the sign-off: `tools/starter-mockups.py`. The bullets below are for pages before
+  build: `--faq 0` / `{faq: 0}`). **Done 2026-12-08 (Portugal):** the wrapper carries `data-faq="0"`, which `check-page.py`
+  (also `--faq N`), `kti.lint` (kti 2026-12-08a, also `{faq: N}`) and `kti_starter.write_page` read, so every save path
+  (`elCreate`, `elPut`, `edit`, `push`) checks it with no extra option. A page with no form (the user's call, Portugal):
+  ONE HTML widget, `check-page.py --no-form`. After the sign-off: `tools/starter-mockups.py`. The bullets below are for pages before
   2026-12-08.
 - **The starter:** `products/motherpages-lunch/tools/starter-build.py` (made 2026-12-04 from Nigeria's builder, user:
   "Make the lunch mother page starter"). Copy it to `P/build-page.py` and change only the domain's own, as its docstring

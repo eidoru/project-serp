@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-04a';
+kti.version = '2026-12-08a';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -294,7 +294,9 @@ kti.media = async name => (await kti.rest(`media?search=${encodeURIComponent(nam
     height: m.media_details?.height, kb: Math.round((m.media_details?.filesize || 0) / 1024), alt: m.alt_text }));
 
 // ---------------------------------------------------------------- lint (the same checks as shared/tools/check-page.py)
-kti.lint = (html, { formId = null, final = false, strict = false } = {}) => {
+// faq: how many FAQs the page must have (default 10, design rule D7); a page whose wrapper carries data-faq="0" (the lunch
+// mother page from its own mock-ups, which have none: 2026-12-08) needs that many, so every save path checks it unchanged
+kti.lint = (html, { formId = null, final = false, strict = false, faq = null } = {}) => {
   const errors = [], warnings = [];
   const x = (html.match(/class="([a-z]+)-page\b/) || [])[1];
   if (!x) errors.push('no <prefix>-page wrapper');
@@ -303,7 +305,8 @@ kti.lint = (html, { formId = null, final = false, strict = false } = {}) => {
   const h1 = (body.match(/<h1\b/g) || []).length;
   if (h1 !== 1) errors.push(`${h1} H1 (need exactly 1)`);
   const det = body.match(/<details\b[^>]*>/g) || [];
-  if (det.length !== 10) errors.push(`${det.length} FAQs (need 10)`);
+  const wantFaq = faq ?? +((html.match(/class="[a-z]+-page\b[^>]*\sdata-faq="(\d+)"/) || [])[1] ?? 10);
+  if (det.length !== wantFaq) errors.push(`${det.length} FAQs (need ${wantFaq})`);
   if (det.some(d => /\sopen(\s|>|=)/.test(d))) errors.push('an FAQ is open on load');
   const forms = [...body.matchAll(/\[forminator_form id="(\d+)"\]/g)].map(m => m[1]);
   if (formId && (forms.length !== 1 || forms[0] !== String(formId))) errors.push(`form ids [${forms}] ≠ ${formId}`);

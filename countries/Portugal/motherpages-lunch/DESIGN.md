@@ -45,3 +45,12 @@ icon-only as in the mock-up).
   masked to fade towards the page, ~200px.
 - Bar chart: 4 rising bars (sky, teal, green, gold) with a navy arrow.
 - Area icons: SVG Style D (`shared/icons/`), filled in the area's colour.
+
+## Build notes (Stage 2, 2026-12-08)
+- Fonts: Roboto Slab 700/800 (headings) + Inter, loaded by the page's own Google Fonts link (the site does not load
+  Roboto Slab on this page).
+- Library selectors: area tiles `.mlt-atile[data-area]` · cards `.mlt-acard` (`#mlt-a1…a16`) · talks `.mlt-list li`
+  (`li.mlt-more` past the sixth) · search `#mlt-q` · filter `#mlt-filter` · hero search `#mlt-hq`. A search or a filter
+  sets `.mlt-lib.is-filtered` (every matching talk shows, the promo tile hides); a search always goes back to all areas.
+- Breakpoints (container): 1100 (4 area tiles a row, facts 4 + 3, help cards stacked) · 960 (library 2 columns, Get in
+  Touch stacked) · 767 (phones: photos hidden, 1 column, area tiles 2 a row) · 420.
