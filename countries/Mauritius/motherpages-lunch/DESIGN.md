@@ -51,11 +51,11 @@ values. Link blue `#1554C9` (6.4:1).
 - Bar chart: 4 rising bars (cyan → blue gradient) with a gold arrow, as the mock-up.
 - Area and fact icons: SVG Style D (`shared/icons/`), filled in the area's or the fact's colour.
 
-## Section backgrounds (Tweaks 1, 2026-12-08, user: "Bring back the sectioning … Refer to the motherpages-leadership"; design rule U37)
-Hero (white → page gradient) · area strip (page colour) · **library on an aqua floating panel** · help (page colour) ·
-**facts on a deep navy floating panel** (teal and blue glows) · **Get in Touch on a sand floating panel** (Mauritian
-beach and lagoon: the aqua help panel sits on it). Panels: `.mlt-panel` inset 24px (8px on phones), 32px corners (22px),
-48px inside (32px). The help cards' old full-width aqua band is gone.
+## Section backgrounds (Tweaks 1, 2026-12-08, user: "Bring back the sectioning … Refer to the motherpages-leadership"; design rule U37; Tweaks 2: square, full width, U38)
+Hero (white → page gradient) · area strip (page colour) · **library on an aqua band** · help (page colour) · **facts on a
+deep navy band** (teal and blue glows) · **Get in Touch on a sand band** (Mauritian beach and lagoon). Bands: `.mlt-panel`
+edge to edge, square corners, no drop shadow (aqua and sand: a hairline top and bottom), 48px inside (32px on phones).
+Cards inside keep their 16px corners.
 
 ## Areas (Tweaks 1, 2026-12-08, user: "You don't have to follow all 18 categories … Please reduce")
 The catalogue's 16 areas are shown as **8** (`build-page.py` → `GROUPS`; `talk-catalogue.md` keeps the 16 as the source):
@@ -74,8 +74,17 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 - **Get in Touch:** no badges; the privacy line stays.
 - **Footer:** the global KTI footer in the page (blue accent `#1554C9`); the site's one-line footer hidden here.
 
+## Changed in review (Tweaks 2, 2026-12-08)
+- **Library items:** the number tight to the title (no divider, no 48px column; 12px gap, 14px orange number).
+- **Help cards:** B2 only: the middle card 1.45× wide, all three level, the same 168px banner height (≥961px), a plain
+  1px border, no hover on the cards.
+- **Card beside the form:** A (navy, contact tiles, next steps) with four real talks as chips at its foot; no bottom
+  padding for the wave; ends level with the form.
+- **Form note:** left-aligned, 8px under the button.
+- **Facts:** a visible head (eyebrow, H2, one line) over the options below.
+
 ## In review: the user picks next round
-- Help cards (option B kept, "the middle card more prominent"): B1 the middle card raised, navy, lagoon top, white
-  button · B2 the middle card 1.45× wide, light with a gradient edge, navy button.
-- The card beside the form: A navy card with contact tiles and next steps · B photo card (IMG-02) · C light card with
-  steps, contact buttons and the KTI mark.
+- Library item style (samples under the directory): A tight number (on the list now) · B number chip in the area colour
+  · C index rows on one white card.
+- Facts: A figure tiles + topics by area (bars) · B one row of figures + area chips · C phrases with a line each and a
+  button beside 2×2 figure tiles.

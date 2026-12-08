@@ -1,5 +1,36 @@
 # Mauritius · Lunch mother page · review notes
 
+## Tweaks 2 (2026-12-08) · session *MP Lunch Talks · Tweaks 2* · draft 31356, sha c3bdae04c5efb56d → 7c3584de5ef2ba15 → ad980dbf34ff4905
+1. *"All sections should not have rounded corners"* → U38 applied: the aqua, navy and sand bands run edge to edge with
+   square corners (no inset, no drop shadow; aqua and sand keep a hairline top and bottom). Cards inside keep theirs.
+2. *"The number's padding … is too wide beside the course title. Can you offer a redesign?"* → the directory now uses
+   **Option A** (the divider and the 48px column gone: the number sits 12px from the title). Under the directory, six
+   real talks in each of **3 options**: *A · the number tight to the title* (as the list) · *B · the number in a chip of
+   the area colour* (no edge bar) · *C · index rows on one white card* (area dot, small grey number, hairlines). **Pick one.**
+3. *"Option B2 … the two smaller cards should move its svg banner to the same height as the middle. Don't make it hover
+   … remove the selected border"* → B1 gone; B2 kept: the side cards' banners 168px like the middle one's (≥961px; stacked
+   below), the middle card no longer raised, a plain 1px border instead of the gradient edge, no hover lift, icon zoom or
+   arrow nudge on the cards (the focus ring stays; the middle button keeps its own hover).
+4. *"Option A Navy Card with Next Steps but fill in the whitespace below What happens next"* → B and C (and the photo
+   stand-in 22287) gone; under the steps, *"Or start with a topic"*: four real talks as chips (Leadership and Influence,
+   Time Management, Stress Management, Presentation Skills), pinned to the card's foot; the card's 112px bottom padding
+   is 32px now, so the card and the form end level (825px at 1440).
+5. *"We reply within 1 working day … left aligned and reduce its padding from the button"* → left-aligned, 8px under the
+   button (was centred, 16px).
+6. *"Redo the mlt-facts? It feels empty"* → a visible head (*At a glance* · "Lunch talks in Mauritius, in numbers" · one
+   line) and **3 options**, the same four figures and three phrases: *A · figure tiles, topics by area* (four tiles, then
+   the 8 areas as bars with their real counts, the phrases beside) · *B · one row of figures, areas as chips* (big round
+   icons, the areas as count chips, the phrases as one line) · *C · what you get, beside the figures* (the phrases with a
+   line each and a "Browse all 232 topics" button | the figures as 2×2 tiles). **Pick one.** The bento is gone.
+
+Saved: the saved page edited as text (every change an exact find/replace on sha c3bdae04c5efb56d) → bridge →
+`kti.put` **7c3584de5ef2ba15**; then the card's spacing (pick 16px, contact list and intro 16px) → **ad980dbf34ff4905**.
+`kti.report` at 320 / 375 / 768 / 1440 / 1920: clean but the footer's 2×2 at 768 (on purpose, Tweaks 1); the old
+`textStarts .mlt-wrap 19px` is gone. The burst link check got Cloudflare 522s again (row 7); no new URLs were added.
+
+**Still open** (each with its default): the library item style (A, on the list now) · the facts option (A) · the
+earlier list below (fonts, card titles, help button label, KTI tagline, stand-in 22378 until Stage 4).
+
 ## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432 → db0ef1688cbdc3ca → c3bdae04c5efb56d
 1. *"Redesign the mlt-lib … completely different … Create 2-3 designs for me to choose"* → the 16 area cards are gone;
    **3 options** in the library, one under the other: *Option A · area index* (the 16 areas down the left with counts,
