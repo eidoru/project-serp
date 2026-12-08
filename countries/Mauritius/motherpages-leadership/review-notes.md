@@ -29,7 +29,10 @@ List (user, 1 item) and what changed:
 too wide, no spill, no heading over a photo; hero slot 691×582 at 1440, 914×582 at 1920, 369×757 at 768 (hidden ≤767px,
 as before); og:image = the new hero; 50 links, one 522 (Cloudflare) re-checked 200; 768's footer 2×2 flags are on purpose.
 Learned: one-off (this page's photo). The full-height hero is this page's look → `DESIGN.md`.
-Still open: nothing. Push when the user says "push to live".
+Still open: nothing.
+**Push 2** (2026-12-08, user: "Push to live"): draft 9fff32295cef536a → live 7648 (rawSha a2159650a00617f6 → 9fff32295cef536a),
+flushed, Yoast kept; logged-out `kti.report` clean at 5 widths, 50 links none bad, og:image = the new hero. Draft 31314
+then moved to the trash (user: *"Move the draft to trash after pushing to live"*; restorable): later rounds edit live 7648.
 
 ## Tweaks 4 (2026-12-08) · session *MP Leadership Training · Tweaks 4* · draft 31314, sha b7c79e5cc9dd38b5
 
