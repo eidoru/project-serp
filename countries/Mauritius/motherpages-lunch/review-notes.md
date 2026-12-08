@@ -26,3 +26,36 @@ Compared with the mock-up slices (`templates/sections/`) at 1440. Report: `kti.l
 2. The two shortened card titles (above) · or the full names on three lines.
 3. The help cards' aqua tray (D8 / U29) · or the mock-up's cards straight on the page.
 4. Stand-ins 22378 (hero) and 22287 (panel strip) until Stage 4.
+
+## Stage 2 · second build, 2026-12-08 (draft 31356, sha 2ef39a4ce2c3b728)
+Rebuilt from the ground up on the craft rules C1–C15 (`shared/rules/design-rules.md`, user 2026-12-08); the sections,
+words and look above are unchanged. What the rules changed:
+- **C4 / C5:** spacing from 4·8·12·16·24·32·48·64 only; sections 24px (hero 48, library top 32, enquiry 32/48, help band
+  48); one box radius (16), controls 8, pills 6; one resting shadow and one tinted hover shadow on every lifted card.
+- **C6 / U29 / D8:** the help cards' box-in-a-section became a full-width aqua band holding white cards and the button.
+- **C7 / C14:** buttons 52px, labels never wrap (checked at 320, 768, 1440); the help button is "Explore Customised
+  Training" (the mock-up's longer label wrapped at 320); inputs 50px with 16px text, submit 52px.
+- **C8 / C9:** `:focus-visible` ring (2px blue, 2px offset) on every link, button, select and linked card (Tab tested);
+  active 1px down; transitions name their properties, one easing (`cubic-bezier(.2,.7,.2,1)`), 200ms; reduced motion
+  turns the smooth scroll off.
+- **C2 / C3:** list text 15px, card titles 19px; `text-wrap:balance` on headings, `pretty` on paragraphs; intros
+  52–65ch; numbers kept with their units (`232&nbsp;practical`, `30–120&nbsp;mins`, `1&nbsp;working day`).
+- **C11:** meaning icons are all SVG Style D (the badges' bolt → paper plane; the contact discs' line icons →
+  smartphone, envelope, globe); UI glyphs (search, arrow, chevron, funnel) one 2px line family.
+- **Get in Touch:** form column 1.25 : 1; badge icons above their titles, so "Tailored Solutions" keeps one line.
+- **Words** (`content-rules.md`): no machine-made words in our copy (the builder checks); the third help card's line is
+  now "Let's plan a lunch & learn session that fits your team's week." (was "…delivers real value at work").
+
+**Differs on purpose (checker findings):**
+- `textStarts .mlt-wrap 19px` at 1440 / 1920: the form card and the help panel beside it. "Get in Touch" is larger than
+  "We're Here to Help", as in the mock-up, so their first lines start at different heights.
+- `filterSizes` and the section padding, as above.
+
+**Still open** (each with its default):
+1. Fonts: Plus Jakarta Sans 800 + Inter (not measured by U31).
+2. The two shortened card titles · or the full names on three lines.
+3. The help band (full-width aqua) · or the mock-up's cards straight on the page.
+4. The help button "Explore Customised Training" · or the mock-up's "Explore Customised Corporate Training" (wraps at 320).
+5. The KTI mark's tagline "Empowering Potential. Elevating Performance." keeps two words the content rules list (it is the
+   checklist's fixed line) · or drop it.
+6. Stand-ins 22378 and 22287 until Stage 4.
