@@ -21,8 +21,12 @@ after the bridge hand-off again; a second call went through).
 
 Written down: `DESIGN.md` (§6, §7, §21). One-off: all three items.
 
-Still open:
-- §7 compare: Option A, B or C (default if not answered: **A**).
+Follow-up (user, 2026-12-08: *"Keep option A"*): compare keeps **option A** (four course cards side by side); B, C and
+the option labels removed. The first save met a few minutes' outage of the site (no answer from mauritius. and nigeria.
+knowlesti.com), after which the sign-in was gone; the user signed in again. `kti.elPut` 6cf6ec9a20954b2c →
+**1d2c8e8a0c488f24**; `kti.report` clean at 5 widths, 47 links 200.
+
+Still open: nothing.
 
 ## Tweaks 2 (2026-12-04) · session *MP Leadership Training · Tweaks 2* · draft 31314, sha 6ea984573de66e85
 

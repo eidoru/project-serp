@@ -40,8 +40,9 @@ current look only.
   corners (22px), a soft aqua gradient, a thin aqua border; the plain sections between them stay on the page colour.
 - §4 featured: the mock-up's light card (a large tinted icon tile, tag, title, line; audience | level under a rule;
   "View course"), not Nigeria's navy banner.
-- §7 compare: ~~the table~~ replaced in Tweaks 3 by **3 options on the draft** (A course cards side by side · B the
-  cards under a level track · C one strip per course); the user picks.
+- §7 compare (Tweaks 3, option A, the user's pick of three): **four course cards side by side**, no table: a coloured
+  top edge, a tinted head (level chip + course name), "When to choose" · "Main purpose" · "Best for" as labelled blocks
+  (rows shared across the four), "View course"; 2 columns ≤1000px, 1 on phones.
 - §8 journey: five numbered step cards across (a number badge on the top edge, a tinted icon, title, line; chevrons in
   the gaps), the outcomes as one card under them (ticks in three columns).
 - §11 local: the photo framed on the people (`object-position: 96% 45%`).

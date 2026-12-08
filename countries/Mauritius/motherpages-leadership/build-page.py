@@ -287,41 +287,16 @@ cmp = [("cap", "teal", "Foundations of Leadership", "When you’re new to leader
        ("flag", "coral", "Building Your Leadership Identity", "When you want to lead with greater confidence, purpose and authenticity.", "Clarify your leadership style, values and impact.", "Experienced professionals stepping into greater leadership responsibility."),
        ("users", "indigo", "Delegation and Empowerment", "When you need to get more done through others and develop a more capable team.", "Build trust, delegate effectively and empower team members.", "Team leaders and managers who want to build a more autonomous, high-performing team."),
        ("crown", "green", "Strategic Leadership", "When you’re leading larger teams, driving change or shaping long-term direction.", "Develop a strategic perspective to lead growth and performance.", "Senior leaders, department heads and high-potential leaders preparing for broader impact.")]
-# Tweaks 3 (user, 2026-12-04: "Redesign 'Compare popular courses'"): the table goes; 3 options on the draft, one under the
-# other (PIPELINE → a redesign item), the next round keeps the pick.
-# A: four course cards side by side (a tinted head, three labelled blocks; rows shared, U14)
-# B: the cards under a level track (Foundation · Intermediate · Advanced spanning their courses)
-# C: one strip per course (the table turned: a course per row, the three answers across)
+# Tweaks 3 (user, 2026-12-04: "Redesign 'Compare popular courses'"; picked option A of three): four course cards side by
+# side, a coloured top edge, a tinted head (level + name), the three answers as labelled blocks; rows shared (U14)
 CQ = [("When to choose", "target"), ("Main purpose", "layers"), ("Best for", "users")]
-def opt(k, lab):
-    return f'<p class="mu-opt">Option {k} · {lab}</p>'
 def cA(i, t, c, w, pu, b):
     blocks = "".join(f'<span class="mu-cA__q"><small>{q}</small>{v}</span>' for (q, _), v in zip(CQ, (w, pu, b)))
     inner = (f'<span class="mu-cA__h">{lvchip(C(c)["level"])}<b>{c}</b></span>{blocks}<span class="mu-cA__go">View course {I("arrow", 16)}</span>')
     return "<li>" + link(C(c)["url"], inner, "klw-card mu-cA", t) + "</li>"
-def cB(i, t, c, w, pu, b):
-    inner = (f'{mic(i, t, 24)}<b class="mu-cB__t">{c}</b><span class="mu-cB__lv">{lvchip(C(c)["level"])}</span>'
-             f'<span class="mu-cB__w"><small>Choose it when</small>{w[0].lower() + w[1:]}</span>'
-             + "".join(f'<span class="mu-cB__r">{I(ic, 16)}<span><strong>{q}:</strong> {v}</span></span>' for (q, ic), v in zip(CQ[1:], (pu, b)))
-             + f'<span class="mu-cB__go">View course {I("arrow", 16)}</span>')
-    return "<li>" + link(C(c)["url"], inner, "klw-card mu-cB", t) + "</li>"
-def track():
-    segs, k = [], 0
-    while k < len(cmp):
-        lv = C(cmp[k][2])["level"]; n = 1
-        while k + n < len(cmp) and C(cmp[k + n][2])["level"] == lv: n += 1
-        segs.append(f'<span class="mu-trk__s mu-trk__s--{LV[lv]}" style="grid-column:span {n}"><b>{lv}</b></span>'); k += n
-    return '<div class="mu-trk" aria-hidden="true">' + "".join(segs) + "</div>"
-def cC(i, t, c, w, pu, b):
-    cells = "".join(f'<span class="mu-cC__v"><small>{q}</small>{v}</span>' for (q, _), v in zip(CQ, (w, pu, b)))
-    inner = (f'<span class="mu-cC__h"><b>{c}</b>{lvchip(C(c)["level"])}</span>{cells}<span class="mu-cC__go" aria-hidden="true">{I("arrow", 18)}</span>')
-    return "<li>" + link(C(c)["url"], inner, "klw-card mu-cC", t) + "</li>"
 sec("compare", head("Shortlist with confidence", "Compare popular courses",
         f"Explore four of our most sought-after leadership training courses in {COUNTRY} and find the right fit for your goals.")
-    + opt("A", "course cards side by side") + '<ul class="mu-cAs">' + "".join(cA(*c) for c in cmp) + "</ul>"
-    + opt("B", "on the level track") + track() + '<ul class="mu-cBs">' + "".join(cB(*c) for c in cmp) + "</ul>"
-    + opt("C", "one strip per course") + '<div class="mu-cC__lab" aria-hidden="true"><span>Course</span>' + "".join(f"<span>{q}</span>" for q, _ in CQ) + "</div>"
-    + '<ul class="mu-cCs">' + "".join(cC(*c) for c in cmp) + "</ul>", "klw-sec klw-sec--tint")
+    + '<ul class="mu-cAs">' + "".join(cA(*c) for c in cmp) + "</ul>", "klw-sec klw-sec--tint")
 
 # ================================================================ §8 JOURNEY: 5 steps (one row each, U26) + outcomes
 steps = [("list", "teal", "Clarify needs", "Define your leadership goals, challenges and focus areas."),
@@ -1074,12 +1049,9 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:1000px){.ml-page .mu-fcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:640px){.ml-page .mu-fcs{grid-template-columns:minmax(0,1fr)}}
 @container klw (max-width:420px){.ml-page .mu-fcs>li,.ml-page .mu-fc{grid-row:auto;grid-template-rows:none}.ml-page .mu-fc{grid-template-columns:minmax(0,1fr)}.ml-page .mu-fc>.mu-ic{grid-row:auto;margin-bottom:10px}.ml-page .mu-fc>.klw-tag,.ml-page .mu-fc__t,.ml-page .mu-fc__l{grid-column:1}}
-/* §7 compare (Tweaks 3): three options, the user picks */
-.ml-page .mu-opt{margin:34px 0 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9452a}
-.ml-page .klw-head+.mu-opt{margin-top:6px}
-.ml-page .mu-cAs,.ml-page .mu-cBs,.ml-page .mu-cCs{margin:0;padding:0;list-style:none}
-.ml-page .mu-cA small,.ml-page .mu-cB small,.ml-page .mu-cC small,.ml-page .mu-cC__lab span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--c,#072346) 70%,#0a1a33)}
-/* A: four cards side by side, five rows shared */
+/* §7 compare (Tweaks 3, option A, the user's pick): four course cards side by side, five rows shared */
+.ml-page .mu-cAs{margin:0;padding:0;list-style:none}
+.ml-page .mu-cA small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--c,#072346) 70%,#0a1a33)}
 .ml-page .mu-cAs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}
 .ml-page .mu-cAs>li{display:grid;grid-row:span 5;grid-template-rows:subgrid;margin-bottom:16px}
 .ml-page .mu-cA{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;overflow:hidden;padding:0 0 18px;border-top:5px solid var(--c);color:inherit!important}
@@ -1089,43 +1061,8 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-cA__q small{margin-bottom:4px}
 .ml-page .mu-cA__go{display:inline-flex;align-items:center;gap:6px;align-self:end;margin:14px 20px 0;font-size:15px;font-weight:800;color:#072346;transition:color .2s}
 .ml-page .mu-cA:hover .mu-cA__go{color:#c9452a}
-/* B: a level track over the cards; the "when" as the card's lead */
-.ml-page .mu-trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:14px}
-.ml-page .mu-trk__s{position:relative;display:flex;align-items:center;justify-content:center;height:40px;border-radius:999px;font-size:14px}
-.ml-page .mu-trk__s b{font-weight:800}
-.ml-page .mu-trk__s--f{background:#dff5f4;color:#0b6f6c}
-.ml-page .mu-trk__s--i{background:#efe3f5;color:#7a2f90}
-.ml-page .mu-trk__s--a{background:#e4f3d8;color:#3c7a0a}
-.ml-page .mu-trk__s+.mu-trk__s::before{content:"";position:absolute;left:-16px;top:50%;width:16px;height:3px;background:linear-gradient(90deg,#14b8b4,#a045b8)}
-.ml-page .mu-cBs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}
-.ml-page .mu-cBs>li{display:grid;grid-row:span 7;grid-template-rows:subgrid;margin-bottom:16px}
-.ml-page .mu-cB{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;padding:20px;color:inherit!important}
-.ml-page .mu-cB>.mu-ic{justify-self:start}
-.ml-page .mu-cB__t{margin-top:12px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:18px;font-weight:800;line-height:1.28;color:#0a1a33}
-.ml-page .mu-cB__lv{display:none;margin-top:8px}
-.ml-page .mu-cB__w{display:block;margin-top:12px;padding:12px 14px;border-left:4px solid var(--c);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--c) 8%,#fff);font-size:14.5px;line-height:1.5;color:#0a1a33}
-.ml-page .mu-cB__w small{margin-bottom:4px}
-.ml-page .mu-cB__r{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.5;color:#3a4357}
-.ml-page .mu-cB__r svg{flex:none;margin-top:2px;color:var(--c)}
-.ml-page .mu-cB__r strong{color:#0a1a33}
-.ml-page .mu-cB__go{display:inline-flex;align-items:center;gap:6px;align-self:end;margin-top:16px;font-size:15px;font-weight:800;color:#072346;transition:color .2s}
-.ml-page .mu-cB:hover .mu-cB__go{color:#c9452a}
-/* C: one strip per course, the three answers across */
-.ml-page .mu-cC__lab,.ml-page .mu-cC{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr)) 28px;column-gap:24px}
-.ml-page .mu-cC__lab{padding:0 22px 8px 28px}
-.ml-page .mu-cC__lab span{color:#646c80}
-.ml-page .mu-cCs{display:grid;gap:12px}
-.ml-page .mu-cC{position:relative;align-items:center;overflow:hidden;padding:18px 22px 18px 28px;color:inherit!important}
-.ml-page .mu-cC::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
-.ml-page .mu-cC__h{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.ml-page .mu-cC__h b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17.5px;font-weight:800;line-height:1.28;color:#0a1a33}
-.ml-page .mu-cC__v{font-size:14.5px;line-height:1.5;color:#3a4357}
-.ml-page .mu-cC__v small{display:none;margin-bottom:4px}
-.ml-page .mu-cC__go{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:transform .2s}
-.ml-page .mu-cC:hover .mu-cC__go{transform:translateX(3px)}
-@container klw (max-width:1000px){.ml-page .mu-cAs,.ml-page .mu-cBs{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .mu-trk{display:none}.ml-page .mu-cB__lv{display:block}
- .ml-page .mu-cC__lab{display:none}.ml-page .mu-cC{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;align-items:start}.ml-page .mu-cC__h{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}.ml-page .mu-cC__v small{display:block}.ml-page .mu-cC__go{display:none}}
-@container klw (max-width:600px){.ml-page .mu-cAs,.ml-page .mu-cBs{grid-template-columns:minmax(0,1fr)}.ml-page .mu-cAs>li,.ml-page .mu-cA,.ml-page .mu-cBs>li,.ml-page .mu-cB{grid-row:auto;grid-template-rows:none}.ml-page .mu-cC{grid-template-columns:minmax(0,1fr)}.ml-page .mu-cC__h{flex-direction:column;align-items:flex-start}}
+@container klw (max-width:1000px){.ml-page .mu-cAs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:600px){.ml-page .mu-cAs{grid-template-columns:minmax(0,1fr)}.ml-page .mu-cAs>li,.ml-page .mu-cA{grid-row:auto;grid-template-rows:none}}
 /* §8 journey: five numbered step cards across, chevrons between; the outcomes card under them */
 .ml-page .mu-jys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:26px;row-gap:0;margin:0;padding:0;list-style:none}
 .ml-page .mu-jy{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:0;margin:16px 0 22px;padding:30px 16px 20px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#fff) 0,#fff 75%)}
