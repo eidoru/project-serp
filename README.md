@@ -82,14 +82,14 @@ ready-to-fill kickoff prompts with every answer and its default: copy from there
 | Session | You type | It ends with (the checkpoint) |
 |---|---|---|
 | **1 Intake** (Stage 0 if the country or product is new, then Stage 1) | `/<job> <Country> — new job.` + your answers | `section-map.md` (with SEO) and its open questions, each with a default |
-| **2 Build** (Stage 2) | `/<job> <Country> — section map approved. <changes>` | a new **draft page** on the site, stand-in photos, checked at 5 widths |
+| **2 Build** (Stage 2) | `/<job> <Country> — section map approved. <changes>` | a new draft page on the site, stand-in photos, checked at 5 widths |
 | **Tweaks** (Stage 3), one session per list | `/<job> <Country> tweaks — full check` + a numbered list | the list saved on the draft, logged in `review-notes.md` |
 | **Push** (your word only) | `/<job> <Country> push — push the draft to the live page.` | the draft's content on the live page (title, slug, status and Yoast kept) |
 | **3 Photos** (Stage 4, last) | `/<job> <Country> — layout signed off; write the image prompts.` | `image-prompts.md` for ChatGPT |
 | (photos, part 2) | `/<job> <Country> — images uploaded.` | final photos in, featured image and alt text set, final check, retro |
 
 The agent never stops midway to ask what a default answers: it goes on with the default and lists the question under
-**Still open** in its report. Your answer to a checkpoint goes into the **next** session's command. Anything you
+**Still open** in its report. Your answer to a checkpoint goes into the next session's command. Anything you
 don't answer is settled with its default when you sign off.
 
 ### Step by step
@@ -130,8 +130,8 @@ don't answer is settled with its default when you sign off.
 | Job | Have ready | Notes |
 |---|---|---|
 | `/lunch-talk` | mock-ups | builds on the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
-| `/customized-page` | mock-ups | a site with no Customized page: the draft is **published** instead of pushed; `push when built` works in the build command |
-| `/course-page` | mock-ups | the *21st Century Skills in the Workplace* page; intake also checks the **course facts**; the photos are one library per domain |
+| `/customized-page` | mock-ups | a site with no Customized page: the draft is published instead of pushed; `push when built` works in the build command |
+| `/course-page` | mock-ups | the *21st Century Skills in the Workplace* page; intake also checks the course facts; the photos are one library per domain |
 | `/motherpages-leadership` | mock-ups | intake backs up the live hub and reads its real course list |
 | `/motherpages-corporate` | nothing | the look is the domain's leadership page; intake writes `course-catalogue.md` |
 | `/motherpages-lunch` | mock-ups (any folder) | intake writes `talk-catalogue.md` and a theme of its own |
@@ -148,12 +148,12 @@ about four times the tokens. A fresh session starts light, with only the job com
 
 <p align="center"><img src=".github/readme/token-cost.svg" alt="Animation: eight messages cost 36 units in one long session, because each message re-sends all the earlier ones, and 20 units in four fresh sessions of two messages each. At 40 messages the gap is 820 versus 140." width="100%"></p>
 
-- **One fresh session per stage group:** 1 Intake · 2 Build · 3 Photos, and **one per tweak list**.
+- **One fresh session per stage group:** 1 Intake · 2 Build · 3 Photos, and one per tweak list.
 - **The agent tells you when:** after about one numbered list plus two follow-ups, a push, or roughly 40 tool calls,
   it ends with *"Good point to start a new session"* and the next command, ready to copy. Click **Start the next
   session** in its next-step box, or open a new session yourself and paste the command. The agent never splits a
   session on its own.
-- **Quick follow-ups stay** in the session that made the change ("a bit more space there"). A **new list** goes in a
+- **Quick follow-ups stay** in the session that made the change ("a bit more space there"). A new list goes in a
   new session.
 - **Naming and filing are automatic:** each session names itself `<Prefix> · <part>` (e.g. *Lunch Talks Page · 2
   Build*, *MP Lunch Talks · Tweaks 3*) and moves into its country's section in the sidebar. Archive a session once
@@ -167,7 +167,7 @@ about four times the tokens. A fresh session starts light, with only the job com
 
 ## Where to make the tweaks
 
-Tweaks land on the **draft page** while it exists (pages built from 2026-12-02 on), else on the live page. You never
+Tweaks land on the draft page while it exists (pages built from 2026-12-02 on), else on the live page. You never
 edit in WordPress yourself during a job: the agent saves, checks and logs each change.
 
 ### Which command
@@ -214,7 +214,7 @@ reply `rule` or `no, one-off` to change its choice. A rule outside a list:
 | **Answer up front:** fill the kickoff prompt's lines; add `go through to the build` when the defaults are fine | a question asked midway costs a full turn |
 | **Decide the look early:** a reference (*"make the hero like this URL"*) | it beats rounds of "not quite" |
 | **Batch** the changes into one numbered list; use `/all-childpages` or `/all-motherpages` for several pages | one list costs about the same as one item |
-| **Point, don't paste:** name the section (*"related cards: smooth hover"*) or select **one** element | selecting many pastes all their HTML into the message |
+| **Point, don't paste:** name the section (*"related cards: smooth hover"*) or select one element | selecting many pastes all their HTML into the message |
 | **Look at the draft yourself** instead of asking for screenshots | pictures cost far more than text |
 | **`quick check`** when only words or one width changed | one width instead of five |
 | **Audits:** the report first, then the fixes in a tweak list | no fixes you didn't want |
@@ -225,7 +225,7 @@ reply `rule` or `no, one-off` to change its choice. A rule outside a list:
 ## Backups: what is not in this repository
 
 > [!WARNING]
-> GitHub has the text, code and records. The items below live only on this PC, so **back them up separately** before a
+> GitHub has the text, code and records. The items below live only on this PC, so back them up separately before a
 > reset.
 
 | What | Where | Why it matters |
@@ -292,7 +292,7 @@ Two ways: [Arch Linux](#arch-linux) or [Windows](#windows). Either way, restore 
 
 ### Windows
 
-Windows 10 or 11. Run the commands in **PowerShell**. Claude Code on Windows runs its commands in **Git Bash**, so the
+Windows 10 or 11. Run the commands in PowerShell. Claude Code on Windows runs its commands in Git Bash, so the
 `python3 …` commands in the project files work there unchanged once the setup script has run.
 
 1. **Install Git and the GitHub CLI:**
@@ -334,7 +334,7 @@ Windows 10 or 11. Run the commands in **PowerShell**. Claude Code on Windows run
    tar -xzf $HOME\project-serp-images.tar.gz -C $HOME\Projects\project-serp
    ```
 
-   To make that backup *on* Windows, run the Linux backup command above in **Git Bash** (it has `find` and `tar`).
+   To make that backup *on* Windows, run the Linux backup command above in Git Bash (it has `find` and `tar`).
 
 6. **Open the folder in Claude Code** (desktop app: choose `C:\Users\<you>\Projects\project-serp` as the project
    folder). The skills and the `kti-bridge` server (port 8765) come with the repository. Claude's auto-memory folder
