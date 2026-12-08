@@ -76,7 +76,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | section map approved 2026-12-08 |
 | Page title (= H1) | Lunch & Learn Talks in Portugal |
 | Live page URL | https://portugal.knowlesti.com/lunch-talks-in-portugal/ |
 | Live post ID | **53** (publish, title "Lunch Talks", slug `lunch-talks-in-portugal`, modified 2024-09-05, 262 revisions, rawSha `09a5ed33cb3e5833`; read 2026-12-08); never edited until the user says "push to live" |
@@ -100,6 +100,10 @@ otherwise; note any other answer here with its date.
   and Corporate Mother Pages for its template. Instead, we will use template images that is purely for the Lunch Talks
   Mother Pages. To start this new transition, I want you to run /motherpages-lunch Portugal. The templates … are in my
   Downloads Folder."* Portugal is the first lunch mother page built from its own mock-ups (2 images).
+- 2026-12-08 (user, at the Intake checkpoint): H1 "Lunch & Learn Talks in Portugal", then "Approve the defaults": the
+  section map and its open defaults (form = a copy of leadership form 9254 named "Lunch Talk Enquiry (Portugal)",
+  "Request a Proposal" for the download button, no AI & Digital area, "10+ locations" for the 50,000 figure, the promo
+  tile last and two columns wide, no FAQ, stand-ins 6639 / 6641, no prices).
 
 ---
 

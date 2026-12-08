@@ -1,5 +1,7 @@
 # Portugal · Lunch mother page · section map
 
+Approved: 2026-12-08 (user: "Approve the defaults"; question 1 answered: H1 "Lunch & Learn Talks in Portugal"; questions 2–9 take their defaults)
+
 Stage 1, 2026-12-08 (Intake). **The first lunch mother page built from its own mock-ups** (user, 2026-12-08: *"we will
 use template images that is purely for the Lunch Talks Mother Pages"*): `templates/template-1.png`, `template-2.png`
 (slices in `templates/sections/`), which give the **structure and the look**; no leadership page is read. Sections:
