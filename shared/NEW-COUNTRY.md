@@ -6,11 +6,30 @@ First written 2026-11-19 (Qatar, Pakistan), split into a country part and a prod
 - **Country part** (N1–N4, N7), **once per country**: folders, sign-in, site checks, map, stand-in photos, country
   content → the country part of `countries/<Country>/DOMAIN.md`. Do it in **one** session before any other session of
   that country starts (India, 2026-11-25: three sessions at once overwrote one map config and one border download, and
-  hit Nominatim's limit).
+  hit Nominatim's limit). See *One session first* below.
 - **Product part** (N5, N6), **once per country × product**: the page to build on and the enquiry form → that product's
   part of `DOMAIN.md`. A second product **rechecks the site facts** (N4): they change (Avada 7.16 → 7.17 between two jobs).
 - There are no first-page questions any more: each product's job guide has **defaults**; a job command's other answers
   are noted in `DOMAIN.md` with the date. Read the open items in `shared/ideas.md` first.
+
+## One session first (user, 2026-12-08)
+A country with no folder (or with its country part still open) gets **one** session, whatever the product. Every other
+session of that country waits until this one has finished the country part (user, 2026-12-08: a leadership and a corporate
+mother page started together on one new country got in each other's way). `shared/tools/job.py` prints the reminders:
+1. **First line to the user** in that session: *"New country: start no other <Country> session until I say Stage 0 is
+   done."*
+2. **When `check "<Country>"` shows no country-part issue** (usually at the end of N7, before the product part is
+   finished), one line: *"<Country> is set up: other <Country> sessions can start now."* Say it again in the closing
+   message.
+3. **A second session** that finds the country part still open asks the user in one line whether another session of
+   that country is still running; if so it stops and says to come back when that one says Stage 0 is done. (A session
+   the user started to carry on an interrupted setup just goes on.)
+4. **Mother pages, a stricter order:** the corporate page copies the leadership page's enquiry form and look, so start
+   `/motherpages-corporate` only once the leadership page is built (`job.py` stops it while the leadership part is
+   still at intake). The lunch mother page has mock-ups of its own and only waits for the country part.
+
+The product parts of different products (N5, N6) may then run in parallel sessions: they write different parts of
+`DOMAIN.md` and different folders.
 
 ## The script
 ```bash

@@ -5,6 +5,10 @@ Each prompt starts a **fresh session** at the project root. Put every answer in 
 **next** session's prompt. Any agent: write `Lunch Talk job: <Country> …` instead of `/lunch-talk <Country> …`.
 
 ## 1 · Intake (new country or new product: Stage 0 + the section map)
+> **New country** (no `countries/<Country>/` folder yet): start **only this one session** for that country, even if
+> you want several pages. Start the other pages' sessions when it says *"<Country> is set up: other <Country>
+> sessions can start now."* (`shared/NEW-COUNTRY.md` → One session first)
+
 ```
 /lunch-talk <Country> — new job.
 Mock-ups: countries/<Country>/lunch-talks/templates/ (<5> images, template-1.png … in order).

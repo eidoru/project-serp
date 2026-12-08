@@ -6,6 +6,10 @@ Each prompt starts a **fresh session** at the project root. Put every answer in 
 agent: write `Course page job: <Country> …` instead of `/course-page <Country> …`.
 
 ## 1 · Intake (Stage 0 if needed + the section map and course facts)
+> **New country** (no `countries/<Country>/` folder yet): start **only this one session** for that country, even if
+> you want several pages. Start the other pages' sessions when it says *"<Country> is set up: other <Country>
+> sessions can start now."* (`shared/NEW-COUNTRY.md` → One session first)
+
 ```
 /course-page <Country> — new job.
 Mock-ups: countries/<Country>/corporate-training/templates/ (<8> images, template-1.png … in order).

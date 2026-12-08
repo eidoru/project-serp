@@ -146,7 +146,8 @@ a backup or a form costs two or three tool calls instead of dozens of copied sli
 
 ## Stage 0 · Set up country
 `shared/NEW-COUNTRY.md`. The country part once per country (one session, before any product session of that country
-starts: two sessions doing it together overwrite each other), the product part once per country × product. Read the open
+starts: two sessions doing it together overwrite each other; tell the user so in the first line and say when the other
+sessions can start: `NEW-COUNTRY.md` → One session first, 2026-12-08), the product part once per country × product. Read the open
 items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` exits 0. Commit.
 
 ## Stage 1 · Read mock-ups

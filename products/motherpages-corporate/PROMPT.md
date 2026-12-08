@@ -6,6 +6,10 @@ Each prompt starts a **fresh session** at the project root. Put every answer in 
 There are **no mock-ups**: the page takes the look of the domain's leadership mother page (build that one first).
 
 ## 1 · Intake (Stage 0 if needed + the backup + the catalogue + the section map)
+> **Start this one after the leadership page.** It copies that page's enquiry form and look: wait until
+> `/motherpages-leadership <Country>` is built (the agent stops while that page is still at intake). Never run the two
+> intakes at the same time (`shared/NEW-COUNTRY.md` → One session first).
+
 ```
 /motherpages-corporate <Country> — new job.
 Answers (leave a line out to use the default):

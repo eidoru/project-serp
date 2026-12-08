@@ -8,6 +8,10 @@ in a folder (e.g. `~/Downloads/<Country>/`) and say where in the Intake prompt; 
 (Nigeria and Seychelles, built before, keep the leadership page's structure in a theme of their own.)
 
 ## 1 · Intake (Stage 0 if needed + the backup + the talk catalogue + the theme + the section map)
+> **New country** (no `countries/<Country>/` folder yet): start **only this one session** for that country, even if
+> you want several pages. Start the other pages' sessions when it says *"<Country> is set up: other <Country>
+> sessions can start now."* (`shared/NEW-COUNTRY.md` → One session first)
+
 ```
 /motherpages-lunch <Country> — new job. Templates in ~/Downloads/<Country>/.
 Answers (leave a line out to use the default):

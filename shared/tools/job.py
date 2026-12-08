@@ -236,9 +236,15 @@ def one(key, a, show=True):
            "next": "", "read": [], "audit": [], "warnings": [], "issues": []}
     dom = folder / "DOMAIN.md"
     reads = []
+    # One session at a time on a new country (user, 2026-12-08: a leadership and a corporate mother page started together
+    # on one new country; India 2026-11-25: three sessions at once overwrote one map config and hit Nominatim's limit)
+    solo = (f'NEW COUNTRY: say in your first line: "New country: start no other {country} session until I say Stage 0 '
+            f'is done." When `new-country.py check "{country}"` shows no country-part issue, say: "{country} is set up: '
+            f'other {country} sessions can start now." (shared/NEW-COUNTRY.md → One session first)')
     if not dom.exists():
         res.update(stage=0, state="new country",
                    next=f'python3 -I shared/tools/new-country.py new "{country}" (then add-product {P["nc"]})')
+        res["warnings"].append(solo)
     else:
         parts = nc.split_parts(dom.read_text(encoding="utf-8"))
         rows = {nc.norm(f): v for _, f, v in nc.rows(parts.get(P["nc"], ""))}
@@ -280,6 +286,19 @@ def one(key, a, show=True):
             f = res["facts"]
             push = (f' · on "push to live" only: kti.push({f['draft id']}, {f['live id']}, {{expectSha, expectLive}})'
                     f" (shared/PIPELINE.md → Draft page and push)") if f.get("draft id") and f.get("live id") else ""
+            if any(i["part"] == "country" for i in mine) and not getattr(a, "audit", False):
+                res["warnings"].append(
+                    f"{country}'s country part of Stage 0 is still open: another session may be setting it up right now. "
+                    f"Unless the user's command says this session carries the setup on, ask in one line whether another "
+                    f"{country} session is still running; if it is, stop and tell the user to come back when it says "
+                    f"Stage 0 is done (shared/NEW-COUNTRY.md → One session first). Then: " + solo)
+            if key == "corporate" and not getattr(a, "audit", False):
+                lead = {nc.norm(f): v for _, f, v in nc.rows(parts.get("leadership", ""))}
+                if lead and not re.search(r"\b(built|live|draft|done|signed)\b", lead.get("status", "").lower()):
+                    res["warnings"].append(
+                        f"{country}'s leadership mother page is still at intake: this page copies its enquiry form and "
+                        "its look. Unless the user says go on, tell them in one line to finish the leadership session "
+                        "first (at least its Stage 0 and build), and stop.")
             if mine:
                 res.update(stage=0, state="setup open", next=f"finish Stage 0: {res['issues'][0]}")
             elif done:

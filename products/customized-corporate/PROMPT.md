@@ -5,6 +5,10 @@ Each prompt starts a **fresh session** at the project root. Put every answer in 
 the **next** session's prompt. Any agent: write `Customized page job: <Country> …` instead of `/customized-page <Country> …`.
 
 ## 1 · Intake (Stage 0 if needed + the section map)
+> **New country** (no `countries/<Country>/` folder yet): start **only this one session** for that country, even if
+> you want several pages. Start the other pages' sessions when it says *"<Country> is set up: other <Country>
+> sessions can start now."* (`shared/NEW-COUNTRY.md` → One session first)
+
 ```
 /customized-page <Country> — new job.
 Mock-ups: countries/<Country>/customized-corporate/templates/ (<4> images, template-1.png … in order).

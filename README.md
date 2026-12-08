@@ -95,8 +95,11 @@ don't answer is settled with its default when you sign off.
 ### Step by step
 
 > [!IMPORTANT]
-> **New country:** run its **first** session on its own and let Stage 0 finish (`new-country.py check` passes) before
-> you start any other session for that country. Two sessions setting up one country overwrite each other.
+> **New country:** start **one** session for it and wait. Its first line says *"New country: start no other
+> <Country> session until I say Stage 0 is done"*; start the other pages' sessions only when it says *"<Country> is
+> set up: other <Country> sessions can start now."* Two sessions setting up one country overwrite each other's files
+> (e.g. `/motherpages-leadership` and `/motherpages-corporate` started together). The corporate mother page waits
+> longer: until the leadership page is built, since it copies its form and look.
 
 1. **Before the first session:** put the mock-ups in `countries/<Country>/<product>/templates/` as `template-1.png`,
    `template-2.png` … in page order. Two exceptions: the corporate mother page has **no mock-ups** (it copies the
