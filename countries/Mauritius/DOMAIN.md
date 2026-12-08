@@ -125,7 +125,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 1 (Intake) done 2026-12-08: section map waiting for approval |
+| Status | section map approved 2026-12-08 |
 | Page title (= H1) | Lunch & Learn Talks in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ |
 | Live post ID | **49** (publish, title "Lunch Talks in Mauritius", slug `lunch-talks-in-mauritius`, modified 2024-06-05, 215 revisions, rawSha `636f46040edef3d4`; read 2026-12-08); never edited until the user says "push to live" |
@@ -149,5 +149,10 @@ otherwise; note any other answer here with its date.
 - 2026-12-08 (user, Intake command): *"/motherpages-lunch Mauritius the template images are in my Downloads folder"*:
   the 2 mock-ups (`~/Downloads/Mauritius motherpages-lunch/Template 1–2.png`) copied to `motherpages-lunch/templates/`
   by `new-country.py add-product lunch-mother --templates`, sliced (`templates/sections/`).
+- 2026-12-08 (user, at the Intake checkpoint): *"Approve the defaults"*: the section map and its 10 open defaults (H1
+  "Lunch & Learn Talks in Mauritius"; form = a copy of leadership form 31313 named "Lunch Talk Enquiry (Mauritius)",
+  imported at the start of Stage 2; "Request a Proposal" for the download button; library 4 × 4 cards with 6 talks and
+  the promo tile as a full-width band; facts "30–120 mins" and "10+ Locations" for the 50,000 figure; the Port Louis
+  strip 22287 at the help panel's foot; no FAQ; no AI & Digital; stand-ins 22378 / 22287; no prices).
 
 ---
