@@ -30,8 +30,8 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
   card's accent, cut-outs = the tile's flat tint (12% accent), 14px tile corners; on navy grounds white + gold `#F2B94B`.
   Ticks are two-tone (tinted disc + tick). Line icons only for arrows, chevrons, search and the small meta glyphs.
   The map `P name → Style D icon` is `SD` in `build-page.py`.
-- **Card bands (Tweaks 3, U38):** navy strips (105° gradient) on the **content width** (not the page width), square
-  corners; a Style D icon in white + gold with no badge; white title, pale text, a white button with navy text on the
+- **Card bands (Tweaks 3 + follow-up, U38):** navy strips (105° gradient) on the **content width** (not the page width),
+  16px rounded corners; a Style D icon in white + gold with no badge; white title, pale text, a white button with navy text on the
   right. No glow or circle on the edges, no photo. 
 - **Kept from the mock-ups:** the colour-coded accents (blue · teal · olive · gold · coral), the pale level chips, the
   navy table heads, the navy open accordion bar, the journey's coloured line, the delivery arrows.
@@ -55,9 +55,9 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 | 9 skills | 6 tall cards (icon, title, line, level chip); a full-width card band, the button on the right (no photo, Tweaks 2) |
 | 10 applications | function cards (option A, Tweaks 3): tinted header, four numbered uses, each use two lines (the rows equal at every width; 2 columns up to 1100px); a card band |
 | 11 Portugal context | everything inside the content width (Tweaks 2); the photo with the places on it left, 4 cards + 2 fact tiles right (option B, Tweaks 3) |
-| 12 delivery | a timeline of 5 numbered stops, "What you can expect" in a navy panel with 6 two-line points (option A, Tweaks 3) |
+| 12 delivery | a timeline of 5 numbered stops, "What you can expect" in a navy panel with 6 points, each two lines of text at 1440 (option A, Tweaks 3 + follow-up) |
 | 13 formats | a table with a navy head row (icons in the heads), delivery chips; a card band with a coral button |
-| 14 standard vs customised | 2 panels (pale blue · pale cream); a strip of 5 icon steps + the coral button |
+| 14 standard vs customised | 2 panels (pale blue · pale cream); the five ways (each with a line) + the coral button as **options A (five cards, heading + button above) / B (a stepper on one line, button under) / C (a navy panel, heading + button left, five rows right)** on the draft (Tweaks 3 follow-up) |
 | 15 facilitators | 6 cards 3 × 2 (icon left, title, line); a card band |
 | 16 testimonials | 3 quote cards (coloured quote mark, quote, logo + name) |
 | 17 practice | 3 cards, each headed by a Style D banner (city scene, navy + coral ground; ladder · cycle · trophy; the "Example programme" pill), the title and 4 labelled rows lined up across the cards (Tweaks 2: no photos) |
@@ -65,6 +65,7 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 | 19 related | 6 cards 3 × 2 (icon left, title, line, link) |
 | 20 FAQ | the starter's two columns of five (job guide); the mock-up's 4 groups set the order; no card band (Tweaks 2) |
 | 21 CTA | navy band, left-aligned (Tweaks 2): eyebrow, H2, line, coral + glass-outline buttons, the 4 service points as equal glass chips across the content width (Tweaks 3: the 3 points removed); the Lisbon photo fading in on the right |
+| footer | the global KTI footer in the page (Tweaks 3 follow-up; the site's own footer is one © line, hidden on this page), coral accents |
 
 ## Palette (sampled 2026-12-08)
 `pick-colours.py templates/*.png --md`: `#FBF8F5` page (74.8 %), `#032949` navy (4.8 %), `#E0E2E4` line, `#040A2F`

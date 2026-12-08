@@ -140,3 +140,21 @@ width); `shared/ideas.md` #64 (the starters, updated) and **#65** (a check for "
 make it one): the directory's fixed card size and rows matching the area list; two-line rows in the applications and the
 promise list; the CTA's service points as equal chips.
 Still open: the pick for §6's legend (A or B; default A) · the typography (default Bricolage Grotesque + Inter).
+
+### Tweaks 3 follow-up (same session, 2026-12-08)
+User's 4 points. Draft 9267 062f1553596ee48b → e1ebd81c480f0493 → **54d0bc2db6b7f11a** (`kti.elPut`, the builder; the second
+save puts a 32px gap between the footer's columns at 2 × 2); `kti.layoutAt` clean at 320 / 375 / 1440 / 1920; at 768 the shared
+footer's 2 × 2 grid shows a short column (dead space) and the logo starting lower than the next column's heading (the
+shared footer module, `kti_starter.footer`, as on the lunch mother page); live 5008 untouched.
+
+| # | The user's point | Done |
+|---|---|---|
+| 1 | Card bands with rounded corners | 16px corners (the cards' radius), still on the content width |
+| 2 | "What you can expect": each point two lines | each point says a little more; all six run two lines of text at 1440 (min. two lines' height elsewhere) |
+| 3 | Redesign `pt-ways` in Consistency where it matters | **Options A / B / C**: A five cards (number, icon, way, a line) under a heading with the button; B a stepper, five numbered circles on one coloured line, the button under; C a navy panel, heading + line + button left, the five ways as rows right. Each way now has a line saying what it means |
+| 4 | Add the site-wide KTI footer | the global KTI footer in the page (`kti_starter.site_footer`, the lunch mother page's categories, coral accents); the theme's one-line footer hidden on this page only (`#colophon`); `data-site-footer` dropped |
+
+Written down: `shared/rules/design-rules.md` → **U38** (card bands: rounded, 16px); `shared/ideas.md` #64 updated;
+`DESIGN.md` → Look (card bands), Section looks (§12, §14, footer). One-off: the promises' wording.
+Still open: the picks for §6's legend (A or B; default A) and §14's ways (A, B or C; default A) · the typography (default
+Bricolage Grotesque + Inter).

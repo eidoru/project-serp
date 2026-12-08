@@ -16,8 +16,8 @@ finished builder, Mauritius's (the same checklist, mock-up layouts, no form), ch
   statistics, reviewers and results dropped);
 - NO enquiry form or section: every enquiry button opens the site's Contact page in a new tab. The section map says
   `/contact/`, but on this site /contact/ redirects (301) to a lunch talk page: the Contact page is /contact-us/
-  (DOMAIN.md → URLs), so the buttons link there. Elementor: ONE HTML widget, the wrapper with data-site-footer (the
-  site's own footer); check-page.py --no-form.
+  (DOMAIN.md → URLs), so the buttons link there. Elementor: ONE HTML widget; the global KTI footer in the page (Tweaks 3
+  follow-up: the site's own footer is one © line), the theme's footer hidden on this page; check-page.py --no-form.
 The names kti_mother reads (P, BIG, NG, FIXED, TV, FONTS, _hex, _out, _hls, recolour_hex, recolour_rgba) stay literal.
 """
 import colorsys, os, re, sys
@@ -455,8 +455,10 @@ dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the �
           ("tools", "gold", "Practise", "Apply the skills in realistic exercises, discussions and team activities."),
           ("target", "teal", "Apply", "Put the learning into context with your own goals and team."),
           ("chart", "olive", "Reflect and improve", "Review key takeaways, get feedback and create a clear plan for continued growth.")]
-expect = ["Practical, relevant and business-focused learning", "Interactive and engaging sessions", "Real examples and tools you can use straight away",
-          "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "Courses at every level, Foundation to Advanced"]
+# Tweaks 3 follow-up (user: "Increase the length of each check item in 'What can you expect' to two lines"): each says a little more
+expect = ["Practical, business-focused learning built around real workplace situations", "Interactive sessions with discussion, group work and hands-on practice",
+          "Real examples and practical tools your team can use straight away at work", "A clear action plan to apply, sustain and build on what you learn",
+          f"Live online or face to face, onsite at your premises across {COUNTRY}", "Courses at every level, from Foundation to Intermediate and Advanced"]
 assert len(expect) == 6   # Tweaks 3 (user, 2026-12-08: "reduce the check list in What can you expect to 6 and make sure each wrap to two lines")
 # Tweaks 2 (user: "Redesign the How this training is delivered."): two options on the draft
 xt = "".join(f"<li>{I('check', 22)}<span>{x}</span></li>" for x in expect)
@@ -492,15 +494,33 @@ std = ["Proven leadership frameworks and core models.", "Best practice content, 
        "A consistent, engaging and interactive learning experience.", "Quality assurance and a learning impact approach."]
 cus = ["The specific leadership skills, topics and focus areas.", "Real business challenges and use cases from your context.", "The examples, scenarios and group activities.",
        "The delivery format, duration and learning journey.", "The language, sector and organisational priorities."]
-ways = [("target", "coral", "Contextualise"), ("user", "sky", "Personalise"), ("pin", "olive", "Localise"), ("share", "gold", "Align"), ("chart", "teal", "Measure")]
+ways = [("target", "coral", "Contextualise", "Examples and scenarios from your industry and workplace."),
+        ("user", "sky", "Personalise", "Matched to your participants’ roles, experience and level."),
+        ("pin", "olive", "Localise", f"Set in the {COUNTRY} business context and culture."),
+        ("share", "gold", "Align", "Linked to your organisation’s goals and priorities."),
+        ("chart", "teal", "Measure", "Clear objectives agreed up front and reviewed afterwards.")]
 def stdbox(title, icon, t, k, items):
     return (f'<div class="klw-card pt-std__box pt-std__box--{k}"{cv(t)}><div class="pt-std__h">{bic(icon, t, 40)}<h3>{title}</h3></div><ul>'
             + "".join(f"<li>{I('check', 20)}<span>{x}</span></li>" for x in items) + "</ul></div>")
 wlabel = f'Discuss customisation {I("arrow", 18)}'
+# Tweaks 3 follow-up (user, 2026-12-08: "Redesign pt-ways klw-card in Consistency Where it Matters"): three options on the
+# draft; each way gets a line saying what it means
+wbtn = lambda c: ext(CUSTOM, wlabel, f"klw-gband__btn {c}")
+waysA = (f'<div class="pt-wa"><div class="pt-wa__h"><h3>Five ways we tailor every course</h3>{wbtn("pt-wa__btn")}</div><ol class="pt-wa__l">'
+         + "".join(f'<li class="klw-card"{cv(t)}><span class="pt-wa__n">{k + 1:02d}</span>{bic(i, t, 40)}<h4>{nm}</h4><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(ways))
+         + "</ol></div>")
+waysB = ('<div class="pt-wb klw-card"><p class="pt-wb__t">How we tailor every course</p><ol class="pt-wb__l">'
+         + "".join(f'<li{cv(t)}><span class="pt-wb__c">{dic(i, 30, "#05284A")}<i>{k + 1}</i></span><h4>{nm}</h4><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(ways))
+         + f'</ol><p class="pt-wb__b">{wbtn("pt-wb__btn")}</p></div>')
+waysC = (f'<div class="pt-wc"><div class="pt-wc__h"><p class="klw-eyebrow">How we customise</p><h3>Five ways your course is made for your organisation</h3>'
+         f'<p>The core stays proven and consistent; these five make it yours.</p>{wbtn("pt-wc__btn")}</div><ol class="pt-wc__l">'
+         + "".join(f'<li{cv(t)}>{dic(i, 34, "#05284A")}<span><h4>{nm}</h4><p>{d}</p></span></li>' for i, t, nm, d in ways)
+         + "</ol></div>")
 sec("custom", head("Consistency where it matters", two("Standard vs", "customised"))
     + f'<div class="pt-std">{stdbox("What stays standard", "layers", "sky", "s", std)}{stdbox("What we customise", "sliders", "olive", "c", cus)}</div>'
-    + '<div class="pt-ways klw-card"><ul>' + "".join(f"<li{cv(t)}>{bic(i, t, 38)}<b>{nm}</b></li>" for i, t, nm in ways) + "</ul>"
-    + ext(CUSTOM, wlabel, "klw-gband__btn pt-ways__btn") + '</div>')
+    + opt("A", "Five cards: number, icon, the way and a line; the heading and the button above them", waysA)
+    + opt("B", "A stepper: five numbered steps on one line, the button under them", waysB)
+    + opt("C", "A navy panel: the heading and the button left, the five ways as rows right", waysC))
 
 # ================================================================ §15 FACILITATORS: 6 cards 3 × 2 (icon left · title · line) + a cream band
 crit = [("cap", "sky", "Deep leadership expertise", "Experienced professionals with a strong track record in leadership development."),
@@ -604,6 +624,13 @@ sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-0
 <div class="pt-btns pt-ctas">{ext(HUB, "Explore corporate courses", "pt-btn pt-btn--fill")}{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div>
 <ul class="pt-serv">{"".join(f"<li>{dic(i, 28, '#03203D')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
+
+# ================================================================ the global KTI footer (Tweaks 3 follow-up, user 2026-12-08: "Add the site-wide kti
+# footer"): the site's own footer is one © line (as on the lunch mother page), so the page carries the global footer
+# (shared/rules/footer.md, kti_starter.site_footer, the lunch page's categories) and hides the theme's footer on this page only
+FCATS = [("Leadership Training", "1916"), ("Communication Skills", "1912"), ("Customer Service", "1914"), ("Mentoring and Coaching", "1917"),
+         ("Problem Solving", "19111"), ("Teamwork and Collaboration", "19114"), ("Personal Development", "19110"), ("Conflict Resolution", "1913")]
+FOOT = ks.site_footer("ml", S, [(n_, f"{HUB}#elementor-tab-title-{k_}") for n_, k_ in FCATS]).replace('class="ml-wrap"', 'class="klw-wrap"')
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md); no enquiry section (user, 2026-12-08)
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
@@ -1717,6 +1744,51 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-serv li,.ml-page .pt-serv li:first-child,.ml-page .pt-serv li+li{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 20px;border:1px solid rgba(214,229,242,.25);border-radius:10px;background:rgba(0,26,51,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:16px;font-weight:600;line-height:1.35;color:#fff}
 @container klw (max-width:1000px){.ml-page .pt-cta__in>.pt-serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:420px){.ml-page .pt-cta__in>.pt-serv{grid-template-columns:minmax(0,1fr)}}
+/* ---------------------------------------------------------------- Tweaks 3 follow-up (user, 2026-12-08: a 4-point list; review-notes.md) */
+/* 1 · card bands with rounded corners (U38 as changed today), still on the content width */
+.ml-page .pt-band,.ml-page .pt-band.klw-gband{border-radius:16px!important;overflow:hidden}
+/* 3 · the ways strip redone. Option A: five cards, the heading and the button above them */
+.ml-page .pt-wa{margin-top:16px}
+.ml-page .pt-wa__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 0 16px}
+.ml-page .pt-wa__h h3{margin:0;font-size:clamp(22px,2cqw,28px);line-height:1.2;color:#032949}
+.ml-page .pt-wa__l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ml-page .pt-wa__l>li{position:relative;margin:0;padding:20px 18px;border-top:4px solid var(--c)}
+.ml-page .pt-wa__l>li::before,.ml-page .pt-wb__l>li::before,.ml-page .pt-wc__l>li::before{display:none}
+.ml-page .pt-wa__n{position:absolute;top:16px;right:18px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:22px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.ml-page .pt-wa h4,.ml-page .pt-wb h4,.ml-page .pt-wc h4{margin:14px 0 6px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:19px;font-weight:700;line-height:1.25;color:#032949}
+.ml-page .pt-wa p,.ml-page .pt-wb__l p{margin:0;font-size:15px;line-height:1.5;color:#535c73}
+@container klw (max-width:1100px){.ml-page .pt-wa__l{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .pt-wa__l>li:last-child{grid-column:1/-1}}
+@container klw (max-width:560px){.ml-page .pt-wa__l{grid-template-columns:minmax(0,1fr)}}
+/* option B: a stepper, five numbered steps on one line, the button under them */
+.ml-page .pt-wb{margin-top:16px;padding:24px 28px 28px}
+.ml-page .pt-wb__t{margin:0 0 20px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#535c73}
+.ml-page .pt-wb__l{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.ml-page .pt-wb__l::after{content:"";position:absolute;z-index:0;left:10%;right:10%;top:31px;height:3px;border-radius:3px;background:linear-gradient(90deg,#c4542c,#1870bc,#687c2c,#c08c1c,#008880)}
+.ml-page .pt-wb__l>li{position:relative;z-index:1;margin:0;text-align:center}
+.ml-page .pt-wb__c{position:relative;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px #fff,0 10px 20px -10px var(--c)}
+.ml-page .pt-wb__c i{position:absolute;top:-4px;right:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#032949;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:13px;font-style:normal;font-weight:800;color:#fff}
+.ml-page .pt-wb__b{margin:24px 0 0;text-align:center}
+@container klw (max-width:900px){.ml-page .pt-wb__l{grid-template-columns:minmax(0,1fr);gap:16px}
+ .ml-page .pt-wb__l::after{left:31px;right:auto;top:32px;bottom:32px;width:3px;height:auto;background:linear-gradient(180deg,#c4542c,#1870bc,#687c2c,#c08c1c,#008880)}
+ .ml-page .pt-wb__l>li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;text-align:left}
+ .ml-page .pt-wb__c{grid-row:span 2}.ml-page .pt-wb h4{margin:6px 0 4px}.ml-page .pt-wb{padding:20px 18px}}
+/* option C: a navy panel, the heading and the button left, the five ways as rows right */
+.ml-page .pt-wc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center;margin-top:16px;padding:32px;border-radius:16px;background:linear-gradient(105deg,#001a33 0,#002444 52%,#0b3d6b 100%);color:#fff}
+.ml-page .pt-wc .klw-eyebrow{color:#f2b94b}.ml-page .pt-wc .klw-eyebrow::before{background:#f2b94b}
+.ml-page .pt-wc__h h3{margin:0;font-size:clamp(24px,2.4cqw,32px);line-height:1.15;color:#fff}
+.ml-page .pt-wc__h>p:not(.klw-eyebrow){margin:12px 0 20px;font-size:16px;line-height:1.55;color:#d6e2ee}
+.ml-page .pt-wc__l{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ml-page .pt-wc__l>li{display:flex;align-items:center;gap:16px;margin:0;padding:12px 16px;border:1px solid rgba(214,229,242,.2);border-left:3px solid var(--c);border-radius:12px;background:rgba(255,255,255,.06)}
+.ml-page .pt-wc h4{margin:0 0 2px;color:#fff}
+.ml-page .pt-wc__l p{margin:0;font-size:15px;line-height:1.45;color:#d6e2ee}
+@container klw (max-width:900px){.ml-page .pt-wc{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
+/* 4 · the global KTI footer in the page (the theme's one-line footer hidden on this page) */
+.ml-page{--bf:Inter,system-ui,sans-serif;--hf:"Bricolage Grotesque",Inter,sans-serif;--n:#032949}
+.ml-page .ml-footer{border-top:1px solid #e3e3e3}
+.ml-page .ml-footer ul{margin:0;padding:0;list-style:none}
+.ml-page .ml-footer li::before{display:none}
+.ml-page .ml-fcol h3{color:#032949}
+@container (max-width:960px){.ml-page .ml-fgrid{column-gap:32px}}
 """
 
 JS = r"""<script>
@@ -1764,11 +1836,12 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 MASK = ("transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,"
         "rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,"
         "rgba(0,0,0,.996) 50.8%,#000 55%")
-CSS = (REFCSS + NG + ca.css(".ml-page")).replace("__TILE__", TILE).replace("__MASK__", MASK)   # + the Style D banner CSS (Tweaks 2)
+CSS = (REFCSS + NG + ca.css(".ml-page") + ks.footer_css("ml", accent="#C4542C")
+       + "body:has(.ml-page) #colophon{display:none!important}\n").replace("__TILE__", TILE).replace("__MASK__", MASK)   # + the Style D banner CSS (Tweaks 2)
 assert "__TILE__" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 
 # ---------------------------------------------------------------- write: ONE html widget (no form: kti.elEncode takes a page without markers as one HTML widget)
-page = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>\n" + JS + "\n"
+page = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf">\n' + "\n".join(H1) + "\n" + FOOT + "\n</div>\n" + JS + "\n"
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
