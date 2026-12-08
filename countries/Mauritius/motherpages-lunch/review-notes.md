@@ -1,5 +1,25 @@
 # Mauritius · Lunch mother page · review notes
 
+## Tweaks 3 (2026-12-08) · session *MP Lunch Talks · Tweaks 3* · draft 31356, sha 8c2117f1f2417c25 → dd4ed0f71956b46c → 67e9a9f75997adc5
+1. `#mlt-areas` *"Option A"* → the area cards with counts (4 × 2) kept, their label gone; B (colour tiles) and C (area
+   index) and their CSS removed.
+2. `#mlt-topics` *"Remove the number (232) in the header"* → "All Lunch & Learn Topics" (the 232 stays in the facts).
+3. `#mlt-facts` *"like the current appearance, but remove the image, change the topic areas from pills, and the image in
+   the background with a blur. Don't enclose in a card"* → the card stays as **Option A**; two new full-width bands under
+   it, each with no card: the same photo (stand-in 22287, slot **BG-02**) blurred behind a navy gradient, the pill, H2,
+   orange rule and the same 2-column profile grid on the left, the 8 areas on the right after a hairline: **B · count
+   bars** (name, count, a bar sized to the count, max 46) · **C · count index** (2 × 4: big count in a light area tint
+   over a 3px area-colour line, the name beside it). Both filter the directory (tested: Productivity 18, Sales 20). The
+   overlay was lightened once after a look (.93/.82/.74 → .88/.72/.60, blur 14px; small labels `#DCE4F0`, ≥ 4.5:1 at the
+   brightest point). **Pick one.**
+
+Saved: the saved page edited as text → bridge → `kti.put` **dd4ed0f71956b46c**; then the overlay by `kti.edit` →
+**67e9a9f75997adc5**. `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean but the 768 footer (on purpose).
+
+**Still open** (each with its default): the facts option (A) · the earlier list (fonts, card titles, help button label,
+KTI tagline, stand-ins 22378 and 22287 until Stage 4; if B or C is picked, its BG-02 backdrop gets a prompt in
+`image-prompts.md` or reuses IMG-02's photo).
+
 ## Tweaks 2 (2026-12-08) · session *MP Lunch Talks · Tweaks 2* · draft 31356, sha c3bdae04c5efb56d → 7c3584de5ef2ba15 → ad980dbf34ff4905
 1. *"All sections should not have rounded corners"* → U38 applied: the aqua, navy and sand bands run edge to edge with
    square corners (no inset, no drop shadow; aqua and sand keep a hairline top and bottom). Cards inside keep theirs.

@@ -89,5 +89,11 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 - **Facts:** "At a Glance" after the Nigeria About Us company profile: a white card on the navy band, photo (IMG-02) with
   a figure badge, pill, H2, orange rule, a 2-column icon / label / value grid, area chips.
 
+## Changed in review (Tweaks 3, 2026-12-08)
+- **Area strip:** A, area cards with counts (4 × 2 white cards, tinted icon square, name, "n topics", arrow, area colour
+  along the foot).
+- **Library head:** "All Lunch & Learn Topics", no count.
+
 ## In review: the user picks next round
-- Area strip: A area cards with counts · B colour tiles in one row · C a heading beside an area index.
+- Facts: A the At a Glance card (photo left) · B no card, blurred photo backdrop, areas as count bars · C the same
+  backdrop, areas as a count index.
