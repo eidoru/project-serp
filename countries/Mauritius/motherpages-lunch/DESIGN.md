@@ -67,7 +67,8 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 ## Changed in review (Tweaks 1, 2026-12-08)
 - **Hero search:** a suggestion list under the field (suggested searches on focus; areas, talks and "See all" while
   typing) and a "Try:" row of four searches.
-- **Library:** a spin-off of Nigeria's leadership course list (user): the areas down the left (sticky), numbered talk
+- **Library:** a spin-off of Nigeria's leadership course list (user): the areas down the left (not sticky since
+  Tweaks 4: as tall as the list, it stays level with it), numbered talk
   cards in columns of 8 with an area-colour edge and orange numbers, a page at a time (3 / 2 / 1 columns), arrows + dots.
 - **Facts:** bento tiles (the user's pick of six): 230+ as one big gradient tile, the other three figures and the three
   phrases as glass tiles round it.

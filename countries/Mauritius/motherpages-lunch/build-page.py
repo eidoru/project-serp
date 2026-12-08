@@ -400,7 +400,8 @@ OWN = r"""
 .mlt-page .mlt-libhead>div{flex:1 1 480px;min-width:0}
 .mlt-page .mlt-dir__search{flex:0 1 400px;min-width:0}
 .mlt-page .mlt-dir{display:grid;grid-template-columns:288px minmax(0,1fr);gap:24px;align-items:start}
-.mlt-page .mlt-dir__side{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px;padding:12px;background:#fff;border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--sh)}
+/* not sticky (Tweaks 4, user 2026-12-08): the sidebar is as tall as the list, so sticky only slid it 60px against the list */
+.mlt-page .mlt-dir__side{display:flex;flex-direction:column;gap:4px;padding:12px;background:#fff;border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--sh)}
 .mlt-page .mlt-dir__fb{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:0;border-radius:var(--rc);background:transparent;font:600 15px/1.3 var(--bf);color:var(--deep);text-align:left;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .mlt-page .mlt-dir__fb svg{width:24px;height:24px}
 .mlt-page .mlt-dir__fb b{min-width:32px;padding:2px 8px;border-radius:999px;background:var(--band);font-size:13px;font-weight:700;text-align:center;color:var(--muted)}

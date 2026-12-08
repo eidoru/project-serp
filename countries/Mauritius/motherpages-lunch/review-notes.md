@@ -15,6 +15,14 @@ Settled at sign-off: fonts → Plus Jakarta Sans 800 + Inter · the two shortene
 cards became the directory in Tweaks 1) · help cards → the full-width aqua band (B2) · help button → "Explore Customised
 Training" · the KTI tagline → moot (not on the page since side-card A) · stand-ins → kept (Stage 4 skipped).
 
+## Tweaks 4 (2026-12-08) · session *MP Lunch Talks · Tweaks 4* · live 49, sha fd6bcd68cfda395c → 8ded6c9600060d33
+1. *"When I click on a Topic Area in At a Glance, the sidebar in the directory changes position."* Cause: the area
+   sidebar was `position:sticky; top:96px`, but since Tweaks 2 it is fixed at the list's height (536px) while its column
+   (list + pager) is 596px, so it had 60px of sticky travel. Below the directory it rested 60px lower than the list, and
+   the smooth scroll up to the directory slid it back (measured 60 → 0); a plain scroll through the directory did the
+   same. Fix: no `position:sticky` (live 49 and `build-page.py`); it now stays level with the list (offset 0 through the
+   jump and any scroll, 1440 and 1920). One-off (a fix of the build's own rule): `review-notes.md` and `DESIGN.md` only.
+
 ## Tweaks 3 (2026-12-08) · session *MP Lunch Talks · Tweaks 3* · draft 31356, sha 8c2117f1f2417c25 → dd4ed0f71956b46c → 67e9a9f75997adc5
 1. `#mlt-areas` *"Option A"* → the area cards with counts (4 × 2) kept, their label gone; B (colour tiles) and C (area
    index) and their CSS removed.
