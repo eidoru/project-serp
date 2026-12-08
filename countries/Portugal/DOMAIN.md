@@ -110,7 +110,7 @@ otherwise; note any other answer here with its date.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | stage 1 (section map written 2026-12-08, waiting for approval) |
+| Status | stage 1 (section map approved 2026-12-08; the build is next) |
 | Page title (= H1) | Leadership Training Courses in Portugal |
 | Live page URL | https://portugal.knowlesti.com/leadership-training-courses-in-portugal/ |
 | Live post ID | **5008** (publish, slug `leadership-training-courses-in-portugal`, modified 2026-11-23, 14 revisions, rawSha `abd5f350f7bd3ad2`; read 2026-12-08); never edited until the user says "push to live" |
@@ -120,7 +120,8 @@ otherwise; note any other answer here with its date.
 | Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://portugal.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | **9254** "Leadership Enquiry (Portugal)" (2026-12-08, Stage 0 N6): the Nigeria leadership form 11723 (`shared/tools/.bridge/form-ng-11723.json`, sha 6121c461453ae551, the Afghanistan reference format, as Mauritius 31313) localised: name, slug `leadership-enquiry-portugal`, subject *Leadership Training Enquiry (Portugal)*, Contact Number `pt`, from Knowles Training Institute Portugal · it@ssgc.group (the WP Mail SMTP sender), to contact@knowlesti.sg, the email's green `#0f6b4f` → navy `#032949` (cream `#f8f4ec`, lines `#e7e1d6`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA (v2 keys already set on the site) · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file field for field (sha ed3be9aa75f53a39). Imported by hand in Forminator's Import popup (`kti.formImport` threw "did not open": ideas #41). On no page yet. The other forms (Lunch Talk 6783, 21st Century Skills 6730, Customized 6712) stay as they are |
+| Enquiry on the page | **None** (user, 2026-12-08, at the section map: *"To answer 13, it should redirect to contact instead."*): no form, no enquiry section; every enquiry button opens `/contact/` in a new tab, as Mauritius and Seychelles. The page is ONE Elementor HTML widget; `check-page.py --no-form` |
+| Enquiry form ID | **9254** "Leadership Enquiry (Portugal)" (2026-12-08, Stage 0 N6): the Nigeria leadership form 11723 (`shared/tools/.bridge/form-ng-11723.json`, sha 6121c461453ae551, the Afghanistan reference format, as Mauritius 31313) localised: name, slug `leadership-enquiry-portugal`, subject *Leadership Training Enquiry (Portugal)*, Contact Number `pt`, from Knowles Training Institute Portugal · it@ssgc.group (the WP Mail SMTP sender), to contact@knowlesti.sg, the email's green `#0f6b4f` → navy `#032949` (cream `#f8f4ec`, lines `#e7e1d6`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA (v2 keys already set on the site) · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file field for field (sha ed3be9aa75f53a39). Imported by hand in Forminator's Import popup (`kti.formImport` threw "did not open": ideas #41). **Unused** since the section map's approval (stays in Forminator; deleting it needs the user's OK; the lunch mother page may copy it). The other forms (Lunch Talk 6783, 21st Century Skills 6730, Customized 6712) stay as they are |
 | Leadership courses | **44**, all 200 with content (`kti.siteCheck`, 2026-12-08): `motherpages-leadership/course-catalogue.md`. The same 44 courses as Nigeria and Mauritius (the same slugs, country swapped), so Nigeria's 9 areas and levels are used; lines = the first sentence of 5008's descriptions |
 | Map | none (the Portugal leadership mock-ups show no map: §11 is a Lisbon photo, 4 cards and 2 tiles; Stage 1, 2026-12-08) |
 | Related topics (§19) | the corporate hub `/corporate-training-courses-in-portugal/` (200, 2026-12-08) has 14 Elementor tabs `#elementor-tab-title-1911` … `-19114` (Career · Communication 1912 · Conflict Resolution · Customer Service · Facilitation · Leadership · Mentoring & Coaching 1917 · Marketing · Organisational Level 1919 · Personal Development 19110 · Problem Solving & Decision Making 19111 · Sales · Strategy Tools 19113 · Teamwork and Collaboration 19114) |
@@ -137,5 +138,7 @@ otherwise; note any other answer here with its date.
 - 2026-12-08 (user, Intake, section map Q1): *"Use the mock-up's layouts but find a mix between the mock-up's finish
   and Nigeria's finish, in Portugal's colours of course."*: the mock-ups' layouts; the finish a mix of both
   (`motherpages-leadership/DESIGN.md` → Look).
+- 2026-12-08 (user): *"To answer 13, it should redirect to contact instead. Aside from that, approve the defaults no form."*
+  Section map approved, every other default; no enquiry form or section on the page.
 
 ---

@@ -1,5 +1,9 @@
 # Portugal · Leadership mother page · section map
 
+Approved: 2026-12-08 (user: *"To answer 13, it should redirect to contact instead. Aside from that, approve the defaults no
+form."*): Q1 as answered (a mix of finishes), Q13 no form (every enquiry button → `/contact/` in a new tab), every other open
+question takes its default.
+
 Stage 1, 2026-12-08. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), **renumbered into page
 order** (open question 12): the user's `Template 1, 5, 2, 4, 3, 6, 7.png` (`~/Downloads/Portugal motherpages-leadership/`)
 → `template-1…7`. The sections come in that order (the checklist's 01–21), then the enquiry. Courses:
@@ -44,7 +48,7 @@ other mother pages (open question 9).
 ## Sections
 **§1 Hero** (`ml-hero`, 1-s01) · no eyebrow (the mock-up has none) · H1 · subtitle (gold) "Build better leaders. Drive
 real business results." · intro (mock-up) · **Browse all courses** → `#ml-catalogue` · **Help me choose a course** →
-`#ml-enquire` · tiles: **44 courses** (mock-up "20") · All levels · 3 formats: onsite / virtual / blended · Customised
+Contact (new tab) · tiles: **44 courses** (mock-up "20") · All levels · 3 formats: onsite / virtual / blended · Customised
 to your organisation · trust line "Trusted by 500+ organisations across Portugal" **dropped** (Q2). IMG-01.
 
 **§2 What is leadership training for organisations?** (`ml-what`, 1-s02) · the mock-up's 2 paragraphs · 4 cards Lead
@@ -58,7 +62,7 @@ link to a real course: Leadership effectiveness → **Foundations of Leadership*
 Team performance → **Leading High-Performance Teams** · People development → **Coaching and Mentoring Skills**
 ("Coaching for Leaders") · Change & transformation → **Change Management and Leadership** ("Leading Change") ·
 Communication → **Leadership Communication** · Strategy & business impact → **Strategic Leadership** · band "Not sure
-which course is right?" + line + **Get a recommendation** → `#ml-enquire`.
+which course is right?" + line + **Get a recommendation** → Contact (new tab).
 
 **§4 Featured leadership courses** (`ml-featured`, 2-s01) · the mock-up's 6, all real, tags and audiences as drawn,
 catalogue levels: Foundations of Leadership (Foundation) · Leadership Communication (Intermediate) · Strategic
@@ -93,7 +97,7 @@ capability."** + line + **Explore leadership courses** → `#ml-catalogue` (D8: 
 
 **§10 Workplace applications** (`ml-applications`, 4-s01) · intro (mock-up) · 6 cards, 4 ticks each, as the mock-up:
 HR · Finance & accounting · Sales & marketing · Operations · Customer service · Leadership and strategy · band +
-**Discuss your use cases** → `#ml-enquire`. No photo (the mock-up has none).
+**Discuss your use cases** → Contact (new tab). No photo (the mock-up has none).
 
 **§11 Leadership training in the Portugal context** (`ml-local`, 4-s02) · intro (mock-up) · IMG-02 · 4 cards:
 Industry-relevant examples ("scenarios drawn from Portuguese workplaces"; mock-up "real cases": not on record) ·
@@ -110,7 +114,7 @@ face, across Portugal" · "A reply within 1 working day" · "Clear course and le
 **§13 Programme formats and duration** (`ml-formats`, 5-s01) · the mock-up's table as drawn: Lunch and learn 30–60
 minutes · Half-day 3–4 hours · 1-day 6–7 hours · 2-day 2 × 6–7 hours · Multi-session 3–6 sessions (over weeks) · Custom
 pathway flexible (e.g. 1–12 weeks); best for, delivery chips, key benefits (mock-up); no prices · band "Help me choose
-the right format" + **Help me choose the right format** → `#ml-enquire`.
+the right format" + **Help me choose the right format** → Contact (new tab).
 
 **§14 Standard vs customised** (`ml-custom`, 5-s02) · the 2 lists (5 + 5, mock-up) · 5 steps Contextualise ·
 Personalise · Localise · Align · Measure · **Discuss customised training** → the Customized page
@@ -119,7 +123,7 @@ Personalise · Localise · Align · Measure · **Discuss customised training** �
 **§15 Expert facilitators** (`ml-facilitators`, 5-s03) · the mock-up's 6: Deep leadership expertise · Real-world
 perspective · Skilled at creating impact · **Cultural and local insight** ("facilitators who understand the Portuguese
 business context and culture"; Q3) · The right fit for your needs · A collaborative partner · band "We match the right
-facilitators to your goals." + line + **Find the right facilitator** → `#ml-enquire`.
+facilitators to your goals." + line + **Find the right facilitator** → Contact (new tab).
 
 **§16 Testimonials** (`ml-testimonials`, 6-s01) · intro "Real feedback from organisations that have trained with
 Knowles Training Institute." (mock-up "Trusted by organisations … across Portugal": not on record) · the mock-up's 3
@@ -152,17 +156,18 @@ What skills does it develop? **Selection** How do I choose the right course? · 
 do we know which is right? **Commercial and logistics** What affects the cost? (format, numbers, customisation; no
 prices) · Can you deliver training at our premises? (onsite across the 42 places, virtual or blended) · What are the
 booking steps? (reply within 1 working day; no invented lead times) · band "Still have a question?" + **Ask us
-anything** → `#ml-enquire`.
+anything** → Contact (new tab).
 
 **§21 CTA** (`ml-cta`, 7-s03) · H2 "Build stronger leaders with leadership training in Portugal" · intro (mock-up) · 3
 points: **44 leadership courses** (mock-up "500+ organisations") · Practical and relevant · Experienced facilitators ·
-**Explore our corporate training courses** → the hub · **Get a recommendation** → `#ml-enquire` · 4 service points
+**Explore our corporate training courses** → the hub · **Get a recommendation** → Contact (new tab) · 4 service points
 (mock-up): Fast response · Tailored recommendations · Flexible delivery · End-to-end support. BG-02.
 
-**— Enquiry** (`ml-enquire`; Add: the mock-ups have no form) · after the CTA · "Let's plan training for your leaders"
-(the reference's format) · Forminator **9254** "Leadership Enquiry (Portugal)" (Name · Email · Contact Number (+351) ·
-Message · Consent · reCAPTCHA · Submit enquiry) · contact panel: contact@knowlesti.sg, reply within 1 working day, no
-phone line · Elementor: HTML widget · shortcode widget · HTML widget (Q13).
+**— Enquiry** · **none** (user, 2026-12-08, Q13: *"it should redirect to contact instead"*): no form and no enquiry
+section, as the Mauritius and Seychelles mother pages. Every enquiry button (§1 Help me choose a course, §3, §10, §13, §15,
+§20, §21 Get a recommendation) opens the site's Contact page `/contact/` **in a new tab** (`target="_blank" rel="noopener"`).
+The page is ONE Elementor HTML widget (no shortcode widget); `check-page.py --no-form`. Form 9254 stays in Forminator,
+unused (deleting it needs the user's OK; the lunch page may copy it).
 
 **§22 Footer** (7-s04) · not built: the site's own footer (Q8). The mock-up's footer (© 2025, Privacy · Terms ·
 Accessibility · Cookies · Legal disclaimer · Trademarks) is dropped.
@@ -193,6 +198,12 @@ Accessibility · Cookies · Legal disclaimer · Trademarks) is dropped.
 12. **Mock-up order**: default the checklist's order, which is the user's files 1, 5, 2, 4, 3, 6, 7 (each file's
     closing band leads into the next that way). Alternative: the files' own numbers (featured courses and the catalogue
     would then come after the facilitators).
-13. **Enquiry form**: default the job guide's: form 9254 in an enquiry section after the CTA, every recommendation
+13. **Enquiry form** → **Answered 2026-12-08** (user): no form, every enquiry button → `/contact/` in a new tab. Was: default the job guide's: form 9254 in an enquiry section after the CTA, every recommendation
     button → `#ml-enquire`. Alternative (as Mauritius and Seychelles): no form, every enquiry button → `/contact/` in a
     new tab (form 9254 then stays unused in Forminator).
+
+Settled at approval (2026-12-08): 2 no statistics · 3 "Experienced facilitators who understand the Portuguese business
+context" · 4 the 3 knowlesti.sg reviews (SIM, Global PSA, FrieslandCampina) · 5 no §14 photo · 6 example programmes with
+the 3 landscape photos · 7 no brochure · 8 the site's own footer · 9 the live title and slug kept, Yoast description +
+keyphrase at the push · 10 Nigeria's 9 areas · 11 the draft's title and slug as above · 12 the checklist's order (files 1,
+5, 2, 4, 3, 6, 7) · 13 no form, `/contact/` in a new tab.
