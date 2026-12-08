@@ -1,5 +1,13 @@
 # Mauritius · Lunch mother page · review notes
 
+Signed off: 2026-12-08 (user: "I signed off the tweaks. Continue.") · draft 31356 sha 4a8edb29348a7256 (checked; live 49
+untouched, rawSha 636f46040edef3d4 = the backup's)
+Stage 4 skipped: 2026-12-08 (user: "Skip the photo session"): the stand-ins stay (22378 hero, 22287 facts backdrop slot
+BG-02); no image-prompts.md, no featured image. Not pushed: the push waits for the user's "push to live".
+Settled at sign-off: fonts → Plus Jakarta Sans 800 + Inter · the two shortened card titles → moot (the 4 × 4 library
+cards became the directory in Tweaks 1) · help cards → the full-width aqua band (B2) · help button → "Explore Customised
+Training" · the KTI tagline → moot (not on the page since side-card A) · stand-ins → kept (Stage 4 skipped).
+
 ## Tweaks 3 (2026-12-08) · session *MP Lunch Talks · Tweaks 3* · draft 31356, sha 8c2117f1f2417c25 → dd4ed0f71956b46c → 67e9a9f75997adc5
 1. `#mlt-areas` *"Option A"* → the area cards with counts (4 × 2) kept, their label gone; B (colour tiles) and C (area
    index) and their CSS removed.

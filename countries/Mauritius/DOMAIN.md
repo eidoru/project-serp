@@ -131,7 +131,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (draft) |
+| Status | done 2026-12-08 (Stage 4 skipped: stand-in photos kept, user) |
 | Page title (= H1) | Lunch & Learn Talks in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ |
 | Live post ID | **49** (publish, title "Lunch Talks in Mauritius", slug `lunch-talks-in-mauritius`, modified 2024-06-05, 215 revisions, rawSha `636f46040edef3d4`; read 2026-12-08); never edited until the user says "push to live" |
@@ -147,7 +147,7 @@ otherwise; note any other answer here with its date.
 | Map | none (the lunch mock-ups show no map, 2026-12-08) |
 | Published figures | home page (2026-12-08): "500+ Organisations (Trained)", "10+ Locations Across Mauritius", "1500+ Courses", "Onsite, virtual & blended", FAQ "Lunch talks run from 30 to 120 minutes" and "1 to 25 participants"; the hub: "60 minutes long", longer 2, 3 or 4 hours. "50,000+ professionals trained" is published nowhere |
 | Stand-ins (this page) | hero **22378** (`mauritius_corporate_collaboration_right_aligned.webp`, 1672×941: three colleagues at a laptop, a mountain behind) · help panel strip **22287** (`golden_hour_waterfront_marina_in_port_louis.webp`, 1672×941: Port Louis waterfront, no people); neither is on the leadership draft (2026-12-08) |
-| Final images | |
+| Final images | **Stage 4 skipped** (user, 2026-12-08: "Skip the photo session"): stand-ins 22378 (hero) and 22287 (facts backdrop, slot BG-02) stay; a later photo round needs the user's word |
 | Featured image · Yoast | live 49: no featured image; Yoast title, description, keyphrase empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
