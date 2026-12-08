@@ -1,0 +1,44 @@
+# Portugal · Leadership mother page · review notes
+
+## Stage 2 · first build (2026-12-08, session *MP Leadership Training · 2 Build*)
+Draft **9267**, sha `b1c48e87eff2350f`. `kti.layoutAt` (preview, signed in) clean at 320 / 375 / 768 / 1440 / 1920; 48 links
+200 (checked one by one: all at once gave Cloudflare 522s); accordion and FAQ one open at a time; the 7 Contact buttons open
+in a new tab. Compared with each mock-up section (`templates/`, page order 1, 5, 2, 4, 3, 6, 7) at 1440:
+
+| § | Section | Verdict |
+|---|---|---|
+| 1 | Hero | **matches** (navy, serif H1, gold subtitle, photo right fading in, azulejo at the top, 4 tiles split by rules) · *differs on purpose*: no trust line "500+ organisations" (Q2), "44 courses" (not 20), no arrows in the buttons (U32), "Help me choose a course" → `/contact-us/` |
+| 2 | What is | **matches** (copy left, 4 square cards, the 3 × 2 fact strip, the link) · *differs*: typical duration "Half a day to 5 days" (the real range) |
+| 3 | Problems | **matches** · *differs*: every link a real course (Foundations of Leadership, Leading High-Performance Teams, Coaching and Mentoring Skills, Change Management and Leadership, Leadership Communication, Strategic Leadership) |
+| 4 | Featured | **matches** (the mock-up's 6, all real; catalogue levels) |
+| 5 | Catalogue | **matches** the accordion (navy open bar, 4-up course cards, one open at a time) · *differs*: Nigeria's 9 areas, 44 courses (Q10); a one-line intro; each area's line inside its panel |
+| 6 | Who it's for | **matches** (3 tinted columns, level pills, numbered courses with chips) · *differs*: the legend is a plain card, not a band (U34: no button); real courses replace "Performance Coaching", "Co-creating Your Leadership Legacy", "Leading Transformation" |
+| 7 | Compare | **matches** (real table, navy head row); phones: 4 stacked cards |
+| 8 | Journey | *differs on purpose*: the 5 steps run down a coloured line through numbered circles, beside the Outcomes card (U26: five cards across beside it would be under 170px wide); 6 outcomes (checklist), framed as aims |
+| 9 | Skills | **matches** (6 tall cards, chips; the cream band with the Lisbon photo and tile) · *differs*: "Responsible leadership" (mock-up "Responsible Use", chip Advanced); the band gets an "Explore leadership courses" button (D8) |
+| 10 | Applications | **matches** (6 cards, 4 ticks; the ticks share rows) · *differs*: the band has a title and line beside the button (D8) |
+| 11 | Portugal context | **matches** (photo from the page's left edge, 4 cards, 2 solid tiles) · *differs*: tiles "44 leadership courses" / "42 places across Portugal" (no invented 1,000+ / 30+, Q2); "Experienced facilitators" (Q3); the 10 towns + "32 more places"; the photo has rounded right corners instead of a fade |
+| 12 | Delivery | **matches** the 5 steps with arrows in the gaps · *differs*: "What you can expect" sits under the steps (U26: beside them the cards would be too narrow), 7 points (checklist) |
+| 13 | Formats | **matches** (table, navy head, chips, the band); no prices |
+| 14 | Standard vs customised | **matches** (2 panels, the 5 icon steps + coral button + tile) |
+| 15 | Facilitators | **matches** · *differs*: the band gets a "Find the right facilitator" button (D8) |
+| 16 | Testimonials | *differs on purpose*: the 3 real knowlesti.sg reviews word for word, as this site's Customized page quotes them (Q4); no statistics tiles (Q2); "Read all reviews" → knowlesti.sg |
+| 17 | Training in practice | **matches** (photo heads, the title over the photo with a text-shadow, 4 labelled rows) · *differs*: tag "Example programme", the Application rows describe the programme (no claimed results, Q6) |
+| 18 | Insights | **matches** · *differs*: no "Read insight" links (no real articles) |
+| 19 | Related | **matches** (6 cards) · *differs*: the hub's real categories and tabs; "Problem solving & decisions" shortened (U14); no brochure band (Q7) |
+| 20 | FAQ | *differs on purpose*: the starter's two columns of five (job guide), the mock-up's 4 groups set the order; the band "Still have a question?" |
+| 21 | CTA | **matches** (navy, centred serif H2, 3 points, coral + white buttons, 4 service points, Lisbon at both sides) · *differs*: "44 leadership courses" (not 500+), no arrows (U32) |
+| 22 | Footer | the site's own footer (Q8) |
+
+Stage 2 fixes before this sha (first report): hero H1 box off the photo (headingOverPhoto), hero and CTA padding 24px (D2),
+the formats head wrapping at 768 (was cut off), shared rows for the application ticks, the context cards and the review
+footers, top-aligned practice rows, the formats column widths.
+
+Seen, not ours: in the signed-in preview the theme footer's logo shows its alt text ("knowles logo"); the console has one
+`ERR_BLOCKED_BY_CLIENT` (the browser pane's blocker). Not part of this page.
+
+**Still open** (each with its default, applied):
+1. **Contact link:** the section map says `/contact/`, but on this site `/contact/` 301-redirects to a lunch talk page; the
+   7 buttons link `/contact-us/` (the real Contact Us page, in the site menu). Recorded in `DOMAIN.md` → URLs.
+2. **Stand-ins:** 6593, 6582 and 6594 were too narrow for their slots → 6639 (§17 card 1) and 6641 (§9 band, CTA). The final
+   photos come at Stage 4 (`image-prompts.md`).

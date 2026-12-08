@@ -166,7 +166,8 @@ points: **44 leadership courses** (mock-up "500+ organisations") · Practical an
 **— Enquiry** · **none** (user, 2026-12-08, Q13: *"it should redirect to contact instead"*): no form and no enquiry
 section, as the Mauritius and Seychelles mother pages. Every enquiry button (§1 Help me choose a course, §3, §10, §13, §15,
 §20, §21 Get a recommendation) opens the site's Contact page `/contact/` **in a new tab** (`target="_blank" rel="noopener"`).
-The page is ONE Elementor HTML widget (no shortcode widget); `check-page.py --no-form`. Form 9254 stays in Forminator,
+The page is ONE Elementor HTML widget (no shortcode widget); `check-page.py --no-form`. **Stage 2 (2026-12-08):** on this site `/contact/` 301-redirects to a lunch talk page, so the buttons link the real
+Contact Us page `/contact-us/` (`DOMAIN.md` → URLs). Form 9254 stays in Forminator,
 unused (deleting it needs the user's OK; the lunch page may copy it).
 
 **§22 Footer** (7-s04) · not built: the site's own footer (Q8). The mock-up's footer (© 2025, Privacy · Terms ·
