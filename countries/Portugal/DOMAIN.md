@@ -156,7 +156,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | section map written 2026-12-08 (Intake) |
+| Status | section map approved 2026-12-08 |
 | Page title (= H1) | Corporate Training Courses in Portugal |
 | Live page URL | https://portugal.knowlesti.com/corporate-training-courses-in-portugal/ |
 | Live post ID | **59** (publish, title "Corporate Training Courses in Portugal", slug `corporate-training-courses-in-portugal`, modified 2026-08-06, 51 revisions, rawSha `9e7406b34cc4bc06`; read 2026-12-08); never edited until the user says "push to live". A stray draft **6801** with the same title exists (built outside this project; left alone) |
@@ -178,5 +178,6 @@ otherwise; note any other answer here with its date.
 - 2026-12-08 (user, Intake command): *"/motherpages-corporate Portugal Just copy the style and look of the leadership page
   draft for Portugal."*: the look is the leadership **draft** 9267, section by section; so no form (the draft has none) and
   no map (the draft has none).
+- 2026-12-08 (user, at the Intake checkpoint): *"Approve, build next"*: the section map and its 9 open defaults.
 
 ---

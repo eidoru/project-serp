@@ -1,5 +1,7 @@
 # Portugal · Corporate mother page · section map
 
+Approved: 2026-12-08 (user: *"Approve, build next"*): every open question takes its default.
+
 Stage 1, 2026-12-08 (Intake, session *MP Corporate Training · 1 Intake*). **No mock-ups** for this product. **Look:** the
 **Portugal leadership mother page draft 9267** (user 2026-12-08: *"Just copy the style and look of the leadership page
 draft for Portugal."*), section by section, in its own parts and finish (`DESIGN.md`): navy hero and CTA with the photo
@@ -93,3 +95,8 @@ Card bands: §3 · §9 · §10 · §13 · §15 (the leadership draft's); tinted 
 8. **Map**: none, as the leadership draft.
 9. **Hero eyebrow**: the product's "Corporate training for Portuguese organisations" in gold (default). Alternative:
    none, as the leadership draft's hero.
+
+Settled at approval (2026-12-08): 1 Mauritius' category lines · 2 Nigeria's picks · 3 stand-ins 6642 / 6644 / 6643 · 4 the
+leadership draft's directory, scaled to 280 courses · 5 the catalogue's names · 6 the live title, slug and Yoast title
+kept, description + keyphrase + breadcrumb at the push · 7 no form (buttons → `/contact-us/`, new tab) · 8 no map · 9 the
+hero eyebrow "Corporate training for Portuguese organisations" in gold.
