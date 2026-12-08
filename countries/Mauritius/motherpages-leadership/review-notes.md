@@ -3,7 +3,7 @@
 Signed off: 2026-12-08 (user: "I signed off the layout and tweaks. Proceed") · draft 31314 sha a2159650a00617f6 · live
 7648 untouched, not pushed (the push waits for the user's "push to live").
 Stage 4 skipped: 2026-12-08 (user: "No photo session", session *MP Leadership Training · 3 Photos*): the stand-ins stay
-(22282 hero IMG-01, 22293 local IMG-02, 22281 CTA backdrop BG-01); no image-prompts.md, no featured image. Nothing saved.
+(22282 hero IMG-01 (22277 since Tweaks 5), 22293 local IMG-02, 22281 CTA backdrop BG-01); no image-prompts.md, no featured image. Nothing saved.
 Settled at sign-off: nothing open (every round ended "Still open: nothing") · stand-ins → kept (Stage 4 skipped) · the
 unused form 31313 stays in Forminator (deleting it needs the user's OK).
 Pushed to live: 2026-12-08 (user: "Push to live") · draft 31314 sha a2159650a00617f6 → live 7648 (before: rawSha
@@ -11,6 +11,25 @@ c41f68241d8f92a4 = the backup); live keeps its title, slug and empty Yoast title
 **Check** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): HTTP 200, one H1, 10 FAQs closed, 50 links none bad,
 meta description 132, ogIsHero, 3 stand-ins (kept), no form (by design); layout clean but the footer's 2 × 2 at 768 (on
 purpose). The first fetch answered 522 (Cloudflare) and passed on a re-run.
+
+## Tweaks 5 (2026-12-08) · session *MP Leadership Training · Tweaks 5* · draft 31314, sha 9fff32295cef536a
+
+After Push 1: saved on the draft (live 7648 still a2159650a00617f6 until the next "push to live").
+List (user, 1 item) and what changed:
+1. *§1 hero: "Change the hero image with one that spans the section height and is high quality. The focus of the image
+   should be seen as well."* → stand-in **22282** (`mauritius_corporate_hero`, 1672×941) → **22277**
+   (`mauritius_collaborating_people_1920x1080`: three colleagues at a laptop, Le Morne behind; the sharpest people photo
+   with a Mauritius backdrop in the library; 22279 is the corporate hub's hero). Alt text set. The photo now runs the
+   section's full height, top edge to bottom edge, behind the right of the four fact tiles (they sit above it, z-index 2):
+   `.mu-hero__ph` is placed on `.klw-wrap` (not `.mu-hero__top`), `bottom:-24px`. Focus: `object-position:72% 35%`
+   (the man and the woman on the right clear of the left fade); at ≤1199px (2×2 tiles, a narrow tall strip) `50% 35%`, so
+   the man's face stays in view. The inline focus style moved into the CSS. Two saves: a2159650a00617f6 →
+   403ea0fcc2812496 → **9fff32295cef536a**, Elementor flushed after each.
+**Check** (`kti.report`, signed in, 320 / 375 / 768 / 1440 / 1920): one H1, 10 FAQs closed, no sideways scroll, nothing
+too wide, no spill, no heading over a photo; hero slot 691×582 at 1440, 914×582 at 1920, 369×757 at 768 (hidden ≤767px,
+as before); og:image = the new hero; 50 links, one 522 (Cloudflare) re-checked 200; 768's footer 2×2 flags are on purpose.
+Learned: one-off (this page's photo). The full-height hero is this page's look → `DESIGN.md`.
+Still open: nothing. Push when the user says "push to live".
 
 ## Tweaks 4 (2026-12-08) · session *MP Leadership Training · Tweaks 4* · draft 31314, sha b7c79e5cc9dd38b5
 

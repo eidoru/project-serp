@@ -56,7 +56,8 @@ current look only.
 - **Card bands 2–3 sections apart, never in adjacent sections:** bands in §3, §9, §13, §20 only; §10, §14, §15 end with
   a plain centred row (bold lead-in, line, navy outline button). Bands rounded 16px (U38, user 2026-12-08).
 - **Footer:** the global KTI footer in the page (blue accent `#1554C9`, as the lunch mother page); `#colophon` hidden here.
-- §1 hero: the photo fades in from the left only, no bottom fade.
+- §1 hero: the photo fades in from the left only, no bottom fade. It runs the section's full height, top to bottom, behind
+  the right of the fact tiles (Tweaks 5, user 2026-12-08); focus `72% 35%`, `50% 35%` at ≤1199px (stand-in 22277).
 - §12 "What you can expect": 6 items, two rows of three.
 - §13 formats: the header row as colour-coded column heads (each column's colour as a 4px top bar and a light tint,
   small capitals, the icon in the column's colour; option B of three, the user's pick).
