@@ -150,3 +150,33 @@ otherwise; note any other answer here with its date.
   Section map approved, every other default; no enquiry form or section on the page.
 
 ---
+
+---
+
+# Corporate Mother Page
+| Field | Value |
+|---|---|
+| Status | section map written 2026-12-08 (Intake) |
+| Page title (= H1) | Corporate Training Courses in Portugal |
+| Live page URL | https://portugal.knowlesti.com/corporate-training-courses-in-portugal/ |
+| Live post ID | **59** (publish, title "Corporate Training Courses in Portugal", slug `corporate-training-courses-in-portugal`, modified 2026-08-06, 51 revisions, rawSha `9e7406b34cc4bc06`; read 2026-12-08); never edited until the user says "push to live". A stray draft **6801** with the same title exists (built outside this project; left alone) |
+| Live page builder | Elementor (2026-12-08): 1 toggle widget (14 tabs `#elementor-tab-title-1911` … `19114`, 281 links) + 3 text-editor widgets (the 42 places, generic prose about "sun-kissed shores", "get back to you in less than 1 working day", "give us a call", the Singapore office) + **WPForms 21**. No template set, Astra layout default, no sidebar, title and featured image disabled, no featured image. Yoast title "Corporate Training Courses in Portugal", description *"Boost your team's skills with leading corporate training in Portugal…"*, no keyphrase, no breadcrumb title. Backup: `motherpages-corporate/live-page.json` (file sha b8250e1474a8d89f; `_elementor_data` 542ce32ac461cb4e; content rawSha 9e7406b34cc4bc06 = the first push's `expectLive`) |
+| Draft slug | corporate-training-courses-in-portugal-draft (free: no page of any status has it, 2026-12-08) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://portugal.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **none** (2026-12-08, user: *"Just copy the style and look of the leadership page draft for Portugal"*: the leadership draft 9267 has no form, user 2026-12-08 *"it should redirect to contact instead"*): no form, no enquiry section; every enquiry button opens `/contact-us/` in a new tab (`/contact/` redirects to a lunch talk here). ONE Elementor HTML widget; `check-page.py --no-form`. No form imported (Stage 1 open question; the default needs none) |
+| Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-08): the same course set as Mauritius, Seychelles and Nigeria, so their category names and lines are used; checked against the backup (every tab's links match) |
+| Look | **the Portugal leadership draft 9267** (user, 2026-12-08), read at build time from `motherpages-leadership/build-page.py` (`motherpages-corporate/DESIGN.md`) |
+| Map | none (as the leadership draft: its §11 is a photo, 4 cards and 2 tiles; 2026-12-08) |
+| Final images | |
+| Featured image · Yoast | live 59: no featured image; Yoast title "Corporate Training Courses in Portugal", description set, keyphrase and breadcrumb empty (2026-12-08) |
+
+Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-08 (user, Intake command): *"/motherpages-corporate Portugal Just copy the style and look of the leadership page
+  draft for Portugal."*: the look is the leadership **draft** 9267, section by section; so no form (the draft has none) and
+  no map (the draft has none).
+
+---
