@@ -1,5 +1,7 @@
 # Mauritius · Corporate mother page · section map
 
+Approved: 2026-12-08 (user: *"Approve, build next"*): every open question takes its default.
+
 Stage 1, 2026-12-08 (Intake, session *MP Corporate Training · 1 Intake*). **No mock-ups** for this product. **Look:** the
 **Mauritius leadership mother page draft 31314** (user 2026-12-08: *"copy the style of leadership draft for mauritius"*),
 section by section, in its own parts and finish (`DESIGN.md`): light hero, five-colour H2 line, tinted sections edge to
@@ -85,3 +87,7 @@ plain centred row.
 7. **Enquiry form**: none, as the leadership draft (default). Alternative: the product default, a "Corporate Enquiry
    (Mauritius)" form copied from 31313 and an enquiry section before the footer.
 8. **Map**: none, as the leadership draft.
+
+Settled at approval (2026-12-08): 1 Seychelles' category lines · 2 Nigeria's picks · 3 stand-ins 22288 / 22277 / 22285 ·
+4 Nigeria's directory layout in the leadership finish · 5 the catalogue's names · 6 the live title, slug and Yoast title
+kept, description + keyphrase at the push · 7 no form (buttons → `/contact/`, new tab) · 8 no map.
