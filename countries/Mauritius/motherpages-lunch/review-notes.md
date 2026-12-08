@@ -1,6 +1,6 @@
 # Mauritius · Lunch mother page · review notes
 
-## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432
+## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432 → db0ef1688cbdc3ca
 1. *"Redesign the mlt-lib … completely different … Create 2-3 designs for me to choose"* → the 16 area cards are gone;
    **3 options** in the library, one under the other: *Option A · area index* (the 16 areas down the left with counts,
    the chosen area's talks in a white panel, two columns; phones: the areas as a sideways row) · *Option B · area shelves*
@@ -31,10 +31,33 @@ talk in each option), an area tile (each option on that area), C's pager (13–2
 Written down: `shared/rules/design-rules.md` U37 (sections never all share one background: would come up again);
 `DESIGN.md` (section backgrounds; the options in review). One-off: items 1, 3, 4 until the picks.
 
+Follow-up (user, 2026-12-08): *"I don't like the suggested designs for the directory. Can you add more? · Find a design
+that puts the Explore Customized Training at the center bottom · Suggest more designs for mlt-facts"* →
+- Library: A–C removed; **3 new options**: *Option D · A–Z index* (a letter bar, every talk in letter groups in four
+  columns with a dot in its area colour; clamped with a fade until "Show the full index (232 topics)"; a letter, a search
+  or an area shows only those talks) · *Option E · area mosaic* (16 big tinted area tiles; a tile opens its talks in a
+  drawer under its row, joined by a caret; a search shows every drawer with a match) · *Option F · topic carousel* (area
+  chips, one sideways track of talk cards with a coloured top and the area, 4 in view at 1440, arrows, "n–m of N").
+- Help cards: **2 more options**, both with **Explore Customised Training centred at the bottom**: *Option D · open
+  columns* (no boxes, a big icon disc over each, rules between, the button under a rule) · *Option E · one card, button
+  on its edge* (one white card in three parts, the button sitting on its bottom edge). Cards 1 and 3 link to Get in Touch;
+  card 2's action is the button. A–C stay.
+- Facts: **3 more options**: *Option D · bento tiles* (230+ as one big gradient tile, the other figures and the phrases
+  as smaller tiles) · *Option E · white cards* (an icon disc over each card's top edge, the phrases as one dotted line) ·
+  *Option F · outlined figures* (outlined turquoise numbers in a 2 × 2 grid, the phrases in an "Every session is" card).
+  A–C stay.
+
+Saved: builder → `kti.elPut` 3e60c59d583cb432 → 48fa63a8aa7f234b → **db0ef1688cbdc3ca** (F's arrows go to a card index,
+not a relative scroll). `kti.layoutAt` (on 48fa63a8, the CSS unchanged since) at 5 widths: clean but the known
+`textStarts` and **`outOfBox .mlt-loD__body`** (option D's clamped index: on purpose, the fade and "Show the full index").
+Tested: the hero search and an area tile on D, E, F; D's letters, reset and full index; E's tiles and drawer placement
+under the row; F's chips and arrows (1–4 → 5–8 → 9–12; an area with 3 talks: next off). The pane does not animate smooth
+scrolls, so F's arrows were checked by their index and an instant scroll.
+
 Still open (each with its default):
-1. Library: A · B · C (default: A).
-2. Help cards: A · B · C (default: A).
-3. Facts: A · B · C (default: A).
+1. Library: D · E · F (default: D).
+2. Help cards: A · B · C · D · E (default: D, the button centred).
+3. Facts: A · B · C · D · E · F (default: A).
 4. Fonts: Plus Jakarta Sans 800 + Inter (not measured by U31).
 5. The two shortened card titles (moot if the library's new option has no card titles).
 6. The KTI mark's tagline "Empowering Potential. Elevating Performance." (the checklist's fixed line) · or drop it.
