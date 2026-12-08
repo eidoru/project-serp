@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-label="The life of a page: 1 Intake, 2 Build, Tweaks (one list per session), Push on your word, 3 Photos">
+<style>text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif} @keyframes on0 { 0% {opacity:0} 3.000% {opacity:0} 5.500% {opacity:1} 19.667% {opacity:1} 22.167% {opacity:0} 100% {opacity:0} } @keyframes on1 { 0% {opacity:0} 19.667% {opacity:0} 22.167% {opacity:1} 36.333% {opacity:1} 38.833% {opacity:0} 100% {opacity:0} } @keyframes on2 { 0% {opacity:0} 36.333% {opacity:0} 38.833% {opacity:1} 53.000% {opacity:1} 55.500% {opacity:0} 100% {opacity:0} } @keyframes on3 { 0% {opacity:0} 53.000% {opacity:0} 55.500% {opacity:1} 69.667% {opacity:1} 72.167% {opacity:0} 100% {opacity:0} } @keyframes on4 { 0% {opacity:0} 69.667% {opacity:0} 72.167% {opacity:1} 86.333% {opacity:1} 88.833% {opacity:0} 100% {opacity:0} } .on0{opacity:0;animation:on0 10.0s linear infinite} .on1{opacity:0;animation:on1 10.0s linear infinite} .on2{opacity:0;animation:on2 10.0s linear infinite} .on3{opacity:0;animation:on3 10.0s linear infinite} .on4{opacity:0;animation:on4 10.0s linear infinite}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59636e"/></marker></defs>
+<rect width="960" height="330" rx="16" fill="#f6f8fa"/>
+<text x="32" y="40" font-size="20" font-weight="700" fill="#1f2328">The life of a page</text>
+<text x="32" y="62" font-size="13" fill="#59636e">Start each step with the command under it, in a fresh session.</text>
+<rect x="25.0" y="134" width="150" height="74" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="2"/>
+<rect class="on0" x="25.0" y="134" width="150" height="74" rx="12" fill="#fff4ef" stroke="#d97757" stroke-width="3"/>
+<text x="100.0" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">1 Intake</text>
+<text x="100.0" y="188" text-anchor="middle" font-size="13" fill="#59636e">section map + SEO</text>
+<text x="100.0" y="238" text-anchor="middle" font-size="12" fill="#59636e" font-family="ui-monospace,Menlo,Consolas,monospace">new job</text>
+<line x1="181.0" y1="171.0" x2="207.0" y2="171.0" stroke="#59636e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="215.0" y="134" width="150" height="74" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="2"/>
+<rect class="on1" x="215.0" y="134" width="150" height="74" rx="12" fill="#fff4ef" stroke="#d97757" stroke-width="3"/>
+<text x="290.0" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">2 Build</text>
+<text x="290.0" y="188" text-anchor="middle" font-size="13" fill="#59636e">draft page</text>
+<text x="290.0" y="238" text-anchor="middle" font-size="12" fill="#59636e" font-family="ui-monospace,Menlo,Consolas,monospace">section map approved</text>
+<line x1="371.0" y1="171.0" x2="397.0" y2="171.0" stroke="#59636e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="405.0" y="134" width="150" height="74" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="2"/>
+<rect class="on2" x="405.0" y="134" width="150" height="74" rx="12" fill="#fff4ef" stroke="#d97757" stroke-width="3"/>
+<text x="480.0" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Tweaks</text>
+<text x="480.0" y="188" text-anchor="middle" font-size="13" fill="#59636e">one list per session</text>
+<text x="480.0" y="238" text-anchor="middle" font-size="12" fill="#59636e" font-family="ui-monospace,Menlo,Consolas,monospace">tweaks — full check</text>
+<line x1="561.0" y1="171.0" x2="587.0" y2="171.0" stroke="#59636e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="595.0" y="134" width="150" height="74" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="2"/>
+<rect class="on3" x="595.0" y="134" width="150" height="74" rx="12" fill="#fff4ef" stroke="#d97757" stroke-width="3"/>
+<text x="670.0" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Push</text>
+<text x="670.0" y="188" text-anchor="middle" font-size="13" fill="#59636e">on your word only</text>
+<text x="670.0" y="238" text-anchor="middle" font-size="12" fill="#59636e" font-family="ui-monospace,Menlo,Consolas,monospace">push to live</text>
+<line x1="751.0" y1="171.0" x2="777.0" y2="171.0" stroke="#59636e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="785.0" y="134" width="150" height="74" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="2"/>
+<rect class="on4" x="785.0" y="134" width="150" height="74" rx="12" fill="#fff4ef" stroke="#d97757" stroke-width="3"/>
+<text x="860.0" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">3 Photos</text>
+<text x="860.0" y="188" text-anchor="middle" font-size="13" fill="#59636e">prompts → images</text>
+<text x="860.0" y="238" text-anchor="middle" font-size="12" fill="#59636e" font-family="ui-monospace,Menlo,Consolas,monospace">images uploaded</text>
+<path d="M 445.0 134 C 445.0 84, 515.0 84, 515.0 130" fill="none" stroke="#59636e" stroke-width="2" marker-end="url(#arr)"/>
+<text x="480.0" y="88" text-anchor="middle" font-size="12" fill="#59636e">next list, new session</text>
+<path d="M 670.0 250 C 670.0 278, 480.0 278, 500.0 250" fill="none" stroke="#59636e" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+<text x="585.0" y="288" text-anchor="middle" font-size="12" fill="#59636e">more tweaks go on the draft, then push again</text>
+</svg>

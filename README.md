@@ -77,15 +77,7 @@ ready-to-fill kickoff prompts with every answer and its default: copy from there
 
 ### The life of a page
 
-```mermaid
-flowchart LR
-    A["<b>1 Intake</b><br/>section map + SEO"] --> B["<b>2 Build</b><br/>draft page"]
-    B --> C["<b>Tweaks</b><br/>one list per session"]
-    C -->|next list| C
-    C --> D["<b>Push to live</b><br/>on your word"]
-    D --> E["<b>3 Photos</b><br/>prompts → images"]
-    D -.->|more tweaks| C
-```
+<p align="center"><img src=".github/readme/life-of-a-page.svg" alt="The life of a page: 1 Intake, 2 Build, Tweaks (one list per session), Push on your word, 3 Photos" width="100%"></p>
 
 | Session | You type | It ends with (the checkpoint) |
 |---|---|---|
@@ -147,7 +139,11 @@ don't answer is settled with its default when you sign off.
 
 ## Sessions: when to start a new one
 
-A session re-sends its whole history with every message, so a long one costs far more than a fresh one.
+Claude re-reads the whole conversation so far with every message and every tool call. So each step of a long
+session carries everything before it, and the total grows much faster than the work done: twice the length costs
+about four times the tokens. A fresh session starts light, with only the job command and the files `job.py` lists.
+
+<p align="center"><img src=".github/readme/token-cost.svg" alt="Animation: eight messages cost 36 units in one long session, because each message re-sends all the earlier ones, and 20 units in four fresh sessions of two messages each. At 40 messages the gap is 820 versus 140." width="100%"></p>
 
 - **One fresh session per stage group:** 1 Intake · 2 Build · 3 Photos, and **one per tweak list**.
 - **The agent tells you when:** after about one numbered list plus two follow-ups, a push, or roughly 40 tool calls,
@@ -206,7 +202,8 @@ reply `rule` or `no, one-off` to change its choice. A rule outside a list:
 ## Tips that save tokens
 
 > [!TIP]
-> Every message re-sends the whole session so far. Fewer, bigger messages in shorter sessions cost the least.
+> Every message re-sends the whole session so far (see the animation in
+> [Sessions](#sessions-when-to-start-a-new-one)). Fewer, bigger messages in shorter sessions cost the least.
 
 | Do | Why |
 |---|---|
