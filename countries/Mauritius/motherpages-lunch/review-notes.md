@@ -6,6 +6,11 @@ Stage 4 skipped: 2026-12-08 (user: "Skip the photo session"): the stand-ins stay
 BG-02); no image-prompts.md, no featured image. Push 1: 2026-12-08 (user: "Push to live") · draft 31356 sha 4a8edb29348a7256 → live 49 (rawSha 4a8edb29; before
 636f4604 = the backup). The live page keeps its title "Lunch Talks in Mauritius", slug and empty Yoast title; it takes the
 description and keyphrase (`kti.seoMeta`: HTTP 522 from Cloudflare, but both read back set). Draft 31356 moved to the trash after (user: "Trash the draft"; restorable); later tweaks go on live 49.
+Hero photo (2026-12-08, same session; user: "Find me a better hero image"): three Media Library photos shown on the live
+page in the browser only (A 22290 lunch table by the lagoon · B 28 the old hub's lunch photo, soft at this size · C 22289
+lagoon board meeting); the user picked **A**. `kti.edit` on live 49: the hero `<img>` → 22290 (same sizes, object-position
+60% 40%), alt "A team talking over lunch at a lagoon-side table in Mauritius, mountains behind", `data-standin="22290"`;
+4a8edb29348a7256 → **fd6bcd68cfda395c**; og:image follows the hero. `kti.layoutAt` at 5 widths: clean but the 768 footer.
 Settled at sign-off: fonts → Plus Jakarta Sans 800 + Inter · the two shortened card titles → moot (the 4 × 4 library
 cards became the directory in Tweaks 1) · help cards → the full-width aqua band (B2) · help button → "Explore Customised
 Training" · the KTI tagline → moot (not on the page since side-card A) · stand-ins → kept (Stage 4 skipped).
