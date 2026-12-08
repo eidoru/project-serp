@@ -255,12 +255,42 @@ def map_css(x, rot, land="#EEE7DC", edge="#B8A88F", text="var(--n,#1b1b2f)", hal
 """
 
 
-def write_page(out, x, css, sections, js, fonts_link=""):
-    """Join the page, run the same guards as shared/tools/check-page.py, and write it."""
+def is_elementor(S):
+    """True when DOMAIN.md → Page builder names Elementor (the new domains, shared/domains.md)."""
+    try:
+        return "elementor" in S.field("page builder").lower()
+    except KeyError:
+        return False
+
+
+def write_page(out, x, css, sections, js, fonts_link="", attrs=""):
+    """Join the page, run the same guards as shared/tools/check-page.py, and write it. attrs: extra wrapper attributes,
+    e.g. ' data-site-footer' on an Elementor site (the site's own footer is the global one; no in-page footer)."""
     if "@@" in css:
         raise ValueError("an @@mark is left in the CSS")
-    page = (fonts_link + f"<style>{css.strip()}</style>\n<div class=\"{x}-page\">\n" + "\n".join(sections)
+    page = (fonts_link + f"<style>{css.strip()}</style>\n<div class=\"{x}-page\"{attrs}>\n" + "\n".join(sections)
             + "\n</div>\n" + js + "\n")
+    return _guard_write(out, page)
+
+
+def write_el_page(out, x, css, before, form, after, js, fonts_link=""):
+    """An Elementor page with a form (2026-12-08, the Contact page; the pattern of the leadership mother page): three
+    widgets joined by the markers kti.elCreate / kti.elPut read: HTML (the style + the sections before the form) ·
+    shortcode (the form's section, the one [forminator_form]) · HTML (the sections after it + the script). Each part
+    has its own wrapper (a widget cannot hold half an element); the first carries data-site-footer."""
+    if "@@" in css:
+        raise ValueError("an @@mark is left in the CSS")
+    wrap = lambda secs, a="": f'<div class="{x}-page"{a}>\n' + "\n".join(secs) + "\n</div>"
+    page = (fonts_link + f"<style>{css.strip()}</style>\n" + wrap(before, " data-site-footer")
+            + "\n<!--kti:el:shortcode-->\n" + wrap(form) + "\n<!--kti:el:html-->\n" + (wrap(after) if after else "")
+            + "\n" + js + "\n")
+    parts = re.split(r"<!--kti:el:(?:shortcode|html)-->", page)
+    assert len(parts) == 3 and parts[1].count("[forminator_form") == 1 and "[forminator_form" not in parts[0] + parts[2], \
+        "the form only in the shortcode widget"
+    return _guard_write(out, page)
+
+
+def _guard_write(out, page):
     assert page.count("<h1") == 1, "exactly one H1"
     assert len(re.findall(r"<details\b", page)) == 10, "exactly 10 FAQs"
     assert not re.search(r'style="[^"]*url\(\s*["\']?data:', page), "url(data:) inside style=\"\""

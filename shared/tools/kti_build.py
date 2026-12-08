@@ -19,7 +19,8 @@ GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAI
 PRODUCT_TITLES = {"lunch-talks": "Lunch Talks", "customized-corporate": "Customized Corporate Training",
                   "corporate-training": "Corporate Training Courses",
                   "motherpages-leadership": "Leadership Mother Page", "motherpages-corporate": "Corporate Mother Page",
-                  "motherpages-lunch": "Lunch Mother Page"}
+                  "motherpages-lunch": "Lunch Mother Page",
+                  "about-us": "About Us Page", "contact-us": "Contact Us Page"}
 
 
 # ---------------------------------------------------------------- DOMAIN.md

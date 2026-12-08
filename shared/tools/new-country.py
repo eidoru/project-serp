@@ -2,7 +2,7 @@
 """Set up and check a country for any KTI page product (Stage 0, see shared/NEW-COUNTRY.md).
 
   python3 -I shared/tools/new-country.py new "<Country>" [--subdomain S] [--iso2 xx --iso3 XXX] [--dry-run] [--json]
-  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership|corporate|lunch-mother> "<Country>" [--templates DIR] [--dry-run] [--json]
+  python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership|corporate|lunch-mother|about|contact> "<Country>" [--templates DIR] [--dry-run] [--json]
   python3 -I shared/tools/new-country.py check "<Country>" [--json]
 
 new          country part: countries/<Country>/DOMAIN.md (from shared/DOMAIN-TEMPLATE.md) + map/map-config.json
@@ -70,12 +70,26 @@ PRODUCTS = {
         "mockups": False,          # no template images: the leadership page's structure, the theme set at Stage 1 (user)
     },
 }
+# About Us and Contact Us pages (products/about-us, products/contact-us; user 2026-12-08): the domain's existing pages
+# rebuilt from mock-ups on a draft page, pushed onto the live page on the user's word. About has no form.
+PRODUCTS["about"] = {
+    "dir": "about-us", "title": "About Us Page",
+    "later": {"status", "draft post id", "draft edit url", "draft preview url", "pushed to live", "final images",
+              "featured image · yoast"},
+    "form": {"enquiry form id"},
+}
+PRODUCTS["contact"] = {
+    "dir": "contact-us", "title": "Contact Us Page",
+    "later": {"status", "draft post id", "draft edit url", "draft preview url", "pushed to live", "final images",
+              "featured image · yoast"},
+    "form": {"contact form id"},
+}
 TITLES = {p["title"]: k for k, p in PRODUCTS.items()}
 # Country-part rows that only some products need (checked when one of those products is on the country).
-NEEDED_BY = {"contact details": {"courses"}, "national goal or vision": {"courses"}, "key sectors": {"courses"}}
+NEEDED_BY = {"contact details": {"courses", "contact"}, "national goal or vision": {"courses"}, "key sectors": {"courses"}}
 # Products whose pages draw the country map (N7). A country with only other products (the leadership mother page has no
 # map, 2026-12-02) reports a missing map as info, not as an open item.
-MAP_NEEDED_BY = {"lunch-talks", "customized", "courses", "corporate", "lunch-mother"}
+MAP_NEEDED_BY = {"lunch-talks", "customized", "courses", "corporate", "lunch-mother", "contact"}
 # Country-part rows that may stay open (info only).
 OPTIONAL = {"wordpress", "other plugins", "photo style", "new page url (create)", "new page url",
             "page option field names", "map borders approved", "revisions"}

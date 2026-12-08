@@ -13,6 +13,8 @@ root, and every path in every file is written from here.**
 | Leadership mother page (*motherpages-leadership*) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-leadership <Country> …` |
 | Corporate mother page (*motherpages-corporate*: the corporate training courses hub, no mock-ups) | `products/motherpages-corporate/CORPORATE-PAGE.md` | `Corporate page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-corporate <Country> …` |
 | Lunch mother page (*motherpages-lunch*: the lunch talks hub; the leadership page's structure in a theme of its own, no mock-ups) | `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` | `Lunch mother page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-lunch <Country> …` |
+| About Us page (*about-us*: the domain's company page, `/about-us/`; no form) | `products/about-us/ABOUT-PAGE.md` | `About page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/about-page <Country> …` |
+| Contact Us page (*contact-us*: the domain's contact page, `/contact/` or `/contact-us/`) | `products/contact-us/CONTACT-PAGE.md` | `Contact page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/contact-page <Country> …` |
 | **All three pages of a country** (one change list) | `shared/PIPELINE.md` → All three pages at once | `All pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-pages <Country> …` |
 | **All three mother pages of a country** (one change list) | `shared/PIPELINE.md` → All three mother pages at once | `All mother pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-motherpages <Country> …` |
 
@@ -49,7 +51,7 @@ shared/
 ├── tools/             ← job.py, bridge.py, kti-browser.js, new-country.py, the builders' modules, the checkers
 └── archive/           ← finished project documents
 products/<product>/    ← lunch-talks · customized-corporate · corporate-training · motherpages-leadership · motherpages-corporate
-                          · motherpages-lunch
+                          · motherpages-lunch · about-us · contact-us (2026-12-08)
 ├── <JOB>.md           ← this product's specifics: page, words, defaults, stage notes
 ├── PROMPT.md          ← kickoff prompts for the user
 ├── rules/             ← the checklist (and fixed words: fixed-content.json for courses)

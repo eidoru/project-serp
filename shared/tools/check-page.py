@@ -24,7 +24,8 @@ import kti_build as kb
 
 FORM_ROW = {"lunch-talks": "lunch talk form id", "customized-corporate": "customized form id",
             "corporate-training": "course form id", "motherpages-leadership": "enquiry form id",
-            "motherpages-corporate": "enquiry form id", "motherpages-lunch": "enquiry form id"}
+            "motherpages-corporate": "enquiry form id", "motherpages-lunch": "enquiry form id",
+            "about-us": "enquiry form id", "contact-us": "contact form id"}   # About: no form (--no-form), 2026-12-08
 COPYRIGHT = "2026–2027"     # every page, product and domain (user, 2026-11-24); change it here and in shared/rules/footer.md
 OTHER = ["Nigeria", "Seychelles", "Qatar", "Pakistan", "Malaysia", "Mongolia", "Croatia", "Austria", "Botswana",
          "Tanzania", "UAE", "United Arab Emirates", "Saudi Arabia", "Philippines", "Kenya", "Ghana"]

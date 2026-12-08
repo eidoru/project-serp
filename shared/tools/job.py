@@ -8,6 +8,8 @@
               (2026-12-03; no mock-ups: the domain's leadership mother page is its design)
             · lunch-mother (mlt, motherpages-lunch): the lunch talks hub, the lunch mother page (2026-12-03; no
               mock-ups: the leadership page's structure in a wholly different theme of its own)
+            · about (au, about-us): the domain's About Us page (2026-12-08; no form)
+            · contact (cu, contact-us): the domain's Contact Us page (2026-12-08)
             · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
             · all-mothers (all-motherpages): the three mother pages of one country at once (the /all-motherpages job,
               2026-12-04)
@@ -49,6 +51,13 @@ PRODUCTS = {
                      "live": "live post id", "form": "enquiry form id", "nc": "lunch-mother", "mockups": False,
                      "catalogue": "talk-catalogue.md"},
 }
+# the domain's About Us and Contact Us pages (user, 2026-12-08): mock-ups, a draft page, pushed on the user's word
+PRODUCTS["about"] = {"dir": "about-us", "title": "About Us Page", "guide": "products/about-us/ABOUT-PAGE.md",
+                     "checklist": "products/about-us/rules/about-checklist.md", "cmd": "/about-page",
+                     "live": "live post id", "form": "enquiry form id", "nc": "about"}
+PRODUCTS["contact"] = {"dir": "contact-us", "title": "Contact Us Page", "guide": "products/contact-us/CONTACT-PAGE.md",
+                       "checklist": "products/contact-us/rules/contact-checklist.md", "cmd": "/contact-page",
+                       "live": "live post id", "form": "contact form id", "nc": "contact"}
 MOTHERS = ("leadership", "corporate", "lunch-mother")          # the mother pages: draft + push, Elementor saving
 ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
 # the merged jobs: products, title, command, the PIPELINE.md section that says how (all-mothers: user, 2026-12-04)
@@ -64,7 +73,9 @@ ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized",
            "mc": "corporate", "motherpages-corporate": "corporate", "corporate-mother": "corporate",
            "corporate-hub": "corporate", "hub": "corporate",
            "mlt": "lunch-mother", "motherpages-lunch": "lunch-mother", "lunch-hub": "lunch-mother",
-           "lunch-mother-page": "lunch-mother", "lunchmother": "lunch-mother"}
+           "lunch-mother-page": "lunch-mother", "lunchmother": "lunch-mother",
+           "au": "about", "about-us": "about", "about-page": "about",
+           "cu": "contact", "contact-us": "contact", "contact-page": "contact"}
 STAGES = {0: "set up country", 1: "read mock-ups", 2: "build and save", 3: "review and tweaks", 4: "photos (last)"}
 
 
@@ -163,7 +174,7 @@ def main():
         return all_products(a, key)
     if key not in PRODUCTS:
         print(f"unknown product {a.product!r}: lunch-talks, customized, courses, leadership, corporate, lunch-mother, "
-              "all or all-mothers"); sys.exit(2)
+              "about, contact, all or all-mothers"); sys.exit(2)
     one(key, a)
 
 
@@ -322,7 +333,10 @@ def one(key, a, show=True):
     r = ranges(G, guide_secs)
     reads.append(r if st not in (0, 1) else G)
     domp = str(C / "DOMAIN.md")
-    if key in ("corporate", "lunch-mother") and st >= 2:   # saving and the push are the leadership mother page's (Elementor)
+    elementor = dom.exists() and "elementor" in {nc.norm(f): v for _, f, v in nc.rows(nc.split_parts(
+        dom.read_text(encoding="utf-8")).get("country", ""))}.get("page builder", "").lower()
+    # saving and the push are the leadership mother page's (Elementor; About / Contact on an Elementor site, 2026-12-08)
+    if (key in ("corporate", "lunch-mother") or (key in ("about", "contact") and elementor)) and st >= 2:
         reads.append(ranges(PRODUCTS["leadership"]["guide"], ["Saving on an Elementor", "Push to live"] if st >= 3
                             else ["Saving on an Elementor"]))
     if st == 0:
@@ -381,6 +395,9 @@ def one(key, a, show=True):
             res["warnings"].append(f"no {P['dir']} starter yet (this is its first domain): write {builder} on the "
                                    "corporate starter's skeleton (kti_mother, the catalogue, the Elementor parts) as the "
                                    "job guide's Stage 2 says; after the sign-off it becomes the product's starter")
+        if key == "about":                          # 2026-12-08
+            res["warnings"].append("no form on this page: check the build with check-page.py --no-form; its buttons go "
+                                   "to the Contact page (DOMAIN.md → URLs → Contact · About)")
         if key == "corporate":
             lp = C / "motherpages-leadership"
             refs = sorted((ROOT / lp).glob("reference-*.html")) if (ROOT / lp).is_dir() else []
@@ -410,7 +427,7 @@ def one(key, a, show=True):
         if not prompts.exists():                          # writing the prompts: the rules and the photo notes
             reads.append("shared/rules/image-prompt-rules.md")
             if key != "lunch-talks":
-                reads.append(ranges(P["checklist"] if key in ("courses",) + MOTHERS else "products/customized-corporate/rules/customized-checklist.md",
+                reads.append(ranges(P["checklist"] if key in ("courses", "about", "contact") + MOTHERS else "products/customized-corporate/rules/customized-checklist.md",
                                     ["Images", "Photos"]))
             if key == "courses":
                 reads.append(ranges("products/customized-corporate/rules/customized-checklist.md", ["Photos"]))

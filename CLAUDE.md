@@ -7,8 +7,8 @@ Claude Code reads this file at the start of every session. The project's rules a
 
 ## Claude-specific notes
 - **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page`, `/course-page`, `/motherpages-leadership` (was
-  `/leadership-page` until 2026-12-03), `/motherpages-corporate` or `/motherpages-lunch`
-  `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
+  `/leadership-page` until 2026-12-03), `/motherpages-corporate`, `/motherpages-lunch`, `/about-page` or `/contact-page`
+  (2026-12-08) `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
   a country: `/all-pages <Country> [tweaks | status | audit] [list]`; for all three mother pages:
   `/all-motherpages <Country> [tweaks | status | audit] [list]` (2026-12-04).
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
@@ -42,6 +42,8 @@ Claude Code reads this file at the start of every session. The project's rules a
     | `/motherpages-leadership` | `MP Leadership Training` | `Leadership` |
     | `/motherpages-corporate` | `MP Corporate Training` | `Corporate` |
     | `/motherpages-lunch` | `MP Lunch Talks` | `Lunch Mother` |
+    | `/about-page` (2026-12-08) | `About Us Page` | – |
+    | `/contact-page` (2026-12-08) | `Contact Us Page` | – |
     | `/all-pages` | `All pages` | – |
     | `/all-motherpages` | `All mother pages` | – |
 

@@ -15,7 +15,7 @@ First written 2026-11-19 (Qatar, Pakistan), split into a country part and a prod
 ## The script
 ```bash
 python3 -I shared/tools/new-country.py new "<Country>" [--subdomain ae] [--iso2 ae --iso3 ARE] [--json]
-python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses> "<Country>" [--templates <folder>] [--json]
+python3 -I shared/tools/new-country.py add-product <lunch-talks|customized|courses|leadership|corporate|lunch-mother|about|contact> "<Country>" [--templates <folder>] [--json]
 python3 -I shared/tools/new-country.py check "<Country>" [--json]
 ```
 It never prompts and never touches a website; `new` and `add-product` never overwrite a file; `check` is read-only.
@@ -30,6 +30,8 @@ It never prompts and never touches a website; `new` and `add-product` never over
 | `leadership` | `countries/<C>/motherpages-leadership/` | none: reuses the domain's Customized form | a new draft page (Stage 2); the live *Leadership Training Courses in <Country>* page is backed up and only replaced on "push to live" |
 | `corporate` | `countries/<C>/motherpages-corporate/` | a copy of the domain's leadership enquiry form, own subject | a new draft page (Stage 2); the live *Corporate Training Courses in <Country>* hub is backed up and only replaced on "push to live"; **no mock-ups** (the leadership page is the design) |
 | `lunch-mother` | `countries/<C>/motherpages-lunch/` | a copy of the domain's leadership enquiry form, own name and subject | a new draft page (Stage 2); the live *Lunch Talks in <Country>* hub is backed up and only replaced on "push to live"; **no mock-ups** (the leadership page's structure, a theme of its own) |
+| `about` | `countries/<C>/about-us/` | none: the page has no form (its buttons go to the Contact page) | a new draft page (Stage 2); the live *About Us* page (from the site menu; `/about/` only redirects, usually to `/about-us/`) is backed up and only replaced on "push to live" |
+| `contact` | `countries/<C>/contact-us/` | a copy of the domain's Customized form, own name and subject (Pakistan 84464 when it has none) | a new draft page (Stage 2); the live *Contact Us* page (from the site menu: `/contact/` or `/contact-us/`) and its old form keep working until "push to live" |
 
 ## Guardrails
 - Stage 0 changes one thing on the website: it imports the enquiry form (N6). A session the user calls "setup" changes
@@ -120,6 +122,13 @@ If the country already has a map, check its cities match the *Cities* row and yo
 - `courses`: the domain's live *21st Century Skills in the Workplace Training Course in <Country>* page: post ID, edit
   URL, status, template (not found → ask); the draft slug `<its slug>-draft` free. The per-country content of its part: currency and the 4 prices from the
   domain's own course pages (**never invented**; none published → ask), and the top 6 course category pages.
+- `about` (2026-12-08): the live About page **from the site menu's "About Us" link** (follow the redirect: `/about/` is
+  WordPress guessing), its post ID, builder and template; the draft slug `<live slug>-draft` free; *Enquiry form ID* =
+  `none`; the Contact page's real URL in the country part (the page's buttons go there). Map optional.
+- `contact` (2026-12-08): the live Contact page **from the site menu's "Contact Us" link** (Philippines: `/contact/`
+  redirects to a lunch talk, the page is `/contact-us/`), its post ID, builder, template and the form it shows now; the
+  draft slug free; *Contact details* in the country part (only what the domain's pages show); the contact form (N6). The
+  map is the country's one map.
 - **Every product** works on a draft page from Stage 2 and changes the live page only by the push, on the user's word
   (user, 2026-12-02: `shared/PIPELINE.md` → Draft page and push).
 - `kti.page(<ID>)` on an existing page: `revisions` > 0 means WordPress keeps revisions (record it in the *Revisions*
