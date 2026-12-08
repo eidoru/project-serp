@@ -19,6 +19,12 @@ country: Lunch Talks, Customized Corporate Training, Corporate Training Courses,
 Training Courses, Corporate Training Courses and Lunch Talks hubs), About Us and Contact Us. An AI agent builds each
 page on a draft, the user reviews it and says when it goes live, and ChatGPT makes the final photos.
 
+> [!IMPORTANT]
+> **Disclaimer.** This is my own workflow: the way I think the page building should be done. It is a personal setup,
+> not an official Knowles Training Institute process, and it is not endorsed by or binding on anyone else. The stages,
+> rules and tools here reflect my own choices and keep changing as I learn; use them as one way of working, not as the
+> standard.
+
 > [!NOTE]
 > The rules live in [AGENTS.md](AGENTS.md) (the entry point for any agent) and [shared/PIPELINE.md](shared/PIPELINE.md)
 > (how every job runs). Claude-specific notes: [CLAUDE.md](CLAUDE.md). This README is the user's guide to them.
