@@ -55,7 +55,18 @@ icon-only as in the mock-up).
 - Breakpoints (container): 1100 (4 area tiles a row, facts 4 + 3, help cards stacked) · 960 (library 2 columns, Get in
   Touch stacked) · 767 (phones: photos hidden, 1 column, area tiles 2 a row) · 420.
 
-## Section backgrounds (second build, 2026-12-08; design rule U37)
+## Tweaks 1 (user, 2026-12-08): what replaced the rows above and below
+- **Sections:** every section a **full-width band with square edges** (user: *"All sections must span the page width,
+  and it must not have rounded corners"*): hero white · area strip `#F1F6FB` with rules top and bottom · library white ·
+  customised topic `#E6F0FA` · facts `--deep` · Get in Touch sand `#FBF1DF` · the global footer white. No floating
+  panels, no azulejo motif (removed from the hero; the other corners went with their sections). Cards keep 12–16px radii.
+- **Hero:** plain white; the photo is the right half of the band, top to bottom, square (`.mlt-hero__img`, absolute,
+  50%; 38% at ≤1100; hidden ≤767). Min height 560.
+- **Areas:** 8 (`build-page.py` → GROUPS: name, short label, icon, tone), one row of 8 tiles with counts.
+- **In review (options A–C):** library, customised-topic section, facts, the card beside the form (review-notes.md →
+  Tweaks 1). The form is Forminator 9336; the footer is the global one in the page (`#colophon` hidden).
+
+## Section backgrounds (second build, 2026-12-08; design rule U37) — superseded by Tweaks 1 above
 Hero (white → page colour) · area strip (plain: white tiles on the page colour) · **library on a pale azulejo-blue
 floating panel** (`#E4F0FC` → `#F4F9FE`, border `#D3E4F6`) · help cards (plain, the azulejo corner at the top right) ·
 **facts on a deep navy panel** (`--deep` with blue and teal glows; white discs, white figures, labels `#DCE8F4`) · **Get

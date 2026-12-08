@@ -76,3 +76,67 @@ buttons sit over the page's lower right corner, as on every page of the site.
 2. **Promo tile photo:** its own slot IMG-03 with the same stand-in as IMG-02 (default: one Lisbon skyline image serves both at Stage 4).
 3. **Cards with ≤ 6 talks** end with "Suggest another topic" → Contact page (default) · or no footer line.
 4. **The site footer's broken logo** is the theme's, outside this page (default: left as it is; a site change needs your OK).
+
+## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 9255, sha 01558c0f3c350929 → 450bcaefc2aee5aa → **b89ce037b8e24ab4**
+1. *"Remove the decorative background in the hero, resize the hero image to span the height … the width of the right
+   section of the hero"* → no azulejo tiles, no gradient (plain white); the photo is the right half of the hero band, top
+   to bottom and to the page's right edge, square (38% at tablets, hidden on phones as before).
+2. *"Reduce the amount of categories"* → **8 areas** (the catalogue's 16 merged, as Mauritius: Leadership & Management ·
+   Communication & Relationships · Productivity & Time · Business, Projects & Technology · Learning, Thinking &
+   Creativity · Mindset & Well-being · Workplace, HR & Compliance · Sales & Customer Service). The strip is one row of 8
+   tiles with their counts. `talk-catalogue.md` keeps its 16.
+3. *"All sections must span the page width, and it must not have rounded corners"* → the floating rounded panels are
+   gone: every section is a full-width band with square edges (white · pale grey-blue · white · pale blue · deep navy ·
+   sand), still no two neighbours alike (U37, checked in the builder).
+4. *"Redo the Library design … intuitive to use and does not look visually dense"* → **3 options**, one engine (area
+   filter, search, a page at a time, arrows + at most 9 dots): *A · area list and numbered cards* (the areas down the
+   left, 24 talks a page in columns of 8: the Nigeria leadership list, picked for Mauritius) · *B · tabs and rows* (the
+   areas as pill tabs, 12 talks a page as plain rows in two columns, each with its area) · *C · search first* (one big
+   search field, area chips, 9 talk cards a page). The 16 cards with 6 talks each, the Filter drop-down and the promo
+   tile are gone. The hero search and the area tiles set all three. **Pick one.**
+5. *"Redo the Customized topic section"* → **3 options**: *A · split band* (a deep navy half with "A talk made for your
+   team" and Explore Customised Training | the three needs as rows on the pale half) · *B · the middle card raised*
+   (three cards, the customised one dark and larger with the button) · *C · photo and the three needs* (a photo fills
+   the left half, the mirror of the hero; the offer, the button and two needs on the right; new stand-in slot IMG-04 =
+   6640 Lisbon office presentation). Cards 1 and 3 lead to Get in Touch, the customised one to the Customized page.
+   **Pick one.**
+6. *"The 7 icon bands should be redone"* → the four figures and the three phrases are apart now, **3 options** on the
+   navy band: *A · bento tiles* (230+ as one big tile; Mauritius's pick) · *B · big figures in a row* (a colour rule over
+   each, the phrases as one line of ticks) · *C · heading and figure cards* ("Learning that fits the working day", the
+   phrases, four white cards). Same published figures (230+, 60–90 minutes, 500+, 10+). **Pick one.**
+7. *"In the enquiry section, use an actual form"* → Forminator **9336** "Lunch Talk Enquiry (Portugal)" (the leadership
+   form 9254 renamed; Name · Email · Contact Number · Message · Consent · reCAPTCHA; `DOMAIN.md`), the shortcode widget
+   (the page is now HTML · shortcode · HTML). Hero "Request a Proposal" and the help cards go to the form (`#mlt-enquire`),
+   not the Contact page. The mock-up's three badges (Fast Response · No Obligation · Tailored Solutions) are left out:
+   you called them unnecessary on Mauritius (say if you want them back).
+8. *"Redo the side card beside the enquiry form"* → **3 options**: *A · navy card with next steps* (beside the form:
+   call / email / website rows, "What happens next" in 3 steps) · *B · photo card* (the Lisbon panorama, words and
+   contacts over its darkened foot) · *C · light card with steps and buttons* (3 numbered steps, Call / Email / Website
+   buttons, the bar chart and the KTI mark). B and C sit under the form row at the same width. **Pick one.**
+9. *"Use the global kti site-wide footer … If the domain does not have it, import it"* → the site's footer is one ©
+   line, so the page carries the global footer itself (`kti_starter.site_footer`, `shared/rules/footer.md`), blue
+   accent, course links to the corporate hub's tabs (Leadership 1916, Communication 1912, Customer Service 1914,
+   Mentoring 1917, Problem Solving 19111, Teamwork 19114, Personal Development 19110, Conflict Resolution 1913); the
+   site's line (`#colophon`) is hidden on this page only. The site-wide footer is untouched (changing it changes every
+   page of the domain: say so if you want that).
+
+Checks: `check-page.py` OK (form 9336, © 2026–2027) · `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: no sideways
+scroll, spill or out-of-box; left on purpose: the shared footer's 2 × 2 at 768 (`deadSpace`, `textStarts .mlt-fgrid`, as
+Mauritius), its 11px logo subtitle, and side card B's heading over its photo. Fixed on the way (sha 450bcaef →
+b89ce037): option C's active chip was white on pale, a help C link spilled at 320, side card A's steps now sit at its
+foot. Tested: an area tile (Productivity: 18 in each option), the hero search ("conflict": 1 talk in each), next page
+in each (25–48 · 13–24 · 10–18 of 232, 9 dots), a no-match search and its reset, the form renders (phone `pt`).
+
+Written down: `DOMAIN.md` (form 9336, the page's enquiry, three widgets) · `DESIGN.md` (full-width square bands, the
+hero, 8 areas, the options in review). One-off: items 1, 3–6, 8 until the picks (say "rule" to make *full-width square
+sections* a rule for every lunch mother page). Items 2, 7, 9 follow existing rules (LUNCH-MOTHER-PAGE.md 3a, AGENTS.md
+rule 8, footer.md).
+
+### Still open (each with its default)
+1. **Library:** A, B or C (default: A, the list you picked for Mauritius).
+2. **Customised-topic section:** A, B or C (default: B).
+3. **Facts:** A, B or C (default: A, your Mauritius pick).
+4. **Side card:** A, B or C (default: A, beside the form).
+5. **Badges** above the form: left out (default) · or back.
+6. **Promo tile photo** (IMG-03): gone with the old library; IMG-04 is new if help C is picked (default: as the picks fall).
+7. **The site footer's broken logo** (`#colophon`, now hidden here) is the theme's (default: left as it is; a site change needs your OK).
