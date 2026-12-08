@@ -75,5 +75,22 @@ every fix under *Corrections*:
   knowlesti.sg the Redirection plugin does not watch permalink changes. Then point the site's own links (listing
   pages, brochure page) at the new URL.
 
+## Words that read as machine-made (user, 2026-12-08)
+From the same four design skills as `design-rules.md` → Craft rules. **Only for copy we write or correct** (new copy
+that fills a gap, mock-up fixes, FAQ answers we write): never for the Lunch Talk staging post's words, real reviews
+(quoted word for word) or `fixed-content.json` without the user's OK.
+- **Avoid these words** unless they are literally true: elevate, unlock, unleash, empower, seamless, effortless,
+  cutting-edge, state-of-the-art, world-class, best-in-class, game-changer, revolutionary, transformative, holistic,
+  synergy, leverage, robust, next-level, delve, tapestry, realm, embark, beacon, meticulous, unparalleled.
+- **Avoid these patterns:** "In today's fast-paced…", "Whether you're X or Y", "It's not just X, it's Y", "not only…
+  but also", "take it to the next level", "Look no further", "Ready to transform…?", "The result?", and three
+  adjectives in a row.
+- **The swap test:** a heading that would work unchanged on a competitor's page gets rewritten with something only this
+  page has (the talk's topic, the course's skill, the country, a real KTI fact).
+- **One fact, one place:** the same promise or figure is not repeated in four sections (the reply promise belongs in the
+  enquiry section, U33).
+- **Buttons** are a verb and an object (design rule C7), and the main enquiry button reads the same everywhere on the
+  page.
+
 ## Placeholders in rules and prompts
 `[Country]` = the domain's country · `[Cities]` = the domain's city list (`DOMAIN.md`).
