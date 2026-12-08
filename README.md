@@ -1,11 +1,28 @@
 # project-serp
 
-Knowles Training Institute page building: turning design mock-ups into live pages (Lunch Talks, Customized Corporate
-Training, Corporate Training Courses) on each country's WordPress site (`https://<country>.knowlesti.com/`).
+Knowles Training Institute page building: turning design mock-ups into live pages on each country's WordPress site
+(`https://<country>.knowlesti.com/`). Eight products, one page each per country: Lunch Talks, Customized Corporate
+Training, Corporate Training Courses, the three mother pages (Leadership Training Courses, Corporate Training Courses
+and Lunch Talks hubs), About Us and Contact Us.
 
 - **How the project works:** [AGENTS.md](AGENTS.md), then [shared/PIPELINE.md](shared/PIPELINE.md).
 - **Claude Code notes:** [CLAUDE.md](CLAUDE.md).
-- **Start a job:** `/lunch-talk`, `/customized-page` or `/course-page <Country> …` in Claude Code, opened at this folder.
+- **Start a job** in Claude Code, opened at this folder, with `<Country> [stage | tweaks | push | status | audit] [answers]`:
+
+  | Product | Command |
+  |---|---|
+  | Lunch Talks | `/lunch-talk` |
+  | Customized Corporate Training | `/customized-page` |
+  | Corporate Training Courses | `/course-page` |
+  | Leadership mother page | `/motherpages-leadership` |
+  | Corporate mother page | `/motherpages-corporate` |
+  | Lunch mother page | `/motherpages-lunch` |
+  | About Us page | `/about-page` |
+  | Contact Us page | `/contact-page` |
+  | One change list on the Lunch Talk, Customized and course pages | `/all-pages` |
+  | One change list on all three mother pages | `/all-motherpages` |
+
+  Other agents use the trigger lines in [AGENTS.md](AGENTS.md) → Start a job.
 
 ## What is NOT in this repository
 
@@ -13,7 +30,7 @@ GitHub has the text, code and records. These live only on this PC, so **back the
 
 | What | Where | Why it matters |
 |---|---|---|
-| Country images: mock-ups (`templates/*.png`) and final photos (`images/*.webp`) | `countries/<Country>/<product>/` (about 250 MB) | Ignored by `.gitignore`. Final photos are also in each site's Media Library; the mock-ups are not anywhere else |
+| Country images: mock-ups (`templates/*.png`) and final photos (`images/*.webp`) | `countries/<Country>/<product>/` (about 425 MB, December 2026) | Ignored by `.gitignore`. Final photos are also in each site's Media Library; the mock-ups are not anywhere else |
 | Mock-up slices | `countries/**/templates/sections/` | Remade any time: `python3 -I shared/tools/slice-mockups.py` |
 | WordPress Application Password (fallback only) | `shared/secrets/` | Never committed. Make a new one in wp-admin if needed |
 | Claude's auto-memory for the project | `~/.claude/projects/-home-eidoru-Projects-project-serp/memory/` | Optional: history notes. The rules that matter are in the project files |
