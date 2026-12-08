@@ -24,7 +24,7 @@ long paragraphs, keyword list, "Top 33" download (WPForms) and contact form (WPF
 | Slot | Where | Ratio | Stand-in | One line |
 |---|---|---|---|---|
 | IMG-01 | hero, right (to the page edge, slanted left edge) | ~5:3 | 22378 | a team at a lunchtime talk in a Port Louis office, salad bowls and coffee cups on the table, Le Morne Brabant and green hills through the window |
-| IMG-02 | "We're Here to Help" panel foot, a short strip (the mock-up has none: Add, open question 6) | ~4:1 | 22287 | the Port Louis waterfront and the Moka range, no people |
+| BG-02 | facts band backdrop (was IMG-02; Tweaks 3, 2026-12-08: the photo behind `#mlt-facts`, unblurred, under a navy fade from the left) | ~16:9 (shown ~1440 × 806) | 22287 | the Port Louis waterfront and the Moka range, no people; the subject in the right half, the left half calm (text sits there) |
 
 ## Sections (the mock-ups' order)
 | # | Section · id | Mock-up | Words and source | Keep / Simplify / Add | Layout · parts · icons |

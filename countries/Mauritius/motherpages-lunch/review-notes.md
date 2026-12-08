@@ -29,9 +29,25 @@ Saved: the saved page edited as text → bridge → `kti.put` **dd4ed0f71956b46c
 Saved: page text → bridge → `kti.put` **1f3aeee93756b025**. `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean but
 the 768 footer (on purpose).
 
-**Still open** (each with its default): the facts option (A) · the earlier list (fonts, card titles, help button label,
-KTI tagline, stand-ins 22378 and 22287 until Stage 4; if D or E is picked, its BG-02 backdrop gets a prompt in
-`image-prompts.md` or reuses IMG-02's photo).
+### Follow-up 2 (same session) · 1f3aeee93756b025 → 50746e5993023dcf → 4433dc9f70373b6a → 93653f5a1359d092
+1. *"I choose Option E … But unblur the image on the unfaded part. Or maybe the placeholder image is just low quality?"*
+   → E is `section#mlt-facts` now (no label); A (the card, slot IMG-02) and D gone with their CSS (`.mlt-gl` card,
+   badge, chips, `.mlt-gdisc`, `.mlt-panel--navy`; the profile grid's `.mlt-gl__*` rules stay, E uses them). The photo
+   has **no blur** (and no bleed). It was the blur: the stand-in is 1672 × 941, cover-fitted to 1440 × 806 (no upscale)
+   and 1920 × 806 (≈1.15×).
+2. *"Can you try increasing the height of the hero image to span the height of the section, the 8 cards can overlap the
+   hero image"* → from 768px up: the hero's foot 132px (was 48), so the photo is 678px tall at 1440 (was 594); the area
+   strip pulled up 84px, so the first row of cards straddles the photo's bottom edge (60px over it). The hero is no longer
+   a stacking context (cards z-index 2 over the photo); the hero's content layer is z-index 3, so the search suggestions
+   still hang over the cards (tested). Phones (photo hidden) unchanged.
+
+Saved: page text → bridge → `kti.put` **50746e5993023dcf** (E only, unblurred) → **4433dc9f70373b6a** (hero overlap) →
+`kti.edit` **93653f5a1359d092** (suggestions over the cards). `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean
+but the 768 footer (on purpose).
+
+**Still open** (each with its default): the earlier list (fonts, card titles, help button label, KTI tagline, stand-ins
+22378 and 22287 until Stage 4). The facts photo is slot **BG-02** now (`section-map.md`): a wide backdrop, the subject on
+the right half, the left half calm (it sits under the navy fade).
 
 ## Tweaks 2 (2026-12-08) · session *MP Lunch Talks · Tweaks 2* · draft 31356, sha c3bdae04c5efb56d → 7c3584de5ef2ba15 → ad980dbf34ff4905
 1. *"All sections should not have rounded corners"* → U38 applied: the aqua, navy and sand bands run edge to edge with
