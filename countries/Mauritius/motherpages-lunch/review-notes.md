@@ -45,6 +45,18 @@ Saved: page text → bridge → `kti.put` **50746e5993023dcf** (E only, unblurre
 `kti.edit` **93653f5a1359d092** (suggestions over the cards). `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean
 but the 768 footer (on purpose).
 
+### Follow-up 3 (same session) · 93653f5a1359d092 → 4a8edb29348a7256
+1. *"Maybe we should merge the hero section and the mlt-area section. Since the mlt-area section has a solid background …
+   there's a clear divide"* → the seam was the hero's white → `#F9FBFD` gradient meeting the area strip's flat page
+   colour, plus the photo's hard foot behind the cards. Now ONE section: `section#mlt-hero` holds `.mlt-hero__top` (the
+   copy and the photo, 48px top, 132px foot ≥768px) and `div#mlt-areas` (the cards, pulled up 84px; the section's 24px
+   foot, 16px on phones). One gradient behind both; the photo fades out over its last 160px (a mask), so no edge shows
+   between the card rows. The copy layer z-index 3 (suggestions over the cards), the cards 2 (over the photo); the old
+   `.mlt-hero{z-index:3}` gone. Tested: suggestions on top, cards over the photo, a card filters (Business & Tech 28).
+
+Saved: page text → bridge → `kti.put` **4a8edb29348a7256**. `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean but
+the 768 footer (on purpose).
+
 **Still open** (each with its default): the earlier list (fonts, card titles, help button label, KTI tagline, stand-ins
 22378 and 22287 until Stage 4). The facts photo is slot **BG-02** now (`section-map.md`): a wide backdrop, the subject on
 the right half, the left half calm (it sits under the navy fade).

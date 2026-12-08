@@ -99,4 +99,6 @@ green, orange, sky, pink, teal, gold (icons only, never text).
   under navy (.96 → .9 to the text's edge, → .06 at the right; under 960px a photo strip on top fading down); one 680px
   text column: pill, H2, orange rule, the profile grid, "Topic areas" as frosted glass rows (2 × 4: white icon square,
   full name, count, area-colour left edge).
-- **Hero:** the photo 678px tall at 1440 (foot 132px); the area cards pulled up 84px over its bottom edge (≥768px).
+- **Hero + area strip: one section** (`#mlt-hero` holds `.mlt-hero__top` and `#mlt-areas`), one white → page gradient
+  behind both; the photo 678px tall at 1440 (foot 132px), fading out over its last 160px; the area cards pulled up 84px
+  over it (≥768px).
