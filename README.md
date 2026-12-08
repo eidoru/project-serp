@@ -38,12 +38,16 @@ page on a draft, the user reviews it and says when it goes live, and ChatGPT mak
 &emsp;4.1&nbsp;&nbsp;[Which command](#which-command)<br>
 &emsp;4.2&nbsp;&nbsp;[Writing the list](#writing-the-list)<br>
 &emsp;4.3&nbsp;&nbsp;[Making it a rule](#making-it-a-rule)<br>
-5&nbsp;&nbsp;[Tips that save tokens](#tips-that-save-tokens)<br>
-6&nbsp;&nbsp;[Backups: what is not in this repository](#backups-what-is-not-in-this-repository)<br>
-7&nbsp;&nbsp;[Setting up on a new PC](#setting-up-on-a-new-pc)<br>
-&emsp;7.1&nbsp;&nbsp;[Arch Linux](#arch-linux)<br>
-&emsp;7.2&nbsp;&nbsp;[Windows](#windows)<br>
-8&nbsp;&nbsp;[Day-to-day Git](#day-to-day-git)
+5&nbsp;&nbsp;[Token costs](#token-costs)<br>
+&emsp;5.1&nbsp;&nbsp;[Per session](#per-session)<br>
+&emsp;5.2&nbsp;&nbsp;[Per page and per country](#per-page-and-per-country)<br>
+&emsp;5.3&nbsp;&nbsp;[Where the tokens go](#where-the-tokens-go)<br>
+6&nbsp;&nbsp;[Tips that save tokens](#tips-that-save-tokens)<br>
+7&nbsp;&nbsp;[Backups: what is not in this repository](#backups-what-is-not-in-this-repository)<br>
+8&nbsp;&nbsp;[Setting up on a new PC](#setting-up-on-a-new-pc)<br>
+&emsp;8.1&nbsp;&nbsp;[Arch Linux](#arch-linux)<br>
+&emsp;8.2&nbsp;&nbsp;[Windows](#windows)<br>
+9&nbsp;&nbsp;[Day-to-day Git](#day-to-day-git)
 
 </td></tr></table>
 
@@ -199,6 +203,76 @@ Numbered, one item per section:
 Add `always` or `only here` to an item. The agent records each lasting lesson in the project files and lists where;
 reply `rule` or `no, one-off` to change its choice. A rule outside a list:
 `New rule (all products | <product> | <Country> only): <rule>.`
+
+<p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
+
+## Token costs
+
+What it costs to run project-serp as the main way of building the Knowles pages. Every figure is **measured**: the 92
+Claude Code sessions logged for this project from 2026-11-29 to 2026-12-08, all on Claude Opus 5.5, priced at the Claude
+API rates for Opus 5.5 (November 2026).
+
+| Token type | $ per million | What it is |
+|---|---|---|
+| Cache read | $0.20 | the session so far, re-read on every tool call |
+| Cache write | $8.00 | new material entering the session (files, page data, screenshots); Claude Code caches for 1 hour, which bills at 2× input |
+| Output | $20.00 | what Claude writes: thinking, code, messages |
+| Input (uncached) | $4.00 | almost none: under 0.1% of the tokens |
+
+> [!NOTE]
+> On a Claude plan (Pro, Max, Team) the app doesn't bill per token: the same tokens count against the plan's usage
+> limits instead. Read the dollars as the relative weight of each kind of session. Through the API, they are the bill.
+
+### Per session
+
+| Session | Sessions measured | Typical (median) | Range | Typical tool calls |
+|---|---|---|---|---|
+| **1 Intake** | 11 | $6.65 | $4.30 – $10.31 | 88 |
+| **2 Build** | 10 | $9.90 | $3.63 – $33.09 | 90 |
+| **Tweaks** (one list) | 37 | $3.80 | $1.41 – $60.86 | 57 |
+| **3 Photos** | 5 | $2.28 | $1.83 – $3.65 | 31 |
+| Audit | 1 | $1.25 | – | 18 |
+| Other (rules, tools, setup, sessions from before the naming scheme) | 28 | $2.54 | $0.29 – $14.06 | 46 |
+
+The wide ranges are session length, not page difficulty: the five dearest sessions (a *Corporate Page · Tweaks 5* at
+$61 over 318 tool calls, then $36, $33, $26 and $25) are all ones that ran past 200 tool calls.
+
+### Per page and per country
+
+| Unit | Estimate | How |
+|---|---|---|
+| **One page**, start to finish | **about $25 – $35** | Intake + Build + 2–4 tweak lists + Photos, at the medians above |
+| **One country**, all eight pages | **about $200 – $280** | eight pages, plus the shared `/all-childpages` and `/all-motherpages` lists ($2 – $12 each) |
+| **A busy working day** | **about $85 – $160** | the five full days logged (all 92 sessions together: 1.65 billion tokens, about $610) |
+
+These hold while sessions stay short. One tweak session left to grow past 200 tool calls costs as much as a whole page.
+
+### Where the tokens go
+
+- **98% of the tokens are cache reads**: the whole session re-read with every tool call (see the animation in
+  [Sessions](#sessions-when-to-start-a-new-one)). They are cheap per token but still **53% of the bill**. Cache writes
+  are 27%, Claude's output 20%.
+- **Each call costs more the longer the session runs**, because there is more history to re-read:
+
+  | Tool calls in the session | Tokens per call | $ per call |
+  |---|---|---|
+  | under 40 | 119k | $0.07 |
+  | 40 – 79 | 167k | $0.07 |
+  | 80 – 149 | 226k | $0.09 |
+  | 150 or more | 440k | $0.13 |
+
+  That is why the agent suggests a new session after about 40 tool calls, and why the [tips](#tips-that-save-tokens)
+  below matter more than anything else.
+- **Another model:** the same tokens on Claude Sonnet 5.5 ($2 / $10 per million, $0.10 cache read) would cost about half
+  (≈ $305 instead of ≈ $610). It has not been tried on this project, so whether the pages hold up, or need more rounds,
+  is unknown.
+
+Refresh these figures any time (reads this PC's Claude Code session logs; `--sessions` lists each one, `--since
+2026-12-01` limits the dates; the prices are at the top of the script):
+
+```bash
+python3 -I shared/tools/token-costs.py
+```
 
 <p align="right"><sub><a href="#contents">↑ Back to contents</a></sub></p>
 

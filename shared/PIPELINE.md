@@ -358,6 +358,8 @@ most (2026-11-26).
 - **Write short:** one-line audit rows, a short section map, no restating of rules in logs.
 - **No questions mid-session** (they cost a full turn): defaults, then the checkpoint report.
 - Start new countries from the starters and the shared modules, never by rewriting a builder from scratch.
+- **Measured costs** per stage, page and country: `README.md` → Token costs; refresh them with
+  `python3 -I shared/tools/token-costs.py` (2026-12-08).
 
 ## Products at a glance
 | | Lunch Talks | Customized | Corporate Training Courses | Leadership mother page | Corporate mother page | Lunch mother page | About Us page | Contact Us page |
