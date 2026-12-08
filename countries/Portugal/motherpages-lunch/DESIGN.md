@@ -54,3 +54,17 @@ icon-only as in the mock-up).
   sets `.mlt-lib.is-filtered` (every matching talk shows, the promo tile hides); a search always goes back to all areas.
 - Breakpoints (container): 1100 (4 area tiles a row, facts 4 + 3, help cards stacked) · 960 (library 2 columns, Get in
   Touch stacked) · 767 (phones: photos hidden, 1 column, area tiles 2 a row) · 420.
+
+## Section backgrounds (second build, 2026-12-08; design rule U37)
+Hero (white → page colour) · area strip (plain: white tiles on the page colour) · **library on a pale azulejo-blue
+floating panel** (`#E4F0FC` → `#F4F9FE`, border `#D3E4F6`) · help cards (plain, the azulejo corner at the top right) ·
+**facts on a deep navy panel** (`--deep` with blue and teal glows; white discs, white figures, labels `#DCE8F4`) · **Get
+in Touch on a warm sand panel** (`#FDF1DC` → `#FFFBF4`, border `#EFDFC4`; the pale-blue help panel sits on it).
+Panels: `.mlt-panel` inset 24px (8px on phones), 32px corners (22px), 48px inside (32px). This replaces the mock-ups'
+pale area band, help band and facts band (rows above), which would have put two pale bands in a row.
+
+## Finish (craft rules C1–C15, second build)
+Spacing 4·8·12·16·24·32·48·64 · radii: panels 32, boxes 16 (`--r`), controls 8 (`--rc`), pills 999 · shadows: `--sh`
+at rest, one tinted hover (`.mlt-lift`) · motion 200ms `cubic-bezier(.2,.7,.2,1)`, named properties · focus ring 2px
+`--blue`, 2px offset · buttons 52px, `nowrap` · card titles 20px, the count pill under the title · meaning icons SVG
+Style D, UI glyphs 2px line.

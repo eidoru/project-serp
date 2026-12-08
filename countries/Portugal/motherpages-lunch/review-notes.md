@@ -1,6 +1,54 @@
 # Portugal · Lunch mother page · review notes
 
-## Stage 2 · 2026-12-08 · draft 9255 (sha fc27994930501c37)
+## Stage 2 · second build, 2026-12-08 · draft 9255 (sha 01558c0f3c350929)
+Rebuilt from the ground up on the craft rules C1–C15 and rule U37 (`shared/rules/design-rules.md`; user: "rebuild with
+the new commits in mind"), as the Mauritius lunch mother page was. The sections, words, talks and photos are as below;
+what changed:
+- **U37 (sections never all share one background):** hero (white → page colour) · area strip (plain: white tiles on the
+  page colour, no band) · **library on a pale azulejo-blue floating panel** · help cards (plain, the azulejo corner
+  faint at the top right; the old tinted box is gone) · **facts on a deep navy panel** (white discs with the mock-up's
+  coloured icons, white figures) · **Get in Touch on a warm sand panel** (red roofs, limestone; the pale-blue "We're Here
+  to Help" panel sits on it). Panels inset 24px (8px on phones), 32px corners (22px), 48px inside (32px). The check is in
+  the builder (no two neighbours of the same kind).
+- **C4 / C5:** gaps from 4·8·12·16·24·32·48·64 only; boxes 16px, controls 8px, panels 32px; one resting shadow and one
+  tinted hover shadow on every lifted card.
+- **C6:** boxes two deep at most: the "tell us" rows in the enquiry card are ruled lines, no longer boxes in a box in a
+  panel.
+- **C7:** buttons 52px, labels never wrap (checked at 320, 768, 1440, 1920). The help button keeps the mock-up's
+  "Explore Customised Corporate Training" and drops "Corporate" (and the arrow, ≤420px) on phones. **The main enquiry
+  button reads "Request a Proposal" everywhere** (`content-rules.md`): the hero's and the enquiry card's (was "Send an
+  Enquiry").
+- **C8 / C9:** `:focus-visible` ring (2px blue, 2px offset) on every link, button, select and linked card (Tab tested);
+  active 1px down; transitions name their properties, one easing, 200ms; reduced motion: no smooth scroll.
+- **C2 / C3:** `text-wrap:balance` on headings, `pretty` on paragraphs; intros 46–65ch; numbers kept with their units
+  (`232 practical`, `90 minutes`, `1 working day`, the phone number); the facts' "mins" set smaller than "60–90" so the
+  figure fits its column.
+- **C11:** meaning icons are all SVG Style D (badges: paper plane, shield, set square; "tell us" rows: clipboard,
+  people, map pin; contact discs: smartphone, envelope, globe as white glyphs on solid discs); UI glyphs (search, arrow,
+  chevron, funnel, star) one 2px line family.
+- **U14:** the count pill moved under the card title (it sat beside it), so every title keeps 2 lines and the 16 lists
+  start level (two titles ran to 3 lines beside the pill).
+- **Help cards:** every card links (section map: "the first card links to Get in Touch"): 1 and 3 → Get in Touch,
+  2 → the Customized page (new tab), each with a short cue line.
+- **Words** (`content-rules.md`): no machine-made words in our copy (the builder checks; the KTI tagline is the
+  checklist's fixed line).
+
+Saved: `kti.elPut` fc27994930501c37 → 07f29bd292a16ae9 → ae73732d0752982d (count pill under the title) →
+12208a6966af3fb4 ("mins" smaller) → **01558c0f3c350929** (the help button's label in one piece). `kti.layoutAt` at
+320 / 375 / 768 / 1440 / 1920 clean (no findings). Tested: the area tile (Productivity: 18 talks), a search
+("conflict": 1 talk), the reset, the Tab ring; no button wraps at 320.
+
+**Differs from the mock-ups on purpose (new):** the facts strip is a navy panel and Get in Touch a sand panel (the
+mock-ups: pale bands, white) because of U37; the area strip has no band of its own; the count pill sits under the card
+title.
+
+### Still open (each with its default; the list below still holds)
+5. **Section backgrounds** (U37): library pale blue · facts navy · Get in Touch sand (default) · or other colours you name.
+6. **Enquiry button label** "Request a Proposal" everywhere (default) · or "Send an Enquiry" everywhere.
+7. **Help card cues** ("Ask us for a recommendation", "See customised training", "Plan a session with us") (default) ·
+   or the cards without links, as the mock-up.
+
+## Stage 2 · first build, 2026-12-08 · draft 9255 (sha fc27994930501c37)
 Built by `build-page.py` from the mock-ups' slices (no kti_mother); one Elementor HTML widget, no form, the site's own
 footer. Checks: `check-page.py --no-form` OK · `kti.layoutAt` 320 / 375 / 768 / 1440 / 1920 clean (no sideways scroll,
 spill, out-of-box, dead space, uneven rows or text starts) · one H1 · Yoast title, description (128 chars), keyphrase and
