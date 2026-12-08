@@ -95,7 +95,7 @@ the Customized page 22194 · /about/ · /contact/.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-04 (draft) |
+| Status | done 2026-12-08 (Stage 4 skipped: stand-ins kept, user) |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
 | Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |
@@ -160,5 +160,30 @@ otherwise; note any other answer here with its date.
   imported at the start of Stage 2; "Request a Proposal" for the download button; library 4 × 4 cards with 6 talks and
   the promo tile as a full-width band; facts "30–120 mins" and "10+ Locations" for the 50,000 figure; the Port Louis
   strip 22287 at the help panel's foot; no FAQ; no AI & Digital; stand-ins 22378 / 22287; no prices).
+
+---
+
+---
+
+# Corporate Mother Page
+| Field | Value |
+|---|---|
+| Status | not started |
+| Page title (= H1) | Corporate Training Courses in Mauritius |
+| Live page URL | https://mauritius.knowlesti.com/corporate-training-courses-in-mauritius/ |
+| Live post ID | ← the existing hub page, look it up (Stage 0); never edited until the user says "push to live" |
+| Live page builder | (Elementor / Avada Code Block / other: how the live page is stored; Nigeria: Elementor toggle widget, one tab per category) |
+| Draft slug | corporate-training-courses-in-mauritius-draft |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | (a copy of the domain's leadership enquiry form with its own subject: `products/motherpages-corporate/CORPORATE-PAGE.md` → Defaults) |
+| Courses and categories | (the live hub's courses and categories: counts + `P/course-catalogue.md`) |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
 
 ---

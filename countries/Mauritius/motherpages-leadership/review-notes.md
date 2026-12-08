@@ -1,5 +1,12 @@
 # Mauritius · Leadership mother page · review notes
 
+Signed off: 2026-12-08 (user: "I signed off the layout and tweaks. Proceed") · draft 31314 sha a2159650a00617f6 · live
+7648 untouched, not pushed (the push waits for the user's "push to live").
+Stage 4 skipped: 2026-12-08 (user: "No photo session", session *MP Leadership Training · 3 Photos*): the stand-ins stay
+(22282 hero IMG-01, 22293 local IMG-02, 22281 CTA backdrop BG-01); no image-prompts.md, no featured image. Nothing saved.
+Settled at sign-off: nothing open (every round ended "Still open: nothing") · stand-ins → kept (Stage 4 skipped) · the
+unused form 31313 stays in Forminator (deleting it needs the user's OK).
+
 ## Tweaks 4 (2026-12-08) · session *MP Leadership Training · Tweaks 4* · draft 31314, sha b7c79e5cc9dd38b5
 
 List (user, 7 items) and what changed:
