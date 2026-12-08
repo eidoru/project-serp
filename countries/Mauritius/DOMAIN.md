@@ -125,17 +125,17 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-08 |
+| Status | built 2026-12-08 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ |
 | Live post ID | **49** (publish, title "Lunch Talks in Mauritius", slug `lunch-talks-in-mauritius`, modified 2024-06-05, 215 revisions, rawSha `636f46040edef3d4`; read 2026-12-08); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-08): 8 text-editor, 3 image, 5 spacer widgets + **2 WPForms** (a "Top 33" download form and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1019.96 against a struck price), *What are lunch time talks* ("Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours"), benefits, a keyword list; phone +65 6714 6663. No template set, Astra page-builder layout, title and featured image disabled, no featured image, Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (sha f18af42b70761090, commit bda9b95) |
 | Draft slug | lunch-talks-in-mauritius-draft (free: no page of any status has it, 2026-12-08) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **31356** (draft, "Lunch & Learn Talks in Mauritius (Draft)", slug `lunch-talks-in-mauritius-draft`; created 2026-12-08, Stage 2, `kti.elCreate`, layout from 49; three Elementor widgets: HTML · shortcode with form 31355 · HTML; template `elementor_header_footer`; Yoast set by `kti.seoMeta`) |
+| Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=31356&action=edit |
+| Draft preview URL | https://mauritius.knowlesti.com/?page_id=31356&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | none yet: imported at the start of Stage 2 (the section map's open question 2: the mock-up's form asks other things). Default: a copy of the leadership form **31313** (Leadership part below; unused there), named and subjected "Lunch Talk Enquiry (Mauritius)". The older Forminator 22551 "KTI Mauritius Lunch Talk Enquiry Form" (built outside this project) is left alone |
+| Enquiry form ID | **31355** "Lunch Talk Enquiry (Mauritius)" (2026-12-08, Stage 2): the leadership form 31313 exported (sha cf85b92eca12bc27), renamed (name, slug `lunch-talk-enquiry-mauritius`, subject *Lunch Talk Enquiry (Mauritius)*, email heading "Lunch Talk Enquiry"), same fields (Name · Email · Contact Number `mu` · Message · Consent · reCAPTCHA · "Submit enquiry"), from it@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported, the re-export equals the file (sha 8a3e22c94ae9de22). The older Forminator 22551 "KTI Mauritius Lunch Talk Enquiry Form" (built outside this project) is left alone |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital, which has no talk) → `motherpages-lunch/talk-catalogue.md` (2026-12-08): the same talk set as Portugal, so Portugal's hand-checked areas are used row by row; checked against the backup (the same 232 links) and every link (232/232 answer 200 with content after 1 fix: the hub's Cultural Sensitivity in Business link is a 404, the talk is page 491) |
 | Theme | **the lunch mock-ups' own** (user, 2026-12-08; `~/Downloads/Mauritius motherpages-lunch/Template 1–2.png` → `motherpages-lunch/templates/`): `motherpages-lunch/DESIGN.md` (navy, turquoise, orange, a bright colour per area; Le Morne and a lagoon wave). No theme options, no leadership structure |
 | Map | none (the lunch mock-ups show no map, 2026-12-08) |
