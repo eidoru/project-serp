@@ -1,6 +1,6 @@
 # Mauritius · Lunch mother page · section map
 
-Approved: (waiting: the user's answer comes with the next command)
+Waiting for approval (2026-12-08): the user's answer comes with the next command.
 
 Stage 1, 2026-12-08 (Intake). Built from **its own lunch mock-ups** (user, 2026-12-08): `templates/template-1.png`,
 `template-2.png` (slices in `templates/sections/`), which give the **structure and the look**; no leadership page is
