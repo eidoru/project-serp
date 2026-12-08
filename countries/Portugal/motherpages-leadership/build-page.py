@@ -253,7 +253,8 @@ sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 3
 
 # ================================================================ §2 WHAT IS: copy left · 4 square capability cards right · the 6 facts as a 3 × 2 strip · the course-count link
 # Tweaks 2 (user: "I don't like the design of the four cards … They're occupying a lot of whitespace. Find a better design for
-# them that still retains their essence"): two options on the draft, both compact, each with a line under the title
+# them that still retains their essence"): two options on the draft, both compact, each with a line under the title.
+# Tweaks 3 (user, 2026-12-08: "section#ml-what · Option A"): the compact 2 × 2 cards; option B removed
 caps = [("user", "coral", "Lead yourself", "Self-awareness, resilience and personal effectiveness.", "You"),
         ("users", "sky", "Lead a team", "Clear direction, delegation and a high-performing team.", "Your team"),
         ("sprout", "olive", "Develop others", "Coaching, feedback and growing the next leaders.", "Your people"),
@@ -272,7 +273,7 @@ facts = [("target", "coral", "Best for", "Individuals, team leads, managers and 
 sec("what", f'''<div class="pt-what"><div class="pt-what__txt">{head("Build capability, not just knowledge", two("What is leadership training", "for organisations?"))}
 <p class="pt-what__p1">Leadership training helps your people build the mindset, skills and practical tools to lead themselves, their teams and change more effectively.</p>
 <p>At Knowles Training Institute, our leadership training courses in {COUNTRY} are designed for real business challenges, helping organisations develop confident, capable and future-ready leaders at every level.</p></div>
-<div class="pt-capsx">{opt("A", "Compact cards: icon, number, title and a line", capA)}{opt("B", "One list: the reach widens from you to the organisation", capB)}</div></div>
+<div class="pt-capsx">{capA}</div></div>
 <ul class="pt-facts klw-card">{"".join(f'<li{cv(t)}>{bic(i, t, 32)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
 <p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Explore our leadership training courses in {COUNTRY} across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''')
 
@@ -308,7 +309,9 @@ sec("featured", head("Where most organisations start", two("Featured", "leadersh
 # ================================================================ §5 CATALOGUE: the mock-up's accordion (the open bar navy, 4 course cards inside; one open at a time)
 # Tweaks 2 (user: "Redo the leadership courses directory. Copy Nigeria's directory and use it as your reference to design a
 # better one"): Nigeria's area list beside a numbered, paged course list with search, plus a level filter; each course card
-# shows its area, level chip and one line (course-catalogue.md); 10 courses a page (6 when the list is one column)
+# shows its area, level chip and one line (course-catalogue.md); 10 courses a page (6 when the list is one column).
+# Tweaks 3 (user, 2026-12-08): no line under the name; every course card one fixed size, the rows of a page together as
+# tall as the area list beside them; "Showing … of … courses" under the list, the pager at its bottom right
 AREA_IC = [("book", "sky"), ("user", "coral"), ("users", "teal"), ("msg", "olive"), ("handshake", "sky"), ("compass", "olive"), ("cycle", "gold"),
            ("briefcase", "coral"), ("factory", "gold")]   # one per area of course-catalogue.md
 assert len(AREA_IC) == len(AREAS), len(AREAS)
@@ -321,7 +324,7 @@ for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)):
         n_ += 1
         rows.append(f'<li data-cat="a{k + 1}" data-lv="{LV[c["level"]]}"{cv(t)}>'
                     + ext(c["url"], f'<span class="pt-dir__n">{n_:02d}</span><span class="pt-dir__b"><span class="pt-dir__m"><small>{a["name"]}</small>{lvchip(c["level"])}</span>'
-                                    f'<b>{c["name"]}</b><span class="pt-dir__l">{c["line"]}</span></span><span class="pt-dir__go">{I("arrow", 16)}</span>', "pt-dir__c")
+                                    f'<b>{c["name"]}</b></span><span class="pt-dir__go">{I("arrow", 16)}</span>', "pt-dir__c")
                     .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
 lvb = ('<div class="pt-dir__lv" role="group" aria-label="Filter by level"><button type="button" class="is-on" data-lv="all" aria-pressed="true">All levels</button>'
        + "".join(f'<button type="button" data-lv="{LV[l]}" aria-pressed="false"><i class="pt-dot pt-dot--{LV[l]}"></i>{l}</button>' for l in LV) + "</div>")
@@ -329,8 +332,9 @@ sec("catalogue", head("Our complete leadership course list", two(f"Browse all {N
                       f"Every leadership course we run in {COUNTRY}, in {len(AREAS)} capability areas. Choose an area or a level, or search by name, then open a course for its outline and delivery options.")
     + f'''<div class="pt-dir"><div class="pt-dir__bar"><form class="pt-dir__s" role="search"><label class="pt-sr" for="ml-q">Search the {N} leadership courses</label>{I("search", 20)}<input id="ml-q" class="pt-dir__q" type="search" placeholder="Search {N} courses…" autocomplete="off"></form>{lvb}</div>
 <div class="pt-dir__body"><ul class="pt-dir__areas" aria-label="Capability areas">{side}</ul>
-<div class="pt-dir__main"><p class="pt-dir__st" aria-live="polite">Showing <b class="pt-dir__cnt">{N}</b> of {N} courses</p><ol class="pt-dir__list" aria-label="Leadership courses">{"".join(rows)}</ol>
+<ol class="pt-dir__list" aria-label="Leadership courses">{"".join(rows)}</ol>
 <p class="pt-dir__empty" hidden>No course matches. <button type="button" class="pt-dir__reset">Show all {N} courses</button></p>
+<div class="pt-dir__ft"><p class="pt-dir__st" aria-live="polite">Showing <b class="pt-dir__cnt">{N}</b> of {N} courses</p>
 <nav class="pt-dir__pg" aria-label="Pages of courses"><button type="button" class="pt-dir__prev" aria-label="Previous page">{I("chevl", 18)}</button><span class="pt-dir__pp"></span><button type="button" class="pt-dir__next" aria-label="Next page">{I("chevr", 18)}</button></nav></div></div></div>''')
 
 # ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · level pill · 3 numbered real courses with level chips) + the legend bar
@@ -346,9 +350,18 @@ def path(i, t, k_, nm, d, lv, cs):
             f'<p class="pt-path__lv">{lvchip(lv, " level")}</p><ol>{ol}</ol></li>')
 legend = [("f", "Foundation", "build core knowledge and skills"), ("i", "Intermediate", "apply and strengthen in real scenarios"),
           ("a", "Advanced", "lead at a strategic and organisational level")]
+# Tweaks 3 (user, 2026-12-08: "I don't like the course level legend that it wrapped in a new line. It looks bad. Suggest a
+# different design."): two options on the draft. A: the levels as a three-step scale under the columns, one step under each
+# column; B: no legend, each column's level pill carries its line
+LVX = {k: x for k, a, x in legend}
+def pathB(i, t, k_, nm, d, lv, cs):
+    return path(i, t, k_, nm, d, lv, cs).replace(f'{lvchip(lv, " level")}</p>', f'{lvchip(lv, " level")}<small>{LVX[k_][0].upper() + LVX[k_][1:]}</small></p>', 1)
+lvsA = ('<div class="pt-lvs"><p class="pt-lvs__l">Course levels, from first steps to strategic leadership</p><ol class="pt-g3">'
+        + "".join(f'<li class="pt-lvs__s pt-lvs__s--{k}"><span class="pt-lvs__n">{n + 1}</span><span><strong>{a}</strong>{x[0].upper() + x[1:]}</span></li>' for n, (k, a, x) in enumerate(legend))
+        + "</ol></div>")
 sec("pathways", head("A path for every leadership stage", two("Who it’s for and", "where to start"))
-    + '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>"
-    + '<p class="pt-legend klw-card"><b>Course level legend</b>' + "".join(f'<span><i class="pt-dot pt-dot--{k}"></i><span><strong>{a}</strong> – {x}</span></span>' for k, a, x in legend) + "</p>")
+    + opt("A", "The levels as a three-step scale, one step under each column", '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>" + lvsA)
+    + opt("B", "No legend: each column’s level pill says what the level means", '<ul class="pt-g3 pt-paths pt-paths--b">' + "".join(pathB(*p) for p in paths) + "</ul>"))
 
 # ================================================================ §7 COMPARE: the mock-up's table, a navy head row (icon + course); phones: 4 stacked cards
 cmp = [("users", "Foundations of Leadership", "When you want a solid leadership foundation and core skills.", "Build core leadership skills and confidence.", "New and emerging leaders."),
@@ -377,7 +390,7 @@ outcomes = ["More confident and effective leaders", "Higher team engagement and 
             "Greater resilience and adaptability", "Better, faster decisions", "Leadership capability that supports long-term growth"]
 st = "".join(f'<li class="klw-card pt-jy"{cv(t)}><span class="pt-jy__n">{k + 1}</span>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(steps))
 sec("journey", head("From individual contributor to organisational leader", two("Leadership development", "journey"))
-    + f'<div class="pt-journey"><ol class="pt-jys">{st}</ol><div class="klw-card pt-outc"><h3>{bic("target", "coral", 30)}Outcomes</h3><p class="pt-outc__p">What the training aims for</p><ul>'
+    + f'<div class="pt-journey"><ol class="pt-jys">{st}</ol><div class="klw-card pt-outc"><div class="pt-outc__h">{bic("target", "coral", 30)}<span><h3>Outcomes</h3><p class="pt-outc__p">What the training aims for</p></span></div><ul>'
     + "".join(f'<li>{I("check", 20)}<span>{o}</span></li>' for o in outcomes) + "</ul></div></div>")
 
 # ================================================================ §9 SKILLS: 6 tall cards (icon · title · line · level chip) + the cream band (book icon, serif title, line, button, Lisbon rooftops + tile right)
@@ -393,11 +406,11 @@ sec("skills", head("The capabilities behind effective leadership", two("Skills a
             "Browse all courses", "#ml-catalogue"))   # Tweaks 2 (user): no side photo (BG-01 dropped), the button back on the right
 
 # ================================================================ §10 APPLICATIONS: 6 cards (icon + title, 4 ticks) + a cream band
-apps = [("users", "sky", "HR", ["Build leadership capability across HR and people teams", "Lead change and cultural initiatives", "Strengthen manager coaching and feedback skills", "Support talent development and succession"]),
-        ("db", "teal", "Finance & accounting", ["Lead with influence and commercial acumen", "Improve cross-functional collaboration", "Drive performance and accountability", "Navigate change, risk and competing priorities"]),
-        ("megaphone", "sky", "Sales & marketing", ["Lead high-performing, customer-focused teams", "Build influence and stronger client relationships", "Drive collaboration across functions", "Lead change in a dynamic market environment"]),
-        ("gear", "teal", "Operations", ["Lead continuous improvement and efficiency", "Engage and align cross-functional teams", "Build a culture of performance and accountability", "Adapt to operational change and new priorities"]),
-        ("headset", "sky", "Customer service", ["Lead service teams with empathy and clarity", "Strengthen customer trust and commitment", "Manage performance, coaching and development", "Handle change, growth and higher demand"]),
+apps = [("users", "sky", "HR", ["Build leadership capability across HR and people teams", "Lead change, culture and engagement initiatives across the business", "Strengthen manager coaching and feedback skills", "Support talent development and succession"]),
+        ("db", "teal", "Finance & accounting", ["Lead with influence and commercial acumen", "Improve collaboration with operations, sales and other functions", "Drive performance, ownership and accountability across finance teams", "Navigate change, risk and competing priorities"]),
+        ("megaphone", "sky", "Sales & marketing", ["Lead high-performing, customer-focused teams", "Build influence and stronger client relationships", "Drive collaboration between sales, marketing and other functions", "Lead change in a dynamic market environment"]),
+        ("gear", "teal", "Operations", ["Lead continuous improvement and efficiency", "Engage and align cross-functional teams around shared goals", "Build a culture of performance and accountability", "Adapt to operational change and new priorities"]),
+        ("headset", "sky", "Customer service", ["Lead service teams with empathy and clarity", "Strengthen customer trust and commitment", "Manage performance, coaching and development", "Lead service teams through change, growth and periods of higher demand"]),
         ("chart", "olive", "Leadership and strategy", ["Shape the leadership vision and long-term direction", "Make better, more confident strategic decisions", "Align and engage stakeholders across the business", "Build a high-performing, future-ready leadership team"])]
 # Tweaks 2 (user: "Redesign Workplace applications. It looks bland and simple."): two options on the draft
 appA = ('<ul class="pt-g3 pt-appa">' + "".join(f'<li class="klw-card"{cv(t)}><div class="pt-appa__h">{bic(i, t, 44)}<span><small>Leadership for</small><h3>{nm}</h3></span></div><ol>'
@@ -413,8 +426,7 @@ appB = ('<div class="pt-appb"><ul class="pt-appb__tabs" role="tablist" aria-labe
                   + "".join(f'<li>{I("check", 22)}<span>{x}</span></li>' for x in bs) + "</ul></div>" for k, (i, t, nm, bs) in enumerate(apps))
         + "</div></div>")
 sec("applications", head("Leadership where work actually happens", two("Workplace", "applications"), "See how leadership training creates real impact across different teams and functions in your organisation.")
-    + opt("A", "Function cards: a tinted header, four numbered uses", appA)
-    + opt("B", "Pick a function: tabs beside one large panel", appB)
+    + appA   # Tweaks 3 (user: "Option A, but … each number must wrap in 2 lines"): option B removed; every use two lines
     + gband("msgs", "Leadership training for every team.", "Tell us which teams you want to develop, and we’ll show how leadership training applies to their work.", "Discuss your use cases", CONTACT))
 
 # ================================================================ §11 PORTUGAL CONTEXT: heading · the Lisbon photo left (from the page edge) · 4 cards + 2 fact tiles right · 10 town chips
@@ -435,8 +447,7 @@ locA = (f'<div class="pt-loca"><div class="pt-loca__ban" data-img="IMG-02">{pic(
 locB = (f'<div class="pt-locb"><div class="pt-locb__ph">{pic("IMG-02", "40% 55%")}<div class="pt-locb__pl">{dic("pin", 34, "#0A2B4A")}<b>Onsite across {COUNTRY}</b><ul>{pl}</ul></div></div>'
         f'<div class="pt-locb__r"><ul class="pt-locb__cards">{lcards}</ul><ul class="pt-locb__tiles">{lt}</ul></div></div>')
 sec("local", head("Built for real organisational contexts", two("Leadership training in the", f"{COUNTRY} context"), f"Practical, relevant leadership training, designed for organisations and leaders operating in {COUNTRY}.")
-    + opt("A", "A wide photo with the two facts on it, four cards and the places under it", locA)
-    + opt("B", "Two columns: the photo with the places on it, four cards and the two facts", locB))
+    + locB)   # Tweaks 3 (user, 2026-12-08: "I choose Option B"): option A removed
 
 # ================================================================ §12 DELIVERY: 5 step cards with arrows in the gaps (U26) + "What you can expect"
 dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the “why” behind them."),
@@ -445,8 +456,8 @@ dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the �
           ("target", "teal", "Apply", "Put the learning into context with your own goals and team."),
           ("chart", "olive", "Reflect and improve", "Review key takeaways, get feedback and create a clear plan for continued growth.")]
 expect = ["Practical, relevant and business-focused learning", "Interactive and engaging sessions", "Real examples and tools you can use straight away",
-          "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "Courses at every level, Foundation to Advanced",
-          "Clear course and level recommendations"]
+          "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "Courses at every level, Foundation to Advanced"]
+assert len(expect) == 6   # Tweaks 3 (user, 2026-12-08: "reduce the check list in What can you expect to 6 and make sure each wrap to two lines")
 # Tweaks 2 (user: "Redesign the How this training is delivered."): two options on the draft
 xt = "".join(f"<li>{I('check', 22)}<span>{x}</span></li>" for x in expect)
 dlA = ('<ol class="pt-dla">' + "".join(f'<li{cv(t)}><span class="pt-dla__n">{k + 1}</span><div class="klw-card pt-dla__c">{bic(i, t, 40)}<h3>{nm}</h3><p>{d}</p></div></li>'
@@ -456,8 +467,7 @@ dlB = ('<ol class="pt-dlb">' + "".join(f'<li{cv(t)}><h3 class="pt-dlb__h"><small
                                       for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
        + f'<div class="klw-card pt-dlbx"><h3>{bic("doc", "sky", 30)}What you can expect</h3><ul>{xt}</ul></div>')
 sec("delivery", head("A practical learning experience", two("How this training is", "delivered"), "A practical, hands-on learning experience that builds real leadership capability and puts it into action.")
-    + opt("A", "A timeline: five numbered stops on one line, the promise in a navy panel", dlA)
-    + opt("B", "A process: five chevron steps, the promise in three columns", dlB))
+    + dlA)   # Tweaks 3 (user, 2026-12-08: "I choose Option A"): option B removed
 
 # ================================================================ §13 FORMATS: the mock-up's table, a navy head row with icons; no prices
 fmts = [("coffee", "gold", "Lunch and learn", "30–60 minutes", "Quick, focused learning on a specific topic.", "ov", ["High-impact, low time commitment.", "Great for building awareness."]),
@@ -585,13 +595,12 @@ sec("faq", head("Answers before you enquire", two("Frequently asked", "questions
     "klw-sec ml-faqsec")   # Tweaks 2 (user): no card band in the FAQ
 
 # ================================================================ §21 CTA: navy band, centred serif H2, 3 points, coral + white-outline buttons (no arrows, U32), 4 service points; Lisbon rooftops left and right
-cpts = [("layers", "Every level, Foundation to Advanced"), ("target", "Practical and relevant"), ("star", "Experienced facilitators")]
+# Tweaks 3 (user, 2026-12-08: "Remove ul.pt-cpts · Increase the length of ul.pt-serv to span the content width and equalize each item")
 serv = [("zap", "Fast response"), ("check", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
 # Tweaks 2 (user: "The CTA section should be left aligned, not centered."): copy left, the photo on the right only
 sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-02", "70% 60%")}</div>
 <div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build stronger leaders with leadership training <span>in {COUNTRY}</span></h2>
 <p>Develop the leadership capability, confidence and performance your organisation needs to grow, adapt and succeed in {COUNTRY}’s dynamic business environment.</p>
-<ul class="pt-cpts">{"".join(f"<li>{dic(i, 34, '#03203D')}<span>{x}</span></li>" for i, x in cpts)}</ul>
 <div class="pt-btns pt-ctas">{ext(HUB, "Explore corporate courses", "pt-btn pt-btn--fill")}{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div>
 <ul class="pt-serv">{"".join(f"<li>{dic(i, 28, '#03203D')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
@@ -1643,6 +1652,71 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-cpts li{padding:0 18px}
 .ml-page .pt-serv li{padding:0 16px}
 @container klw (max-width:767px){.ml-page .pt-cta__in>*,.ml-page .pt-cta__in>.pt-cpts,.ml-page .pt-cta__in>.pt-serv{max-width:none}.ml-page .pt-cpts li,.ml-page .pt-serv li{padding-left:0}}
+
+/* ---------------------------------------------------------------- Tweaks 3 (user, 2026-12-08: an 11-point list; review-notes.md) */
+/* general · the tinted sections show again (U37): the Tweaks 1 layer's ".klw-sec{background:#fff}" came later at the same
+   specificity and painted every section white; white sections alternate with pale azulejo blue and warm sand */
+.ml-page .klw-sec.pt-panel--b{background:linear-gradient(160deg,#e6eff9 0,#f1f6fc 60%,#e9f1fa 100%)}
+.ml-page .klw-sec.pt-panel--s{background:linear-gradient(160deg,#f6ecdc 0,#fbf6ee 60%,#f7eee1 100%)}
+/* general · card bands span the content width, not the page width (U38 as changed today); square corners kept */
+.ml-page .pt-band,.ml-page .pt-band.klw-gband{margin:24px 0 0;border-radius:0!important}
+.ml-page .klw-wrap>.pt-band:last-child{margin-bottom:0}
+.ml-page .pt-band .klw-gband__in,.ml-page .pt-band--ph .klw-gband__in{max-width:none;padding:28px 32px!important}
+@container klw (max-width:767px){.ml-page .pt-band .klw-gband__in{padding:24px 18px!important}}
+/* §5 · the course directory: no line under the name; every card one fixed size; a page of cards as tall as the area list;
+   the count and the pager under the list (the pager bottom right) */
+.ml-page .pt-dir__body{grid-template-rows:auto auto;row-gap:16px;align-items:stretch}
+.ml-page .pt-dir__areas{grid-column:1;grid-row:1;align-self:start}
+.ml-page .pt-dir__a{padding:9px 10px 9px 9px}
+.ml-page .pt-dir__list{grid-column:2;grid-row:1;align-self:stretch;grid-template-rows:repeat(5,minmax(0,1fr))}
+.ml-page .pt-dir__empty{grid-column:2;grid-row:1;align-self:start}
+.ml-page .pt-dir__ft{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.ml-page .pt-dir__st{margin:0}
+.ml-page .pt-dir__pg{margin:0 0 0 auto;justify-content:flex-end}
+.ml-page .pt-dir__list>li{min-height:0}
+.ml-page .pt-dir__c{align-items:center;overflow:hidden;padding:14px 16px 14px 18px}
+.ml-page .pt-dir__n{align-self:center}
+.ml-page .pt-dir__m{flex-wrap:nowrap;margin-bottom:6px}
+.ml-page .pt-dir__m small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml-page .pt-dir__c b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@container klw (max-width:1100px){.ml-page .pt-dir__list{grid-template-rows:repeat(6,minmax(0,1fr))}}
+@container klw (max-width:767px){.ml-page .pt-dir__body{grid-template-rows:none}
+ .ml-page .pt-dir__areas,.ml-page .pt-dir__list,.ml-page .pt-dir__empty,.ml-page .pt-dir__ft{grid-column:1}
+ .ml-page .pt-dir__list,.ml-page .pt-dir__empty{grid-row:2}.ml-page .pt-dir__ft{grid-row:3}
+ .ml-page .pt-dir__list{grid-template-rows:none;grid-auto-rows:104px}}
+@container klw (max-width:420px){.ml-page .pt-dir__list{grid-auto-rows:112px}.ml-page .pt-dir__c b{font-size:16.5px}.ml-page .pt-dir__ft{justify-content:center}.ml-page .pt-dir__pg{margin:0}}
+/* §6 · the level legend redone. Option A: a three-step scale, one step under each column */
+.ml-page .pt-lvs{margin-top:8px}
+.ml-page .pt-lvs__l{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#535c73}
+.ml-page .pt-lvs__l::after{content:"";flex:1;height:1px;background:#d9e3ed}
+.ml-page .pt-lvs__s{position:relative;display:flex;align-items:center;gap:14px;margin:0;padding:14px 18px;border-radius:12px;font-size:15px;line-height:1.45;color:#37405b}
+.ml-page .pt-lvs__s::before{display:none}
+.ml-page .pt-lvs__s--f{background:#d3e6f6}.ml-page .pt-lvs__s--i{background:#e4e8c6}.ml-page .pt-lvs__s--a{background:#f6dccd}
+.ml-page .pt-lvs__s strong{display:block;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.25}
+.ml-page .pt-lvs__s--f strong{color:#0d4f86}.ml-page .pt-lvs__s--i strong{color:#4c5a14}.ml-page .pt-lvs__s--a strong{color:#97391a}
+.ml-page .pt-lvs__n{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:16px;font-weight:800;color:#032949}
+.ml-page .pt-lvs__s:not(:last-child)::after{content:"";position:absolute;z-index:1;top:50%;right:-13px;width:10px;height:10px;border-top:2px solid #8a97a8;border-right:2px solid #8a97a8;transform:translateY(-50%) rotate(45deg)}
+@container klw (max-width:640px){.ml-page .pt-lvs__s:not(:last-child)::after{display:none}}
+/* option B: no legend; each column's level pill carries its line */
+.ml-page .pt-paths--b .pt-path__lv small{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.4;color:#37405b}
+/* §8 · the outcomes head: the icon beside the title and its line, both left-aligned */
+.ml-page .pt-outc__h{display:flex;align-items:center;gap:14px;margin:0 0 10px}
+.ml-page .pt-outc__h h3{margin:0}
+.ml-page .pt-outc__h .pt-outc__p{margin:2px 0 0;font-size:14.5px;line-height:1.4;color:#535c73}
+/* §10 · every numbered use takes two lines, in every card */
+.ml-page .pt-appa ol li>span:last-child{min-height:3em}
+@container klw (max-width:1100px){.ml-page .pt-appa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:900px){.ml-page .pt-appa ol li>span:last-child{min-height:4.5em}}
+@container klw (max-width:640px){.ml-page .pt-appa{grid-template-columns:minmax(0,1fr)}.ml-page .pt-appa ol li>span:last-child{min-height:3em}}
+@container klw (max-width:500px){.ml-page .pt-appa ol li>span:last-child{min-height:4.5em}}
+@container klw (max-width:340px){.ml-page .pt-appa ol li>span:last-child{min-height:6em}}
+/* §12 · the six promises, each two lines */
+.ml-page .pt-dlx li>span{min-height:3em}
+/* §21 · no points list; the four service points across the content width, equal, as the hero's glass chips */
+.ml-page .pt-cta__in>.pt-serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:none;margin:36px 0 0;padding:0;border-top:0}
+.ml-page .pt-serv li,.ml-page .pt-serv li:first-child,.ml-page .pt-serv li+li{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 20px;border:1px solid rgba(214,229,242,.25);border-radius:10px;background:rgba(0,26,51,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:16px;font-weight:600;line-height:1.35;color:#fff}
+@container klw (max-width:1000px){.ml-page .pt-cta__in>.pt-serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:420px){.ml-page .pt-cta__in>.pt-serv{grid-template-columns:minmax(0,1fr)}}
 """
 
 JS = r"""<script>

@@ -17,7 +17,8 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 - **Section heads:** an uppercase eyebrow (13px, 800, .14em, coral-brown `#B0461F`) after a 3 × 16px gold bar; the H2 in
   navy with its second half in coral (`two()`); the hero and CTA eyebrows gold.
 - **Sections (U37):** plain sections on white take turns with full-width tinted sections (no floating panels), pale
-  azulejo blue `#EAF2FA → #F4F8FC` (§3, §7, §11, §15, §19) and warm sand `#F7EFE2 → #FBF7F0` (§5, §9, §13, §17).
+  azulejo blue `#E6EFF9 → #F1F6FC` (§3, §7, §11, §15, §19) and warm sand `#F6ECDC → #FBF6EE` (§5, §9, §13, §17)
+  (Tweaks 3: they had all been painted white by a later CSS layer; the panel rules now come last, `.klw-sec.pt-panel--*`).
 - **Hero and CTA:** Nigeria's 105° navy gradient (`#001A33 → #002444 → #0B3D6B`), the photo fading in on the right,
   "in Portugal" in gold `#F2B94B`; the hero facts as four equal glass chips across the content width (Tweaks 2; 2 × 2
   under 1000px); coral solid button + glass outline button, 10px corners. The CTA is left-aligned, its photo on the
@@ -29,9 +30,9 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
   card's accent, cut-outs = the tile's flat tint (12% accent), 14px tile corners; on navy grounds white + gold `#F2B94B`.
   Ticks are two-tone (tinted disc + tick). Line icons only for arrows, chevrons, search and the small meta glyphs.
   The map `P name → Style D icon` is `SD` in `build-page.py`.
-- **Card bands (Tweaks 2, U38):** full-width navy strips (105° gradient), square corners, the content on the content
-  width; a Style D icon in white + gold with no badge; white title, pale text, a white button with navy text on the
-  right. No glow or circle on the edges, no photo. A band at the end of a section meets the next section.
+- **Card bands (Tweaks 3, U38):** navy strips (105° gradient) on the **content width** (not the page width), square
+  corners; a Style D icon in white + gold with no badge; white title, pale text, a white button with navy text on the
+  right. No glow or circle on the edges, no photo. 
 - **Kept from the mock-ups:** the colour-coded accents (blue · teal · olive · gold · coral), the pale level chips, the
   navy table heads, the navy open accordion bar, the journey's coloured line, the delivery arrows.
 - **Dropped:** the azulejo corners (Tweaks 1), the serif, the logo / top bar (the theme's), the mock-up footer, the
@@ -44,17 +45,17 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 | § | Look |
 |---|---|
 | 1 hero | dark navy panel, copy left, photo right (fades into the navy); 4 fact chips in one row under the buttons |
-| 2 what is | copy left; the four capability cards (Lead yourself · Lead a team · Develop others · Lead change, each with a line) as **options A (compact 2 × 2 cards) / B (one list with a widening reach bar)** on the draft (Tweaks 2); the 6 facts as a 3 × 2 strip; a link with an icon under it |
+| 2 what is | copy left; the four capability cards (Lead yourself · Lead a team · Develop others · Lead change, each with a line) as compact 2 × 2 cards (option A, Tweaks 3); the 6 facts as a 3 × 2 strip; a link with an icon under it |
 | 3 problems | 6 cards 3 × 2: icon left, coloured tag pill, bold 2-line problem, line, "View … course →"; card band (icon, title, line, coral button) |
 | 4 featured | 6 cards 3 × 2: icon, tag pill, course name, line; audience · level under a rule; "View course →" |
-| 5 catalogue | the course directory (Tweaks 2, from Nigeria's): search + level filter (All · Foundation · Intermediate · Advanced) on top; the area list (All + 9, icon, count) left; numbered course cards (area, level chip, name, line, arrow) in 2 columns, 10 a page, numbered pager |
-| 6 pathways | 3 tinted columns (blue · olive · peach): icon, title, line, level pill, 3 numbered course rows with level chips; a legend bar under them |
+| 5 catalogue | the course directory (Tweaks 2, from Nigeria's): search + level filter (All · Foundation · Intermediate · Advanced) on top; the area list (All + 9, icon, count) left; numbered course cards (area, level chip, name, arrow; no line, Tweaks 3) in 2 columns, 10 a page; every card one fixed size, a page of cards as tall as the area list; "Showing … of … courses" under the list, the numbered pager bottom right |
+| 6 pathways | 3 tinted columns (blue · olive · peach): icon, title, line, level pill, 3 numbered course rows with level chips; the level legend as **options A (a three-step scale, one step under each column) / B (no legend: each column's level pill carries its line)** on the draft (Tweaks 3) |
 | 7 compare | a real table: navy head row (icon + course name), row heads bold, level chips in row 1 |
-| 8 journey | 5 step cards joined by a coloured line through numbered circles (blue → coral); Outcomes card right (5–6 ticks) |
+| 8 journey | 5 step cards joined by a coloured line through numbered circles (blue → coral); Outcomes card right (icon beside the title and its line "What the training aims for", 6 ticks) |
 | 9 skills | 6 tall cards (icon, title, line, level chip); a full-width card band, the button on the right (no photo, Tweaks 2) |
-| 10 applications | **options A (function cards: tinted header, four numbered uses) / B (tabs beside one navy panel)** on the draft (Tweaks 2); a card band |
-| 11 Portugal context | everything inside the content width (Tweaks 2); **options A (wide photo with the two facts on it, 4 cards, places strip) / B (photo with the places on it left, 4 cards + 2 fact tiles right)** on the draft |
-| 12 delivery | **options A (timeline of 5 numbered stops, "What you can expect" in a navy panel) / B (5 chevron steps, the promise in 3 columns)** on the draft (Tweaks 2) |
+| 10 applications | function cards (option A, Tweaks 3): tinted header, four numbered uses, each use two lines (the rows equal at every width; 2 columns up to 1100px); a card band |
+| 11 Portugal context | everything inside the content width (Tweaks 2); the photo with the places on it left, 4 cards + 2 fact tiles right (option B, Tweaks 3) |
+| 12 delivery | a timeline of 5 numbered stops, "What you can expect" in a navy panel with 6 two-line points (option A, Tweaks 3) |
 | 13 formats | a table with a navy head row (icons in the heads), delivery chips; a card band with a coral button |
 | 14 standard vs customised | 2 panels (pale blue · pale cream); a strip of 5 icon steps + the coral button |
 | 15 facilitators | 6 cards 3 × 2 (icon left, title, line); a card band |
@@ -63,7 +64,7 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 | 18 insights | 5 small cards (icon, title, line) |
 | 19 related | 6 cards 3 × 2 (icon left, title, line, link) |
 | 20 FAQ | the starter's two columns of five (job guide); the mock-up's 4 groups set the order; no card band (Tweaks 2) |
-| 21 CTA | navy band, left-aligned (Tweaks 2): eyebrow, H2, line, 3 points, coral + glass-outline buttons, 4 service points; the Lisbon photo fading in on the right |
+| 21 CTA | navy band, left-aligned (Tweaks 2): eyebrow, H2, line, coral + glass-outline buttons, the 4 service points as equal glass chips across the content width (Tweaks 3: the 3 points removed); the Lisbon photo fading in on the right |
 
 ## Palette (sampled 2026-12-08)
 `pick-colours.py templates/*.png --md`: `#FBF8F5` page (74.8 %), `#032949` navy (4.8 %), `#E0E2E4` line, `#040A2F`

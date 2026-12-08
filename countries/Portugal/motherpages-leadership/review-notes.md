@@ -110,3 +110,33 @@ U37's floating rounded panels replaced); `shared/ideas.md` #64 (the starters sti
 Photos (IMG-03…05, BG-01 dropped; BG-02 right only). One-off (say "rule" to make it one): no card band in the FAQ; the CTA
 left-aligned.
 Still open: the picks for §2, §10, §11, §12 (A or B each; default A) · the typography (default Bricolage Grotesque + Inter).
+
+## Tweaks 3 (2026-12-08, session *MP Leadership Training · Tweaks 3*)
+User's 11-point list (the job command). Draft 9267 6419fa08165685a0 → b893d281348b9168 → **062f1553596ee48b** (`kti.elPut`: the
+builder re-pasted; it matched the saved page byte for byte first; the second save made the applications' rows equal below
+1200px); `kti.layoutAt` (preview, signed in) clean at 320 / 375 / 768 / 1440 / 1920; live 5008 untouched.
+
+| # | The user's point | Done |
+|---|---|---|
+| 1 | Card bands span the content width, not the page width | navy bands on the content width (1192px at 1440), square corners kept, inside the section padding |
+| 2 | Sections in alternating colours, not all white | the tints were built but a later CSS layer (`.klw-sec{background:#fff}`, same specificity) painted them white; the panel rules now come last: white · pale azulejo blue · white · warm sand … (a little deeper than before) |
+| 3 | §2: option A | compact 2 × 2 cards; B removed |
+| 4 | §5: no description on the course cards | the line under the name removed |
+| 5 | §5: "Showing … of … courses" at the bottom | under the list, left |
+| 6 | §5: the cards together as tall as the side bar | a page's rows fill the area list's height exactly (599px at 1440: 5 rows of 110px; 6 rows at ≤1100) |
+| 7 | §5: every card one fixed size | equal rows; names clamped to two lines, the area name to one; at ≤767 fixed 104px (112px ≤420) |
+| 8 | §5: pagination bottom right | the pager right of the count, under the list |
+| 9 | §6: the wrapping legend → a different design | **Options A / B**: A the levels as a three-step scale (number, level, line), one step under each column; B no legend, each column's level pill carries its line |
+| 10 | §8: "What the training aims for" placement | kept, as the line under "Outcomes", both beside the icon and left-aligned |
+| 11 | §10: option A, each use two lines in every card | B removed; the six short uses say a little more so every use runs two lines at 1440; rows of equal height at every width (2 columns up to 1100px) |
+| 12 | §11: option B | A removed |
+| 13 | §12: option A, 6 points, each two lines | B removed; "Clear course and level recommendations" dropped; the six points two lines each |
+| 14 | §21: remove `ul.pt-cpts` | removed |
+| 15 | §21: `ul.pt-serv` across the content width, equal items | four equal glass chips across the content width (as the hero's), 2 × 2 under 1000px |
+
+Written down: `shared/rules/design-rules.md` → **U38** (the user said "must": card bands on the content width, not the page
+width); `shared/ideas.md` #64 (the starters, updated) and **#65** (a check for "every section the same background");
+`DESIGN.md` → Look (sections, card bands) and Section looks (§2, §5, §6, §8, §10, §11, §12, §21). One-off (say "rule" to
+make it one): the directory's fixed card size and rows matching the area list; two-line rows in the applications and the
+promise list; the CTA's service points as equal chips.
+Still open: the pick for §6's legend (A or B; default A) · the typography (default Bricolage Grotesque + Inter).
