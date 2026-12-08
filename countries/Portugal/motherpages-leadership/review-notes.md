@@ -158,3 +158,20 @@ Written down: `shared/rules/design-rules.md` → **U38** (card bands: rounded, 1
 `DESIGN.md` → Look (card bands), Section looks (§12, §14, footer). One-off: the promises' wording.
 Still open: the picks for §6's legend (A or B; default A) and §14's ways (A, B or C; default A) · the typography (default
 Bricolage Grotesque + Inter).
+
+## Tweaks 4 (2026-12-08, session *MP Leadership Training · Tweaks 4*)
+User's 3-point list (the job command). Draft 9267 54d0bc2db6b7f11a → 6da5ad99be4b4ea4 → a601bdd93e7a3165 → **280f8ca10455d0a7** (`kti.elPut`, the
+builder; it matched the saved page byte for byte first; the second save made the directory group end exactly with the area
+list, the third stacks the directory up to 820px, where a two-line name no longer fitted the shorter rows);
+`kti.layoutAt` (preview, signed in) clean at 320 / 375 / 1440 / 1920, at 768 only the shared footer's 2 × 2 dead space
+(as last round); live 5008 untouched.
+
+| # | The user's point | Done |
+|---|---|---|
+| 1 | §5: the course list, the pager and "Showing … of … courses" are one group, as tall as the side bar | the area list spans both rows; the list takes no height of its own (`contain:size`), so list + count/pager end exactly with the area list (0px at 821–1920px of page width); the cards a little tighter (10px, 8px ≤1100) so the two-line names still fit the shorter rows (99px at 1440, 76px at 821); up to 820px the directory stacks (the area list above), as on phones |
+| 2 | §6: option A; "Senior leaders and executives" line two lines, not three | option B removed; the line now *"Lead with strategic impact, drive transformation and build lasting capability."*: all three columns two lines at 1440 / 1920 (three each at 1024–1100) |
+| 3 | §14: option B | the stepper kept; options A and C (and their CSS) removed |
+
+Written down: `DESIGN.md` → Section looks (§5, §6, §14). One-off (say "rule" to make it one): the directory group matching the
+area list's height.
+Still open: the typography (default Bricolage Grotesque + Inter) · the 768 footer's 2 × 2 dead space (the shared footer module).

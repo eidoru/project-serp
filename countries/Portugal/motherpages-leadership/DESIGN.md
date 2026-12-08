@@ -48,8 +48,8 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 | 2 what is | copy left; the four capability cards (Lead yourself · Lead a team · Develop others · Lead change, each with a line) as compact 2 × 2 cards (option A, Tweaks 3); the 6 facts as a 3 × 2 strip; a link with an icon under it |
 | 3 problems | 6 cards 3 × 2: icon left, coloured tag pill, bold 2-line problem, line, "View … course →"; card band (icon, title, line, coral button) |
 | 4 featured | 6 cards 3 × 2: icon, tag pill, course name, line; audience · level under a rule; "View course →" |
-| 5 catalogue | the course directory (Tweaks 2, from Nigeria's): search + level filter (All · Foundation · Intermediate · Advanced) on top; the area list (All + 9, icon, count) left; numbered course cards (area, level chip, name, arrow; no line, Tweaks 3) in 2 columns, 10 a page; every card one fixed size, a page of cards as tall as the area list; "Showing … of … courses" under the list, the numbered pager bottom right |
-| 6 pathways | 3 tinted columns (blue · olive · peach): icon, title, line, level pill, 3 numbered course rows with level chips; the level legend as **options A (a three-step scale, one step under each column) / B (no legend: each column's level pill carries its line)** on the draft (Tweaks 3) |
+| 5 catalogue | the course directory (Tweaks 2, from Nigeria's): search + level filter (All · Foundation · Intermediate · Advanced) on top; the area list (All + 9, icon, count) left; numbered course cards (area, level chip, name, arrow; no line, Tweaks 3) in 2 columns, 10 a page; every card one fixed size; the list, "Showing … of … courses" and the numbered pager (bottom right) one group, together exactly as tall as the area list (Tweaks 4); stacked up to 820px |
+| 6 pathways | 3 tinted columns (blue · olive · peach): icon, title, line, level pill, 3 numbered course rows with level chips; the level legend as a three-step scale, one step under each column (option A, Tweaks 4); each column's line two lines at 1440 |
 | 7 compare | a real table: navy head row (icon + course name), row heads bold, level chips in row 1 |
 | 8 journey | 5 step cards joined by a coloured line through numbered circles (blue → coral); Outcomes card right (icon beside the title and its line "What the training aims for", 6 ticks) |
 | 9 skills | 6 tall cards (icon, title, line, level chip); a full-width card band, the button on the right (no photo, Tweaks 2) |
@@ -57,7 +57,7 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 | 11 Portugal context | everything inside the content width (Tweaks 2); the photo with the places on it left, 4 cards + 2 fact tiles right (option B, Tweaks 3) |
 | 12 delivery | a timeline of 5 numbered stops, "What you can expect" in a navy panel with 6 points, each two lines of text at 1440 (option A, Tweaks 3 + follow-up) |
 | 13 formats | a table with a navy head row (icons in the heads), delivery chips; a card band with a coral button |
-| 14 standard vs customised | 2 panels (pale blue · pale cream); the five ways (each with a line) + the coral button as **options A (five cards, heading + button above) / B (a stepper on one line, button under) / C (a navy panel, heading + button left, five rows right)** on the draft (Tweaks 3 follow-up) |
+| 14 standard vs customised | 2 panels (pale blue · pale cream); the five ways (each with a line) as a stepper: five numbered circles on one coloured line, the coral button under (option B, Tweaks 4) |
 | 15 facilitators | 6 cards 3 × 2 (icon left, title, line); a card band |
 | 16 testimonials | 3 quote cards (coloured quote mark, quote, logo + name) |
 | 17 practice | 3 cards, each headed by a Style D banner (city scene, navy + coral ground; ladder · cycle · trophy; the "Example programme" pill), the title and 4 labelled rows lined up across the cards (Tweaks 2: no photos) |

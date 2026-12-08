@@ -342,7 +342,7 @@ paths = [("user", "sky", "f", "New and aspiring leaders", "Build essential leade
           ["Foundations of Leadership", "Leadership Communication", "Leading High-Performance Teams"]),
          ("users", "olive", "i", "Established managers", "Deepen your leadership impact, grow your people and deliver stronger results.", "Intermediate",
           ["Delegation and Empowerment", "Coaching and Mentoring Skills", "Change Management and Leadership"]),
-         ("crown", "coral", "a", "Senior leaders and executives", "Lead with greater strategic impact, drive transformation and build long-term leadership capability.", "Advanced",
+         ("crown", "coral", "a", "Senior leaders and executives", "Lead with strategic impact, drive transformation and build lasting capability.", "Advanced",
           ["Strategic Leadership", "Transformational Leadership", "Adaptive Leadership"])]
 def path(i, t, k_, nm, d, lv, cs):
     ol = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-num">{n + 1}</span><span class="pt-pc">{c}</span>{lvchip(C(c)["level"])}') + "</li>" for n, c in enumerate(cs))
@@ -353,15 +353,13 @@ legend = [("f", "Foundation", "build core knowledge and skills"), ("i", "Interme
 # Tweaks 3 (user, 2026-12-08: "I don't like the course level legend that it wrapped in a new line. It looks bad. Suggest a
 # different design."): two options on the draft. A: the levels as a three-step scale under the columns, one step under each
 # column; B: no legend, each column's level pill carries its line
-LVX = {k: x for k, a, x in legend}
-def pathB(i, t, k_, nm, d, lv, cs):
-    return path(i, t, k_, nm, d, lv, cs).replace(f'{lvchip(lv, " level")}</p>', f'{lvchip(lv, " level")}<small>{LVX[k_][0].upper() + LVX[k_][1:]}</small></p>', 1)
+# Tweaks 4 (user, 2026-12-08: "Option A in Who it's for and where to start, but shorten the description in Senior leaders
+# and executives to 2 lines"): option B removed
 lvsA = ('<div class="pt-lvs"><p class="pt-lvs__l">Course levels, from first steps to strategic leadership</p><ol class="pt-g3">'
         + "".join(f'<li class="pt-lvs__s pt-lvs__s--{k}"><span class="pt-lvs__n">{n + 1}</span><span><strong>{a}</strong>{x[0].upper() + x[1:]}</span></li>' for n, (k, a, x) in enumerate(legend))
         + "</ol></div>")
 sec("pathways", head("A path for every leadership stage", two("Who it’s for and", "where to start"))
-    + opt("A", "The levels as a three-step scale, one step under each column", '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>" + lvsA)
-    + opt("B", "No legend: each column’s level pill says what the level means", '<ul class="pt-g3 pt-paths pt-paths--b">' + "".join(pathB(*p) for p in paths) + "</ul>"))
+    + '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>" + lvsA)
 
 # ================================================================ §7 COMPARE: the mock-up's table, a navy head row (icon + course); phones: 4 stacked cards
 cmp = [("users", "Foundations of Leadership", "When you want a solid leadership foundation and core skills.", "Build core leadership skills and confidence.", "New and emerging leaders."),
@@ -503,24 +501,15 @@ def stdbox(title, icon, t, k, items):
     return (f'<div class="klw-card pt-std__box pt-std__box--{k}"{cv(t)}><div class="pt-std__h">{bic(icon, t, 40)}<h3>{title}</h3></div><ul>'
             + "".join(f"<li>{I('check', 20)}<span>{x}</span></li>" for x in items) + "</ul></div>")
 wlabel = f'Discuss customisation {I("arrow", 18)}'
-# Tweaks 3 follow-up (user, 2026-12-08: "Redesign pt-ways klw-card in Consistency Where it Matters"): three options on the
-# draft; each way gets a line saying what it means
+# Tweaks 3 follow-up (user, 2026-12-08: "Redesign pt-ways klw-card in Consistency Where it Matters"): three options on the draft;
+# each way gets a line saying what it means. Tweaks 4: option B (the stepper) kept, A and C removed
 wbtn = lambda c: ext(CUSTOM, wlabel, f"klw-gband__btn {c}")
-waysA = (f'<div class="pt-wa"><div class="pt-wa__h"><h3>Five ways we tailor every course</h3>{wbtn("pt-wa__btn")}</div><ol class="pt-wa__l">'
-         + "".join(f'<li class="klw-card"{cv(t)}><span class="pt-wa__n">{k + 1:02d}</span>{bic(i, t, 40)}<h4>{nm}</h4><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(ways))
-         + "</ol></div>")
 waysB = ('<div class="pt-wb klw-card"><p class="pt-wb__t">How we tailor every course</p><ol class="pt-wb__l">'
          + "".join(f'<li{cv(t)}><span class="pt-wb__c">{dic(i, 30, "#05284A")}<i>{k + 1}</i></span><h4>{nm}</h4><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(ways))
          + f'</ol><p class="pt-wb__b">{wbtn("pt-wb__btn")}</p></div>')
-waysC = (f'<div class="pt-wc"><div class="pt-wc__h"><p class="klw-eyebrow">How we customise</p><h3>Five ways your course is made for your organisation</h3>'
-         f'<p>The core stays proven and consistent; these five make it yours.</p>{wbtn("pt-wc__btn")}</div><ol class="pt-wc__l">'
-         + "".join(f'<li{cv(t)}>{dic(i, 34, "#05284A")}<span><h4>{nm}</h4><p>{d}</p></span></li>' for i, t, nm, d in ways)
-         + "</ol></div>")
 sec("custom", head("Consistency where it matters", two("Standard vs", "customised"))
     + f'<div class="pt-std">{stdbox("What stays standard", "layers", "sky", "s", std)}{stdbox("What we customise", "sliders", "olive", "c", cus)}</div>'
-    + opt("A", "Five cards: number, icon, the way and a line; the heading and the button above them", waysA)
-    + opt("B", "A stepper: five numbered steps on one line, the button under them", waysB)
-    + opt("C", "A navy panel: the heading and the button left, the five ways as rows right", waysC))
+    + waysB)   # Tweaks 4 (user, 2026-12-08: "Option B in Standard vs customized"): options A and C removed
 
 # ================================================================ §15 FACILITATORS: 6 cards 3 × 2 (icon left · title · line) + a cream band
 crit = [("cap", "sky", "Deep leadership expertise", "Experienced professionals with a strong track record in leadership development."),
@@ -1537,7 +1526,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-dir__empty{margin:12px 0 0;padding:20px;border:1px dashed #cfdbe7;border-radius:14px;text-align:center;color:#535c73}
 .ml-page .pt-dir__empty button{margin:0;padding:0;border:0;background:none;color:#b0461f;font-weight:700;text-decoration:underline;cursor:pointer}
 @container klw (max-width:1100px){.ml-page .pt-dir__body{grid-template-columns:260px minmax(0,1fr)}.ml-page .pt-dir__list{grid-template-columns:minmax(0,1fr)}}
-@container klw (max-width:767px){.ml-page .pt-dir__body{grid-template-columns:minmax(0,1fr)}
+@container klw (max-width:820px){.ml-page .pt-dir__body{grid-template-columns:minmax(0,1fr)}
  .ml-page .pt-dir__areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;border:0;background:none;box-shadow:none}
  .ml-page .pt-dir__a{grid-template-columns:minmax(0,1fr) auto;gap:6px;height:100%;padding:7px 8px 7px 10px;border:1px solid #cfdbe7;background:#fff;font-size:13px;line-height:1.25}
  .ml-page .pt-dir__areas li:first-child{grid-column:1/-1}
@@ -1700,18 +1689,31 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-dir__ft{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
 .ml-page .pt-dir__st{margin:0}
 .ml-page .pt-dir__pg{margin:0 0 0 auto;justify-content:flex-end}
+/* Tweaks 4 (user, 2026-12-08): the list, the count and the pager are one group, together as tall as the area list */
+.ml-page .pt-dir__body{grid-template-rows:minmax(0,1fr) auto}
+.ml-page .pt-dir__areas{grid-row:1/span 2}
 .ml-page .pt-dir__list>li{min-height:0}
 .ml-page .pt-dir__c{align-items:center;overflow:hidden;padding:14px 16px 14px 18px}
 .ml-page .pt-dir__n{align-self:center}
 .ml-page .pt-dir__m{flex-wrap:nowrap;margin-bottom:6px}
 .ml-page .pt-dir__m small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ml-page .pt-dir__c b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Tweaks 4: the list takes no height of its own (contain:size), so the list + the count and pager end with the area list;
+   the cards a little tighter so their two-line names still fit the shorter rows */
+@container klw (min-width:821px){.ml-page .pt-dir__list{contain:size}}
+.ml-page .pt-dir__c{padding:10px 16px 10px 18px}
+.ml-page .pt-dir__m{margin-bottom:4px}
+@container klw (max-width:1100px){.ml-page .pt-dir__c{padding:8px 14px 8px 16px}.ml-page .pt-dir__m{margin-bottom:3px}}
 @container klw (max-width:1100px){.ml-page .pt-dir__list{grid-template-rows:repeat(6,minmax(0,1fr))}}
-@container klw (max-width:767px){.ml-page .pt-dir__body{grid-template-rows:none}
+/* Tweaks 4: up to 820px the directory stacks (the area list above), as on phones: beside the area list the rows would be too
+   short for a two-line name */
+@container klw (max-width:820px){.ml-page .pt-dir__body{grid-template-rows:none}
+ .ml-page .pt-dir__areas{grid-row:1}
+ .ml-page .pt-dir__c{padding:14px 16px 14px 18px}.ml-page .pt-dir__m{margin-bottom:6px}
  .ml-page .pt-dir__areas,.ml-page .pt-dir__list,.ml-page .pt-dir__empty,.ml-page .pt-dir__ft{grid-column:1}
  .ml-page .pt-dir__list,.ml-page .pt-dir__empty{grid-row:2}.ml-page .pt-dir__ft{grid-row:3}
  .ml-page .pt-dir__list{grid-template-rows:none;grid-auto-rows:104px}}
-@container klw (max-width:420px){.ml-page .pt-dir__list{grid-auto-rows:112px}.ml-page .pt-dir__c b{font-size:16.5px}.ml-page .pt-dir__ft{justify-content:center}.ml-page .pt-dir__pg{margin:0}}
+@container klw (max-width:420px){.ml-page .pt-dir__c{padding:14px}.ml-page .pt-dir__list{grid-auto-rows:112px}.ml-page .pt-dir__c b{font-size:16.5px}.ml-page .pt-dir__ft{justify-content:center}.ml-page .pt-dir__pg{margin:0}}
 /* §6 · the level legend redone. Option A: a three-step scale, one step under each column */
 .ml-page .pt-lvs{margin-top:8px}
 .ml-page .pt-lvs__l{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#535c73}
@@ -1724,8 +1726,6 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-lvs__n{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:16px;font-weight:800;color:#032949}
 .ml-page .pt-lvs__s:not(:last-child)::after{content:"";position:absolute;z-index:1;top:50%;right:-13px;width:10px;height:10px;border-top:2px solid #8a97a8;border-right:2px solid #8a97a8;transform:translateY(-50%) rotate(45deg)}
 @container klw (max-width:640px){.ml-page .pt-lvs__s:not(:last-child)::after{display:none}}
-/* option B: no legend; each column's level pill carries its line */
-.ml-page .pt-paths--b .pt-path__lv small{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.4;color:#37405b}
 /* §8 · the outcomes head: the icon beside the title and its line, both left-aligned */
 .ml-page .pt-outc__h{display:flex;align-items:center;gap:14px;margin:0 0 10px}
 .ml-page .pt-outc__h h3{margin:0}
@@ -1747,19 +1747,11 @@ body:has(.ml-page){overflow-x:clip}
 /* ---------------------------------------------------------------- Tweaks 3 follow-up (user, 2026-12-08: a 4-point list; review-notes.md) */
 /* 1 · card bands with rounded corners (U38 as changed today), still on the content width */
 .ml-page .pt-band,.ml-page .pt-band.klw-gband{border-radius:16px!important;overflow:hidden}
-/* 3 · the ways strip redone. Option A: five cards, the heading and the button above them */
-.ml-page .pt-wa{margin-top:16px}
-.ml-page .pt-wa__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 0 16px}
-.ml-page .pt-wa__h h3{margin:0;font-size:clamp(22px,2cqw,28px);line-height:1.2;color:#032949}
-.ml-page .pt-wa__l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .pt-wa__l>li{position:relative;margin:0;padding:20px 18px;border-top:4px solid var(--c)}
-.ml-page .pt-wa__l>li::before,.ml-page .pt-wb__l>li::before,.ml-page .pt-wc__l>li::before{display:none}
-.ml-page .pt-wa__n{position:absolute;top:16px;right:18px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:22px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 45%,#fff)}
-.ml-page .pt-wa h4,.ml-page .pt-wb h4,.ml-page .pt-wc h4{margin:14px 0 6px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:19px;font-weight:700;line-height:1.25;color:#032949}
-.ml-page .pt-wa p,.ml-page .pt-wb__l p{margin:0;font-size:15px;line-height:1.5;color:#535c73}
-@container klw (max-width:1100px){.ml-page .pt-wa__l{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .pt-wa__l>li:last-child{grid-column:1/-1}}
-@container klw (max-width:560px){.ml-page .pt-wa__l{grid-template-columns:minmax(0,1fr)}}
-/* option B: a stepper, five numbered steps on one line, the button under them */
+/* 3 · the ways strip redone (Tweaks 4: option B kept) */
+/* the stepper: five numbered steps on one line, the button under them */
+.ml-page .pt-wb__l>li::before{display:none}
+.ml-page .pt-wb h4{margin:14px 0 6px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:19px;font-weight:700;line-height:1.25;color:#032949}
+.ml-page .pt-wb__l p{margin:0;font-size:15px;line-height:1.5;color:#535c73}
 .ml-page .pt-wb{margin-top:16px;padding:24px 28px 28px}
 .ml-page .pt-wb__t{margin:0 0 20px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#535c73}
 .ml-page .pt-wb__l{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
@@ -1772,16 +1764,6 @@ body:has(.ml-page){overflow-x:clip}
  .ml-page .pt-wb__l::after{left:31px;right:auto;top:32px;bottom:32px;width:3px;height:auto;background:linear-gradient(180deg,#c4542c,#1870bc,#687c2c,#c08c1c,#008880)}
  .ml-page .pt-wb__l>li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;text-align:left}
  .ml-page .pt-wb__c{grid-row:span 2}.ml-page .pt-wb h4{margin:6px 0 4px}.ml-page .pt-wb{padding:20px 18px}}
-/* option C: a navy panel, the heading and the button left, the five ways as rows right */
-.ml-page .pt-wc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center;margin-top:16px;padding:32px;border-radius:16px;background:linear-gradient(105deg,#001a33 0,#002444 52%,#0b3d6b 100%);color:#fff}
-.ml-page .pt-wc .klw-eyebrow{color:#f2b94b}.ml-page .pt-wc .klw-eyebrow::before{background:#f2b94b}
-.ml-page .pt-wc__h h3{margin:0;font-size:clamp(24px,2.4cqw,32px);line-height:1.15;color:#fff}
-.ml-page .pt-wc__h>p:not(.klw-eyebrow){margin:12px 0 20px;font-size:16px;line-height:1.55;color:#d6e2ee}
-.ml-page .pt-wc__l{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.ml-page .pt-wc__l>li{display:flex;align-items:center;gap:16px;margin:0;padding:12px 16px;border:1px solid rgba(214,229,242,.2);border-left:3px solid var(--c);border-radius:12px;background:rgba(255,255,255,.06)}
-.ml-page .pt-wc h4{margin:0 0 2px;color:#fff}
-.ml-page .pt-wc__l p{margin:0;font-size:15px;line-height:1.45;color:#d6e2ee}
-@container klw (max-width:900px){.ml-page .pt-wc{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
 /* 4 · the global KTI footer in the page (the theme's one-line footer hidden on this page) */
 .ml-page{--bf:Inter,system-ui,sans-serif;--hf:"Bricolage Grotesque",Inter,sans-serif;--n:#032949}
 .ml-page .ml-footer{border-top:1px solid #e3e3e3}
