@@ -130,5 +130,8 @@ otherwise; note any other answer here with its date.
   the domain so just proceed."*: the 7 mock-ups (`~/Downloads/Portugal motherpages-leadership/Template 1–7.png`) copied to
   `motherpages-leadership/templates/` by `new-country.py add-product --templates`, then renumbered into page order (files 1, 5, 2,
   4, 3, 6, 7 → template-1…7: `section-map.md` → open question 12).
+- 2026-12-08 (user, Intake, section map Q1): *"Use the mock-up's layouts but find a mix between the mock-up's finish
+  and Nigeria's finish, in Portugal's colours of course."*: the mock-ups' layouts; the finish a mix of both
+  (`motherpages-leadership/DESIGN.md` → Look).
 
 ---

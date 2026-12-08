@@ -168,9 +168,11 @@ phone line · Elementor: HTML widget · shortcode widget · HTML widget (Q13).
 Accessibility · Cookies · Legal disclaimer · Trademarks) is dropped.
 
 ## Open questions (the build uses the default)
-1. **The look.** Default: the mock-ups' layouts in Nigeria's finish (the starter), in the Portugal palette, the
-   mock-ups' serif headings and azulejo corners (`DESIGN.md` → Look), as Mauritius. Alternative: the mock-ups' look
-   throughout.
+1. **The look.** → **Answered 2026-12-08** (user): *"Use the mock-up's layouts but find a mix between the mock-up's
+   finish and Nigeria's finish, in Portugal's colours of course."* The mock-ups give every section's layout; the
+   finish mixes the mock-ups' (serif headings, cream bands, azulejo corners, bare coloured icons, tag pills, navy table
+   heads, photo-headed practice cards) with Nigeria's (card radius and shadow, buttons, spacing, table, accordion, FAQ
+   and form mechanics), in the Portugal palette: the split in `DESIGN.md` → Look.
 2. **Statistics** (500+ organisations, 1,000+ organisations, 30+ industries, 50,000+ professionals, 98% satisfaction):
    AI mock-up figures. Default: **none shown**; real facts instead (44 courses, 42 places). Send real figures and a
    source to use them.

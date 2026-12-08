@@ -4,12 +4,26 @@ Written at Stage 1 (2026-12-08) from the 7 Portugal mock-ups (`templates/`, slic
 current look only.
 
 ## Look
-- **Base (default, open question 1):** as Mauritius: the **mock-ups decide** each section's layout (its parts, card
-  counts and arrangement, where the photos sit, the light / dark rhythm); **Nigeria's page decides the finish**
-  (`products/motherpages-leadership/tools/starter-build.py`: card radius, border and shadow, buttons, tables, the FAQ's
-  two columns of five, the enquiry block and the form's styling), **recoloured** to the palette below (Nigeria's deep
-  green → navy, its amber buttons → coral, its pale greens → warm cream). Where the mock-up draws a shape the starter
-  lacks, it is drawn in the starter's finish (job guide → *Each domain its own sections*).
+- **Base (user, 2026-12-08, Intake, open question 1):** *"Use the mock-up's layouts but find a mix between the
+  mock-up's finish and Nigeria's finish, in Portugal's colours of course."* The **mock-ups decide every section's
+  layout** (parts, card counts and arrangement, where the photos sit, the light / dark rhythm). The **finish is a mix**,
+  all in the palette below (Nigeria's deep green → navy, its amber → coral, its pale greens → warm cream):
+  - **From the mock-ups** (what makes the page read as Portugal's): the heavy serif headings and the gold hero
+    subtitle · the warm cream page and cream bands · the azulejo tile corners · the dark navy hero and CTA with
+    Lisbon photos · bare coloured line icons (no tinted tile) in most cards · the colour-coded tag pills and the
+    pale level chips (blue / olive / peach) · the tables' navy head rows · the pathway columns' pale tints · the
+    practice cards' photo heads with the title over the photo · the journey's coloured line through numbered
+    circles · the arrows between the delivery steps.
+  - **From Nigeria's page** (`products/motherpages-leadership/tools/starter-build.py`, the signed-off finish): card
+    radius, border and soft shadow, and their hover lift · button shape, height, weight and hover · eyebrow-free
+    H2 spacing and the section rhythm (padding, max width, gaps) · table mechanics (row height, cell padding,
+    zebra / rules, phones as stacked cards) · the accordion's mechanics · the FAQ's two columns of five · the
+    enquiry block, the contact panel and the form's styling (dial code on the baseline) · the body text sizes.
+  - **Blended:** cards are white with Nigeria's radius and shadow but the mock-ups' thin warm-grey border; buttons
+    are Nigeria's shape in the mock-ups' coral (solid) and navy / white (outline) with the mock-up's arrow; section
+    headings use the mock-ups' serif at Nigeria's sizes and spacing.
+  Where the mock-up draws a shape the starter lacks, it is drawn in this mixed finish (job guide → *Each domain its
+  own sections*).
 - **The mock-ups' own feel:** warm and Portuguese. A warm cream page (`#FBF8F5`), white cards with a thin warm-grey
   border, **heavy serif headings** in deep navy, a **dark navy hero** with the photo right, coral solid buttons + navy
   (or white, on dark) outline buttons, cream card bands with a **blue azulejo tile** corner, the closing CTA in navy
