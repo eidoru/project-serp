@@ -37,8 +37,8 @@ list, "Top 33" download (WPForms) and contact form (WPForms) are not reused.
 | — | Footer | — | the site's own footer (Astra / Elementor), as the other Portugal pages | — | — |
 
 ## Open questions (each with the default the build uses)
-1. **H1:** "Lunch & Learn Talks in Portugal" (default: the product's H1 since 2026-12-04, keyphrase-friendly) · or the
-   mock-up's "230+ Lunch & Learn Topics for Your Team in Portugal" (then the SEO title follows it).
+1. **H1:** **answered 2026-12-08 (user: "Use H1's value"): "Lunch & Learn Talks in Portugal"**, the product's H1; the
+   SEO title and breadcrumb stay the same. (Was: or the mock-up's "230+ Lunch & Learn Topics for Your Team in Portugal".)
 2. **Form:** a copy of the leadership form **9254** named "Lunch Talk Enquiry (Portugal)", same fields (default: our forms
    win, `shared/rules/forms.md`), imported at the start of Stage 2 · or a lunch form with the mock-up's fields (Full Name,
    Email, *What lunch talk(s) are you interested in?*, goals, consent).
