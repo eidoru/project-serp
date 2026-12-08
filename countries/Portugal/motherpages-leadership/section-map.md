@@ -39,11 +39,11 @@ other mother pages (open question 9).
 |---|---|---|---|---|
 | IMG-01 | §1 hero, right | ~4:3 | a woman facilitator at a flip chart with three colleagues, Lisbon rooftops and the castle through the window | 6640 |
 | IMG-02 | §11 Portugal context, left | ~4:5 | Lisbon: the 25 de Abril bridge, a domed church and red rooftops (no people) | 6641 |
-| IMG-03 | §17 card 1 | ~2:1 | a Lisbon street with a yellow tram | 6593 |
-| IMG-04 | §17 card 2 | ~2:1 | Porto's riverside and the Dom Luís I bridge | 6644 |
-| IMG-05 | §17 card 3 | ~2:1 | the Algarve cliffs and a beach | 6638 |
-| BG-01 | §9 band, right | ~3:1 | Lisbon rooftops and a dome, fading into the cream band | 6582 |
-| BG-02 | §21 CTA, left and right | ~3:1 | Lisbon rooftops under a deep-navy overlay | 6594 |
+| ~~IMG-03~~ | dropped (Tweaks 2, user: §17 cards are SVG cards) | | | |
+| ~~IMG-04~~ | dropped (Tweaks 2) | | | |
+| ~~IMG-05~~ | dropped (Tweaks 2) | | | |
+| ~~BG-01~~ | dropped (Tweaks 2, user: no side image in the §9 band) | | | |
+| BG-02 | §21 CTA, right only (Tweaks 2: the copy is left-aligned) | ~3:1 | Lisbon rooftops under a deep-navy overlay | 6594 |
 
 ## Sections
 **§1 Hero** (`ml-hero`, 1-s01) · no eyebrow (the mock-up has none) · H1 · subtitle (gold) "Build better leaders. Drive

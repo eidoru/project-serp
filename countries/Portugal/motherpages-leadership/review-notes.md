@@ -80,3 +80,33 @@ tweaks since the rebuild); `kti.layoutAt` (preview, signed in) clean at 320 / 37
 
 Layouts, words, links and photos unchanged. Written down: `DESIGN.md` → Look (this site's finish). One-off for this page
 (not a rule).
+
+## Tweaks 2 (2026-12-08, session *MP Leadership Training · Tweaks 2*)
+User's 14-point list (the job command). Draft 9267 98cf8381c4d63dfb → 306c427727e4b39b → 8023eb3e6c84a07b → 5a05eff71dbe6845
+→ **6419fa08165685a0** (`kti.elPut`: the builder re-pasted, as no hand tweaks were made since Tweaks 1; the later saves are
+this round's own fixes); `kti.layoutAt` (preview, signed in) clean at 320 / 375 / 768 / 1440 / 1920; directory (area, level,
+search, pages, reset) and tabs tested; 44 course links open in a new tab; live 5008 untouched.
+
+| # | The user's point | Done |
+|---|---|---|
+| 1 | Better typography | Bricolage Grotesque (headings, card titles, figures) + Inter (text); bigger H1/H2, 18px leads |
+| 2 | Hero facts span the content width, equal spaces | 4 equal glass chips in one row across the content width (2 × 2 under 1000px) |
+| 3 | The four cards (Lead yourself …) waste space | **Options A / B** on the draft: A compact 2 × 2 cards (icon, number, title, line); B one list with a widening "reach" bar (you → organisation) |
+| 4 | Flat icons → a better set (Nigeria for inspiration) | every content icon is a two-tone SVG Style D icon (`shared/icons/`), navy + accent on a tinted tile, white + gold on navy; two-tone ticks |
+| 5 | Sections: no round corners, always span the width | card bands are full-width navy strips with square corners, the content on the content width; a band at a section's end meets the next section (rule **U38**) |
+| 6 | Redo the course directory from Nigeria's | Nigeria's area list + numbered paged list with search, plus a level filter; cards with area, level chip and line; 10 a page, numbered pager |
+| 7 | §9 band: no side image, button back | photo (BG-01) removed, the button on the right |
+| 8 | Redesign Workplace applications | **Options A / B**: A function cards with a tinted header and four numbered uses; B tabs beside one navy panel |
+| 9 | Portugal context: inside the content width, no overlaps, redesign | everything in the content width; **Options A / B**: A wide photo with the two facts on it, 4 cards, places strip; B photo with the places on it beside 4 cards + 2 fact tiles |
+| 10 | Redesign How this training is delivered | **Options A / B**: A timeline of 5 numbered stops, the promise in a navy panel; B 5 chevron steps, the promise in 3 columns |
+| 11 | Card bands: no "blue tile circle" on the edges | the coral glow (the circle at the right edge) and the round icon badge removed |
+| 12 | Training in practice: SVG cards, no images | Style D banners (city scene, navy + coral; ladder · cycle · trophy) with the "Example programme" pill; IMG-03…05 dropped |
+| 13 | No card band in the FAQ | removed |
+| 14 | CTA left-aligned | copy, points and buttons left; the photo on the right only (the left copy of BG-02 removed) |
+
+Written down: `DESIGN.md` → Look and Section looks (this page's look: type, icons, bands, hero, CTA, the option sections);
+`shared/rules/design-rules.md` → **U38** (the user said "always": sections and card bands edge to edge, square corners;
+U37's floating rounded panels replaced); `shared/ideas.md` #64 (the starters still draw rounded bands); `section-map.md` →
+Photos (IMG-03…05, BG-01 dropped; BG-02 right only). One-off (say "rule" to make it one): no card band in the FAQ; the CTA
+left-aligned.
+Still open: the picks for §2, §10, §11, §12 (A or B each; default A) · the typography (default Bricolage Grotesque + Inter).

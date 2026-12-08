@@ -173,10 +173,45 @@ def I(name, size=22):
 TV = {"sky": "ptsky", "teal": "ptteal", "olive": "ptolive", "gold": "ptgold", "coral": "ptcoral", "navy": "ptnavy"}
 def cv(t):
     return f' style="--c:var(--{TV[t]})"'
+# Tweaks 2 (user, 2026-12-08: "The icon sets used are flat. Please find a better icon set for all the icons in the webpage. You
+# may refer to other web pages like Nigeria for inspiration."): every content icon is a two-tone SVG Style D icon (shared/icons,
+# drawn by shared/tools/kti_cardart.py): a navy glyph, its second tone in the card's accent, the cut-outs in the tile's tint;
+# on navy grounds white + gold. Line icons stay only for arrows, chevrons, the search glyph and the small meta glyphs; ticks
+# are two-tone (a tinted disc + the tick).
+import kti_cardart as ca
+SD = {"users": "people", "user": "mindset", "chart": "chart", "msg": "chat", "msgs": "chat", "cycle": "cycle", "crown": "crown",
+      "book": "book", "compass": "compass", "sprout": "plant", "target": "target", "clock": "clock", "monitor": "monitor",
+      "gear": "gears", "building": "org-chart", "pin": "map-pin", "star": "star", "cal": "calendar", "coffee": "coffee",
+      "layers": "layers", "trophy": "trophy", "bulb": "bulb", "doc": "clipboard", "trend": "summit", "cap": "cap",
+      "share": "handshake", "network": "network", "factory": "factory", "db": "coins", "megaphone": "megaphone",
+      "headset": "headset", "tools": "tools", "scale": "scales", "binoc": "telescope", "sliders": "puzzle",
+      "signpost": "signpost", "flag": "summit", "spark": "rocket", "shield": "shield-check", "zap": "paper-plane",
+      "heart": "heart", "help": "lifebuoy", "briefcase": "briefcase", "fingerprint": "fingerprint", "alert": "shield-alert",
+      "check": "thumbs-up", "list": "clipboard"}
+TONE = {"sky": "#1870BC", "teal": "#008880", "olive": "#687C2C", "gold": "#C08C1C", "coral": "#C4542C", "navy": "#1870BC"}
+INK = "#0B2D4F"        # the glyph on light tiles
+def tint(t):
+    return ca.mix(TONE[t], "#FFFFFF", 0.88)
+def sd(icon, size, g, g2, d, cls="pt-sd"):
+    return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
+            f'{ca.ICONS[SD.get(icon, icon)](g, g2, d)}</svg>')
 def bic(icon, t, size=26):
-    """the mock-ups' icon: a bare line glyph in its colour (no tinted tile)"""
-    return f'<span class="pt-ic"{cv(t)}>{I(icon, size)}</span>'
+    """a Style D icon on its tinted tile (the tile's flat tint = the icon's cut-out colour)"""
+    return f'<span class="pt-ic" style="--c:var(--{TV[t]});--tile:{tint(t)}">{sd(icon, size, INK, TONE[t], tint(t))}</span>'
 gic = bic
+def dic(icon, size=28, d="#06294A"):
+    """a Style D icon on a navy ground: white glyph, gold second tone, cut-outs in the ground's colour `d`"""
+    return sd(icon, size, "#FFFFFF", "#F2B94B", d, "pt-sd pt-sd--dk")
+_LINE_I = I
+def I(name, size=22):
+    if name == "check":   # the two-tone tick
+        return (f'<svg class="pt-tk" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+                '<circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M7 12.4l3.2 3.2L17.2 9" fill="none" '
+                'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return _LINE_I(name, size)
+def opt(letter, name, body):
+    """a redesign option on the draft (PIPELINE.md → Stage 3: 2–3 labelled options, the user picks by looking)"""
+    return f'<div class="pt-opt"><p class="pt-opt__l"><b>Option {letter}</b>{name}</p>{body}</div>'
 def two(a, b):
     """Nigeria's two-tone H2: the second half in the highlight colour (Tweaks 1, 2026-12-08)"""
     return f'{a} <span class="klw-grad">{b}</span>'
@@ -192,7 +227,7 @@ def gband(icon, title, line, text, href, extra=""):
     """Nigeria's dark card band in navy (D8: buttons outside the hero and CTA sit in one): round coral icon · title + line · white button"""
     label = f'{text} {I("arrow", 18)}'
     a = f'<a class="klw-gband__btn" href="{href}">{label}</a>' if href.startswith("#") else ext(href, label, "klw-gband__btn")
-    return (f'<div class="klw-gband pt-band"><div class="klw-gband__in">{extra}<span class="klw-gband__ic">{I(icon, 26)}</span>'
+    return (f'<div class="klw-gband pt-band"><div class="klw-gband__in">{extra}<span class="klw-gband__ic">{dic(icon, 48, "#04274A")}</span>'
             f'<span class="klw-gband__t"><b>{title}</b>{line}</span>{a}</div></div>')
 LV = {"Foundation": "f", "Intermediate": "i", "Advanced": "a"}
 def lvchip(lv, word=""):
@@ -213,11 +248,21 @@ sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 3
 <p class="pt-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="pt-hero__p">Practical, business-focused leadership training from Knowles Training Institute, designed for organisations in {COUNTRY} and available both online and face to face.</p>
 <div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a>{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div></div>
-<ul class="pt-htiles">{"".join(f'<li>{I(i, 28)}<span><b>{a}</b><small>{b}</small></span></li>' for i, a, b in htiles)}</ul></div>''',
+<ul class="pt-htiles">{"".join(f'<li>{dic(i, 44, "#0A2B4A")}<span><b>{a}</b><small>{b}</small></span></li>' for i, a, b in htiles)}</ul></div>''',
     "klw-sec pt-hero", wrap=False)
 
 # ================================================================ §2 WHAT IS: copy left · 4 square capability cards right · the 6 facts as a 3 × 2 strip · the course-count link
-caps = [("flag", "coral", "Lead", "yourself"), ("users", "sky", "Lead", "a team"), ("sprout", "olive", "Develop", "others"), ("spark", "coral", "Lead", "change")]
+# Tweaks 2 (user: "I don't like the design of the four cards … They're occupying a lot of whitespace. Find a better design for
+# them that still retains their essence"): two options on the draft, both compact, each with a line under the title
+caps = [("user", "coral", "Lead yourself", "Self-awareness, resilience and personal effectiveness.", "You"),
+        ("users", "sky", "Lead a team", "Clear direction, delegation and a high-performing team.", "Your team"),
+        ("sprout", "olive", "Develop others", "Coaching, feedback and growing the next leaders.", "Your people"),
+        ("spark", "gold", "Lead change", "Aligning people and sustaining change across the organisation.", "The organisation")]
+capA = ('<ul class="pt-capa">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<span><small>{k + 1:02d}</small><h3>{a}</h3><p>{d}</p></span></li>'
+                                        for k, (i, t, a, d, r) in enumerate(caps)) + "</ul>")
+capB = ('<ol class="pt-capb klw-card">' + "".join(f'<li{cv(t)}><span class="pt-capb__n">{k + 1:02d}</span>{bic(i, t, 34)}<span class="pt-capb__t"><h3>{a}</h3><p>{d}</p></span>'
+                                                 f'<span class="pt-capb__r"><span class="pt-capb__bar"><i style="width:{25 * (k + 1)}%"></i></span><small>Reach: {r}</small></span></li>'
+                                                 for k, (i, t, a, d, r) in enumerate(caps)) + "</ol>")
 facts = [("target", "coral", "Best for", "Individuals, team leads, managers and emerging leaders across functions."),
          ("flag", "gold", "Common goals", "Build leadership capability, improve team performance and drive business results."),
          ("chart", "teal", "Learning levels", "Foundation, Intermediate and Advanced."),
@@ -227,9 +272,9 @@ facts = [("target", "coral", "Best for", "Individuals, team leads, managers and 
 sec("what", f'''<div class="pt-what"><div class="pt-what__txt">{head("Build capability, not just knowledge", two("What is leadership training", "for organisations?"))}
 <p class="pt-what__p1">Leadership training helps your people build the mindset, skills and practical tools to lead themselves, their teams and change more effectively.</p>
 <p>At Knowles Training Institute, our leadership training courses in {COUNTRY} are designed for real business challenges, helping organisations develop confident, capable and future-ready leaders at every level.</p></div>
-<ul class="pt-caps">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 40)}<h3><span>{a}</span> <span>{b}</span></h3></li>' for i, t, a, b in caps)}</ul></div>
+<div class="pt-capsx">{opt("A", "Compact cards: icon, number, title and a line", capA)}{opt("B", "One list: the reach widens from you to the organisation", capB)}</div></div>
 <ul class="pt-facts klw-card">{"".join(f'<li{cv(t)}>{bic(i, t, 32)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
-<p class="pt-avail"><a href="#ml-catalogue">{I("layers", 22)}<span>Explore our leadership training courses in {COUNTRY} across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''')
+<p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Explore our leadership training courses in {COUNTRY} across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS: 6 cards (bare icon left · solid tag · problem · line · a real course)
 probs = [("users", "sky", "Leadership effectiveness", "My team has capable people, but they’re not leading at their best.", "Build confidence, clarity and practical leadership skills across your team.", "Foundations of Leadership"),
@@ -261,17 +306,32 @@ sec("featured", head("Where most organisations start", two("Featured", "leadersh
     + '<ul class="pt-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ §5 CATALOGUE: the mock-up's accordion (the open bar navy, 4 course cards inside; one open at a time)
-AREA_IC = [("book", "sky"), ("user", "coral"), ("users", "teal"), ("msg", "olive"), ("network", "sky"), ("chart", "olive"), ("cycle", "gold"),
-           ("briefcase", "coral"), ("building", "gold")]   # one per area of course-catalogue.md
+# Tweaks 2 (user: "Redo the leadership courses directory. Copy Nigeria's directory and use it as your reference to design a
+# better one"): Nigeria's area list beside a numbered, paged course list with search, plus a level filter; each course card
+# shows its area, level chip and one line (course-catalogue.md); 10 courses a page (6 when the list is one column)
+AREA_IC = [("book", "sky"), ("user", "coral"), ("users", "teal"), ("msg", "olive"), ("handshake", "sky"), ("compass", "olive"), ("cycle", "gold"),
+           ("briefcase", "coral"), ("factory", "gold")]   # one per area of course-catalogue.md
 assert len(AREA_IC) == len(AREAS), len(AREAS)
-def ccourse(c, t):
-    return ("<li>" + ext(c["url"], f'<b>{c["name"]}</b><small>{c["line"]}</small><em>View course {I("arrow", 16)}</em>', "klw-card pt-cc")
-            .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}"{cv(t)} ', 1) + "</li>")
-acc = "".join(f'''<div class="pt-acc__it{" is-open" if k == 0 else ""}"{cv(t)}><h3 class="pt-acc__hh"><button type="button" class="pt-acc__h" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="ml-area{k + 1}"><span class="pt-acc__ic">{I(i, 28)}</span><span class="pt-acc__t">{a["name"]}</span><span class="pt-acc__n">{len(a["courses"])} courses</span><span class="pt-acc__chev">{I("chev", 22)}</span></button></h3>
-<div class="pt-acc__p" id="ml-area{k + 1}" role="region"{"" if k == 0 else " hidden"}><p class="pt-acc__line">{a["line"]}</p><ul class="pt-acc__g">{"".join(ccourse(c, t) for c in a["courses"])}</ul></div></div>'''
-              for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
-sec("catalogue", head("Our complete leadership course list", two("Browse all", "leadership courses"), f"All {N} leadership courses we run in {COUNTRY}, in {len(AREAS)} capability areas. Open an area to see its courses.")
-    + f'<div class="pt-acc">{acc}</div>')
+side = (f'<li><button type="button" class="pt-dir__a is-on" data-cat="all" aria-pressed="true">{bic("layers", "navy", 26)}<span>All leadership courses</span><b>{N}</b></button></li>'
+        + "".join(f'<li><button type="button" class="pt-dir__a" data-cat="a{k + 1}" aria-pressed="false"{cv(t)}>{bic(i, t, 26)}<span>{a["name"]}</span><b>{len(a["courses"])}</b></button></li>'
+                  for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC))))
+rows, n_ = [], 0
+for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)):
+    for c in a["courses"]:
+        n_ += 1
+        rows.append(f'<li data-cat="a{k + 1}" data-lv="{LV[c["level"]]}"{cv(t)}>'
+                    + ext(c["url"], f'<span class="pt-dir__n">{n_:02d}</span><span class="pt-dir__b"><span class="pt-dir__m"><small>{a["name"]}</small>{lvchip(c["level"])}</span>'
+                                    f'<b>{c["name"]}</b><span class="pt-dir__l">{c["line"]}</span></span><span class="pt-dir__go">{I("arrow", 16)}</span>', "pt-dir__c")
+                    .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
+lvb = ('<div class="pt-dir__lv" role="group" aria-label="Filter by level"><button type="button" class="is-on" data-lv="all" aria-pressed="true">All levels</button>'
+       + "".join(f'<button type="button" data-lv="{LV[l]}" aria-pressed="false"><i class="pt-dot pt-dot--{LV[l]}"></i>{l}</button>' for l in LV) + "</div>")
+sec("catalogue", head("Our complete leadership course list", two(f"Browse all {N}", "leadership courses"),
+                      f"Every leadership course we run in {COUNTRY}, in {len(AREAS)} capability areas. Choose an area or a level, or search by name, then open a course for its outline and delivery options.")
+    + f'''<div class="pt-dir"><div class="pt-dir__bar"><form class="pt-dir__s" role="search"><label class="pt-sr" for="ml-q">Search the {N} leadership courses</label>{I("search", 20)}<input id="ml-q" class="pt-dir__q" type="search" placeholder="Search {N} courses…" autocomplete="off"></form>{lvb}</div>
+<div class="pt-dir__body"><ul class="pt-dir__areas" aria-label="Capability areas">{side}</ul>
+<div class="pt-dir__main"><p class="pt-dir__st" aria-live="polite">Showing <b class="pt-dir__cnt">{N}</b> of {N} courses</p><ol class="pt-dir__list" aria-label="Leadership courses">{"".join(rows)}</ol>
+<p class="pt-dir__empty" hidden>No course matches. <button type="button" class="pt-dir__reset">Show all {N} courses</button></p>
+<nav class="pt-dir__pg" aria-label="Pages of courses"><button type="button" class="pt-dir__prev" aria-label="Previous page">{I("chevl", 18)}</button><span class="pt-dir__pp"></span><button type="button" class="pt-dir__next" aria-label="Next page">{I("chevr", 18)}</button></nav></div></div></div>''')
 
 # ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · level pill · 3 numbered real courses with level chips) + the legend bar
 paths = [("user", "sky", "f", "New and aspiring leaders", "Build essential leadership skills, confidence and the right mindset for leading others.", "Foundation",
@@ -296,10 +356,10 @@ cmp = [("users", "Foundations of Leadership", "When you want a solid leadership 
        ("cycle", "Change Management and Leadership", "When you’re going through change or need to lead transformation.", "Equip you to lead change, reduce resistance and bring people with you.", "Leaders leading change, transformation or new initiatives."),
        ("monitor", "Strategic Leadership", "When you want to lead at a broader, more strategic level.", "Strengthen strategic thinking, decision-making and long-term impact.", "Senior managers, executives and future leaders.")]
 RQ = ["When to choose", "Main purpose", "Best for"]
-thead = '<tr><th scope="col">Aspect</th>' + "".join(f'<th scope="col">' + ext(C(c)["url"], f'{I(i, 26)}<span>{c}</span>') + "</th>" for i, c, *_ in cmp) + "</tr>"
+thead = '<tr><th scope="col">Aspect</th>' + "".join(f'<th scope="col">' + ext(C(c)["url"], f'{dic(i, 32, "#0B3459")}<span>{c}</span>') + "</th>" for i, c, *_ in cmp) + "</tr>"
 tbody = ('<tr><th scope="row">Level</th>' + "".join(f"<td>{lvchip(C(c)['level'])}</td>" for _, c, *_ in cmp) + "</tr>"
          + "".join(f'<tr><th scope="row">{q}</th>' + "".join(f"<td>{row[2 + k]}</td>" for row in cmp) + "</tr>" for k, q in enumerate(RQ)))
-ccards = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-ccard__h">{I(i, 22)}<b>{c}</b></span><span class="pt-ccard__b"><span><small>Level</small>{lvchip(C(c)["level"])}</span>'
+ccards = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-ccard__h">{dic(i, 30, "#0B3459")}<b>{c}</b></span><span class="pt-ccard__b"><span><small>Level</small>{lvchip(C(c)["level"])}</span>'
                               + "".join(f"<span><small>{q}</small>{v}</span>" for q, v in zip(RQ, (w, pu, b))) + "</span>", "klw-card pt-ccard") + "</li>"
                  for i, c, w, pu, b in cmp)
 sec("compare", head("Shortlist with confidence", two("Compare popular", "courses"))
@@ -330,7 +390,7 @@ skills = [("user", "sky", "Foundation", "Self-leadership", "Build self-awareness
 sec("skills", head("The capabilities behind effective leadership", two("Skills and capabilities", "developed"))
     + '<ul class="pt-skills">' + "".join(f'<li class="klw-card pt-skill"{cv(t)}>{bic(i, t, 40)}<h3>{nm}</h3><p>{d}</p>{lvchip(lv)}</li>' for i, t, lv, nm, d in skills) + "</ul>"
     + gband("book", "From knowledge to capability.", "Build practical leadership skills, apply them in real work, and create lasting impact for yourself, your team and your organisation.",
-            "Browse all courses", "#ml-catalogue", extra=f'<span class="pt-band__ph" data-img="BG-01">{pic("BG-01", "70% 60%")}</span>').replace("pt-band", "pt-band pt-band--ph", 1))
+            "Browse all courses", "#ml-catalogue"))   # Tweaks 2 (user): no side photo (BG-01 dropped), the button back on the right
 
 # ================================================================ §10 APPLICATIONS: 6 cards (icon + title, 4 ticks) + a cream band
 apps = [("users", "sky", "HR", ["Build leadership capability across HR and people teams", "Lead change and cultural initiatives", "Strengthen manager coaching and feedback skills", "Support talent development and succession"]),
@@ -339,9 +399,22 @@ apps = [("users", "sky", "HR", ["Build leadership capability across HR and peopl
         ("gear", "teal", "Operations", ["Lead continuous improvement and efficiency", "Engage and align cross-functional teams", "Build a culture of performance and accountability", "Adapt to operational change and new priorities"]),
         ("headset", "sky", "Customer service", ["Lead service teams with empathy and clarity", "Strengthen customer trust and commitment", "Manage performance, coaching and development", "Handle change, growth and higher demand"]),
         ("chart", "olive", "Leadership and strategy", ["Shape the leadership vision and long-term direction", "Make better, more confident strategic decisions", "Align and engage stakeholders across the business", "Build a high-performing, future-ready leadership team"])]
+# Tweaks 2 (user: "Redesign Workplace applications. It looks bland and simple."): two options on the draft
+appA = ('<ul class="pt-g3 pt-appa">' + "".join(f'<li class="klw-card"{cv(t)}><div class="pt-appa__h">{bic(i, t, 44)}<span><small>Leadership for</small><h3>{nm}</h3></span></div><ol>'
+                                              + "".join(f'<li><span class="pt-appa__n">{k + 1:02d}</span><span>{x}</span></li>' for k, x in enumerate(bs)) + "</ol></li>"
+                                              for i, t, nm, bs in apps) + "</ul>")
+appB = ('<div class="pt-appb"><ul class="pt-appb__tabs" role="tablist" aria-label="Teams and functions">'
+        + "".join(f'<li role="presentation"><button type="button" class="pt-appb__t{" is-on" if k == 0 else ""}" role="tab" id="ml-appt{k + 1}" aria-controls="ml-appp{k + 1}" '
+                  f'aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}"{cv(t)}>{bic(i, t, 28)}<span>{nm}</span>{I("chevr", 18)}</button></li>'
+                  for k, (i, t, nm, bs) in enumerate(apps))
+        + '</ul><div class="pt-appb__ps">'
+        + "".join(f'<div class="pt-appb__p" role="tabpanel" id="ml-appp{k + 1}" aria-labelledby="ml-appt{k + 1}"{"" if k == 0 else " hidden"}{cv(t)}>'
+                  f'<div class="pt-appb__ph">{dic(i, 64, "#062C50")}<span><small>Leadership training for</small><h3>{nm}</h3></span></div><ul>'
+                  + "".join(f'<li>{I("check", 22)}<span>{x}</span></li>' for x in bs) + "</ul></div>" for k, (i, t, nm, bs) in enumerate(apps))
+        + "</div></div>")
 sec("applications", head("Leadership where work actually happens", two("Workplace", "applications"), "See how leadership training creates real impact across different teams and functions in your organisation.")
-    + '<ul class="pt-g3 pt-apps">' + "".join(f"<li class='klw-card pt-app'{cv(t)}><div class='pt-app__h'>{bic(i, t, 34)}<h3>{nm}</h3></div><ul>"
-                                    + "".join(f"<li>{I('check', 18)}<span>{x}</span></li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps) + "</ul>"
+    + opt("A", "Function cards: a tinted header, four numbered uses", appA)
+    + opt("B", "Pick a function: tabs beside one large panel", appB)
     + gband("msgs", "Leadership training for every team.", "Tell us which teams you want to develop, and we’ll show how leadership training applies to their work.", "Discuss your use cases", CONTACT))
 
 # ================================================================ §11 PORTUGAL CONTEXT: heading · the Lisbon photo left (from the page edge) · 4 cards + 2 fact tiles right · 10 town chips
@@ -352,12 +425,18 @@ local = [("factory", "olive", "Industry-relevant examples", "Scenarios drawn fro
 ltiles = [("olive", str(len(CITIES)), f"places across {COUNTRY}"), ("sky", "Live online", "or face to face, as you prefer")]   # one fact, one place: the 44 count is in the hero and the catalogue
 PLACES = ["Lisbon", "Porto", "Braga", "Coimbra", "Funchal", "Faro", "Aveiro", "Setúbal", "Évora", "Ponta Delgada"]   # as Mauritius after its Tweaks 1: the main towns + the count
 assert all(x in CITIES for x in PLACES), [x for x in PLACES if x not in CITIES]
-sec("local", f'''<div class="klw-wrap">{head("Built for real organisational contexts", two("Leadership training in the", f"{COUNTRY} context"), f"Practical, relevant leadership training, designed for organisations and leaders operating in {COUNTRY}.")}</div>
-<div class="pt-local"><div class="pt-local__ph" data-img="IMG-02">{pic("IMG-02", "40% 55%")}</div>
-<div class="pt-local__r"><ul class="pt-lcards">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local)}</ul>
-<ul class="pt-ltiles">{"".join(f'<li{cv(t)}><b>{a}</b><span>{b}</span></li>' for t, a, b in ltiles)}</ul>
-<div class="pt-places">{bic("pin", "coral", 20)}<b>Onsite in</b><ul>{"".join(f"<li>{x}</li>" for x in PLACES)}<li class="pt-places__more">+ {len(CITIES) - len(PLACES)} more places</li></ul></div></div></div>''',
-    "klw-sec pt-localsec", wrap=False)
+# Tweaks 2 (user: "All the contents in Leadership training in the Portugal context must fit within the content width, no
+# overlaps. Also do a redesign since it looks weird."): everything inside the content width; two options on the draft
+lcards = "".join(f'<li class="klw-card pt-lc"{cv(t)}>{bic(i, t, 40)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local)
+lt = "".join(f'<li{cv(t)}><b>{a}</b><span>{b}</span></li>' for t, a, b in ltiles)
+pl = "".join(f"<li>{x}</li>" for x in PLACES) + f'<li class="pt-places__more">+ {len(CITIES) - len(PLACES)} more places</li>'
+locA = (f'<div class="pt-loca"><div class="pt-loca__ban" data-img="IMG-02">{pic("IMG-02", "40% 55%")}<ul class="pt-loca__tiles">{lt}</ul></div>'
+        f'<ul class="pt-g4 pt-loca__cards">{lcards}</ul><div class="pt-places">{bic("pin", "coral", 24)}<b>Onsite in</b><ul>{pl}</ul></div></div>')
+locB = (f'<div class="pt-locb"><div class="pt-locb__ph">{pic("IMG-02", "40% 55%")}<div class="pt-locb__pl">{dic("pin", 34, "#0A2B4A")}<b>Onsite across {COUNTRY}</b><ul>{pl}</ul></div></div>'
+        f'<div class="pt-locb__r"><ul class="pt-locb__cards">{lcards}</ul><ul class="pt-locb__tiles">{lt}</ul></div></div>')
+sec("local", head("Built for real organisational contexts", two("Leadership training in the", f"{COUNTRY} context"), f"Practical, relevant leadership training, designed for organisations and leaders operating in {COUNTRY}.")
+    + opt("A", "A wide photo with the two facts on it, four cards and the places under it", locA)
+    + opt("B", "Two columns: the photo with the places on it, four cards and the two facts", locB))
 
 # ================================================================ §12 DELIVERY: 5 step cards with arrows in the gaps (U26) + "What you can expect"
 dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the “why” behind them."),
@@ -368,10 +447,17 @@ dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the �
 expect = ["Practical, relevant and business-focused learning", "Interactive and engaging sessions", "Real examples and tools you can use straight away",
           "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "Courses at every level, Foundation to Advanced",
           "Clear course and level recommendations"]
+# Tweaks 2 (user: "Redesign the How this training is delivered."): two options on the draft
+xt = "".join(f"<li>{I('check', 22)}<span>{x}</span></li>" for x in expect)
+dlA = ('<ol class="pt-dla">' + "".join(f'<li{cv(t)}><span class="pt-dla__n">{k + 1}</span><div class="klw-card pt-dla__c">{bic(i, t, 40)}<h3>{nm}</h3><p>{d}</p></div></li>'
+                                      for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
+       + f'<div class="pt-dlx"><div class="pt-dlx__h">{dic("doc", 56, "#05284A")}<h3>What you can expect</h3></div><ul>{xt}</ul></div>')
+dlB = ('<ol class="pt-dlb">' + "".join(f'<li{cv(t)}><h3 class="pt-dlb__h"><small>Step {k + 1}</small>{nm}</h3><div class="pt-dlb__b">{bic(i, t, 38)}<p>{d}</p></div></li>'
+                                      for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
+       + f'<div class="klw-card pt-dlbx"><h3>{bic("doc", "sky", 30)}What you can expect</h3><ul>{xt}</ul></div>')
 sec("delivery", head("A practical learning experience", two("How this training is", "delivered"), "A practical, hands-on learning experience that builds real leadership capability and puts it into action.")
-    + '<ol class="pt-dsteps">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<h3>{nm}</h3><p>{d}</p>'
-                                       + (f'<span class="pt-dsteps__arr" aria-hidden="true">{I("arrow", 18)}</span>' if k < 4 else "") + "</li>" for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
-    + f'<div class="klw-card pt-expect"><h3>{bic("doc", "sky", 28)}What you can expect</h3><ul>' + "".join(f"<li>{I('check', 18)}<span>{x}</span></li>" for x in expect) + "</ul></div>")
+    + opt("A", "A timeline: five numbered stops on one line, the promise in a navy panel", dlA)
+    + opt("B", "A process: five chevron steps, the promise in three columns", dlB))
 
 # ================================================================ §13 FORMATS: the mock-up's table, a navy head row with icons; no prices
 fmts = [("coffee", "gold", "Lunch and learn", "30–60 minutes", "Quick, focused learning on a specific topic.", "ov", ["High-impact, low time commitment.", "Great for building awareness."]),
@@ -387,7 +473,7 @@ def frow(i, t, nm, du, bf, dl, kbs):
     return (f'<tr><th scope="row"><span class="pt-fmt">{bic(i, t, 24)}{nm}</span></th><td data-l="Duration">{du}</td><td data-l="Best for">{bf}</td>'
             f'<td data-l="Delivery">{chips}</td><td data-l="Key benefits"><ul>' + "".join(f"<li>{I('check', 16)}<span>{x}</span></li>" for x in kbs) + "</ul></td></tr>")
 sec("formats", head("Match the format to the outcome", two("Programme formats", "and duration"))
-    + '<div class="klw-cmp klw-fmt pt-fmtt"><table><thead><tr>' + "".join(f'<th scope="col"><span>{I(i, 20)}{x}</span></th>' for i, x in fh)
+    + '<div class="klw-cmp klw-fmt pt-fmtt"><table><thead><tr>' + "".join(f'<th scope="col"><span>{dic(i, 26, "#0B3459")}{x}</span></th>' for i, x in fh)
     + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
     + gband("signpost", "Help me choose the right format", "Tell us about your goals, team and timeline, and we’ll recommend the best programme format for you.", "Help me choose a format", CONTACT))
 
@@ -447,12 +533,16 @@ prac = [("IMG-03", "Building a stronger leadership pipeline",
          "A hands-on programme focused on team leadership, effective delegation and performance conversations.",
          "Managers practise setting clearer goals and building stronger ownership in their teams.")]
 PROWS = [("target", "coral", "Challenge"), ("users", "sky", "Audience"), ("gear", "olive", "Solution"), ("chart", "teal", "Application")]
+# Tweaks 2 (user: "Remove the images in the Training in practice. Replace them with SVG cards."): each card's head is a
+# Style D banner (shared/rules/svg-style-guide.md → Style D: the city scene in navy with a coral ground, one topic icon,
+# the pill as HTML); IMG-03…05 dropped. The rows line up across the cards (subgrid).
+CASE_PAL = ca.palette("#0B3459", "#C4542C")
+CASE_IC = {"IMG-03": "ladder", "IMG-04": "cycle", "IMG-05": "trophy"}   # pipeline · change · team performance
 def case(slot, nm, *vals):
-    dl = "".join(f"<div><dt>{bic(ri, rt, 22)}{rk}</dt><dd>{v}</dd></div>" for (ri, rt, rk), v in zip(PROWS, vals))
-    return (f'<li class="klw-card pt-case"><div class="pt-case__ph" data-img="{slot}">{pic(slot, "50% 45%")}'
-            f'<span class="pt-case__tag">Example programme</span><h3>{nm}</h3></div><dl>{dl}</dl></li>')
+    rows_ = "".join(f'<div class="pt-cs__r"><b>{bic(ri, rt, 26)}{rk}</b><p>{v}</p></div>' for (ri, rt, rk), v in zip(PROWS, vals))
+    return f'<li class="klw-card pt-cs">{ca.banner(CASE_IC[slot], CASE_PAL, "city", tag="Example programme")}<h3>{nm}</h3>{rows_}</li>'
 sec("practice", head("From learning need to workplace action", two("Training in", "practice"), "Examples of how a leadership programme can be shaped around an organisation’s challenge.")
-    + '<ul class="pt-g3 pt-cases">' + "".join(case(*p) for p in prac) + "</ul>")
+    + '<ul class="pt-css">' + "".join(case(*p) for p in prac) + "</ul>")
 
 # ================================================================ §18 INSIGHTS: 5 cards (icon · title · line), no links (no real articles)
 ins = [("bulb", "gold", "Leading change with confidence", "Practical ways to guide your team through change and uncertainty."),
@@ -491,19 +581,19 @@ def faq(k, q, a):
     return (f'<details class="klw-faq ml-faq" name="ml-faq"><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("Answers before you enquire", two("Frequently asked", "questions"), f"Find quick answers to common questions about our leadership training courses in {COUNTRY}, from choosing the right course to delivery options and onsite training.")
-    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
-    + gband("help", "Still have a question?", "Get in touch with our team and we’ll be happy to help.", "Ask us anything", CONTACT),
-    "klw-sec ml-faqsec")
+    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
+    "klw-sec ml-faqsec")   # Tweaks 2 (user): no card band in the FAQ
 
 # ================================================================ §21 CTA: navy band, centred serif H2, 3 points, coral + white-outline buttons (no arrows, U32), 4 service points; Lisbon rooftops left and right
 cpts = [("layers", "Every level, Foundation to Advanced"), ("target", "Practical and relevant"), ("star", "Experienced facilitators")]
 serv = [("zap", "Fast response"), ("check", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
-sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--l" data-img="BG-02">{pic("BG-02", "8% 60%")}</div><div class="pt-cta__ph pt-cta__ph--r">{pic("BG-02", "92% 60%")}</div>
+# Tweaks 2 (user: "The CTA section should be left aligned, not centered."): copy left, the photo on the right only
+sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-02", "70% 60%")}</div>
 <div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build stronger leaders with leadership training <span>in {COUNTRY}</span></h2>
 <p>Develop the leadership capability, confidence and performance your organisation needs to grow, adapt and succeed in {COUNTRY}’s dynamic business environment.</p>
-<ul class="pt-cpts">{"".join(f"<li>{I(i, 26)}<span>{x}</span></li>" for i, x in cpts)}</ul>
+<ul class="pt-cpts">{"".join(f"<li>{dic(i, 34, '#03203D')}<span>{x}</span></li>" for i, x in cpts)}</ul>
 <div class="pt-btns pt-ctas">{ext(HUB, "Explore corporate courses", "pt-btn pt-btn--fill")}{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div>
-<ul class="pt-serv">{"".join(f"<li>{I(i, 20)}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
+<ul class="pt-serv">{"".join(f"<li>{dic(i, 28, '#03203D')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md); no enquiry section (user, 2026-12-08)
@@ -1308,6 +1398,251 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:767px){.ml-page .pt-htiles{max-width:none}}
 .ml-page .pt-cta{background:radial-gradient(60% 120% at 50% 0%,rgba(196,84,44,.2) 0,rgba(196,84,44,0) 60%),linear-gradient(105deg,#001a33 0,#002444 55%,#0b3d6b 100%)}
 .ml-page .ml-faqsec .klw-faq summary .ml-qn{background:#eaf2fa}
+
+/* ---------------------------------------------------------------- Tweaks 2 (user, 2026-12-08: a 14-point list; review-notes.md) */
+/* 1 · type: Bricolage Grotesque for headings, card titles and figures, Inter for text */
+.ml-page.klw,.ml-page .klw-card,.ml-page p,.ml-page li,.ml-page dd,.ml-page button,.ml-page input,.ml-page td,.ml-page th,.ml-page .klw-lead{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ml-page h1,.ml-page h2,.ml-page h3,.ml-page .pt-htiles b,.ml-page .pt-fc__t,.ml-page .klw-gband__t b,.ml-page .pt-dir__c b,.ml-page .pt-capb__n,.ml-page .pt-dir__n,.ml-page .pt-appa__n,.ml-page .pt-dla__n,.ml-page .pt-loca__tiles b,.ml-page .pt-locb__tiles b,.ml-page .pt-locb__pl>b,.ml-page .ml-qn,.ml-page .pt-num{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-optical-sizing:auto}
+.ml-page h1,.ml-page h2{font-weight:800;letter-spacing:-.03em}
+.ml-page h3{font-weight:700;letter-spacing:-.012em}
+.ml-page .pt-head h2{font-size:clamp(30px,3.2cqw,46px);line-height:1.06}
+.ml-page .pt-hero h1{font-size:clamp(40px,4.9cqw,70px);line-height:.98;letter-spacing:-.035em}
+.ml-page .pt-cta h2{font-size:clamp(32px,3.5cqw,50px);line-height:1.04}
+.ml-page .pt-head .klw-lead{font-size:18px;line-height:1.6;color:#46506a}
+.ml-page .klw-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em}
+.ml-page .klw-gband__t b{font-size:21px;font-weight:700;letter-spacing:-.01em}
+/* 4 · two-tone Style D icons on a flat tile (the tile = the cut-out colour) */
+.ml-page .pt-ic{padding:8px;border-radius:14px;background:var(--tile,#eef3f8);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#1870bc) 14%,transparent)}
+.ml-page .pt-sd{display:block;flex:none;overflow:visible}
+.ml-page .pt-tk{flex:none;color:var(--c,#1870bc)}
+.ml-page .pt-avail svg{flex:none}
+/* 2 · hero facts: four equal chips across the content width */
+.ml-page .pt-htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;max-width:none;margin:36px 0 0}
+.ml-page .pt-htiles li,.ml-page .pt-htiles li:first-child,.ml-page .pt-htiles li:nth-child(3){display:flex;align-items:center;gap:14px;min-width:0;padding:16px 20px;border-left:1px solid rgba(214,229,242,.25)}
+.ml-page .pt-htiles b{font-size:20px;letter-spacing:-.01em}
+.ml-page .pt-htiles b,.ml-page .pt-htiles small{white-space:normal}
+@container klw (max-width:1000px){.ml-page .pt-htiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:420px){.ml-page .pt-htiles{grid-template-columns:minmax(0,1fr)}}
+/* options on the draft (PIPELINE.md → Stage 3: the user picks by looking) */
+.ml-page .pt-opt{margin:0 0 32px}
+.ml-page .pt-opt:last-of-type{margin-bottom:0}
+.ml-page .pt-opt+.pt-opt{padding-top:28px;border-top:2px dashed #c9d6e3}
+.ml-page .pt-opt__l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;font-size:14px;font-weight:600;line-height:1.4;color:#535c73}
+.ml-page .pt-opt__l b{padding:4px 10px;border-radius:6px;background:#c4542c;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+/* 3 · the four capability cards, option A: compact cards in two columns */
+.ml-page .pt-capa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ml-page .pt-capa>li{display:flex;align-items:flex-start;gap:14px;margin:0;padding:16px 18px;border-left:4px solid var(--c)}
+.ml-page .pt-capa>li::before,.ml-page .pt-capb>li::before{display:none}
+.ml-page .pt-capa small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--c)}
+.ml-page .pt-capa h3{margin:2px 0 4px;font-size:19px;line-height:1.2;color:#032949}
+.ml-page .pt-capa p{margin:0;font-size:15px;line-height:1.5;color:#535c73}
+/* option B: one list, the reach widening */
+.ml-page .pt-capb{margin:0;padding:6px 22px;list-style:none}
+.ml-page .pt-capb>li{display:grid;grid-template-columns:36px auto minmax(0,1fr) 128px;align-items:center;gap:14px;margin:0;padding:14px 0}
+.ml-page .pt-capb>li+li{border-top:1px solid #e6edf4}
+.ml-page .pt-capb__n{font-size:26px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 50%,#fff)}
+.ml-page .pt-capb h3{margin:0;font-size:19px;line-height:1.2;color:#032949}
+.ml-page .pt-capb p{margin:3px 0 0;font-size:15px;line-height:1.45;color:#535c73}
+.ml-page .pt-capb__bar{display:block;height:6px;border-radius:9px;background:#e6edf4;overflow:hidden}
+.ml-page .pt-capb__bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.ml-page .pt-capb__r small{display:block;margin-top:6px;font-size:12px;font-weight:700;line-height:1.3;color:#535c73}
+@container klw (max-width:1100px){.ml-page .pt-capb>li{grid-template-columns:auto minmax(0,1fr)}.ml-page .pt-capb__n{display:none}.ml-page .pt-capb__r{grid-column:1/-1}}
+@container klw (max-width:520px){.ml-page .pt-capa{grid-template-columns:minmax(0,1fr)}.ml-page .pt-capb{padding:4px 16px}}
+.ml-page .pt-what{align-items:start}
+/* 5 · sections span the width, no round corners: the card bands run edge to edge, their content on the content width;
+   11 · no circles on their edges (no glow, no round icon badge) */
+.ml-page .pt-band,.ml-page .pt-band.klw-gband{margin:24px calc(50% - 50cqw) 0;padding:0;border-radius:0!important;background:linear-gradient(105deg,#001a33 0,#002444 52%,#0b3d6b 100%);box-shadow:none}
+.ml-page .klw-wrap>.pt-band:last-child{margin-bottom:-24px}
+.ml-page .pt-band .klw-gband__in,.ml-page .pt-band--ph .klw-gband__in{max-width:1240px;margin:0 auto;padding:28px 24px!important;border:0;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ml-page .pt-band .klw-gband__ic{width:auto;height:auto;border-radius:0;background:none!important;box-shadow:none}
+@container klw (max-width:767px){.ml-page .pt-band .klw-gband__in{padding:24px 16px!important}}
+/* 6 · the course directory */
+.ml-page .pt-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ml-page .pt-dir__bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 16px}
+.ml-page .pt-dir__s{position:relative;flex:1 1 320px;min-width:0;margin:0}
+.ml-page .pt-dir__s>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#535c73;pointer-events:none}
+.ml-page .pt-dir__q{box-sizing:border-box;width:100%;height:52px;margin:0;padding:0 16px 0 48px;border:1px solid #cfdbe7;border-radius:12px;background:#fff;font-size:16px;font-weight:500;color:#032949;box-shadow:0 1px 2px rgba(3,41,73,.05)}
+.ml-page .pt-dir__q:focus{outline:2px solid #1870bc;outline-offset:1px;border-color:#1870bc}
+.ml-page .pt-dir__lv{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid #cfdbe7;border-radius:12px;background:#fff}
+.ml-page .pt-dir__lv button{display:inline-flex;align-items:center;gap:8px;height:42px;margin:0;padding:0 14px;border:0;border-radius:9px;background:transparent;font-size:14.5px;font-weight:600;line-height:1;color:#37405b;cursor:pointer;transition:background .2s,color .2s}
+.ml-page .pt-dir__lv button:hover{background:#f1f5f9}
+.ml-page .pt-dir__lv button.is-on{background:#032949;color:#fff}
+.ml-page .pt-dir__body{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.ml-page .pt-dir__areas{display:grid;gap:4px;margin:0;padding:8px;list-style:none;border:1px solid #dfe8f1;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(3,41,73,.06),0 8px 24px rgba(3,41,73,.08)}
+.ml-page .pt-dir__areas li,.ml-page .pt-dir__list>li{margin:0}
+.ml-page .pt-dir__areas li::before,.ml-page .pt-dir__list>li::before{display:none}
+.ml-page .pt-dir__a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:0;padding:7px 10px 7px 7px;border:0;border-radius:11px;background:transparent;text-align:left;font-size:14.5px;font-weight:600;line-height:1.3;color:#032949;cursor:pointer;transition:background .2s,color .2s}
+.ml-page .pt-dir__a .pt-ic{padding:5px;border-radius:9px}
+.ml-page .pt-dir__a b{min-width:30px;padding:3px 8px;border-radius:99px;background:#eef3f8;font-size:12.5px;text-align:center;color:#37405b}
+.ml-page .pt-dir__a:hover{background:#f3f7fb}
+.ml-page .pt-dir__a.is-on{background:#032949;color:#fff}
+.ml-page .pt-dir__a.is-on b{background:rgba(255,255,255,.16);color:#fff}
+.ml-page .pt-dir__st{margin:0 0 12px;font-size:15px;color:#535c73}
+.ml-page .pt-dir__st b{color:#032949}
+.ml-page .pt-dir__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ml-page .pt-dir__list>li[hidden]{display:none}
+.ml-page .pt-dir__c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;box-sizing:border-box;height:100%;padding:16px 16px 16px 18px;border:1px solid #dfe8f1;border-left:4px solid var(--c);border-radius:14px;background:#fff;color:inherit!important;text-decoration:none!important;box-shadow:0 1px 2px rgba(3,41,73,.06),0 8px 24px rgba(3,41,73,.06);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s cubic-bezier(.2,.7,.2,1)}
+.ml-page .pt-dir__c:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(3,41,73,.06),0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.ml-page .pt-dir__n{font-size:22px;font-weight:800;line-height:1.15;color:color-mix(in srgb,var(--c) 55%,#fff)}
+.ml-page .pt-dir__b{min-width:0}
+.ml-page .pt-dir__m{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:6px}
+.ml-page .pt-dir__m small{font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:color-mix(in srgb,var(--c) 78%,#000)}
+.ml-page .pt-dir__c b{display:block;font-size:18px;font-weight:700;line-height:1.25;color:#032949}
+.ml-page .pt-dir__l{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:#535c73}
+.ml-page .pt-dir__go{align-self:center;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eef3f8;color:#032949;transition:background .2s,color .2s}
+.ml-page .pt-dir__c:hover .pt-dir__go{background:#c4542c;color:#fff}
+.ml-page .pt-dir__pg{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px}
+.ml-page .pt-dir__pg[hidden]{display:none}
+.ml-page .pt-dir__pp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ml-page .pt-dir__pg button{display:grid;place-items:center;min-width:42px;height:42px;margin:0;padding:0 10px;border:1px solid #cfdbe7;border-radius:10px;background:#fff;font-size:15px;font-weight:700;line-height:1;color:#032949;cursor:pointer}
+.ml-page .pt-dir__pg button:hover:not(:disabled){border-color:#032949}
+.ml-page .pt-dir__pg button.is-on{border-color:#032949;background:#032949;color:#fff}
+.ml-page .pt-dir__pg button:disabled{opacity:.4;cursor:default}
+.ml-page .pt-dir__empty{margin:12px 0 0;padding:20px;border:1px dashed #cfdbe7;border-radius:14px;text-align:center;color:#535c73}
+.ml-page .pt-dir__empty button{margin:0;padding:0;border:0;background:none;color:#b0461f;font-weight:700;text-decoration:underline;cursor:pointer}
+@container klw (max-width:1100px){.ml-page .pt-dir__body{grid-template-columns:260px minmax(0,1fr)}.ml-page .pt-dir__list{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:767px){.ml-page .pt-dir__body{grid-template-columns:minmax(0,1fr)}
+ .ml-page .pt-dir__areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;border:0;background:none;box-shadow:none}
+ .ml-page .pt-dir__a{grid-template-columns:minmax(0,1fr) auto;gap:6px;height:100%;padding:7px 8px 7px 10px;border:1px solid #cfdbe7;background:#fff;font-size:13px;line-height:1.25}
+ .ml-page .pt-dir__areas li:first-child{grid-column:1/-1}
+ .ml-page .pt-dir__a .pt-ic{display:none}
+ .ml-page .pt-dir__lv{width:100%;box-sizing:border-box}.ml-page .pt-dir__lv button{flex:1 1 auto;justify-content:center;padding:0 8px}}
+@container klw (max-width:420px){.ml-page .pt-dir__c{grid-template-columns:minmax(0,1fr) auto;padding:14px}.ml-page .pt-dir__n{display:none}.ml-page .pt-dir__lv button{padding:0 4px;font-size:13.5px}.ml-page .pt-dir__lv .pt-dot{display:none}}
+/* 7 · §9 band: no photo, the button back on the right (the base band) */
+/* 8 · workplace applications, option A: function cards with a tinted header and four numbered uses */
+.ml-page .pt-appa>li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;margin:0;padding:0;overflow:hidden}   /* the headers share a row: the lists start level (U14) */
+.ml-page .pt-appa>li::before,.ml-page .pt-appa ol li::before{display:none}
+.ml-page .pt-appa__h{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border-bottom:1px solid color-mix(in srgb,var(--c) 22%,#fff);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,#fff) 0,color-mix(in srgb,var(--c) 5%,#fff) 100%)}
+.ml-page .pt-appa__h small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:color-mix(in srgb,var(--c) 78%,#000)}
+.ml-page .pt-appa__h h3{margin:3px 0 0;font-size:21px;line-height:1.2;color:#032949}
+.ml-page .pt-appa ol{margin:0;padding:6px 20px 14px;list-style:none}
+.ml-page .pt-appa ol li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin:0;padding:11px 0;font-size:15px;line-height:1.5;color:#37405b}
+.ml-page .pt-appa ol li+li{border-top:1px dashed #dfe8f1}
+.ml-page .pt-appa__n{font-size:15px;font-weight:800;line-height:1.5;color:var(--c)}
+/* option B: tabs beside one navy panel */
+.ml-page .pt-appb{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:stretch}
+.ml-page .pt-appb__tabs{display:grid;align-content:start;gap:4px;margin:0;padding:8px;list-style:none;border:1px solid #dfe8f1;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(3,41,73,.06),0 8px 24px rgba(3,41,73,.08)}
+.ml-page .pt-appb__tabs li{margin:0}
+.ml-page .pt-appb__tabs li::before,.ml-page .pt-appb__p li::before{display:none}
+.ml-page .pt-appb__t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:0;padding:8px 12px 8px 8px;border:0;border-radius:12px;background:transparent;text-align:left;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.25;color:#032949;cursor:pointer;transition:background .2s,box-shadow .2s}
+.ml-page .pt-appb__t .pt-ic{padding:6px;border-radius:10px}
+.ml-page .pt-appb__t>svg{color:#9aa8b8}
+.ml-page .pt-appb__t:hover{background:#f3f7fb}
+.ml-page .pt-appb__t.is-on{background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:inset 4px 0 0 var(--c)}
+.ml-page .pt-appb__t.is-on>svg{color:var(--c)}
+.ml-page .pt-appb__p{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;height:100%;padding:28px 32px;border-radius:16px;background:linear-gradient(135deg,#002444 0,#062c50 55%,#0b3d6b 100%);color:#fff;box-shadow:0 20px 40px -28px rgba(0,36,68,.9)}
+.ml-page .pt-appb__p[hidden]{display:none}
+.ml-page .pt-appb__ph{display:flex;align-items:center;gap:18px;margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid rgba(255,255,255,.14)}
+.ml-page .pt-appb__ph small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f2b94b}
+.ml-page .pt-appb__ph h3{margin:4px 0 0;font-size:clamp(24px,2.4cqw,32px);line-height:1.15;color:#fff}
+.ml-page .pt-appb__p ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ml-page .pt-appb__p li{display:flex;align-items:flex-start;gap:12px;margin:0;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);font-size:15.5px;line-height:1.5;color:#e6edf5}
+.ml-page .pt-appb__p .pt-tk{color:#f2b94b}
+@container klw (max-width:900px){.ml-page .pt-appb{grid-template-columns:minmax(0,1fr)}.ml-page .pt-appb__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .pt-appb__t>svg{display:none}.ml-page .pt-appb__t{grid-template-columns:auto minmax(0,1fr)}}
+@container klw (max-width:560px){.ml-page .pt-appb__p ul{grid-template-columns:minmax(0,1fr)}.ml-page .pt-appb__p{padding:22px 18px}.ml-page .pt-appb__t{font-size:15px}}
+/* 9 · Portugal context, inside the content width. Option A: a wide photo with the two facts on it, four cards, the places */
+.ml-page .pt-loca__ban{position:relative;display:flex;align-items:flex-end;min-height:340px;padding:24px;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#002444,#0b3d6b)}
+.ml-page .pt-loca__ban picture{position:absolute;inset:0}
+.ml-page .pt-loca__ban img,.ml-page .pt-locb__ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.ml-page .pt-loca__ban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,26,51,.78) 0,rgba(0,26,51,.2) 55%,rgba(0,26,51,0) 75%)}
+.ml-page .pt-loca__tiles{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.ml-page .pt-loca__tiles li{margin:0;padding:14px 20px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(0,26,51,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ml-page .pt-loca__tiles li::before,.ml-page .pt-g4>li::before,.ml-page .pt-locb li::before{display:none}
+.ml-page .pt-loca__tiles b{display:block;font-size:26px;font-weight:800;line-height:1.1;color:#fff}
+.ml-page .pt-loca__tiles span{font-size:15px;color:#d6e2ee}
+.ml-page .pt-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0;padding:0;list-style:none}
+.ml-page .pt-lc{margin:0;padding:20px}
+.ml-page .pt-lc h3{margin:14px 0 6px;font-size:18px;line-height:1.25;color:#032949}
+.ml-page .pt-lc p{margin:0;font-size:15px;line-height:1.55;color:#535c73}
+.ml-page .pt-loca .pt-places{border-color:#dfe8f1;border-radius:14px}
+.ml-page .pt-places li{background:#eef3f8}
+@container klw (max-width:1000px){.ml-page .pt-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:767px){.ml-page .pt-loca__ban{min-height:0;padding:16px}}
+@container klw (max-width:520px){.ml-page .pt-g4{grid-template-columns:minmax(0,1fr)}}
+/* option B: two columns, the photo with the places on it; the four cards and the two facts */
+.ml-page .pt-locb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.ml-page .pt-locb__ph{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#0b3d6b,#002444)}
+.ml-page .pt-locb__ph picture{position:absolute;inset:0}
+.ml-page .pt-locb__pl{position:relative;z-index:1;margin:16px;padding:18px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(0,26,51,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
+.ml-page .pt-locb__pl>svg{float:left;margin:0 12px 0 0}
+.ml-page .pt-locb__pl>b{display:block;padding-top:4px;font-size:19px;font-weight:700;line-height:1.3;color:#fff}
+.ml-page .pt-locb__pl ul{display:flex;flex-wrap:wrap;gap:6px;clear:both;margin:0;padding:12px 0 0;list-style:none}
+.ml-page .pt-locb__pl li{margin:0;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);font-size:13.5px;font-weight:600;line-height:1.4;color:#fff}
+.ml-page .pt-locb__pl .pt-places__more{background:#f2b94b;color:#032949}
+.ml-page .pt-locb__r{display:grid;grid-template-rows:1fr auto;gap:16px}
+.ml-page .pt-locb__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ml-page .pt-locb__tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ml-page .pt-locb__tiles li{margin:0;padding:18px 20px;border:1px solid color-mix(in srgb,var(--c) 30%,#fff);border-radius:14px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.ml-page .pt-locb__tiles b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:color-mix(in srgb,var(--c) 80%,#000)}
+.ml-page .pt-locb__tiles span{font-size:15px;color:#37405b}
+@container klw (max-width:900px){.ml-page .pt-locb{grid-template-columns:minmax(0,1fr)}.ml-page .pt-locb__ph{min-height:300px}}
+@container klw (max-width:767px){.ml-page .pt-locb__ph{min-height:0}}
+@container klw (max-width:520px){.ml-page .pt-locb__cards,.ml-page .pt-locb__tiles{grid-template-columns:minmax(0,1fr)}}
+/* 10 · how it is delivered. Option A: a timeline, the promise in a navy panel */
+.ml-page .pt-dla{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0 0 24px;padding:0;list-style:none}
+.ml-page .pt-dla::before{content:"";position:absolute;left:10%;right:10%;top:20px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1870bc,#008880,#c08c1c,#008880,#687c2c)}
+.ml-page .pt-dla>li{position:relative;display:flex;flex-direction:column;align-items:center;margin:0}
+.ml-page .pt-dla>li::before,.ml-page .pt-dlx li::before,.ml-page .pt-dlb>li::before,.ml-page .pt-dlbx li::before,.ml-page .pt-cs li::before{display:none}
+.ml-page .pt-dla__n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font-size:19px;font-weight:800;box-shadow:0 0 0 6px #fff}
+.ml-page .pt-dla__c{flex:1;box-sizing:border-box;width:100%;margin-top:16px;padding:20px 18px;border-top:3px solid var(--c);text-align:center}
+.ml-page .pt-dla__c .pt-ic{margin:0 auto}
+.ml-page .pt-dla h3{margin:12px 0 6px;font-size:19px;line-height:1.25;color:#032949}
+.ml-page .pt-dla p{margin:0;font-size:15px;line-height:1.55;color:#535c73}
+.ml-page .pt-dlx{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 32px;align-items:center;padding:28px 32px;border-radius:16px;background:linear-gradient(120deg,#002444,#0b3d6b);color:#fff}
+.ml-page .pt-dlx__h h3{margin:14px 0 0;font-size:clamp(24px,2.2cqw,30px);line-height:1.15;color:#fff}
+.ml-page .pt-dlx ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}
+.ml-page .pt-dlx li{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:15.5px;line-height:1.5;color:#e1e9f2}
+.ml-page .pt-dlx .pt-tk{color:#f2b94b}
+@container klw (max-width:900px){
+ .ml-page .pt-dla{grid-template-columns:minmax(0,1fr)}
+ .ml-page .pt-dla::before{left:20px;right:auto;top:22px;bottom:22px;width:4px;height:auto;background:linear-gradient(180deg,#1870bc,#008880,#c08c1c,#008880,#687c2c)}
+ .ml-page .pt-dla>li{flex-direction:row;align-items:flex-start;gap:16px}
+ .ml-page .pt-dla__c{margin:0;text-align:left;border-top:0;border-left:3px solid var(--c)}
+ .ml-page .pt-dla__c .pt-ic{margin:0}
+ .ml-page .pt-dlx{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:560px){.ml-page .pt-dlx ul{grid-template-columns:minmax(0,1fr)}.ml-page .pt-dlx{padding:22px 18px}}
+/* option B: chevron steps, the promise in three columns */
+.ml-page .pt-dlb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 24px;padding:0;list-style:none}
+.ml-page .pt-dlb>li{display:flex;flex-direction:column;margin:0}
+.ml-page .pt-dlb__h{display:flex;flex-direction:column;justify-content:center;min-height:78px;margin:0;padding:12px 34px 12px 34px;background:color-mix(in srgb,var(--c) 84%,#000);color:#fff;font-size:20px;line-height:1.2;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.ml-page .pt-dlb>li:first-child .pt-dlb__h{padding-left:22px;border-radius:12px 0 0 12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.ml-page .pt-dlb__h small{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.ml-page .pt-dlb__b{flex:1;margin:10px 4px 0;padding:18px;border:1px solid #dfe8f1;border-top:3px solid var(--c);border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(3,41,73,.06),0 8px 24px rgba(3,41,73,.06)}
+.ml-page .pt-dlb__b p{margin:12px 0 0;font-size:15px;line-height:1.55;color:#535c73}
+.ml-page .pt-dlbx{padding:24px 28px}
+.ml-page .pt-dlbx h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:22px;color:#032949}
+.ml-page .pt-dlbx ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}
+.ml-page .pt-dlbx li{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:15px;line-height:1.5;color:#37405b}
+@container klw (max-width:1100px){.ml-page .pt-dlb__h{font-size:17px;padding-right:28px}}
+@container klw (max-width:900px){.ml-page .pt-dlb{grid-template-columns:minmax(0,1fr);gap:14px}
+ .ml-page .pt-dlb__h,.ml-page .pt-dlb>li:first-child .pt-dlb__h{min-height:0;padding:12px 18px;border-radius:12px;clip-path:none}
+ .ml-page .pt-dlb__b{margin:8px 0 0}.ml-page .pt-dlbx ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:560px){.ml-page .pt-dlbx ul{grid-template-columns:minmax(0,1fr)}.ml-page .pt-dlbx{padding:20px 18px}}
+/* 12 · training in practice: Style D cards (no photos); the rows line up across the cards */
+.ml-page .pt-css{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ml-page .pt-cs{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin:0;padding:0;overflow:hidden}
+.ml-page .pt-cs::before{display:none}
+.ml-page .pt-cs .kca{border-bottom:1px solid #dfe8f1}
+.ml-page .pt-cs h3{margin:0;padding:18px 20px 10px;font-size:20px;line-height:1.25;color:#032949}
+.ml-page .pt-cs__r{padding:12px 20px;border-top:1px solid #eef2f6}
+.ml-page .pt-cs__r:last-child{padding-bottom:20px}
+.ml-page .pt-cs__r b{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#032949}
+.ml-page .pt-cs__r .pt-ic{padding:4px;border-radius:8px}
+.ml-page .pt-cs__r p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#535c73}
+@container klw (max-width:900px){.ml-page .pt-css{grid-template-columns:minmax(0,1fr)}}
+/* 14 · the CTA left-aligned: copy on the left, the photo fading in on the right */
+.ml-page .pt-cta{text-align:left}
+.ml-page .pt-cta .klw-eyebrow{justify-content:flex-start}
+.ml-page .pt-cta__ph--r{width:46cqw}
+.ml-page .pt-cta__in>*{max-width:min(720px,54cqw)}
+.ml-page .pt-cta h2,.ml-page .pt-cta__in>p{margin-left:0;margin-right:0}
+.ml-page .pt-cpts,.ml-page .pt-ctas,.ml-page .pt-serv{justify-content:flex-start}
+.ml-page .pt-cpts li:first-child,.ml-page .pt-serv li:first-child{padding-left:0}
+.ml-page .pt-serv{margin-left:0;margin-right:0}
+.ml-page .pt-cta__in>.pt-cpts,.ml-page .pt-cta__in>.pt-serv{max-width:min(880px,60cqw)}
+.ml-page .pt-cpts li{padding:0 18px}
+.ml-page .pt-serv li{padding:0 16px}
+@container klw (max-width:767px){.ml-page .pt-cta__in>*,.ml-page .pt-cta__in>.pt-cpts,.ml-page .pt-cta__in>.pt-serv{max-width:none}.ml-page .pt-cpts li,.ml-page .pt-serv li{padding-left:0}}
 """
 
 JS = r"""<script>
@@ -1317,20 +1652,45 @@ var faqs=document.querySelectorAll('.ml-page details.klw-faq');
 faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ml-page a[href^="#ml-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
  e.preventDefault();var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});});
-/* the catalogue accordion: one area open at a time */
-var its=[].slice.call(document.querySelectorAll('.ml-page .pt-acc__it'));
-its.forEach(function(it){it.querySelector('.pt-acc__h').addEventListener('click',function(){var open=!it.classList.contains('is-open');
- its.forEach(function(o){var on=o===it&&open;o.classList.toggle('is-open',on);o.querySelector('.pt-acc__h').setAttribute('aria-expanded',on?'true':'false');o.querySelector('.pt-acc__p').hidden=!on;});});});
+/* the applications tabs (Tweaks 2, option B): click or arrow keys */
+[].forEach.call(document.querySelectorAll('.ml-page .pt-appb'),function(w){var ts=[].slice.call(w.querySelectorAll('[role=tab]'));
+ function sel(t){ts.forEach(function(x){var on=x===t;x.classList.toggle('is-on',on);x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+ ts.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!d)return;e.preventDefault();var n=ts[(i+d+ts.length)%ts.length];n.focus();sel(n);});});});
+/* the course directory (Tweaks 2): area · level · search, then pages of 10 (6 when the list is one column) */
+var dir=document.querySelector('.ml-page .pt-dir');if(!dir)return;
+var list=dir.querySelector('.pt-dir__list'),items=[].slice.call(list.children),as=[].slice.call(dir.querySelectorAll('.pt-dir__a')),ls=[].slice.call(dir.querySelectorAll('.pt-dir__lv button')),
+ q=dir.querySelector('.pt-dir__q'),cnt=dir.querySelector('.pt-dir__cnt'),empty=dir.querySelector('.pt-dir__empty'),pp=dir.querySelector('.pt-dir__pp'),pg=dir.querySelector('.pt-dir__pg'),
+ pv=dir.querySelector('.pt-dir__prev'),nx=dir.querySelector('.pt-dir__next'),cat='all',lv='all',page=0,hits=items;
+function per(){return getComputedStyle(list).gridTemplateColumns.split(' ').length>1?10:6;}
+function show(){var n=per(),tot=Math.max(1,Math.ceil(hits.length/n));page=Math.max(0,Math.min(page,tot-1));
+ items.forEach(function(li){li.hidden=true;});hits.slice(page*n,page*n+n).forEach(function(li){li.hidden=false;});
+ pp.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Page '+(i+1));
+  if(i===page){b.className='is-on';b.setAttribute('aria-current','page');}b.setAttribute('data-p',i);b.addEventListener('click',function(){go(+this.getAttribute('data-p'));});pp.appendChild(b);}
+ pv.disabled=page===0;nx.disabled=page>=tot-1;pg.hidden=tot<2;}
+function go(i){page=i;show();var top=dir.getBoundingClientRect().top;if(top<0){var bar=document.getElementById('wpadminbar');window.scrollTo({top:top+window.pageYOffset-(bar?bar.offsetHeight:0)-16,behavior:'smooth'});}}
+function apply(){var t=(q.value||'').toLowerCase().trim();
+ hits=items.filter(function(li){return (cat==='all'||li.getAttribute('data-cat')===cat)&&(lv==='all'||li.getAttribute('data-lv')===lv)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);});
+ page=0;cnt.textContent=hits.length;empty.hidden=hits.length!==0;
+ as.forEach(function(b){var on=b.getAttribute('data-cat')===cat;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ ls.forEach(function(b){var on=b.getAttribute('data-lv')===lv;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});show();}
+as.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');apply();});});
+ls.forEach(function(b){b.addEventListener('click',function(){lv=b.getAttribute('data-lv');apply();});});
+q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e.preventDefault();apply();});
+dir.querySelector('.pt-dir__reset').addEventListener('click',function(){q.value='';cat='all';lv='all';apply();});
+pv.addEventListener('click',function(){go(page-1);});nx.addEventListener('click',function(){go(page+1);});
+var lastPer=per();window.addEventListener('resize',function(){var p=per();if(p!==lastPer){lastPer=p;page=0;show();}});
+apply();
 })();
 </script>"""
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n')
+         '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n')
+# Tweaks 2 (user: "Find better typography"): Bricolage Grotesque (headings, card titles, numbers) + Inter (text)
 # the smootherstep fade (U27): transparent at 0, solid at 55% of the photo's width
 MASK = ("transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,"
         "rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,"
         "rgba(0,0,0,.996) 50.8%,#000 55%")
-CSS = (REFCSS + NG).replace("__TILE__", TILE).replace("__MASK__", MASK)
+CSS = (REFCSS + NG + ca.css(".ml-page")).replace("__TILE__", TILE).replace("__MASK__", MASK)   # + the Style D banner CSS (Tweaks 2)
 assert "__TILE__" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 
 # ---------------------------------------------------------------- write: ONE html widget (no form: kti.elEncode takes a page without markers as one HTML widget)
