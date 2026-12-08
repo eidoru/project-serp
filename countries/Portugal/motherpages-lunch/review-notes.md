@@ -1,5 +1,16 @@
 # Portugal · Lunch mother page · review notes
 
+Signed off: 2026-12-08 (user: "signed off", session *MP Lunch Talks · Sign-off*) · draft 9255 sha 82e098abbd7081f0
+(checked; live 53 untouched, rawSha 09a5ed33cb3e5833 = the backup's). Stage 4 (photos) and the push wait for the user.
+Settled at sign-off: heading font → Plus Jakarta Sans 800 + Inter (kept, as Mauritius) · facts backdrop BG-02 → stand-in
+6644 Porto riverside until the photos (hero IMG-01 6639) · the site footer's broken logo (`#colophon`, hidden on this page)
+→ left as it is (a site change needs the user's OK) · Contact links → `/contact-us/` (`/contact/` redirects to a talk
+page) · the 768 footer's 2 × 2 → left as it is (the shared footer module) · the older items of Tweaks 1 and the Stage 2
+builds (options A–C, badges, promo tile, panel colours, card cues) → moot: Tweaks 2 replaced that page with the
+Mauritius look. Still open outside this page: `tools/starter-mockups.py` (the job guide makes the signed-off builder
+the starter for the next domains; Portugal's page came from Mauritius by `from-mauritius.py`, a one-off record, so the
+starter would be Mauritius's `build-page.py` with its tweaks: default, made when the user asks).
+
 ## Stage 2 · second build, 2026-12-08 · draft 9255 (sha 01558c0f3c350929)
 Rebuilt from the ground up on the craft rules C1–C15 and rule U37 (`shared/rules/design-rules.md`; user: "rebuild with
 the new commits in mind"), as the Mauritius lunch mother page was. The sections, words, talks and photos are as below;

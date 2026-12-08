@@ -81,7 +81,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (draft) |
+| Status | signed off 2026-12-08 (draft); Stage 4 (photos) and the push wait for the user |
 | Page title (= H1) | Lunch & Learn Talks in Portugal |
 | Live page URL | https://portugal.knowlesti.com/lunch-talks-in-portugal/ |
 | Live post ID | **53** (publish, title "Lunch Talks", slug `lunch-talks-in-portugal`, modified 2024-09-05, 262 revisions, rawSha `09a5ed33cb3e5833`; read 2026-12-08); never edited until the user says "push to live" |
@@ -110,6 +110,8 @@ otherwise; note any other answer here with its date.
   section map and its open defaults (form = a copy of leadership form 9254 named "Lunch Talk Enquiry (Portugal)",
   "Request a Proposal" for the download button, no AI & Digital area, "10+ locations" for the 50,000 figure, the promo
   tile last and two columns wide, no FAQ, stand-ins 6639 / 6641, no prices).
+- 2026-12-08 (user, session *MP Lunch Talks · Sign-off*): *"signed off"*: the layout of draft 9255 (sha
+  82e098abbd7081f0) signed off; the open defaults settled (`motherpages-lunch/review-notes.md` → top). Live 53 untouched.
 
 ---
 
