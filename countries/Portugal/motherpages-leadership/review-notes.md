@@ -7,6 +7,11 @@ Stage 4 skipped: 2026-12-08 (user: "No photo sessions", session *MP Leadership T
 Settled at sign-off: the typography → Bricolage Grotesque + Inter (kept) · the 768 footer's 2 × 2 dead space → left as
 it is (the shared footer module, not this page) · stand-ins → kept (Stage 4 skipped) · the unused form 9254 stays in
 Forminator (deleting it needs the user's OK).
+Pushed to live: 2026-12-08 (user: "Push to live") · draft 9267 sha e60f78c08cb493d0 → live 5008 (before: rawSha
+abd5f350f7bd3ad2 = the backup); live keeps its title, slug and empty Yoast title; Yoast description + keyphrase set.
+**Check** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): HTTP 200, one H1, 10 FAQs closed, 50 links none bad,
+meta description 131, ogIsHero, 3 stand-ins (kept), no form (by design); layout clean but the shared footer's 2 × 2 at 768
+(settled at sign-off).
 
 ## Stage 2 · first build (2026-12-08, session *MP Leadership Training · 2 Build*)
 Draft **9267**, sha `b1c48e87eff2350f`. `kti.layoutAt` (preview, signed in) clean at 320 / 375 / 768 / 1440 / 1920; 48 links

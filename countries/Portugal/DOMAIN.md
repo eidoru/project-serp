@@ -118,7 +118,7 @@ otherwise; note any other answer here with its date.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | done 2026-12-08 (Stage 4 skipped: stand-ins kept, user); not pushed (live 5008 unchanged) |
+| Status | done 2026-12-08 (Stage 4 skipped: stand-ins kept, user); pushed to live 2026-12-08 |
 | Page title (= H1) | Leadership Training Courses in Portugal |
 | Live page URL | https://portugal.knowlesti.com/leadership-training-courses-in-portugal/ |
 | Live post ID | **5008** (publish, slug `leadership-training-courses-in-portugal`, modified 2026-11-23, 14 revisions, rawSha `abd5f350f7bd3ad2`; read 2026-12-08); never edited until the user says "push to live" |
@@ -127,7 +127,7 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **9267** (draft, slug `leadership-training-courses-in-portugal-draft`, created 2026-12-08 by `kti.elCreate`, Astra meta from 5008; ONE Elementor HTML widget) |
 | Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=9267&action=edit |
 | Draft preview URL | https://portugal.knowlesti.com/?page_id=9267&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-08** (user: "Push to live"): draft 9267 sha e60f78c08cb493d0 → live 5008 (`kti.push`, Elementor flushed, template `elementor_header_footer`; before: rawSha abd5f350f7bd3ad2 = the backup). Live keeps its title, slug and empty Yoast title; Yoast description + keyphrase set (`kti.seoMeta`). The draft 9267 stays; tweaks now go on whichever the user names (default: the draft, then a push) |
 | Enquiry on the page | **None** (user, 2026-12-08, at the section map: *"To answer 13, it should redirect to contact instead."*): no form, no enquiry section; every enquiry button opens `/contact/` in a new tab, as Mauritius and Seychelles. The page is ONE Elementor HTML widget; `check-page.py --no-form` |
 | Enquiry form ID | **9254** "Leadership Enquiry (Portugal)" (2026-12-08, Stage 0 N6): the Nigeria leadership form 11723 (`shared/tools/.bridge/form-ng-11723.json`, sha 6121c461453ae551, the Afghanistan reference format, as Mauritius 31313) localised: name, slug `leadership-enquiry-portugal`, subject *Leadership Training Enquiry (Portugal)*, Contact Number `pt`, from Knowles Training Institute Portugal · it@ssgc.group (the WP Mail SMTP sender), to contact@knowlesti.sg, the email's green `#0f6b4f` → navy `#032949` (cream `#f8f4ec`, lines `#e7e1d6`); fields Name · Email · Contact Number · Message · Consent "I agree to be contacted about this enquiry." · reCAPTCHA (v2 keys already set on the site) · "Submit enquiry"; `check-form.py` OK; the re-export equals the imported file field for field (sha ed3be9aa75f53a39). Imported by hand in Forminator's Import popup (`kti.formImport` threw "did not open": ideas #41). **Unused** since the section map's approval (stays in Forminator; deleting it needs the user's OK; the lunch mother page may copy it). The other forms (Lunch Talk 6783, 21st Century Skills 6730, Customized 6712) stay as they are |
 | Leadership courses | **44**, all 200 with content (`kti.siteCheck`, 2026-12-08): `motherpages-leadership/course-catalogue.md`. The same 44 courses as Nigeria and Mauritius (the same slugs, country swapped), so Nigeria's 9 areas and levels are used; lines = the first sentence of 5008's descriptions |
@@ -135,7 +135,7 @@ otherwise; note any other answer here with its date.
 | Related topics (§19) | the corporate hub `/corporate-training-courses-in-portugal/` (200, 2026-12-08) has 14 Elementor tabs `#elementor-tab-title-1911` … `-19114` (Career · Communication 1912 · Conflict Resolution · Customer Service · Facilitation · Leadership · Mentoring & Coaching 1917 · Marketing · Organisational Level 1919 · Personal Development 19110 · Problem Solving & Decision Making 19111 · Sales · Strategy Tools 19113 · Teamwork and Collaboration 19114) |
 | Stand-ins (this page) | hero 6640 · §11 6641 · §17 6639, 6644, 6638 · §9 band 6641 · CTA 6641 · review logos SIM 6665, Global PSA 6668, FrieslandCampina 6666 (the Customized page's). Stage 2 (2026-12-08): the section map's 6593 (326px), 6582 (123px) and 6594 (484px) were too narrow for their slots, so 6639 / 6641 (1672px) stand in |
 | Final images | **Stage 4 skipped** (user, 2026-12-08: "No photo sessions"): stand-ins 6640 (hero) and 6641 (§11, CTA backdrop) stay; a later photo round needs the user's word |
-| Featured image · Yoast | live 5008: no featured image; Yoast title, description, keyphrase and breadcrumb all empty (2026-12-08) |
+| Featured image · Yoast | live 5008: no featured image; Yoast title and breadcrumb empty (the page prints the default title); description and keyphrase from the section map, set at the push (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
