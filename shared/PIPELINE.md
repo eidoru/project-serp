@@ -236,12 +236,13 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
 - **Push to live** (Draft page and push): only on the user's word, at the sign-off or any time after; a tweak session may
   push when its command or the user says so. Until then every round saves on the draft.
 
-## All three pages at once
-One list of changes for every page of a country (`/all-pages <Country>`, any agent: `All pages job: <Country> …`;
+## All three child pages at once
+One list of changes for the three **child pages** of a country, the Lunch Talk, Customized and course pages
+(`/all-childpages <Country>`, was `/all-pages` until 2026-12-08; any agent: `All child pages job: <Country> …`;
 user, 2026-11-30: "There should be a skill that does changes to all three products"). Read-only modes: `status`, `audit`.
 - **Start:** `python3 -I shared/tools/job.py all <Country> --tweaks`: each product's stage, page ID, last sha and last
   audit row, and one merged read list. A product that is not built yet (below Stage 3) is **left out**: say so in one line
-  with its own job command. Name the session `All pages · Tweaks <n>` (`CLAUDE.md`), filed in the country's section.
+  with its own job command. Name the session `All child pages · Tweaks <n>` (`CLAUDE.md`; the number counts the old `All pages · Tweaks <n>` titles too), filed in the country's section.
 - **Scope of an item:** all three pages unless it starts `LT:` / `CT:` / `CTC:`. An item that does not fit a page (the
   section does not exist there) is skipped on that page and listed at the end, never invented.
 - **The round** is Stage 3's, per page, in one site tab: `kti.page` on each ID (each sha = its last audit row) →
@@ -249,7 +250,7 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
   one page's find strings on another) → try it in the DOM of one page first → **one `kti.edit` per page** with every item
   for that page (its own `expectSha` and `formId`) → `kti.report` per page (quick or full as Stage 3 says).
 - **Logs, per product:** each `P/review-notes.md` gets its own next `## Round <n>` (its own numbering) with the items that
-  touched it; each `P/audit-log.md` one row starting `All pages · Tweaks <n>:` with its new sha. One commit for all.
+  touched it; each `P/audit-log.md` one row starting `All child pages · Tweaks <n>:` with its new sha. One commit for all.
 - **Learn:** the same item on all three pages is usually *every product* → `shared/rules/` (and each starter default),
   but only when the user said "always" / "never" or it corrects a rule; otherwise one-off per page, as Stage 3 says.
   A look change that is right for one site's three pages → each `P/DESIGN.md`.
@@ -259,7 +260,7 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
 ## All three mother pages at once
 One list of changes for the leadership, corporate and lunch mother pages of a country (`/all-motherpages <Country>`, any
 agent: `All mother pages job: <Country> …`; user, 2026-12-04). Read-only modes: `status`, `audit`. Everything in *All
-three pages at once* above holds, with these differences:
+three child pages at once* above holds, with these differences:
 - **Start:** `python3 -I shared/tools/job.py all-mothers <Country> --tweaks`. Session name `All mother pages · Tweaks <n>`
   (its number counts the country section's `All mother pages · Tweaks <n>` titles).
 - **Scope of an item:** all three mother pages unless it starts `ML:` / `MC:` / `MLT:` (leadership, corporate, lunch;

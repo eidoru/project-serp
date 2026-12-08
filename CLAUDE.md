@@ -9,7 +9,8 @@ Claude Code reads this file at the start of every session. The project's rules a
 - **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page`, `/course-page`, `/motherpages-leadership` (was
   `/leadership-page` until 2026-12-03), `/motherpages-corporate`, `/motherpages-lunch`, `/about-page` or `/contact-page`
   (2026-12-08) `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
-  a country: `/all-pages <Country> [tweaks | status | audit] [list]`; for all three mother pages:
+  a country (the child pages: Lunch Talk, Customized, course page): `/all-childpages <Country> [tweaks | status | audit]
+  [list]` (was `/all-pages` until 2026-12-08); for all three mother pages:
   `/all-motherpages <Country> [tweaks | status | audit] [list]` (2026-12-04).
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
   user signs in. Page JavaScript: `javascript_tool` (`javascript_exec`). A hidden pane: `innerWidth` reads 0 → set a
@@ -44,7 +45,7 @@ Claude Code reads this file at the start of every session. The project's rules a
     | `/motherpages-lunch` | `MP Lunch Talks` | `Lunch Mother` |
     | `/about-page` (2026-12-08) | `About Us Page` | – |
     | `/contact-page` (2026-12-08) | `Contact Us Page` | – |
-    | `/all-pages` | `All pages` | – |
+    | `/all-childpages` (was `/all-pages` until 2026-12-08) | `All child pages` | `All pages` |
     | `/all-motherpages` | `All mother pages` | – |
 
     The part after the dot is one of `1 Intake` · `2 Build` · `3 Photos` · `Tweaks <n>` · `Audit` · `Status`. A session

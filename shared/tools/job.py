@@ -10,7 +10,8 @@
               mock-ups: the leadership page's structure in a wholly different theme of its own)
             · about (au, about-us): the domain's About Us page (2026-12-08; no form)
             · contact (cu, contact-us): the domain's Contact Us page (2026-12-08)
-            · all (all-pages): the three products of one country at once (the /all-pages job, 2026-11-30)
+            · all (all-childpages): the three child pages of one country at once (the /all-childpages job, 2026-11-30;
+              /all-pages until 2026-12-08)
             · all-mothers (all-motherpages): the three mother pages of one country at once (the /all-motherpages job,
               2026-12-04)
 
@@ -59,13 +60,14 @@ PRODUCTS["contact"] = {"dir": "contact-us", "title": "Contact Us Page", "guide":
                        "checklist": "products/contact-us/rules/contact-checklist.md", "cmd": "/contact-page",
                        "live": "live post id", "form": "contact form id", "nc": "contact"}
 MOTHERS = ("leadership", "corporate", "lunch-mother")          # the mother pages: draft + push, Elementor saving
-ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-pages: the three page products of a country
+ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-childpages: the three child pages of a country
 # the merged jobs: products, title, command, the PIPELINE.md section that says how (all-mothers: user, 2026-12-04)
-GROUPS = {"all": (ALL_PAGES, "all three products", "/all-pages", "All three pages at once"),
+GROUPS = {"all": (ALL_PAGES, "all three child pages", "/all-childpages", "All three child pages at once"),
           "all-mothers": (MOTHERS, "all three mother pages", "/all-motherpages", "All three mother pages at once")}
 ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
            "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
-           "customized-page": "customized", "all-pages": "all", "every": "all",
+           "customized-page": "customized", "all-pages": "all", "every": "all", "all-childpages": "all",
+           "all-child-pages": "all", "children": "all", "childpages": "all",
            "all-motherpages": "all-mothers", "all-mother-pages": "all-mothers", "mothers": "all-mothers",
            "all-mother": "all-mothers", "am": "all-mothers",
            "ml": "leadership", "motherpages-leadership": "leadership", "leadership-page": "leadership",
@@ -179,7 +181,7 @@ def main():
 
 
 def all_products(a, group="all"):
-    """`all`: the three products of one country in one go (the /all-pages job, 2026-11-30); `all-mothers`: the three
+    """`all`: the three child pages of one country in one go (the /all-childpages job, 2026-11-30); `all-mothers`: the three
     mother pages (the /all-motherpages job, 2026-12-04). One merged read list (the shared PIPELINE.md part once), then
     per product its stage, facts, last audit row and its own files."""
     keys, label, cmd, section = GROUPS[group]

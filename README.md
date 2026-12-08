@@ -62,7 +62,7 @@ Start a job in Claude Code, opened at this folder: the command, then
 | 🥪 | Lunch mother page | `/motherpages-lunch` | *Lunch Talks in &lt;Country&gt;* (the lunch talks hub) |
 | ℹ️ | About Us page | `/about-page` | the domain's *About Us* page |
 | ✉️ | Contact Us page | `/contact-page` | the domain's *Contact Us* page |
-| 📦 | All three pages at once | `/all-pages` | one change list on the Lunch Talk, Customized and course pages |
+| 📦 | All three child pages at once | `/all-childpages` | one change list on the child pages: the Lunch Talk, Customized and course pages |
 | 📦 | All three mother pages at once | `/all-motherpages` | one change list on the three mother pages |
 
 Other agents use the trigger lines in [AGENTS.md](AGENTS.md) → Start a job.
@@ -176,7 +176,7 @@ edit in WordPress yourself during a job: the agent saves, checks and logs each c
 | The change is for… | Command | Limit an item to some pages |
 |---|---|---|
 | one page | that product's job, e.g. `/motherpages-lunch Portugal tweaks — full check` | – |
-| the Lunch Talk, Customized and course pages | `/all-pages <Country> tweaks` | start it with `LT:`, `CT:` or `CTC:` |
+| the child pages (Lunch Talk, Customized, course page) | `/all-childpages <Country> tweaks` | start it with `LT:`, `CT:` or `CTC:` |
 | the three mother pages | `/all-motherpages <Country> tweaks` | start it with `ML:`, `MC:`, `MLT:` (or e.g. `MC+MLT:`); end the list with `push to live` to push them all |
 
 ### Writing the list
@@ -213,7 +213,7 @@ reply `rule` or `no, one-off` to change its choice. A rule outside a list:
 | **Fresh sessions** for each stage and each tweak list | a long history is re-sent every turn |
 | **Answer up front:** fill the kickoff prompt's lines; add `go through to the build` when the defaults are fine | a question asked midway costs a full turn |
 | **Decide the look early:** a reference (*"make the hero like this URL"*) | it beats rounds of "not quite" |
-| **Batch** the changes into one numbered list; use `/all-pages` or `/all-motherpages` for several pages | one list costs about the same as one item |
+| **Batch** the changes into one numbered list; use `/all-childpages` or `/all-motherpages` for several pages | one list costs about the same as one item |
 | **Point, don't paste:** name the section (*"related cards: smooth hover"*) or select **one** element | selecting many pastes all their HTML into the message |
 | **Look at the draft yourself** instead of asking for screenshots | pictures cost far more than text |
 | **`quick check`** when only words or one width changed | one width instead of five |

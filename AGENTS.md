@@ -15,7 +15,7 @@ root, and every path in every file is written from here.**
 | Lunch mother page (*motherpages-lunch*: the lunch talks hub; mock-ups of its own since 2026-12-08, before: the leadership page's structure in a theme of its own) | `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` | `Lunch mother page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-lunch <Country> …` |
 | About Us page (*about-us*: the domain's company page, `/about-us/`; no form) | `products/about-us/ABOUT-PAGE.md` | `About page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/about-page <Country> …` |
 | Contact Us page (*contact-us*: the domain's contact page, `/contact/` or `/contact-us/`) | `products/contact-us/CONTACT-PAGE.md` | `Contact page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/contact-page <Country> …` |
-| **All three pages of a country** (one change list) | `shared/PIPELINE.md` → All three pages at once | `All pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-pages <Country> …` |
+| **All three child pages of a country** (the Lunch Talk, Customized and course pages; one change list) | `shared/PIPELINE.md` → All three child pages at once | `All child pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-childpages <Country> …` (was `/all-pages` until 2026-12-08) |
 | **All three mother pages of a country** (one change list) | `shared/PIPELINE.md` → All three mother pages at once | `All mother pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-motherpages <Country> …` |
 
 Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
@@ -68,6 +68,8 @@ revisions) is the only copy.
 ## Words used in these files
 - **"Claude"** in older rules and logs means whichever AI agent runs the job. **"Team Claude SOP"** is a document.
 - **"The browser"** is the one browser this agent drives for the job (Claude: the built-in browser pane).
+- **"Child pages"** = the Lunch Talk, Customized and course pages: the single pages, as against the **mother pages**
+  (the hubs) (user, 2026-12-08).
 - **"Session"** = one conversation with the agent. **"Stage"** = a step of the pipeline (older logs: "step"; old stage
   numbers 0–8 in dated logs are history).
 - `C` = `countries/<Country>/` · `P` = `countries/<Country>/<product>/`.
