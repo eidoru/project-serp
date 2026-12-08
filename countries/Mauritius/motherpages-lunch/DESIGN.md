@@ -83,8 +83,11 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 - **Form note:** left-aligned, 8px under the button.
 - **Facts:** a visible head (eyebrow, H2, one line) over the options below.
 
+## Changed in review (Tweaks 2 follow-up, 2026-12-08)
+- **Directory:** items with the number in a 32px chip of the area colour (no edge bar); every row 60px; the list 536px
+  (8 rows) and the sidebar fixed at the same height.
+- **Facts:** "At a Glance" after the Nigeria About Us company profile: a white card on the navy band, photo (IMG-02) with
+  a figure badge, pill, H2, orange rule, a 2-column icon / label / value grid, area chips.
+
 ## In review: the user picks next round
-- Library item style (samples under the directory): A tight number (on the list now) · B number chip in the area colour
-  · C index rows on one white card.
-- Facts: A figure tiles + topics by area (bars) · B one row of figures + area chips · C phrases with a line each and a
-  button beside 2×2 figure tiles.
+- Area strip: A area cards with counts · B colour tiles in one row · C a heading beside an area index.

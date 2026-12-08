@@ -28,8 +28,30 @@ Saved: the saved page edited as text (every change an exact find/replace on sha 
 `kti.report` at 320 / 375 / 768 / 1440 / 1920: clean but the footer's 2×2 at 768 (on purpose, Tweaks 1); the old
 `textStarts .mlt-wrap 19px` is gone. The burst link check got Cloudflare 522s again (row 7); no new URLs were added.
 
-**Still open** (each with its default): the library item style (A, on the list now) · the facts option (A) · the
-earlier list below (fonts, card titles, help button label, KTI tagline, stand-in 22378 until Stage 4).
+### Follow-up (same session) · ad980dbf34ff4905 → aafd4c59d4ec296d → 8c2117f1f2417c25
+1. *"A different design for the category strip? It looks too simple"* → the white strip of 8 icon tiles is gone; **3
+   options**: *A · area cards with counts* (4 × 2 white cards: tinted icon square, full area name, "n topics", an arrow,
+   the area colour along the foot) · *B · colour tiles in one row* (8 tall tiles washed in each area's colour, the icon in
+   a white disc, short name, a count pill; 4 × 2 on tablets, 2 × 4 on phones) · *C · a heading beside an area index*
+   ("Browse by area · 8 areas, 232 topics" left, the areas as two columns of rows right). Every button filters the
+   directory, as before (tested one per option). **Pick one.**
+2. *"Option B for the list items … the list height spans the height of the sidebar. It is a fixed size … all list items
+   have a fixed height"* → the number chip (B) on the list, the samples gone; rows are 60px each, the list 8 × 60 + 7 × 8
+   = **536px**, and the sidebar is fixed at the same 536px (its 9 buttons share it); measured at 1440: both 536, every
+   item 60. Phones: the sidebar stays a 2-column grid of its own height; the items keep 60px.
+3. *"Refer to the At A Glance in Nigeria. I don't like the designs"* (the Nigeria About Us company profile) → options
+   A–C gone; one white card on the navy band: the photo left (stand-in 22287, Port Louis waterfront, slot IMG-02) with a
+   "230+ Lunch & learn topics" badge; right the "At a Glance" pill, "Lunch & Learn Talks in Mauritius", an orange rule, a
+   2-column profile grid (Topics · Session length · Delivery · Locations · Presented by · Organisations trained, each
+   with a tinted Style D icon), and the 8 areas as chips that filter the directory. Same figures as before.
+   (*The fourth bullet in the message was empty.*)
+
+Saved: the saved page edited as text → bridge → `kti.put` **aafd4c59d4ec296d**; then option B's tile text 14px
+(Communication ran 4px over its tile at 1440 / 1920) → **8c2117f1f2417c25**. `kti.layoutAt` at 320 / 375 / 768 / 1440 /
+1920: clean but the 768 footer (on purpose).
+
+**Still open** (each with its default): the area strip option (A) · the earlier list below (fonts, card titles, help
+button label, KTI tagline, stand-ins 22378 and 22287 until Stage 4).
 
 ## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432 → db0ef1688cbdc3ca → c3bdae04c5efb56d
 1. *"Redesign the mlt-lib … completely different … Create 2-3 designs for me to choose"* → the 16 area cards are gone;
