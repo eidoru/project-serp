@@ -24,7 +24,7 @@ list, "Top 33" download (WPForms) and contact form (WPForms) are not reused.
 - H1: Lunch & Learn Talks in Portugal
 - SEO title: Lunch & Learn Talks in Portugal
 - Keyphrase: lunch talks in Portugal
-- Meta description: Lunch talks in Portugal: 232 practical lunch & learn topics in 16 areas, short sessions onsite or online, tailored to your team.
+- Meta description: Lunch talks in Portugal: 232 practical lunch & learn topics in 8 areas, short sessions onsite or online, tailored to your team.
 - Breadcrumb title: Lunch & Learn Talks in Portugal
 
 ## Photo slots

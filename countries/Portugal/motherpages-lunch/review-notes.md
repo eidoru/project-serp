@@ -11,6 +11,30 @@ Mauritius look. Still open outside this page: `tools/starter-mockups.py` (the jo
 the starter for the next domains; Portugal's page came from Mauritius by `from-mauritius.py`, a one-off record, so the
 starter would be Mauritius's `build-page.py` with its tweaks: default, made when the user asks).
 
+
+## Tweaks 3 + push (2026-12-08) · session *MP Lunch Talks · Tweaks 3 + live* · draft 9255 82e098ab → **f27b7f3c018963b2** → live 53
+1. *"When I click on a Topic Area in At a Glance, the sidebar in the directory changes position. Fix it."* → the
+   directory's area sidebar was `position:sticky; top:96px` and 60px shorter than the talk list (536 vs 596px), so the
+   long scroll up from At a Glance carried it 60px low and it slid back as the list arrived (also whenever the page
+   scrolled past the list top). `kti.edit`: `.mlt-page .mlt-dir__side` → `position:static` (no `top`). Measured after:
+   the sidebar's top = the list's top during the whole jump (a2, a5) and at every scroll position. Mauritius made the
+   same change on live 49 (its Tweaks 4), so the two pages match again.
+2. *"After that's done, push to live."* → **Push 1:** `kti.push(9255, 53, {expectSha f27b7f3c, expectLive 09a5ed33 =
+   the backup's rawSha, form 9336})`: live 53 rawSha **f27b7f3c018963b2** (= the draft), template
+   `elementor_header_footer`, flushed; title "Lunch Talks", slug and the empty Yoast title kept. `kti.seoMeta(53)`:
+   description (*"… 232 practical lunch & learn topics in 8 areas …"*: the section map said 16, the page has shown 8
+   since Tweaks 1) and keyphrase "lunch talks in Portugal" (read back; the description is in the public page's head).
+   The draft 9255 stays the working copy (later rounds: draft, then push again with `expectLive` f27b7f3c).
+
+Checks: `kti.layoutAt` draft (signed in) and live `/lunch-talks-in-portugal/` (logged out) at 320 / 375 / 768 / 1440 /
+1920: no sideways scroll, spill or out-of-box, one H1, no broken image; the 768 footer's 2 × 2 as before (on purpose).
+The live page logged out (curl) carries the new rule, form 9336 and the H1. Talk links unchanged since their last check.
+
+### Still open (each with its default)
+1. **Photos (Stage 4):** stand-ins 6639 (hero) and 6644 (At a Glance) stay until you say "write the image prompts"
+   or "skip the photo session".
+2. **The draft 9255:** kept as the working copy (default) · or trashed (restorable), later tweaks then go on live 53.
+3. **The site footer's broken logo** (`#colophon`, hidden on this page): left as it is (a site change needs your OK).
 ## Stage 2 · second build, 2026-12-08 · draft 9255 (sha 01558c0f3c350929)
 Rebuilt from the ground up on the craft rules C1–C15 and rule U37 (`shared/rules/design-rules.md`; user: "rebuild with
 the new commits in mind"), as the Mauritius lunch mother page was. The sections, words, talks and photos are as below;

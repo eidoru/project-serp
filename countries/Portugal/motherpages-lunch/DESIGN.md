@@ -4,7 +4,9 @@ The current look only. **Since Tweaks 2 (user, 2026-12-08): the Mauritius lunch 
 colours** (*"Just copy the entire look and style of Mauritius Lunch Talks Mother Page Draft. Just adapt it to your own
 colors."*). The layout, parts and fonts are `countries/Mauritius/motherpages-lunch/DESIGN.md` (its rows *Changed in
 review*, signed off 2026-12-08); the colours below are Portugal's. The page was put whole from the saved Mauritius draft
-by `from-mauritius.py` (a record of that paste; later changes go by `kti.edit`). `build-page.py` is the build before
+by `from-mauritius.py` (a record of that paste; later changes go by `kti.edit`). Since then: the directory's area
+sidebar is **not sticky** (Tweaks 3, 2026-12-08: it slid 60px against the list on the jump from At a Glance; Mauritius
+made the same change in its Tweaks 4). `build-page.py` is the build before
 Tweaks 2 (mock-up look): superseded, kept for its talk groups.
 
 ## Feel

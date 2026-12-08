@@ -81,7 +81,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-08 (draft); Stage 4 (photos) and the push wait for the user |
+| Status | built 2026-12-08 (live, pushed); Stage 4 (photos) waits for the user |
 | Page title (= H1) | Lunch & Learn Talks in Portugal |
 | Live page URL | https://portugal.knowlesti.com/lunch-talks-in-portugal/ |
 | Live post ID | **53** (publish, title "Lunch Talks", slug `lunch-talks-in-portugal`, modified 2024-09-05, 262 revisions, rawSha `09a5ed33cb3e5833`; read 2026-12-08); never edited until the user says "push to live" |
@@ -90,7 +90,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Draft post ID | **9255** (draft, slug `lunch-talks-in-portugal-draft`, title "Lunch & Learn Talks in Portugal (Draft)", template `elementor_header_footer`, Astra meta from 53; ONE Elementor HTML widget; created 2026-12-08; three widgets (HTML · shortcode with form 9336 · HTML) since Tweaks 1, 2026-12-08) |
 | Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=9255&action=edit |
 | Draft preview URL | https://portugal.knowlesti.com/?page_id=9255&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-08** (user: "push to live"): draft 9255 sha f27b7f3c018963b2 → live 53 (rawSha f27b7f3c018963b2; before 09a5ed33cb3e5833 = the backup); title "Lunch Talks", slug and empty Yoast title kept; Yoast description + keyphrase set. The draft stays the working copy: next push `expectLive` f27b7f3c018963b2 |
 | Enquiry on the page | **The form** (user, 2026-12-08, Tweaks 1: *"In the enquiry section, use an actual form instead of the one on the mock-up"*): Get in Touch holds Forminator **9336** (the shortcode widget: the page is HTML · shortcode · HTML, `kti.elPut` with `formId`); every enquiry button (hero "Request a Proposal", the help cards) goes to `#mlt-enquire`. Before (Build command, 2026-12-08): no form, buttons → `/contact-us/` |
 | Enquiry form ID | **9336** "Lunch Talk Enquiry (Portugal)" (2026-12-08, Tweaks 1): the leadership form 9254's file (`shared/tools/.bridge/form-pt-lead.json`) renamed (name, slug `lunch-talk-enquiry-portugal`, subject *Lunch Talk Enquiry (Portugal)*, email heading "Lunch Talk Enquiry"), same fields (Name · Email · Contact Number `pt` · Message · Consent · reCAPTCHA · "Submit enquiry"), from it@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported with `kti.formImport` (worked this time); the re-export has the same fields (sha e7b5266c34c621f3). The older 6783 "KTI Portugal Lunch Talk Enquiry" (the Lunch Talk product's) is left alone |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital, which has no talk) → `motherpages-lunch/talk-catalogue.md` (2026-12-08): every row checked by hand, checked against the backup (the same 232 links) and every link (232/232 answer 200 with content; 9 redirected links point at their final URLs) |
