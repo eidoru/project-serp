@@ -35,3 +35,13 @@ webpages. Don't change the form details, just the email response"* (the test ema
    `/contact/` has none). Hidden on page 62 with one rule after the phone-picker CSS:
    `.meu .ct-form .forminator-edit-module{display:none!important}` → rawSha **606f547882f65abb**; checked signed in.
    One-off for this page (say "rule" to hide it on every form).
+4. **Follow-up 3: the "SENDING" text** (user: *"When submitting an enquiry, it inserts a plain text 'SENDING'. Please
+   make sure this has a design."*). Form 6640 has Forminator's submission indicator on (`has_loader`, label "Sending";
+   the Customized form 5939 has it off): during a send Forminator writes `<p>Sending</p>` into the response box above the
+   fields (`.forminator-response-message.forminator-loading.forminator-show`) and disables the button
+   (`.forminator-button-onload`); the page had no style for either. The form is unchanged; page CSS added after the
+   edit-link rule: the box → a flex panel, background `--pale`, 1px `--line` border, 4px `--teal` left edge, an 18px
+   teal ring spinner, the text Inter 600 15px navy, no capitals, followed by " your enquiry…" (CSS `::after`) → *Sending your
+   enquiry…*; the button while sending → 85% opacity, `cursor: progress`, a 16px white ring spinner before its label;
+   one `@keyframes meu-spin` (slower under reduced motion). rawSha **62b76e2ae135182b**. Checked on the live page by
+   adding the two classes in the browser (no enquiry sent): panel, both spinners and the text render from the saved CSS.
