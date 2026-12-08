@@ -30,3 +30,8 @@ webpages. Don't change the form details, just the email response"* (the test ema
      **7ed146cd49b2ee93**, read back identical.
    - Checked live: flag ME, +382, the field as wide and tall as Email (296×49 at 1440, 287×49 at 375), dial code centred
      on the number, reCAPTCHA shows, no sideways scroll at 375.
+3. **Follow-up 2: "Edit form" under the form** (user: *"Why is there an 'Edit form' at the bottom?"* → *"Hide it"*).
+   Forminator's link to the form editor, shown only to signed-in users who can edit forms (a signed-out fetch of
+   `/contact/` has none). Hidden on page 62 with one rule after the phone-picker CSS:
+   `.meu .ct-form .forminator-edit-module{display:none!important}` → rawSha **606f547882f65abb**; checked signed in.
+   One-off for this page (say "rule" to hide it on every form).
