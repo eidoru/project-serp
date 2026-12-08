@@ -67,7 +67,7 @@ PRODUCTS = {
         "later": {"status", "draft post id", "draft edit url", "draft preview url", "pushed to live", "final images",
                   "featured image · yoast"},
         "form": {"enquiry form id"},
-        "mockups": False,          # no template images: the leadership page's structure, the theme set at Stage 1 (user)
+        "mockups": True,           # user, 2026-12-08: template images of its own (before: the leadership structure, no mock-ups)
     },
 }
 # About Us and Contact Us pages (products/about-us, products/contact-us; user 2026-12-08): the domain's existing pages

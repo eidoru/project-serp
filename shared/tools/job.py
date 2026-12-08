@@ -48,7 +48,7 @@ PRODUCTS = {
     "lunch-mother": {"dir": "motherpages-lunch", "title": "Lunch Mother Page",
                      "guide": "products/motherpages-lunch/LUNCH-MOTHER-PAGE.md",
                      "checklist": "products/motherpages-lunch/rules/lunch-mother-checklist.md", "cmd": "/motherpages-lunch",
-                     "live": "live post id", "form": "enquiry form id", "nc": "lunch-mother", "mockups": False,
+                     "live": "live post id", "form": "enquiry form id", "nc": "lunch-mother", "mockups": True,   # own mock-ups since 2026-12-08 (user)
                      "catalogue": "talk-catalogue.md"},
 }
 # the domain's About Us and Contact Us pages (user, 2026-12-08): mock-ups, a draft page, pushed on the user's word
@@ -352,7 +352,8 @@ def one(key, a, show=True):
         cat = P.get("catalogue", "course-catalogue.md")
         if key in MOTHERS and (ROOT / Pd / cat).exists():
             reads.append(str(Pd / cat))
-        if key == "lunch-mother":                   # no mock-ups: the leadership page's structure, a theme of its own
+        tpl = any((ROOT / Pd / "templates").glob("template-*.png"))
+        if key == "lunch-mother" and not tpl:       # pages before 2026-12-08: the leadership page's structure, own theme
             lp = C / "motherpages-leadership"
             reads.append(str(lp / "section-map.md") if (ROOT / lp / "section-map.md").exists()
                          else "products/motherpages-leadership/rules/leadership-checklist.md")
@@ -373,6 +374,9 @@ def one(key, a, show=True):
         else:
             idx = Pd / "templates" / "sections" / "index.md"
             reads.append(str(idx) if (ROOT / idx).exists() else f"(run first: python3 -I shared/tools/slice-mockups.py {Pd})")
+            if key == "lunch-mother":               # user, 2026-12-08: mock-ups of its own, no leadership structure
+                res["warnings"].append("lunch mock-ups of its own (user, 2026-12-08): they give the structure AND the look; "
+                                       "no kti_mother, no leadership section map; the talks still come from the catalogue")
         if (ROOT / Pd / "section-map.md").exists():
             reads.append(str(Pd / "section-map.md"))
     elif st == 2:
@@ -383,8 +387,17 @@ def one(key, a, show=True):
                   ranges("shared/rules/forms.md", ["Our forms win", "Around the form"]),
                   ranges("shared/rules/wordpress-rules.md", ["How the HTML", "The page on the site"]),
                   part_ranges(domp, ["Country part", P["title"]])]
+        tpl = any((ROOT / Pd / "templates").glob("template-*.png"))
         if (ROOT / builder).exists():
             res["warnings"].append(f"{builder} exists: read only the parts you change (grep its section markers), never all of it")
+        elif key == "lunch-mother" and tpl and not (ROOT / "products" / P["dir"] / "tools" / "starter-mockups.py").exists():
+            reads.append("shared/tools/kti_starter.py")
+            res["warnings"].append(f"first lunch page from its own mock-ups (user, 2026-12-08): write {builder} from the "
+                                   "slices on shared/tools/kti_starter.py (no kti_mother); take only the Elementor saving "
+                                   "and the directory script from products/motherpages-lunch/tools/starter-build.py (grep "
+                                   "them), never its look; after the sign-off it becomes tools/starter-mockups.py")
+        elif key == "lunch-mother" and tpl:
+            reads.append(f"products/{P['dir']}/tools/starter-mockups.py")
         elif (ROOT / "products" / P["dir"] / "tools" / "starter-build.py").exists():
             reads.append(f"products/{P['dir']}/tools/starter-build.py")
             ref = closest_builder(P["dir"], folder)
@@ -409,7 +422,7 @@ def one(key, a, show=True):
             else:
                 res["warnings"].append("the look comes from the domain's leadership builder (else its starter) through "
                                        "shared/tools/kti_mother.py: never copy its CSS by hand")
-        if key == "lunch-mother":
+        if key == "lunch-mother" and not tpl:
             res["warnings"].append("the structure comes from the leadership builder through shared/tools/kti_mother.py "
                                    "with recolour=<the lunch theme> (DESIGN.md → Build values); the lunch card layouts "
                                    "are this builder's own layer: never copy the leadership CSS by hand")

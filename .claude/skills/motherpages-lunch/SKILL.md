@@ -1,6 +1,6 @@
 ---
 name: motherpages-lunch
-description: Build, continue, tweak, push or audit a Knowles Training Institute lunch mother page ("Lunch Talks in <Country>", the lunch talks hub that lists every lunch talk of a domain; the motherpages-lunch product) on any country's WordPress site. There are no mock-ups: the page takes the structure of that domain's leadership mother page in a wholly different theme of its own (another palette, other card layouts). The work is saved on a new draft page the agent creates; the existing live hub is backed up first and only replaced when the user says "push to live". Covers setup (Stage 0) with the talk catalogue from the live hub, intake with the theme and the section map, building and saving the draft (Elementor or Avada sites), review tweaks, the push, the final photos, and read-only audits. Use when the user types /motherpages-lunch, mentions motherpages-lunch, the lunch mother page, the lunch talks hub or "Lunch Talks in <Country>", or sends tweaks for it or says "push to live" for it. Not for one lunch talk page (that is /lunch-talk).
+description: Build, continue, tweak, push or audit a Knowles Training Institute lunch mother page ("Lunch Talks in <Country>", the lunch talks hub that lists every lunch talk of a domain; the motherpages-lunch product) on any country's WordPress site. Since 2026-12-08 every new domain has lunch mock-ups of its own (template images: structure and look; the user supplies them, e.g. from Downloads); pages built before (Nigeria, Seychelles) keep the leadership page's structure in a theme of their own. The work is saved on a new draft page the agent creates; the existing live hub is backed up first and only replaced when the user says "push to live". Covers setup (Stage 0) with the mock-ups and the talk catalogue from the live hub, intake with the section map, building and saving the draft (Elementor or Avada sites), review tweaks, the push, the final photos, and read-only audits. Use when the user types /motherpages-lunch, mentions motherpages-lunch, the lunch mother page, the lunch talks hub or "Lunch Talks in <Country>", or sends tweaks for it or says "push to live" for it. Not for one lunch talk page (that is /lunch-talk).
 argument-hint: <Country> [stage 0–4 | tweaks | push | status | audit] [— answers, approvals, tweak list, "push to live"]
 ---
 
@@ -15,9 +15,11 @@ numbered tweak list, "push to live"). Treat every answer in them as given up fro
    `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` (the agent-neutral rules; don't copy them here).
 3. "The browser" is the built-in browser pane; the bridge is `preview_start` "kti-bridge" (`CLAUDE.md`).
 4. Every save goes to the **draft page** (`DOMAIN.md` → Draft post ID). The live hub changes only with "push to live".
-5. No mock-ups: the **structure** is the domain's leadership mother page, read at build time by
-   `shared/tools/kti_mother.py` with `recolour=<the lunch theme>`; the **theme** (palette, card layouts) is this page's
-   own (`P/DESIGN.md`). Never copy the leadership CSS into this page's builder, and never let its colours through.
+5. **New domains (user, 2026-12-08): the page's own mock-ups** (`P/templates/`; the user may leave them in a folder
+   such as `~/Downloads/<Country>/`: `new-country.py add-product lunch-mother <Country> --templates <folder>`) give the
+   structure and the look; the checklist is `rules/lunch-mother-checklist.md`. No `kti_mother`, no leadership page.
+   Pages built before 2026-12-08 (Nigeria, Seychelles): the structure is the domain's leadership mother page, read by
+   `shared/tools/kti_mother.py` with `recolour=<the lunch theme>`; never copy the leadership CSS or let its colours through.
 
 Sample commands (fuller kickoffs in `products/motherpages-lunch/PROMPT.md`):
 - `/motherpages-lunch Nigeria — new job`

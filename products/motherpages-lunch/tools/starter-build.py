@@ -12,7 +12,7 @@ lunch talks, the overall "theme" of the web page is wholly different from both p
 color palette, different card layouts, but the overall structure of the page is similar." So:
   * STRUCTURE: shared/tools/kti_mother.py reads the domain's leadership builder (else the leadership starter): its
     stylesheet, layer ml- → mlt-, icons, markup helpers. The sections and their order are the leadership mock-ups' 21
-    (user, 2026-12-04; shared/rules/fidelity.md → Section order; rules/lunch-mother-checklist.md), the enquiry after the CTA;
+    (user, 2026-12-04; shared/rules/fidelity.md → Section order; rules/lunch-mother-checklist-v1.md), the enquiry after the CTA;
   * THEME: recolour=theme maps every colour of that stylesheet to the page's own palette (P/DESIGN.md → THEME and the hue
     rules), so no leadership colour reaches this page; this file's own layer (OWN) is written in P/DESIGN.md → VARS;
   * CARD LAYOUTS (OWN, modelled on the Afghanistan lunch page's parts, re-drawn): featured picture cards with the strip

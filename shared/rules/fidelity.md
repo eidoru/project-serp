@@ -25,8 +25,9 @@ are based on the templates. So for new countries, always follow their respective
 - **Set:** every section the mock-ups show is built (simplified if need be: SIMPLIFY below); a section the mock-ups do
   not have is not added, except what the product's checklist requires (the enquiry form, the site footer). Nigeria's
   mother pages dropped a reference's logo strip and their own category / benefit cards for this.
-- **A product without mock-ups** (the corporate and lunch mother pages) takes the order and the sections of the page whose
-  mock-ups it copies (the domain's leadership mother page): its checklist maps each of its sections to that page's.
+- **A product without mock-ups** (the corporate mother page; the lunch mother page before 2026-12-08) takes the order and
+  the sections of the page whose mock-ups it copies (the domain's leadership mother page): its checklist maps each of its
+  sections to that page's. Since 2026-12-08 the lunch mother page has mock-ups of its own (user) and follows them.
 - Not a pixel rule: a section's own layout still only needs the template's feel (below).
 
 ## KEEP — this is the "soul" (someone should recognise the template at a glance)

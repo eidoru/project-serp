@@ -1,50 +1,39 @@
-# Lunch Mother Page — Content Checklist
+# Lunch Mother Page — Content Checklist (own mock-ups, from 2026-12-08)
 
-**Source: the Nigeria leadership mother page's structure** (`products/motherpages-leadership/rules/leadership-checklist.md`
-and its signed-off build) and the Afghanistan lunch page's sections (`reference/afghanistan-lunch-reference.html`),
-written for the lunch talks hub on 2026-12-03 (user: "base your page structure on the leadership page … the overall
-'theme' of the web page is wholly different"; no mock-ups). Every domain's page holds these sections; the theme is the
-page's own (`LUNCH-MOTHER-PAGE.md` → About the look).
+**Source: the lunch mother page's own template images** (user, 2026-12-08: *"Moving forward, the Lunch Talks Mother
+Pages will no longer rely on the Leadership and Corporate Mother Pages for its template. Instead, we will use template
+images that is purely for the Lunch Talks Mother Pages."*). Written from the Portugal and Mauritius mock-ups (two images
+each, the same six sections; Portugal is the first domain). Every new domain's page holds these sections, in this order,
+in the look of **its own** mock-ups (`P/templates/`). Pages built before 2026-12-08 (Nigeria, Seychelles) keep the
+leadership-based checklist: `lunch-mother-checklist-v1.md`.
 
-- Placeholders: `[Country]` · `[N]` = the real number of talks · `[K]` = the number of areas (`P/talk-catalogue.md`) ·
-  `[demonym]` = the domain's word for its people ("Nigerian").
-- Every section except the hero: small uppercase eyebrow + H2 with an accent second half + intro (the leadership head,
-  in the theme's colours). No section numbers. One H1 only. Ids `mlt-<name>` in the `.mlt-page` wrapper.
+- Placeholders: `[Country]` · `[N]` = the real number of talks · `[K]` = the number of areas shown
+  (`P/talk-catalogue.md`) · `[N+]` = `[N]` rounded down to a ten with "+" (232 → "230+"), where the mock-up says "100+".
+- Ids `mlt-<name>` in the `.mlt-page` wrapper; one H1 only. No section numbers.
 - **Talks are real:** every talk named on the page is a talk page of the domain, linked (`P/talk-catalogue.md`).
-- **Proof is real** (`shared/rules/content-rules.md` → Honesty); **no prices** unless the user asks. Spelling: the domain's.
-- **Order and sections** (user, 2026-12-04; `shared/rules/fidelity.md` → Section order): the rows below come in the
-  page's order, which is the leadership mock-ups' (01–21, the enquiry after the CTA); no section the mock-ups lack
-  (no logo strip, no benefit cards).
+- **Proof is real** (`shared/rules/content-rules.md` → Honesty): every figure the mock-up shows (talk count, minutes,
+  organisations, professionals) is replaced by the domain's own published figure, or the item is replaced. **No prices**
+  unless the user asks. Spelling: the domain's.
+- **Areas:** the mock-ups' 17 (`tools/hub-talks.py --areas mockup`): Leadership · Communication · Feedback · Networking ·
+  Productivity · Learning · Mindset · Well-being · HR & Workplace · Project Mgmt · Sales · Compliance · Creativity ·
+  Technology · AI & Digital · Customer Service · Finance. An area with no real talk is left out (Portugal: AI & Digital).
+- **No FAQ, no map, no testimonials** (the mock-ups have none; `shared/rules/fidelity.md` → Section set). The
+  checkers' 10-FAQ rule does not apply to this product (a Stage 2 tool option, 2026-12-08).
 
-| # | id | Section (the leadership section whose place it takes · the reference part it follows) | Must contain |
+| # | id | Section (mock-up) | Must contain |
 |---|---|---|---|
-| 1 | `mlt-hero` | **Hero** (hero · Afghanistan lunch hero) | no breadcrumb (U36) · pill eyebrow "Corporate lunchtime talks" (the H1 already says lunch & learn) · **H1 "Lunch & Learn Talks in [Country]"** (user, 2026-12-04: "Lunch & Learn Talks", as Nigeria) · subtitle "Practical lunchtime learning for [demonym] organisations" · 2–3 line intro (60-minute talks on [N] topics, onsite or live online, short enough for the working day) · buttons **Browse all [N] topics** (→ `#mlt-topics`) · **Request a proposal** (→ `#mlt-enquire`) · 4 fact chips (60-minute talks · longer sessions on request · [N] topics in [K] areas · onsite or live online across [Country]) · hero photo |
-| 2 | `mlt-what` | **What is a lunch & learn talk?** (what is) | 2–3 short paragraphs from the hub's own description (the lunch hour, 60 to 90 minutes in the hub's words, an informal setting, a cafeteria, conference room or auditorium, lunch provided or brought) · 4 numbered cards (fits the lunch hour · relaxed and open · learn together · use it the same week) · facts strip (6): length (60 minutes, longer on request) · when · where · who attends · lunch · tailoring |
-| 3 | `mlt-problems` | **What does your team need to talk about?** (problems) | 6 cards: tag, a need in a manager's words, 1 line, **one real recommended talk** each (6 different areas) · band "Not sure which talk fits?" → `#mlt-enquire` |
-| 4 | `mlt-featured` | **Start with these lunch talks** (featured · featured topics) | 6 real talks from 6 areas: top-strip picture card (illustration + white icon + area pill), name, 1 line, "View talk"; the whole card one link |
-| 5 | `mlt-topics` | **Browse all [N] lunch talk topics** (catalogue · topic directory) | search over every talk · area chips (All + every area, counts) · talk tiles A–Z (area mark + label, name ≤ 2 lines, "View talk", new tab), paged (12 at 1440, 8 on phones), "Showing n of [N]", a dot pager on every view (≤ 9 dots, sliding; user 2026-12-04), empty-search message with a reset |
-| 6 | `mlt-pathways` | **Talks for every team** (pathways) | 3 audience cards (all employees · teams & front-line staff · managers & leaders), each 3 numbered real talks · band → `#mlt-enquire` |
-| 7 | `mlt-compare` | **Compare popular talks** (compare) | 4 real talks from 4 different areas, one card each (the whole card links the talk): **area** · when to choose · main purpose · best for |
-| 8 | `mlt-journey` | **Lunch talk journey** (journey) | 5 numbered steps (Start · Discuss · Try · Repeat · Embed: from one talk to a series) · "Outcomes" card with 6 lines, framed as aims (no figures) |
-| 9 | `mlt-skills` | **Skills & capabilities** (skills) | 6 skill cards, each tagged with a talk area in its colour: icon, tag, name, 1 line · band "From knowledge to capability" → `#mlt-topics` |
-| 10 | `mlt-applications` | **Workplace applications** (applications) | 6 function cards (operations · sales & marketing · customer service · HR & people · project teams · management), 4 lines each · band "Discuss your use cases" → `#mlt-enquire` |
-| 11 | `mlt-local` | **Lunch talks across [Country]** (in [Country] · delivery across) | 4 delivery cards (onsite at your office · live online · a venue arranged for your team · central coordination) · the country's one map (`C/map/`) with its legend · real cities (the hub's list, `DOMAIN.md`) |
-| 12 | `mlt-how` | **How a lunch talk runs** (delivery) | 5 steps (Choose · Tailor · Talk · Discuss · Take away) · "What your team gets" (6–8 ticks: a focused talk, examples from their work, discussion, Q&A, takeaways…) |
-| 13 | `mlt-formats` | **Session lengths** (formats) | rows: 60-minute lunch talk (standard) · 2-hour session · 3-hour session · 4-hour session (the hub's "2 hours, 3 hours and even 4 hours") · a series of talks (several topics over weeks): duration, best for, delivery chips; **no prices**; stacked on phones · band → `#mlt-enquire` |
-| 14 | `mlt-tailored` | **A lunch talk shaped around your team's goals** (custom · tailored) | 3 icon cards (choose the right topic · contextualise the examples · make it practical) · pill line "Available onsite at your office, live online, or at a venue arranged for your team" |
-| 15 | `mlt-facilitators` | **Expert facilitators** (facilitators) | 6 matching criteria (subject expertise · engaging delivery · audience fit · workplace relevance · onsite or online · your requirements) · band → `#mlt-enquire` |
-| 16 | `mlt-testimonials` | **Real feedback. Real impact.** (testimonials) | the 3 real reviews the leadership page shows, word for word: logo, quote, organisation |
-| 17 | `mlt-practice` | **Lunch talks in practice** (practice) | 3 **example programmes** (sector only, no company names, no results claimed), each naming real talks: challenge · audience · solution · application; the intro says they are illustrations |
-| 18 | `mlt-insights` | **Insights** (insights) | 5 short idea cards, no links (the last: ideas applied in [Country]) |
-| 19 | `mlt-related` | **More ways to train with us** (related topics) | the domain's leadership mother page · corporate courses hub · Customized page, each a real page: icon + name + 1 line |
-| 20 | `mlt-faq` | **FAQ** (FAQ) | **exactly 10**, two columns of five, closed on load, one open at a time: what a lunch talk is · how long · who it suits · tailoring · onsite and online · group size (no figure: "tell us your numbers") · help choosing · what a proposal needs · which topics · how to book; answers from KTI's published information ("within 1 working day") |
-| 21 | `mlt-cta` | **Bring practical learning into your next lunch hour** (CTA band) | pill eyebrow, H2, 1 paragraph, buttons **Request a proposal** (→ `#mlt-enquire`) · **Browse all [N] topics** (→ `#mlt-topics`) · a row of 4 feature chips (quick response · flexible delivery · practical topics · tailored recommendations) · photo |
-| — | `mlt-enquire` | **Enquiry** (enquiry) | the leadership enquiry block in the theme: form card (the domain's **lunch form**) + deep panel (3 real facts: [N] talks · 60-minute sessions · onsite or live online; "What happens next" 4 steps; email + quick reply; no phone line) |
+| 1 | `mlt-hero` | **Hero** (template 1, top) | pill eyebrow "Lunch & Learn Topic Directory" · **H1** (the job guide → H1) · tagline "Short. Relevant. Impactful." (highlight colour) · 2–3 line intro (the domain's real durations) · a **search box** over every talk (results in the directory, §3) · buttons **Explore All Topics** (→ `#mlt-topics`) and a second button (the mock-up's "Download Topic List" only when a real file exists, else the job guide's default) · hero photo with the mock-up's shape (rounded, curved edge) · the domain's motif (Portugal: azulejo tile corner) |
+| 2 | `mlt-areas` | **Area strip** (template 1, icon tiles) | one tile per area shown: icon (SVG Style D, the area's colour) + short name; each opens that area in the directory (§3); tiles in even rows (wrap on tablets, a scrolling row or 2-column grid on phones) |
+| 3 | `mlt-topics` | **The library** (template 1, "All Lunch & Learn Topics") | eyebrow "Explore the library" · H2 "All Lunch & Learn Topics ([N])" · one line "Browse topics by capability, business challenge or workplace need." · search within topics + an area filter · **one card per area**: icon, area name (2 lines max), count pill "[n] Topics", the area's first 6 talks numbered (real, linked), "View all [n] topics →" opening the area's full list in place · a **promo tile** ("[N+] Topics. Countless Learning Possibilities." + "Short sessions. Practical ideas. Flexible delivery.", the domain's landmark photo or art) · every card the same size in a row; a search shows the matching talks (and a no-match message with a reset) |
+| 4 | `mlt-help` | **Help cards** (template 2, top) | 3 cards: *Can't find the right topic?* (we help you find one) · *Need a customised topic?* (tailored content, examples and activities) · *Ready to bring learning to your team?* (help to plan and run a session); each an icon + H3 + 1–2 lines · one centred button **Explore Customised Corporate Training →** (the domain's real Customized page) |
+| 5 | `mlt-facts` | **Facts strip** (template 2, icon row) | 7 items, icon in a white circle + a big figure or short phrase + a label, divided by thin rules: [N+] engaging topics · the hub's durations · onsite / virtual / hybrid (as the domain publishes) · presented by industry experts · practical & relevant · two **published** figures of the domain (e.g. "500+ organisations trained" from its home page); an unpublished figure is replaced, never shown |
+| — | `mlt-enquire` | **Get in Touch** (template 2, form + panel) | H2 "Get in Touch" · 3 badges (Fast Response · No Obligation · Tailored Solutions) · the domain's **lunch form** (Forminator; our fields win over the mock-up's) · beside it the **"We're Here to Help"** panel: 2–3 lines · phone (the domain's real number: the one its hub shows), `contact@knowlesti.sg`, the domain's own address (never knowlesti.sg) · a growth-chart graphic (SVG) · the KTI mark + "Empowering Potential. Elevating Performance." · the domain's skyline photo along the panel's foot · the motif corner |
 | — | — | **Footer** | the site's own footer where it is the global KTI footer (Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
 
 ## Photos (2, `shared/rules/fidelity.md`)
-Hero (IMG-01) · CTA band (IMG-02). Icons are inline SVG: line icons from the leadership builder (recoloured by the
-theme), card art from `shared/tools/kti_cardart.py`'s library in the theme's colours. Hidden on phones ≤767px.
+Hero (IMG-01: a team at a lunchtime talk, food on the table, a city view behind) · the help panel's skyline strip
+(IMG-02: the domain's city, no people). The promo tile's landmark is SVG / CSS art or IMG-02's file reused. Icons are
+inline SVG (SVG Style D, `shared/icons/`). Photos hidden on phones ≤767px where the mock-up's layout allows.
 
 ## SEO
 Yoast SEO title = H1 · keyphrase "lunch talks in [Country]" · meta description 120–140 characters with the keyphrase

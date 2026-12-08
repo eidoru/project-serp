@@ -14,37 +14,37 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site URL | https://portugal.knowlesti.com/ |
 | wp-admin | https://portugal.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://portugal.knowlesti.com/wp-admin/post-new.php?post_type=page |
-| Login | normal /wp-admin/ or hidden custom login (WPS Hide Login)? |
-| Page builder (`shared/domains.md`) | Avada (old domain) / Elementor (new domain) |
-| Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
-| Code Block encoding | e.g. On (base64) |
-| Page option field names | (only if `kti.options()` reports NOT FOUND: the real `_fusion[…]` names) |
-| Revisions | (on / off: `kti.page(<ID>).revisions` > 0) |
+| Login | hidden custom login (WPS Hide Login 1.9.20): the user signs in; the built-in browser was already signed in as `knowlestipt` (2026-12-08) |
+| Page builder (`shared/domains.md`) | **Elementor 4.4.2** (new domain, as `shared/domains.md`): the lunch hub 53 is Elementor text-editor / heading / image / spacer widgets + 2 WPForms (2026-12-08) |
+| Theme · editor | **Astra 4.14.3** + Elementor (2026-12-08) |
+| Code Block encoding | n/a (no Avada): Elementor stores the widgets as JSON in `_elementor_data` |
+| Page option field names | n/a (Astra meta, writable by REST, as Nigeria and Seychelles) |
+| Revisions | on (lunch hub 53 has 262, 2026-12-08) |
 | WordPress | |
-| Full-width template name | e.g. *100% Width* |
-| Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
-| Header position | top / **left side header** (side header → container queries) |
-| Theme fonts loaded | |
-| Forms plugin | Forminator (confirm installed; the user installs it if not) |
+| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), as Nigeria and Seychelles (confirm at the first Stage 2) |
+| Page options to set | template `elementor_header_footer` · Astra: page-builder layout, title disabled, no sidebar, featured image disabled, as Nigeria |
+| Header position | top header (2026-12-08) |
+| Theme fonts loaded | Inter (Astra) · Source Serif 4 (home page) · Roboto, Roboto Slab (Elementor) (2026-12-08) |
+| Forms plugin | Forminator 1.58.6 (active) · WPForms Lite 2.0.5.3 also active (the old pages: lunch hub 53, Contact Us → WPForms 11): never used by our pages. Forminator: 6712 (Customized page 6596) (2026-12-08) |
 | reCAPTCHA | v2 Checkbox keys set by the user? |
-| Other plugins | |
+| Other plugins | Yoast SEO 29.0 · WP Mail SMTP 4.10.5 · WPS Hide Login 1.9.20 · Site Kit 1.193.0 · Joinchat 6.4.5 · Tawk.to 0.9.3 · WP Armour 2.5.1 · Wordfence 9.2.0 · Redirection 5.10.1 · McGinnis Helper 1.3.0 · Import / Export Customizer Settings 1.1.0 (2026-12-08) |
 | Contact email | contact@knowlesti.sg |
-| Form "From" | Knowles Training Institute Portugal · it@ssgc.group or clyde@ssgc.group (= the WP Mail SMTP sender) |
-| Phone default | <cc> +<dial code> |
-| Server stable? | (repeated HTTP 500s = report before building) |
-| Access confirmed on | <date> — by <agent> in its browser |
+| Form "From" | Knowles Training Institute Portugal · **it@ssgc.group** (= the WP Mail SMTP sender, 2026-12-08) |
+| Phone default | pt +351 |
+| Server stable? | yes: no 5xx while checking the 232 talk pages and the site pages (2026-12-08) |
+| Access confirmed on | 2026-12-08 — by Claude in the built-in browser (signed in as `knowlestipt`); kti-browser 2026-12-04a installed |
 
 ## URLs
 | Page | URL (post ID, status) |
 |---|---|
-| Corporate training courses hub | (categories may be tabs) |
-| Customized page | |
-| Lunch talks hub | |
-| Contact · About | |
-| Privacy · Terms | |
-| Reviews (real testimonials) | (note whose clients they are) |
-| Site logo | |
-| Social | LinkedIn · Facebook · (others only if real) |
+| Corporate training courses hub | https://portugal.knowlesti.com/corporate-training-courses-in-portugal/ (**59**, publish; Elementor tabs: `motherpages-leadership` part → Related topics) (2026-12-08) |
+| Customized page | https://portugal.knowlesti.com/customized-corporate-training-in-portugal/ (**6596**, publish; Forminator 6712) (2026-12-08) |
+| Lunch talks hub | https://portugal.knowlesti.com/lunch-talks-in-portugal/ (**53**, publish, title "Lunch Talks") (2026-12-08) |
+| Contact · About | https://portugal.knowlesti.com/contact-us/ (email + a WPForms form 11; no office, phone or hours) · https://portugal.knowlesti.com/about-us/ (2026-12-08) |
+| Privacy · Terms | none: `/privacy-policy/` and `/terms-and-conditions/` are 404 (2026-12-08) → privacy line without a link |
+| Reviews (real testimonials) | none on this site (`/reviews/` 404, 2026-12-08); the leadership part names the Customized page's review logos |
+| Site logo | https://portugal.knowlesti.com/wp-content/uploads/2024/04/cropped-Knowles-Training-Institute-Logo-2-128x128.jpg |
+| Social | https://www.linkedin.com/company/knowles-training-institute · https://www.facebook.com/KnowlesTrainingInstitute |
 | Footer domain link text | portugal.knowlesti.com |
 
 ### Category pages and hub tabs
@@ -56,17 +56,18 @@ Model: `countries/Pakistan/DOMAIN.md`.
 ## Country content (every product)
 | Field | Value |
 |---|---|
-| Cities | (map + footer + FAQ; grouped by region if many) |
+| Cities | from the live lunch hub 53 (2026-12-08; 42): Lisbon (Lisboa), Porto, Vila Nova de Gaia, Amadora, Braga, Setúbal, Coimbra, Funchal, Almada, Aveiro, Agualva-Cacém, Viseu, Guimarães, Odivelas, Matosinhos, Barreiro, Maia, Amora, Rio Tinto, Ermesinde, Ponta Delgada, Portimão, Cascais, Loures, Esposende, Viana do Castelo, Póvoa de Varzim, Vila Nova de Famalicão, Santa Maria da Feira, Queluz, Sintra, Faro, Évora, Albufeira, Lagos, Bragança, Óbidos, Vila Real, Tavira, Fátima, Tomar, Angra do Heroísmo |
 | Map | `map/portugal-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`); the drawn map (cities, labels) in its `page` block, the same on every product |
 | Map borders approved | (the user's yes to the borders, once per country: date) |
-| Contact details | (Contact Us page: office location · phone · business hours + time zone; never invented) |
+| Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (Singapore; on the lunch hub 53, the only number on the site). No office or business hours on the site (2026-12-08) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
 | Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
-| Stand-in images | (3–4 Media Library IDs with people in them) |
+| Stand-in images | 2026-12-08: 6639 Lisbon office meeting, castle view · 6640 Lisbon office presentation, river view · 6642 Lisbon waterfront business meeting · 6643 Porto riverside executive meeting (all 1672×941); places: 6641 Lisbon panorama with castle · 6644 Porto riverside panorama · 6638 Algarve coast |
 
 ## Notes for this site
--
+- 2026-12-08: two sessions started Portugal on the same day (the leadership and the lunch mother pages, in parallel); the
+  country part was filled by the lunch session.
 
 ---
 
@@ -78,21 +79,27 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Status | not started |
 | Page title (= H1) | Lunch & Learn Talks in Portugal |
 | Live page URL | https://portugal.knowlesti.com/lunch-talks-in-portugal/ |
-| Live post ID | ← the existing lunch talks hub, look it up (Stage 0); never edited until the user says "push to live" |
-| Live page builder | (Elementor / Avada Code Block / other: how the live hub is stored; Nigeria: Elementor text-editor widgets, one A–Z list of talks with prices, WPForms download + contact forms) |
-| Draft slug | lunch-talks-in-portugal-draft |
+| Live post ID | **53** (publish, title "Lunch Talks", slug `lunch-talks-in-portugal`, modified 2024-09-05, 262 revisions, rawSha `09a5ed33cb3e5833`; read 2026-12-08); never edited until the user says "push to live" |
+| Live page builder | Elementor (2026-12-08): 8 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (the "Top 33 Corporate Lunch & Learn Talks" download; a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1,019.96 against a struck price), the 42 places, *What are lunch time talks* ("60-90 minutes", longer "2 hours, 3 hours and even 4 hours"), benefits, a keyword list; phone +65 6714 6663. No template set, no featured image, Yoast fields empty. Backup: `motherpages-lunch/live-page.json` (sha 2a622970b3134bcb) |
+| Draft slug | lunch-talks-in-portugal-draft (free: no page of any status has it, 2026-12-08) |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://portugal.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://portugal.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | (a copy of the domain's leadership enquiry form with its own name and subject: `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` → Defaults) |
-| Talks and areas | (the live hub's talks: count + `P/talk-catalogue.md`; the areas are this page's own, checked at Stage 1) |
-| Theme | (the palette picked at Stage 1: `P/DESIGN.md` → Theme; must differ from the domain's leadership and corporate pages) |
+| Enquiry form ID | none yet: imported at the start of Stage 2 (the section map's open question 2, Intake 8 Dec: the mock-up's form asks other things). Default: a copy of the leadership enquiry form (Leadership part below), named and subjected "Lunch Talk Enquiry (Portugal)" |
+| Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital, which has no talk) → `motherpages-lunch/talk-catalogue.md` (2026-12-08): every row checked by hand, checked against the backup (the same 232 links) and every link (232/232 answer 200 with content; 9 redirected links point at their final URLs) |
+| Look | **the lunch mock-ups' own** (user, 2026-12-08: template images purely for the lunch mother page; `~/Downloads/Portugal/Template 1–2.png` → `motherpages-lunch/templates/`): `motherpages-lunch/DESIGN.md`. No theme options, no leadership structure |
+| Map | none (the lunch mock-ups show no map, 2026-12-08) |
+| Stand-ins (this page) | hero 6639 (Lisbon office meeting, castle view) · help panel skyline 6641 (Lisbon panorama; the leadership draft uses it in §11: an open question) (2026-12-08) |
 | Final images | |
 | Featured image · Yoast | |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-08 (user, Intake command): *"Moving forward, the Lunch Talks Mother Pages will no longer rely on the Leadership
+  and Corporate Mother Pages for its template. Instead, we will use template images that is purely for the Lunch Talks
+  Mother Pages. To start this new transition, I want you to run /motherpages-lunch Portugal. The templates … are in my
+  Downloads Folder."* Portugal is the first lunch mother page built from its own mock-ups (2 images).
 
 ---
 

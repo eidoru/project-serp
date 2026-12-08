@@ -14,6 +14,27 @@ lists what to read. This file holds only what is special to the lunch mother pag
 > display the contents on the web page using the existing page structure of the other motherpages in Nigeria. Its form
 > also uses the motherpages form … Since this is an Elementor task, you will edit using Elementor."*
 
+## Since 2026-12-08: mock-ups of its own (new domains)
+> *"Moving forward, the Lunch Talks Mother Pages will no longer rely on the Leadership and Corporate Mother Pages for its
+> template. Instead, we will use template images that is purely for the Lunch Talks Mother Pages."* (user, 2026-12-08,
+> starting with Portugal)
+
+- **Every new domain** gets its own lunch mock-ups (`P/templates/template-1.png…`, from the user, like the other
+  products). They give the page's **structure and look**: sections, order, layouts, palette, fonts, motifs. The domain's
+  leadership page is **not** read: no `kti_mother.py`, no `recolour`, no leadership section map, and the domain's
+  leadership page need not exist first.
+- **The checklist** is `rules/lunch-mother-checklist.md` (6 parts: hero · area strip · the library · help cards · facts
+  strip · Get in Touch; written from the Portugal and Mauritius mock-ups). No FAQ, map, testimonials or featured six.
+- **The talks** still come from the live hub (`P/talk-catalogue.md`), grouped into the **mock-ups' 17 areas**
+  (`tools/hub-talks.py <Country> <hub.html> --areas mockup --write`, every row checked at Stage 1).
+- **What stays:** two pages (draft, then "push to live" onto the live hub), Elementor saving, the lunch form, no prices,
+  honesty (every figure the mock-up shows is the domain's own published one, or replaced), the H1.
+- **Builder:** the first domain (Portugal) writes `P/build-page.py` from its slices on `shared/tools/kti_starter.py`;
+  after its sign-off it becomes `tools/starter-mockups.py` for the next domains (Mauritius has its mock-ups too).
+  `tools/starter-build.py` stays the starter of the leadership-based pages.
+- **Pages built before 2026-12-08** (Nigeria, Seychelles) keep their leadership-based structure and theme; their tweaks
+  follow the sections below marked *(pages before 2026-12-08)* and `rules/lunch-mother-checklist-v1.md`.
+
 ## About the lunch mother page
 - **What it is:** the domain's **lunch talks hub**, *Lunch Talks in <Country>* (usual slug `lunch-talks-in-<country>`):
   the mother page of **every** lunch talk page of the domain (Nigeria: post 60, 231 talks in one A–Z list). The site's
@@ -23,7 +44,7 @@ lists what to read. This file holds only what is special to the lunch mother pag
 - **Two pages**, as the leadership mother page (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → About): a **draft
   page** the agent creates (`lunch-talks-in-<country>-draft`, title "Lunch & Learn Talks in <Country> (Draft)"), where every
   change is saved; the **live hub**, backed up at Stage 1 and untouched until the user says **"push to live"**.
-- **No mock-ups** (user, 2026-12-03). **Structure:** the domain's leadership mother page (its sections, order, section
+- *(pages before 2026-12-08)* **No mock-ups** (user, 2026-12-03). **Structure:** the domain's leadership mother page (its sections, order, section
   heads, hero layout, FAQ, map block, enquiry block). **Theme:** wholly its own: another palette and other card layouts
   (About the look, below). Mock-ups come only if the user supplies them (then they win for the look). `P/templates/`
   stays empty otherwise.
@@ -40,7 +61,7 @@ lists what to read. This file holds only what is special to the lunch mother pag
   **none** by default, as every mother page and the Afghanistan lunch page; `talk-catalogue.md` keeps them, so the user
   can ask for them (an open question at Stage 1).
 
-## About the reference page (user, 2026-12-03): the same structure in another theme
+## About the reference page (user, 2026-12-03): the same structure in another theme (pages before 2026-12-08)
 > *"There's an existing motherpages-lunch page that we can use as a reference. Look over at
 > https://knowlesti.com/corporate-lunch-and-learn-lunch-time-talks-in-afghanistan/. Compare it to the
 > motherpages-leadership of Afghanistan https://knowlesti.com/corporate-leadership-training-courses-in-afghanistan/. See
@@ -65,7 +86,7 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 - **Use it for:** the method (one structure, another theme) and the lunch parts' layouts. **Never** its violet palette
   (unless the user picks it at Stage 1) and never its words or figures.
 
-## About the look: the leadership structure, a theme of its own
+## About the look: the leadership structure, a theme of its own (pages before 2026-12-08; new domains: the mock-ups)
 - **Structure, read not copied:** `shared/tools/kti_mother.py` reads the domain's leadership builder at build time (else
   the leadership starter): the reference stylesheet, the leadership layer with `ml-` renamed `mlt-`, the icons and the
   markup helpers, exactly as the corporate mother page. The lunch builder passes **`recolour=<theme>`**
@@ -87,7 +108,7 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 - **Order on a new domain:** the leadership page first (its structure settled), then this page. A domain with no
   leadership page uses the leadership starter's structure, and the Intake report says so.
 
-## About the talks: how ~230 talks are shown (user, 2026-12-03: "find a way to better display the contents")
+## About the talks: how ~230 talks are shown (user, 2026-12-03: "find a way to better display the contents"; pages before 2026-12-08 — new domains: the mock-ups' library of area cards, checklist §3)
 1. **Areas:** the hub has none, so the page groups the talks into ~10 **areas of its own** (Nigeria's suggestion:
    Communication & Presentation · Leadership & People Management · Productivity & Time · Well-being & Resilience ·
    Thinking & Problem-Solving · Mindset & Personal Growth · Teamwork & Workplace Relationships · Customers, Sales &
@@ -124,19 +145,21 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 ## Defaults (no questions; the job command may change any of them)
 | # | Decision | Default |
 |---|---|---|
-| 1 | Structure | the domain's leadership mother page (no mock-ups) |
-| 2 | Theme | palette A of `P/DESIGN.md` → *Theme* (proposed at Stage 1; Nigeria: midnight navy, tangerine and sunflower on warm cream) and the lunch card layouts |
+| 1 | Structure | **the domain's own lunch mock-ups** (user, 2026-12-08; before: the domain's leadership mother page) |
+| 2 | Theme | **the mock-ups' palette, fonts and motifs** (`pick-colours.py`, `P/DESIGN.md` → Build values); no palette options to pick. (Pages before 2026-12-08: palette A of `P/DESIGN.md` → *Theme*) |
 | 3 | Draft | a new draft page, slug `lunch-talks-in-<country>-draft`, title "Lunch & Learn Talks in <Country> (Draft)" |
 | 4 | Live page | backed up at Stage 1, untouched until "push to live"; the push keeps its title, slug and Yoast title |
 | 5 | Talks | every talk of the live hub, A–Z; names without "Lunch Talk / Corporate Talk / Lunch & Learn Talk in <Country>", tidied (`hub-talks.py`), the hub's name kept in the catalogue where it differs |
-| 6 | Areas | the ~10 areas `hub-talks.py` suggests, every row checked at Stage 1; one new line each (an open question) |
-| 7 | Featured six | 6 real talks from 6 areas, picked at Stage 1 (an open question) |
-| 8 | Form | the new lunch form (above), before the closing CTA |
+| 6 | Areas | the mock-ups' 17 areas (`hub-talks.py --areas mockup`), every row checked at Stage 1; an area with no real talk is left out (before 2026-12-08: the ~10 areas `hub-talks.py` suggests) |
+| 7 | Featured six | none on mock-up pages (the library shows each area's first 6 talks, A–Z); pages before 2026-12-08: 6 real talks from 6 areas |
+| 8 | Form | the lunch form in *Get in Touch* (our fields win over the mock-up's): a copy of the domain's leadership enquiry form, else of the newest lunch form of another domain (Seychelles 15051), with its own name and subject |
 | 9 | Prices | none on the page (kept in the catalogue) |
 | 10 | Durations | the hub's own: 60-minute talks, longer on request (2, 3 or 4 hours) |
-| 11 | Testimonials | the 3 real reviews the domain's leadership page shows |
-| 12 | Stats | none unless published; the talk and area counts are real |
-| 13 | The hub's "Top 33" download | dropped (no file known; it used WPForms): returns as a band when the user supplies the PDF |
+| 11 | Testimonials | none on mock-up pages (the mock-ups have none); before 2026-12-08: the 3 real reviews the domain's leadership page shows |
+| 12 | Stats | the facts strip shows only published figures (the talk count, the hub's durations, the domain's home page figures); an unpublished mock-up figure is replaced |
+| 13 | The hub's "Top 33" download / the mock-up's "Download Topic List" | dropped (no file known; it used WPForms): the hero's second button becomes "Request a Proposal" (→ `#mlt-enquire`); returns when the user supplies the PDF |
+| 18 | "100+" in the mock-ups | the real count rounded down to a ten with "+" (232 → "230+"); exact counts in the library head and the count pills |
+| 19 | FAQ | none on mock-up pages (the mock-ups have none): the checkers' 10-FAQ rule is switched off for this product at Stage 2 |
 | 14 | Photos | stand-ins from `DOMAIN.md` → Stand-in images, different from the leadership and corporate pages'; Stage 4 on the user's word |
 | 15 | Spelling | the domain's (Nigeria: UK) |
 | 16 | Footer | the site's own footer (Elementor sites); Avada: the in-page global footer |
@@ -145,7 +168,9 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 ## Stage notes
 ### Stage 0
 - Product part of `DOMAIN.md`: the live hub (post ID, builder, what it holds), the draft slug free, the lunch form (N6).
-- `python3 -I products/motherpages-lunch/tools/hub-talks.py <Country> <hub.html> --write`: the catalogue from the hub
+- The mock-ups (2026-12-08): `new-country.py add-product lunch-mother <Country> --templates <folder>` copies them in as
+  `template-1.png…`; `slice-mockups.py P` (template 1 often needs `--cuts 1:<y>,…`: its sections have no gaps).
+- `python3 -I products/motherpages-lunch/tools/hub-talks.py <Country> <hub.html> --areas mockup --write`: the catalogue from the hub
   as served (`curl` of the public page is enough). Look over the names and the "Other" rows it prints; fix names in the
   catalogue, never in the builder.
 
@@ -154,7 +179,10 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 - Check `P/talk-catalogue.md` against the backup (the same talks) and every link for content (`kti.siteCheck`, the
   leadership page's way); dead links are listed, not shown. Check every area row (no "Other" left), write the area
   lines, pick the featured six; set the count line at the top.
-- **The theme:** write `P/DESIGN.md` → *Theme* with two or three palettes (A = the default), each with its hex values,
+- **Mock-up pages (2026-12-08):** `P/DESIGN.md` from the mock-ups (`pick-colours.py` on the whole mock-ups and on
+  crops of the buttons, pills and badges: the accents are too small for the whole-page sample); `section-map.md` in the
+  mock-ups' order with the slices, as every other product. The theme and leadership bullets below do not apply.
+- *(pages before 2026-12-08)* **The theme:** write `P/DESIGN.md` → *Theme* with two or three palettes (A = the default), each with its hex values,
   contrast checked, and a swatch line the user can see in the report; the `THEME` table for palette A.
 - `section-map.md`: no mock-up column; per section the leadership section whose place it takes, the reference part its
   layout follows (if any) and the words' source. SEO keyphrase "lunch talks in <Country>", SEO title and breadcrumb = the
@@ -163,6 +191,12 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   six, prices (none), the stand-in photos, the form's subject, the download band (dropped).
 
 ### Stage 2
+- **Mock-up pages (2026-12-08):** the first domain (Portugal) writes `P/build-page.py` from the slices on
+  `shared/tools/kti_starter.py` (base CSS, form CSS) with the Elementor saving of the leadership mother page; the
+  directory script's search may be reused from `tools/starter-build.py` (grep it), never its look. No `kti_mother`. The
+  page has no FAQ: run `check-page.py` / `kti.lint` with the product's no-FAQ option (add it to both tools at this first
+  build: `--faq 0` / `{faq: 0}`). After the sign-off: `tools/starter-mockups.py`. The bullets below are for pages before
+  2026-12-08.
 - **The starter:** `products/motherpages-lunch/tools/starter-build.py` (made 2026-12-04 from Nigeria's builder, user:
   "Make the lunch mother page starter"). Copy it to `P/build-page.py` and change only the domain's own, as its docstring
   lists: `DEMONYM`, `H1_LEAD` ("Lunch &amp; Learn Talks", the checklist's, user 2026-12-04), the stand-in

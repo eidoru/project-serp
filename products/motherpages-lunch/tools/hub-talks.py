@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Lunch mother page: the talk catalogue from the domain's live lunch talks hub (Stage 0 / 1).
 
-  python3 -I products/motherpages-lunch/tools/hub-talks.py <Country> <hub.html> [--write]
+  python3 -I products/motherpages-lunch/tools/hub-talks.py <Country> <hub.html> [--areas mockup] [--write]
+
+--areas mockup (2026-12-08): the 17 areas of the lunch mock-ups (AREAS_MOCKUP) instead of the ~10 of the first pages.
 
 <hub.html> is the hub page as served (saved with curl, or the backup's rendered HTML). The hub lists every lunch talk of
 the domain in one A–Z list (Nigeria, post 60: one Elementor text-editor widget, "Lunch Talk Topics in Nigeria", each
@@ -62,6 +64,47 @@ AREAS = [
 ]
 OTHER = ("other", "Other (place by hand)")
 
+# The 17 areas of the lunch mock-ups (user, 2026-12-08: "template images that is purely for the Lunch Talks Mother
+# Pages"; Portugal and Mauritius show the same areas, each with a short chip name). `--areas mockup` uses these.
+# Matched in this order (specific first). (key, name, words, chip)
+AREAS_MOCKUP = [
+    ("ai", "AI & Digital", "artificial_intelligence ai chatgpt generative machine_learning automation", "AI & Digital"),
+    ("finance", "Finance", "financ money budget accounting bookkeep cost profit", "Finance"),
+    ("compliance", "Compliance", "ethic harass safety cyber compliance politically_correct civility violence privacy "
+     "integrity", "Compliance"),
+    ("technology", "Technology", "digital cloud computer technolog telework telecommut virtual_team social_media "
+     "webinar", "Technology"),
+    ("customer", "Customer Service", "customer client call_center contact_center telephone", "Customer Service"),
+    ("sales", "Sales & Commercial Skills", "sales sell salespeople market brand trade_show prospect lead_generation "
+     "negotiat reputation", "Sales"),
+    ("project", "Project Management & Business Skills", "project risk procurement supply_chain contract admin record "
+     "archiv lean six_sigma entrepreneur acumen event_planning office_procedure assistant meeting agenda proposal "
+     "business_succession", "Project Mgmt"),
+    ("feedback", "Feedback & Difficult Conversations", "feedback criticism conflict difficult 360 crucial_conversation "
+     "complain", "Feedback"),
+    ("creativity", "Creativity", "creativ innovat brainstorm mind_mapping intrapreneur appreciative idea",
+     "Creativity"),
+    ("networking", "Networking & Relationships", "networking networks rapport relationship interpersonal friendly "
+     "trust office_politic social_intelligence social_cues etiquette first_impression likeab charisma dressing "
+     "diplomacy tact", "Networking"),
+    ("wellbeing", "Well-being & Resilience", "burnout stress health wellness mental mindful happiness anger "
+     "negative_emotions sleep resilien balance anxiety patience optimis self-care", "Well-being"),
+    ("productivity", "Productivity & Time Management", "time procrastinat priorit organizational organisational "
+     "productiv goal getting_things_done task schedul routine to_do urgency habit attention memory streamlin "
+     "persistence", "Productivity"),
+    ("hr", "HR & Workplace", "divers inclusi generation multigenerational millennial cultur unconscious_bias tolerance "
+     "sensitivity women human_resource hiring recruit onboarding termination talent employee recognition engagement "
+     "team collaborat workplace", "HR & Workplace"),
+    ("leadership", "Leadership & Management", "lead manager managers management boss supervis coach mentor delegat "
+     "performance succession change uncertainty motivat", "Leadership"),
+    ("communication", "Communication & Presenting", "communicat listen speak present storytell conversation writing "
+     "email body_language persuas influenc assertive media", "Communication"),
+    ("learning", "Learning & Thinking Skills", "thinking problem reasoning decision inquiry learn trainable knowledge "
+     "critical questioning swot 21st_century soft_skills train facilitation", "Learning"),
+    ("mindset", "Mindset & Self-Awareness", "mindset confiden self attitude emotional curio growth adapt flexib "
+     "independen initiative accountab responsib discipline failure value behavio introspection", "Mindset"),
+]
+
 
 def area_of(name):
     low = name.lower()
@@ -109,6 +152,13 @@ def parse(text, country):
 
 
 def main():
+    global AREAS
+    if "--areas" in sys.argv:                       # --areas mockup: the 17 areas of the lunch mock-ups (2026-12-08)
+        i = sys.argv.index("--areas")
+        if sys.argv[i + 1] != "mockup":
+            sys.exit("--areas: only 'mockup'")
+        AREAS = [(k, n, w) for k, n, w, _ in AREAS_MOCKUP]
+        del sys.argv[i:i + 2]
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 2:
         sys.exit(__doc__)
