@@ -38,7 +38,7 @@ At the push it keeps its title, slug and Yoast title and takes the draft's descr
 ## Photos (stand-ins at Stage 2; none of the leadership draft's 22282 / 22293 / 22281 or the lunch draft's 22378 / 22287)
 | Slot | Where | Stand-in | Scene for Stage 4 (first guess) |
 |---|---|---|---|
-| IMG-01 | §1 hero, right (fades in from the left) | **22288** `mauritius_corporate_team_by_the_lagoon` | a mixed team of Mauritian professionals in a bright Port Louis training room, the coast through the window |
+| IMG-01 | §1 hero, right (fades in from the left), the section's full height | **22292** `confident_team_over_mauritius_seascape` (Tweaks 1, 2026-12-08; was 22288) | a mixed team of Mauritian professionals in a bright Port Louis training room, the coast through the window |
 | IMG-02 | §11 local, left (as tall as the cards) | **22277** `mauritius_collaborating_people_1920x1080` | colleagues working together at a table, a mountain view behind |
 | BG-01 | §21 CTA backdrop, deep-navy overlay | **22285** `tropical_lagoon_beneath_rugged_mountain` | Mauritian mountains over a lagoon, no people |
 

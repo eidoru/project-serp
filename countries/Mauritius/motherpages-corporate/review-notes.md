@@ -1,5 +1,35 @@
 # Mauritius · Corporate mother page · review notes
 
+## Tweaks 1 (2026-12-08) · session *MP Corporate Training · Tweaks 1* · draft 31495, sha edb7d7f9382f95f3 → **f92dd1a0adaef27b**
+
+The list (user): *"1. Remove the red line on the left of the page 2. Change the hero image and make sure it spans the
+entire section height"*, then mid-round *"3. Increase the paragraphs in What is corporate training for organisations"*.
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Red line on the left | A **class collision**: the directory pager's "next" button was `mc-pv mc-next`, and the leadership CSS read in by `kti_mother` (`ml-` → `mc-`) has `.mc-page .mc-next::before` (the enquiry panel's "What happens next" timeline line: absolute, left 29px, 2px coral gradient). The button is not positioned, so the line ran from the page wrapper's top to its bottom (15,000px). The pager buttons are now `mc-pgprev` / `mc-pgnext` (markup + script); nothing else on the page matched a leadership class by accident |
+| 2 | Hero image + full height | Stand-in **22292** `confident_team_over_mauritius_seascape.webp` (1672×941; on no other Mauritius page; was 22288), focus `85% 50%` so the woman in front shows. The photo now runs from the hero's top edge to its bottom edge (was: top of the copy block down to the tiles): own layer `.mu-hero .mu-hero__top{position:static}` · `.mu-hero__ph{top:0;bottom:0}` · copy and tiles above it (`z-index:1`); the tiles sit over the photo's foot. Phones: photo hidden as before |
+| 3 | More paragraphs in §2 What is | 3 → 5 paragraphs: shared ways of working (the team learns the same tools, applies them consistently, keeps improving) and the range of skills (communication and productivity to service, sales, management, projects and strategy; one team or the whole organisation). No new claims |
+
+**Saved:** one `kti.edit` (6 changes) on draft 31495, `kti.elFlush` done, sha **f92dd1a0adaef27b**; `build-page.py` updated
+the same way and its output = the saved page (same sha). Live hub 44 untouched.
+
+**Check** (`kti.report` on the preview, signed in, 1920 × 1000 pane): HTTP 200, one H1, 10 FAQs closed, only
+contact@knowlesti.sg, no form, 3 stand-ins, og:image = the new hero. Layout at 320 / 375 / 768 / 1440 / 1920: the same as
+Stage 2 (only the two *differs on purpose* items: the phone chip row, the 768 footer columns); hero photo 691 × 585 at
+1440 = the whole section; §2 text column 505px beside the 408px cards, no dead space. Looked at: the hero at 1440 and 768,
+§2 at 1440. **Links:** the report's burst got 258 × 522 (Cloudflare origin timeouts), and a slow one-at-a-time sample got
+522 too, `/contact/` included: the site was not answering logged-out requests this session; not a page fault. The
+course links are the catalogue's (all 200 at Intake). Re-check them when the site answers (next round or the push).
+
+**Written down:** `CORPORATE-PAGE.md` → About the look (own-layer class names must not reuse a leadership class name) ·
+`shared/ideas.md` 67 (a collision check in `kti_mother`) · `DESIGN.md` (the hero photo runs the section's full height) ·
+`section-map.md` (IMG-01 = 22292). One-off: the new paragraphs, the photo pick.
+
+**Still open:** the link re-check (above). Nothing else.
+
+---
+
 ## Stage 2 (2026-12-08) · session *MP Corporate Training · 2 Build* · draft 31495, sha edb7d7f9382f95f3
 
 **Built:** `build-page.py` (new). The look is read at build time from the leadership builder

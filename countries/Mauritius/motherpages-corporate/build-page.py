@@ -107,7 +107,7 @@ def catchip(c, short=True):
     return f'<span class="mu-lv mc-lv"{cv(k["tone"])}>{SHORT[k["name"]] if short else k["name"]}</span>'
 
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos)
-PHOTOS = {"IMG-01": ("2026/11/mauritius_corporate_team_by_the_lagoon.webp", 22288, 1672, 941),        # §1 hero
+PHOTOS = {"IMG-01": ("2026/11/confident_team_over_mauritius_seascape.webp", 22292, 1672, 941),       # §1 hero (Tweaks 1: was 22288)
           "IMG-02": ("2026/11/mauritius_collaborating_people_1920x1080.webp", 22277, 1920, 1080),     # §11 local
           "BG-01": ("2026/11/tropical_lagoon_beneath_rugged_mountain.webp", 22285, 1672, 941)}        # §21 CTA
 # §16: the knowlesti.sg reviewers' logos (as the leadership draft), 200×200
@@ -131,7 +131,7 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 # ================================================================ §1 HERO: the leadership draft's light hero (copy left, photo right, 4 tiles below)
 htiles = [("cap", "teal", f"{N} courses", "every course, A to Z"), ("layers", "indigo", f"{NC} categories", "from career skills to strategy"),
           ("monitor", "sky", "3 formats", "Onsite / Virtual / Blended"), ("users", "green", "Customised", "to your organisation")]
-sec("hero", f'''<div class="klw-wrap"><div class="mu-hero__top"><div class="mu-hero__ph" data-img="IMG-01">{pic("IMG-01", "60% 40%", hero=True)}</div>
+sec("hero", f'''<div class="klw-wrap"><div class="mu-hero__top"><div class="mu-hero__ph" data-img="IMG-01">{pic("IMG-01", "85% 50%", hero=True)}</div>
 <div class="mu-hero__copy"><p class="klw-eyebrow">Corporate training for {DEMONYM} organisations</p>
 <h1 id="mc-h1"><span class="mc-l">Corporate Training</span> <span class="mc-l">Courses in {COUNTRY}</span></h1><span class="mu-line5" aria-hidden="true"></span>
 <p class="mu-hero__sub">Build skilled teams. Drive real business results.</p>
@@ -155,6 +155,8 @@ sec("what", head("Build capability, not just knowledge", "What is corporate trai
     + f'''<div class="mu-what"><div class="mu-what__txt">
 <p>Corporate training develops the skills your people use every day: how they communicate, serve customers, work in teams, solve problems and lead.</p>
 <p>Each course is practical and interactive, built around realistic workplace situations, so participants leave with tools they can use the next working day.</p>
+<p>Training also builds shared ways of working. When a team learns the same tools and language together, people apply them more consistently, support each other back at work and keep improving long after the course ends.</p>
+<p>The courses cover the whole range of workplace skills, from communication and productivity to customer service, sales, management, projects and strategy, so you can train a single team or build a programme for the whole organisation.</p>
 <p>Our courses are designed for the realities of organisations in {COUNTRY}, and every course can be contextualised to meet your organisation’s training needs.</p></div>
 <ul class="mu-caps">{"".join(f'<li class="klw-card"{cv(t)}><span class="mu-caps__top">{mic(i, t, 24)}<span class="mu-caps__n">{k + 1:02d}</span></span><h3>{a}</h3><p>{b}</p></li>' for k, (i, t, a, b) in enumerate(caps))}</ul></div>
 <ul class="mu-facts klw-card">{"".join(f'<li{cv(t)}>{mic(i, t, 20)}<b>{a}</b><span>{b}</span></li>' for i, t, a, b in facts)}</ul>
@@ -206,7 +208,7 @@ sec("catalogue", f'''<div class="mc-headrow"><div>{head("Our complete course lis
 <form class="mc-search" role="search"><label class="mc-sr" for="mc-q">Search the {N} courses</label><span class="mc-search__ic">{I("search", 18)}</span><input id="mc-q" class="mc-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div>
 <div class="mc-dir"><ul class="mc-side" aria-label="Course categories">{side}</ul>
 <div class="mc-listwrap"><ol class="mc-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{"".join(crows)}</ol>
-<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pv mc-prev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pv mc-next" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
+<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pv mc-pgprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pv mc-pgnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
 <p class="mc-empty" hidden>No course matches your search. <button type="button" class="mc-reset">Show all {N} courses</button></p></div></div>''',
     "klw-sec klw-sec--tint")
 
@@ -519,6 +521,9 @@ OWN = r"""
 .mc-page .mc-c>i{width:16px;height:16px;background:@amber@;-webkit-mask:@ARROW@;mask:@ARROW@}
 .mc-page .mc-status{margin:0;font-size:14.5px;color:@mut@}
 .mc-page .mc-status b{color:#0a1a33}
+.mc-page .mu-hero .mu-hero__top{position:static}
+.mc-page .mu-hero .mu-hero__ph{top:0;bottom:0}
+.mc-page .mu-hero .mu-hero__copy,.mc-page .mu-hero .mu-htiles{position:relative;z-index:1}
 .mc-page .mc-pv{display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;border:1px solid @line@;border-radius:50%;background:#fff;color:@deep@;box-shadow:0 8px 18px -14px rgba(7,35,70,.5);cursor:pointer;transition:background .2s,color .2s}
 .mc-page .mc-pv:hover:not(:disabled){background:@deep@;color:#fff}
 .mc-page .mc-pv:disabled{opacity:.4;cursor:default}
@@ -564,7 +569,7 @@ var sec=document.getElementById('mc-catalogue'),list=sec&&sec.querySelector('.mc
 var ROWS=+list.getAttribute('data-rows')||8,GAP=12;
 var items=[].slice.call(list.children),btns=[].slice.call(sec.querySelectorAll('.mc-fb')),q=sec.querySelector('.mc-q'),
  cnt=sec.querySelector('.mc-count'),empty=sec.querySelector('.mc-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
- lp=sec.querySelector('.mc-prev'),ln=sec.querySelector('.mc-next'),cat='all',shown=0;
+ lp=sec.querySelector('.mc-pgprev'),ln=sec.querySelector('.mc-pgnext'),cat='all',shown=0;
 function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+GAP))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
  if(tot>9){var s=dots.querySelector('.mc-pgtxt');if(!s){dots.innerHTML='<span class="mc-pgtxt"></span>';s=dots.firstChild;}s.textContent='Page '+cur+' of '+tot;}
  else{if(dots.children.length!==tot||dots.querySelector('.mc-pgtxt')){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);

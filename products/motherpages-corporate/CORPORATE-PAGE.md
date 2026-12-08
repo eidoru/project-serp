@@ -38,6 +38,10 @@ lists what to read. This file holds only what is special to the corporate mother
   stylesheet recoloured to the domain (`recolour_hex`), the leadership CSS layer with `ml-` renamed `mc-`, the icons and
   the markup helpers. **Never copy that CSS into the corporate builder.** A leadership tweak reaches this page at its next
   build; the corporate builder's own layer (`OWN`) holds only what the leadership page has no part for.
+- **Own-layer class names never reuse a leadership class name** (Mauritius Tweaks 1, 2026-12-08: the directory's
+  "next" button `mc-next` picked up the leadership enquiry panel's `.mc-next::before`, a 2px coral line down the whole
+  page's left side). The leadership layer arrives renamed `ml-` → `mc-`, so before naming a new `mc-` class, grep the
+  leadership builder for the same name with `ml-`; the directory pager is `mc-pgprev` / `mc-pgnext`.
 - **A leadership page built outside this project** (no `C/motherpages-leadership/build-page.py`; user, 2026-12-04,
   Seychelles: the starter's look recoloured *"does not match the look and feel of the Seychelles's leadership page at
   all. You overfitted Afghanistan's look and applied it to other country pages"*): **that live page is the design**, not

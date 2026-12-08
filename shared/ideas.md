@@ -48,6 +48,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | 60 | The leadership starter's FAQs have class `klw-faq`, but `kti.check` counts `details.ml-faq`, so a report on a starter-built page says **faq 0** (Mauritius leadership, 2026-12-04: fixed there by adding `ml-faq`). Add `ml-faq` to the starter's `faq()` (and check Nigeria's live page) | Mauritius leadership Stage 2, 2026-12-04 | open |
 | 61 | The starter's `CITIES` line reads `DOMAIN.md` → Cities with `re.sub(r"\(\d+\).*", …)`, which keeps the source note and the "(33; …)" tail when the field starts with "from … (date):" (Mauritius). Mauritius parses up to "(<n>;" and asserts 33. A shared `S.cities()` in `kti_build` would end the guessing | Mauritius leadership Stage 2, 2026-12-04 | open |
 | 66 | A shared tool to copy one country's signed-off page onto another country's draft in that country's colours (talk links by name, site links, photos, form, footer, figures, a colour map with tints recomputed). Done by hand once: `countries/Portugal/motherpages-lunch/from-mauritius.py` | Portugal lunch mother page Tweaks 2, 2026-12-08 | **open** |
+| 67 | `kti_mother.Mother` could list the corporate builder's own `mc-` classes that also exist in the renamed leadership CSS (a class collision drew a 15,000px coral line on the Mauritius draft, 2026-12-08) and fail the build on one | Mauritius corporate Tweaks 1, 2026-12-08 | **open** |
 
 ## Done or dropped
 | # | Idea | Status |

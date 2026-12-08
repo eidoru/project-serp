@@ -26,7 +26,7 @@ built **in this project** from its own mock-ups in Nigeria's finish (`countries/
   outline buttons.
 - **Card bands** (deep navy, rounded 16px) 2–3 sections apart, never in adjacent sections; other sections end with the
   plain centred row (bold lead-in, line, navy outline button).
-- **Light hero:** copy left, photo right fading in from the left, 4 fact tiles below.
+- **Light hero:** copy left, photo right fading in from the left, 4 fact tiles below. On this page the photo runs the hero's **full height**, top edge to bottom edge, with the tiles over its foot (user, Tweaks 1, 2026-12-08: *"make sure it spans the entire section height"*; own layer).
 - **Footer:** the global KTI footer in the page (blue accent `#1554C9`), `#colophon` hidden on this page (as the
   leadership and lunch drafts).
 - **No form, no enquiry section, no map** (as the leadership draft): enquiry buttons → `/contact/` in a new tab.
