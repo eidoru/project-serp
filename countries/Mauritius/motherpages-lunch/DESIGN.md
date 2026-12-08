@@ -50,3 +50,18 @@ values. Link blue `#1554C9` (6.4:1).
 - Lagoon wave: two overlapping turquoise curves (`teal`, `sky`) in the promo tile's bottom-right corner.
 - Bar chart: 4 rising bars (cyan → blue gradient) with a gold arrow, as the mock-up.
 - Area and fact icons: SVG Style D (`shared/icons/`), filled in the area's or the fact's colour.
+
+## Section backgrounds (Tweaks 1, 2026-12-08, user: "Bring back the sectioning … Refer to the motherpages-leadership"; design rule U37)
+Hero (white → page gradient) · area strip (page colour) · **library on an aqua floating panel** · help (page colour) ·
+**facts on a deep navy floating panel** (teal and blue glows) · **Get in Touch on a sand floating panel** (Mauritian
+beach and lagoon: the aqua help panel sits on it). Panels: `.mlt-panel` inset 24px (8px on phones), 32px corners (22px),
+48px inside (32px). The help cards' old full-width aqua band is gone.
+
+## In review (Tweaks 1, 2026-12-08): three options each, the user picks next round
+- Library (replaces the 16 area cards): A area index (areas down the left, one area's talks in a panel) · B area
+  shelves (one row per area with a peek at 3 talks, opening in place) · C topic tiles (area chips, every talk as a tile,
+  12 a page, arrows + dots). Each has its own search; the hero search and the area strip drive all three.
+- Help cards (not the mock-up's): A split panel (navy lead + button | three rows) · B tinted-top cards · C colour cards
+  (solid orange / purple / green, white words).
+- Facts (on the navy panel; the 4 figures apart from the 3 phrases): A big figures · B heading and tiles · C one sentence.
+

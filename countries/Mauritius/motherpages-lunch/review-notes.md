@@ -1,5 +1,45 @@
 # Mauritius · Lunch mother page · review notes
 
+## Tweaks 1 (2026-12-08) · session *MP Lunch Talks · Tweaks 1* · draft 31356, sha 2ef39a4ce2c3b728 → 3e60c59d583cb432
+1. *"Redesign the mlt-lib … completely different … Create 2-3 designs for me to choose"* → the 16 area cards are gone;
+   **3 options** in the library, one under the other: *Option A · area index* (the 16 areas down the left with counts,
+   the chosen area's talks in a white panel, two columns; phones: the areas as a sideways row) · *Option B · area shelves*
+   (one row per area: icon, name, a peek at three talks, the count; a row opens to all its talks in three columns) ·
+   *Option C · topic tiles* (area chips, every talk as a tile with its area, A–Z, 12 a page at 1440 and 8 on tablets and
+   phones, arrows + at most 9 dots). Each has its own search box; the hero search and the area strip set all three. The
+   old filter select is gone. **Pick one** next round.
+2. *"Bring back the sectioning … all sections share the same background color"* → the leadership page's floating
+   rounded panels: the library on aqua, the facts on deep navy, Get in Touch on sand; the area strip and the help
+   section stay on the page colour between them (DESIGN.md → Section backgrounds). The help cards' aqua band is gone.
+3. *"Fix the stats strip. It looks odd"* → the seven circles mixed four figures with three phrases; now the figures and
+   the phrases are apart, on the navy panel, **3 options**: *Option A · big figures* (a coloured rule over each figure,
+   the phrases as one line of ticks) · *Option B · heading and tiles* (heading + phrases left, four glass tiles right) ·
+   *Option C · one sentence* (the figures inside one large sentence, the phrases as outlined pills). Same figures as
+   before (230+, 30–120 minutes, 500+, 10+), nothing new.
+4. *"Redesign the side cards. Don't follow the mock-ups"* (the user, asked: the 3 help cards) → **3 options**: *Option A
+   · split panel* (navy lead "Not sure where to start?" with the Explore Customised Training button | the three needs as
+   rows) · *Option B · tinted-top cards* (a big icon on a tinted band across each card's top, an action line) · *Option C
+   · colour cards* (solid orange, purple, green, white words, the icon large and faint in the corner). Every card now
+   links: 1 and 3 → Get in Touch, 2 → the Customized page ("Explore customised training"); B and C have no separate
+   button.
+
+Saved: builder → `kti.elPut` 2ef39a4ce2c3b728 → c54b94d915ad3bfb (the 320 check: option A's help button cut off by 34px)
+→ **3e60c59d583cb432** (that button 15px without its arrow at ≤420px). `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920:
+clean but the known `textStarts .mlt-wrap 19px` (Get in Touch, on purpose). Tested: the hero search ("conflict": one
+talk in each option), an area tile (each option on that area), C's pager (13–24 of 232, 9 dots), A's tabs, B's rows.
+
+Written down: `shared/rules/design-rules.md` U37 (sections never all share one background: would come up again);
+`DESIGN.md` (section backgrounds; the options in review). One-off: items 1, 3, 4 until the picks.
+
+Still open (each with its default):
+1. Library: A · B · C (default: A).
+2. Help cards: A · B · C (default: A).
+3. Facts: A · B · C (default: A).
+4. Fonts: Plus Jakarta Sans 800 + Inter (not measured by U31).
+5. The two shortened card titles (moot if the library's new option has no card titles).
+6. The KTI mark's tagline "Empowering Potential. Elevating Performance." (the checklist's fixed line) · or drop it.
+7. Stand-ins 22378 and 22287 until Stage 4.
+
 ## Stage 2 · 2026-12-08 (draft 31356, sha 6f728c020492d278)
 Compared with the mock-up slices (`templates/sections/`) at 1440. Report: `kti.layoutAt` at 320 / 375 / 768 / 1440 /
 1920 clean (no sideways scroll, nothing too wide, no spill, out-of-box, dead space, form-side or text-start findings).
