@@ -44,12 +44,17 @@ purpose: the shared footer's 2 × 2 at 768.
 
 Written down: `DESIGN.md` → Differs from Mauritius (square hero photo corners, 44% / 38% width). One-off otherwise.
 
+### Push 2 (2026-12-08) · user: *"Push to live. Move the draft to trash."*
+`kti.push(9255, 53, {expectSha 5658818160ce5b98, expectLive f27b7f3c018963b2, form 9336})`: live 53 rawSha
+**5658818160ce5b98** (= the draft), template `elementor_header_footer`, flushed; title, slug and Yoast kept (the
+description is in the public page's head). Checked logged out: curl shows the new hero rules, form 9336 and one H1;
+`kti.layoutAt('/lunch-talks-in-portugal/')` at 5 widths clean (768 footer on purpose). Then draft 9255 → **trash**
+(REST delete without force: restorable, slug `lunch-talks-in-portugal-draft__trashed`). Later rounds edit live 53.
+
 ### Still open (each with its default)
 1. **Photos (Stage 4):** stand-ins 6639 (hero) and 6644 (At a Glance) stay until you say "write the image prompts"
    or "skip the photo session".
-2. **The draft 9255:** kept as the working copy (default) · or trashed (restorable), later tweaks then go on live 53.
-3. **The site footer's broken logo** (`#colophon`, hidden on this page): left as it is (a site change needs your OK).
-4. **Push 2:** Tweaks 4 is on the draft only; live 53 keeps f27b7f3c until you say "push to live" (`expectLive` f27b7f3c).
+2. **The site footer's broken logo** (`#colophon`, hidden on this page): left as it is (a site change needs your OK).
 ## Stage 2 · second build, 2026-12-08 · draft 9255 (sha 01558c0f3c350929)
 Rebuilt from the ground up on the craft rules C1–C15 and rule U37 (`shared/rules/design-rules.md`; user: "rebuild with
 the new commits in mind"), as the Mauritius lunch mother page was. The sections, words, talks and photos are as below;
