@@ -318,24 +318,35 @@ assert len(AREA_IC) == len(AREAS), len(AREAS)
 side = (f'<li><button type="button" class="pt-dir__a is-on" data-cat="all" aria-pressed="true">{bic("layers", "navy", 26)}<span>All leadership courses</span><b>{N}</b></button></li>'
         + "".join(f'<li><button type="button" class="pt-dir__a" data-cat="a{k + 1}" aria-pressed="false"{cv(t)}>{bic(i, t, 26)}<span>{a["name"]}</span><b>{len(a["courses"])}</b></button></li>'
                   for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC))))
-rows, n_ = [], 0
-for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)):
-    for c in a["courses"]:
-        n_ += 1
-        rows.append(f'<li data-cat="a{k + 1}" data-lv="{LV[c["level"]]}"{cv(t)}>'
-                    + ext(c["url"], f'<span class="pt-dir__n">{n_:02d}</span><span class="pt-dir__b"><span class="pt-dir__m"><small>{a["name"]}</small>{lvchip(c["level"])}</span>'
-                                    f'<b>{c["name"]}</b></span><span class="pt-dir__go">{I("arrow", 16)}</span>', "pt-dir__c")
-                    .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
-lvb = ('<div class="pt-dir__lv" role="group" aria-label="Filter by level"><button type="button" class="is-on" data-lv="all" aria-pressed="true">All levels</button>'
-       + "".join(f'<button type="button" data-lv="{LV[l]}" aria-pressed="false"><i class="pt-dot pt-dot--{LV[l]}"></i>{l}</button>' for l in LV) + "</div>")
-sec("catalogue", head("Our complete leadership course list", two(f"Browse all {N}", "leadership courses"),
-                      f"Every leadership course we run in {COUNTRY}, in {len(AREAS)} capability areas. Choose an area or a level, or search by name, then open a course for its outline and delivery options.")
-    + f'''<div class="pt-dir"><div class="pt-dir__bar"><form class="pt-dir__s" role="search"><label class="pt-sr" for="ml-q">Search the {N} leadership courses</label>{I("search", 20)}<input id="ml-q" class="pt-dir__q" type="search" placeholder="Search {N} courses…" autocomplete="off"></form>{lvb}</div>
+# Tweaks 4 follow-up (user, 2026-12-08: "find a better way of displaying the level in each item. When the item has two lines
+# in its title, it somewhat overlaps the level pill"): the level leaves the area's line. Options A/B/C on the draft; the user
+# picked A ("I will use Option A for the directory cards"): the level on its own line under the name (dot + word)
+def dcard(v, n_, k, t, a, c):
+    lv, l = c["level"], LV[c["level"]]
+    top = f'<span class="pt-dir__n">{n_:02d}</span><span class="pt-dir__b"><span class="pt-dir__m"><small>{a["name"]}</small></span><b>{c["name"]}</b>'
+    go = f'<span class="pt-dir__go">{I("arrow", 16)}</span>'
+    inner = top + f'<span class="pt-dlA pt-dlA--{l}"><i class="pt-dot pt-dot--{l}"></i>{lv}</span></span>' + go
+    return (f'<li data-cat="a{k + 1}" data-lv="{l}"{cv(t)}>'
+            + ext(c["url"], inner, f"pt-dir__c pt-dir__c--{v.lower()}").replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
+def directory(v, first):
+    rows, n_ = [], 0
+    for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)):
+        for c in a["courses"]:
+            n_ += 1
+            rows.append(dcard(v, n_, k, t, a, c))
+    srch = (f'<label class="pt-sr" for="ml-q">Search the {N} leadership courses</label>{I("search", 20)}<input id="ml-q" class="pt-dir__q" type="search" placeholder="Search {N} courses…" autocomplete="off">'
+            if first else f'{I("search", 20)}<input class="pt-dir__q" type="search" placeholder="Search {N} courses…" autocomplete="off" aria-label="Search the {N} leadership courses">')
+    return f'''<div class="pt-dir pt-dir--{v.lower()}"><div class="pt-dir__bar"><form class="pt-dir__s" role="search">{srch}</form>{lvb}</div>
 <div class="pt-dir__body"><ul class="pt-dir__areas" aria-label="Capability areas">{side}</ul>
 <ol class="pt-dir__list" aria-label="Leadership courses">{"".join(rows)}</ol>
 <p class="pt-dir__empty" hidden>No course matches. <button type="button" class="pt-dir__reset">Show all {N} courses</button></p>
 <div class="pt-dir__ft"><p class="pt-dir__st" aria-live="polite">Showing <b class="pt-dir__cnt">{N}</b> of {N} courses</p>
-<nav class="pt-dir__pg" aria-label="Pages of courses"><button type="button" class="pt-dir__prev" aria-label="Previous page">{I("chevl", 18)}</button><span class="pt-dir__pp"></span><button type="button" class="pt-dir__next" aria-label="Next page">{I("chevr", 18)}</button></nav></div></div></div>''')
+<nav class="pt-dir__pg" aria-label="Pages of courses"><button type="button" class="pt-dir__prev" aria-label="Previous page">{I("chevl", 18)}</button><span class="pt-dir__pp"></span><button type="button" class="pt-dir__next" aria-label="Next page">{I("chevr", 18)}</button></nav></div></div></div>'''
+lvb = ('<div class="pt-dir__lv" role="group" aria-label="Filter by level"><button type="button" class="is-on" data-lv="all" aria-pressed="true">All levels</button>'
+       + "".join(f'<button type="button" data-lv="{LV[l]}" aria-pressed="false"><i class="pt-dot pt-dot--{LV[l]}"></i>{l}</button>' for l in LV) + "</div>")
+sec("catalogue", head("Our complete leadership course list", two(f"Browse all {N}", "leadership courses"),
+                      f"Every leadership course we run in {COUNTRY}, in {len(AREAS)} capability areas. Choose an area or a level, or search by name, then open a course for its outline and delivery options.")
+    + directory("A", True))
 
 # ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · level pill · 3 numbered real courses with level chips) + the legend bar
 paths = [("user", "sky", "f", "New and aspiring leaders", "Build essential leadership skills, confidence and the right mindset for leading others.", "Foundation",
@@ -1689,26 +1700,31 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-dir__ft{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
 .ml-page .pt-dir__st{margin:0}
 .ml-page .pt-dir__pg{margin:0 0 0 auto;justify-content:flex-end}
-/* Tweaks 4 (user, 2026-12-08): the list, the count and the pager are one group, together as tall as the area list */
-.ml-page .pt-dir__body{grid-template-rows:minmax(0,1fr) auto}
-.ml-page .pt-dir__areas{grid-row:1/span 2}
 .ml-page .pt-dir__list>li{min-height:0}
 .ml-page .pt-dir__c{align-items:center;overflow:hidden;padding:14px 16px 14px 18px}
 .ml-page .pt-dir__n{align-self:center}
 .ml-page .pt-dir__m{flex-wrap:nowrap;margin-bottom:6px}
 .ml-page .pt-dir__m small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ml-page .pt-dir__c b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-/* Tweaks 4: the list takes no height of its own (contain:size), so the list + the count and pager end with the area list;
-   the cards a little tighter so their two-line names still fit the shorter rows */
+/* Tweaks 4 follow-up (user, 2026-12-08): the cards together exactly as tall as the area list (the list takes no height of
+   its own, contain:size, so it fills the area list's row: five equal rows, six ≤1100); the count and the pager in the row
+   under it, so the cards keep their size with or without a pager */
 @container klw (min-width:821px){.ml-page .pt-dir__list{contain:size}}
-.ml-page .pt-dir__c{padding:10px 16px 10px 18px}
-.ml-page .pt-dir__m{margin-bottom:4px}
-@container klw (max-width:1100px){.ml-page .pt-dir__c{padding:8px 14px 8px 16px}.ml-page .pt-dir__m{margin-bottom:3px}}
+.ml-page .pt-dir__c{position:relative;padding:12px 16px 12px 18px}
+.ml-page .pt-dir__m{display:block;margin-bottom:4px}
+.ml-page .pt-dir__m small{display:block}
+@container klw (max-width:1100px){.ml-page .pt-dir__c{padding:10px 14px 10px 16px}}
+/* the level on its own line under the name (option A); the number in a fixed-width column (user: "the kerning of the numbers
+   seem to change the position of the course titles"), so every title starts at the same x */
+.ml-page .pt-dir__n{box-sizing:border-box;width:34px;font-variant-numeric:tabular-nums;text-align:center}
+.ml-page .pt-dlA{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:700;line-height:1.2}
+.ml-page .pt-dlA .pt-dot{width:9px;height:9px}
+.ml-page .pt-dir__c--a{padding-top:10px;padding-bottom:10px}
+.ml-page .pt-dlA--f{color:#0d4f86}.ml-page .pt-dlA--i{color:#4c5a14}.ml-page .pt-dlA--a{color:#97391a}
 @container klw (max-width:1100px){.ml-page .pt-dir__list{grid-template-rows:repeat(6,minmax(0,1fr))}}
 /* Tweaks 4: up to 820px the directory stacks (the area list above), as on phones: beside the area list the rows would be too
    short for a two-line name */
 @container klw (max-width:820px){.ml-page .pt-dir__body{grid-template-rows:none}
- .ml-page .pt-dir__areas{grid-row:1}
  .ml-page .pt-dir__c{padding:14px 16px 14px 18px}.ml-page .pt-dir__m{margin-bottom:6px}
  .ml-page .pt-dir__areas,.ml-page .pt-dir__list,.ml-page .pt-dir__empty,.ml-page .pt-dir__ft{grid-column:1}
  .ml-page .pt-dir__list,.ml-page .pt-dir__empty{grid-row:2}.ml-page .pt-dir__ft{grid-row:3}
@@ -1784,8 +1800,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 [].forEach.call(document.querySelectorAll('.ml-page .pt-appb'),function(w){var ts=[].slice.call(w.querySelectorAll('[role=tab]'));
  function sel(t){ts.forEach(function(x){var on=x===t;x.classList.toggle('is-on',on);x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
  ts.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!d)return;e.preventDefault();var n=ts[(i+d+ts.length)%ts.length];n.focus();sel(n);});});});
-/* the course directory (Tweaks 2): area · level · search, then pages of 10 (6 when the list is one column) */
-var dir=document.querySelector('.ml-page .pt-dir');if(!dir)return;
+/* the course directory (Tweaks 2): area · level · search, then pages of 10 (6 when the list is one column); every directory on the page (Tweaks 4 follow-up: options) */
+[].forEach.call(document.querySelectorAll('.ml-page .pt-dir'),function(dir){
 var list=dir.querySelector('.pt-dir__list'),items=[].slice.call(list.children),as=[].slice.call(dir.querySelectorAll('.pt-dir__a')),ls=[].slice.call(dir.querySelectorAll('.pt-dir__lv button')),
  q=dir.querySelector('.pt-dir__q'),cnt=dir.querySelector('.pt-dir__cnt'),empty=dir.querySelector('.pt-dir__empty'),pp=dir.querySelector('.pt-dir__pp'),pg=dir.querySelector('.pt-dir__pg'),
  pv=dir.querySelector('.pt-dir__prev'),nx=dir.querySelector('.pt-dir__next'),cat='all',lv='all',page=0,hits=items;
@@ -1807,7 +1823,7 @@ q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e
 dir.querySelector('.pt-dir__reset').addEventListener('click',function(){q.value='';cat='all';lv='all';apply();});
 pv.addEventListener('click',function(){go(page-1);});nx.addEventListener('click',function(){go(page+1);});
 var lastPer=per();window.addEventListener('resize',function(){var p=per();if(p!==lastPer){lastPer=p;page=0;show();}});
-apply();
+apply();});
 })();
 </script>"""
 

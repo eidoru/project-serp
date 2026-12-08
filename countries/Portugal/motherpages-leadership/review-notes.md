@@ -175,3 +175,18 @@ list, the third stacks the directory up to 820px, where a two-line name no longe
 Written down: `DESIGN.md` → Section looks (§5, §6, §14). One-off (say "rule" to make it one): the directory group matching the
 area list's height.
 Still open: the typography (default Bricolage Grotesque + Inter) · the 768 footer's 2 × 2 dead space (the shared footer module).
+
+### Tweaks 4 follow-up (same session, 2026-12-08)
+User's 3 points, then the pick. Draft 9267 280f8ca10455d0a7 → 83344ee1d3234e63 (options A/B/C) → 449cb4e35a090990 → **3aff7a37967f16eb**
+(option A only); `kti.layoutAt` clean at 320 / 375 / 1440 / 1920, at 768 only the shared footer's dead space; live 5008 untouched.
+
+| # | The user's point | Done |
+|---|---|---|
+| 1 | §5: the list's cards together exactly as tall as the side bar, every card one fixed size | the list fills the area list's row (`contain:size`): 5 equal rows (110px at 1440), 6 at ≤1100 (92px); the list's bottom = the area list's bottom (0px) |
+| 2 | §5: "Showing … of … courses" and the pager under the list; the card size fixed with or without a pager | the count and pager in the row under the list (16px gap), outside the side bar's height, so a page without a pager keeps the same cards |
+| 3 | §5: the level pill crowds a two-line title: a better way | options A (a level line under the name) / B (signal bars instead of the arrow) / C (a corner tab); **the user picked A** (*"I will use Option A for the directory cards"*): the area alone on the top line (no more cut-off area names), the name, then a coloured dot + the level word; B and C removed |
+| 4 | §5: the number has a fixed size (*"the kerning of the numbers seem to change the position of the course titles"*) | the number in a 34px column, tabular figures, centred: every title starts at the same x on all five pages |
+
+Written down: `DESIGN.md` → Section looks (§5). One-off (say "rule" to make it one): the level line under the name; the
+fixed number column.
+Still open: the typography (default Bricolage Grotesque + Inter) · the 768 footer's 2 × 2 dead space (the shared footer module).
