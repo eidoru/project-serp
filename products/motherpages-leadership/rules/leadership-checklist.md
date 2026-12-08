@@ -43,7 +43,9 @@ without new mock-ups, the Nigeria page's `DESIGN.md` re-coloured for the domain.
 | 20 | `ml-faq` | **FAQ** | **exactly 10**, closed on load, one open at a time, in the mock-up's 4 groups (Definition · Selection · Comparison · Commercial & logistics); answers from KTI's published information (no prices, no invented promises; "within 1 working day") · band "Still have a question?" → `#ml-enquire` |
 | 21 | `ml-cta` | **Build better leaders across your organisation** | deep-colour band (skyline art), eyebrow, H2, intro, 3 benefit points (no invented counts), 2 buttons: explore corporate training courses (hub) · get a recommendation (`#ml-enquire`) · 4 service points (fast response · tailored recommendations · flexible delivery · end-to-end support) |
 | — | `ml-enquire` | **Enquiry** (Add: the mock-ups have no form) | the Customized enquiry layout (`shared/rules/forms.md` → Around the form): solid deep-colour panel + white form card · the domain's Customized form · privacy line |
-| 22 | — | **Footer** | the site's own footer where it is the global KTI footer (Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
+| 22 | — | **Footer** | the site's own footer where it is the global KTI footer (Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`); an Elementor site whose own footer is not the global one (Mauritius): the in-page global footer, the site's hidden on this page (user, 2026-12-08) |
+
+Card bands (D8) sit 2–3 sections apart, never in adjacent sections (U39, user 2026-12-08); a band's button in a section next to a band's goes in a plain centred row.
 
 ## Photos (~6, `shared/rules/fidelity.md`)
 Hero · who-it's-for (§6) · workplace (§10) · standard-vs-customised (§14) · training in practice (§17) · CTA / section-header

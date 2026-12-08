@@ -36,8 +36,8 @@ current look only.
 - §20 FAQ: the starter's two columns of five.
 
 ## Section looks changed in review (Tweaks 2, 2026-12-04, user: *"overfitting … very similar sections"* to Nigeria and Seychelles)
-- **The tinted sections are the mock-ups' floating panels:** inset 24px from the page edges (8px on phones), 32px
-  corners (22px), a soft aqua gradient, a thin aqua border; the plain sections between them stay on the page colour.
+- ~~The tinted sections are the mock-ups' floating panels~~ → since Tweaks 4 (U38) every tinted section spans the page,
+  square corners, no border; the soft aqua gradient stays; the plain sections between them stay on the page colour.
 - §4 featured: the mock-up's light card (a large tinted icon tile, tag, title, line; audience | level under a rule;
   "View course"), not Nigeria's navy banner.
 - §7 compare (Tweaks 3, option A, the user's pick of three): **four course cards side by side**, no table: a coloured
@@ -51,6 +51,15 @@ current look only.
 - §21 CTA: the two buttons on one line (wrapping only under 768px); **no service points** (Tweaks 3, user: removed).
 - §6 pathways (Tweaks 3): every course row one fixed height, 60px; at ≤1150px the level chip sits under the course name
   and the rows are 84px.
+
+## Section looks changed in review (Tweaks 4, 2026-12-08, user)
+- **Card bands 2–3 sections apart, never in adjacent sections:** bands in §3, §9, §13, §20 only; §10, §14, §15 end with
+  a plain centred row (bold lead-in, line, navy outline button). Bands have square corners (U38).
+- **Footer:** the global KTI footer in the page (blue accent `#1554C9`, as the lunch mother page); `#colophon` hidden here.
+- §1 hero: the photo fades in from the left only, no bottom fade.
+- §12 "What you can expect": 6 items, two rows of three.
+- §13 formats: the header row in options A/B/C (Tweaks 4, pick pending).
+- §17 practice: no photos; each card's head is a tinted strip with the sector's icon tile and name.
 
 ## Palette (sampled 2026-12-04)
 `pick-colours.py templates/*.png --md`: `#F9FAFC` page (62 %), `#DEF5F8` aqua tint (7.8 %), `#072346` navy (2.7 %),

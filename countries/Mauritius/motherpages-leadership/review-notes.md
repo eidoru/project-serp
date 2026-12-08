@@ -1,5 +1,42 @@
 # Mauritius · Leadership mother page · review notes
 
+## Tweaks 4 (2026-12-08) · session *MP Leadership Training · Tweaks 4* · draft 31314, sha b7c79e5cc9dd38b5
+
+List (user, 7 items) and what changed:
+1. *General: "don't put card bands in adjacent sections … make sure it is 2-3 sections apart"* → card bands stay in §3
+   problems, §9 skills, §13 formats and §20 FAQ (the mock-ups' own bands, plus the FAQ's); §10 applications, §14
+   standard vs customised and §15 facilitators lost theirs: the band's words and button now sit in a plain centred row
+   (bold lead-in, the line, a navy outline button; full-width button on phones). Gaps: 5, 3 and 6 sections between bands.
+2. *General: "add the sitewide kti footer"* → as the lunch mother page on this site: the global KTI footer in the page
+   (`kti_starter.site_footer`, blue accent `#1554C9`, the course categories to the corporate hub's tabs), the site's
+   one-line footer (`#colophon`) hidden on this page only; the site-wide footer is untouched. `data-site-footer` gone.
+3. *§1 hero: "Don't add fade at the bottom of the hero image"* → the bottom fade is gone; the left fade stays.
+4. *§12 delivery: "Reduce the check list from 7 to 6"* → "Clear recommendations" removed (the steps' "Recommend suitable
+   options" says it); two rows of three.
+5. *§13 formats: "Redesign the header row in the table"* → **3 options** on the draft, one under the other: *Option A ·
+   navy header bar* (white labels, tinted icons, a coral rule under it) · *Option B · colour-coded column heads* (each
+   column's colour as a top bar and a light tint, small capitals) · *Option C · tinted label pills* (a pill per column
+   on white, a navy rule under the row). Labels left-aligned with their column in all three. Phones show no header row
+   (cards with labels), as before. **Pick one** next round.
+6. *§17 practice: "Remove the rounded border and span the page width"* → done, and for every tinted section: shared rule
+   U38 (Portugal, 2026-12-08) says floating rounded panels are fixed at the page's next tweak round, so all the
+   `klw-sec--tint` sections now run edge to edge with square corners; the card bands' corners are square too (U38).
+7. *§17: "Replace the image in klw card with SVG icon"* → each card's photo is now a tinted head with the sector's icon
+   tile (factory, layers, sprout) and the sector name; IMG-03…05 leave the page (3 stand-ins left: hero, local, CTA).
+
+Saved: builder → `kti.elPut` 1d2c8e8a0c488f24 → 0b203c55d9ecfff1 (items 1–7, §17 only for item 6) → **b7c79e5cc9dd38b5**
+(U38 on every tinted section).
+**Check:** `kti.report` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: no findings but the footer's 2 × 2 at 768
+(`deadSpace` / `textStarts .ml-fgrid`: columns of different lengths, on purpose, as the lunch mother page); 50 links,
+none bad; 10 FAQs closed; one H1. Looked at: hero, the three header options, §17, the footer, a plain action row.
+
+Written down: `DESIGN.md` (bands, footer, hero, §12, §17, panels); `section-map.md` (§17 photos gone);
+`products/motherpages-leadership/rules/leadership-checklist.md` (card bands never in adjacent sections);
+`shared/rules/design-rules.md` U39 (card bands 2–3 sections apart; the plain row instead). One-off: items 3, 4, 7.
+
+Still open (each with its default):
+1. Formats header row: A · B · C (default: A).
+
 ## Tweaks 3 (2026-12-04) · session *MP Leadership Training · Tweaks 2* (the same session) · draft 31314, sha 6cf6ec9a20954b2c
 
 List (user, 3 items) and what changed:

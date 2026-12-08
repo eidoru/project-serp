@@ -38,9 +38,9 @@ other mother pages (open question 9).
 |---|---|---|---|---|
 | IMG-01 | §1 hero, right | ~4:3 | a facilitator at a flip chart leading a meeting, Mauritian professionals, a mountain and the coast through the window | 22282 |
 | IMG-02 | §11 local, left | ~3:2 | a woman facilitator with a laptop talking to colleagues, mountain view behind | 22293 |
-| IMG-03 | §17 card 1 | ~2:1 | two team leaders in hard hats and hi-vis on a factory floor | 22279 |
-| IMG-04 | §17 card 2 | ~2:1 | a manager and a colleague in conversation in a bright office | 22289 |
-| IMG-05 | §17 card 3 | ~2:1 | a hotel terrace by the lagoon (hospitality) | 22290 |
+| IMG-03 | §17 card 1 | **gone (Tweaks 4, 2026-12-08: SVG icon heads)** · ~2:1 | two team leaders in hard hats and hi-vis on a factory floor | 22279 |
+| IMG-04 | §17 card 2 | **gone (Tweaks 4, 2026-12-08: SVG icon heads)** · ~2:1 | a manager and a colleague in conversation in a bright office | 22289 |
+| IMG-05 | §17 card 3 | **gone (Tweaks 4, 2026-12-08: SVG icon heads)** · ~2:1 | a hotel terrace by the lagoon (hospitality) | 22290 |
 | BG-01 | §21 CTA backdrop | ~3:1 | Mauritian mountains, Port Louis and the lagoon, deep-navy overlay | 22281 |
 
 ## Sections

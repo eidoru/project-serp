@@ -13,7 +13,7 @@ section map says (approved 2026-12-04, user: "Approve, but don't include forms."
 - the WORDS: the checklist, then the live page 7648's facts (44 courses, 33 places, online & face to face, half a day to
   five days, a reply in less than 1 working day, courses contextualised), then the mock-ups' wording;
 - NO enquiry form or section: every enquiry button opens the site's Contact page in a new tab. Elementor: ONE HTML
-  widget (no markers), the wrapper with data-site-footer (the site's own footer); check-page.py --no-form.
+  widget (no markers); the global KTI footer in the page, the site's one-line footer hidden (Tweaks 4); check-page.py --no-form.
 The names kti_mother reads (P, BIG, NG, FIXED, TV, FONTS, _hex, _out, _hls, recolour_hex, recolour_rgba) stay literal.
 """
 import colorsys, os, re, sys
@@ -170,6 +170,10 @@ def gband(icon, title, line, text, href):
     a = f'<a class="klw-gband__btn" href="{href}">{label}</a>' if href.startswith("#") else ext(href, label, "klw-gband__btn")
     return (f'<div class="klw-gband"><div class="klw-gband__in"><span class="klw-gband__ic">{I(icon, 28)}</span>'
             f'<span class="klw-gband__t"><b>{title}</b>{line}</span>{a}</div></div>')
+def act(title, line, text, href):
+    """Tweaks 4 (user, 2026-12-08: card bands 2-3 sections apart, never in adjacent sections): the band's words and button
+    as a plain centred row, no card"""
+    return (f'<div class="ml-act"><p><b>{title}</b> {line}</p>{ext(href, text + " " + I("arrow", 18), "mu-btn mu-btn--line")}</div>')
 def mic(icon, t, size=24):
     """the mock-ups' icon tile: the glyph in its colour on a soft tint of it"""
     return f'<span class="mu-ic" style="--c:var(--{TV[t]});--s:{round(size * 1.9)}px">{I(icon, size)}</span>'
@@ -341,7 +345,7 @@ sec("applications", head("Leadership where work actually happens", "Workplace ap
         "Our leadership training courses add day-to-day value for teams across every part of your business. Here are examples of how different departments apply what they learn.")
     + '<ul class="klw-g3">' + "".join(f"<li class='klw-fn mu-fn'{cv(t)}><div class='klw-fn__h'>{mic(i, t, 26)}<h3>{nm}</h3></div><ul>"
                                     + "".join(f"<li>{I('check', 16)}<span>{x}</span></li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps) + "</ul>"
-    + gband("msgs", "Discuss your use cases", "Tell us which teams you want to develop, and we’ll show how leadership training applies to their work.", "Discuss your use cases", CONTACT))
+    + act("Discuss your use cases.", "Tell us which teams you want to develop, and we’ll show how leadership training applies to their work.", "Discuss your use cases", CONTACT))
 
 # ================================================================ §11 LOCAL: heading + photo left · 4 cards + 2 fact tiles right · the 33 places
 local = [("building", "teal", "Real-world examples", "Practical, real-world scenarios and examples drawn from Mauritian workplaces."),
@@ -369,8 +373,7 @@ dsteps = [("target", "teal", "Understand your needs", "Discuss your goals, chall
           ("sprout", "green", "Follow up and support", "Check in on progress and explore next steps for lasting impact.")]
 expect = [("Practical and relevant learning", "skills you can apply straight away"), ("Interactive and engaging sessions", "discussions, activities and real business examples"),
           ("Flexible delivery", f"onsite in {COUNTRY}, virtual or blended"), ("Focus on application", "practice aimed at stronger leadership and teamwork"),
-          ("Ongoing support", "guidance and recommendations for continued development"), ("A quick reply", "we get back to you in less than 1 working day"),
-          ("Clear recommendations", "the right courses and level for each group")]
+          ("Ongoing support", "guidance and recommendations for continued development"), ("A quick reply", "we get back to you in less than 1 working day")]
 # Tweaks 2 (user: less like Nigeria): an open timeline on the five-colour line (a ringed icon per step on the line, no
 # boxes), not Nigeria's steps panel; phones: the line runs down the left
 def dstep(k, i, t, nm, d):
@@ -395,8 +398,10 @@ def frow(i, t, nm, du, bf, dl, kb_):
             f'<td data-l="Delivery">{chips}</td><td data-l="Key benefit"><span class="mu-kb">{I("check", 18)}{kb_}</span></td></tr>')
 sec("formats", head("Match the format to the outcome", "Programme formats & duration",
         f"Flexible programme formats to suit your objectives, team availability and business priorities in {COUNTRY}.")
-    + '<div class="klw-cmp klw-fmt"><table><thead><tr>' + "".join(f'<th><span><span class="klw-gic"{cv(t)}>{I(i, 20)}</span>{x}</span></th>' for i, t, x in fh)
-    + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
+    + "".join(f'<p class="ml-opt">Option {k} · {lab}</p><div class="klw-cmp klw-fmt ml-fh{k.lower()}"><table><thead><tr>'
+              + "".join(f'<th{cv(t)}><span>{I(i, 20)}{x}</span></th>' for i, t, x in fh)
+              + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
+              for k, lab in [("A", "navy header bar"), ("B", "colour-coded column heads"), ("C", "tinted label pills")])
     + gband("compass", "Help me choose the right format.", "Not sure which format fits your goals, team or schedule? We’ll help you find the best option for your organisation.", "Get a format recommendation", CONTACT),
     "klw-sec klw-sec--tint")
 
@@ -415,7 +420,7 @@ sec("custom", head("Consistency where it matters", "Standard vs customised: whic
         f"Choose a proven leadership programme, or tailor the learning to your organisation’s unique goals, challenges and context in {COUNTRY}.")
     + f'<div class="klw-std">{stdbox("What stays standard", "layers", "teal", std)}{stdbox("What we customise", "gear", "coral", cus)}</div>'
     + '<ul class="klw-ways klw-card">' + "".join(f"<li{cv(t)}>{mic(i, t, 24)}<b>{nm}</b>{d}</li>" for i, t, nm, d in ways) + "</ul>"
-    + gband("gear", "Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss customised training", CUSTOM))
+    + act("Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss customised training", CUSTOM))
 
 # ================================================================ §15 FACILITATORS
 crit = [("briefcase", "teal", "Real-world experience", "Practitioners with hands-on leadership and organisational experience across diverse industries."),
@@ -427,7 +432,7 @@ crit = [("briefcase", "teal", "Real-world experience", "Practitioners with hands
 sec("facilitators", head("The right expertise for the requirement", "Expert facilitators for meaningful leadership learning",
         "Our facilitators bring the right blend of experience, expertise and practical know-how to help your leaders grow.")
     + '<ul class="klw-g3">' + "".join(f"<li class='klw-card klw-fac'{cv(t)}>{mic(i, t, 28)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in crit) + "</ul>"
-    + gband("users", "Matched to your goals", "We match the right facilitators to your goals, industry and team context.", "Find the right facilitator", CONTACT),
+    + act("Matched to your goals.", "We match the right facilitators to your goals, industry and team context.", "Find the right facilitator", CONTACT),
     "klw-sec klw-sec--tint")
 
 # ================================================================ §16 TESTIMONIALS: 3 real knowlesti.sg reviews, word for word (this site's course pages quote them)
@@ -459,8 +464,9 @@ prac = [("IMG-03", "building", "teal", "Manufacturing",
 PROWS = [("alert", "Challenge"), ("users", "Audience"), ("gear", "Solution"), ("trend", "Application")]
 def case(slot, i, t, s, *vals):
     dl = "".join(f"<div><dt>{I(ri, 22)}{rk}</dt><dd>{v}</dd></div>" for (ri, rk), v in zip(PROWS, vals))
-    return (f'<li class="klw-card klw-case mu-case"{cv(t)}><div class="mu-case__ph" data-img="{slot}">{pic(slot, "50% 35%")}'
-            f'<span class="mu-case__tag">{I(i, 16)}{s}</span></div><dl>{dl}</dl></li>')
+    # Tweaks 4 (user, 2026-12-08: "Replace the image in klw card with SVG icon"): a tinted head with the sector's icon tile
+    return (f'<li class="klw-card klw-case mu-case"{cv(t)}><div class="mu-case__hd">{mic(i, t, 30)}'
+            f'<span class="mu-case__tag">{s}</span></div><dl>{dl}</dl></li>')
 sec("practice", head("From learning need to workplace action", "Training in practice",
         "Examples of how a leadership programme can be shaped around an organisation’s challenge. Illustrations of our approach, not client case studies.")
     + '<ul class="klw-g3">' + "".join(case(*p) for p in prac) + "</ul>", "klw-sec klw-sec--tint")
@@ -522,6 +528,13 @@ sec("cta", f'''<div class="kaf-cta__ph" data-img="BG-01">{pic("BG-01", "50% 45%"
 <div class="klw-hero__ctas mu-ctas">{ext(HUB, "Explore our corporate training courses", "klw-hbtn klw-hbtn--line")}{ext(CONTACT, "Get a recommendation", "klw-hbtn klw-hbtn--fill")}</div>
 </div>''',
     "kaf-cta kaf-range", wrap=False)
+
+# ================================================================ the global KTI footer (Tweaks 4, user 2026-12-08: "add the sitewide kti footer"):
+# the site's footer is one line, so the page carries the global footer (kti_starter.site_footer, the lunch mother page's)
+# and hides the site's line (#colophon) on this page only; the site-wide footer is untouched
+FCATS = [("Leadership Training", "4956"), ("Communication Skills", "4952"), ("Customer Service", "4954"), ("Soft Skills", "4951"),
+         ("Problem Solving", "49511"), ("Teamwork and Collaboration", "49514"), ("Personal Development", "49510"), ("Conflict Resolution", "4953")]
+FOOT = ks.site_footer("ml", S, [(n, f"{HUB}#elementor-tab-title-{k}") for n, k in FCATS])
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md); no enquiry section (user, 2026-12-04)
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
@@ -829,7 +842,7 @@ body:has(.ml-page){overflow-x:hidden}
 /* §1 hero: light, copy left, the photo right (fading in over a long S-curve, U27), 4 tiles below */
 .ml-page .mu-hero{position:relative;overflow:hidden;padding:24px 0;background:radial-gradient(60% 90% at 0% 0%,#dff5f8 0,rgba(223,245,248,0) 60%),linear-gradient(180deg,#f2fafc 0,#f9fafc 100%)}
 .ml-page .mu-hero__top{position:relative;min-height:430px}
-.ml-page .mu-hero__ph{position:absolute;top:-24px;bottom:0;right:calc((100% - 100cqw)/2);width:48cqw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,rgba(0,0,0,.996) 50.8%,#000 55%),linear-gradient(0deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,rgba(0,0,0,.996) 50.8%,#000 55%),linear-gradient(0deg,transparent 0,#000 16%);mask-composite:intersect}
+.ml-page .mu-hero__ph{position:absolute;top:-24px;bottom:0;right:calc((100% - 100cqw)/2);width:48cqw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,rgba(0,0,0,.996) 50.8%,#000 55%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,rgba(0,0,0,.996) 50.8%,#000 55%)}
 .ml-page .mu-hero__ph picture,.ml-page .mu-hero__ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 .ml-page .mu-hero__copy{position:relative;z-index:1;max-width:min(600px,46cqw);padding:16px 0 8px}
 .ml-page .mu-hero h1{margin-top:10px;font-size:clamp(34px,4.4cqw,58px);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:#001842}
@@ -1089,6 +1102,36 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .mu-tl h3{margin:4px 0 0;font-size:17px;font-weight:800;line-height:1.28}
 .ml-page .mu-tl p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#646c80}
 @container klw (max-width:900px){.ml-page .mu-tls{grid-template-columns:minmax(0,1fr);row-gap:22px}.ml-page .mu-tls::before{top:10px;bottom:10px;left:35px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,#14b8b4,#f7931a,#a045b8,#991ba2,#4ca10a)}.ml-page .mu-tl{grid-row:auto;grid-template-rows:none;grid-template-columns:74px minmax(0,1fr);column-gap:18px;justify-items:start;text-align:left}.ml-page .mu-tl__dot{grid-row:1/span 3}.ml-page .mu-tl>:not(.mu-tl__dot){grid-column:2}.ml-page .mu-tl small{margin-top:6px}}
+
+/* Tweaks 4 (user, 2026-12-08) */
+/* card bands only in §3 · §9 · §13 · §20 (2-3 sections apart); elsewhere the band's words + button as a plain centred row */
+.ml-page .ml-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 24px;margin:32px auto 0;max-width:980px;text-align:center}
+.ml-page .ml-act p{margin:0;font-size:16.5px;line-height:1.55;color:#3a4357}
+.ml-page .ml-act b{color:#072346;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800}
+.ml-page .ml-act .mu-btn{gap:8px}
+@container klw (max-width:767px){.ml-page .ml-act .mu-btn{width:100%;white-space:normal;height:auto;min-height:52px;padding:12px 20px}}
+/* §13 formats: the header row, 3 options */
+.ml-page .ml-opt{margin:32px 0 10px;font:800 13px/1.3 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c9452a}
+.ml-page .klw-head+.ml-opt{margin-top:8px}
+.ml-page .klw-fmt thead th{vertical-align:middle;text-align:left;font-size:15px;line-height:1.3}
+.ml-page .klw-fmt thead th>span{display:flex;align-items:center;gap:10px}
+.ml-page .klw-fmt thead th svg{flex:none}
+.ml-page .ml-fha thead th{background:#072346;color:#fff;border-bottom:3px solid #c9452a;padding:18px 16px}
+.ml-page .ml-fha thead th+th{border-left:1px solid rgba(255,255,255,.14)}
+.ml-page .ml-fha thead th svg{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.ml-page .ml-fhb thead th{background:color-mix(in srgb,var(--c) 8%,#fff);color:#0a1a33;box-shadow:inset 0 4px 0 var(--c);padding:20px 16px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ml-page .ml-fhb thead th svg{color:var(--c)}
+.ml-page .ml-fhc thead th{background:#fff;padding:16px 12px 14px;border-left:0!important;border-bottom:2px solid #072346}
+.ml-page .ml-fhc thead th>span{display:inline-flex;padding:9px 16px 9px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);color:#0a1a33;font-size:14.5px;white-space:nowrap}
+.ml-page .ml-fhc thead th svg{color:var(--c)}
+/* general · U38 (shared rule, 2026-12-08; user here: §17 "Remove the rounded border and span the page width"): every tinted
+   section spans the page with square corners (no floating panel); card bands keep the content width, square corners */
+.ml-page .klw-sec.klw-sec--tint{margin:0;border:0;border-radius:0;box-shadow:none}
+.ml-page .klw-gband,.ml-page .klw-gband__in{border-radius:0}
+/* §17 practice: the card head is an icon tile, not a photo */
+.ml-page .mu-case__hd{display:flex;align-items:center;gap:14px;padding:20px 22px;background:color-mix(in srgb,var(--c) 9%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
+.ml-page .mu-case__hd .mu-ic{background:#fff}
+.ml-page .mu-case__hd .mu-case__tag{position:static;padding:0;background:none;box-shadow:none;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:18px;font-weight:800;color:#0a1a33}
 """
 
 JS = r"""<script>
@@ -1107,10 +1150,13 @@ its.forEach(function(it){it.querySelector('.mu-acc__h').addEventListener('click'
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
-CSS = REFCSS + NG
+CSS = (REFCSS + NG + ks.footer_css("ml", accent="#1554C9")
+       + ".ml-page .ml-footer{--bf:Inter,sans-serif;--hf:'Plus Jakarta Sans',Inter,sans-serif;--n:#072346;border-top:1px solid #d4d7e0}\n"
+       + ".ml-page .ml-wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}\n@container klw (max-width:767px){.ml-page .ml-wrap{padding:0 16px}}\n"
+       + "body:has(.ml-page) #colophon{display:none!important}\n")   # the site's one-line footer: the page has the global one
 
 # ---------------------------------------------------------------- write: ONE html widget (no form: kti.elEncode takes a page without markers as one HTML widget)
-page = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>\n" + JS + "\n"
+page = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf">\n' + "\n".join(H1) + "\n" + FOOT + "\n</div>\n" + JS + "\n"
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
