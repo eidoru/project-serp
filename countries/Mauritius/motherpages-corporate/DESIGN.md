@@ -25,7 +25,7 @@ built **in this project** from its own mock-ups in Nigeria's finish (`countries/
 - **Five-colour line** under the H1 and every H2. Plus Jakarta Sans 800 headings, Inter text. Coral solid buttons, navy
   outline buttons.
 - **Card bands** (deep navy, rounded 16px) 2–3 sections apart, never in adjacent sections; other sections end with the
-  plain centred row (bold lead-in, line, navy outline button).
+  plain centred row (bold lead-in, line, navy outline button). On this page: §3 problems · §9 skills · §13 formats · **§18 insights** (moved from §20 FAQ, user 2026-12-08).
 - **Light hero:** copy left, photo right fading in from the left, 4 fact tiles below. On this page the photo runs the hero's **full height**, top edge to bottom edge, with the tiles over its foot (user, Tweaks 1, 2026-12-08: *"make sure it spans the entire section height"*; own layer).
 - **Footer:** the global KTI footer in the page (blue accent `#1554C9`), `#colophon` hidden on this page (as the
   leadership and lunch drafts).

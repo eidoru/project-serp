@@ -411,7 +411,7 @@ sec("practice", head("From learning need to workplace action", "Training in prac
         "Example programmes showing how corporate training can be shaped around an organisation’s challenge. Illustrations of our approach, not client case studies.")
     + '<ul class="klw-g3">' + "".join(case(*p) for p in prac) + "</ul>", "klw-sec klw-sec--tint")
 
-# ================================================================ §18 INSIGHTS: 5 idea cards, no links
+# ================================================================ §18 INSIGHTS: 5 idea cards, no links + card band
 ins = [("gear", "teal", "Skills fade without practice", "Learning sticks when people use it at work within days of the course."),
        ("target", "coral", "Focused beats general", "A practical course on one clear skill does more than a broad overview."),
        ("users", "indigo", "Teams learn faster together", "Training a whole team builds a shared language and shared habits."),
@@ -419,7 +419,9 @@ ins = [("gear", "teal", "Skills fade without practice", "Learning sticks when pe
        ("pin", "sky", "Context changes application", f"Good practice travels, but how it is applied must reflect {COUNTRY}’s workplaces.")]
 sec("insights", head("Ideas that shape our programmes", "Corporate training insights",
         f"Practical ideas behind how we design and deliver corporate training for organisations in {COUNTRY}.")
-    + '<ul class="klw-g3 mc-g5">' + "".join(f"<li class='klw-card klw-ins mu-ins'{cv(t)}>{mic(i, t, 30)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in ins) + "</ul>")
+    + '<ul class="klw-g3 mc-g5">' + "".join(f"<li class='klw-card klw-ins mu-ins'{cv(t)}>{mic(i, t, 30)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in ins) + "</ul>"
+    + gband("msg", "Still have a question?", "Ask us about courses, formats or customisation, and we’ll get back to you in less than 1 working day.", "Ask us anything", CONTACT))   # card band moved here from §20 FAQ (Tweaks 1 follow-up, 2026-12-08)
+
 
 # ================================================================ §19 RELATED: the leadership draft's related-topic cards → the site's other KTI pages (3)
 rel = [("crown", "teal", f"Leadership Training Courses in {COUNTRY}", LEAD, "Every leadership course in one place, from first-time managers to senior leaders.", "View leadership courses"),
@@ -430,7 +432,7 @@ sec("related", head("More ways to train with us", "Related training pages",
     + '<ul class="klw-g3">' + "".join("<li>" + link(u, f'{mic(i, t, 28)}<span class="mc-relt"><h3>{a}</h3><p>{b}</p><em>{x} {I("arrow", 16)}</em></span>', "klw-card klw-rel mu-rel", t) + "</li>"
                                     for i, t, a, u, b, x in rel) + "</ul>", "klw-sec klw-sec--tint")
 
-# ================================================================ §20 FAQ: exactly 10, two columns of five + card band
+# ================================================================ §20 FAQ: exactly 10, two columns of five (its card band moved to §18, 2026-12-08)
 QA = [
  ("What is corporate training?", "Corporate training is practical learning for employees, delivered for an organisation, that builds the skills people use at work: communication, customer service, teamwork, problem solving, leadership and more."),
  ("Which courses do you offer?", f"{N} courses in {NC} categories, from career and communication skills to sales, strategy tools and leadership. Use the course list above to browse a category or search for a topic."),
@@ -448,8 +450,7 @@ def faq(k, q, a):
     return (f'<details class="klw-faq mc-faq" name="mc-faq"><summary><span class="mc-qn">{k:02d}</span><span>{q}</span><span class="mc-qc">{I("chev", 18)}</span></summary>'
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("Your questions answered", "Frequently asked questions")
-    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
-    + gband("msg", "Still have a question?", "Ask us about courses, formats or customisation, and we’ll get back to you in less than 1 working day.", "Ask us anything", CONTACT),
+    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>",
     "klw-sec mc-faqsec")
 
 # ================================================================ §21 CTA: the leadership draft's navy band over a landscape, two buttons on one line, no service points

@@ -168,7 +168,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (draft) |
+| Status | built 2026-12-08 (live, pushed) |
 | Page title (= H1) | Corporate Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/corporate-training-courses-in-mauritius/ |
 | Live post ID | **44** (publish, title "Corporate Training Courses in Mauritius", slug `corporate-training-courses-in-mauritius`, modified 2026-08-06, 127 revisions, rawSha `7862816e0d320322`; read 2026-12-08); never edited until the user says "push to live". A stray draft **24536** with the same title exists (built outside this project; left alone) |
@@ -177,7 +177,7 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **31495** (draft, "Corporate Training Courses in Mauritius (Draft)", slug `corporate-training-courses-in-mauritius-draft`; created 2026-12-08, Stage 2, `kti.elCreate`, layout from 44; ONE Elementor HTML widget; template `elementor_header_footer`; Yoast set by `kti.seoMeta`) |
 | Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=31495&action=edit |
 | Draft preview URL | https://mauritius.knowlesti.com/?page_id=31495&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | 2026-12-08 (user: *"Move the card band in FAQ to Corporate Training Insights and then push to live"*): draft 31495 sha f99b162dabb1294a → live **44** (rawSha 7862816e0d320322 → f99b162dabb1294a), Elementor flushed; 44 keeps its title, slug and Yoast title, takes the description and keyphrase. The draft 31495 stays until the user drops it; later tweaks go on the draft and are pushed again |
 | Enquiry form ID | **none** (2026-12-08, user: *"copy the style of leadership draft for mauritius"*: the leadership draft 31314 has no form, user 2026-12-04 *"don't include forms"*; as Nigeria's and Seychelles' mother pages since their Tweaks): no form, no enquiry section; every enquiry button opens `/contact/` in a new tab. ONE Elementor HTML widget; `check-page.py --no-form`. No form imported (Stage 1 open question; the default needs none) |
 | Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-08): the same course set as Seychelles and Nigeria, so Seychelles' names and category lines are used; checked against the backup (every tab's links match) |
 | Look | **the Mauritius leadership draft 31314** (user, 2026-12-08: *"copy the style of leadership draft for mauritius"*): its sections' own parts, palette, five-colour line, card bands and in-page global footer, read at build time from `motherpages-leadership/build-page.py` (`motherpages-corporate/DESIGN.md`) |

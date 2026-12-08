@@ -26,7 +26,23 @@ course links are the catalogue's (all 200 at Intake). Re-check them when the sit
 `shared/ideas.md` 67 (a collision check in `kti_mother`) · `DESIGN.md` (the hero photo runs the section's full height) ·
 `section-map.md` (IMG-01 = 22292). One-off: the new paragraphs, the photo pick.
 
-**Still open:** the link re-check (above). Nothing else.
+**Still open:** the link re-check (above): settled at Push 1 below, all 287 links 200.
+
+### Follow-up + Push 1 (2026-12-08, same session)
+User: *"Move the card band in FAQ to Corporate Training Insights and then push to live."*
+- **Band moved:** the FAQ's card band ("Still have a question?" → `/contact/`, words unchanged) now closes §18 Insights;
+  §20 FAQ ends with its two columns. Bands are now §3 · §9 · §13 · §18, none adjacent. `build-page.py` the same; its
+  output = the saved draft, sha **f99b162dabb1294a** (`kti.edit`, flushed).
+- **Push 1:** `kti.push(31495, 44)`: live hub 44 rawSha 7862816e0d320322 (= Intake's reading, nobody had changed it) →
+  **f99b162dabb1294a**, template `elementor_header_footer`, nothing missing, flushed. 44 keeps its title, slug and Yoast
+  title; `kti.seoMeta(44)` set the description (139 chars) and keyphrase "corporate training courses in Mauritius". The
+  draft 31495 stays.
+- **Live check** (`kti.report` logged out, 5 widths): HTTP 200, one H1, 10 FAQs closed, contact@knowlesti.sg only, no
+  form, og:image = the hero 22292; layout as the draft (only the two *differs on purpose* items). Looked at: the live
+  Insights band at 1440, no band in the FAQ, no red line. **Links:** the burst got 138 × 520/522; re-checked 3 at a time
+  → 136 × 200, the last 2 × 200 on a second try: **all 287 links 200** (settles Tweaks 1's open link re-check).
+
+**Still open:** stand-ins until Stage 4 (photos), on the user's word. Nothing else.
 
 ---
 
