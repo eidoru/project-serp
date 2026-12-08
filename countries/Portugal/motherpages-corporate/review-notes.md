@@ -1,5 +1,34 @@
 # Portugal · Corporate mother page · review notes
 
+## Tweaks 1 (2026-12-08) · session *MP Corporate Training · Tweaks 1* · draft 9469, sha 97597bdd41aee707 → **24ffc102b538d81e**
+
+The list (user): *"Move the hero image a bit further to the left so the people are in focus · Increase the headers to two
+lines in the Popular corporate training courses · Lessen the first card description to two lines in Who it's for and
+where to start section · Make sure the card bands are not adjacent to each other and have a spacing between 2-3 sections.
+But don't add a card band in the FAQ section. · The CTA image must be moved a bit further down."*
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Hero photo left | focus `55% 40%` → `80% 40%`: the two people move ~95px left at 1440 (the man no longer cut at the edge). At 1920 the photo box is nearly as wide as the scaled photo, so it moves ~10px only: say if it should go further there (it would need the photo scaled up) |
+| 2 | Popular titles on two lines | 19 → 22px, every title on two lines by a set break (Business / Writing · Delivering Service / Excellence · Time / Management · Project Management / Skills · Team / Building · Sales / Skills); the rows stay even (subgrid) |
+| 3 | Pathways card 1 on two lines | "Strong foundations: the everyday skills…" → "The everyday skills that make work clearer, faster and more professional." (two lines, as cards 2 and 3) |
+| 4 | Card bands 2–3 sections apart, none in the FAQ | was §3 · §9 · §10 · §13 · §15 (9/10 adjacent, 13/15 one apart) → **§3 · §6 · §9 · §13 · §17**: §10's band "Training for every team." moved to §6 Pathways; §15 Facilitators keeps its words and button as a plain centred row (U39; navy outline button); §17 Practice got a band "Plan a programme like these." → `/contact-us/` (new copy, no claims). FAQ none |
+| 5 | CTA photo lower | the photo starts 56px below the band's top, its top edge fading into the navy over 72px (the CTA photo shows only above 1100px, as before) |
+
+**Saved:** builder → `kti.elPut` (the old build = the saved sha 97597bdd41aee707, so a rebuild = an edit) → **24ffc102b538d81e**,
+`kti.elFlush` done (content, template, post-title put back). Live hub 59 untouched.
+**Check** (`kti.report` on the preview, signed in, 1920 × 1000): HTTP 200, one H1, 10 FAQs closed, only
+contact@knowlesti.sg, no form, no WPForms, 3 stand-ins, og:image = the hero. Layout at 320 / 375 / 768 / 1440 / 1920: as
+Stage 2 (only the shared footer's 768 dead space). Looked at: hero, §4, §6 + band, §15 row, §17 band, CTA (1440 / 1920).
+**Links:** 122 of 287 answered Cloudflare 522/520 in the burst, `/` and `/about-us/` too: the site, not the page (as at
+Stage 2); the links are the same as Stage 2's apart from none added.
+
+**Written down:** `products/motherpages-corporate/rules/corporate-checklist.md` (bands 2–3 sections apart, none in the
+FAQ: the checklist's per-section bands are candidates) · `DESIGN.md` (bands, hero/CTA photo, §4 titles) ·
+`section-map.md` (bands). One-off: items 1, 2, 3, 5 (this page's photos and words; say "rule" to make one a rule).
+
+**Still open:** the link re-check when the site answers (the push will do it); item 1 at 1920 (above).
+
 ## Stage 2 · 2026-12-08 (session *MP Corporate Training · 2 Build*)
 Draft **9469** (https://portugal.knowlesti.com/?page_id=9469&preview=true), sha **97597bdd41aee707**, stand-ins 6642 /
 6644 / 6643; live hub 59 untouched. No mock-ups: each section is compared with the Portugal leadership draft 9267's part

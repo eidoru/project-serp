@@ -105,6 +105,9 @@ def gband(icon, title, line, text, href):
     a = f'<a class="klw-gband__btn" href="{href}">{label}</a>' if href.startswith("#") else ext(href, label, "klw-gband__btn")
     return (f'<div class="klw-gband pt-band"><div class="klw-gband__in"><span class="klw-gband__ic">{dic(icon, 48, "#04274A")}</span>'
             f'<span class="klw-gband__t"><b>{title}</b>{line}</span>{a}</div></div>')
+def act(title, line, text, href):
+    """U39 (Tweaks 1, 2026-12-08: card bands 2-3 sections apart): a band's words and button as a plain centred row, no card"""
+    return f'<div class="mc-act"><p><b>{title}</b> {line}</p>{ext(href, text + " " + I("arrow", 18), "pt-btn mc-act__btn")}</div>'
 
 
 # ---------------------------------------------------------------- courses (course-catalogue.md: the only source)
@@ -173,9 +176,9 @@ def sec(sid, body, cls="klw-sec", wrap=True):
     H1.append(f'<section id="mc-{sid}" class="{cls}">' + (f'<div class="klw-wrap">{body}</div>' if wrap else body) + "</section>")
 
 
-# ================================================================ §1 HERO: the leadership draft's navy hero (copy left, photo right fading into the navy, 4 glass tiles)
+# ================================================================ §1 HERO: the leadership draft's navy hero (copy left, photo right fading into the navy, 4 glass tiles) · photo focus 80% 40% (Tweaks 1: the people further left)
 htiles = [("book", f"{N}", "courses"), ("layers", f"{NC}", "categories"), ("monitor", "3 formats", "Onsite / Virtual / Blended"), ("users", "Customised to", "your organisation")]
-sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "55% 40%", hero=True)}</div>
+sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "80% 40%", hero=True)}</div>
 <div class="klw-wrap pt-hero__in"><div class="pt-hero__copy">
 <p class="klw-eyebrow">Corporate training for {DEMONYM} organisations</p>
 <h1 id="mc-h1"><span class="mc-l">Corporate Training</span> <span class="mc-l">Courses <span>in {COUNTRY}</span></span></h1>
@@ -226,8 +229,12 @@ feat = [("doc", "sky", "Business writing", "Business Writing", "Clear, concise w
         ("kanban", "teal", "Projects", "Project Management Skills", "Plan, run and deliver projects on time, on budget and to scope.", "Project teams"),
         ("users", "gold", "Teamwork", "Team Building", "Build trust and stronger working relationships across the team.", "Whole teams"),
         ("chart", "sky", "Sales", "Sales Skills", "Prospect, present and close with a clear, repeatable sales process.", "Sales teams")]
+FC2 = {"Business Writing": ("Business", "Writing"), "Delivering Service Excellence": ("Delivering Service", "Excellence"),   # Tweaks 1: every title on two lines
+       "Time Management": ("Time", "Management"), "Project Management Skills": ("Project Management", "Skills"),
+       "Team Building": ("Team", "Building"), "Sales Skills": ("Sales", "Skills")}
 def fcard(i, t, g, c, l, a):
-    inner = (f'{bic(i, t, 40)}{tag(g, t)}<b class="pt-fc__t">{c}</b><small class="pt-fc__l">{l}</small>'
+    t2 = "".join(f'<span class="mc-fl">{x}</span>' for x in FC2[c])
+    inner = (f'{bic(i, t, 40)}{tag(g, t)}<b class="pt-fc__t">{t2}</b><small class="pt-fc__l">{l}</small>'
              f'<span class="pt-fc__m"><span>{I("users", 17)}{a}</span><span>{I("layers", 17)}{SHORT[cat_of(c)["name"]]}</span></span>'
              f'<span class="pt-go pt-fc__go">View course {I("arrow", 16)}</span>')
     return "<li>" + link(C(c)["url"], inner, "klw-card pt-fc", t) + "</li>"
@@ -255,8 +262,8 @@ sec("catalogue", head("Our complete course list", two(f"Browse all {N}", "corpor
 <div class="pt-dir__ft"><p class="pt-dir__st" aria-live="polite">Showing <b class="pt-dir__cnt">{N}</b> of {N} courses</p>
 <nav class="pt-dir__pg" aria-label="Pages of courses"><button type="button" class="pt-dir__prev" aria-label="Previous page">{I("chevl", 18)}</button><span class="pt-dir__pp"></span><button type="button" class="pt-dir__next" aria-label="Next page">{I("chevr", 18)}</button></nav></div></div></div>''')
 
-# ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · pill · 3 numbered real courses), category chips (no levels on this hub)
-paths = [("user", "sky", "f", "Every employee", "Strong foundations: the everyday skills that make work clearer, faster and more professional.", "Core skills",
+# ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · pill · 3 numbered real courses), category chips (no levels on this hub) + card band (Tweaks 1)
+paths = [("user", "sky", "f", "Every employee", "The everyday skills that make work clearer, faster and more professional.", "Core skills",
           ["Active Listening", "Business Etiquette", "Goal Setting Skills"]),
          ("users", "olive", "i", "Teams & front-line staff", "Work better together and serve customers well, in the office, on the floor or online.", "Team skills",
           ["Team Building", "Resolving Team Conflict", "Delivering Service Excellence"]),
@@ -269,7 +276,8 @@ def path(i, t, k_, nm, d, pill, cs):
 sec("pathways", head("Training for every role", two("Who it’s for and", "where to start"),
                      "From new starters to senior managers, every group has a clear place to begin. Leaders and managers also have their own page: "
                      + ext(LEAD, f"Leadership Training Courses in {COUNTRY}", "mc-inl") + ".")
-    + '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>")
+    + '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>"
+    + gband("msgs", "Training for every team.", "Tell us which teams you want to develop, and we’ll show how the training applies to their work.", "Discuss your use cases", CONTACT))
 
 # ================================================================ §7 COMPARE: the leadership draft's table, a navy head row (icon + course), category chips in row 1; phones: 4 stacked cards
 cmp = [("doc", "Business Writing", "When reports, emails and proposals are long or unclear.", "Write clear, concise documents that get read and acted on.", "Anyone who writes at work, from new starters to managers."),
@@ -313,7 +321,7 @@ sec("skills", head("The capabilities behind high-performing teams", two("Skills 
     + gband("book", "From knowledge to capability.", f"Build practical skills, apply them in real work, and strengthen performance across your teams in {COUNTRY}.",
             "Explore all courses", CAT))
 
-# ================================================================ §10 APPLICATIONS: 6 function cards (tinted header, four numbered uses, two lines each) + card band
+# ================================================================ §10 APPLICATIONS: 6 function cards (tinted header, four numbered uses, two lines each) (its card band moved to §6, Tweaks 1: U39)
 apps = [("gears", "sky", "Operations", ["Run meetings, processes and handovers that work smoothly from one shift to the next", "Solve recurring operational problems with structured, practical tools",
                                          "Improve productivity, quality and consistency across teams and sites", "Write clear procedures, reports and instructions people can follow"]),
         ("megaphone", "teal", "Sales & marketing", ["Build a repeatable sales process from the first call to the signed deal", "Negotiate and close with confidence, protecting margin and relationships",
@@ -330,8 +338,7 @@ appA = ('<ul class="pt-g3 pt-appa">' + "".join(f'<li class="klw-card"{cv(t)}><di
                                               + "".join(f'<li><span class="pt-appa__n">{k + 1:02d}</span><span>{x}</span></li>' for k, x in enumerate(bs)) + "</ol></li>"
                                               for i, t, nm, bs in apps) + "</ul>")
 sec("applications", head("Training where work actually happens", two("Workplace", "applications"), "See how corporate training creates real impact across different teams and functions in your organisation.")
-    + appA
-    + gband("msgs", "Training for every team.", "Tell us which teams you want to develop, and we’ll show how the training applies to their work.", "Discuss your use cases", CONTACT))
+    + appA)
 
 # ================================================================ §11 PORTUGAL CONTEXT: the photo with the places on it left · 4 cards + 2 fact tiles right (the leadership draft's option B); no map
 local = [("factory", "olive", "Industry-relevant examples", "Scenarios drawn from Portuguese workplaces and business contexts."),
@@ -404,7 +411,7 @@ sec("custom", head("Consistency where it matters", two("Standard vs", "customise
        + "".join(f'<li{cv(t)}><span class="pt-wb__c">{dic(i, 30, "#05284A")}<i>{k + 1}</i></span><h4>{nm}</h4><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(ways))
        + f'</ol><p class="pt-wb__b">{ext(CUSTOM, "Discuss customised training " + I("arrow", 18), "klw-gband__btn pt-wb__btn")}</p></div>'))
 
-# ================================================================ §15 FACILITATORS: 6 cards 3 × 2 (icon left · title · line) + card band
+# ================================================================ §15 FACILITATORS: 6 cards 3 × 2 (icon left · title · line) + the band's words as a plain row (U39, Tweaks 1)
 crit = [("cap", "sky", "Subject expertise", "Deep knowledge of the course topic, its models and good practice."),
         ("briefcase", "olive", "Workplace experience", "Real-world experience of the work your people do every day."),
         ("msgs", "coral", "Skilled at creating impact", "Engaging, inclusive and practical facilitation, onsite or online."),
@@ -414,7 +421,7 @@ crit = [("cap", "sky", "Subject expertise", "Deep knowledge of the course topic,
 sec("facilitators", head("The right expertise for the requirement", two("Expert", "facilitators"),
                          "We match your programme with experienced facilitators who bring the right blend of subject expertise, workplace experience and industry knowledge.")
     + '<ul class="pt-g3 pt-facs">' + "".join(f"<li class='klw-card pt-fac'{cv(t)}>{bic(i, t, 38)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in crit) + "</ul>"
-    + gband("users", "We match the right facilitators to your goals.", "Tell us about your team and objectives, and we’ll recommend the best facilitators for your programme.", "Find the right facilitator", CONTACT))
+    + act("We match the right facilitators to your goals.", "Tell us about your team and objectives, and we’ll recommend the best facilitators for your programme.", "Find the right facilitator", CONTACT))
 
 # ================================================================ §16 TESTIMONIALS: the leadership draft's 3 real knowlesti.sg reviews, word for word
 revs = [("sky", "Singapore Institute of Management", "Good if can also tailor to the level of participants in the workshop (similar to how it was conducted today). The trainer is very flexible!"),
@@ -429,7 +436,7 @@ sec("testimonials", head("What our clients say", two("Client", "testimonials"), 
     + '<ul class="pt-g3 pt-rvs">' + "".join(rev(*r) for r in revs) + "</ul>"
     + f'<p class="pt-more">{ext(REVIEWS, "Read all reviews " + I("arrow", 18), "pt-go")}</p>')
 
-# ================================================================ §17 TRAINING IN PRACTICE: 3 example programmes, a Style D banner head each (no results claimed)
+# ================================================================ §17 TRAINING IN PRACTICE: 3 example programmes, a Style D banner head each (no results claimed) + card band (Tweaks 1)
 prac = [("factory", "Manufacturing: joining up production teams",
          "Production, quality and logistics teams work in silos, so the same problems pass between them.",
          "Supervisors and team members from each function, trained together in mixed groups.",
@@ -452,7 +459,8 @@ def case(icon, nm, *vals):
     return f'<li class="klw-card pt-cs">{ca.banner(icon, CASE_PAL, "city", tag="Example programme")}<h3>{nm}</h3>{rows_}</li>'
 sec("practice", head("From learning need to workplace action", two("Training in", "practice"),
                      "Examples of how a corporate training programme can be shaped around an organisation’s challenge. Illustrations of our approach, not client case studies.")
-    + '<ul class="pt-css">' + "".join(case(*p) for p in prac) + "</ul>")
+    + '<ul class="pt-css">' + "".join(case(*p) for p in prac) + "</ul>"
+    + gband("target", "Plan a programme like these.", "Tell us about your challenge, your team and your workplace, and we’ll shape a corporate training programme around them.", "Plan your programme", CONTACT))
 
 # ================================================================ §18 INSIGHTS: 5 cards (icon · title · line), no links
 ins = [("tools", "gold", "Skills fade without practice", "Learning sticks when people use it at work within days of the course."),
@@ -542,6 +550,21 @@ OWN = r"""
  .mc-page .mc-dir .pt-dir__a{width:auto;height:auto;grid-template-columns:auto auto;white-space:nowrap}
  .mc-page .mc-dir .pt-dir__c b{font-size:16.5px}}
 @container klw (max-width:420px){.mc-page .mc-dir .pt-dir__list{grid-auto-rows:104px}}
+/* Tweaks 1 (user, 2026-12-08) */
+/* §4 popular: larger course titles, every one on two lines */
+.mc-page .pt-fc__t{font-size:22px;line-height:1.22}
+.mc-page .pt-fc__t .mc-fl{display:block}
+/* U39: a band's words + button as a plain centred row (§15), the bands 2-3 sections apart (§3 · §6 · §9 · §13 · §17) */
+.mc-page .mc-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 24px;max-width:980px;margin:32px auto 0;text-align:center}
+.mc-page .mc-act p{margin:0;font-size:16.5px;line-height:1.55;color:@ink@}
+.mc-page .mc-act b{color:@deep@;font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800}
+.mc-page .mc-act__btn{gap:8px;border:2px solid @deep@;background:transparent;color:@deep@!important}
+.mc-page .mc-act__btn:hover{background:@deep@;color:#fff!important}
+.mc-page .mc-act__btn:focus-visible{outline:2px solid @coral@;outline-offset:2px}
+@container klw (max-width:420px){.mc-page .mc-act__btn{width:100%}}
+/* §21 CTA: the photo starts 56px lower (the people further down), its top edge fading into the navy */
+.mc-page .pt-cta__ph{top:56px}
+.mc-page .pt-cta__ph img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 72px);mask-image:linear-gradient(180deg,transparent 0,#000 72px)}
 """
 for k, v in V.items():
     OWN = OWN.replace(f"@{k}@", v)

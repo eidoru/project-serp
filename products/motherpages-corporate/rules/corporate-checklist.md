@@ -41,6 +41,11 @@ domain's leadership page (`CORPORATE-PAGE.md` → About the look). The starter b
 | — | `mc-enquire` | **Enquiry** (enquiry) | the leadership enquiry block: form card (the domain's **corporate form**) + deep panel (3 real facts: [N] courses · [K] categories · 3 ways to train; "What happens next" 4 steps; email + quick reply; no phone line) |
 | — | — | **Footer** | the site's own footer where it is the global KTI footer (Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
 
+Card bands (D8) sit **2–3 sections apart, never in adjacent sections, none in the FAQ** (U39; user, Portugal corporate
+Tweaks 1, 2026-12-08: *"Make sure the card bands are not adjacent to each other and have a spacing between 2-3 sections.
+But don't add a card band in the FAQ section."*). The bands named per section above are candidates: keep e.g. §3 · §6 ·
+§9 · §13 · §17; a section between them keeps its button as a plain centred row (Portugal builder: `act()`).
+
 ## Photos (2, `shared/rules/fidelity.md`)
 Hero (IMG-01) · CTA band (IMG-02). Icons are inline SVG: line icons from the leadership builder, card icons from
 `shared/tools/kti_cardart.py`'s library (white + amber on the deep strip). Hidden on phones ≤767px.
