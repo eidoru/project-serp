@@ -97,6 +97,12 @@ References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk
 - The email: recipient `contact@knowlesti.sg`, the subject above, the brand-coloured HTML body of the reference form
   (label, title, one row per field, the page title and page link). Forminator posts `page_id` and `current_url` itself, so
   no hidden fields are needed.
+  **Never Forminator's bare `{all_fields}`** (user, Montenegro Contact page, 2026-12-08: the numbered list "currently
+  looks like" this, "make sure its design is similar to the ones we have in other webpages"): a form found with it gets
+  the domain's own house body (copy the colours from that domain's Customized form) with one row per field, the form's own
+  labels. **Only the email body changes → edit it in place** (form → Email Notifications → the notification → *Code* tab →
+  paste → Publish Changes; the fields, subject, recipient and sender stay), then re-export and check: no new form, no
+  shortcode swap ("Changing a live form" above is for field changes).
 
 ## Testing
 **The user tests the enquiry form, outside the runs** (user, 2026-11-26). The agent sends no test enquiry, never ticks a
