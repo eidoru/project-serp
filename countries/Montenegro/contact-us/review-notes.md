@@ -17,3 +17,16 @@ webpages. Don't change the form details, just the email response"* (the test ema
      imported form: only the email changed, so the page keeps form 6619 and its entries. Re-export: 1 notification,
      body 3,016 characters (TinyMCE added `<tbody>` only), no `{all_fields}`; export sha d5e12700ef4b8332.
    - The page itself was not touched.
+
+2. **Follow-up: the country prefix on Contact Number** (user: *"the Contact Number field does not have the country
+   specific prefix as seen in other forms of this nature"*). A field change, so by the rule (`shared/rules/forms.md` →
+   Changing a live form): 6619 exported → field `text-2` (text) replaced in place in the order by `phone-1` (Phone,
+   International validation, default country `me`, placeholder "67 123 456" as the Customized form 5939, label and
+   required message kept) → the email's Contact Number row now `{phone-1}` → imported as **6640** (same name), re-export
+   identical but for Forminator's own bookkeeping. 6619 stays in Forminator untouched (its entries too).
+   - Live page **62** backed up first (`live-page.html`, rawSha c7e5ecf1e534ce63), then one REST save:
+     `[forminator_form id="6619"]` → `6640`, and after the error-message rule the Customized page's phone-picker CSS
+     under `.meu .ct-form` (`.iti` block, flag button no background, dial code ink 15.5px, number padded 92px) → rawSha
+     **7ed146cd49b2ee93**, read back identical.
+   - Checked live: flag ME, +382, the field as wide and tall as Email (296×49 at 1440, 287×49 at 375), dial code centred
+     on the number, reCAPTCHA shows, no sideways scroll at 375.

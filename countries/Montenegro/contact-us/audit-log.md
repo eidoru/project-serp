@@ -7,3 +7,4 @@ Contact" draft, page 6638, sits on the site). `countries/Montenegro/DOMAIN.md` d
 | # | Date | Stage | What | Website |
 |---|---|---|---|---|
 | 1 | 2026-12-08 | 3 | Tweaks 1: form 6619's Admin Email body `{all_fields}` + "Sent from" → the site's house HTML email (as Customized form 5939: teal eyebrow, navy title, red top rule, one row per field, Page and Page Link); edited in place (Email Notifications → Code), fields, subject, recipient, sender unchanged; re-export checked (1 notification, no `{all_fields}`); page not touched | live (form) |
+| 2 | 2026-12-08 | 3 | Tweaks 1 follow-up: page 62 backed up → `live-page.html` (rawSha c7e5ecf1e534ce63); Contact Number text field → Phone field (international, ME, +382, "67 123 456"): 6619 exported, `text-2` → `phone-1` (email row too), imported as form **6640**, re-export matches; page 62: shortcode 6619 → 6640 + 4 `.iti` CSS rules (as the Customized page) → rawSha 7ed146cd49b2ee93; checked at 1440 and 375 | live |
