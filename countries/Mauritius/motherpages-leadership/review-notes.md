@@ -20,7 +20,7 @@ List (user, 7 items) and what changed:
    (cards with labels), as before. **Pick one** next round.
 6. *§17 practice: "Remove the rounded border and span the page width"* → done, and for every tinted section: shared rule
    U38 (Portugal, 2026-12-08) says floating rounded panels are fixed at the page's next tweak round, so all the
-   `klw-sec--tint` sections now run edge to edge with square corners; the card bands' corners are square too (U38).
+   `klw-sec--tint` sections now run edge to edge with square corners (the bands' corners: see the follow-up).
 7. *§17: "Replace the image in klw card with SVG icon"* → each card's photo is now a tinted head with the sector's icon
    tile (factory, layers, sprout) and the sector name; IMG-03…05 leave the page (3 stand-ins left: hero, local, CTA).
 
@@ -34,8 +34,12 @@ Written down: `DESIGN.md` (bands, footer, hero, §12, §17, panels); `section-ma
 `products/motherpages-leadership/rules/leadership-checklist.md` (card bands never in adjacent sections);
 `shared/rules/design-rules.md` U39 (card bands 2–3 sections apart; the plain row instead). One-off: items 3, 4, 7.
 
-Still open (each with its default):
-1. Formats header row: A · B · C (default: A).
+Follow-up (user, 2026-12-08: *"Option B for Programme formats. Also, all card bands should have rounded corners."*):
+formats keep **option B** (colour-coded column heads); A, C and the labels removed. Card bands rounded, 16px (12px
+inside), as U38 now says (changed the same day in the Portugal session); the tinted sections stay square, edge to edge.
+`kti.elPut` b7c79e5cc9dd38b5 → ee26b6ed66c1a5a6 → **a2159650a00617f6**; `kti.report` clean at 5 widths (the footer's 2 × 2 at 768 on purpose); 31 links timed out (522) in the burst and all answered 200 on a re-check.
+
+Still open: nothing.
 
 ## Tweaks 3 (2026-12-04) · session *MP Leadership Training · Tweaks 2* (the same session) · draft 31314, sha 6cf6ec9a20954b2c
 

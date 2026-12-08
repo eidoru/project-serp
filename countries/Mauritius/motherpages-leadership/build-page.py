@@ -398,10 +398,9 @@ def frow(i, t, nm, du, bf, dl, kb_):
             f'<td data-l="Delivery">{chips}</td><td data-l="Key benefit"><span class="mu-kb">{I("check", 18)}{kb_}</span></td></tr>')
 sec("formats", head("Match the format to the outcome", "Programme formats & duration",
         f"Flexible programme formats to suit your objectives, team availability and business priorities in {COUNTRY}.")
-    + "".join(f'<p class="ml-opt">Option {k} · {lab}</p><div class="klw-cmp klw-fmt ml-fh{k.lower()}"><table><thead><tr>'
-              + "".join(f'<th{cv(t)}><span>{I(i, 20)}{x}</span></th>' for i, t, x in fh)
-              + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
-              for k, lab in [("A", "navy header bar"), ("B", "colour-coded column heads"), ("C", "tinted label pills")])
+    # Tweaks 4 (user, 2026-12-08: "Redesign the header row in the table"; picked option B of three): colour-coded column heads
+    + '<div class="klw-cmp klw-fmt ml-fhb"><table><thead><tr>' + "".join(f'<th{cv(t)}><span>{I(i, 20)}{x}</span></th>' for i, t, x in fh)
+    + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
     + gband("compass", "Help me choose the right format.", "Not sure which format fits your goals, team or schedule? We’ll help you find the best option for your organisation.", "Get a format recommendation", CONTACT),
     "klw-sec klw-sec--tint")
 
@@ -1110,24 +1109,17 @@ body:has(.ml-page){overflow-x:hidden}
 .ml-page .ml-act b{color:#072346;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800}
 .ml-page .ml-act .mu-btn{gap:8px}
 @container klw (max-width:767px){.ml-page .ml-act .mu-btn{width:100%;white-space:normal;height:auto;min-height:52px;padding:12px 20px}}
-/* §13 formats: the header row, 3 options */
-.ml-page .ml-opt{margin:32px 0 10px;font:800 13px/1.3 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c9452a}
-.ml-page .klw-head+.ml-opt{margin-top:8px}
+/* §13 formats: the header row, option B (colour-coded column heads; the user's pick of three) */
 .ml-page .klw-fmt thead th{vertical-align:middle;text-align:left;font-size:15px;line-height:1.3}
 .ml-page .klw-fmt thead th>span{display:flex;align-items:center;gap:10px}
 .ml-page .klw-fmt thead th svg{flex:none}
-.ml-page .ml-fha thead th{background:#072346;color:#fff;border-bottom:3px solid #c9452a;padding:18px 16px}
-.ml-page .ml-fha thead th+th{border-left:1px solid rgba(255,255,255,.14)}
-.ml-page .ml-fha thead th svg{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .ml-page .ml-fhb thead th{background:color-mix(in srgb,var(--c) 8%,#fff);color:#0a1a33;box-shadow:inset 0 4px 0 var(--c);padding:20px 16px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .ml-page .ml-fhb thead th svg{color:var(--c)}
-.ml-page .ml-fhc thead th{background:#fff;padding:16px 12px 14px;border-left:0!important;border-bottom:2px solid #072346}
-.ml-page .ml-fhc thead th>span{display:inline-flex;padding:9px 16px 9px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);color:#0a1a33;font-size:14.5px;white-space:nowrap}
-.ml-page .ml-fhc thead th svg{color:var(--c)}
 /* general · U38 (shared rule, 2026-12-08; user here: §17 "Remove the rounded border and span the page width"): every tinted
-   section spans the page with square corners (no floating panel); card bands keep the content width, square corners */
+   section spans the page with square corners (no floating panel); card bands keep the content width, rounded 16px
+   (U38; user, 2026-12-08: "all card bands should have rounded corners") */
 .ml-page .klw-sec.klw-sec--tint{margin:0;border:0;border-radius:0;box-shadow:none}
-.ml-page .klw-gband,.ml-page .klw-gband__in{border-radius:0}
+.ml-page .klw-gband{border-radius:16px}.ml-page .klw-gband__in{border-radius:12px}   /* U38: 16px, the cards' radius */
 /* §17 practice: the card head is an icon tile, not a photo */
 .ml-page .mu-case__hd{display:flex;align-items:center;gap:14px;padding:20px 22px;background:color-mix(in srgb,var(--c) 9%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
 .ml-page .mu-case__hd .mu-ic{background:#fff}
