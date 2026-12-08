@@ -209,7 +209,7 @@ sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 3
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses in {COUNTRY}</span></h1>
 <p class="pt-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="pt-hero__p">Practical, business-focused leadership training from Knowles Training Institute, designed for organisations in {COUNTRY} and available both online and face to face.</p>
-<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a>{ext(CONTACT, "Help me choose a course", "pt-btn pt-btn--light")}</div></div>
+<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a>{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div></div>
 <ul class="pt-htiles">{"".join(f'<li>{I(i, 28)}<span><b>{a}</b><small>{b}</small></span></li>' for i, a, b in htiles)}</ul></div>''',
     "klw-sec pt-hero", wrap=False)
 
@@ -218,7 +218,7 @@ caps = [("flag", "coral", "Lead", "yourself"), ("users", "sky", "Lead", "a team"
 facts = [("target", "coral", "Best for", "Individuals, team leads, managers and emerging leaders across functions."),
          ("flag", "gold", "Common goals", "Build leadership capability, improve team performance and drive business results."),
          ("chart", "teal", "Learning levels", "Foundation, Intermediate and Advanced."),
-         ("cal", "sky", "Typical duration", "Half a day to 5 days, with flexible options to fit your schedule."),
+         ("cal", "sky", "Typical duration", "Half a day to 5 days, with flexible options to fit your schedule."),
          ("monitor", "teal", "Delivery options", f"Onsite in {COUNTRY}, virtual (live online) or blended."),
          ("sliders", "navy", "Customisation", "Tailored to your organisation’s goals, industry and leadership context.")]
 sec("what", f'''<div class="pt-what"><div class="pt-what__txt">{head("What is leadership training for organisations?")}
@@ -226,7 +226,7 @@ sec("what", f'''<div class="pt-what"><div class="pt-what__txt">{head("What is le
 <p>At Knowles Training Institute, our leadership training courses in {COUNTRY} are designed for real business challenges, helping organisations develop confident, capable and future-ready leaders at every level.</p></div>
 <ul class="pt-caps">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 40)}<h3><span>{a}</span> <span>{b}</span></h3></li>' for i, t, a, b in caps)}</ul></div>
 <ul class="pt-facts klw-card">{"".join(f'<li{cv(t)}>{bic(i, t, 32)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
-<p class="pt-avail"><a href="#ml-catalogue">{I("layers", 22)}<span>Explore our {N} leadership training courses in {COUNTRY} across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''')
+<p class="pt-avail"><a href="#ml-catalogue">{I("layers", 22)}<span>Explore our leadership training courses in {COUNTRY} across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS: 6 cards (bare icon left · solid tag · problem · line · a real course)
 probs = [("users", "sky", "Leadership effectiveness", "My team has capable people, but they’re not leading at their best.", "Build confidence, clarity and practical leadership skills across your team.", "Foundations of Leadership"),
@@ -327,7 +327,7 @@ skills = [("user", "sky", "Foundation", "Self-leadership", "Build self-awareness
 sec("skills", head("Skills and capabilities developed")
     + '<ul class="pt-skills">' + "".join(f'<li class="klw-card pt-skill"{cv(t)}>{bic(i, t, 40)}<h3>{nm}</h3><p>{d}</p>{lvchip(lv)}</li>' for i, t, lv, nm, d in skills) + "</ul>"
     + gband("book", "From knowledge to capability.", "Build practical leadership skills, apply them in real work, and create lasting impact for yourself, your team and your organisation.",
-            "Explore leadership courses", "#ml-catalogue", extra=f'<span class="pt-band__ph" data-img="BG-01">{pic("BG-01", "70% 60%")}</span>').replace("pt-band", "pt-band pt-band--ph", 1))
+            "Browse all courses", "#ml-catalogue", extra=f'<span class="pt-band__ph" data-img="BG-01">{pic("BG-01", "70% 60%")}</span>').replace("pt-band", "pt-band pt-band--ph", 1))
 
 # ================================================================ §10 APPLICATIONS: 6 cards (icon + title, 4 ticks) + a cream band
 apps = [("users", "sky", "HR", ["Build leadership capability across HR and people teams", "Lead change and cultural initiatives", "Strengthen manager coaching and feedback skills", "Support talent development and succession"]),
@@ -346,7 +346,7 @@ local = [("factory", "olive", "Industry-relevant examples", "Scenarios drawn fro
          ("users", "teal", "Leading across cultures", "Build leadership skills for diverse and multicultural teams."),
          ("network", "teal", "Experienced facilitators", "Facilitators who understand the Portuguese business context and culture."),
          ("pin", "gold", "Regional reach", f"Training in Lisbon, Porto and across {COUNTRY}, onsite or virtually.")]
-ltiles = [("sky", str(N), "leadership courses"), ("olive", str(len(CITIES)), f"places across {COUNTRY}")]
+ltiles = [("olive", str(len(CITIES)), f"places across {COUNTRY}"), ("sky", "Live online", "or face to face, as you prefer")]   # one fact, one place: the 44 count is in the hero and the catalogue
 PLACES = ["Lisbon", "Porto", "Braga", "Coimbra", "Funchal", "Faro", "Aveiro", "Setúbal", "Évora", "Ponta Delgada"]   # as Mauritius after its Tweaks 1: the main towns + the count
 assert all(x in CITIES for x in PLACES), [x for x in PLACES if x not in CITIES]
 sec("local", f'''<div class="klw-wrap">{head(f"Leadership training in the {COUNTRY} context", f"Practical, relevant leadership training, designed for organisations and leaders operating in {COUNTRY}.")}</div>
@@ -363,7 +363,7 @@ dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the �
           ("target", "teal", "Apply", "Put the learning into context with your own goals and team."),
           ("chart", "olive", "Reflect and improve", "Review key takeaways, get feedback and create a clear plan for continued growth.")]
 expect = ["Practical, relevant and business-focused learning", "Interactive and engaging sessions", "Real examples and tools you can use straight away",
-          "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "A reply within 1 working day",
+          "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "Courses at every level, Foundation to Advanced",
           "Clear course and level recommendations"]
 sec("delivery", head("How this training is delivered", "A practical, hands-on learning experience that builds real leadership capability and puts it into action.")
     + '<ol class="pt-dsteps">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<h3>{nm}</h3><p>{d}</p>'
@@ -371,12 +371,12 @@ sec("delivery", head("How this training is delivered", "A practical, hands-on le
     + f'<div class="klw-card pt-expect"><h3>{bic("doc", "sky", 28)}What you can expect</h3><ul>' + "".join(f"<li>{I('check', 18)}<span>{x}</span></li>" for x in expect) + "</ul></div>")
 
 # ================================================================ §13 FORMATS: the mock-up's table, a navy head row with icons; no prices
-fmts = [("coffee", "gold", "Lunch and learn", "30–60 minutes", "Quick, focused learning on a specific topic.", "ov", ["High-impact, low time commitment.", "Great for building awareness."]),
-        ("clock", "gold", "Half-day", "3–4 hours", "Building practical skills with time to apply.", "ovb", ["Focused, practical and interactive.", "Minimal time away from core work."]),
-        ("cal", "gold", "1-day", "6–7 hours", "Developing core leadership skills or a key capability.", "ovb", ["Deeper understanding and practice.", "Visible, real-world application."]),
-        ("cal", "gold", "2-day", "2 × 6–7 hours", "More in-depth learning and behaviour change.", "ovb", ["Greater depth, practice and feedback.", "Stronger, more lasting impact."]),
-        ("layers", "gold", "Multi-session", "3–6 sessions<small>over weeks</small>", "Sustained development, practice and real-world application.", "ovb", ["Build, apply and reinforce learning.", "Drives meaningful, lasting change."]),
-        ("sliders", "gold", "Custom pathway", "Flexible<small>e.g. 1–12 weeks</small>", "A tailored programme for specific goals, roles or teams.", "ovb", ["Fully aligned to your context and goals.", "Maximum relevance and business impact."])]
+fmts = [("coffee", "gold", "Lunch and learn", "30–60 minutes", "Quick, focused learning on a specific topic.", "ov", ["High-impact, low time commitment.", "Great for building awareness."]),
+        ("clock", "gold", "Half-day", "3–4 hours", "Building practical skills with time to apply.", "ovb", ["Focused, practical and interactive.", "Minimal time away from core work."]),
+        ("cal", "gold", "1-day", "6–7 hours", "Developing core leadership skills or a key capability.", "ovb", ["Deeper understanding and practice.", "Visible, real-world application."]),
+        ("cal", "gold", "2-day", "2 × 6–7 hours", "More in-depth learning and behaviour change.", "ovb", ["Greater depth, practice and feedback.", "Stronger, more lasting impact."]),
+        ("layers", "gold", "Multi-session", "3–6 sessions<small>over weeks</small>", "Sustained development, practice and real-world application.", "ovb", ["Build, apply and reinforce learning.", "Drives meaningful, lasting change."]),
+        ("sliders", "gold", "Custom pathway", "Flexible<small>e.g. 1–12 weeks</small>", "A tailored programme for specific goals, roles or teams.", "ovb", ["Fully aligned to your context and goals.", "Maximum relevance and business impact."])]
 DEL = {"o": "Onsite", "v": "Virtual", "b": "Blended"}
 fh = [("cal", "Programme format"), ("clock", "Duration"), ("users", "Best for"), ("monitor", "Delivery options"), ("star", "Key benefits")]
 def frow(i, t, nm, du, bf, dl, kbs):
@@ -386,7 +386,7 @@ def frow(i, t, nm, du, bf, dl, kbs):
 sec("formats", head("Programme formats and duration")
     + '<div class="klw-cmp klw-fmt pt-fmtt"><table><thead><tr>' + "".join(f'<th scope="col"><span>{I(i, 20)}{x}</span></th>' for i, x in fh)
     + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
-    + gband("signpost", "Help me choose the right format", "Tell us about your goals, team and timeline, and we’ll recommend the best programme format for you.", "Help me choose the right format", CONTACT))
+    + gband("signpost", "Help me choose the right format", "Tell us about your goals, team and timeline, and we’ll recommend the best programme format for you.", "Help me choose a format", CONTACT))
 
 # ================================================================ §14 STANDARD VS CUSTOMISED: 2 panels (pale blue · pale cream) + a strip of 5 icon steps and the coral button
 std = ["Proven leadership frameworks and core models.", "Best practice content, tools and practical exercises.", "High-quality learning design and participant materials.",
@@ -397,7 +397,7 @@ ways = [("target", "coral", "Contextualise"), ("user", "sky", "Personalise"), ("
 def stdbox(title, icon, t, k, items):
     return (f'<div class="klw-card pt-std__box pt-std__box--{k}"{cv(t)}><div class="pt-std__h">{bic(icon, t, 40)}<h3>{title}</h3></div><ul>'
             + "".join(f"<li>{I('check', 20)}<span>{x}</span></li>" for x in items) + "</ul></div>")
-wlabel = f'Discuss customised training {I("arrow", 18)}'
+wlabel = f'Discuss customisation {I("arrow", 18)}'
 sec("custom", head("Standard vs customised")
     + f'<div class="pt-std">{stdbox("What stays standard", "layers", "sky", "s", std)}{stdbox("What we customise", "sliders", "olive", "c", cus)}</div>'
     + '<div class="pt-ways klw-card"><ul>' + "".join(f"<li{cv(t)}>{bic(i, t, 38)}<b>{nm}</b></li>" for i, t, nm in ways) + "</ul>"
@@ -412,7 +412,7 @@ crit = [("cap", "sky", "Deep leadership expertise", "Experienced professionals w
         ("sprout", "olive", "A collaborative partner", "Working with you to ensure relevance, engagement and lasting impact for your organisation.")]
 sec("facilitators", head("Expert facilitators")
     + '<ul class="pt-g3 pt-facs">' + "".join(f"<li class='klw-card pt-fac'{cv(t)}>{bic(i, t, 38)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in crit) + "</ul>"
-    + gband("users", "We match the right facilitators to your goals.", "Tell us about your team and objectives, and we’ll recommend the best facilitators for your leadership training.", "Find the right facilitator", CONTACT))
+    + gband("users", "We match the right facilitators to your goals.", "Tell us about your team and objectives, and we’ll recommend the best facilitators for your leadership training.", "Find a facilitator", CONTACT))
 
 # ================================================================ §16 TESTIMONIALS: 3 real knowlesti.sg reviews, word for word (this site's Customized page 6596 quotes them, 2026-12-08)
 revs = [("sky", "Singapore Institute of Management", "Good if can also tailor to the level of participants in the workshop (similar to how it was conducted today). The trainer is very flexible!"),
@@ -453,7 +453,7 @@ sec("practice", head("Training in practice", "Examples of how a leadership progr
 
 # ================================================================ §18 INSIGHTS: 5 cards (icon · title · line), no links (no real articles)
 ins = [("bulb", "gold", "Leading change with confidence", "Practical ways to guide your team through change and uncertainty."),
-       ("users", "sky", "Building high-performing teams", "Key leadership behaviours that unlock teamwork, trust and results."),
+       ("users", "sky", "Building high-performing teams", "Key leadership behaviours that build teamwork, trust and results."),
        ("chart", "olive", "Developing the next generation", "How to identify, grow and prepare future leaders in your organisation."),
        ("msg", "teal", "Communicating with impact", "Simple, practical techniques to be clearer, more influential and more engaging."),
        ("sprout", "coral", "Sustainable leadership", "Leading people and performance with a long-term, people-focused mindset.")]
@@ -476,11 +476,11 @@ QA = [
  ("What is leadership training?", "It is a structured learning programme that builds the mindset, skills and behaviours needed to lead yourself, your team and the wider organisation more effectively."),
  ("Who is leadership training for?", "Anyone who leads people or work: new and aspiring leaders, established managers and team leaders, and senior leaders and executives. Our courses are grouped into Foundation, Intermediate and Advanced levels, so each group gets the right depth."),
  ("What skills does it develop?", "Self-leadership, communication, coaching and feedback, delegation, decision-making, collaboration and leading change, practised through tools and exercises you can apply to real work straight away."),
- ("How do I choose the right course?", "Start with your goals, your team’s current capability and the skills you want to strengthen. Tell us about them through our Contact page and we will get back to you in less than 1 working day with the courses and level that fit."),
+ ("How do I choose the right course?", "Start with your goals, your team’s current capability and the skills you want to strengthen. Tell us about them through our Contact page and we will recommend the courses and level that fit."),
  ("What if we have specific challenges?", "Every course can be contextualised to meet your organisation’s training needs, with examples, scenarios and activities from your industry, and aligned to your goals. For a programme built entirely around your organisation, see our customised corporate training."),
  ("How is it different from management training?", "Leadership training focuses on influence, direction and bringing people with you, while management training is more about planning, organising and day-to-day execution. Most managers need both."),
  ("Do you offer different levels, and how do we know which is right?", "Yes. Courses are marked Foundation (new and aspiring leaders), Intermediate (established managers) or Advanced (senior leaders and executives). Choose by your participants’ experience and responsibilities, or ask us and we will recommend the right level."),
- ("What affects the cost?", "The format and duration, the number of participants and how much customisation you need. Send us your requirements and we will reply with a tailored quote in less than 1 working day."),
+ ("What affects the cost?", "The format and duration, the number of participants and how much customisation you need. Send us your requirements and we will reply with a tailored quote."),
  ("Can you deliver training at our premises?", f"Yes. Our courses are available both online and face to face: onsite at your premises in {len(CITIES)} places across {COUNTRY}, including Lisbon, Porto, Braga, Coimbra and Faro, virtually (live online) or as a blended programme."),
  ("What are the booking steps?", "Tell us your goals, team size, preferred format and dates through our Contact page. We get back to you in less than 1 working day with recommendations, then agree the programme, the dates and the delivery details with you.")]
 assert len(QA) == 10
@@ -493,13 +493,13 @@ sec("faq", head("Frequently asked questions", f"Find quick answers to common que
     "klw-sec ml-faqsec")
 
 # ================================================================ §21 CTA: navy band, centred serif H2, 3 points, coral + white-outline buttons (no arrows, U32), 4 service points; Lisbon rooftops left and right
-cpts = [("layers", f"{N} leadership courses"), ("target", "Practical and relevant"), ("star", "Experienced facilitators")]
+cpts = [("layers", "Every level, Foundation to Advanced"), ("target", "Practical and relevant"), ("star", "Experienced facilitators")]
 serv = [("zap", "Fast response"), ("check", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
 sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--l" data-img="BG-02">{pic("BG-02", "8% 60%")}</div><div class="pt-cta__ph pt-cta__ph--r">{pic("BG-02", "92% 60%")}</div>
 <div class="klw-wrap pt-cta__in"><h2>Build stronger leaders with leadership training in {COUNTRY}</h2>
 <p>Develop the leadership capability, confidence and performance your organisation needs to grow, adapt and succeed in {COUNTRY}’s dynamic business environment.</p>
 <ul class="pt-cpts">{"".join(f"<li>{I(i, 26)}<span>{x}</span></li>" for i, x in cpts)}</ul>
-<div class="pt-btns pt-ctas">{ext(HUB, "Explore our corporate training courses", "pt-btn pt-btn--fill")}{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div>
+<div class="pt-btns pt-ctas">{ext(HUB, "Explore corporate courses", "pt-btn pt-btn--fill")}{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div>
 <ul class="pt-serv">{"".join(f"<li>{I(i, 20)}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 
@@ -508,6 +508,13 @@ ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compa
          "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="ml-([a-z]+)"', h).group(1)
 assert [_id(h) for h in H1] == ORDER, [_id(h) for h in H1]
+# U37 (2026-12-08): never one background for every section. Navy hero · then plain (the cream page) and a panel by turns,
+# the panels pale azulejo blue (b) or warm sand (s), never two of a kind in a row · navy CTA
+PANEL = {"problems": "b", "catalogue": "s", "compare": "b", "skills": "s", "local": "b", "formats": "s", "facilitators": "b",
+         "practice": "s", "related": "b"}
+H1[:] = [h.replace('class="klw-sec', f'class="klw-sec pt-panel pt-panel--{PANEL[_id(h)]}', 1) if _id(h) in PANEL else h for h in H1]
+_k = [PANEL.get(i, "n" if i in ("hero", "cta") else "p") for i in ORDER]
+assert all(a != b for a, b in zip(_k, _k[1:])), _k
 
 
 # ================================================================ CSS: the reference stylesheet, recoloured to the Portugal palette (DESIGN.md)
@@ -563,7 +570,7 @@ TILE = 'url("data:image/svg+xml,' + quote(TILE_SVG, safe=" =:/'.,-()") + '")'
 NG = r"""
 /* ---------------------------------------------------------------- the starter's layer (its round 3, 2026-12-02), recoloured to Portugal (from Mauritius's copy, its colours swapped) */
 html:has(.ml-page){scroll-behavior:smooth}
-body:has(.ml-page){overflow-x:hidden}
+body:has(.ml-page){overflow-x:clip}
 .ml-page .klw-sec,.ml-page .kaf-req{scroll-margin-top:90px}
 .ml-page .klw-grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#c4542c}
 .ml-page .klw-hero h1 span,.ml-page .kaf-cta h2 span,.ml-page .kaf-req__panel h3 span{color:#f2b94b}
@@ -1200,6 +1207,59 @@ body:has(.ml-page){overflow-x:hidden}
 @container klw (max-width:1300px){.ml-page .pt-cta__ph{width:15cqw}}
 @container klw (max-width:1100px){.ml-page .pt-cta__ph{display:none}}
 @container klw (max-width:767px){.ml-page .pt-ctas{flex-wrap:wrap}.ml-page .pt-cpts li,.ml-page .pt-serv li{padding:0 12px;border-left:0!important}}
+
+/* ---------------------------------------------------------------- U37 (user, 2026-12-08): the sections alternate plain (the cream page) and floating
+   panels inset from the page edges, pale azulejo blue (b) or warm sand (s), never two of a kind in a row; hero and CTA navy */
+.ml-page .pt-panel{margin:0 24px;border:1px solid;border-radius:32px}
+.ml-page .pt-panel--b{border-color:#d6e5f2;background:linear-gradient(180deg,#e7f0f9 0,#f1f6fb 60%,#f5f8fb 100%)}
+.ml-page .pt-panel--s{border-color:#eadfcb;background:linear-gradient(180deg,#f3e9d8 0,#f7f0e5 60%,#f9f4ec 100%)}
+.ml-page .pt-panel--s .pt-band .klw-gband__in{border-color:#ece1cc;background:linear-gradient(100deg,#fff 0,#fdfaf5 100%)}
+.ml-page .pt-localsec.pt-panel{overflow:clip}
+.ml-page .pt-panel .pt-local{padding-right:max(24px,calc((100cqw - 1288px)/2 + 24px))}
+@container klw (max-width:1000px){.ml-page .pt-panel .pt-local{padding:0 24px}}
+@container klw (max-width:767px){.ml-page .pt-panel{margin:0 8px;border-radius:22px}.ml-page .pt-panel .pt-local{padding:0 16px}}
+.ml-page .pt-ltiles li:nth-child(2) b{font-size:28px;line-height:1.15}
+
+/* ---------------------------------------------------------------- craft pass (design-rules.md → C1–C15, 2026-12-08) */
+/* C3: balanced headings, no lone last words in paragraphs; C2: intros at most ~65 characters a line */
+.ml-page h1,.ml-page h2,.ml-page h3{text-wrap:balance}
+.ml-page p,.ml-page li,.ml-page dd,.ml-page blockquote{text-wrap:pretty}
+.ml-page .pt-head .klw-lead,.ml-page .pt-what__txt p,.ml-page .pt-cta__in>p{max-width:65ch}
+/* C2: card text 15px at least */
+.ml-page .pt-prob p,.ml-page .pt-fc__l,.ml-page .pt-cc small,.ml-page .pt-path__d,.ml-page .pt-path ol a,.ml-page .pt-cmp td,.ml-page .pt-jy p,.ml-page .pt-skill p,.ml-page .pt-app li,.ml-page .pt-lcards p,.ml-page .pt-dsteps p,.ml-page .pt-fmtt td,.ml-page .pt-fmtt td li,.ml-page .pt-fac p,.ml-page .pt-case dd,.ml-page .pt-ins p,.ml-page .pt-rel p,.ml-page .pt-facts span,.ml-page .pt-acc__line,.ml-page .pt-ccard__b,.ml-page .pt-legend>span,.ml-page .pt-expect li,.ml-page .pt-outc li{font-size:15px}
+/* C4: one spacing scale (4 · 8 · 12 · 16 · 24 · 32): heading → content 24, intro 12 under the heading, card → card 16, cards → band 24 */
+.ml-page .pt-head{margin-bottom:24px}
+.ml-page .pt-what__txt .pt-head{margin-bottom:16px}
+.ml-page .pt-head .klw-lead{margin-top:12px}
+.ml-page .pt-band{margin-top:24px}
+.ml-page .pt-caps{gap:16px}
+.ml-page .pt-facts{margin-top:24px}
+.ml-page .pt-facts li{padding:16px 24px}
+.ml-page .pt-avail{margin-top:16px}
+.ml-page .pt-skills,.ml-page .pt-ins5{column-gap:16px}
+.ml-page .pt-skill,.ml-page .pt-ins{margin-bottom:16px}
+.ml-page .pt-jys{gap:16px}
+.ml-page .pt-lcards{column-gap:16px}
+.ml-page .pt-lcards li{margin-bottom:16px}
+.ml-page .pt-ltiles{gap:16px;margin-bottom:16px}
+.ml-page .pt-dsteps{column-gap:32px;margin-bottom:16px}
+.ml-page .pt-dsteps__arr{right:-26px}
+.ml-page .pt-std{gap:16px}
+.ml-page .pt-ways{margin-top:16px}
+.ml-page .pt-more{margin-top:24px}
+/* C5: one radius per level (cards 16, panels 32), one resting and one hover shadow, soft */
+.ml-page .pt-band .klw-gband__in,.ml-page .pt-band,.ml-page .pt-acc__it,.ml-page .pt-ltiles li,.ml-page .pt-places{border-radius:16px}
+.ml-page .klw-card,.ml-page .klw-card:hover,.ml-page .pt-band .klw-gband__in,.ml-page .pt-acc__it,.ml-page .pt-acc__it.is-open,.ml-page .pt-fmtt,.ml-page .pt-ltiles li{box-shadow:0 1px 2px rgba(3,41,73,.06),0 8px 24px rgba(3,41,73,.08)}
+.ml-page .pt-caps li:hover,.ml-page .pt-prob:hover,.ml-page .pt-fc:hover,.ml-page .pt-cc:hover,.ml-page .pt-ccard:hover,.ml-page .pt-jy:hover,.ml-page .pt-skill:hover,.ml-page .pt-app:hover,.ml-page .pt-lcards li:hover,.ml-page .pt-dsteps>li:hover,.ml-page .pt-fac:hover,.ml-page .pt-rv:hover,.ml-page .pt-case:hover,.ml-page .pt-ins:hover,.ml-page .pt-rel:hover{box-shadow:0 2px 4px rgba(3,41,73,.06),0 14px 30px color-mix(in srgb,var(--c,#032949) 22%,transparent)}
+/* C8 · C9: focus rings, a pressed state, named transitions on one easing, hover 150–250ms */
+.ml-page .klw-card{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s cubic-bezier(.2,.7,.2,1),border-color .22s cubic-bezier(.2,.7,.2,1)}
+.ml-page a:focus-visible,.ml-page button:focus-visible,.ml-page summary:focus-visible{outline:2px solid #1870bc;outline-offset:2px}
+.ml-page .pt-hero a:focus-visible,.ml-page .pt-cta a:focus-visible,.ml-page .pt-acc__it.is-open .pt-acc__h:focus-visible{outline-color:#fff}
+.ml-page .pt-btn:active,.ml-page .klw-gband__btn:active{transform:translateY(1px)}
+/* C7: a button label never wraps, from 320 to 1920 */
+.ml-page .pt-btn,.ml-page .klw-gband__btn{white-space:nowrap}
+@container klw (max-width:640px){.ml-page .klw-gband__btn{height:52px;min-height:0;padding:0 16px;white-space:nowrap}}
+@container klw (max-width:420px){.ml-page .klw-gband__btn svg{display:none}.ml-page .pt-btn,.ml-page .klw-gband__btn{padding:0 14px;font-size:15px}}
 """
 
 JS = r"""<script>
