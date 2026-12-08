@@ -119,3 +119,35 @@ otherwise; note any other answer here with its date.
 - 2026-12-04 (user): *"Approve, but don't include forms."* Section map approved, every default; no enquiry form or section on the page.
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | Stage 1 (Intake) done 2026-12-08: section map waiting for approval |
+| Page title (= H1) | Lunch & Learn Talks in Mauritius |
+| Live page URL | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ |
+| Live post ID | **49** (publish, title "Lunch Talks in Mauritius", slug `lunch-talks-in-mauritius`, modified 2024-06-05, 215 revisions, rawSha `636f46040edef3d4`; read 2026-12-08); never edited until the user says "push to live" |
+| Live page builder | Elementor (2026-12-08): 8 text-editor, 3 image, 5 spacer widgets + **2 WPForms** (a "Top 33" download form and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1019.96 against a struck price), *What are lunch time talks* ("Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours"), benefits, a keyword list; phone +65 6714 6663. No template set, Astra page-builder layout, title and featured image disabled, no featured image, Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (sha f18af42b70761090, commit bda9b95) |
+| Draft slug | lunch-talks-in-mauritius-draft (free: no page of any status has it, 2026-12-08) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | none yet: imported at the start of Stage 2 (the section map's open question 2: the mock-up's form asks other things). Default: a copy of the leadership form **31313** (Leadership part below; unused there), named and subjected "Lunch Talk Enquiry (Mauritius)". The older Forminator 22551 "KTI Mauritius Lunch Talk Enquiry Form" (built outside this project) is left alone |
+| Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital, which has no talk) → `motherpages-lunch/talk-catalogue.md` (2026-12-08): the same talk set as Portugal, so Portugal's hand-checked areas are used row by row; checked against the backup (the same 232 links) and every link (232/232 answer 200 with content after 1 fix: the hub's Cultural Sensitivity in Business link is a 404, the talk is page 491) |
+| Theme | **the lunch mock-ups' own** (user, 2026-12-08; `~/Downloads/Mauritius motherpages-lunch/Template 1–2.png` → `motherpages-lunch/templates/`): `motherpages-lunch/DESIGN.md` (navy, turquoise, orange, a bright colour per area; Le Morne and a lagoon wave). No theme options, no leadership structure |
+| Map | none (the lunch mock-ups show no map, 2026-12-08) |
+| Published figures | home page (2026-12-08): "500+ Organisations (Trained)", "10+ Locations Across Mauritius", "1500+ Courses", "Onsite, virtual & blended", FAQ "Lunch talks run from 30 to 120 minutes" and "1 to 25 participants"; the hub: "60 minutes long", longer 2, 3 or 4 hours. "50,000+ professionals trained" is published nowhere |
+| Stand-ins (this page) | hero **22378** (`mauritius_corporate_collaboration_right_aligned.webp`, 1672×941: three colleagues at a laptop, a mountain behind) · help panel strip **22287** (`golden_hour_waterfront_marina_in_port_louis.webp`, 1672×941: Port Louis waterfront, no people); neither is on the leadership draft (2026-12-08) |
+| Final images | |
+| Featured image · Yoast | live 49: no featured image; Yoast title, description, keyphrase empty (2026-12-08) |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-08 (user, Intake command): *"/motherpages-lunch Mauritius the template images are in my Downloads folder"*:
+  the 2 mock-ups (`~/Downloads/Mauritius motherpages-lunch/Template 1–2.png`) copied to `motherpages-lunch/templates/`
+  by `new-country.py add-product lunch-mother --templates`, sliced (`templates/sections/`).
+
+---

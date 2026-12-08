@@ -1,0 +1,52 @@
+# Mauritius design system (mauritius.knowlesti.com) · Lunch Mother Page
+
+The current look only. Source: this page's **own mock-ups** (`templates/template-1.png`, `template-2.png`, user
+2026-12-08, from `~/Downloads/Mauritius motherpages-lunch/`; slices in `templates/sections/`). The second lunch mother
+page built from lunch mock-ups (after Portugal). No leadership page is read (`kti_mother` is not used). The section set
+is Portugal's (`products/motherpages-lunch/rules/lunch-mother-checklist.md`); the look below is Mauritius's own.
+
+## Feel
+Bright, clean "topic directory": near-white page (`#F9FBFD`), white cards with soft shadows and ~14px radii, **deep navy**
+headings and buttons, a **turquoise** pill, a **vivid orange** tagline and list numbers, and **one bright colour per
+area** (icons and the count pills cycle cyan, purple, green, orange, blue, pink). Lighter and more colourful than
+Portugal (no tile pattern). **Mauritian motifs:** **Le Morne Brabant** behind the hero's team (the photo) and a
+**turquoise lagoon wave** in the promo tile's corner; the "We're Here to Help" panel is pale aqua with a rising bar chart.
+
+## Fonts
+- Headings (H1, H2, card titles, help-card H3, facts figures, "Get in Touch", "We're Here to Help"): a **heavy geometric
+  sans** (round bowls, flat terminals, tight spacing). Candidates to match at Stage 2 (`shared/rules/layout-rules.md`
+  U31): **Plus Jakarta Sans 800** (named in the theme CSS) · Google Sans Display 700 (requested by the home page) ·
+  Poppins 700. Default: Plus Jakarta Sans 800.
+- Body, buttons, pills, lists, form: **Inter** (loaded by Astra), 400 / 500 / 600 / 700.
+
+## Build values (read by `build-page.py`)
+Measured with `pick-colours.py` on the whole mock-ups and on crops of the buttons, pills, icons and badges (2026-12-08).
+The same keys as Portugal's `VARS` (so one builder serves both), plus `teal` and `aqua`.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"deep": "#07082C", "navy": "#022754", "navy2": "#0A3A73", "blue": "#1554C9", "orange": "#E0560A", "orange2": "#F85F07", "gold": "#FCB441", "cream": "#FFF4DE", "sky": "#4DE3DF", "teal": "#00BFC6", "aqua": "#EEFBFD", "bg": "#F9FBFD", "band": "#F3F7FB", "band2": "#E3F5FA", "line": "#D9DBE4", "ink": "#1A1C2E", "muted": "#4F5363", "white": "#FFFFFF"}` | the page wrapper's colour variables |
+| `AREA` | `{"leadership": "#1D5FD0", "communication": "#924FFB", "feedback": "#FCB441", "networking": "#7533F0", "productivity": "#2FA84F", "learning": "#2B83F5", "mindset": "#7533F0", "wellbeing": "#FD337D", "hr": "#047EF9", "project": "#FE820F", "sales": "#2FA84F", "compliance": "#10B39A", "creativity": "#FCBA07", "technology": "#2B83F5", "customer": "#7533F0", "finance": "#F2A900"}` | each area's icon colour (from the area strip; icon fills only, never text) |
+| `PILL` | `["#0379A8", "#6D28D9", "#2F7D12", "#C2570A", "#1D5FD0", "#C8174A"]` | the count pills' fills, in the mock-up's rotation (cyan, purple, green, orange, blue, pink), darkened for white 12px bold text (≥ 4.5:1) |
+
+Contrast (`shared/rules/design-rules.md`): the tagline orange `#F85F07` is ≈3:1 on the page, so it is used as `orange`
+`#E0560A` (≈3.6:1) for the tagline only because it is large bold text (≥ 24px, 3:1 allowed); list numbers and small
+text use navy or `#C2410C` (5:1). The pill turquoise `#4DE3DF` carries navy text (9.4:1), never white. The mock-up's
+count pills (cyan `#06B7F0`, green `#5EC234`, orange `#FE820F`: 2.3–2.5:1 with white) are drawn in the darker `PILL`
+values. Link blue `#1554C9` (6.4:1).
+
+## One row per section
+| Section | Look |
+|---|---|
+| Hero | two columns on the near-white page: left the turquoise pill (navy text), H1 in deep navy heavy sans (2 lines at 1440), the orange tagline, 2-line intro, a white search field (magnifier left) with a square navy search button, two buttons (filled navy with an arrow, outlined navy with a download icon); right the photo bleeding to the right edge, its **left edge cut on a slant** (top wider than the foot), Le Morne behind the team |
+| Area strip | one white rounded panel with a soft shadow (no band): 2 rows of icon tiles (9 + 8 in the mock-up), each a bright flat icon over the short name, no tile borders |
+| Library | H2 "All Lunch & Learn Topics (n)" heavy sans left; right a search field and an outlined "Filter Topics" button with a funnel; 5 columns of white cards at 1440 in the mock-up (→ 3 on the page, below): icon + 2-line title + a coloured count pill top right, orange numbers "1. 2. 3." before 3 talks, "View all n topics →" in link blue; the promo tile **deep navy** with a gold star, a thin white rule, white heavy heading and a **turquoise wave** at its foot-right |
+| Help cards | 3 white cards in a row: a big round soft-tinted icon disc (orange magnifier, purple sliders, green calendar-check) left of a bold 1–2-line H3 and 2 lines; a centred deep-navy button with an arrow, 8px radius |
+| Facts strip | one white rounded panel: 7 columns divided by thin vertical rules; each a solid colour circle with a white icon (purple book, yellow clock, blue laptop, green people, red target, blue building, magenta people), a big heavy figure or a bold phrase, a label |
+| Get in Touch | left a white card: "Get in Touch" big heavy sans, 3 badges in a row divided by rules (gold bolt, gold handshake, orange target), the form (8px radius inputs, full-width deep-navy "Send Enquiry" with an arrow); right a pale aqua rounded panel: "We're Here to Help", 4 lines, phone / email / web rows with solid green icon discs, a rising blue bar chart with a gold arrow, a rule, the KTI globe mark with the italic tagline |
+
+## Motifs (SVG / CSS, no images)
+- Hero photo's slanted left edge: `clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%)` (≈ the mock-up's angle).
+- Lagoon wave: two overlapping turquoise curves (`teal`, `sky`) in the promo tile's bottom-right corner.
+- Bar chart: 4 rising bars (cyan → blue gradient) with a gold arrow, as the mock-up.
+- Area and fact icons: SVG Style D (`shared/icons/`), filled in the area's or the fact's colour.
