@@ -190,3 +190,9 @@ User's 3 points, then the pick. Draft 9267 280f8ca10455d0a7 → 83344ee1d3234e63
 Written down: `DESIGN.md` → Section looks (§5). One-off (say "rule" to make it one): the level line under the name; the
 fixed number column.
 Still open: the typography (default Bricolage Grotesque + Inter) · the 768 footer's 2 × 2 dead space (the shared footer module).
+
+### Tweaks 4, second follow-up (same session, 2026-12-08)
+User: *"The padding should be fixed when the pagination is gone in the directory section."* The pager is now hidden with
+`visibility:hidden` (it keeps its 42px), not removed, so the row under the cards and the space below stay the same: at 1440
+the section is 941px with or without a pager (all courses vs one area). Phones: the stacked list still gets shorter with fewer
+matches (its rows are fixed, their number is not). Draft 9267 3aff7a37967f16eb → **e60f78c08cb493d0**; live 5008 untouched.

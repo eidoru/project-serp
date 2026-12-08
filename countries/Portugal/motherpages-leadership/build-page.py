@@ -1719,6 +1719,9 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-dir__n{box-sizing:border-box;width:34px;font-variant-numeric:tabular-nums;text-align:center}
 .ml-page .pt-dlA{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:700;line-height:1.2}
 .ml-page .pt-dlA .pt-dot{width:9px;height:9px}
+/* the pager keeps its place when there is one page only (user, 2026-12-08: "The padding should be fixed when the pagination
+   is gone"): hidden but not removed, so the space under the cards stays the same */
+.ml-page .pt-dir__pg[hidden]{display:flex!important;visibility:hidden}
 .ml-page .pt-dir__c--a{padding-top:10px;padding-bottom:10px}
 .ml-page .pt-dlA--f{color:#0d4f86}.ml-page .pt-dlA--i{color:#4c5a14}.ml-page .pt-dlA--a{color:#97391a}
 @container klw (max-width:1100px){.ml-page .pt-dir__list{grid-template-rows:repeat(6,minmax(0,1fr))}}
