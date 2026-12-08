@@ -16,8 +16,21 @@
 Saved: the saved page edited as text → bridge → `kti.put` **dd4ed0f71956b46c**; then the overlay by `kti.edit` →
 **67e9a9f75997adc5**. `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean but the 768 footer (on purpose).
 
+### Follow-up (same session) · 67e9a9f75997adc5 → 1f3aeee93756b025
+1. *"I don't like both options. Do another one but don't make the blur too much. Add fade so I can see the background
+   image. Redesign the topic areas again. I don't like both count bars and count index"* → B and C (and their CSS) gone;
+   two new bands, still no card: the photo blurred only 3px, **faded in from the right** (navy .96 → .9 to the text's
+   edge, then .45 → .06 at the right, so the Port Louis marina shows); the text in one 680px column on the dark side
+   (pill, H2, rule, the profile grid, "Topic areas"). Under 960px the photo shows as a 224px strip on top (176px on
+   phones) that fades into the navy. Areas: **D · icon discs** (4 × 2: the area's Style D icon in a white disc with an
+   area-colour halo, short name, "n topics") · **E · glass rows** (2 × 4 frosted rows: icon square, full name, count, an
+   area-colour left edge). Both filter the directory (tested: Learning 33, Leadership 16). **Pick A, D or E.**
+
+Saved: page text → bridge → `kti.put` **1f3aeee93756b025**. `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: clean but
+the 768 footer (on purpose).
+
 **Still open** (each with its default): the facts option (A) · the earlier list (fonts, card titles, help button label,
-KTI tagline, stand-ins 22378 and 22287 until Stage 4; if B or C is picked, its BG-02 backdrop gets a prompt in
+KTI tagline, stand-ins 22378 and 22287 until Stage 4; if D or E is picked, its BG-02 backdrop gets a prompt in
 `image-prompts.md` or reuses IMG-02's photo).
 
 ## Tweaks 2 (2026-12-08) · session *MP Lunch Talks · Tweaks 2* · draft 31356, sha c3bdae04c5efb56d → 7c3584de5ef2ba15 → ad980dbf34ff4905

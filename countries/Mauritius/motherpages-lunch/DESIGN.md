@@ -95,5 +95,6 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 - **Library head:** "All Lunch & Learn Topics", no count.
 
 ## In review: the user picks next round
-- Facts: A the At a Glance card (photo left) · B no card, blurred photo backdrop, areas as count bars · C the same
-  backdrop, areas as a count index.
+- Facts: A the At a Glance card (photo left) · D no card, the photo (blur 3px) faded in from the right behind the text
+  column, areas as icon discs (4 × 2) · E the same band, areas as frosted glass rows (2 × 4). (B count bars and C count
+  index were turned down, Tweaks 3.)
