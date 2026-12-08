@@ -7,11 +7,10 @@
 Stage 2, 2026-12-08. From the starter (products/motherpages-leadership/tools/starter-build.py) by way of the closest
 finished builder, Mauritius's (the same checklist, mock-up layouts, no form), changed as the section map says (approved
 2026-12-08, user: "To answer 13, it should redirect to contact instead. Aside from that, approve the defaults no form."):
-- the LOOK (user, Intake Q1: "Use the mock-up's layouts but find a mix between the mock-up's finish and Nigeria's
-  finish, in Portugal's colours of course."): every section's layout from the Portugal mock-ups (templates/sections/);
-  the finish split as DESIGN.md → Look says: the mock-ups' serif headings, cream bands, azulejo tile corners, bare
-  coloured icons, solid tag pills, pale level chips, navy table heads, dark navy hero and CTA · Nigeria's card radius and
-  shadow, buttons, spacing, table, accordion and FAQ mechanics;
+- the LOOK (user, Tweaks 1, 2026-12-08: "follow Nigeria's finish for the leadership page … Keep the structure but the
+  finish in Portugal colors"): every section's layout from the Portugal mock-ups (templates/sections/), Nigeria's finish
+  (DESIGN.md → Look): Plus Jakarta Sans, eyebrows + two-tone H2s, full-width tinted sections, navy card bands with a coral
+  glow, glass hero chips, tinted tags and icon tiles; the CSS's last layer ("Tweaks 1") sets it over the earlier layers;
 - the WORDS: the checklist, then the live page 5008's facts (44 courses, 42 places, online & face to face, half a day to
   five days, a reply in less than 1 working day, courses contextualised), then the mock-ups' wording (their invented
   statistics, reviewers and results dropped);
@@ -178,20 +177,23 @@ def bic(icon, t, size=26):
     """the mock-ups' icon: a bare line glyph in its colour (no tinted tile)"""
     return f'<span class="pt-ic"{cv(t)}>{I(icon, size)}</span>'
 gic = bic
-def head(h2, lead=None):
-    """the mock-ups' section head: a serif H2 (no eyebrow, no section number), the intro under it"""
-    return (f'<div class="klw-head pt-head"><h2>{h2}</h2>' + (f'<p class="klw-lead">{lead}</p>' if lead else "") + "</div>")
+def two(a, b):
+    """Nigeria's two-tone H2: the second half in the highlight colour (Tweaks 1, 2026-12-08)"""
+    return f'{a} <span class="klw-grad">{b}</span>'
+def head(eye, h2, lead=None):
+    """Nigeria's section head (Tweaks 1, user 2026-12-08: "follow Nigeria's finish"): eyebrow with a short bar, a two-tone sans H2, the intro"""
+    return (f'<div class="klw-head pt-head"><p class="klw-eyebrow">{eye}</p><h2>{h2}</h2>' + (f'<p class="klw-lead">{lead}</p>' if lead else "") + "</div>")
 def tag(text, t, up=False):
     return f'<span class="pt-tag{" pt-tag--up" if up else ""}"{cv(t)}>{text}</span>'
 def link(href, text, cls, tone=None):
     a = ext(href, text, cls)
     return a.replace("<a ", f"<a{cv(tone)} ", 1) if tone else a
 def gband(icon, title, line, text, href, extra=""):
-    """a cream card band (D8: buttons outside the hero and CTA sit in one): icon · serif title + line · coral button · the azulejo corner"""
+    """Nigeria's dark card band in navy (D8: buttons outside the hero and CTA sit in one): round coral icon · title + line · white button"""
     label = f'{text} {I("arrow", 18)}'
     a = f'<a class="klw-gband__btn" href="{href}">{label}</a>' if href.startswith("#") else ext(href, label, "klw-gband__btn")
-    return (f'<div class="klw-gband pt-band"><div class="klw-gband__in">{extra}<span class="klw-gband__ic">{I(icon, 40)}</span>'
-            f'<span class="klw-gband__t"><b>{title}</b>{line}</span>{a}<span class="pt-tile" aria-hidden="true"></span></div></div>')
+    return (f'<div class="klw-gband pt-band"><div class="klw-gband__in">{extra}<span class="klw-gband__ic">{I(icon, 26)}</span>'
+            f'<span class="klw-gband__t"><b>{title}</b>{line}</span>{a}</div></div>')
 LV = {"Foundation": "f", "Intermediate": "i", "Advanced": "a"}
 def lvchip(lv, word=""):
     return f'<span class="pt-lv pt-lv--{LV[lv]}">{lv}{word}</span>'
@@ -204,9 +206,10 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 
 # ================================================================ §1 HERO: dark navy, copy left, the photo right (fading into the navy), the azulejo at the top, 4 tiles under the buttons
 htiles = [("book", f"{N}", "courses"), ("chart", "All", "levels"), ("monitor", "3 formats", "Onsite / Virtual / Blended"), ("users", "Customised to", "your organisation")]
-sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 35%", hero=True)}</div><span class="pt-tile pt-tile--hero" aria-hidden="true"></span>
+sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 35%", hero=True)}</div>
 <div class="klw-wrap pt-hero__in"><div class="pt-hero__copy">
-<h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses in {COUNTRY}</span></h1>
+<p class="klw-eyebrow">Leadership development for organisations in {COUNTRY}</p>
+<h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="pt-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="pt-hero__p">Practical, business-focused leadership training from Knowles Training Institute, designed for organisations in {COUNTRY} and available both online and face to face.</p>
 <div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a>{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div></div>
@@ -221,7 +224,7 @@ facts = [("target", "coral", "Best for", "Individuals, team leads, managers and 
          ("cal", "sky", "Typical duration", "Half a day to 5 days, with flexible options to fit your schedule."),
          ("monitor", "teal", "Delivery options", f"Onsite in {COUNTRY}, virtual (live online) or blended."),
          ("sliders", "navy", "Customisation", "Tailored to your organisation’s goals, industry and leadership context.")]
-sec("what", f'''<div class="pt-what"><div class="pt-what__txt">{head("What is leadership training for organisations?")}
+sec("what", f'''<div class="pt-what"><div class="pt-what__txt">{head("Build capability, not just knowledge", two("What is leadership training", "for organisations?"))}
 <p class="pt-what__p1">Leadership training helps your people build the mindset, skills and practical tools to lead themselves, their teams and change more effectively.</p>
 <p>At Knowles Training Institute, our leadership training courses in {COUNTRY} are designed for real business challenges, helping organisations develop confident, capable and future-ready leaders at every level.</p></div>
 <ul class="pt-caps">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 40)}<h3><span>{a}</span> <span>{b}</span></h3></li>' for i, t, a, b in caps)}</ul></div>
@@ -238,7 +241,7 @@ probs = [("users", "sky", "Leadership effectiveness", "My team has capable peopl
 def prob(i, t, g, p, l, c):
     return (f'<li class="klw-card pt-prob"{cv(t)}>{bic(i, t, 34)}{tag(g, t, up=True)}<h3>{p}</h3><p>{l}</p>'
             + ext(C(c)["url"], f'View {c} course {I("arrow", 16)}', "pt-go pt-prob__go") + "</li>")
-sec("problems", head("What are you trying to fix in your team?")
+sec("problems", head("Start with the leadership problem", two("What are you trying to fix", "in your team?"))
     + '<ul class="pt-g3 pt-probs">' + "".join(prob(*p) for p in probs) + "</ul>"
     + gband("signpost", "Not sure which course is right?", f"Tell us about your goals, team and challenges, and we’ll recommend the best leadership training course for your organisation in {COUNTRY}.", "Get a recommendation", CONTACT))
 
@@ -254,7 +257,7 @@ def fcard(i, t, g, c, l, a):
              f'<span class="pt-fc__m"><span>{I("users", 17)}{a}</span><span>{I("chart", 17)}{C(c)["level"]}</span></span>'
              f'<span class="pt-go pt-fc__go">View course {I("arrow", 16)}</span>')
     return "<li>" + link(C(c)["url"], inner, "klw-card pt-fc", t) + "</li>"
-sec("featured", head("Featured leadership courses")
+sec("featured", head("Where most organisations start", two("Featured", "leadership courses"))
     + '<ul class="pt-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ §5 CATALOGUE: the mock-up's accordion (the open bar navy, 4 course cards inside; one open at a time)
@@ -267,7 +270,7 @@ def ccourse(c, t):
 acc = "".join(f'''<div class="pt-acc__it{" is-open" if k == 0 else ""}"{cv(t)}><h3 class="pt-acc__hh"><button type="button" class="pt-acc__h" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="ml-area{k + 1}"><span class="pt-acc__ic">{I(i, 28)}</span><span class="pt-acc__t">{a["name"]}</span><span class="pt-acc__n">{len(a["courses"])} courses</span><span class="pt-acc__chev">{I("chev", 22)}</span></button></h3>
 <div class="pt-acc__p" id="ml-area{k + 1}" role="region"{"" if k == 0 else " hidden"}><p class="pt-acc__line">{a["line"]}</p><ul class="pt-acc__g">{"".join(ccourse(c, t) for c in a["courses"])}</ul></div></div>'''
               for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
-sec("catalogue", head("Browse all leadership courses", f"All {N} leadership courses we run in {COUNTRY}, in {len(AREAS)} capability areas. Open an area to see its courses.")
+sec("catalogue", head("Our complete leadership course list", two("Browse all", "leadership courses"), f"All {N} leadership courses we run in {COUNTRY}, in {len(AREAS)} capability areas. Open an area to see its courses.")
     + f'<div class="pt-acc">{acc}</div>')
 
 # ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · level pill · 3 numbered real courses with level chips) + the legend bar
@@ -283,7 +286,7 @@ def path(i, t, k_, nm, d, lv, cs):
             f'<p class="pt-path__lv">{lvchip(lv, " level")}</p><ol>{ol}</ol></li>')
 legend = [("f", "Foundation", "build core knowledge and skills"), ("i", "Intermediate", "apply and strengthen in real scenarios"),
           ("a", "Advanced", "lead at a strategic and organisational level")]
-sec("pathways", head("Who it’s for and where to start")
+sec("pathways", head("A path for every leadership stage", two("Who it’s for and", "where to start"))
     + '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>"
     + '<p class="pt-legend klw-card"><b>Course level legend</b>' + "".join(f'<span><i class="pt-dot pt-dot--{k}"></i><span><strong>{a}</strong> – {x}</span></span>' for k, a, x in legend) + "</p>")
 
@@ -299,7 +302,7 @@ tbody = ('<tr><th scope="row">Level</th>' + "".join(f"<td>{lvchip(C(c)['level'])
 ccards = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-ccard__h">{I(i, 22)}<b>{c}</b></span><span class="pt-ccard__b"><span><small>Level</small>{lvchip(C(c)["level"])}</span>'
                               + "".join(f"<span><small>{q}</small>{v}</span>" for q, v in zip(RQ, (w, pu, b))) + "</span>", "klw-card pt-ccard") + "</li>"
                  for i, c, w, pu, b in cmp)
-sec("compare", head("Compare popular courses")
+sec("compare", head("Shortlist with confidence", two("Compare popular", "courses"))
     + f'<div class="pt-cmp klw-card"><table><thead>{thead}</thead><tbody>{tbody}</tbody></table></div><ul class="pt-ccards">{ccards}</ul>')
 
 # ================================================================ §8 JOURNEY: 5 steps on a coloured line through numbered circles (blue → coral); Outcomes right.
@@ -313,7 +316,7 @@ steps = [("binoc", "sky", "Understand", "Build awareness of your leadership styl
 outcomes = ["More confident and effective leaders", "Higher team engagement and performance", "Stronger collaboration and accountability",
             "Greater resilience and adaptability", "Better, faster decisions", "Leadership capability that supports long-term growth"]
 st = "".join(f'<li class="klw-card pt-jy"{cv(t)}><span class="pt-jy__n">{k + 1}</span>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(steps))
-sec("journey", head("Leadership development journey")
+sec("journey", head("From individual contributor to organisational leader", two("Leadership development", "journey"))
     + f'<div class="pt-journey"><ol class="pt-jys">{st}</ol><div class="klw-card pt-outc"><h3>{bic("target", "coral", 30)}Outcomes</h3><p class="pt-outc__p">What the training aims for</p><ul>'
     + "".join(f'<li>{I("check", 20)}<span>{o}</span></li>' for o in outcomes) + "</ul></div></div>")
 
@@ -324,7 +327,7 @@ skills = [("user", "sky", "Foundation", "Self-leadership", "Build self-awareness
           ("users", "sky", "Intermediate", "Collaboration", "Build trust and achieve more together across teams."),
           ("scale", "coral", "Advanced", "Responsible leadership", "Lead with integrity, responsibility and care."),
           ("sprout", "olive", "Advanced", "Innovation mindset", "Embrace new perspectives, experiment and drive improvement.")]
-sec("skills", head("Skills and capabilities developed")
+sec("skills", head("The capabilities behind effective leadership", two("Skills and capabilities", "developed"))
     + '<ul class="pt-skills">' + "".join(f'<li class="klw-card pt-skill"{cv(t)}>{bic(i, t, 40)}<h3>{nm}</h3><p>{d}</p>{lvchip(lv)}</li>' for i, t, lv, nm, d in skills) + "</ul>"
     + gband("book", "From knowledge to capability.", "Build practical leadership skills, apply them in real work, and create lasting impact for yourself, your team and your organisation.",
             "Browse all courses", "#ml-catalogue", extra=f'<span class="pt-band__ph" data-img="BG-01">{pic("BG-01", "70% 60%")}</span>').replace("pt-band", "pt-band pt-band--ph", 1))
@@ -336,7 +339,7 @@ apps = [("users", "sky", "HR", ["Build leadership capability across HR and peopl
         ("gear", "teal", "Operations", ["Lead continuous improvement and efficiency", "Engage and align cross-functional teams", "Build a culture of performance and accountability", "Adapt to operational change and new priorities"]),
         ("headset", "sky", "Customer service", ["Lead service teams with empathy and clarity", "Strengthen customer trust and commitment", "Manage performance, coaching and development", "Handle change, growth and higher demand"]),
         ("chart", "olive", "Leadership and strategy", ["Shape the leadership vision and long-term direction", "Make better, more confident strategic decisions", "Align and engage stakeholders across the business", "Build a high-performing, future-ready leadership team"])]
-sec("applications", head("Workplace applications", "See how leadership training creates real impact across different teams and functions in your organisation.")
+sec("applications", head("Leadership where work actually happens", two("Workplace", "applications"), "See how leadership training creates real impact across different teams and functions in your organisation.")
     + '<ul class="pt-g3 pt-apps">' + "".join(f"<li class='klw-card pt-app'{cv(t)}><div class='pt-app__h'>{bic(i, t, 34)}<h3>{nm}</h3></div><ul>"
                                     + "".join(f"<li>{I('check', 18)}<span>{x}</span></li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps) + "</ul>"
     + gband("msgs", "Leadership training for every team.", "Tell us which teams you want to develop, and we’ll show how leadership training applies to their work.", "Discuss your use cases", CONTACT))
@@ -349,7 +352,7 @@ local = [("factory", "olive", "Industry-relevant examples", "Scenarios drawn fro
 ltiles = [("olive", str(len(CITIES)), f"places across {COUNTRY}"), ("sky", "Live online", "or face to face, as you prefer")]   # one fact, one place: the 44 count is in the hero and the catalogue
 PLACES = ["Lisbon", "Porto", "Braga", "Coimbra", "Funchal", "Faro", "Aveiro", "Setúbal", "Évora", "Ponta Delgada"]   # as Mauritius after its Tweaks 1: the main towns + the count
 assert all(x in CITIES for x in PLACES), [x for x in PLACES if x not in CITIES]
-sec("local", f'''<div class="klw-wrap">{head(f"Leadership training in the {COUNTRY} context", f"Practical, relevant leadership training, designed for organisations and leaders operating in {COUNTRY}.")}</div>
+sec("local", f'''<div class="klw-wrap">{head("Built for real organisational contexts", two("Leadership training in the", f"{COUNTRY} context"), f"Practical, relevant leadership training, designed for organisations and leaders operating in {COUNTRY}.")}</div>
 <div class="pt-local"><div class="pt-local__ph" data-img="IMG-02">{pic("IMG-02", "40% 55%")}</div>
 <div class="pt-local__r"><ul class="pt-lcards">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local)}</ul>
 <ul class="pt-ltiles">{"".join(f'<li{cv(t)}><b>{a}</b><span>{b}</span></li>' for t, a, b in ltiles)}</ul>
@@ -365,7 +368,7 @@ dsteps = [("doc", "sky", "Explain", "Introduce key leadership concepts and the �
 expect = ["Practical, relevant and business-focused learning", "Interactive and engaging sessions", "Real examples and tools you can use straight away",
           "A clear plan to apply and sustain what you learn", f"Online or face to face, across {COUNTRY}", "Courses at every level, Foundation to Advanced",
           "Clear course and level recommendations"]
-sec("delivery", head("How this training is delivered", "A practical, hands-on learning experience that builds real leadership capability and puts it into action.")
+sec("delivery", head("A practical learning experience", two("How this training is", "delivered"), "A practical, hands-on learning experience that builds real leadership capability and puts it into action.")
     + '<ol class="pt-dsteps">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<h3>{nm}</h3><p>{d}</p>'
                                        + (f'<span class="pt-dsteps__arr" aria-hidden="true">{I("arrow", 18)}</span>' if k < 4 else "") + "</li>" for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
     + f'<div class="klw-card pt-expect"><h3>{bic("doc", "sky", 28)}What you can expect</h3><ul>' + "".join(f"<li>{I('check', 18)}<span>{x}</span></li>" for x in expect) + "</ul></div>")
@@ -383,7 +386,7 @@ def frow(i, t, nm, du, bf, dl, kbs):
     chips = "".join(f'<span class="pt-chip pt-chip--{x}">{DEL[x]}</span>' for x in dl)
     return (f'<tr><th scope="row"><span class="pt-fmt">{bic(i, t, 24)}{nm}</span></th><td data-l="Duration">{du}</td><td data-l="Best for">{bf}</td>'
             f'<td data-l="Delivery">{chips}</td><td data-l="Key benefits"><ul>' + "".join(f"<li>{I('check', 16)}<span>{x}</span></li>" for x in kbs) + "</ul></td></tr>")
-sec("formats", head("Programme formats and duration")
+sec("formats", head("Match the format to the outcome", two("Programme formats", "and duration"))
     + '<div class="klw-cmp klw-fmt pt-fmtt"><table><thead><tr>' + "".join(f'<th scope="col"><span>{I(i, 20)}{x}</span></th>' for i, x in fh)
     + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
     + gband("signpost", "Help me choose the right format", "Tell us about your goals, team and timeline, and we’ll recommend the best programme format for you.", "Help me choose a format", CONTACT))
@@ -398,10 +401,10 @@ def stdbox(title, icon, t, k, items):
     return (f'<div class="klw-card pt-std__box pt-std__box--{k}"{cv(t)}><div class="pt-std__h">{bic(icon, t, 40)}<h3>{title}</h3></div><ul>'
             + "".join(f"<li>{I('check', 20)}<span>{x}</span></li>" for x in items) + "</ul></div>")
 wlabel = f'Discuss customisation {I("arrow", 18)}'
-sec("custom", head("Standard vs customised")
+sec("custom", head("Consistency where it matters", two("Standard vs", "customised"))
     + f'<div class="pt-std">{stdbox("What stays standard", "layers", "sky", "s", std)}{stdbox("What we customise", "sliders", "olive", "c", cus)}</div>'
     + '<div class="pt-ways klw-card"><ul>' + "".join(f"<li{cv(t)}>{bic(i, t, 38)}<b>{nm}</b></li>" for i, t, nm in ways) + "</ul>"
-    + ext(CUSTOM, wlabel, "klw-gband__btn pt-ways__btn") + '<span class="pt-tile" aria-hidden="true"></span></div>')
+    + ext(CUSTOM, wlabel, "klw-gband__btn pt-ways__btn") + '</div>')
 
 # ================================================================ §15 FACILITATORS: 6 cards 3 × 2 (icon left · title · line) + a cream band
 crit = [("cap", "sky", "Deep leadership expertise", "Experienced professionals with a strong track record in leadership development."),
@@ -410,7 +413,7 @@ crit = [("cap", "sky", "Deep leadership expertise", "Experienced professionals w
         ("users", "gold", "Cultural and local insight", f"Facilitators who understand the Portuguese business context, culture and leadership challenges."),
         ("layers", "teal", "The right fit for your needs", "Matched to your goals, sector, team dynamics and desired learning outcomes."),
         ("sprout", "olive", "A collaborative partner", "Working with you to ensure relevance, engagement and lasting impact for your organisation.")]
-sec("facilitators", head("Expert facilitators")
+sec("facilitators", head("The right expertise for the requirement", two("Expert", "facilitators"))
     + '<ul class="pt-g3 pt-facs">' + "".join(f"<li class='klw-card pt-fac'{cv(t)}>{bic(i, t, 38)}<div><h3>{a}</h3><p>{b}</p></div></li>" for i, t, a, b in crit) + "</ul>"
     + gband("users", "We match the right facilitators to your goals.", "Tell us about your team and objectives, and we’ll recommend the best facilitators for your leadership training.", "Find a facilitator", CONTACT))
 
@@ -423,7 +426,7 @@ def rev(t, nm, q):
     return (f'<li class="klw-card pt-rv"{cv(t)}><span class="pt-rv__q" aria-hidden="true">“</span><blockquote>{q}</blockquote>'
             f'<p class="pt-rv__by"><span class="pt-rv__logo"><img src="{UP}{f}" alt="{nm} logo" width="{w}" height="{h}" loading="lazy" decoding="async"></span>'
             f'<span><b>{nm}</b><small>Course participant</small></span></p></li>')
-sec("testimonials", head("Testimonials", "Real feedback from organisations that have trained with Knowles Training Institute.")
+sec("testimonials", head("What our clients say", two("Client", "testimonials"), "Real feedback from organisations that have trained with Knowles Training Institute.")
     + '<ul class="pt-g3 pt-rvs">' + "".join(rev(*r) for r in revs) + "</ul>"
     + f'<p class="pt-more">{ext(REVIEWS, "Read all reviews " + I("arrow", 18), "pt-go")}</p>')
 
@@ -448,7 +451,7 @@ def case(slot, nm, *vals):
     dl = "".join(f"<div><dt>{bic(ri, rt, 22)}{rk}</dt><dd>{v}</dd></div>" for (ri, rt, rk), v in zip(PROWS, vals))
     return (f'<li class="klw-card pt-case"><div class="pt-case__ph" data-img="{slot}">{pic(slot, "50% 45%")}'
             f'<span class="pt-case__tag">Example programme</span><h3>{nm}</h3></div><dl>{dl}</dl></li>')
-sec("practice", head("Training in practice", "Examples of how a leadership programme can be shaped around an organisation’s challenge.")
+sec("practice", head("From learning need to workplace action", two("Training in", "practice"), "Examples of how a leadership programme can be shaped around an organisation’s challenge.")
     + '<ul class="pt-g3 pt-cases">' + "".join(case(*p) for p in prac) + "</ul>")
 
 # ================================================================ §18 INSIGHTS: 5 cards (icon · title · line), no links (no real articles)
@@ -457,7 +460,7 @@ ins = [("bulb", "gold", "Leading change with confidence", "Practical ways to gui
        ("chart", "olive", "Developing the next generation", "How to identify, grow and prepare future leaders in your organisation."),
        ("msg", "teal", "Communicating with impact", "Simple, practical techniques to be clearer, more influential and more engaging."),
        ("sprout", "coral", "Sustainable leadership", "Leading people and performance with a long-term, people-focused mindset.")]
-sec("insights", head("Insights", f"Leadership ideas, practical tips and perspectives for people leaders in {COUNTRY}.")
+sec("insights", head("Ideas that shape our programmes", two("Leadership", "insights"), f"Leadership ideas, practical tips and perspectives for people leaders in {COUNTRY}.")
     + '<ul class="pt-ins5">' + "".join(f"<li class='klw-card pt-ins'{cv(t)}>{bic(i, t, 38)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in ins) + "</ul>")
 
 # ================================================================ §19 RELATED TOPICS → the corporate hub's tabs (DOMAIN.md → Related topics); no brochure band (no PDF)
@@ -467,7 +470,7 @@ rel = [("users", "sky", "Organisational level", "Build the management skills to 
        ("cycle", "gold", "Mentoring & coaching", "Coach and mentor people through change and build a more adaptable organisation.", "1917"),
        ("network", "teal", "Teamwork and collaboration", "Strengthen collaboration, trust and team performance across teams and functions.", "19114"),
        ("bulb", "sky", "Problem solving & decisions", "Use structured thinking to solve problems and make better decisions as a leader.", "19111")]
-sec("related", head("Related topics", f"Explore other training categories that complement leadership development and support wider organisational growth in {COUNTRY}.")
+sec("related", head("Build the capabilities around leadership", two("Related", "topics"), f"Explore other training categories that complement leadership development and support wider organisational growth in {COUNTRY}.")
     + '<ul class="pt-g3 pt-rels">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 38)}<span class="pt-rel__t"><h3>{a}</h3><p>{b}</p><em>View {a[0].lower() + a[1:]} courses {I("arrow", 16)}</em></span>', "klw-card pt-rel", t) + "</li>"
                                            for i, t, a, b, n_ in rel) + "</ul>")
 
@@ -487,7 +490,7 @@ assert len(QA) == 10
 def faq(k, q, a):
     return (f'<details class="klw-faq ml-faq" name="ml-faq"><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
-sec("faq", head("Frequently asked questions", f"Find quick answers to common questions about our leadership training courses in {COUNTRY}, from choosing the right course to delivery options and onsite training.")
+sec("faq", head("Answers before you enquire", two("Frequently asked", "questions"), f"Find quick answers to common questions about our leadership training courses in {COUNTRY}, from choosing the right course to delivery options and onsite training.")
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
     + gband("help", "Still have a question?", "Get in touch with our team and we’ll be happy to help.", "Ask us anything", CONTACT),
     "klw-sec ml-faqsec")
@@ -496,7 +499,7 @@ sec("faq", head("Frequently asked questions", f"Find quick answers to common que
 cpts = [("layers", "Every level, Foundation to Advanced"), ("target", "Practical and relevant"), ("star", "Experienced facilitators")]
 serv = [("zap", "Fast response"), ("check", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
 sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--l" data-img="BG-02">{pic("BG-02", "8% 60%")}</div><div class="pt-cta__ph pt-cta__ph--r">{pic("BG-02", "92% 60%")}</div>
-<div class="klw-wrap pt-cta__in"><h2>Build stronger leaders with leadership training in {COUNTRY}</h2>
+<div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build stronger leaders with leadership training <span>in {COUNTRY}</span></h2>
 <p>Develop the leadership capability, confidence and performance your organisation needs to grow, adapt and succeed in {COUNTRY}’s dynamic business environment.</p>
 <ul class="pt-cpts">{"".join(f"<li>{I(i, 26)}<span>{x}</span></li>" for i, x in cpts)}</ul>
 <div class="pt-btns pt-ctas">{ext(HUB, "Explore corporate courses", "pt-btn pt-btn--fill")}{ext(CONTACT, "Get a recommendation", "pt-btn pt-btn--light")}</div>
@@ -798,10 +801,10 @@ body:has(.ml-page){overflow-x:clip}
 /* ---------------------------------------------------------------- Portugal layer (Stage 2, 2026-12-08): the mock-ups' layouts in the mixed finish (DESIGN.md → Look) */
 .ml-page.klw{--ptsky:#1870bc;--ptteal:#008880;--ptolive:#687c2c;--ptgold:#c08c1c;--ptcoral:#c4542c;--ptnavy:#032949;--navy:#032949;--ink:#032949;--text:#37405b;--muted:#535c73;--line:#e6e0d6;--bg:#fbf8f5;--bg2:#f8f4ec;background:#fbf8f5;color:#37405b;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ml-page .klw-sec{background:#fbf8f5}
-.ml-page h1,.ml-page h2{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:800;letter-spacing:-.01em}
+.ml-page h1,.ml-page h2{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}
 .ml-page h2,.ml-page h3{color:#032949}
 .ml-page h3{font-family:Inter,system-ui,sans-serif}
-.ml-page .pt-serif,.ml-page .pt-caps h3,.ml-page .pt-path h3,.ml-page .pt-jy h3,.ml-page .pt-outc h3,.ml-page .pt-skill h3,.ml-page .pt-app__h h3,.ml-page .pt-dsteps h3,.ml-page .pt-expect h3,.ml-page .pt-std__h h3,.ml-page .pt-fac h3,.ml-page .pt-case__ph h3,.ml-page .pt-ins h3,.ml-page .pt-rel h3,.ml-page .pt-acc__t,.ml-page .pt-band .klw-gband__t b{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:800;letter-spacing:-.005em}
+.ml-page .pt-serif,.ml-page .pt-caps h3,.ml-page .pt-path h3,.ml-page .pt-jy h3,.ml-page .pt-outc h3,.ml-page .pt-skill h3,.ml-page .pt-app__h h3,.ml-page .pt-dsteps h3,.ml-page .pt-expect h3,.ml-page .pt-std__h h3,.ml-page .pt-fac h3,.ml-page .pt-case__ph h3,.ml-page .pt-ins h3,.ml-page .pt-rel h3,.ml-page .pt-acc__t,.ml-page .pt-band .klw-gband__t b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.005em}
 /* section heads: the mock-ups' serif H2 at Nigeria's size and spacing, no eyebrow, no line */
 .ml-page .pt-head{max-width:none;margin:0 0 22px;padding:0;text-align:left}
 .ml-page .pt-head h2{margin:0;font-size:clamp(28px,2.9cqw,40px);line-height:1.12;color:#032949}
@@ -830,8 +833,6 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-go{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;line-height:1.35;color:#1660a8!important;text-decoration:none}
 .ml-page .pt-go svg{flex:none;transition:transform .2s}
 .ml-page a:hover .pt-go svg,.ml-page .pt-go:hover svg{transform:translateX(3px)}
-/* the azulejo corner: a quarter circle of tiles in a band's bottom-right corner, behind nothing (U24) */
-.ml-page .pt-tile{position:absolute;z-index:1;right:0;bottom:0;width:116px;height:116px;pointer-events:none;background:__TILE__ right bottom/29px 29px repeat;-webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0 104px,transparent 105px);mask-image:radial-gradient(circle at 100% 100%,#000 0 104px,transparent 105px)}
 /* card bands: cream, a bare gold icon, the serif title, the coral button, the tile corner */
 .ml-page .pt-band{margin-top:22px;padding:0;border:0;border-radius:18px;background:none;box-shadow:none}
 .ml-page .pt-band .klw-gband__in{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;padding:22px 150px 22px 28px;border:1px solid #efe4d3;border-radius:18px;background:linear-gradient(100deg,#f5ecdd 0,#f9f3ea 60%,#fbf7f1 100%);box-shadow:0 16px 32px -28px rgba(3,41,73,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -844,7 +845,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-band__ph{position:absolute;top:0;right:0;bottom:0;width:36%;-webkit-mask-image:linear-gradient(90deg,__MASK__);mask-image:linear-gradient(90deg,__MASK__)}
 .ml-page .pt-band__ph picture,.ml-page .pt-band__ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 @container klw (max-width:900px){.ml-page .pt-band__ph{display:none}.ml-page .pt-band--ph .klw-gband__in{padding-right:150px}}
-@container klw (max-width:640px){.ml-page .pt-band .klw-gband__in,.ml-page .pt-band--ph .klw-gband__in{padding:20px 18px}.ml-page .pt-band .pt-tile{display:none}.ml-page .klw-gband__btn{width:100%;height:auto;min-height:52px;padding:12px 18px;white-space:normal;text-align:center}}
+@container klw (max-width:640px){.ml-page .pt-band .klw-gband__in,.ml-page .pt-band--ph .klw-gband__in{padding:20px 18px}.ml-page .klw-gband__btn{width:100%;height:auto;min-height:52px;padding:12px 18px;white-space:normal;text-align:center}}
 /* three-column card grids */
 .ml-page .pt-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
 @container klw (max-width:1000px){.ml-page .pt-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -854,7 +855,6 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-hero{position:relative;overflow:hidden;padding:24px 0;background:radial-gradient(80% 120% at 0% 0%,#0b3459 0,rgba(11,52,89,0) 60%),#002444}
 .ml-page .pt-hero__ph{position:absolute;top:0;right:0;bottom:0;width:50cqw;-webkit-mask-image:linear-gradient(90deg,__MASK__);mask-image:linear-gradient(90deg,__MASK__)}
 .ml-page .pt-hero__ph picture,.ml-page .pt-hero__ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .pt-tile--hero{top:0;bottom:auto;right:auto;left:50cqw;width:200px;height:100px;background-position:center top;-webkit-mask-image:radial-gradient(circle at 50% 0,#000 0 96px,transparent 97px);mask-image:radial-gradient(circle at 50% 0,#000 0 96px,transparent 97px)}
 .ml-page .pt-hero__in{position:relative;z-index:2}
 .ml-page .pt-hero__copy{max-width:min(600px,44cqw);padding-top:16px}
 .ml-page .pt-hero h1{width:max-content;max-width:100%;margin:0;font-size:clamp(36px,4cqw,56px);line-height:1.06;color:#fff}
@@ -868,7 +868,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-htiles b{display:block;font-size:17px;font-weight:800;line-height:1.25;color:#fff;white-space:nowrap}
 .ml-page .pt-htiles small{display:block;font-size:13.5px;line-height:1.35;color:#cfd9e6;white-space:nowrap}
 @container klw (max-width:1300px){.ml-page .pt-htiles{grid-template-columns:repeat(2,auto);row-gap:14px}.ml-page .pt-htiles li:nth-child(3){padding-left:0;border-left:0}}
-@container klw (max-width:1000px){.ml-page .pt-tile--hero{display:none}.ml-page .pt-hero__copy{max-width:56cqw}.ml-page .pt-hero__ph{width:46cqw}}
+@container klw (max-width:1000px){.ml-page .pt-hero__copy{max-width:56cqw}.ml-page .pt-hero__ph{width:46cqw}}
 @container klw (max-width:767px){.ml-page .pt-hero__ph{display:none}.ml-page .pt-hero__copy{max-width:none}.ml-page .pt-btns .pt-btn{width:100%}}
 @container klw (max-width:480px){.ml-page .pt-htiles{grid-template-columns:minmax(0,1fr)}.ml-page .pt-htiles li{padding-left:0;border-left:0}}
 
@@ -1053,7 +1053,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-ltiles{margin-bottom:12px}
 .ml-page .pt-ltiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
 .ml-page .pt-ltiles li{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--c) 92%,#000);color:#fff;text-align:center;box-shadow:0 14px 28px -18px color-mix(in srgb,var(--c) 70%,transparent)}
-.ml-page .pt-ltiles b{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:800;line-height:1;color:#fff}
+.ml-page .pt-ltiles b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:40px;font-weight:800;line-height:1;color:#fff}
 .ml-page .pt-ltiles span{margin-top:4px;font-size:16px;font-weight:600;line-height:1.3;color:#fff}
 .ml-page .pt-places{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;border:1px solid #e6e0d6;border-radius:14px;background:#fff}
 .ml-page .pt-places>b{font-size:14.5px;color:#032949;white-space:nowrap}
@@ -1126,7 +1126,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-ways li+li{border-left:1px solid #ebe5dc}
 .ml-page .pt-ways b{font-size:16.5px;font-weight:800;line-height:1.25;color:#032949}
 .ml-page .pt-ways__btn{flex:none}
-@container klw (max-width:1000px){.ml-page .pt-ways{flex-direction:column;align-items:stretch;padding:18px}.ml-page .pt-ways .pt-tile{display:none}.ml-page .pt-ways__btn{align-self:center}}
+@container klw (max-width:1000px){.ml-page .pt-ways{flex-direction:column;align-items:stretch;padding:18px}.ml-page .pt-ways__btn{align-self:center}}
 @container klw (max-width:767px){.ml-page .pt-std{grid-template-columns:minmax(0,1fr)}.ml-page .pt-std__box{padding:20px 18px}}
 @container klw (max-width:560px){.ml-page .pt-ways ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.ml-page .pt-ways li:nth-child(4){border-left:0}}
 
@@ -1144,7 +1144,7 @@ body:has(.ml-page){overflow-x:clip}
 /* §16 testimonials: a coloured quote mark, the quote, the logo beside the organisation */
 .ml-page .pt-rvs{row-gap:0}
 .ml-page .pt-rv{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px;padding:22px 24px 20px}
-.ml-page .pt-rv__q{display:block;height:40px;font-family:"Source Serif 4",Georgia,serif;font-size:70px;font-weight:800;line-height:1;color:var(--c)}
+.ml-page .pt-rv__q{display:block;height:40px;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:70px;font-weight:800;line-height:1;color:var(--c)}
 .ml-page .pt-rv blockquote{margin:6px 0 0;padding:0;border:0;background:none;font-size:16.5px;font-style:italic;line-height:1.6;color:#032949;quotes:none}
 .ml-page .pt-rv blockquote::before,.ml-page .pt-rv blockquote::after{display:none}
 .ml-page .pt-rv__by{display:flex;align-self:start;align-items:center;gap:14px;margin:18px 0 0;padding-top:16px;border-top:1px solid #ebe5dc}
@@ -1216,16 +1216,11 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:1100px){.ml-page .pt-cta__ph{display:none}}
 @container klw (max-width:767px){.ml-page .pt-ctas{flex-wrap:wrap}.ml-page .pt-cpts li,.ml-page .pt-serv li{padding:0 12px;border-left:0!important}}
 
-/* ---------------------------------------------------------------- U37 (user, 2026-12-08): the sections alternate plain (the cream page) and floating
-   panels inset from the page edges, pale azulejo blue (b) or warm sand (s), never two of a kind in a row; hero and CTA navy */
-.ml-page .pt-panel{margin:0 24px;border:1px solid;border-radius:32px}
-.ml-page .pt-panel--b{border-color:#d6e5f2;background:linear-gradient(180deg,#e7f0f9 0,#f1f6fb 60%,#f5f8fb 100%)}
-.ml-page .pt-panel--s{border-color:#eadfcb;background:linear-gradient(180deg,#f3e9d8 0,#f7f0e5 60%,#f9f4ec 100%)}
-.ml-page .pt-panel--s .pt-band .klw-gband__in{border-color:#ece1cc;background:linear-gradient(100deg,#fff 0,#fdfaf5 100%)}
-.ml-page .pt-localsec.pt-panel{overflow:clip}
-.ml-page .pt-panel .pt-local{padding-right:max(24px,calc((100cqw - 1288px)/2 + 24px))}
-@container klw (max-width:1000px){.ml-page .pt-panel .pt-local{padding:0 24px}}
-@container klw (max-width:767px){.ml-page .pt-panel{margin:0 8px;border-radius:22px}.ml-page .pt-panel .pt-local{padding:0 16px}}
+/* ---------------------------------------------------------------- U37 (user, 2026-12-08) in Nigeria's finish (Tweaks 1, same day): plain sections (white)
+   alternate with full-width tinted sections, pale azulejo blue (b) or warm sand (s), never two of a kind in a row; hero and CTA navy */
+.ml-page .pt-panel{margin:0;border:0;border-radius:0}
+.ml-page .pt-panel--b{background:linear-gradient(160deg,#eaf2fa 0,#f4f8fc 60%,#edf3fa 100%)}
+.ml-page .pt-panel--s{background:linear-gradient(160deg,#f7efe2 0,#fbf7f0 60%,#f8f1e6 100%)}
 .ml-page .pt-ltiles li:nth-child(2) b{font-size:28px;line-height:1.15}
 
 /* ---------------------------------------------------------------- craft pass (design-rules.md → C1–C15, 2026-12-08) */
@@ -1268,6 +1263,51 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-btn,.ml-page .klw-gband__btn{white-space:nowrap}
 @container klw (max-width:640px){.ml-page .klw-gband__btn{height:52px;min-height:0;padding:0 16px;white-space:nowrap}}
 @container klw (max-width:420px){.ml-page .klw-gband__btn svg{display:none}.ml-page .pt-btn,.ml-page .klw-gband__btn{padding:0 14px;font-size:15px}}
+
+/* ---------------------------------------------------------------- Tweaks 1 (user, 2026-12-08: "follow Nigeria's finish for the leadership page …
+   Keep the structure but the finish in Portugal colors"): the same layouts in Nigeria's finish: Plus Jakarta Sans, eyebrows with a
+   short bar, two-tone H2s, tinted tag pills, icons on tinted tiles, dark navy card bands with a coral glow, glass hero facts, a white page;
+   no serif, no azulejo corners */
+.ml-page.klw,.ml-page .klw-card{font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ml-page.klw,.ml-page .klw-sec{background:#fff}
+.ml-page h1,.ml-page h2,.ml-page h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.ml-page .klw-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#b0461f}
+.ml-page .klw-eyebrow::before{content:"";flex:none;width:3px;height:16px;border-radius:2px;background:#c08c1c}
+.ml-page .pt-head h2{font-size:clamp(28px,2.9cqw,40px);line-height:1.15;color:#032949}
+.ml-page .klw-grad{color:#c4542c}
+.ml-page .klw-card{border-color:#dfe8f1}
+/* icons on a tinted tile (Nigeria's), in the accent colours */
+.ml-page .pt-ic{padding:10px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+/* tag pills: pale tint, coloured capitals */
+.ml-page .pt-tag,.ml-page .pt-tag--up{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 72%,#000);font-size:12px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+/* buttons: Nigeria's shape and the glass outline on dark */
+.ml-page .pt-btn{border-radius:10px;font-weight:700;font-size:16.5px}
+.ml-page .pt-btn--light{border:1px solid rgba(214,229,242,.45);background:rgba(255,255,255,.06)}
+.ml-page .klw-gband__btn{border-radius:12px}
+/* card bands: navy with a coral glow, a round coral icon, the white title, a white button */
+.ml-page .pt-band .klw-gband__in{padding-right:28px;border:0;border-radius:20px;background:radial-gradient(90% 140% at 100% 0,rgba(196,84,44,.5) 0,rgba(196,84,44,0) 55%),linear-gradient(120deg,#002444 0,#0b3d6b 60%,#103e67 100%);box-shadow:0 20px 40px -24px rgba(0,36,68,.8),inset 0 1px 0 rgba(255,255,255,.14)}
+.ml-page .pt-band .klw-gband__ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e58a62,#c4542c 70%);color:#fff;box-shadow:0 8px 20px -6px rgba(196,84,44,.8)}
+.ml-page .pt-band .klw-gband__t{color:#d6e2ee}
+.ml-page .pt-band .klw-gband__t b{color:#fff}
+.ml-page .pt-band .klw-gband__btn{background:linear-gradient(180deg,#fff,#eef4fa);color:#032949!important;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
+.ml-page .pt-band .klw-gband__btn:hover{background:#fff;color:#c4542c!important}
+.ml-page .pt-band--ph .klw-gband__in{padding-right:calc(34% + 30px)}
+@container klw (max-width:900px){.ml-page .pt-band--ph .klw-gband__in{padding-right:28px}}
+@container klw (max-width:640px){.ml-page .pt-band .klw-gband__in,.ml-page .pt-band--ph .klw-gband__in{padding:20px 18px}}
+/* hero and CTA: Nigeria's navy gradient, the eyebrow, "in Portugal" in gold, the facts as glass chips */
+.ml-page .pt-hero{background:linear-gradient(105deg,#001a33 0,#002444 52%,#0b3d6b 100%)}
+.ml-page .pt-hero .klw-eyebrow,.ml-page .pt-cta .klw-eyebrow{color:#f2b94b}
+.ml-page .pt-hero .klw-eyebrow::before,.ml-page .pt-cta .klw-eyebrow::before{background:#f2b94b}
+.ml-page .pt-cta .klw-eyebrow{justify-content:center}
+.ml-page .pt-hero h1{font-size:clamp(36px,4.4cqw,62px);line-height:1.04;letter-spacing:-.025em}
+.ml-page .pt-hero h1 .ml-l span,.ml-page .pt-cta h2 span{color:#f2b94b}
+.ml-page .pt-hero__sub{color:#fff}
+.ml-page .pt-htiles{display:flex;flex-wrap:wrap;gap:12px;max-width:min(800px,60cqw)}
+.ml-page .pt-htiles li,.ml-page .pt-htiles li:first-child,.ml-page .pt-htiles li:nth-child(3){padding:14px 18px;border:1px solid rgba(214,229,242,.25);border-radius:10px;background:rgba(0,26,51,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
+.ml-page .pt-htiles svg{color:#f2b94b}
+@container klw (max-width:767px){.ml-page .pt-htiles{max-width:none}}
+.ml-page .pt-cta{background:radial-gradient(60% 120% at 50% 0%,rgba(196,84,44,.2) 0,rgba(196,84,44,0) 60%),linear-gradient(105deg,#001a33 0,#002444 55%,#0b3d6b 100%)}
+.ml-page .ml-faqsec .klw-faq summary .ml-qn{background:#eaf2fa}
 """
 
 JS = r"""<script>
@@ -1285,7 +1325,7 @@ its.forEach(function(it){it.querySelector('.pt-acc__h').addEventListener('click'
 </script>"""
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n')
+         '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n')
 # the smootherstep fade (U27): transparent at 0, solid at 55% of the photo's width
 MASK = ("transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,"
         "rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,"

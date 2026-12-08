@@ -61,3 +61,22 @@ User: *"Can you rebuild with the new commits in mind?"* The commits after the fi
 
 Also fixed at 768 (the report's 768 has no scrollbar, so the 767px phone stack did not apply): the formats table stacks up
 to 900px; the facilitator cards and the pathway columns share their title rows (U14).
+
+## Tweaks 1 (2026-12-08, session *MP Leadership Training · Tweaks 1*)
+User: *"I don't like the overall finish of the web page. Can you follow Nigeria's finish for the leadership page? Keep the
+structure but the finish in Portugal colors."* Draft 9267 c1fa8b32031ef3ec → **98cf8381c4d63dfb** (builder re-pasted: no
+tweaks since the rebuild); `kti.layoutAt` (preview, signed in) clean at 320 / 375 / 768 / 1440 / 1920; live 5008 untouched.
+
+| Part | Before (the mixed finish) | Now (Nigeria's finish, Portugal colours) |
+|---|---|---|
+| Type | Source Serif 4 headings, Inter text | Plus Jakarta Sans 800 headings and text |
+| Section heads | serif H2, no eyebrow | eyebrow with a gold bar + two-tone H2 (second half coral); 19 eyebrows, Nigeria's wording where it fits |
+| Sections | floating rounded panels (blue / sand) on a cream page | full-width tinted sections (pale azulejo blue / warm sand) between white ones (U37 kept) |
+| Hero | navy, azulejo corner, 4 facts split by rules | Nigeria's navy gradient, eyebrow, "in Portugal" in gold, facts as glass chips, glass outline button |
+| Cards | bare icons, solid tag pills, warm-grey border | icons on tinted tiles, pale tag pills in capitals, pale blue border |
+| Card bands | cream with the azulejo corner, coral button | navy with a coral glow, round coral icon, white button |
+| CTA | navy, serif H2 | Nigeria's gradient, gold eyebrow "Start the conversation", "in Portugal" in gold |
+| Azulejo corners | hero + 8 bands + §14 | removed |
+
+Layouts, words, links and photos unchanged. Written down: `DESIGN.md` → Look (this site's finish). One-off for this page
+(not a rule).
