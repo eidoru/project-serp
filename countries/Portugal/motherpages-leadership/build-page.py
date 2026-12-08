@@ -241,7 +241,7 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 
 # ================================================================ §1 HERO: dark navy, copy left, the photo right (fading into the navy), the azulejo at the top, 4 tiles under the buttons
 htiles = [("book", f"{N}", "courses"), ("chart", "All", "levels"), ("monitor", "3 formats", "Onsite / Virtual / Blended"), ("users", "Customised to", "your organisation")]
-sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 35%", hero=True)}</div>
+sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "58% 0%", hero=True)}</div>
 <div class="klw-wrap pt-hero__in"><div class="pt-hero__copy">
 <p class="klw-eyebrow">Leadership development for organisations in {COUNTRY}</p>
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>

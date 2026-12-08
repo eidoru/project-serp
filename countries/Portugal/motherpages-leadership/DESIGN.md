@@ -44,7 +44,7 @@ _Section looks: the mock-ups' layouts; every "card band" is drawn in the Look's 
 ## Section looks (from the mock-ups)
 | § | Look |
 |---|---|
-| 1 hero | dark navy panel, copy left, photo right (fades into the navy); 4 fact chips in one row under the buttons |
+| 1 hero | dark navy panel, copy left, photo right (fades into the navy), its focus `58% 0%` so wide screens never crop the speaker's head (Tweaks 5); 4 fact chips in one row under the buttons |
 | 2 what is | copy left; the four capability cards (Lead yourself · Lead a team · Develop others · Lead change, each with a line) as compact 2 × 2 cards (option A, Tweaks 3); the 6 facts as a 3 × 2 strip; a link with an icon under it |
 | 3 problems | 6 cards 3 × 2: icon left, coloured tag pill, bold 2-line problem, line, "View … course →"; card band (icon, title, line, coral button) |
 | 4 featured | 6 cards 3 × 2: icon, tag pill, course name, line; audience · level under a rule; "View course →" |

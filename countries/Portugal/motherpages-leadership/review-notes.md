@@ -209,3 +209,16 @@ User: *"The padding should be fixed when the pagination is gone in the directory
 `visibility:hidden` (it keeps its 42px), not removed, so the row under the cards and the space below stay the same: at 1440
 the section is 941px with or without a pager (all courses vs one area). Phones: the stacked list still gets shorter with fewer
 matches (its rows are fixed, their number is not). Draft 9267 3aff7a37967f16eb → **e60f78c08cb493d0**; live 5008 untouched.
+
+## Tweaks 5 (2026-12-08, session *MP Leadership Training · Tweaks 5*, after Push 1)
+User's point (the job command). Draft 9267 e60f78c08cb493d0 → **486a0cfa8d361b69** (`kti.edit`, then `kti.elFlush`);
+`kti.layoutAt` (preview, signed in) clean at 320 / 375 / 1440 / 1920, at 768 only the shared footer's dead space; live 5008
+untouched (not pushed).
+
+| # | The user's point | Done |
+|---|---|---|
+| 1 | §1: reposition the hero photo so the standing woman's forehead shows | up to ~1966px of page width the photo box is narrower than the photo's 16:9, so the whole height already showed (her hair ~25px under the hero's top); wider screens crop it top and bottom, and the focus `58% 35%` cut 75px off the top (at 2560: her hair 23px above the edge, the forehead cut). Focus now `58% 0%` (the photo's top always shown): at 2560 her hair sits 34px under the hero's top; nothing changes up to ~1966px. The builder's `pic("IMG-01", …)` too |
+
+Written down: `DESIGN.md` → Section looks (§1). One-off (say "rule" to make it one): anchoring a hero photo at its top when a
+head sits near the photo's top edge.
+Still open: the 768 footer's 2 × 2 dead space (the shared footer module).
