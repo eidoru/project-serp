@@ -26,7 +26,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Header position | top header (2026-12-08) |
 | Theme fonts loaded | Inter (Astra) · Source Serif 4 (home page) · Roboto, Roboto Slab (Elementor) (2026-12-08) |
 | Forms plugin | Forminator 1.58.6 (active) · WPForms Lite 2.0.5.3 also active (the old pages: lunch hub 53, Contact Us → WPForms 11): never used by our pages. Forminator: 6712 (Customized page 6596) (2026-12-08) |
-| reCAPTCHA | v2 Checkbox keys set by the user? |
+| reCAPTCHA | v2 Checkbox keys set in Forminator (seen by the leadership Intake session, 2026-12-08) |
 | Other plugins | Yoast SEO 29.0 · WP Mail SMTP 4.10.5 · WPS Hide Login 1.9.20 · Site Kit 1.193.0 · Joinchat 6.4.5 · Tawk.to 0.9.3 · WP Armour 2.5.1 · Wordfence 9.2.0 · Redirection 5.10.1 · McGinnis Helper 1.3.0 · Import / Export Customizer Settings 1.1.0 (2026-12-08) |
 | Contact email | contact@knowlesti.sg |
 | Form "From" | Knowles Training Institute Portugal · **it@ssgc.group** (= the WP Mail SMTP sender, 2026-12-08) |
