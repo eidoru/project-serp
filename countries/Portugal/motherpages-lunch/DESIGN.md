@@ -34,6 +34,9 @@ IMG-01 hero 6639 (Lisbon office, castle view) · BG-02 facts backdrop 6644 (Port
 
 ## Differs from Mauritius (user, 2026-12-08)
 - **Hero photo edge straight** (*"Don't make it slanted. Just do a straight line"*): no `clip-path` on `.mlt-hero__img`.
+- **Hero photo square and narrower** (Tweaks 4: *"Remove the rounded corners"*, *"Move the hero image a bit to the right,
+  increasing the solid background space"*): `.mlt-hero__img` `border-radius:0`, width **44%** of the hero (≤ 1100px: 38%),
+  still fixed to the right edge.
 
 ## Selectors
 As Mauritius: `#mlt-hero` (with `#mlt-areas`, `.mlt-atile[data-area]`), `#mlt-topics`, `#mlt-help`, `#mlt-facts`

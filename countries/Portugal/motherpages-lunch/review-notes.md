@@ -30,11 +30,26 @@ Checks: `kti.layoutAt` draft (signed in) and live `/lunch-talks-in-portugal/` (l
 1920: no sideways scroll, spill or out-of-box, one H1, no broken image; the 768 footer's 2 × 2 as before (on purpose).
 The live page logged out (curl) carries the new rule, form 9336 and the H1. Talk links unchanged since their last check.
 
+## Tweaks 4 (2026-12-08) · session *MP Lunch Talks · Tweaks 4* · draft 9255, sha f27b7f3c018963b2 → **5658818160ce5b98**
+Live 53 untouched (still f27b7f3c018963b2): these changes reach it with the next "push to live".
+1. *"Remove the rounded corners of the hero image"* → `.mlt-hero__img` `border-radius:0` (it had the shared `.mlt-img`
+   14px corners): square corners.
+2. *"Move the hero image a bit to the right, increasing the solid background space"* → the photo stays fixed to the
+   page's right edge but is narrower, so its left edge sits further right: width 50% → **44%** (≤ 1100px: 42% → **38%**;
+   hidden on phones as before). Tried in the page first (DOM), then saved.
+
+Checks: `kti.edit` + `kti.elFlush` (template, content, Astra meta put back) · `kti.layoutAt` (signed in, draft) at
+320 / 375 / 768 / 1440 / 1920: no sideways scroll, spill or out-of-box; IMG-01 634px wide at 1440, 838px at 1920; left on
+purpose: the shared footer's 2 × 2 at 768.
+
+Written down: `DESIGN.md` → Differs from Mauritius (square hero photo corners, 44% / 38% width). One-off otherwise.
+
 ### Still open (each with its default)
 1. **Photos (Stage 4):** stand-ins 6639 (hero) and 6644 (At a Glance) stay until you say "write the image prompts"
    or "skip the photo session".
 2. **The draft 9255:** kept as the working copy (default) · or trashed (restorable), later tweaks then go on live 53.
 3. **The site footer's broken logo** (`#colophon`, hidden on this page): left as it is (a site change needs your OK).
+4. **Push 2:** Tweaks 4 is on the draft only; live 53 keeps f27b7f3c until you say "push to live" (`expectLive` f27b7f3c).
 ## Stage 2 · second build, 2026-12-08 · draft 9255 (sha 01558c0f3c350929)
 Rebuilt from the ground up on the craft rules C1–C15 and rule U37 (`shared/rules/design-rules.md`; user: "rebuild with
 the new commits in mind"), as the Mauritius lunch mother page was. The sections, words, talks and photos are as below;
