@@ -6,6 +6,11 @@ Stage 4 skipped: 2026-12-08 (user: "No photo session", session *MP Leadership Tr
 (22282 hero IMG-01, 22293 local IMG-02, 22281 CTA backdrop BG-01); no image-prompts.md, no featured image. Nothing saved.
 Settled at sign-off: nothing open (every round ended "Still open: nothing") · stand-ins → kept (Stage 4 skipped) · the
 unused form 31313 stays in Forminator (deleting it needs the user's OK).
+Pushed to live: 2026-12-08 (user: "Push to live") · draft 31314 sha a2159650a00617f6 → live 7648 (before: rawSha
+c41f68241d8f92a4 = the backup); live keeps its title, slug and empty Yoast title; Yoast description + keyphrase set.
+**Check** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): HTTP 200, one H1, 10 FAQs closed, 50 links none bad,
+meta description 132, ogIsHero, 3 stand-ins (kept), no form (by design); layout clean but the footer's 2 × 2 at 768 (on
+purpose). The first fetch answered 522 (Cloudflare) and passed on a re-run.
 
 ## Tweaks 4 (2026-12-08) · session *MP Leadership Training · Tweaks 4* · draft 31314, sha b7c79e5cc9dd38b5
 

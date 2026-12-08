@@ -171,19 +171,24 @@ otherwise; note any other answer here with its date.
 | Status | not started |
 | Page title (= H1) | Corporate Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/corporate-training-courses-in-mauritius/ |
-| Live post ID | ← the existing hub page, look it up (Stage 0); never edited until the user says "push to live" |
-| Live page builder | (Elementor / Avada Code Block / other: how the live page is stored; Nigeria: Elementor toggle widget, one tab per category) |
-| Draft slug | corporate-training-courses-in-mauritius-draft |
+| Live post ID | **44** (publish, title "Corporate Training Courses in Mauritius", slug `corporate-training-courses-in-mauritius`, modified 2026-08-06, 127 revisions, rawSha `7862816e0d320322`; read 2026-12-08); never edited until the user says "push to live". A stray draft **24536** with the same title exists (built outside this project; left alone) |
+| Live page builder | Elementor (2026-12-08): 1 toggle widget (14 tabs, 281 links) + 3 text-editor widgets (the 33 places, generic prose about Mauritius' beaches, "get back to you in less than 1 working day", the Singapore office) + **WPForms 32**. No template set, Astra page-builder layout, title and featured image disabled, no featured image. Yoast title "Corporate Training Courses in Mauritius", description *"Elevate your team's performance with world-class corporate training in Mauritius…"*, no keyphrase. Backup: `motherpages-corporate/live-page.json` (file sha 9a9d5afc975b3e48; `_elementor_data` be27e74cd0d7be61; content rawSha 7862816e0d320322 = the first push's `expectLive`) |
+| Draft slug | corporate-training-courses-in-mauritius-draft (free: no page of any status has it, 2026-12-08) |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://mauritius.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://mauritius.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
-| Enquiry form ID | (a copy of the domain's leadership enquiry form with its own subject: `products/motherpages-corporate/CORPORATE-PAGE.md` → Defaults) |
-| Courses and categories | (the live hub's courses and categories: counts + `P/course-catalogue.md`) |
+| Enquiry form ID | **none** (2026-12-08, user: *"copy the style of leadership draft for mauritius"*: the leadership draft 31314 has no form, user 2026-12-04 *"don't include forms"*; as Nigeria's and Seychelles' mother pages since their Tweaks): no form, no enquiry section; every enquiry button opens `/contact/` in a new tab. ONE Elementor HTML widget; `check-page.py --no-form`. No form imported (Stage 1 open question; the default needs none) |
+| Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-08): the same course set as Seychelles and Nigeria, so Seychelles' names and category lines are used; checked against the backup (every tab's links match) |
+| Look | **the Mauritius leadership draft 31314** (user, 2026-12-08: *"copy the style of leadership draft for mauritius"*): its sections' own parts, palette, five-colour line, card bands and in-page global footer, read at build time from `motherpages-leadership/build-page.py` (`motherpages-corporate/DESIGN.md`) |
+| Map | none (as the leadership draft: its §11 is a photo, 4 cards and 2 tiles; 2026-12-08) |
 | Final images | |
-| Featured image · Yoast | |
+| Featured image · Yoast | live 44: no featured image; Yoast title "Corporate Training Courses in Mauritius", description set, keyphrase empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-08 (user, Intake command): *"/motherpages-corporate Mauritius copy the style of leadership draft for mauritius"*:
+  the look is the leadership **draft** 31314 (signed off 2026-12-08), section by section; so no form (the draft has none) and
+  no map (the draft has none).
 
 ---
