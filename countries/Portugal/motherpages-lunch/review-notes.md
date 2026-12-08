@@ -140,3 +140,33 @@ rule 8, footer.md).
 5. **Badges** above the form: left out (default) · or back.
 6. **Promo tile photo** (IMG-03): gone with the old library; IMG-04 is new if help C is picked (default: as the picks fall).
 7. **The site footer's broken logo** (`#colophon`, now hidden here) is the theme's (default: left as it is; a site change needs your OK).
+
+## Tweaks 2 (2026-12-08) · session *MP Lunch Talks · Tweaks 2* · draft 9255, sha b89ce037b8e24ab4 → **f9c3f4813287689b**
+1. *"Just copy the entire look and style of Mauritius Lunch Talks Mother Page Draft. Just adapt it to your own colors."*
+   → the signed-off Mauritius draft (31356, sha 4a8edb29348a7256, as saved, with all its tweaks) is now Portugal's page,
+   re-pointed and recoloured by `from-mauritius.py` and put whole on 9255 (`kti.elPut`, form 9336): hero and area cards
+   as one section (photo fading under the cards, hero search with suggestions), the directory (areas down the left,
+   numbered talk chips, 8 rows a page, arrows + dots), help cards B2 (middle card wide), the facts "At a Glance" band on
+   the photo (profile grid, area glass rows), Get in Touch with the navy card A (contact tiles, next steps, topic
+   chips), the global footer. Every option A–C of Tweaks 1 is gone with the old page.
+   - **Colours:** Mauritius's page variables → Portugal's (`DESIGN.md` → Build values); the 8 areas → Portugal's 8
+     group tones (same groups, same order); the dark text-safe tones (profile grid, help icons) → Portugal-hue tones
+     ≥ 4.5:1 with white; icon tints recomputed (same mix with white); the shadows and glows in Portugal's deep navy.
+   - **Portugal's own:** talk links by name from `talk-catalogue.md` (232, Portugal slugs), the corporate hub,
+     Customized, lunch hub, `/contact-us/`, `/about-us/`, Portugal's footer (logo, course tabs), form 9336, the figures
+     (60 to 90 minutes; "Onsite, online or blended"; 10+ locations across Portugal; 500+), photos IMG-01 = 6639 (hero)
+     and BG-02 = 6641 (Lisbon panorama behind the facts).
+   - **Fonts:** Mauritius's (Plus Jakarta Sans headings + Inter), as part of its look; Roboto Slab is gone.
+
+Checks: `check-page.py` OK (form 9336, © 2026–2027, 2 stand-ins) · `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920: no
+sideways scroll, spill or out-of-box; left on purpose: the shared footer's 2 × 2 at 768 (as Mauritius). Tested: area
+tile Productivity (18), hero search "conflict" (1, Portugal link), the form renders (phone `pt`).
+
+Written down: `DESIGN.md` (the look is Mauritius's in Portugal's colours; the mapping) · `DOMAIN.md` (Look, stand-ins) ·
+`shared/ideas.md` 66 (a shared "copy a page's look to another country" tool). One-off: item 1 (say "rule" to make
+*new lunch mother pages copy the Mauritius look* a rule).
+
+### Still open (each with its default)
+1. **Heading font:** Plus Jakarta Sans as Mauritius (default) · or Portugal's slab serif (Roboto Slab) back.
+2. **Facts backdrop BG-02:** stand-in 6641 Lisbon panorama (default) until the photos.
+3. **The site footer's broken logo** (`#colophon`, hidden here) is the theme's (default: left as it is; a site change needs your OK).
