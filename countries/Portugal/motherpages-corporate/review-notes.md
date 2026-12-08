@@ -1,5 +1,15 @@
 # Portugal · Corporate mother page · review notes
 
+## Push 1 (2026-12-08) · same session · user: *"Push to live"*, then *"After pushing to live, move the draft to trash"*
+Draft 9469 sha 24ffc102b538d81e → **live 59** (`kti.push`; the live content was the backup's, 9e7406b34cc4bc06), Elementor
+flushed; the live page keeps its title, slug and Yoast title; Yoast description (138) + keyphrase set by `kti.seoMeta`.
+**Check** (`kti.report` on `/corporate-training-courses-in-portugal/`, logged out): HTTP 200, one H1, 10 FAQs closed, no
+form, no WPForms, only contact@knowlesti.sg, og:image = the hero, index/follow; layout at 320 / 375 / 768 / 1440 / 1920
+as before (only the shared footer's 768 dead space). Links: the burst got 129 × 522/520 again; 5 sampled one at a time
+(2 courses, `/contact-us/`, the leadership and Customized pages) all 200, so the 522s are the burst, not the links.
+**Then:** draft 9469 moved to the trash (not deleted permanently). Later rounds edit the live page 59.
+Still open: item 1 of Tweaks 1 at 1920 (the hero photo moves only ~10px there); the stand-ins wait for Stage 4.
+
 ## Tweaks 1 (2026-12-08) · session *MP Corporate Training · Tweaks 1* · draft 9469, sha 97597bdd41aee707 → **24ffc102b538d81e**
 
 The list (user): *"Move the hero image a bit further to the left so the people are in focus · Increase the headers to two
