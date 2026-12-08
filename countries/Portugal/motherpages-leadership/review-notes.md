@@ -42,3 +42,22 @@ Seen, not ours: in the signed-in preview the theme footer's logo shows its alt t
    7 buttons link `/contact-us/` (the real Contact Us page, in the site menu). Recorded in `DOMAIN.md` → URLs.
 2. **Stand-ins:** 6593, 6582 and 6594 were too narrow for their slots → 6639 (§17 card 1) and 6641 (§9 band, CTA). The final
    photos come at Stage 4 (`image-prompts.md`).
+
+## Stage 2 · rebuild for the new shared rules (2026-12-08, same session)
+User: *"Can you rebuild with the new commits in mind?"* The commits after the first build added design rule **U37**, the
+**craft rules C1–C15** (`design-rules.md`) and **Words that read as machine-made** (`content-rules.md`). Draft 9267, sha
+`c1fa8b32031ef3ec`; `kti.layoutAt` clean at 320 / 375 / 768 / 1440 / 1920; the 11 buttons stay on one line at 320 and 768.
+
+| Rule | What changed |
+|---|---|
+| U37 | Plain sections (the cream page) alternate with floating panels inset 24px (8px on phones), 32 / 22px corners: **pale azulejo blue** (problems, compare, Portugal context, facilitators, related) and **warm sand** (catalogue, skills, formats, practice); hero and CTA navy. Bands on sand are white. The builder asserts no two kinds in a row |
+| C2 · C3 | card text 15px at least; intros at most 65ch; `text-wrap:balance` on headings, `pretty` on paragraphs; non-breaking spaces between numbers and units (durations, "5 days") |
+| C4 · C5 | gaps on the 4/8/12/16/24/32 scale (heading → content 24, card → card 16, cards → band 24); cards, bands, accordion items and tiles 16px corners; one resting and one hover shadow, soft |
+| C7 | no label wraps from 320 to 1920 (`nowrap`; band arrows hidden under 420px); shorter band labels: "Discuss customisation" (was "Discuss customised training"), "Find a facilitator" ("Find the right facilitator"), "Browse all courses" (§9, "Explore leadership courses"), "Help me choose a format" ("…the right format"); CTA "Explore corporate courses" |
+| C8 · C9 · C12 | `:focus-visible` rings (blue, white on navy), a 1px pressed state, named transitions at .22s on one easing; `overflow-x:clip` |
+| Content: one fact, one place | the 44 count only in the hero tiles and the catalogue intro (gone from §2's link, §11's tile → "Live online or face to face", the CTA point → "Every level, Foundation to Advanced"); "a reply in less than 1 working day" only in the booking-steps FAQ (§12's point → "Courses at every level, Foundation to Advanced") |
+| Content: one main enquiry label | the hero's "Help me choose a course" → **"Get a recommendation"**, as §3 and the CTA (*differs on purpose* from the mock-up's label) |
+| Content: words | "unlock" → "build" (§18). Left as they are: "elevate", "empower", "transformative" in the course lines, which are the live page's own course descriptions, not copy we wrote |
+
+Also fixed at 768 (the report's 768 has no scrollbar, so the 767px phone stack did not apply): the formats table stacks up
+to 900px; the facilitator cards and the pathway columns share their title rows (U14).

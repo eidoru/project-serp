@@ -42,6 +42,12 @@ current look only.
 - **Dropped:** the logo / top bar (the theme's), the mock-up footer, the brochure band (§19), all statistics, the
   section numbers (there are none).
 - **No map:** the mock-ups show none (§11 is a Lisbon photo + 4 cards + 2 tiles).
+- **Section rhythm (U37, 2026-12-08):** plain sections on the cream page take turns with floating panels inset 24px (8px on
+  phones, 32 / 22px corners): pale azulejo blue `#E7F0F9 → #F5F8FB` (border `#D6E5F2`) for §3, §7, §11, §15, §19 and warm
+  sand `#F3E9D8 → #F9F4EC` (border `#EADFCB`) for §5, §9, §13, §17; cream bands inside a sand panel turn white.
+- **Finish (craft rules C1–C15, 2026-12-08):** 16px corners on cards, bands and tiles; one soft resting shadow
+  (`0 1px 2px` + `0 8px 24px`, navy at 6–8%) and one hover shadow tinted by the icon colour; card text 15px; focus rings
+  `#1870BC` (white on navy).
 
 ## Section looks (from the mock-ups)
 | § | Look |

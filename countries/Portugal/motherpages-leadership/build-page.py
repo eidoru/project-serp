@@ -976,7 +976,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-dot--f{background:#1870bc}
 .ml-page .pt-dot--i{background:#687c2c}
 .ml-page .pt-dot--a{background:#c4542c}
-@container klw (max-width:1000px){.ml-page .pt-path,.ml-page .pt-paths{grid-row:auto;grid-template-rows:none}.ml-page .pt-paths{row-gap:16px}.ml-page .pt-path{margin-bottom:0}}
+@container klw (max-width:640px){.ml-page .pt-path{grid-row:auto;grid-template-rows:none}}
 
 /* §7 compare: a real table, the navy head row; phones: four stacked cards */
 .ml-page .pt-cmp{overflow:hidden;padding:0}
@@ -1104,6 +1104,8 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .pt-fmtt td li::before{display:none}
 .ml-page .pt-fmtt td li svg{flex:none;margin-top:2px;color:#008880}
 @container klw (max-width:1100px){.ml-page .pt-fmtt thead th,.ml-page .pt-fmt{white-space:normal}.ml-page .pt-fmtt thead th,.ml-page .pt-fmtt tbody th,.ml-page .pt-fmtt td{padding:10px 10px}}
+/* 768–900: five columns are too tight (the report's 768 has no scrollbar, so the phone stack did not apply): stack up to 900 */
+@container klw (max-width:900px){.ml-page .pt-fmtt thead{display:none}.ml-page .pt-fmtt table,.ml-page .pt-fmtt tbody,.ml-page .pt-fmtt tr,.ml-page .pt-fmtt th,.ml-page .pt-fmtt td{display:block;width:100%}.ml-page .pt-fmtt tr{padding:6px 0;border-bottom:1px solid #ebe5dc}.ml-page .pt-fmtt tbody th,.ml-page .pt-fmtt td{padding:6px 16px!important;border:0!important}.ml-page .pt-fmtt td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#535c73}.ml-page .pt-fmtt td[data-l=Duration]{white-space:normal}}
 @container klw (max-width:767px){.ml-page .pt-fmtt tbody tr{padding:6px 0}.ml-page .pt-fmtt tbody tr:nth-child(even) th,.ml-page .pt-fmtt tbody tr:nth-child(even) td{background:#fff}}
 
 /* §14 standard vs customised: the pale blue and pale cream panels, then the five icon steps with the coral button and the tile */
@@ -1129,7 +1131,13 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:560px){.ml-page .pt-ways ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.ml-page .pt-ways li:nth-child(4){border-left:0}}
 
 /* §15 facilitators: icon left, serif title, line */
-.ml-page .pt-fac{display:flex;gap:16px;align-items:flex-start;padding:20px 22px}
+/* icon · title · line, the title and line rows shared across a row (U14: one title wraps at 768) */
+.ml-page .pt-facs{row-gap:0}
+.ml-page .pt-fac{display:grid;grid-template-columns:auto minmax(0,1fr);grid-row:span 2;grid-template-rows:subgrid;column-gap:16px;row-gap:0;margin-bottom:16px;padding:20px 22px}
+.ml-page .pt-fac>div{display:contents}
+.ml-page .pt-fac>.pt-ic{grid-column:1;grid-row:1/span 2;align-self:start}
+.ml-page .pt-fac h3,.ml-page .pt-fac p{grid-column:2}
+@container klw (max-width:640px){.ml-page .pt-fac{grid-row:auto;grid-template-rows:none}}
 .ml-page .pt-fac h3{margin:0;font-size:19px;line-height:1.25}
 .ml-page .pt-fac p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#535c73}
 
