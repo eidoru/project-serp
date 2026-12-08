@@ -5,8 +5,7 @@ untouched, rawSha 636f46040edef3d4 = the backup's)
 Stage 4 skipped: 2026-12-08 (user: "Skip the photo session"): the stand-ins stay (22378 hero, 22287 facts backdrop slot
 BG-02); no image-prompts.md, no featured image. Push 1: 2026-12-08 (user: "Push to live") · draft 31356 sha 4a8edb29348a7256 → live 49 (rawSha 4a8edb29; before
 636f4604 = the backup). The live page keeps its title "Lunch Talks in Mauritius", slug and empty Yoast title; it takes the
-description and keyphrase (`kti.seoMeta`: HTTP 522 from Cloudflare, but both read back set). The draft stays (deleting it
-needs the user's OK).
+description and keyphrase (`kti.seoMeta`: HTTP 522 from Cloudflare, but both read back set). Draft 31356 moved to the trash after (user: "Trash the draft"; restorable); later tweaks go on live 49.
 Settled at sign-off: fonts → Plus Jakarta Sans 800 + Inter · the two shortened card titles → moot (the 4 × 4 library
 cards became the directory in Tweaks 1) · help cards → the full-width aqua band (B2) · help button → "Explore Customised
 Training" · the KTI tagline → moot (not on the page since side-card A) · stand-ins → kept (Stage 4 skipped).
