@@ -44,6 +44,14 @@ User: *"Move the card band in FAQ to Corporate Training Insights and then push t
 
 **Still open:** stand-ins until Stage 4 (photos), on the user's word. Nothing else.
 
+### Follow-up 2 (2026-12-08, same session) · draft only
+User: *"Change the hero image, since the focus of the image is on the far right."* (22292's group sits at the right edge,
+the woman in front cut off by the frame.) Tried in the page tab at 1440: 22279 (standing team, centred), 22289 (lagoon
+board meeting, spread to the edges), 22288 (the first hero). Picked **22279** `mauritius_standing_team_1920x1080.webp`
+(1920×1080, on no other Mauritius page; it left the leadership draft at its Tweaks), focus `50% 50%`: the five people
+stand in the middle of the frame, faces above the tiles at 1440 and 1920. `kti.edit` → draft **26aee6d43ca8f8ec**
+(= the builder's output), flushed; og:image = 22279. **Live 44 not pushed** (still f99b162dabb1294a): on the user's word.
+
 ---
 
 ## Stage 2 (2026-12-08) · session *MP Corporate Training · 2 Build* · draft 31495, sha edb7d7f9382f95f3

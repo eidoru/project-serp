@@ -107,7 +107,7 @@ def catchip(c, short=True):
     return f'<span class="mu-lv mc-lv"{cv(k["tone"])}>{SHORT[k["name"]] if short else k["name"]}</span>'
 
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos)
-PHOTOS = {"IMG-01": ("2026/11/confident_team_over_mauritius_seascape.webp", 22292, 1672, 941),       # §1 hero (Tweaks 1: was 22288)
+PHOTOS = {"IMG-01": ("2026/11/mauritius_standing_team_1920x1080.webp", 22279, 1920, 1080),         # §1 hero (Tweaks 1: was 22288, then 22292)
           "IMG-02": ("2026/11/mauritius_collaborating_people_1920x1080.webp", 22277, 1920, 1080),     # §11 local
           "BG-01": ("2026/11/tropical_lagoon_beneath_rugged_mountain.webp", 22285, 1672, 941)}        # §21 CTA
 # §16: the knowlesti.sg reviewers' logos (as the leadership draft), 200×200
@@ -131,7 +131,7 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 # ================================================================ §1 HERO: the leadership draft's light hero (copy left, photo right, 4 tiles below)
 htiles = [("cap", "teal", f"{N} courses", "every course, A to Z"), ("layers", "indigo", f"{NC} categories", "from career skills to strategy"),
           ("monitor", "sky", "3 formats", "Onsite / Virtual / Blended"), ("users", "green", "Customised", "to your organisation")]
-sec("hero", f'''<div class="klw-wrap"><div class="mu-hero__top"><div class="mu-hero__ph" data-img="IMG-01">{pic("IMG-01", "85% 50%", hero=True)}</div>
+sec("hero", f'''<div class="klw-wrap"><div class="mu-hero__top"><div class="mu-hero__ph" data-img="IMG-01">{pic("IMG-01", "50% 50%", hero=True)}</div>
 <div class="mu-hero__copy"><p class="klw-eyebrow">Corporate training for {DEMONYM} organisations</p>
 <h1 id="mc-h1"><span class="mc-l">Corporate Training</span> <span class="mc-l">Courses in {COUNTRY}</span></h1><span class="mu-line5" aria-hidden="true"></span>
 <p class="mu-hero__sub">Build skilled teams. Drive real business results.</p>

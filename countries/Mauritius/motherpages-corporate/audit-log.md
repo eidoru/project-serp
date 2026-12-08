@@ -9,3 +9,4 @@
 | 5 | 2026-12-08 | 3 | Tweaks 1: red line gone (pager `mc-next` hit the leadership `.mc-next::before`: now `mc-pgnext`), hero stand-in 22292 full section height, §2 What is 3 → 5 paragraphs; `kti.edit` → f92dd1a0adaef27b, flushed; report clean at 5 widths | draft saved |
 | 6 | 2026-12-08 | 3 | Tweaks 1 follow-up: FAQ card band moved to §18 Insights; `kti.edit` → f99b162dabb1294a, flushed | draft saved |
 | 7 | 2026-12-08 | 3 | Push 1: draft 31495 f99b162dabb1294a → live 44 (rawSha 7862816e0d320322 → f99b162dabb1294a), flushed; Yoast description + keyphrase on 44; logged-out report clean at 5 widths (768 footer, phone chips on purpose); all 287 links 200 (138 rechecked 3 at a time after the burst's 520/522) | live |
+| 8 | 2026-12-08 | 3 | Follow-up: hero stand-in 22292 → 22279 (team centred; 22292's focus sat far right); `kti.edit` → 26aee6d43ca8f8ec, flushed; live 44 not pushed | draft saved |
