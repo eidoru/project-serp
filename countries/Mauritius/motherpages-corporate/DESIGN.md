@@ -4,7 +4,7 @@ The current look only. **No mock-ups** for this product (`P/templates/` empty).
 
 ## Where the look comes from (user, 2026-12-08)
 *"/motherpages-corporate Mauritius copy the style of leadership draft for mauritius"*: the design is the **Mauritius
-leadership mother page draft 31314** (signed off 2026-12-08, sha a2159650a00617f6), section by section. That page was
+leadership mother page draft 31314** (signed off 2026-12-08, sha a2159650a00617f6; pushed onto the live leadership page 7648 the same day, so the live page now shows the same look), section by section. That page was
 built **in this project** from its own mock-ups in Nigeria's finish (`countries/Mauritius/motherpages-leadership/DESIGN.md`
 → Look), so it is **not** the leadership starter's look recoloured:
 - **Read at build time, never copied:** `shared/tools/kti_mother.py` (`Mother(C, "mc")`) reads the leadership builder's
