@@ -10,3 +10,5 @@
 | 6 | 2026-12-08 | 3 | Tweaks 1 follow-up: FAQ card band moved to §18 Insights; `kti.edit` → f99b162dabb1294a, flushed | draft saved |
 | 7 | 2026-12-08 | 3 | Push 1: draft 31495 f99b162dabb1294a → live 44 (rawSha 7862816e0d320322 → f99b162dabb1294a), flushed; Yoast description + keyphrase on 44; logged-out report clean at 5 widths (768 footer, phone chips on purpose); all 287 links 200 (138 rechecked 3 at a time after the burst's 520/522) | live |
 | 8 | 2026-12-08 | 3 | Follow-up: hero stand-in 22292 → 22279 (team centred; 22292's focus sat far right); `kti.edit` → 26aee6d43ca8f8ec, flushed; live 44 not pushed | draft saved |
+| 9 | 2026-12-08 | 3 | Push 2: draft 26aee6d43ca8f8ec → live 44 (rawSha f99b162dabb1294a → 26aee6d43ca8f8ec), flushed; logged-out report clean at 5 widths | live |
+| 10 | 2026-12-08 | 3 | Draft 31495 moved to the trash (user: "send to trash the draft"; restorable); tweaks now go on live 44 | draft trashed |

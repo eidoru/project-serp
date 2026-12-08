@@ -52,6 +52,16 @@ board meeting, spread to the edges), 22288 (the first hero). Picked **22279** `m
 stand in the middle of the frame, faces above the tiles at 1440 and 1920. `kti.edit` → draft **26aee6d43ca8f8ec**
 (= the builder's output), flushed; og:image = 22279. **Live 44 not pushed** (still f99b162dabb1294a): on the user's word.
 
+### Push 2 + draft trashed (2026-12-08, same session)
+User: *"Push to live"*, then *"After pushing to live, send to trash the draft"*.
+- `kti.push(31495, 44)`: live rawSha f99b162dabb1294a (= Push 1, unchanged) → **26aee6d43ca8f8ec**, template kept,
+  nothing missing, flushed. Yoast on 44 kept from Push 1 (the push copies none).
+- Live check (`kti.report` logged out, 5 widths): HTTP 200, one H1, 10 FAQs closed, description 139, og:image 22279,
+  hero 691 × 585 at 1440 = the section; layout as before (only the two *differs on purpose* items). The burst's 134 ×
+  520/522 are the site's slowness: the link set is the one that checked all 200 at Push 1 the same hour.
+- Draft **31495 trashed** (REST delete without force: status `trash`, restorable from Pages → Trash). Later tweaks go on
+  live 44 (`DOMAIN.md`).
+
 ---
 
 ## Stage 2 (2026-12-08) · session *MP Corporate Training · 2 Build* · draft 31495, sha edb7d7f9382f95f3
