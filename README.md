@@ -27,6 +27,8 @@ cd ~/Projects/project-serp && find countries -type f \( -name '*.png' -o -name '
 
 ## Setting up again on a fresh PC
 
+Arch Linux below; Windows in [Setting up on Windows](#setting-up-on-windows).
+
 1. **Install the tools** (Arch Linux):
 
    ```bash
@@ -65,6 +67,98 @@ cd ~/Projects/project-serp && find countries -type f \( -name '*.png' -o -name '
    ```bash
    cd ~/Projects/project-serp && python3 -I shared/tools/job.py lunch-talks Belize
    ```
+
+## Setting up on Windows
+
+Windows 10 or 11. Run the commands in **PowerShell** unless a step says otherwise. Claude Code on Windows runs its
+commands in **Git Bash**, so the `python3 …` commands in the project files work there unchanged once steps 1–3 are done.
+
+1. **Install the tools** (each `winget` line opens an installer or installs silently; accept the defaults):
+
+   ```powershell
+   winget install --id Git.Git -e
+   ```
+
+   ```powershell
+   winget install --id GitHub.cli -e
+   ```
+
+   ```powershell
+   winget install --id Python.Python.3.13 -e
+   ```
+
+   ```powershell
+   winget install --id OpenJS.NodeJS.LTS -e
+   ```
+
+   Close and reopen PowerShell so the new programs are on the `PATH`, then add Pillow:
+
+   ```powershell
+   python -m pip install pillow
+   ```
+
+2. **Make `python3` work.** Every project file and `.claude/launch.json` call `python3`, but the Python installer
+   only creates `python.exe`. First turn off Windows' fake one: **Settings → Apps → Advanced app settings → App
+   execution aliases**, switch off both **python.exe** and **python3.exe** ("App Installer"). Then make a `python3.exe`
+   next to the real one:
+
+   ```powershell
+   $py = (Get-Command python).Source; Copy-Item $py (Join-Path (Split-Path $py) 'python3.exe')
+   ```
+
+   Check it: `python3 --version` should print `Python 3.13…`.
+
+3. **Turn on Python's UTF-8 mode** (needed: several tools open files without naming an encoding, and Windows would
+   read them as cp1252 and break on the `—`, `·` and other characters in them):
+
+   ```powershell
+   setx PYTHONUTF8 1
+   ```
+
+   It applies to windows opened after this, so close PowerShell and quit the Claude app completely, then reopen.
+
+4. **Keep the files' line endings as they are** (Git for Windows otherwise converts them to CRLF, which makes every
+   file look changed to the tools that check `git status`). Do this **before cloning**:
+
+   ```powershell
+   git config --global core.autocrlf false
+   ```
+
+5. **Sign in to GitHub** (choose GitHub.com → HTTPS → authenticate Git: Yes):
+
+   ```powershell
+   gh auth login
+   ```
+
+6. **Clone the repository:**
+
+   ```powershell
+   git clone https://github.com/eidoru/project-serp.git $HOME\Projects\project-serp
+   ```
+
+7. **Put the images back** from your backup (`tar` comes with Windows 10 and 11):
+
+   ```powershell
+   tar -xzf $HOME\project-serp-images.tar.gz -C $HOME\Projects\project-serp
+   ```
+
+   To make that backup *on* Windows, run the Linux backup command above in **Git Bash** (it has `find` and `tar`).
+
+8. **Open the folder in Claude Code** (desktop app: choose `C:\Users\<you>\Projects\project-serp` as the project
+   folder). The skills and the `kti-bridge` server (port 8765) come with the repository. Claude's auto-memory folder
+   from the Linux PC does not carry over (its name comes from the folder path); that's fine, as the rules are in the
+   project files.
+
+9. **Sign in to each country's wp-admin** in Claude's built-in browser when a job asks for it.
+
+10. **Check it works:**
+
+    ```powershell
+    cd $HOME\Projects\project-serp; python3 -I shared/tools/job.py lunch-talks Belize
+    ```
+
+    Not needed, as on Linux: `cwebp` (Pillow converts the photos instead) and `rsvg-convert` (only for a PNG of the
+    map preview; the SVG is always written).
 
 ## Day-to-day Git
 
