@@ -1,5 +1,9 @@
 # Image Prompts: Customized Corporate Training in India
 
+**File names:** image code `yq42jh` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-yq42jh`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
 IMG-01 to IMG-03 are already made. Paste only the part below the line **"Backdrops"** in one message. It has 7 images: generate them
 in order, one per block, each as a **.webp** file with the exact file name and pixel size given.
@@ -21,7 +25,7 @@ in order, one per block, each as a **.webp** file with the exact file name and p
 ---
 
 ### IMG-01: Hero
-- **File name:** customized-corporate-training-india-hero.webp
+- **File name:** customized-corporate-training-india-hero-yq42jh.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 81946 (Leadership-Training-Courses-in-India.png)
 - **Alt text:** A trainer in a maroon sari leading a customized workshop for three colleagues in an Indian office
@@ -44,7 +48,7 @@ in order, one per block, each as a **.webp** file with the exact file name and p
 - **Avoid:** text, handwriting, whiteboards, wall drawings, logos, people looking at the camera, extra people, distorted hands.
 
 ### IMG-02: What we can fit to your team
-- **File name:** customized-corporate-training-india-fit.webp
+- **File name:** customized-corporate-training-india-fit-yq42jh.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82305 (Live-Talk-4-300x200-1.jpeg)
 - **Alt text:** A trainer speaking with a team around a meeting table in a modern Indian office
@@ -67,7 +71,7 @@ in order, one per block, each as a **.webp** file with the exact file name and p
 - **Avoid:** text, handwriting, whiteboards, screens, logos, people looking at the camera, extra people, distorted hands.
 
 ### IMG-03: Closing call to action (background)
-- **File name:** customized-corporate-training-india-cta.webp
+- **File name:** customized-corporate-training-india-cta-yq42jh.webp
 - **Dimensions:** 2400×1000 px · **Ratio:** 12:5 (2.4:1) · **Format:** .webp
 - **Replaces stand-in:** Media ID 81946 (Leadership-Training-Courses-in-India.png)
 - **Alt text:** The Gateway of India on the Mumbai waterfront under a pink and violet dusk sky
@@ -113,7 +117,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 ---
 
 ### BG-01: Hero mandala
-- **File name:** customized-corporate-training-india-bg-01-hero.webp
+- **File name:** customized-corporate-training-india-bg-01-hero-yq42jh.webp
 - **Dimensions:** 1000×1000 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Top right corner of the navy hero panel, very faint. The black ground disappears and only the white lines show. The
@@ -124,7 +128,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 - **Avoid:** filled petals, lotus flower, grey background, glow, colour, text, borders.
 
 ### BG-02: Start with what you see at work, India Gate
-- **File name:** customized-corporate-training-india-bg-02-why.webp
+- **File name:** customized-corporate-training-india-bg-02-why-yq42jh.webp
 - **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Small, right of the section heading, above four speech-bubble cards, on cream. The white ground disappears and only
@@ -136,7 +140,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 - **Avoid:** dark outlines, cream or grey background, colour washes, people, flags, text.
 
 ### BG-03: Enquiry panel, Taj Mahal
-- **File name:** customized-corporate-training-india-bg-03-enquire.webp
+- **File name:** customized-corporate-training-india-bg-03-enquire-yq42jh.webp
 - **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Foot of the navy panel beside the enquiry form, under the text. The black ground disappears and only the white lines
@@ -148,7 +152,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 - **Avoid:** lotus, filled white areas, grey background, glow, stars, moon, water reflection, colour, text.
 
 ### BG-04: Three ways, skyline
-- **File name:** customized-corporate-training-india-bg-04-approach.webp
+- **File name:** customized-corporate-training-india-bg-04-approach-yq42jh.webp
 - **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Across the whole bottom edge of a cream section, full width, its left and right ends at the page's edges. The white
@@ -162,7 +166,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 - **Avoid:** anything in the upper 53%, dark outlines, cream or grey background, colour washes, people, flags, text.
 
 ### BG-05: A clear next step, minarets
-- **File name:** customized-corporate-training-india-bg-05-journey.webp
+- **File name:** customized-corporate-training-india-bg-05-journey-yq42jh.webp
 - **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Small, right of the section heading, above four numbered circles, on cream. The white ground disappears and only
@@ -174,7 +178,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 - **Avoid:** dark outlines, cream or grey background, colour washes, people, vehicles, flags, text.
 
 ### BG-06: Locations, skyline
-- **File name:** customized-corporate-training-india-bg-06-locations.webp
+- **File name:** customized-corporate-training-india-bg-06-locations-yq42jh.webp
 - **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Across the whole bottom edge of a cream section, full width, its left and right ends at the page's edges. The white
@@ -187,7 +191,7 @@ Generate the 7 images below in order, one per block, each as a **.webp** file wi
 - **Avoid:** anything in the upper 53%, dark outlines, cream or grey background, colour washes, people, flags, text.
 
 ### BG-07: FAQ, skyline
-- **File name:** customized-corporate-training-india-bg-07-faq.webp
+- **File name:** customized-corporate-training-india-bg-07-faq-yq42jh.webp
 - **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
 - **Alt text:** (empty, decorative)
 - **Placement:** Across the whole bottom edge of a cream section, full width, its left and right ends at the page's edges. The white

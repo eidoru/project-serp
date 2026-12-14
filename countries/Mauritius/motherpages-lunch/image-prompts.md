@@ -1,5 +1,9 @@
 # Image prompts: Mauritius · Lunch mother page (Lunch & Learn Talks in Mauritius)
 
+**File names:** image code `8bttjt` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-8bttjt`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 Written 2026-12-14 (Stage 4, the "3 Photos" session; the photos were skipped on 2026-12-08 and reopened on the user's
 word). Slots measured with `kti.slotsAt` (820–1905 px) on live page 49 (sha 8ded6c9600060d33). The page has 2 photos:
 the hero (IMG-01) and the "At a Glance" backdrop (BG-02). The hero starts from the mock-up's own photo
@@ -37,7 +41,7 @@ it this whole file in one go.
 - Output `.webp` at the exact size given.
 
 ### IMG-01 — Hero
-- **File name:** lunch-talks-mauritius-hero.webp
+- **File name:** lunch-talks-mauritius-hero-8bttjt.webp
 - **Dimensions:** 2400×1800 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** stand-in 22290
 - **Alt text:** Colleagues talking over lunch at a table in a bright Mauritius office, Le Morne Brabant in the window
@@ -77,7 +81,7 @@ it this whole file in one go.
   looking at the camera, text, logos, brand names, distorted hands, extra fingers.
 
 ### BG-02 — At a Glance backdrop
-- **File name:** lunch-talks-mauritius-facts.webp
+- **File name:** lunch-talks-mauritius-facts-8bttjt.webp
 - **Dimensions:** 2560×1440 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** stand-in 22287
 - **Alt text:** The Caudan Waterfront in Port Louis, Mauritius, at golden hour with the mountains behind

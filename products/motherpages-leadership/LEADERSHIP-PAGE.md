@@ -188,5 +188,5 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
   (every area keeps one item size and one start position: Nigeria, user, 2026-12-02).
 
 ### Stage 4
-- File names `leadership-training-<country>-<section>.webp`. Photo rules as Customized
+- File names `leadership-training-<country>-<section>-<code>.webp`. Photo rules as Customized
   (`products/customized-corporate/rules/customized-checklist.md` → Photos: medium shots, no writing on boards).

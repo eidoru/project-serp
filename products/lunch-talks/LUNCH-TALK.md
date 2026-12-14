@@ -66,7 +66,7 @@ The user answered "use defaults" on every domain so far, so these are standing a
   with the page column width found at Stage 0.
 
 ### Stage 4
-- File names `<topic>-lunch-talk-<country>-<section>.webp`. ChatGPT project `KTI - <Country>`.
+- File names `<topic>-lunch-talk-<country>-<section>-<code>.webp`. ChatGPT project `KTI - <Country>`.
 - The prompts describe the **mock-up's own photos** (user, 2026-11-24): most show a plain conversation that fits any
   topic. Change only what clearly shows the mock-up's subject (words on a whiteboard), and set them in this country.
 - The final report also confirms: 100% Width, title bar hidden, **no featured-image slideshow above the hero** (Show

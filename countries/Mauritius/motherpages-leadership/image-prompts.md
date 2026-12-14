@@ -1,5 +1,9 @@
 # Image prompts: Mauritius · Leadership mother page (Leadership Training Courses in Mauritius)
 
+**File names:** image code `14qzhy` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-14qzhy`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 Written 2026-12-14 (Stage 4, the "3 Photos" session). Slots measured with `kti.slotsAt` (820–2560 px) on live page 7648
 (sha 9fff32295cef536a). The page has 3 photos: the hero (IMG-01), the local section (IMG-02) and the CTA landscape
 (BG-01). Each scene starts from the mock-up's own photo (`templates/sections/template-1-s01`, `4-s03`, `7-s04`). The
@@ -37,7 +41,7 @@ it this whole file in one go.
 - Output `.webp` at the exact size given.
 
 ### IMG-01 — Hero
-- **File name:** leadership-training-mauritius-hero.webp
+- **File name:** leadership-training-mauritius-hero-14qzhy.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** stand-in 22277
 - **Alt text:** A facilitator leading a leadership training session with managers in a bright Mauritius office
@@ -74,7 +78,7 @@ it this whole file in one go.
   looking at the camera, text, logos, distorted hands, extra fingers.
 
 ### IMG-02 — Built for the Mauritius business context
-- **File name:** leadership-training-mauritius-local.webp
+- **File name:** leadership-training-mauritius-local-14qzhy.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** stand-in 22293
 - **Alt text:** A facilitator talking with managers around a laptop in a Port Louis office with a mountain view
@@ -102,7 +106,7 @@ it this whole file in one go.
   whiteboard or screen with content, anyone looking at the camera, text, logos, distorted hands, extra fingers.
 
 ### BG-01 — Closing CTA landscape
-- **File name:** leadership-training-mauritius-cta.webp
+- **File name:** leadership-training-mauritius-cta-14qzhy.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** stand-in 22281
 - **Alt text:** The mountains above Port Louis, the city and the lagoon in Mauritius

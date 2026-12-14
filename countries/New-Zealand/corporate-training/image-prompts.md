@@ -1,5 +1,9 @@
 # Image Prompts: Corporate Training Courses in New Zealand (course image library)
 
+**File names:** image code `q55w4b` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-q55w4b`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - New Zealand"** · model **GPT-6.1 Sol** · thinking effort **High**.
 
 **Result (2026-11-24):** all 16 generated and uploaded by the user as Media IDs 87053–87066, 87069 and 87070 (exact sizes, no
@@ -41,7 +45,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 ---
 
 ### IMG-02: Skills in practice
-- **File name:** course-new-zealand-apply.webp
+- **File name:** course-new-zealand-apply-q55w4b.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86893
 - **Alt text:** A team leader in Wellington guiding a discussion with three colleagues at a meeting table
@@ -57,7 +61,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, logos, screens facing the camera, whiteboards, faces in the outer fifth on either side.
 
 ### IMG-03: Workplace scenarios
-- **File name:** course-new-zealand-scenarios.webp
+- **File name:** course-new-zealand-scenarios-q55w4b.webp
 - **Dimensions:** 1400×1400 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces:** Media ID 87004 (a woman in a black blazer presenting to two colleagues)
 - **Alt text:** Colleagues in a Hamilton office working through a business problem together
@@ -74,7 +78,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text or marks on the cards, whiteboards, flipcharts, screens, logos, anyone in the outer fifth, blur or soft focus on the faces.
 
 ### IMG-04: Why choose this course (landmark)
-- **File name:** course-new-zealand-choose.webp
+- **File name:** course-new-zealand-choose-q55w4b.webp
 - **Dimensions:** 2400×600 px · **Ratio:** 4:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87019
 - **Alt text:** Aoraki / Mount Cook above the still water of Lake Pukaki at dusk
@@ -92,7 +96,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, buildings, boats, people, bright or warm sky, sun, stars, clouds, strong contrast on the left half, the summit above 50% down.
 
 ### IMG-05: Who should attend
-- **File name:** course-new-zealand-audience.webp
+- **File name:** course-new-zealand-audience-q55w4b.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86868
 - **Alt text:** A team leader in an Auckland office talking with colleagues at different career stages
@@ -108,7 +112,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, logos, readable screens, anyone left or right of the group, faces in the top 16% or below 64% down.
 
 ### IMG-06: How progress is assessed
-- **File name:** course-new-zealand-assess.webp
+- **File name:** course-new-zealand-assess-q55w4b.webp
 - **Dimensions:** 1400×1400 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86903
 - **Alt text:** A facilitator in Christchurch reviewing progress with two members of a small team
@@ -124,7 +128,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, charts or writing on the papers, readable screens, whiteboards, faces in the outer fifth.
 
 ### IMG-07: Built for New Zealand (doing business locally)
-- **File name:** course-new-zealand-local.webp
+- **File name:** course-new-zealand-local-q55w4b.webp
 - **Dimensions:** 1400×1400 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86872
 - **Alt text:** New Zealand professionals in conversation on a riverside terrace in central Christchurch
@@ -139,7 +143,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, shop signs, logos on cups or clothing, traffic, crowds, boats with people, faces in the outer fifth.
 
 ### IMG-08: Training formats (delivery)
-- **File name:** course-new-zealand-formats.webp
+- **File name:** course-new-zealand-formats-q55w4b.webp
 - **Dimensions:** 1400×1400 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86893
 - **Alt text:** A facilitator delivering an in-house training session to a team at a client's office in Auckland
@@ -154,7 +158,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, whiteboards, flipcharts, projector screens, logos, people facing the camera, the facilitator off-centre.
 
 ### IMG-09: Learning resources
-- **File name:** course-new-zealand-resources.webp
+- **File name:** course-new-zealand-resources-q55w4b.webp
 - **Dimensions:** 1500×1200 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87023
 - **Alt text:** A participant using a course workbook to plan how to apply new skills at work
@@ -168,7 +172,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** readable or scribbled words in the workbook, open screens, logos, looking at the camera.
 
 ### IMG-10: Evidence (city view)
-- **File name:** course-new-zealand-evidence.webp
+- **File name:** course-new-zealand-evidence-q55w4b.webp
 - **Dimensions:** 1500×1200 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86884
 - **Alt text:** The red Wellington Cable Car above the city and harbour
@@ -182,7 +186,7 @@ not used. The six course-card photos are outside the checklist's numbers, so the
 - **Avoid:** text, numbers or logos on the cable car, signs, flags, crowds, haze, the car off-centre or cut off.
 
 ### IMG-11: Closing call to action
-- **File name:** course-new-zealand-cta.webp
+- **File name:** course-new-zealand-cta-q55w4b.webp
 - **Dimensions:** 1920×1280 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** Media ID 87036 (a trainer talking with colleagues in an office overlooking Auckland)
 - **Alt text:** A facilitator talking with two colleagues in an office overlooking the Auckland skyline
@@ -209,7 +213,7 @@ off) to nearly square. A round icon covers the **right edge between 33% and 67% 
 across, 8–48% down**: the face is centred at about 44% across and 27% down. Hidden on phones. Nothing beside the person.
 
 ### CARD-01: Leadership
-- **File name:** course-new-zealand-card-leadership.webp
+- **File name:** course-new-zealand-card-leadership-q55w4b.webp
 - **Dimensions:** 600×600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87028
 - **Alt text:** A senior manager listening with a confident smile
@@ -218,7 +222,7 @@ across, 8–48% down**: the face is centred at about 44% across and 27% down. Hi
 - **Avoid:** text, other people, hands near the face, looking at the camera.
 
 ### CARD-02: Corporate Communication
-- **File name:** course-new-zealand-card-communication.webp
+- **File name:** course-new-zealand-card-communication-q55w4b.webp
 - **Dimensions:** 600×600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87026
 - **Alt text:** A professional explaining an idea with an open hand gesture
@@ -227,7 +231,7 @@ across, 8–48% down**: the face is centred at about 44% across and 27% down. Hi
 - **Avoid:** text, microphones, other people, looking at the camera.
 
 ### CARD-03: Customer Service
-- **File name:** course-new-zealand-card-customer-service.webp
+- **File name:** course-new-zealand-card-customer-service-q55w4b.webp
 - **Dimensions:** 600×600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87024
 - **Alt text:** A customer service professional with a headset smiling during a call
@@ -236,7 +240,7 @@ across, 8–48% down**: the face is centred at about 44% across and 27% down. Hi
 - **Avoid:** text, logos on the headset, screens, other people, looking at the camera.
 
 ### CARD-04: Sales
-- **File name:** course-new-zealand-card-sales.webp
+- **File name:** course-new-zealand-card-sales-q55w4b.webp
 - **Dimensions:** 600×600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 86906
 - **Alt text:** A sales professional greeting a client with a friendly smile
@@ -245,7 +249,7 @@ across, 8–48% down**: the face is centred at about 44% across and 27% down. Hi
 - **Avoid:** text, other people's hands or shoulders, phones, looking at the camera.
 
 ### CARD-05: Personal Development
-- **File name:** course-new-zealand-card-personal-development.webp
+- **File name:** course-new-zealand-card-personal-development-q55w4b.webp
 - **Dimensions:** 600×600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87027
 - **Alt text:** A young professional looking up from a notebook in thought
@@ -254,7 +258,7 @@ across, 8–48% down**: the face is centred at about 44% across and 27% down. Hi
 - **Avoid:** text, writing on the notebook, other people, looking at the camera.
 
 ### CARD-06: Interpersonal Skills
-- **File name:** course-new-zealand-card-interpersonal.webp
+- **File name:** course-new-zealand-card-interpersonal-q55w4b.webp
 - **Dimensions:** 600×600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87025
 - **Alt text:** A professional laughing warmly during a conversation

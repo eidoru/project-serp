@@ -6,17 +6,22 @@
 Reads the expected file names and pixel sizes from `image-prompts.md` (**File name:** … / **Dimensions:** W×H px)
 and checks every file in `images/`:
   errors   (exit 1): a prompted file is missing · wrong pixel size · not .webp · name not lowercase-hyphen ·
+                     a prompted name without its image code (`-<code>.webp`) or with a code another page uses ·
                      a stray image folder or file anywhere in the project (AGENTS.md rule 11: ChatGPT once left 34 PNGs
                      in generated_images/, 2026-11-26)
   warnings:          heavier than about 400 KB · a file no prompt asks for
 --convert turns a .png/.jpg into .webp at quality 82 (needs `cwebp` from libwebp, or Pillow). The original stays.
 --map FILE writes [{slot, file, alt}] from image-prompts.md for kti.finalPhotos (send it with the bridge, key images).
-Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4); --map and the stray check 2026-11-26.
+Written 2026-11-21 (shared/archive/RESTRUCTURE-PLAN.md D4); --map and the stray check 2026-11-26. The image-code check 2026-12-14.
 """
 import json, pathlib, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kti_images import image_size
+import importlib.util as _iu
+_spec = _iu.spec_from_file_location("image_code", os.path.join(os.path.dirname(os.path.abspath(__file__)), "image-code.py"))
+_ic = _iu.module_from_spec(_spec); _spec.loader.exec_module(_ic)
+is_code = _ic.is_code
 
 MAX_KB = 400
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -101,6 +106,23 @@ def main():
     for name in want:
         if name not in have:
             errors.append(f"missing: {name} (prompted {want[name][0]}×{want[name][1]})")
+    # Unique names (user, 2026-12-14): every prompted name ends in -<code>.webp, a code no other page uses
+    codes = {}
+    for name in want:
+        m = re.search(r"-([a-z0-9]{6})\.webp$", name)
+        if not (m and is_code(m.group(1))):
+            errors.append(f"{name}: no image code at the end (`-<code>.webp`; a fresh one: python3 -I shared/tools/image-code.py)")
+        else:
+            codes[m.group(1)] = name
+    if codes:
+        mine = os.path.realpath(os.path.join(pdir, "image-prompts.md"))
+        for other in pathlib.Path(ROOT, "countries").glob("*/*/image-prompts.md"):
+            if os.path.realpath(other) == mine:
+                continue
+            text = other.read_text(encoding="utf-8")
+            for c, name in codes.items():
+                if re.search(rf"-{c}\.webp\b", text):
+                    errors.append(f"{name}: code {c} is also used in {os.path.relpath(other, ROOT)} (take a fresh one)")
     for name in have:
         path = os.path.join(idir, name)
         kb_ = os.path.getsize(path) // 1024

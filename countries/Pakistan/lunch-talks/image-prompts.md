@@ -1,5 +1,9 @@
 # Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in Pakistan
 
+**File names:** image code `aup0za` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-aup0za`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - Pakistan"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. Generate the 4 images in order, one per block, each as a **.webp** file with the
 exact file name and pixel size given.
@@ -24,7 +28,7 @@ exact file name and pixel size given.
 ---
 
 ### IMG-01: Hero
-- **File name:** fear-of-networking-lunch-talk-pakistan-hero.webp
+- **File name:** fear-of-networking-lunch-talk-pakistan-hero-aup0za.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823 (Leadership-Training-Courses-in-Pakistan.png)
 - **Alt text:** Pakistani professionals chatting confidently at a business networking lunch in a modern Lahore venue
@@ -41,7 +45,7 @@ exact file name and pixel size given.
 - **Avoid:** text, logos, readable badges, people looking at the camera, cluttered tables, distorted hands.
 
 ### IMG-02: Workplace application
-- **File name:** fear-of-networking-lunch-talk-pakistan-workplace.webp
+- **File name:** fear-of-networking-lunch-talk-pakistan-workplace-aup0za.webp
 - **Dimensions:** 1600×1067 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces stand-in:** Media ID 81898 (Lunch-and-Learn-Pakistan-1.png)
 - **Alt text:** A Pakistani professional introducing herself to new contacts over tea at an industry event in Karachi
@@ -57,7 +61,7 @@ exact file name and pixel size given.
 - **Avoid:** readable badges, banners or signage, text, logos, stiff posing, people facing the camera.
 
 ### IMG-03: Delivery (lunch talk in progress)
-- **File name:** fear-of-networking-lunch-talk-pakistan-delivery.webp
+- **File name:** fear-of-networking-lunch-talk-pakistan-delivery-aup0za.webp
 - **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823 (Leadership-Training-Courses-in-Pakistan.png)
 - **Alt text:** A trainer leading a networking lunch talk for a team in an Islamabad office, with remote colleagues joining on screen
@@ -73,7 +77,7 @@ exact file name and pixel size given.
 - **Avoid:** readable screen content, text, logos, empty chairs dominating, people looking at the camera.
 
 ### IMG-04: Closing call to action
-- **File name:** fear-of-networking-lunch-talk-pakistan-cta.webp
+- **File name:** fear-of-networking-lunch-talk-pakistan-cta-aup0za.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces stand-in:** Media ID 81898 (Lunch-and-Learn-Pakistan-1.png)
 - **Alt text:** Two Pakistani colleagues greeting each other warmly at a business lunch reception

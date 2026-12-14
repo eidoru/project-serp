@@ -1,5 +1,9 @@
 # Image Prompts: 21st Century Skills in the Workplace Training Course in India
 
+**File names:** image code `hkmzy6` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-hkmzy6`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. It has 19 images: 3 line-art backdrops (BG-01 to BG-03), 5 photo backdrops (BG-04 to BG-08) and 11 photos (IMG-01 to IMG-11).
 
@@ -23,7 +27,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 ---
 
 ### BG-01: CTA band backdrop
-- **File name:** course-india-bg-01-cta.webp
+- **File name:** course-india-bg-01-cta-hkmzy6.webp
 - **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
 - **Replaces stand-in:** drawn rosette (no Media ID)
 - **Alt text:** (empty, decorative)
@@ -38,7 +42,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** lotus, mandala circles as a centrepiece, filled petals, grey background, glow, colour, text, borders.
 
 ### BG-02: Get in touch, heading backdrop
-- **File name:** course-india-bg-02-enquire.webp
+- **File name:** course-india-bg-02-enquire-hkmzy6.webp
 - **Dimensions:** 1600×640 px · **Ratio:** 5:2 · **Format:** .webp
 - **Replaces stand-in:** drawn skyline (no Media ID)
 - **Alt text:** (empty, decorative)
@@ -53,7 +57,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** dark outlines, cream or grey background, colour washes, reflections pool in the foreground, people, text.
 
 ### BG-03: Get in touch, panel backdrop
-- **File name:** course-india-bg-03-panel.webp
+- **File name:** course-india-bg-03-panel-hkmzy6.webp
 - **Dimensions:** 1600×560 px · **Ratio:** 20:7 · **Format:** .webp
 - **Replaces stand-in:** drawn rosette (no Media ID)
 - **Alt text:** (empty, decorative)
@@ -85,7 +89,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Output: .webp**, at the exact pixel size of each block, under about 250 KB.
 
 ### BG-04: Why it matters in India (§3)
-- **File name:** course-india-bg-04-why.webp
+- **File name:** course-india-bg-04-why-hkmzy6.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces stand-in:** empty slot (a faint teal wash)
 - **Alt text:** (empty, decorative)
@@ -99,7 +103,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** people, dark window frames filling the picture, blue sky colour, reflections, text, logos, strong contrast.
 
 ### BG-05: The KTI workplace capability framework (§7)
-- **File name:** course-india-bg-05-framework.webp
+- **File name:** course-india-bg-05-framework-hkmzy6.webp
 - **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces stand-in:** empty slot (a faint raspberry wash)
 - **Alt text:** (empty, decorative)
@@ -112,7 +116,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** writing on the notes or notebook, laptops, people, hands, dark wood, harsh shadows, text.
 
 ### BG-06: How participants learn (§17)
-- **File name:** course-india-bg-06-learn.webp
+- **File name:** course-india-bg-06-learn-hkmzy6.webp
 - **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces stand-in:** empty slot (a faint indigo wash)
 - **Alt text:** (empty, decorative)
@@ -125,7 +129,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** people, screens, projectors, whiteboards, flipcharts, text, dark furniture, strong colours.
 
 ### BG-07: Pricing and investment (§20)
-- **File name:** course-india-bg-07-pricing.webp
+- **File name:** course-india-bg-07-pricing-hkmzy6.webp
 - **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces stand-in:** empty slot (a faint raspberry wash)
 - **Alt text:** (empty, decorative)
@@ -137,7 +141,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** the screen itself filling the frame, dark stone, deep shadows, people, text, saturated orange.
 
 ### BG-08: Questions HR and L&D teams ask (§23)
-- **File name:** course-india-bg-08-faq.webp
+- **File name:** course-india-bg-08-faq-hkmzy6.webp
 - **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces stand-in:** empty slot (a faint indigo wash)
 - **Alt text:** (empty, decorative)
@@ -172,7 +176,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 ---
 
 ### IMG-01: Hero
-- **File name:** course-india-hero.webp
+- **File name:** course-india-hero-hkmzy6.webp
 - **Dimensions:** 1800×1440 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 81946
 - **Alt text:** A facilitator in a black blazer leading a workshop for three colleagues in an Indian office
@@ -195,7 +199,7 @@ Percentages run from the left edge (across) and from the top edge (down).
   extra people.
 
 ### IMG-02: Where these skills show up at work
-- **File name:** course-india-apply.webp
+- **File name:** course-india-apply-hkmzy6.webp
 - **Dimensions:** 1600×1280 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82305
 - **Alt text:** A team leader guiding three colleagues through ideas on coloured notes in an Indian office
@@ -213,7 +217,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** writing or marks on the notes, whiteboards, screens, anyone in the outer 15% on either side.
 
 ### IMG-03: Real workplace scenarios
-- **File name:** course-india-scenarios.webp
+- **File name:** course-india-scenarios-hkmzy6.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82302
 - **Alt text:** A team leader working through a business problem with two colleagues at a table in an Indian office
@@ -234,7 +238,7 @@ Percentages run from the left edge (across) and from the top edge (down).
   fifth.
 
 ### IMG-04: Why choose this course
-- **File name:** course-india-choose.webp
+- **File name:** course-india-choose-hkmzy6.webp
 - **Dimensions:** 1600×800 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82305
 - **Alt text:** India Gate in New Delhi with green trees under a pale blue sky
@@ -249,7 +253,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** people, vehicles, flags, readable inscriptions, dramatic or dark sky, other buildings near the arch.
 
 ### IMG-05: Is this the right course for your team?
-- **File name:** course-india-audience.webp
+- **File name:** course-india-audience-hkmzy6.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces stand-in:** Media ID 81946
 - **Alt text:** A team leader talking with four colleagues of different career stages around a table in an Indian office
@@ -271,7 +275,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** words on the wall, whiteboards, lanyards, heads near the top edge or below 45% down, extra people.
 
 ### IMG-06: Assessment and learning diagnostic
-- **File name:** course-india-assess.webp
+- **File name:** course-india-assess-hkmzy6.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82302
 - **Alt text:** A facilitator reviewing progress with two colleagues at a table in an Indian office
@@ -290,7 +294,7 @@ Percentages run from the left edge (across) and from the top edge (down).
   side.
 
 ### IMG-07: Adapting the programme for India
-- **File name:** course-india-local.webp
+- **File name:** course-india-local-hkmzy6.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82305
 - **Alt text:** Four colleagues talking and laughing outdoors near India Gate in New Delhi
@@ -309,7 +313,7 @@ Percentages run from the left edge (across) and from the top edge (down).
   either side.
 
 ### IMG-08: Choose your training format
-- **File name:** course-india-formats.webp
+- **File name:** course-india-formats-hkmzy6.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82305
 - **Alt text:** A trainer in a navy suit leading a session for seated colleagues at an office in India
@@ -328,7 +332,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** whiteboards, projector screens, flipcharts, words on the panel, lanyards, rows of empty chairs.
 
 ### IMG-09: Participant resources
-- **File name:** course-india-resources.webp
+- **File name:** course-india-resources-hkmzy6.webp
 - **Dimensions:** 1600×1280 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82302
 - **Alt text:** A participant thinking over course materials at a desk by a window in India
@@ -345,7 +349,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** writing on the pages or covers, words on the wall, lanyard, screen facing the camera, other people.
 
 ### IMG-10: Our track record
-- **File name:** course-india-evidence.webp
+- **File name:** course-india-evidence-hkmzy6.webp
 - **Dimensions:** 1600×1280 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82305
 - **Alt text:** New Delhi skyline with a domed sandstone building above green treetops
@@ -360,7 +364,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** people, vehicles, flags, text, red stone forts, the Taj Mahal, dramatic clouds, dark or orange sunset sky.
 
 ### IMG-11: Closing call to action
-- **File name:** course-india-cta.webp
+- **File name:** course-india-cta-hkmzy6.webp
 - **Dimensions:** 1800×1200 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces stand-in:** Media ID 81946
 - **Alt text:** Colleagues in an easy, smiling discussion around a laptop in an Indian office

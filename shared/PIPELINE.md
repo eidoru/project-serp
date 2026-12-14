@@ -307,7 +307,8 @@ three child pages at once* above holds, with these differences:
    Ratios and safe areas come from these numbers. A **draft** (Customized) returns `{}` logged out: use the preview link
    with `{loggedOut: false}`. The 8 widths take about 2 minutes, longer than one script call: start it as
    `kti.slotsAt(…).then(r => window._slots = r)` and read `window._slots` in a later call (Belize, 2026-11-27).
-2. **`P/image-prompts.md`**, one file, one block per slot in page order (`shared/rules/image-prompt-rules.md`). Its top
+2. **`P/image-prompts.md`**, one file, one block per slot in page order (`shared/rules/image-prompt-rules.md`); every
+   file name ends in this round's image code from `python3 -I shared/tools/image-code.py` (2026-12-14). Its top
    block is the **saving instruction** for ChatGPT, word for word from that file. Commit. Checkpoint: the user generates
    the images (ChatGPT saves them as `.webp` straight into `P/images/`), uploads them to the Media Library, and starts the
    next session with "images uploaded".
@@ -329,8 +330,9 @@ three child pages at once* above holds, with these differences:
    Learned · Next time** (a longer session audit only on request) · every *Next time* item becomes a rule now or a row in
    `shared/ideas.md` · `P/DESIGN.md` still the current look only.
 6. Status row → `done <date>`; one audit row; commit.
-- Photos uploaded again under the same file names: add `?v=2` to their URLs (browsers keep the old file for months), or
-  use new file names.
+- New photos never reuse a file name: each round's names end in a fresh image code (`shared/rules/image-prompt-rules.md`
+  → File names, 2026-12-14). A file already uploaded under an old name and uploaded again: add `?v=2` to its URL
+  (browsers keep the old file for months).
 
 ## Audit (read-only, on request)
 `/<job> <Country> audit`: nothing is saved. `kti.page` (sha = the last audit row?), `kti.report` on the live page, the
@@ -376,6 +378,6 @@ most (2026-11-26).
 | Hero eyebrow (U23) | "Lunch Talk" | none | "Corporate Training Course" | "Leadership development for [Country] organisations" | "Corporate training for [demonym] organisations" | "Corporate lunch & learn talks" | "Knowles Training Institute · [Country]" | "Knowles Training Institute · [Country]" |
 | Keyphrase | the talk title + "lunch talk in [Country]" | "customized corporate training in [Country]" | the course facts' `seo.keyphrase` | "leadership training courses in [Country]" | "corporate training courses in [Country]" | "lunch talks in [Country]" | "Knowles Training Institute [Country]" | "contact Knowles Training Institute [Country]" |
 | Form | the Lunch Talk form | the Nigeria Customized form | the course form (Taiwan 82783, no Company) | the domain's Customized form, reused | a copy of the leadership form with its own subject | a copy of the leadership form with its own name and subject | none (buttons → the Contact page) | a copy of the domain's Customized form, own name and subject |
-| Image files | `<topic>-lunch-talk-<country>-<section>.webp` | `customized-corporate-training-<country>-<section>.webp` | `course-<country>-<slot>.webp` | `leadership-training-<country>-<section>.webp` | `corporate-training-<country>-<section>.webp` | `lunch-talks-<country>-<section>.webp` | `about-knowles-training-institute-<country>-<section>.webp` | `contact-knowles-training-institute-<country>-<section>.webp` |
+| Image files | `<topic>-lunch-talk-<country>-<section>-<code>.webp` | `customized-corporate-training-<country>-<section>-<code>.webp` | `course-<country>-<slot>-<code>.webp` | `leadership-training-<country>-<section>-<code>.webp` | `corporate-training-<country>-<section>-<code>.webp` | `lunch-talks-<country>-<section>-<code>.webp` | `about-knowles-training-institute-<country>-<section>-<code>.webp` | `contact-knowles-training-institute-<country>-<section>-<code>.webp` |
 | Photos | ~4 per page | ~3–4 per page | one library per domain (IMG-01…11, +2 optional) | ~6 per page | 2 (hero, CTA) | 2 (hero, CTA) | ~4 per page | ~2–3 per page |
 | Saving | draft saves; `kti.push` on "push to live" (pages built before 2026-12-02: Update the live page) | draft saves; push (or publish) on the user's word | as Lunch Talks | as Lunch Talks | as the leadership page | as the leadership page | as the leadership page (Avada or Elementor) | as the leadership page (Avada or Elementor) |

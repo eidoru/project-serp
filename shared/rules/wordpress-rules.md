@@ -13,7 +13,8 @@ Qatar. Each site's own facts (versions, template names, header, fonts) are in it
   without the user's OK. **Never build the logo / menu top bar** shown in mock-ups (user, 2026-11-18).
 - **Cloudflare caches uploads for 186 days** (`max-age=16070400`, Belize 2026-11-30): a photo deleted and re-uploaded
   under the **same file name** keeps the same URL, and Cloudflare (and visitors' browsers) go on serving the old file.
-  So a replacement photo gets a **new URL**: either a new file name (`-v2`, …) or a version on the page's `src`
+  So a replacement photo gets a **new URL**: a new file name (since 2026-12-14 a fresh image code,
+  `shared/rules/image-prompt-rules.md` → File names) or, for a file already uploaded, a version on the page's `src`
   (`….webp?v=<yyyymmdd>`). Check with `curl -sD-` on the plain URL: `cf-cache-status` and `last-modified`.
 
 ## How the HTML must be shaped

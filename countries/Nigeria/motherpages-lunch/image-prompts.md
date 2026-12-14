@@ -1,5 +1,9 @@
 # Image prompts: Nigeria · Lunch mother page (Lunch & Learn Talks in Nigeria)
 
+**File names:** image code `jvi3zd` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-jvi3zd`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 Written 2026-12-03 (Stage 4, the "3 Photos" session). Slots measured with `kti.slotsAt` (820–2560 px) on the live hub 60,
 which holds the same saved page as draft 11888 (both sha 17a657c97999b5f7). The page has 2 photos. There are no mock-ups,
 so the scenes come from `section-map.md` → Photos, in the page's warm look (palette A: midnight, tangerine, sunflower on
@@ -35,7 +39,7 @@ this whole file in one go.
 - Output `.webp` at the exact size given.
 
 ### IMG-01 — Hero
-- **File name:** lunch-talks-nigeria-hero.webp
+- **File name:** lunch-talks-nigeria-hero-jvi3zd.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** stand-in 8447
 - **Alt text:** Colleagues sharing lunch around a table in a bright Lagos office while a speaker leads a lunchtime talk
@@ -69,7 +73,7 @@ this whole file in one go.
   or bottles, distorted hands, extra fingers.
 
 ### IMG-02 — CTA band
-- **File name:** lunch-talks-nigeria-cta.webp
+- **File name:** lunch-talks-nigeria-cta-jvi3zd.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** stand-in 8446
 - **Alt text:** Colleagues in Nigeria chatting over lunch after a lunchtime talk

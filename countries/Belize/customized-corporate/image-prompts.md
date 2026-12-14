@@ -1,5 +1,9 @@
 # Image prompts · Customized Corporate Training in Belize
 
+**File names:** image code `riog8e` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-riog8e`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 Written fresh 2026-11-30 (the user deleted the earlier file and every image: "treat this as if we never had those
 images"). Slots measured on the live page (page 84936, sha f9a152960d375050) with `kti.slotsAt`, 820–2560 px.
 Four photos, in page order: IMG-01 hero · BG-02 enquiry background · IMG-02 fit · IMG-03 CTA.
@@ -33,7 +37,7 @@ this whole file in one go.
 ---
 
 ### IMG-01 — Hero
-- **File name:** customized-corporate-training-belize-hero.webp
+- **File name:** customized-corporate-training-belize-hero-riog8e.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** the page's current src `customized-corporate-training-belize-hero-v2.webp` (deleted, 404)
 - **Alt text:** A Belizean facilitator guiding three colleagues through a customized training session at a bright office table
@@ -65,7 +69,7 @@ this whole file in one go.
   extra fingers.
 
 ### BG-02 — Enquiry section background
-- **File name:** customized-corporate-training-belize-enquiry.webp
+- **File name:** customized-corporate-training-belize-enquiry-riog8e.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** the page's current src `customized-corporate-training-belize-enquiry.webp` (deleted, 404)
 - **Alt text:** A thatched palapa on a wooden pier over clear turquoise water on the Belize coast
@@ -83,7 +87,7 @@ this whole file in one go.
   palapa at the far edge of the frame.
 
 ### IMG-02 — Fit to your team
-- **File name:** customized-corporate-training-belize-fit.webp
+- **File name:** customized-corporate-training-belize-fit-riog8e.webp
 - **Dimensions:** 2000×2000 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces:** the page's current src `customized-corporate-training-belize-fit-v2.webp` (deleted, 404)
 - **Alt text:** A Belize team gathered around a laptop, shaping a training program fitted to their roles
@@ -110,7 +114,7 @@ this whole file in one go.
   distorted hands, extra fingers.
 
 ### IMG-03 — CTA background
-- **File name:** customized-corporate-training-belize-cta.webp
+- **File name:** customized-corporate-training-belize-cta-riog8e.webp
 - **Dimensions:** 2400×1200 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces:** the page's current src `customized-corporate-training-belize-cta.webp` (deleted, 404)
 - **Alt text:** A thatched palapa at the end of a wooden dock over the turquoise sea off a Belize caye

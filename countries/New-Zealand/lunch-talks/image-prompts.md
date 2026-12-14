@@ -1,5 +1,9 @@
 # Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in New Zealand
 
+**File names:** image code `wr9f3u` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-wr9f3u`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - New Zealand"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. Generate the 4 images in order, one per block, each as a **.webp** file with the
 exact file name and pixel size given.
@@ -20,7 +24,7 @@ exact file name and pixel size given.
 ---
 
 ### IMG-01: Hero
-- **File name:** fear-of-networking-lunch-talk-new-zealand-hero.webp
+- **File name:** fear-of-networking-lunch-talk-new-zealand-hero-wr9f3u.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** Media ID 87051 (fear-of-networking-lunch-talk-new-zealand-hero.webp)
 - **Alt text:** A New Zealand professional listening warmly to two colleagues over coffee, with a harbour view behind
@@ -37,7 +41,7 @@ exact file name and pixel size given.
 - **Avoid:** text, handwriting, logos, people looking at the camera, extra people, distorted hands.
 
 ### IMG-02: Workplace application
-- **File name:** fear-of-networking-lunch-talk-new-zealand-workplace.webp
+- **File name:** fear-of-networking-lunch-talk-new-zealand-workplace-wr9f3u.webp
 - **Dimensions:** 1500×1200 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces:** Media ID 87052 (fear-of-networking-lunch-talk-new-zealand-workplace.webp)
 - **Alt text:** A professional speaking openly with two colleagues in a Wellington office overlooking the harbour
@@ -55,7 +59,7 @@ exact file name and pixel size given.
 - **Avoid:** text, handwriting, logos, people looking at the camera, extra people, distorted hands.
 
 ### IMG-03: Delivery (lunch talk in progress)
-- **File name:** fear-of-networking-lunch-talk-new-zealand-delivery.webp
+- **File name:** fear-of-networking-lunch-talk-new-zealand-delivery-wr9f3u.webp
 - **Dimensions:** 1536×1024 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** Media ID 87050 (fear-of-networking-lunch-talk-new-zealand-delivery.webp)
 - **Alt text:** A trainer leading a lunch talk for a team in a New Zealand meeting room
@@ -72,7 +76,7 @@ exact file name and pixel size given.
 - **Avoid:** text, handwriting, screen content, logos, people looking at the camera, an empty room, distorted hands.
 
 ### IMG-04: Closing call to action
-- **File name:** fear-of-networking-lunch-talk-new-zealand-cta.webp
+- **File name:** fear-of-networking-lunch-talk-new-zealand-cta-wr9f3u.webp
 - **Dimensions:** 1536×1024 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** Media ID 87049 (fear-of-networking-lunch-talk-new-zealand-cta.webp)
 - **Alt text:** A professional talking with a relaxed smile to two colleagues in a New Zealand office

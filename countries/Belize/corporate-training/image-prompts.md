@@ -1,5 +1,9 @@
 # Image Prompts: 21st Century Skills in the Workplace Training Course in Belize
 
+**File names:** image code `e8v9pp` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-e8v9pp`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - Belize"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. It has 11 photos (IMG-01 to IMG-11): the Belize course image library, used by
 every course page on belize.knowlesti.com.
@@ -44,7 +48,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 ---
 
 ### IMG-01 — Hero
-- **File name:** course-belize-img-01-hero.webp
+- **File name:** course-belize-img-01-hero-e8v9pp.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** the empty hero slot
 - **Alt text:** Four colleagues around a laptop in a bright training room in Belize City, laughing as they work through an exercise
@@ -74,7 +78,7 @@ Percentages run from the left edge (across) and from the top edge (down).
   20% except the foreground man's shoulder, words on walls, cups or shirts, lanyards, the laptop screen.
 
 ### IMG-02 — Where these skills show up at work
-- **File name:** course-belize-img-02-apply.webp
+- **File name:** course-belize-img-02-apply-e8v9pp.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** the empty "skills at work" slot
 - **Alt text:** A team leader in a sky-blue shirt talks with colleagues in a bright office in Belize
@@ -93,7 +97,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** words on the wall or windows, a whiteboard, a screen facing the camera, small figures, empty floor.
 
 ### IMG-03 — Learning by doing: scenarios
-- **File name:** course-belize-img-03-scenarios.webp
+- **File name:** course-belize-img-03-scenarios-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty scenarios slot
 - **Alt text:** A team in Belize works through a business problem together around a table
@@ -113,7 +117,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** printed tumblers or mugs, words anywhere, glasses on the centre woman, small figures, a wide view.
 
 ### IMG-04 — Why choose us: Belize City landmark
-- **File name:** course-belize-img-04-choose.webp
+- **File name:** course-belize-img-04-choose-e8v9pp.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces:** the empty "why choose" slot
 - **Alt text:** The Swing Bridge over Haulover Creek in Belize City
@@ -130,7 +134,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** shop signs, readable text, flags, cars in the foreground, crowds, a different bridge.
 
 ### IMG-05 — Who will benefit most
-- **File name:** course-belize-img-05-audience.webp
+- **File name:** course-belize-img-05-audience-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty audience slot
 - **Alt text:** A smiling team leader with a pen at her desk, colleagues of different ages working behind her in a Belize office
@@ -151,7 +155,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** her looking at the camera, a wide view, small figures, readable screens or papers.
 
 ### IMG-06 — Assessment and progress
-- **File name:** course-belize-img-06-assess.webp
+- **File name:** course-belize-img-06-assess-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty assessment slot
 - **Alt text:** A facilitator reviews progress with two participants at a training table in Belize
@@ -169,7 +173,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** writing on the sheets, charts with text, a screen facing the camera, faces crowded together, a wide view.
 
 ### IMG-07 — Adapting for Belize
-- **File name:** course-belize-img-07-local.webp
+- **File name:** course-belize-img-07-local-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty "local" slot
 - **Alt text:** Two Belizean hotel managers talk on a resort veranda by the Caribbean Sea
@@ -186,7 +190,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** a thatched palapa or pier (another photo shows one), guests in swimwear, signs, a wide view, small figures.
 
 ### IMG-08 — Delivery formats
-- **File name:** course-belize-img-08-formats.webp
+- **File name:** course-belize-img-08-formats-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty formats slot
 - **Alt text:** A facilitator leads a training session for a team at a client's office in Belize
@@ -205,7 +209,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** a whiteboard, flipchart, projector screen or slides, a wide view of the room, small figures, empty floor.
 
 ### IMG-09 — Learning resources
-- **File name:** course-belize-img-09-resources.webp
+- **File name:** course-belize-img-09-resources-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty resources slot
 - **Alt text:** A participant writes in his course workbook at a desk in Belize
@@ -222,7 +226,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** readable writing or printing, logos on the binder, a laptop screen, a wide view.
 
 ### IMG-10 — Evidence: Belize City view
-- **File name:** course-belize-img-10-evidence.webp
+- **File name:** course-belize-img-10-evidence-e8v9pp.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the empty evidence slot
 - **Alt text:** The Fort George Lighthouse on the Belize City seafront
@@ -238,7 +242,7 @@ Percentages run from the left edge (across) and from the top edge (down).
 - **Avoid:** signs or plaques with text, flags, cars in the foreground, crowds, a different lighthouse.
 
 ### IMG-11 — Call to action backdrop
-- **File name:** course-belize-img-11-cta.webp
+- **File name:** course-belize-img-11-cta-e8v9pp.webp
 - **Dimensions:** 2560×1440 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** the empty call-to-action backdrop
 - **Alt text:** A thatched palapa on a wooden pier over the turquoise Caribbean Sea in Belize

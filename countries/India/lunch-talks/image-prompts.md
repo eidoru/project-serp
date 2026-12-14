@@ -1,5 +1,9 @@
 # Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in India
 
+**File names:** image code `0hyra7` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-0hyra7`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - India"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. **This round (Tweaks 6, 2026-11-30): generate only the 4 photos, IMG-01 to
 IMG-04**, in order, one per block, each as a **.webp** file with the exact file name and pixel size given. The 8
@@ -34,7 +38,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 ---
 
 ### IMG-01: Hero
-- **File name:** fear-of-networking-lunch-talk-india-hero-2.webp
+- **File name:** fear-of-networking-lunch-talk-india-hero-2-0hyra7.webp
 - **Dimensions:** 1800×1200 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** the current hero photo (fear-of-networking-lunch-talk-india-hero.webp)
 - **Alt text:** Four colleagues in India smiling and talking over tea at a relaxed work lunch
@@ -43,7 +47,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, wall lettering, lanyards, badges, logos, people looking at the camera, a wide or full-length view, small figures, distorted hands, extra fingers, floating cups.
 
 ### IMG-02: Workplace application
-- **File name:** fear-of-networking-lunch-talk-india-workplace-2.webp
+- **File name:** fear-of-networking-lunch-talk-india-workplace-2-0hyra7.webp
 - **Dimensions:** 1500×1200 px · **Ratio:** 5:4 · **Format:** .webp
 - **Replaces:** the current workplace photo (fear-of-networking-lunch-talk-india-workplace.webp)
 - **Alt text:** Two professionals in India enjoying an easy conversation over tea at a work event
@@ -52,7 +56,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, wall lettering, lanyards, badges, logos, people looking at the camera, a wide view, small figures, distorted hands, extra fingers, floating cups.
 
 ### IMG-03: Delivery (lunch talk in progress)
-- **File name:** fear-of-networking-lunch-talk-india-delivery-2.webp
+- **File name:** fear-of-networking-lunch-talk-india-delivery-2-0hyra7.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** the current delivery photo (fear-of-networking-lunch-talk-india-delivery.webp)
 - **Alt text:** A speaker leading an onsite lunch talk for a group of seated colleagues in an Indian office
@@ -61,7 +65,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, whiteboards, flip charts, screens, lanyards, badges, logos, an empty room, people looking at the camera, distorted hands, extra fingers.
 
 ### IMG-04: Closing call to action
-- **File name:** fear-of-networking-lunch-talk-india-cta-2.webp
+- **File name:** fear-of-networking-lunch-talk-india-cta-2-0hyra7.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** the current CTA photo (fear-of-networking-lunch-talk-india-cta.webp)
 - **Alt text:** A smiling young professional in India speaking confidently with a colleague
@@ -85,7 +89,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 ---
 
 ### BG-01: Hero skyline
-- **File name:** fear-of-networking-lunch-talk-india-bg-hero.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-hero-0hyra7.webp
 - **Dimensions:** 3000×600 px · **Ratio:** 5:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Along the bottom of the hero's left side, behind two buttons and just above a white strip, so it must be pale and quiet. Wide screens cut off the top 26%, and the right 22% fades out. Everything sits in the bottom 70%, the buildings stand on the bottom edge, and the right 20% is nearly empty.
@@ -93,7 +97,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-02: What is this lunch talk about?
-- **File name:** fear-of-networking-lunch-talk-india-bg-about.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-about-0hyra7.webp
 - **Dimensions:** 1500×1000 px · **Ratio:** 3:2 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a white card. Text sits on the left. On smaller screens the left 30% is cut off, on wide screens the top 25%, and the left part fades out. Keep the building and palms inside 38–97% across and 28–82% down; below that only soft ground that fades to white. The left 34% stays plain white.
@@ -101,7 +105,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-03: Framework skyline
-- **File name:** fear-of-networking-lunch-talk-india-bg-framework.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-framework-0hyra7.webp
 - **Dimensions:** 3000×600 px · **Ratio:** 5:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Along the whole bottom of the section, full width. Two rows of white cards cover its upper part, so only the lower half shows between and below them. Wide screens cut off the top 17%. Everything sits in the bottom 60% and stands on the bottom edge, with interest spread evenly from left to right.
@@ -109,7 +113,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-04: Session formats
-- **File name:** fear-of-networking-lunch-talk-india-bg-formats.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-formats-0hyra7.webp
 - **Dimensions:** 1800×800 px · **Ratio:** 2.25:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a row of cards. Text sits on the left. On smaller screens the left 36% is cut off, and the left part fades out. Keep every building inside 42–97% across and 12–80% down; below that only soft ground that fades to white. The left 38% stays plain white.
@@ -117,7 +121,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-05: Customisable for you
-- **File name:** fear-of-networking-lunch-talk-india-bg-customise.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-customise-0hyra7.webp
 - **Dimensions:** 1800×800 px · **Ratio:** 2.25:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a row of cards. Text sits on the left. On smaller screens the left 36% is cut off, and the left part fades out. Keep every building inside 42–97% across and 12–80% down; below that only soft ground that fades to white. The left 38% stays plain white.
@@ -125,7 +129,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-06: Related topics
-- **File name:** fear-of-networking-lunch-talk-india-bg-related.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-related-0hyra7.webp
 - **Dimensions:** 1800×800 px · **Ratio:** 2.25:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a row of cards. Text sits on the left. On smaller screens the left 36% is cut off, and the left part fades out. Keep every building inside 42–97% across and 12–80% down; below that only soft ground that fades to white. The left 38% stays plain white.
@@ -133,7 +137,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-07: Closing call to action
-- **File name:** fear-of-networking-lunch-talk-india-bg-cta.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-cta-0hyra7.webp
 - **Dimensions:** 3000×600 px · **Ratio:** 5:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Along the bottom of the section's left side, under two buttons; a photo covers the right 43% of the section. Wide screens cut off the top 40%, and the right 22% fades out. Everything sits in the bottom 56% and stands on the bottom edge, with the right 20% nearly empty.
@@ -141,7 +145,7 @@ watercolour backdrops (BG-01 to BG-08) are already done: do not generate them ag
 - **Avoid:** text, handwriting, people in the foreground, flags, photorealism, grey or cream background, hard edges, dots, connector lines.
 
 ### BG-08: Get in touch
-- **File name:** fear-of-networking-lunch-talk-india-bg-contact.webp
+- **File name:** fear-of-networking-lunch-talk-india-bg-contact-0hyra7.webp
 - **Dimensions:** 1800×800 px · **Ratio:** 2.25:1 · **Format:** .webp
 - **Alt text:** (empty: decorative)
 - **Placement:** Behind the heading, at the right edge of the section, its base tucked behind a row of cards. Text sits on the left. On smaller screens the left 36% is cut off, and the left part fades out. Keep every building inside 42–97% across and 12–80% down; below that only soft ground that fades to white. The left 38% stays plain white.

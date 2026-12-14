@@ -37,7 +37,7 @@ The same rule is in `AGENTS.md` (rule 11), which ChatGPT/Codex reads by itself w
 
 ```markdown
 ### IMG-01 — Hero
-- **File name:** fear-of-networking-lunch-talk-qatar-hero.webp
+- **File name:** fear-of-networking-lunch-talk-qatar-hero-k7m2q9.webp
 - **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
 - **Replaces:** stand-in 81946
 - **Alt text:** Colleagues in a Doha office listening to each other during a team meeting
@@ -88,11 +88,19 @@ those labels exactly.
 - **No text, logos, UI, writing on boards** in generated images (no exceptions for new countries, user 2026-11-21 and
   2026-11-25; Pakistan Customized's PNG hero is the only kept exception). Real text stays in the HTML.
 - One consistent look across the page (same lighting, grade, style).
-- File names: lowercase words joined by hyphens, as the product's pattern (`shared/PIPELINE.md` → Products at a glance).
+- **File names** (user, 2026-12-14: unique, so a new upload never clashes with an older one): lowercase words joined by
+  hyphens, as the product's pattern (`shared/PIPELINE.md` → Products at a glance), **ending in an image code**:
+  `<pattern>-<code>.webp`, e.g. `fear-of-networking-lunch-talk-qatar-hero-k7m2q9.webp`. The code is 6 lowercase
+  letters and digits from `python3 -I shared/tools/image-code.py` (never made up: it checks that no file or prompt in the
+  project uses it). **One code per round:** every block written together shares it, so searching the code in the Media
+  Library shows that round. A later round (a replacement photo, a new slot) takes a fresh code. The descriptive words
+  stay first (they help SEO). `check-photos.py` fails a prompted name without a code, or with a code another page
+  uses. Pages with photos before 2026-12-14 were renamed on disk that day; their uploads keep the old names on the site
+  (the note under each `image-prompts.md` title).
 - **Never keep a mock-up crop as a final photo** (user, 2026-11-24): a final photo is at least twice as wide as its slot
   on a 1440 px screen; say its size first.
-- Replacement photos may keep the old file name once the old upload is deleted (user, 2026-11-24): check the served file
-  after the upload; otherwise add `?v=2` to the URL or use a new name.
+- Replacement photos get a **fresh image code**, so a new file name and a new URL (2026-12-14; replaces the 2026-11-24
+  rule that let them keep the old name once the old upload was deleted: Cloudflare serves the old file for months).
 - **Width over 2560 px:** WordPress keeps the original and adds a `-scaled` 2560 px copy as the main file (India, 3000×600
   strips): link the original file name, or prompt at 2560 px wide at most.
 - The alt text in this file is used for the page `<img>` and the Media Library item (set automatically at Stage 4).

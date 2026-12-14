@@ -1,5 +1,9 @@
 # Image Prompts: Customized Corporate Training in Pakistan
 
+**File names:** image code `r8fhf8` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-r8fhf8`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - Pakistan"** · model **GPT-6.1 Sol** · thinking effort **High**.
 
 **Your only task: generate the 3 images**, in order, one per block, each as a **.webp** with the exact file name and
@@ -36,7 +40,7 @@ so their shape changes with screen width. Each ratio below is the one that crops
 - **Revised 2026-11-20 (user):** the first hero (Media ID 84417) showed a blurred, "censored" whiteboard. This prompt
   replaces it with a readable whiteboard and a closer medium shot. When the new image is uploaded, the hero's CSS zoom
   in `build-page.py` (`.ct-hero__photo img` `--z` / `--o`) is re-tuned for it, because the old zoom was set for a wide room shot.
-- **File name:** customized-corporate-training-pakistan-hero-v2.webp
+- **File name:** customized-corporate-training-pakistan-hero-v2-r8fhf8.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces:** Media ID 84417 (customized-corporate-training-pakistan-hero.webp, deleted)
 - **Result (2026-11-20):** generated and uploaded by the user as Media ID **84423**, `customized-corporate-training-pakistan-hero.png`, 1254×1254 PNG (not the 1600 px .webp asked for). Board text came out spelled correctly. On the page with no zoom, `object-position: 100% 30%`. **2026-11-21:** replaced by the same picture as a 1600×1600 `.webp`, Media **84453** (`customized-corporate-training-pakistan-hero.webp`, 254 KB); 84423 deleted by the user. Same crop.
@@ -67,7 +71,7 @@ so their shape changes with screen width. Each ratio below is the one that crops
   board text above, logos, people looking at the camera, important faces or the board in the left 25% or bottom 20%.
 
 ### IMG-02: What we can fit to your team
-- **File name:** customized-corporate-training-pakistan-fit.webp
+- **File name:** customized-corporate-training-pakistan-fit-r8fhf8.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82865 (Corporate-Courses-in-Pakistan.png)
 - **Alt text:** Pakistani colleagues and a trainer planning a tailored training program together around a table in a Lahore office
@@ -87,7 +91,7 @@ so their shape changes with screen width. Each ratio below is the one that crops
 - **Avoid:** text, logos, readable notes or screens, people looking at the camera, anyone important near the edges.
 
 ### IMG-03: Enquiry panel (background), added 2026-11-20
-- **File name:** customized-corporate-training-pakistan-enquiry.webp
+- **File name:** customized-corporate-training-pakistan-enquiry-r8fhf8.webp
 - **Dimensions:** 1200×1800 px · **Ratio:** 2:3 (portrait) · **Format:** .webp
 - **Replaces stand-in:** Media ID 84415 (the CTA photo, used only to preview the layout) → **uploaded as Media 84435**
   (1200×1800, 157 KB), set with `object-position: center 80%` so the whole tower stays in view on tablets
@@ -109,7 +113,7 @@ so their shape changes with screen width. Each ratio below is the one that crops
   already shows it), the tower cut off at the bottom, anything important in the top half or the outer 15% on each side.
 
 ### IMG-04: Closing call to action (background)
-- **File name:** customized-corporate-training-pakistan-cta.webp
+- **File name:** customized-corporate-training-pakistan-cta-r8fhf8.webp
 - **Dimensions:** 2400×1000 px · **Ratio:** 12:5 (2.4:1) · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823 (Leadership-Training-Courses-in-Pakistan.png)
 - **Alt text:** The Faisal Mosque and the Margalla Hills above Islamabad at golden hour

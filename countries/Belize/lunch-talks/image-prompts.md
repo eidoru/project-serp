@@ -1,5 +1,9 @@
 # Image prompts: Belize · Lunch Talk (10 Ways To Overcome A Fear Of Networking)
 
+**File names:** image code `rn44tp` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-rn44tp`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 Written 2026-11-30 from scratch (the user deleted the old prompts and images: nothing earlier is reused), then redone the
 same day to follow the mock-up photos closely (user: "I want a really close depiction"). Slots measured on the live page
 82619 (sha 585b063462de7dba) with `kti.slotsAt`, 820–2560 px. 3 photos. Mock-up sources: hero = template-1, delivery =
@@ -31,7 +35,7 @@ this whole file in one go.
 - Output `.webp` at the exact size given.
 
 ### IMG-01 — Hero
-- **File name:** fear-of-networking-lunch-talk-belize-hero.webp
+- **File name:** fear-of-networking-lunch-talk-belize-hero-rn44tp.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** the deleted upload of the same name (the page shows a broken image now)
 - **Alt text:** Colleagues chatting over coffee on a seaside terrace in Belize during a networking lunch talk
@@ -69,7 +73,7 @@ this whole file in one go.
   looking at the camera, text, logos, writing on cups or badges, distorted hands, extra fingers.
 
 ### IMG-02 — Delivery (Onsite)
-- **File name:** fear-of-networking-lunch-talk-belize-delivery.webp
+- **File name:** fear-of-networking-lunch-talk-belize-delivery-rn44tp.webp
 - **Dimensions:** 1500×2000 px · **Ratio:** 3:4 · **Format:** .webp
 - **Replaces:** the deleted upload of the same name (the page shows a broken image now)
 - **Alt text:** A facilitator leading an onsite lunch talk for colleagues in a bright training room in Belize
@@ -99,7 +103,7 @@ this whole file in one go.
   facilitator's face above 30% or below 50% down, anyone looking at the camera, distorted hands, extra fingers.
 
 ### IMG-03 — CTA
-- **File name:** fear-of-networking-lunch-talk-belize-cta.webp
+- **File name:** fear-of-networking-lunch-talk-belize-cta-rn44tp.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** the deleted upload of the same name (the page shows a broken image now)
 - **Alt text:** A smiling professional chatting with colleagues over coffee on a terrace at a networking event in Belize

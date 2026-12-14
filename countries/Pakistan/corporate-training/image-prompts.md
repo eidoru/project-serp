@@ -1,5 +1,9 @@
 # Image Prompts: Corporate Training Courses in Pakistan (course image library)
 
+**File names:** image code `we6kk4` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-we6kk4`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - Pakistan"** · model **GPT-6.1 Sol** · thinking effort **High**.
 
 **Your only task: generate the 11 images**, in order, one per block, each as a **.webp** with the exact file name and
@@ -39,7 +43,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 ---
 
 ### IMG-01: Hero
-- **File name:** course-pakistan-hero.webp
+- **File name:** course-pakistan-hero-we6kk4.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** Pakistani professionals taking part in a corporate training workshop led by a facilitator in a modern Islamabad office
@@ -63,7 +67,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
   board in the left 20%, the top 20% or the bottom 35%.
 
 ### IMG-02: Skills in practice
-- **File name:** course-pakistan-apply.webp
+- **File name:** course-pakistan-apply-we6kk4.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82865
 - **Alt text:** A team leader guiding a discussion with colleagues around a meeting table in a Lahore office
@@ -80,7 +84,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** text, logos, readable screens or papers, people looking at the camera, faces in the lower-left corner.
 
 ### IMG-03: Workplace scenarios
-- **File name:** course-pakistan-scenarios.webp
+- **File name:** course-pakistan-scenarios-we6kk4.webp
 - **Dimensions:** 1200×1600 px · **Ratio:** 3:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** A diverse Pakistani team working through a business problem together at a whiteboard
@@ -99,7 +103,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
   top or bottom edge, anything important in the right quarter.
 
 ### IMG-04: Why organisations choose us (landmark)
-- **File name:** course-pakistan-choose.webp
+- **File name:** course-pakistan-choose-we6kk4.webp
 - **Dimensions:** 1200×1800 px · **Ratio:** 2:3 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** Minar-e-Pakistan rising above the green lawns of Greater Iqbal Park in Lahore at golden hour
@@ -113,7 +117,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** text, signage, flags, crowds or people as the subject, haze or grey sky, the tower cut off or off-centre.
 
 ### IMG-05: Who should attend
-- **File name:** course-pakistan-audience.webp
+- **File name:** course-pakistan-audience-we6kk4.webp
 - **Dimensions:** 1600×1200 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82865
 - **Alt text:** A Pakistani team leader with colleagues at different career stages talking in an open-plan office
@@ -128,7 +132,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** text, logos, readable screens, people looking at the camera, anything important in the bottom quarter.
 
 ### IMG-06: How progress is assessed
-- **File name:** course-pakistan-assess.webp
+- **File name:** course-pakistan-assess-we6kk4.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** A facilitator reviewing progress with a small team of Pakistani professionals in a training room
@@ -143,7 +147,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** readable words or numbers on papers or screens, logos, people looking at the camera.
 
 ### IMG-07: Built for Pakistan (doing business locally)
-- **File name:** course-pakistan-local.webp
+- **File name:** course-pakistan-local-we6kk4.webp
 - **Dimensions:** 1200×1600 px · **Ratio:** 3:4 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** Two Pakistani business professionals talking on an office terrace above Karachi's business district
@@ -158,7 +162,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** text, signage, logos, flags, people looking at the camera, faces near the top or bottom edge.
 
 ### IMG-08: Training formats (delivery)
-- **File name:** course-pakistan-formats.webp
+- **File name:** course-pakistan-formats-we6kk4.webp
 - **Dimensions:** 1280×1600 px · **Ratio:** 4:5 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** A facilitator delivering an in-house training session to a team at a client's office in Lahore
@@ -175,7 +179,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** blurred or misspelled flipchart writing, any other text, logos, readable screens, faces in the top fifth.
 
 ### IMG-09: Learning resources
-- **File name:** course-pakistan-resources.webp
+- **File name:** course-pakistan-resources-we6kk4.webp
 - **Dimensions:** 1280×1600 px · **Ratio:** 4:5 · **Format:** .webp
 - **Replaces stand-in:** Media ID 82865
 - **Alt text:** A Pakistani participant using her course workbook to plan how she will apply new skills at work
@@ -190,7 +194,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** readable words in the workbook, logos, readable screens, looking at the camera.
 
 ### IMG-10: Evidence (city view)
-- **File name:** course-pakistan-evidence.webp
+- **File name:** course-pakistan-evidence-we6kk4.webp
 - **Dimensions:** 2100×800 px · **Ratio:** 21:8 (2.63:1) · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** The Karachi skyline at dusk, with the business district lit against the evening sky
@@ -204,7 +208,7 @@ exact sizes), on the page since preview `b54d0d8961d3d97e`. Board text came out 
 - **Avoid:** text, signage, logos, brand names on buildings, flags, haze, the skyline in the bottom quarter.
 
 ### IMG-11: Closing call to action (background)
-- **File name:** course-pakistan-cta.webp
+- **File name:** course-pakistan-cta-we6kk4.webp
 - **Dimensions:** 2400×1200 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 83823
 - **Alt text:** The Badshahi Mosque in Lahore at golden hour

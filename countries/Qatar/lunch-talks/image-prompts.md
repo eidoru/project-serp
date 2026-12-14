@@ -1,5 +1,9 @@
 # Image Prompts: 10 Ways to Overcome a Fear of Networking Lunch Talk in Qatar
 
+**File names:** image code `fk3y0g` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-fk3y0g`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 **Where to run:** ChatGPT → Codex · project **"KTI - Qatar"** · model **GPT-6.1 Sol** · thinking effort **High**.
 Paste this whole file in one message. Generate the 4 images in order, one per block, and download each as **.webp**
 with the exact file name given. Then upload all 4 to the Qatar Media Library and tell Claude.
@@ -21,7 +25,7 @@ with the exact file name given. Then upload all 4 to the Qatar Media Library and
 ---
 
 ### IMG-01: Hero
-- **File name:** fear-of-networking-lunch-talk-qatar-hero.webp
+- **File name:** fear-of-networking-lunch-talk-qatar-hero-fk3y0g.webp
 - **Dimensions:** 1600×1600 px · **Ratio:** 1:1 · **Format:** .webp
 - **Replaces stand-in:** Media ID 90157 (qatar-office-banner.webp)
 - **Alt text:** Qatari and international professionals chatting confidently over a business lunch in a Doha office overlooking West Bay
@@ -39,7 +43,7 @@ with the exact file name given. Then upload all 4 to the Qatar Media Library and
 - **Avoid:** text, logos, readable screens, people looking at the camera, cluttered table, distorted hands.
 
 ### IMG-02: Workplace application
-- **File name:** fear-of-networking-lunch-talk-qatar-workplace.webp
+- **File name:** fear-of-networking-lunch-talk-qatar-workplace-fk3y0g.webp
 - **Dimensions:** 1200×1500 px · **Ratio:** 4:5 · **Format:** .webp
 - **Replaces stand-in:** Media ID 90224 (qatar-21st-century-skills-hero-doha-corniche-west-bay.webp)
 - **Alt text:** A Qatari professional introducing herself to a new contact at a business networking event in Doha
@@ -55,7 +59,7 @@ with the exact file name given. Then upload all 4 to the Qatar Media Library and
 - **Avoid:** readable badges or signage, text, logos, stiff posing, people facing the camera.
 
 ### IMG-03: Delivery (lunch talk in progress)
-- **File name:** fear-of-networking-lunch-talk-qatar-delivery.webp
+- **File name:** fear-of-networking-lunch-talk-qatar-delivery-fk3y0g.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces stand-in:** Media ID 87855 (meeting-4784909_1280.jpg)
 - **Alt text:** A trainer leading a lunch talk on networking confidence for a team in a Doha meeting room, with remote colleagues joining on screen
@@ -74,7 +78,7 @@ with the exact file name given. Then upload all 4 to the Qatar Media Library and
 > Note (2026-11-18, after generation): the CTA photo is now the **full-width background of the band, blurred evenly** behind the text. Future prompts: 16:9, a simple, recognisable composition with clear colour and light (detail is lost in the blur).
 
 ### IMG-04: Closing call to action (Doha skyline)
-- **File name:** fear-of-networking-lunch-talk-qatar-cta.webp
+- **File name:** fear-of-networking-lunch-talk-qatar-cta-fk3y0g.webp
 - **Dimensions:** 1600×900 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces stand-in:** Media ID 90160 (doha-waterfront-hero.webp)
 - **Alt text:** Doha's West Bay skyline and a traditional dhow on the Corniche at golden hour

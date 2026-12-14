@@ -1,5 +1,9 @@
 # Image prompts: Mauritius · Corporate mother page (Corporate Training Courses in Mauritius)
 
+**File names:** image code `464yoh` added 2026-12-14 (unique names, `shared/rules/image-prompt-rules.md` → File
+names). Photos uploaded before that day keep their old names (the same, without `-464yoh`) in the Media Library and
+on the page; the dated notes below quote them that way.
+
 Written 2026-12-14 (Stage 4, the "3 Photos" session). Slots measured with `kti.slotsAt` (820–1905 px) on the live hub 44
 (sha 26aee6d43ca8f8ec; the draft is in the trash). The page has 3 photos: the hero, the §11 local photo and the closing
 CTA backdrop. There are no mock-ups, so each scene follows the stand-in the user kept in that slot, with new people. All
@@ -35,7 +39,7 @@ this whole file in one go.
 - Output `.webp` at the exact size given.
 
 ### IMG-01 — Hero
-- **File name:** corporate-training-mauritius-hero.webp
+- **File name:** corporate-training-mauritius-hero-464yoh.webp
 - **Dimensions:** 2400×1800 px · **Ratio:** 4:3 · **Format:** .webp
 - **Replaces:** stand-in 22279
 - **Alt text:** A confident team of Mauritian professionals standing together outside a modern glass office in Ebène
@@ -67,7 +71,7 @@ this whole file in one go.
   frame, text, logos, name badges, building signs, distorted hands, extra fingers.
 
 ### IMG-02 — Corporate training in Mauritius
-- **File name:** corporate-training-mauritius-local.webp
+- **File name:** corporate-training-mauritius-local-464yoh.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** stand-in 22277
 - **Alt text:** Colleagues in a Port Louis office working through a training exercise together, the Moka range behind
@@ -91,7 +95,7 @@ this whole file in one go.
   distorted hands, extra fingers.
 
 ### BG-01 — Closing CTA backdrop
-- **File name:** corporate-training-mauritius-cta.webp
+- **File name:** corporate-training-mauritius-cta-464yoh.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** stand-in 22285
 - **Alt text:** Lion Mountain above the turquoise lagoon of Grand Port in Mauritius
