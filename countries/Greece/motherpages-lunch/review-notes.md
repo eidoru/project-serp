@@ -132,3 +132,12 @@ widths · 36 icons, no old glyphs, 12 of 12 cards with an icon (Sales: amphora) 
 output.
 Seen, not changed: the HR tile is Aegean navy on the navy hero, so its square hardly shows (the icon reads); a faint
 white edge on that one tile would fix it (say so).
+
+## Tweaks 2 (2026-12-14) · live 36, **d3e25433722dcb30** (nothing saved)
+User: *"Any redirections should open to a new tab. Confirm this."* Checked, already so (`shared/rules/design-rules.md`
+D5): in the saved page, **234 of 234** links to other pages have `target="_blank" rel="noopener"` (232 talks, the
+Customized button, the site link); the library cards the script builds do too (12 of 12 on every view, area chip and
+page tried); a talk picked from the hero search's suggestions opens with `window.open(…, '_blank', 'noopener')`. Left
+as they are, as D5 says: the 5 same-page jumps (`#mlt-topics`, `#mlt-enquire`: hero buttons, the two help cards,
+"Browse all topics") and the `tel:` / `mailto:` links (they open the phone or mail app). The enquiry form 9435 shows its
+thank-you message in place (`behaviour-thankyou`, no redirect URL). Checked on the live URL as rendered. No change.
