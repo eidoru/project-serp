@@ -550,6 +550,214 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <p class="ml-reqnh">What happens next</p><ol class="ml-next">{"".join(f"<li><span class='ml-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))}</ol>
 <ul class="ml-reqc">{"".join(f"<li><span class='gr-rc'>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, a, b in contacts)}</ul></div></div></div>''', "kaf-req gr-req", wrap=False)
 
+# ================================================================ TWEAKS 2 (user, 2026-12-14): 14 sections redesigned, "Redesign ml-what … ml-related"
+# (no replacement named → PIPELINE.md → Stage 3: two labelled options, A and B, in each section, one under the other; the
+# section head stays, then Option A, then Option B; the words and links are the same as above). §17: SVG icons replace
+# the photos in both options (user: "Redesign ml-practice to use SVG icons instead of images"). ml-popular = §7 (its
+# H2 "Compare popular leadership courses"; the section's id is ml-compare). The next round keeps the picks.
+def opt(letter, name, body):
+    return f'<div class="t2-opt"><p class="t2-opt__l"><b>Option {letter}</b>{name}</p>{body}</div>'
+def swap(sid, body):
+    k = next(n for n, h in enumerate(H1) if h.startswith(f'<section id="ml-{sid}"'))
+    cls = re.match(r'<section id="ml-[a-z]+" class="([^"]+)"', H1[k]).group(1)
+    H1[k] = f'<section id="ml-{sid}" class="{cls}"><div class="klw-wrap">{body}</div></section>'
+def clink(c, inner, cls, t=None):
+    """a course link (new tab) with the course page's title, as §5 has it"""
+    a = ext(c["url"], inner, cls).replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1)
+    return a.replace("<a ", f"<a{cv(t)} ", 1) if t else a
+def tk(n=20):
+    return I("check", n)
+ARR = I("arrow", 16)
+
+# §2 what
+P2 = ('<p><b>Leadership training for organisations</b> equips managers and emerging leaders with the practical mindset, skills and tools to lead people, deliver results and create a positive, high-performance culture.</p>'
+      f'<p><b>It matters</b> because stronger leadership drives higher engagement, better collaboration and more consistent business results, all essential for organisations in {COUNTRY}’s competitive and fast-changing environment.</p>'
+      '<p>Through structured, practical learning, your people build leadership capability, improve team performance and gain the confidence to lead through change, uncertainty and new business challenges.</p>')
+wA = (f'<div class="t2-wa"><div class="t2-wa__txt">{P2}<p class="t2-wa__go"><a class="pt-btn gr-obtn t2-btn" href="#ml-catalogue">Browse {N} courses in {len(AREAS)} capability areas {I("arrow", 18)}</a></p></div>'
+      '<aside class="t2-wa__glance"><p class="t2-wa__gl">At a glance</p><dl>'
+      + "".join(f'<div><dt>{dic(i, 28, "#093257")}<b>{a}</b></dt><dd>{b}</dd></div>' for i, t, a, b in facts) + "</dl></aside></div>"
+      '<ol class="t2-wa__caps">' + "".join(f'<li class="klw-card"{cv(t)}><span class="t2-wa__n">{k + 1:02d}</span>{bic(i, t, 30)}<h3>{a}</h3><p>{d}</p></li>' for k, (i, t, a, d) in enumerate(caps)) + "</ol>")
+wB = (f'<div class="t2-wb"><div class="t2-wb__txt">{P2}</div><ol class="t2-wb__steps">'
+      + "".join(f'<li class="klw-card" style="--c:var(--{TV[t]});--k:{k}">{bic(i, t, 36)}<span><small>Step {k + 1}</small><h3>{a}</h3><p>{d}</p></span></li>' for k, (i, t, a, d) in enumerate(caps))
+      + '</ol></div><ul class="t2-wb__facts">'
+      + "".join(f'<li{cv(t)}><span class="t2-wb__fi">{sd(i, 30, INK, TONE[t], "#FFFFFF")}</span><b>{a}</b><span>{b}</span></li>' for i, t, a, b in facts) + "</ul>"
+      + f'<p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>')
+swap("what", laurel(f"Leadership training available both online and face to face, in {len(CITIES)} places across {COUNTRY}.", "p", "gr-line gr-trust")
+     + head("From individual contributor to organisational leader", two("What leadership training", "builds"))
+     + opt("A", "Editorial: the copy with a navy “At a glance” panel of the six facts; the four capabilities as a numbered row", wA)
+     + opt("B", "Capability ladder: the four capabilities as steps beside the copy; the six facts as tiles with a coloured edge", wB) + corner("bl"))
+
+# §4 featured
+def fA(k, i, t, g, c, l, a):
+    inner = (f'<span class="t2-fa__n">{k + 1:02d}</span><span class="t2-fa__b"><span class="t2-fa__tg">{g}</span><b>{c}</b><small>{l}</small>'
+             f'<span class="t2-fa__m"><span>{I("users", 16)}{a}</span>{lvchip(C(c)["level"])}</span></span><span class="t2-fa__go">{I("arrow", 18)}</span>')
+    return "<li>" + clink(C(c), inner, "t2-fa__row", t) + "</li>"
+i0, t0, g0, c0, l0, a0 = feat[0]
+fB = ('<div class="t2-fb">' + clink(C(c0), f'<span class="t2-fb__star">Start here</span>{dic(i0, 56, "#093257")}<span class="t2-fb__g">{g0}</span><b>{c0}</b><p>{l0}</p>'
+                                    f'<span class="t2-fb__m"><span>{I("users", 16)}{a0}</span><span>{I("chart", 16)}{C(c0)["level"]}</span></span><span class="t2-fb__btn">View course {I("arrow", 18)}</span>', "t2-fb__hero")
+      + '<ul class="t2-fb__list">' + "".join("<li>" + clink(C(c), f'{bic(i, t, 32)}<span class="t2-fb__nm"><b>{c}</b><small>{g} · {a}</small></span>{lvchip(C(c)["level"])}<span class="t2-fb__ar">{I("arrow", 18)}</span>', "klw-card t2-fb__it", t) + "</li>"
+                                             for i, t, g, c, l, a in feat[1:]) + "</ul></div>")
+swap("featured", head("High-demand programmes", two("Six leadership courses", "teams start with"),
+                      "Proven, practical leadership programmes that build core capabilities, drive team performance and create real business impact in Greek organisations.")
+     + opt("A", "Numbered index: the six courses as a two-column list with large numerals, one white panel", '<ol class="t2-fa">' + "".join(fA(k, *f) for k, f in enumerate(feat)) + "</ol>")
+     + opt("B", "Spotlight: the first course as a navy “Start here” card, the other five as compact rows beside it", fB))
+
+# §5 catalogue
+cA = ('<div class="t2-ca" data-tabs><div class="t2-ca__tabs" role="tablist" aria-label="Capability areas">'
+      + "".join(f'<button type="button" role="tab" class="t2-ca__tab" aria-selected="{"true" if k == 0 else "false"}"{cv(t)}>{bic(i, t, 28)}<span><b>{a["name"]}</b><small>{len(a["courses"])} courses</small></span></button>'
+                for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
+      + '</div><div class="t2-ca__panels">'
+      + "".join(f'<div class="t2-ca__p" role="tabpanel"{"" if k == 0 else " hidden"}{cv(t)}><p class="t2-ca__line">{a["line"]}</p><ul>'
+                + "".join("<li>" + clink(c, f'<span><b>{c["name"]}</b><small>{c["line"]}</small></span>{lvchip(c["level"])}', "t2-ca__c") + "</li>" for c in a["courses"]) + "</ul></div>"
+                for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
+      + "</div></div>")
+cB = ('<div class="t2-cb">' + "".join(f'<div class="klw-card t2-cb__a"{cv(t)}><div class="t2-cb__h">{bic(i, t, 30)}<h3>{a["name"]}</h3><span class="t2-cb__n">{len(a["courses"])}</span></div><ul>'
+                                      + "".join("<li>" + clink(c, f'<i class="t2-dot t2-dot--{LV[c["level"]]}"></i><span>{c["name"]}</span>', "t2-cb__c") + "</li>" for c in a["courses"]) + "</ul></div>"
+                                      for a, (i, t) in zip(AREAS, AREA_IC)) + "</div>"
+      + '<p class="t2-cb__key">' + "".join(f'<span><i class="t2-dot t2-dot--{LV[x]}"></i>{x}</span>' for x in LV) + "</p>")
+swap("catalogue", head("Explore by capability", two("Browse all", "leadership courses"),
+                       "Find the right leadership training for your team by capability area, from first-time leadership to strategic transformation. Open an area to see its courses.",
+                       side=laurel(f"{N} leadership courses across {len(AREAS)} capability areas", "p", "gr-line gr-count"))
+     + opt("A", "Area tabs: the six areas as tabs on the left, the chosen area’s courses (name, line, level) on the right", cA)
+     + opt("B", "Directory: all six areas open at once, each a card listing its courses with a level dot", cB))
+
+# §6 pathways
+def pA(k, i, t, k_, nm, d, lv, cs):
+    ol = "".join("<li>" + clink(C(c), f'<span class="pt-num">{n + 1}</span><span>{c}</span>{lvchip(C(c)["level"])}', "t2-pa__c") + "</li>" for n, c in enumerate(cs))
+    return (f'<li class="klw-card"{cv(t)}><div class="t2-pa__top"><span>Level {k + 1}</span><b>{lv}</b></div><div class="t2-pa__b"><p class="t2-pa__x">{legend[k][2][0].upper() + legend[k][2][1:]}</p>'
+            f'<div class="t2-pa__who">{bic(i, t, 36)}<h3>{nm}</h3></div><p>{d}</p><p class="t2-pa__sh">Your 3-step course pathway</p><ol>{ol}</ol>'
+            + ext(C(cs[0])["url"], f"View recommended pathway {ARR}", "pt-go t2-pa__go") + "</div></li>")
+def pB(i, t, k_, nm, d, lv, cs):
+    ol = "".join("<li>" + clink(C(c), f'<span class="t2-pb__k">{n + 1}</span><span>{c}</span>', "t2-pb__s") + "</li>" for n, c in enumerate(cs))
+    return (f'<li class="klw-card"{cv(t)}><div class="t2-pb__who"><div class="t2-pb__h">{bic(i, t, 36)}<h3>{nm}</h3></div>{lvchip(lv, " level")}<p>{d}</p></div>'
+            f'<div class="t2-pb__path"><ol class="t2-pb__steps">{ol}</ol>' + ext(C(cs[0])["url"], f"View recommended pathway {ARR}", "pt-go t2-pb__go") + "</div></li>")
+swap("pathways", head("Choose your starting level", two("Who it’s for and", "where to start"),
+                      "Different experience levels, a clear next step. Choose the pathway that fits you or your team and build leadership capability in a structured, practical way.")
+     + opt("A", "Rising levels: three columns stepping up from Foundation to Advanced, the level legend inside each", '<ol class="t2-pa">' + "".join(pA(k, *p) for k, p in enumerate(paths)) + "</ol>")
+     + opt("B", "Pathway rows: one row per audience, its three courses as arrow steps; the legend as a slim key",
+           '<p class="t2-pb__lg"><b>Course levels</b>' + "".join(f"<span>{lvchip(a)} {x}</span>" for k, a, x in legend) + "</p>"
+           + '<ol class="t2-pb">' + "".join(pB(*p) for p in paths) + "</ol>"))
+
+# §7 compare (the user's "ml-popular")
+CT = ["sky", "olive", "gold", "coral"]
+mA = ('<ul class="t2-ma">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t2-ma__h">{dic(i, 30, "#0D3757")}<b>{c}</b></div><div class="t2-ma__r"><small>Level</small>{lvchip(C(c)["level"])}</div>'
+                                     + "".join(f'<div class="t2-ma__r"><small>{q}</small>{v}</div>' for q, v in zip(RQ, (w, pu, b)))
+                                     + '<div class="t2-ma__f">' + clink(C(c), f"View course {ARR}", "pt-go") + "</div></li>"
+                                     for (i, c, w, pu, b), t in zip(cmp, CT)) + "</ul>")
+mB = ('<ol class="t2-mb">' + "".join(f'<li><p class="t2-mb__q"><span class="t2-mb__k">When to choose</span>{w}</p><span class="t2-mb__ar" aria-hidden="true">{I("arrow", 20)}</span>'
+                                     + clink(C(c), f'<span class="t2-mb__h">{bic(i, t, 30)}<b>{c}</b>{lvchip(C(c)["level"])}</span><span class="t2-mb__p">{pu}</span><small><b>Best for:</b> {b}</small>', "klw-card t2-mb__c", t) + "</li>"
+                                     for (i, c, w, pu, b), t in zip(cmp, CT)) + "</ol>")
+swap("compare", head("Compare before you choose", two("Compare popular", "leadership courses"))
+     + opt("A", "Comparison cards: four course cards side by side, navy heads, the same rows lined up across them", mA)
+     + opt("B", "Choose by situation: each “when to choose” line leads to its course card", mB))
+
+# §8 journey
+outc = "".join(f'<li>{tk(20)}<span>{o}</span></li>' for o in outcomes)
+jA = ('<ol class="t2-ja">' + "".join(f'<li{cv(t)}><span class="t2-ja__n">{k + 1}</span><div class="klw-card t2-ja__c"{cv(t)}>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></div></li>' for k, (i, t, nm, d) in enumerate(steps)) + "</ol>"
+      + f'<div class="t2-ja__out"><div class="t2-ja__oh">{dic("target", 44, "#093257")}<span><h3>Leaders become better able to</h3><p>What the training aims for</p></span></div><ul>{outc}</ul></div>')
+jB = ('<ol class="t2-jb">' + "".join(f'<li{cv(t)}><div class="t2-jb__chev"><span>{k + 1}</span><h3>{nm}</h3></div><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(steps)) + "</ol>"
+      + f'<div class="klw-card t2-jb__out"{cv("coral")}><h3>Leaders become better able to</h3><ul>{outc}</ul></div>')
+swap("journey", head("Leadership is built in stages", two("From first-time manager to", "organisational leader"))
+     + opt("A", "Timeline across: five numbered stops on one line, a card under each; the outcomes in a navy panel", jA)
+     + opt("B", "Chevron ribbon: the five stages as one coloured arrow ribbon; the outcomes as ticked chips", jB) + vignette("BG-01", "br"))
+
+# §9 skills
+sA = ('<ol class="t2-sa">' + "".join(f'<li{cv(t)}><span class="t2-sa__n">{k + 1:02d}</span>{bic(i, t, 34)}<span class="t2-sa__b"><small>{lv}</small><h3>{nm}</h3><p>{d}</p></span></li>' for k, (i, t, lv, nm, d) in enumerate(skills)) + "</ol>")
+sB = ('<ul class="t2-sb">' + "".join(f'<li style="--c:var(--{TV[t]});--tile:{tint(t)}"><div class="t2-sb__top">{tag(lv, t, up=True)}{sd(i, 60, INK, TONE[t], tint(t))}</div><h3>{nm}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>")
+swap("skills", head("What leaders actually need", two("Six capabilities that", "strengthen leadership"))
+     + opt("A", "Numbered list: the six capabilities in two columns of one white panel, large numerals", sA)
+     + opt("B", "Tinted tiles: each capability on a pale tile of its colour, the stage tag and a large icon on top", sB)
+     + gband("book", "From knowledge to capability", "Practical, structured learning that turns leadership knowledge into real-world capability and lasting impact across your organisation.",
+             "Explore leadership courses", "#ml-catalogue"))
+
+# §10 applications
+aA = ('<div class="t2-aa">' + "".join(f'<div class="t2-aa__r"{cv(t)}><div class="t2-aa__h">{bic(i, t, 34)}<h3>{nm}</h3></div><ul>' + "".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in bs) + "</ul></div>"
+                                     for i, t, nm, bs in apps) + "</div>")
+aB = ('<ul class="t2-ab">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t2-ab__h">{dic(i, 32, "#093257")}<h3>{nm}</h3></div><ul>' + "".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in bs) + "</ul></li>"
+                                     for i, t, nm, bs in apps) + "</ul>")
+swap("applications", head("Where leadership shows up", two("Leadership skills in", "everyday work"))
+     + opt("A", "Function matrix: one row per team, its four uses in a line of ticks", aA)
+     + opt("B", "Navy-headed cards: each team’s card with a navy head and ticked uses", aB)
+     + crow_("Leadership for every team.", "Tell us which teams you want to develop, and we’ll show how the training applies to their work.", "Discuss your use cases", ENQ)
+     + corner("br"))
+
+# §11 local
+CITY4 = ["Athens", "Thessaloniki", "Patras", "Heraklion"]
+PIN = I("pin", 16)
+lA = (f'<div class="t2-la"><div class="t2-la__map"><p class="t2-la__eye">Across {COUNTRY}</p>{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}'
+      f'<ul class="t2-la__cities">{"".join(f"<li>{PIN}{x}</li>" for x in CITY4)}</ul>'
+      f'<div class="t2-la__nums">{"".join(f"<span><b>{a}</b>{b}</span>" for i, t, a, b in ltiles)}</div></div>'
+      '<ol class="t2-la__pts">' + "".join(f'<li{cv(t)}>{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local) + "</ol></div>")
+lB = (f'<div class="t2-lb__top"><div class="t2-lb__ph" data-img="IMG-02">{pic("IMG-02", "55% 45%")}</div>'
+      f'<div class="t2-lb__facts">{"".join(f"<span class='t2-lb__f'>{bic(i, t, 34)}<span><b>{a}</b>{b}</span></span>" for i, t, a, b in ltiles)}</div></div>'
+      '<div class="t2-lb__row"><ul class="t2-lb__cards">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 34)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local) + "</ul>"
+      f'<div class="klw-card t2-lb__map">{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}<ul>{"".join(f"<li>{PIN}{x}</li>" for x in CITY4)}</ul></div></div>')
+swap("local", head("Built for organisations in Greece", two("Leadership development in the", "Greek workplace"))
+     + opt("A", "Map-led: a navy panel with a larger map, the four cities and the two figures; the four points as a list (no photo)", lA)
+     + opt("B", "Photo band: a wide Athens photo with the two figures on it; four cards and the map card under it", lB))
+
+# §12 delivery
+dA = ('<div class="t2-da"><ol class="t2-da__tl">' + "".join(f'<li{cv(t)}><span class="t2-da__n">{k + 1}</span><h3>{sd(i, 26, INK, TONE[t], "#FFFFFF")}{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(dsteps))
+      + f'</ol><div class="klw-card t2-da__x"{cv("olive")}><div class="t2-da__xh">{bic("doc", "coral", 34)}<h3>What you can expect</h3></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in expect)}</ul></div></div>')
+dB = ('<ol class="t2-db">' + "".join(f'<li{cv(t)}><span class="t2-db__n">{k + 1}</span><h3>{sd(i, 26, INK, TONE[t], "#FFFFFF")}{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
+      + f'<div class="t2-db__x"><p>What you can expect</p><ul>{"".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in expect)}</ul></div>')
+swap("delivery", head("From brief to workplace application", two("How leadership training", "is delivered"))
+     + opt("A", "Vertical timeline: the five steps down a coloured line, “What you can expect” as a card beside them", dA)
+     + opt("B", "Process bar: the five steps as one bar on a numbered rail; the eight promises as ticked chips under it", dB))
+
+# §13 formats
+def chips(dl):
+    return "".join(f'<span class="pt-chip pt-chip--{x}">{DEL[x]}</span>' for x in dl)
+oA = ('<ul class="t2-fo3">' + "".join(f'<li class="klw-card t2-fo"{cv(t)}><div class="t2-fo__h">{bic(i, t, 34)}<h3>{nm}</h3></div><p class="t2-fo__d">{du}</p><p class="t2-fo__bf"><small>Best for</small>{bf}</p>'
+                                     f'<p class="t2-fo__dl">{chips(dl)}</p><p class="t2-fo__kb">{tk(18)}<span>{kbs[0]}</span></p></li>'
+                                     for i, t, nm, du, bf, dl, kbs in fmts) + "</ul>")
+oB = ('<ol class="t2-fr3">' + "".join(f'<li class="klw-card t2-fr"{cv(t)}><div class="t2-fr__t">{dic(i, 28, TONE[t])}<b>{du}</b></div><div class="t2-fr__m"><h3>{nm}</h3><p>{bf}</p></div>'
+                                     f'<p class="t2-fr__dl">{chips(dl)}</p><p class="t2-fr__kb">{tk(18)}<span>{kbs[0]}</span></p></li>'
+                                     for i, t, nm, du, bf, dl, kbs in fmts) + "</ol>")
+swap("formats", head("Find the right format", two("Leadership training", "formats"))
+     + opt("A", "Format cards: six cards, the duration large in the card’s colour, delivery chips and the key benefit", oA)
+     + opt("B", "Time-block rows: one row per format, its duration in a coloured block on the left", oB)
+     + gband("signpost", "Not sure which format fits?", "Tell us about your goals, time available and audience, and we’ll help you choose the most effective format.", "Help me choose a format", ENQ))
+
+# §14 custom
+SUB_S, SUB_C = "A proven foundation that ensures quality, consistency and impact across all programmes.", "Targeted adjustments that make the programme relevant to your people, business and goals."
+xA = (f'<div class="t2-xa"><div class="t2-xa__s"><div class="t2-xa__hd">{dic("layers", 40, "#093257")}<span><h3>What stays standard</h3><p>{SUB_S}</p></span></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in std)}</ul></div>'
+      f'<span class="t2-xa__plus" aria-hidden="true">+</span>'
+      f'<div class="t2-xa__c"><div class="t2-xa__hd">{bic("sliders", "olive", 40)}<span><h3>What we customise</h3><p>{SUB_C}</p></span></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in cus)}</ul></div></div>'
+      '<p class="t2-xa__wl">How we tailor every course</p><ol class="t2-xa__ways">'
+      + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 34)}<b>{nm}</b><span>{d}</span></li>' for i, t, nm, d in ways)
+      + f'</ol><p class="t2-xa__btn">{ext(CUSTOM, "Discuss customised training " + I("arrow", 18), "pt-btn gr-obtn")}</p>')
+xB = (f'<div class="klw-card t2-xb"><div class="t2-xb__hd"><div{cv("sky")}>{bic("layers", "sky", 36)}<span><h3>What stays standard</h3><p>{SUB_S}</p></span></div>'
+      f'<div{cv("olive")}>{bic("sliders", "olive", 36)}<span><h3>What we customise</h3><p>{SUB_C}</p></span></div></div><ol>'
+      + "".join(f'<li><span{cv("sky")}>{tk(20)}<span>{s}</span></span><span{cv("olive")}>{tk(20)}<span>{c}</span></span></li>' for s, c in zip(std, cus))
+      + '</ol></div><div class="t2-xb__ways"><p class="t2-xb__wl">How we tailor every course</p><ol>'
+      + "".join(f'<li>{dic(i, 28, "#093257")}<span><b>{nm}</b>{d}</span></li>' for i, t, nm, d in ways)
+      + f'</ol>{ext(CUSTOM, "Discuss customised training", "pt-btn t2-wbtn")}</div>')
+swap("custom", head("Standard or tailored", two("What stays standard and", "what we customise"))
+     + opt("A", "Split card: standard (navy) and customised (white) as two halves of one card; the five ways as cards with the button", xA)
+     + opt("B", "Paired rows: each standard point beside its customised counterpart; the five ways in a navy strip with the button", xB) + corner("bl"))
+
+# §17 practice: SVG icons instead of the photos (both options)
+PIC = {"IMG-03": ("network", "sky"), "IMG-04": ("flag", "olive"), "IMG-05": ("cycle", "coral")}
+def pdl(vals):
+    return "".join(f"<div><dt>{bic(ri, rt, 22)}{rk}</dt><dd>{v}</dd></div>" for (ri, rt, rk), v in zip(PROWS, vals))
+qA = ('<ul class="t2-pa3">' + "".join(f'<li class="klw-card t2-pc"{cv(PIC[s][1])}><div class="t2-pc__h" style="--tile:{tint(PIC[s][1])}"><span class="t2-pc__pill">Example programme</span>{sd(PIC[s][0], 88, INK, TONE[PIC[s][1]], tint(PIC[s][1]))}</div><h3>{nm}</h3><dl>{pdl(v)}</dl></li>'
+                                      for s, nm, *v in prac) + "</ul>")
+qB = ('<ol class="t2-pb3">' + "".join(f'<li class="klw-card t2-pd"{cv(PIC[s][1])}><div class="t2-pd__side">{dic(PIC[s][0], 64, "#093257")}<span class="t2-pd__pill">Example programme {k + 1}</span><h3>{nm}</h3></div><dl>{pdl(v)}</dl></li>'
+                                      for k, (s, nm, *v) in enumerate(prac)) + "</ol>")
+swap("practice", head("From course to workplace", two("Leadership training", "in practice"), "Examples of how a leadership programme can be shaped around an organisation’s challenge.")
+     + opt("A", "Icon-headed cards: three cards, each headed by a large two-tone icon on a pale tile (no photos)", qA)
+     + opt("B", "Wide rows: one row per programme, a navy side with a white icon and the title, the four rows in a 2 × 2 grid", qB))
+
+# §19 related
+rA = ('<ul class="t2-ra">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span><span class="t2-ra__go">{I("arrow", 18)}</span>', "t2-ra__r", t) + "</li>"
+                                     for i, t, a, b, n_ in rel) + "</ul>")
+rB = ('<ul class="t2-rb">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 44)}<h3>{a}</h3><p>{b}</p><span class="t2-rb__go">Explore {I("arrow", 16)}</span>', "klw-card t2-rb__t", t) + "</li>"
+                                     for i, t, a, b, n_ in rel) + "</ul>")
+swap("related", head("Build the next capability", two("Related corporate", "training topics"))
+     + opt("A", "Link list: the six topics as rows in two columns of one white panel", rA)
+     + opt("B", "Icon tiles: six tiles in one row, a large icon, title, line and “Explore”", rB))
+
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md), the enquiry after the CTA (Q11)
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
          "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
@@ -1874,7 +2082,459 @@ GR = r"""
 .ml-page .ml-form .forminator-ui .forminator-button-submit:hover{background:#db4f35!important}
 """
 
+# ---------------------------------------------------------------- Tweaks 2 layer (2026-12-14): the A / B options of the 14 redesigned sections
+SF = '"Source Serif 4",Georgia,serif'
+T2 = r"""
+/* ---------------------------------------------------------------- Tweaks 2 (2026-12-14): Option A / B per redesigned section */
+.ml-page .t2-opt{margin:28px 0 0}
+.ml-page .t2-opt+.t2-opt{margin-top:44px;padding-top:32px;border-top:2px dashed #d6c9b4}
+.ml-page .t2-opt>p.t2-opt__l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font-size:14px;font-weight:600;line-height:1.4;color:#5d626b}
+.ml-page .t2-opt>p.t2-opt__l b{padding:4px 10px;border-radius:6px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ml-page ol[class*="t2-"],.ml-page ul[class*="t2-"],.ml-page [class*="t2-"] dl{margin:0;padding:0;list-style:none}
+.ml-page [class*="t2-"] li{margin:0}
+.ml-page [class*="t2-"] h3{margin:0;font-size:19px;line-height:1.25;color:#093257}
+.ml-page [class*="t2-"] p{margin:0;font-size:15px;line-height:1.55;color:#2e3647}
+.ml-page [class*="t2-"] a{text-decoration:none}
+.ml-page [class*="t2-"] .pt-tk{flex:none;color:var(--c,#52671c)}
+.ml-page .t2-btn{height:auto;min-height:52px;padding:12px 22px;white-space:normal;text-align:left;line-height:1.3}
+/* §2 A */
+.ml-page .t2-wa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+.ml-page .t2-wa__txt p{margin:0 0 14px;font-size:16.5px;line-height:1.7}
+.ml-page .t2-wa__txt p:first-child{font-family:__SF__;font-size:clamp(20px,1.9cqw,24px);line-height:1.45;color:#093257}
+.ml-page .t2-wa__txt p:first-child b{color:#db4f35}
+.ml-page .t2-wa__txt p.t2-wa__go{margin:22px 0 0}
+.ml-page .t2-wa__glance{position:relative;padding:30px 26px 18px;border-radius:16px;background:#093257;overflow:hidden;box-shadow:0 20px 40px -26px rgba(9,50,87,.9)}
+.ml-page .t2-wa__glance::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_WHITE__ repeat-x 0 0/16px 12px;opacity:.22}
+.ml-page .t2-wa p.t2-wa__gl{margin:0 0 10px;font-family:__SF__;font-size:22px;font-weight:700;color:#fff}
+.ml-page .t2-wa dl>div{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
+.ml-page .t2-wa dt{display:contents}
+.ml-page .t2-wa dt svg{grid-row:1/3}
+.ml-page .t2-wa dt b{font-size:14px;font-weight:700;color:#f2b94b}
+.ml-page .t2-wa dd{grid-column:2;margin:2px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)}
+.ml-page .t2-wa__caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 0!important}
+.ml-page .t2-wa__caps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 14px;padding:20px 20px 22px;border-top:3px solid var(--c)}
+.ml-page .t2-wa__caps .klw-card{border-bottom-width:1px;border-bottom-color:#e9e0d2}
+.ml-page .t2-wa__n{font-family:__SF__;font-size:30px;font-weight:700;line-height:1;color:var(--c)}
+.ml-page .t2-wa__caps .pt-ic{justify-self:end}
+.ml-page .t2-wa__caps h3,.ml-page .t2-wa__caps p{grid-column:1/-1}
+/* §2 B */
+.ml-page .t2-wb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.ml-page .t2-wb__txt p{margin:0 0 14px;font-size:16px;line-height:1.7}
+.ml-page .t2-wb__txt p:last-child{margin-bottom:0}
+.ml-page .t2-wb__steps{display:grid;gap:12px}
+.ml-page .t2-wb__steps li{display:flex;align-items:center;gap:16px;margin-left:calc(var(--k)*32px);padding:16px 20px}
+.ml-page .t2-wb__steps small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ml-page .t2-wb__steps h3{margin:2px 0 4px;font-size:20px}
+.ml-page .t2-wb__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 0!important}
+.ml-page .t2-wb__facts li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 16px;border:1px solid #e9e0d2;border-left:4px solid var(--c);border-radius:12px;background:#fff}
+.ml-page .t2-wb__fi{grid-row:1/3;display:block}
+.ml-page .t2-wb__facts b{font-size:14px;color:var(--c)}
+.ml-page .t2-wb__facts li>span:last-child{grid-column:2;margin-top:2px;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t2-wb~.t2-wb__facts+.pt-avail{margin-top:22px}
+/* §4 A */
+.ml-page .t2-fa{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;padding:4px 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t2-fa::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:#e9e0d2}
+.ml-page .t2-fa>li{padding:0 28px}
+.ml-page .t2-fa>li:not(:nth-child(3n+1)) .t2-fa__row{border-top:1px solid #efe7da}
+.ml-page .t2-fa__row{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:16px;align-items:start;height:100%;padding:22px 0;color:inherit;box-sizing:border-box}
+.ml-page .t2-fa__n{font-family:__SF__;font-size:40px;font-weight:700;line-height:1;color:var(--c)}
+.ml-page .t2-fa__tg{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ml-page .t2-fa__row b{display:block;margin:4px 0 6px;font-family:__SF__;font-size:21px;line-height:1.2;color:#093257;transition:color .2s}
+.ml-page .t2-fa__row small{display:block;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t2-fa__m{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-size:13.5px;font-weight:600;color:#5d626b}
+.ml-page .t2-fa__m>span:first-child{display:inline-flex;align-items:center;gap:6px}
+.ml-page .t2-fa__m svg{color:var(--c)}
+.ml-page .t2-fa__go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);color:var(--c);transition:background .2s,color .2s}
+.ml-page .t2-fa__row:hover .t2-fa__go{background:var(--c);color:#fff}
+.ml-page .t2-fa__row:hover b{color:var(--c)}
+/* §4 B */
+.ml-page .t2-fb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+.ml-page .t2-fb__hero{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px 30px 36px;border-radius:16px;background:#093257;color:#fff!important;overflow:hidden;box-shadow:0 20px 40px -26px rgba(9,50,87,.9);transition:transform .22s}
+.ml-page .t2-fb__hero:hover{transform:translateY(-3px)}
+.ml-page .t2-fb__hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_CORAL__ repeat-x 0 0/16px 12px;opacity:.5}
+.ml-page .t2-fb__star{padding:4px 12px;border-radius:99px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ml-page .t2-fb__g{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f2b94b}
+.ml-page .t2-fb__hero b{font-family:__SF__;font-size:clamp(26px,2.4cqw,32px);line-height:1.15;color:#fff}
+.ml-page .t2-fb__hero p{font-size:16px;color:rgba(255,255,255,.88)}
+.ml-page .t2-fb__m{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.ml-page .t2-fb__m span{display:inline-flex;align-items:center;gap:6px}
+.ml-page .t2-fb__btn{display:inline-flex;align-items:center;gap:8px;margin-top:auto;height:48px;padding:0 22px;border-radius:10px;background:#fff;color:#093257;font-size:16px;font-weight:700}
+.ml-page .t2-fb__list{display:grid;grid-template-rows:repeat(5,1fr);gap:10px}
+.ml-page a.t2-fb__it.klw-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;height:100%;padding:12px 18px;border-bottom:1px solid #e9e0d2;border-left:4px solid var(--c);color:inherit;box-sizing:border-box}
+.ml-page .t2-fb__nm b{display:block;font-family:__SF__;font-size:18px;line-height:1.25;color:#093257}
+.ml-page .t2-fb__nm small{display:block;margin-top:2px;font-size:13.5px;color:#5d626b}
+.ml-page .t2-fb__ar{color:var(--c)}
+/* §5 A */
+.ml-page .t2-ca{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:start}
+.ml-page .t2-ca__tabs{display:grid;gap:8px}
+.ml-page .t2-ca__tab{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px;border:1px solid #e9e0d2;border-radius:14px;background:#fff;color:#093257;text-align:left;cursor:pointer;font:inherit;line-height:1.3;box-shadow:none;transition:background .2s,border-color .2s}
+.ml-page .t2-ca__tab b{display:block;font-family:__SF__;font-size:17px;line-height:1.25;color:#093257}
+.ml-page .t2-ca__tab small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:#5d626b}
+.ml-page .t2-ca__tab:hover,.ml-page .t2-ca__tab:focus{background:#fff;border-color:var(--c);color:#093257}
+.ml-page .t2-ca__tab[aria-selected="true"]{background:#093257;border-color:#093257;box-shadow:inset 5px 0 0 var(--c)}
+.ml-page .t2-ca__tab[aria-selected="true"] b{color:#fff}
+.ml-page .t2-ca__tab[aria-selected="true"] small{color:rgba(255,255,255,.75)}
+.ml-page .t2-ca__tab:focus-visible{outline:2px solid #db4f35;outline-offset:2px}
+.ml-page .t2-ca__p{padding:22px 24px 12px;border:1px solid #e9e0d2;border-top:3px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t2-ca__p[hidden]{display:none}
+.ml-page .t2-ca__p p.t2-ca__line{margin:0 0 10px;font-size:15.5px}
+.ml-page .t2-ca__p ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.ml-page .t2-ca__c{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;height:100%;padding:12px 2px;border-top:1px solid #efe7da;color:inherit;box-sizing:border-box}
+.ml-page .t2-ca__c b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;color:#093257;transition:color .2s}
+.ml-page .t2-ca__c small{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:#5d626b}
+.ml-page .t2-ca__c:hover b{color:#db4f35}
+/* §5 B */
+.ml-page .t2-cb{columns:3;column-gap:16px}   /* columns, not a grid: the areas hold 6 to 9 courses, so a grid row leaves empty card feet */
+.ml-page .t2-cb__a{display:flex;flex-direction:column;margin:0 0 16px;padding:0;overflow:hidden;break-inside:avoid}
+.ml-page .t2-cb__h{display:flex;align-items:center;gap:12px;padding:16px 18px;background:color-mix(in srgb,var(--c) 9%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
+.ml-page .t2-cb__h h3{flex:1;font-size:18px}
+.ml-page .t2-cb__n{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:var(--c);color:#fff;font-size:14px;font-weight:800;box-sizing:border-box}
+.ml-page .t2-cb__a ul{padding:6px 18px 12px!important}
+.ml-page .t2-cb__c{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed #e4dacb;font-size:15px;font-weight:600;line-height:1.4;color:#093257!important;transition:color .2s}
+.ml-page .t2-cb__a li:first-child .t2-cb__c{border-top:0}
+.ml-page .t2-cb__c:hover{color:#db4f35!important}
+.ml-page .t2-dot{flex:none;width:9px;height:9px;border-radius:50%}
+.ml-page .t2-dot--f{background:#004a80}.ml-page .t2-dot--i{background:#52671c}.ml-page .t2-dot--a{background:#db4f35}
+.ml-page p.t2-cb__key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0 0;font-size:14px;font-weight:600;color:#5d626b}
+.ml-page .t2-cb__key span{display:inline-flex;align-items:center;gap:8px}
+/* §6 A: three columns stepping up (tops stepped, feet level) */
+.ml-page .t2-pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.ml-page .t2-pa>li{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ml-page .t2-pa>li:nth-child(1){margin-top:96px}.ml-page .t2-pa>li:nth-child(2){margin-top:48px}
+.ml-page .t2-pa__top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--c);color:#fff}
+.ml-page .t2-pa__top span{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.ml-page .t2-pa__top b{font-family:__SF__;font-size:20px;color:#fff}
+.ml-page .t2-pa__b{display:flex;flex:1;flex-direction:column;gap:12px;padding:18px 22px 22px}
+.ml-page .t2-pa__b p.t2-pa__x{font-family:__SF__;font-style:italic;font-size:16px;color:#5d626b}
+.ml-page .t2-pa__who{display:flex;align-items:center;gap:12px}
+.ml-page .t2-pa__who h3{font-size:21px}
+.ml-page .t2-pa__b p.t2-pa__sh{margin-top:4px;font-size:14px;font-weight:800;color:#093257}
+.ml-page .t2-pa__c{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #efe7da;font-size:15px;font-weight:600;line-height:1.35;color:#093257!important}
+.ml-page .t2-pa__c:hover{color:var(--c)!important}
+.ml-page .t2-pa__go{margin-top:auto;padding-top:6px}
+/* §6 B */
+.ml-page p.t2-pb__lg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;font-size:14px;color:#5d626b}
+.ml-page .t2-pb__lg b{color:#093257}
+.ml-page .t2-pb{display:grid;gap:14px}
+.ml-page .t2-pb>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center;padding:22px 24px}
+.ml-page .t2-pb__who{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ml-page .t2-pb__h{display:flex;align-items:center;gap:12px}
+.ml-page .t2-pb__h h3{font-size:21px}
+.ml-page .t2-pb__path{display:flex;flex-direction:column;gap:12px}
+.ml-page .t2-pb__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ml-page .t2-pb__s{display:flex;align-items:center;gap:10px;height:100%;min-height:76px;padding:10px 30px 10px 32px;background:color-mix(in srgb,var(--c) 10%,#fff);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);font-size:15px;font-weight:700;line-height:1.3;color:#093257!important;box-sizing:border-box;transition:background .2s,color .2s}
+.ml-page .t2-pb__steps li:nth-child(2) .t2-pb__s{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.ml-page .t2-pb__steps li:nth-child(3) .t2-pb__s{background:color-mix(in srgb,var(--c) 27%,#fff)}
+.ml-page .t2-pb__steps li:first-child .t2-pb__s{padding-left:18px;border-radius:10px 0 0 10px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.ml-page .t2-pb__steps .t2-pb__s:hover{background:var(--c);color:#fff!important}
+.ml-page .t2-pb__k{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:13.5px;font-weight:800}
+.ml-page .t2-pb__s:hover .t2-pb__k{background:#fff;color:var(--c)}
+.ml-page .t2-pb__go{align-self:flex-end}
+/* §7 A: four cards, the rows lined up across them (U14) */
+.ml-page .t2-ma{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,auto);column-gap:16px;row-gap:0}
+.ml-page .t2-ma>li{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;padding:0;overflow:hidden}
+.ml-page .t2-ma__h{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#0d3757}
+.ml-page .t2-ma__h b{font-family:__SF__;font-size:18px;line-height:1.2;color:#fff}
+.ml-page .t2-ma__r{padding:12px 18px;border-top:1px solid #efe7da;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t2-ma__h+.t2-ma__r{border-top:0;padding-top:14px}
+.ml-page .t2-ma__r small{display:block;margin-bottom:4px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
+.ml-page .t2-ma__f{align-self:end;padding:12px 18px 18px}
+/* §7 B */
+.ml-page .t2-mb{display:grid;gap:14px}
+.ml-page .t2-mb>li{display:grid;grid-template-columns:minmax(0,5fr) 44px minmax(0,7fr);gap:18px;align-items:center}
+.ml-page .t2-mb p.t2-mb__q{font-family:__SF__;font-style:italic;font-size:clamp(18px,1.6cqw,21px);line-height:1.4;color:#093257}
+.ml-page .t2-mb__k{display:block;margin-bottom:4px;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#db4f35}
+.ml-page .t2-mb__ar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#093257;color:#fff}
+.ml-page .t2-mb__c{display:grid;gap:6px;padding:18px 20px;color:inherit}
+.ml-page .t2-mb__h{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+.ml-page .t2-mb__h b{font-family:__SF__;font-size:19px;line-height:1.25;color:#093257}
+.ml-page .t2-mb__p{font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t2-mb__c small{font-size:14px;line-height:1.5;color:#5d626b}
+.ml-page .t2-mb__c small b{color:#093257}
+/* §8 A */
+.ml-page .t2-ja{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.ml-page .t2-ja::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:2px;background:linear-gradient(90deg,#004a80,#52671c,#ce7e00,#039298,#093257);opacity:.45}
+.ml-page .t2-ja>li{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ml-page .t2-ja__n{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font-family:__SF__;font-size:20px;font-weight:700;box-shadow:0 0 0 6px #f9f5ee}
+.ml-page .t2-ja__c{display:flex;flex:1;flex-direction:column;align-items:center;gap:8px;width:100%;padding:20px 16px;text-align:center;box-sizing:border-box}
+.ml-page .t2-ja__c h3{margin-top:4px;font-size:20px}
+.ml-page .t2-ja__out{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:center;margin:24px 0 0;padding:30px 28px 26px;border-radius:16px;background:#093257;overflow:hidden}
+.ml-page .t2-ja__out::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_WHITE__ repeat-x 0 0/16px 12px;opacity:.22}
+.ml-page .t2-ja__oh{display:flex;align-items:center;gap:14px}
+.ml-page .t2-ja__oh h3{font-size:22px;color:#fff}
+.ml-page .t2-ja__oh p{margin-top:2px;font-size:14px;color:rgba(255,255,255,.75)}
+.ml-page .t2-ja__out ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0;padding:0;list-style:none}
+.ml-page .t2-ja__out li,.ml-page .t2-jb__out li,.ml-page .t2-da__x li,.ml-page .t2-db__x li,.ml-page .t2-aa li,.ml-page .t2-ab ul li,.ml-page .t2-xa li{display:flex;align-items:flex-start;gap:10px}
+.ml-page .t2-ja__out li{font-size:15px;line-height:1.45;color:#fff}
+.ml-page .t2-ja__out .pt-tk{color:#f2b94b}
+/* §8 B */
+.ml-page .t2-jb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.ml-page .t2-jb__chev{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 30px 10px 34px;background:var(--c);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);box-sizing:border-box}
+.ml-page .t2-jb>li:first-child .t2-jb__chev{padding-left:20px;border-radius:12px 0 0 12px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.ml-page .t2-jb__chev span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:800}
+.ml-page .t2-jb__chev h3{font-size:19px;color:#fff}
+.ml-page .t2-jb>li>p{margin:14px 10px 0 20px}
+.ml-page .t2-jb__out{margin:28px 0 0;padding:24px 26px}
+.ml-page .t2-jb__out h3{margin-bottom:14px;font-size:21px}
+.ml-page .t2-jb__out ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.ml-page .t2-jb__out li{align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:99px;background:#f3eae0;font-size:15px;font-weight:600;line-height:1.35;color:#093257}
+.ml-page .t2-jb__out .pt-tk{color:#52671c}
+/* §9 A */
+.ml-page .t2-sa{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;padding:4px 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t2-sa::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:#e9e0d2}
+.ml-page .t2-sa>li{display:grid;grid-template-columns:44px auto minmax(0,1fr);gap:16px;align-items:start;margin:0 28px;padding:22px 0}
+.ml-page .t2-sa>li:not(:nth-child(3n+1)){border-top:1px solid #efe7da}
+.ml-page .t2-sa__n{font-family:__SF__;font-size:34px;font-weight:700;line-height:1;color:var(--c)}
+.ml-page .t2-sa__b small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ml-page .t2-sa__b h3{margin:4px 0;font-size:20px}
+/* §9 B */
+.ml-page .t2-sb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ml-page .t2-sb>li{display:flex;flex-direction:column;padding:20px 22px 24px;border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:16px;background:var(--tile);transition:transform .22s,box-shadow .22s}
+.ml-page .t2-sb>li:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(9,50,87,.55)}
+.ml-page .t2-sb__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ml-page .t2-sb__top .pt-tag{margin:0}
+.ml-page .t2-sb h3{margin-bottom:6px;font-size:21px}
+/* §10 A */
+.ml-page .t2-aa{border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45);overflow:hidden}
+.ml-page .t2-aa__r{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px;align-items:center;padding:16px 24px 16px 20px;border-left:4px solid var(--c)}
+.ml-page .t2-aa__r+.t2-aa__r{border-top:1px solid #efe7da}
+.ml-page .t2-aa__h{display:flex;align-items:center;gap:12px}
+.ml-page .t2-aa ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+.ml-page .t2-aa li{gap:8px;font-size:14.5px;line-height:1.45;color:#2e3647}
+/* §10 B */
+.ml-page .t2-ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ml-page .t2-ab>li{padding:0;overflow:hidden}
+.ml-page .t2-ab__h{display:flex;align-items:center;gap:12px;padding:16px 20px;background:#093257}
+.ml-page .t2-ab__h h3{color:#fff}
+.ml-page .t2-ab ul{display:grid;gap:10px;padding:18px 20px 20px!important}
+.ml-page .t2-ab ul li{font-size:15px;line-height:1.45;color:#2e3647}
+/* §11 A */
+.ml-page .t2-la{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+.ml-page .t2-la__map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:14px 20px;align-items:center;padding:30px 26px 24px;border-radius:16px;background:#093257;overflow:hidden}
+.ml-page .t2-la__map::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_WHITE__ repeat-x 0 0/16px 12px;opacity:.22}
+.ml-page .t2-la__map p.t2-la__eye{grid-column:1/-1;font-family:__SF__;font-size:22px;font-weight:700;color:#fff}
+.ml-page .t2-la__map .kti-map{width:100%;max-width:250px;margin:0}
+.ml-page .t2-la__map .km-label{display:none}
+.ml-page .t2-la__cities{display:grid;gap:10px}
+.ml-page .t2-la__cities li,.ml-page .t2-lb__map li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.ml-page .t2-la__cities li{color:#fff}
+.ml-page .t2-la__cities svg{color:#f2b94b}
+.ml-page .t2-la__nums{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.ml-page .t2-la__nums span{font-size:14px;color:rgba(255,255,255,.8)}
+.ml-page .t2-la__nums b{display:block;margin-bottom:4px;font-family:__SF__;font-size:34px;line-height:1;color:#fff}
+.ml-page .t2-la__pts{display:grid;align-content:space-around;padding:6px 26px!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t2-la__pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px 0}
+.ml-page .t2-la__pts li+li{border-top:1px solid #efe7da}
+.ml-page .t2-la__pts h3{margin:2px 0 4px}
+/* §11 B */
+.ml-page .t2-lb__top{position:relative}
+.ml-page .t2-lb__ph{position:relative;aspect-ratio:3/1;border-radius:16px;overflow:hidden}
+.ml-page .t2-lb__ph picture,.ml-page .t2-lb__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.ml-page .t2-lb__facts{position:absolute;left:20px;bottom:20px;display:flex;flex-wrap:wrap;gap:12px}
+.ml-page .t2-lb__f{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:14px;background:#fff;box-shadow:0 14px 30px -14px rgba(9,50,87,.55);font-size:14px;color:#5d626b}
+.ml-page .t2-lb__f b{display:block;margin-bottom:2px;font-family:__SF__;font-size:28px;line-height:1;color:#093257}
+.ml-page .t2-lb__row{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px;margin:16px 0 0}
+.ml-page .t2-lb__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ml-page .t2-lb__cards li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;padding:18px 20px}
+.ml-page .t2-lb__cards .pt-ic{grid-row:1/3}
+.ml-page .t2-lb__cards h3{margin:4px 0 4px}
+.ml-page .t2-lb__map{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.ml-page .t2-lb__map .kti-map{width:100%;max-width:210px;margin:0}
+.ml-page .t2-lb__map .km-label{display:none}
+.ml-page .t2-lb__map ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.ml-page .t2-lb__map li{color:#093257}
+.ml-page .t2-lb__map svg:not(.kti-map){color:#039298}
+/* §12 A */
+.ml-page .t2-da{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+.ml-page .t2-da__tl{position:relative;display:grid;gap:14px;padding:0 0 0 64px!important}
+.ml-page .t2-da__tl::before{content:"";position:absolute;left:21px;top:28px;bottom:28px;width:2px;background:linear-gradient(180deg,#004a80,#52671c,#db4f35,#039298,#ce7e00);opacity:.45}
+.ml-page .t2-da__tl>li{position:relative;padding:16px 20px;border:1px solid #e9e0d2;border-left:3px solid var(--c);border-radius:14px;background:#fff}
+.ml-page .t2-da__n{position:absolute;left:-64px;top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--c);color:#fff;font-family:__SF__;font-size:19px;font-weight:700;box-shadow:0 0 0 6px #f9f5ee}
+.ml-page .t2-da__tl h3,.ml-page .t2-db h3{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-size:19px}
+.ml-page .t2-da__tl h3 svg,.ml-page .t2-db h3 svg{flex:none}
+.ml-page .t2-da__x{padding:24px 24px 22px}
+.ml-page .t2-da__xh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ml-page .t2-da__xh h3{font-size:21px}
+.ml-page .t2-da__x ul{display:grid;gap:11px}
+.ml-page .t2-da__x li{font-size:15px;line-height:1.45;color:#2e3647}
+/* §12 B */
+.ml-page .t2-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45);overflow:hidden}
+.ml-page .t2-db::before{content:"";position:absolute;left:24px;right:24px;top:41px;height:2px;background:#e9e0d2}
+.ml-page .t2-db>li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:25px 20px 24px}
+.ml-page .t2-db>li+li{border-left:1px solid #efe7da}
+.ml-page .t2-db__n{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;margin-bottom:10px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;font-weight:800;box-shadow:0 0 0 5px #fff}
+.ml-page .t2-db__x{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 0}
+.ml-page .t2-db__x>p{margin:0 6px 0 0;font-family:__SF__;font-size:19px;font-weight:700;color:#093257}
+.ml-page .t2-db__x ul{display:contents}
+.ml-page .t2-db__x li{align-items:center;gap:8px;padding:8px 16px 8px 10px;border:1px solid #e9e0d2;border-radius:99px;background:#fff;font-size:14.5px;font-weight:600;line-height:1.35;color:#093257}
+/* §13 A */
+.ml-page .t2-fo3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ml-page .t2-fo{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:10px;padding:20px 22px}
+.ml-page .t2-fo__h{display:flex;align-items:center;gap:12px}
+.ml-page .t2-fo__h h3{font-size:20px}
+.ml-page .t2-fo p.t2-fo__d{font-family:__SF__;font-size:24px;font-weight:700;line-height:1.15;color:var(--c)}
+.ml-page .t2-fo__d small{margin-left:6px;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;color:#5d626b}
+.ml-page .t2-fo__bf small{display:block;margin-bottom:2px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
+.ml-page .t2-fo p.t2-fo__kb,.ml-page .t2-fr p.t2-fr__kb{display:flex;gap:8px;font-size:14.5px;font-weight:600;color:#093257}
+.ml-page .t2-fo p.t2-fo__kb{padding-top:12px;border-top:1px solid #efe7da}
+/* §13 B */
+.ml-page .t2-fr3{display:grid;gap:12px}
+.ml-page .t2-fr{display:grid;grid-template-columns:180px minmax(0,1.3fr) minmax(0,auto) minmax(0,1.2fr);gap:22px;align-items:center;padding:0 22px 0 0;overflow:hidden}
+.ml-page .t2-fr__t{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 18px;background:var(--c)}
+.ml-page .t2-fr__t b{font-family:__SF__;font-size:20px;line-height:1.15;color:#fff}
+.ml-page .t2-fr__t b small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.ml-page .t2-fr__m{padding:16px 0}
+.ml-page .t2-fr__m h3{margin-bottom:4px}
+/* §14 A */
+.ml-page .t2-xa{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid #e9e0d2;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t2-xa__s{padding:30px 40px 30px 30px;background:#093257}
+.ml-page .t2-xa__c{padding:30px 30px 30px 44px;background:#fff}
+.ml-page .t2-xa__hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ml-page .t2-xa__hd h3{font-size:22px}
+.ml-page .t2-xa__hd p{margin-top:4px;font-size:14.5px;line-height:1.45;color:#5d626b}
+.ml-page .t2-xa__s .t2-xa__hd h3{color:#fff}
+.ml-page .t2-xa__s .t2-xa__hd p{color:rgba(255,255,255,.75)}
+.ml-page .t2-xa ul{display:grid;gap:12px}
+.ml-page .t2-xa li{font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t2-xa li b{color:#093257}
+.ml-page .t2-xa__s li{color:rgba(255,255,255,.88)}
+.ml-page .t2-xa__s li b{color:#fff}
+.ml-page .t2-xa__s .pt-tk{color:#f2b94b}
+.ml-page .t2-xa__plus{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#db4f35;color:#fff;font-family:__SF__;font-size:30px;font-weight:700;line-height:1;box-shadow:0 0 0 6px #fff}
+.ml-page p.t2-xa__wl{margin:28px 0 14px;text-align:center;font-family:__SF__;font-size:21px;font-weight:700;color:#093257}
+.ml-page .t2-xa__ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ml-page .t2-xa__ways li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 14px;text-align:center}
+.ml-page .t2-xa__ways b{font-family:__SF__;font-size:18px;color:#093257}
+.ml-page .t2-xa__ways span:last-child{font-size:14.5px;line-height:1.45;color:#5d626b}
+.ml-page p.t2-xa__btn{display:flex;justify-content:center;margin:22px 0 0}
+/* §14 B */
+.ml-page .t2-xb{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ml-page .t2-xb__hd{display:grid;grid-template-columns:1fr 1fr}
+.ml-page .t2-xb__hd>div{display:flex;align-items:center;gap:14px;padding:20px 24px;background:color-mix(in srgb,var(--c) 9%,#fff);border-bottom:2px solid var(--c)}
+.ml-page .t2-xb__hd>div+div{border-left:1px solid #efe7da}
+.ml-page .t2-xb__hd h3{font-size:21px}
+.ml-page .t2-xb__hd p{margin-top:2px;font-size:14px;line-height:1.45;color:#5d626b}
+.ml-page .t2-xb ol li{display:grid;grid-template-columns:1fr 1fr}
+.ml-page .t2-xb ol li>span{display:flex;align-items:flex-start;gap:10px;padding:14px 24px;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t2-xb ol li+li>span{border-top:1px solid #efe7da}
+.ml-page .t2-xb ol li>span+span{border-left:1px solid #efe7da}
+.ml-page .t2-xb ol b{color:#093257}
+.ml-page .t2-xb__ways{position:relative;display:flex;align-items:center;gap:22px;margin:20px 0 0;padding:20px 24px 26px;border-radius:16px;background:#093257;overflow:hidden}
+.ml-page .t2-xb__ways::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_CORAL__ repeat-x 0 0/16px 12px;opacity:.5}
+.ml-page .t2-xb__ways p.t2-xb__wl{flex:none;max-width:150px;font-family:__SF__;font-size:19px;font-weight:700;line-height:1.25;color:#fff}
+.ml-page .t2-xb__ways ol{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ml-page .t2-xb__ways li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.78)}
+.ml-page .t2-xb__ways li svg{flex:none}
+.ml-page .t2-xb__ways b{display:block;font-size:15px;color:#fff}
+.ml-page .t2-wbtn{flex:none;height:48px;background:#fff;color:#093257!important}
+.ml-page .t2-wbtn:hover{background:#f3eae0}
+/* §17 A: an icon head instead of the photo */
+.ml-page .t2-pa3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ml-page .t2-pc{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ml-page .t2-pc__h{position:relative;display:grid;place-items:center;height:160px;background:radial-gradient(circle at 50% 50%,#fff 0,var(--tile) 62%)}
+.ml-page .t2-pc__h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_NAVY__ repeat-x 0 0/16px 12px;opacity:.16}
+.ml-page .t2-pc__pill{position:absolute;left:16px;top:16px;padding:4px 10px;border-radius:6px;background:#093257;color:#fff;font-size:12.5px;font-weight:700}
+.ml-page .t2-pc h3{margin:18px 22px 6px;font-size:21px}
+.ml-page .t2-pc dl{padding:0 22px 20px!important}
+.ml-page .t2-pc dl>div,.ml-page .t2-pd dl>div{padding:10px 0;border-top:1px solid #efe7da}
+.ml-page .t2-pc dt,.ml-page .t2-pd dt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
+.ml-page .t2-pc dt .pt-ic,.ml-page .t2-pd dt .pt-ic{padding:4px;border-radius:8px}
+.ml-page .t2-pc dd,.ml-page .t2-pd dd{margin:6px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
+/* §17 B */
+.ml-page .t2-pb3{display:grid;gap:16px}
+.ml-page .t2-pd{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding:0;overflow:hidden}
+.ml-page .t2-pd__side{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:26px 26px 34px;background:#093257}
+.ml-page .t2-pd__side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_CORAL__ repeat-x 0 0/16px 12px;opacity:.5}
+.ml-page .t2-pd__pill{padding:4px 10px;border-radius:6px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:700}
+.ml-page .t2-pd__side h3{font-size:22px;color:#fff}
+.ml-page .t2-pd dl{display:grid;grid-template-columns:1fr 1fr;padding:8px 24px!important}
+.ml-page .t2-pd dl>div{padding:14px 14px}
+.ml-page .t2-pd dl>div:nth-child(-n+2){border-top:0}
+.ml-page .t2-pd dl>div:nth-child(even){border-left:1px solid #efe7da}
+/* §19 A */
+.ml-page .t2-ra{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;padding:4px 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t2-ra::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:#e9e0d2}
+.ml-page .t2-ra>li{margin:0 26px}
+.ml-page .t2-ra>li:not(:nth-child(3n+1)){border-top:1px solid #efe7da}
+.ml-page .t2-ra__r{display:grid;grid-template-columns:auto minmax(0,1fr) 38px;gap:16px;align-items:center;height:100%;padding:18px 0;color:inherit;box-sizing:border-box}
+.ml-page .t2-ra__r h3{margin-bottom:4px;transition:color .2s}
+.ml-page .t2-ra__r p{font-size:14.5px;color:#5d626b}
+.ml-page .t2-ra__go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:background .2s,color .2s}
+.ml-page .t2-ra__r:hover .t2-ra__go{background:var(--c);color:#fff}
+.ml-page .t2-ra__r:hover h3{color:var(--c)}
+/* §19 B */
+.ml-page .t2-rb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ml-page a.t2-rb__t.klw-card{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;padding:24px 14px 20px;border-top:4px solid var(--c);border-bottom:1px solid #e9e0d2;text-align:center;color:inherit;box-sizing:border-box}
+.ml-page .t2-rb__t h3{font-size:17px}
+.ml-page .t2-rb__t p{font-size:14px;line-height:1.5;color:#5d626b}
+.ml-page .t2-rb__go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;font-size:14px;font-weight:700;color:var(--c)}
+/* ---------------- Tweaks 2 · narrower widths */
+@container klw (max-width:1150px){.ml-page .t2-rb{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ml-page .t2-xb__ways{flex-wrap:wrap}.ml-page .t2-xb__ways p.t2-xb__wl{max-width:none;flex-basis:100%}.ml-page .t2-xb__ways ol{flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container klw (max-width:1000px){
+ .ml-page .t2-wa__caps{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t2-wb__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-cb{columns:2}
+ .ml-page .t2-pa{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pa>li:nth-child(n){margin-top:0}
+ .ml-page .t2-ma{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:16px}.ml-page .t2-ma>li{display:flex;flex-direction:column;grid-row:auto}.ml-page .t2-ma__f{margin-top:auto}
+ .ml-page .t2-ja{grid-template-columns:minmax(0,1fr);gap:12px;padding-left:64px!important}.ml-page .t2-ja::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,#004a80,#52671c,#ce7e00,#039298,#093257)}
+ .ml-page .t2-ja>li{display:block}.ml-page .t2-ja__n{position:absolute;left:-64px;top:50%;margin-top:-22px}.ml-page .t2-ja__c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left}.ml-page .t2-ja__c .pt-ic{grid-row:1/3}.ml-page .t2-ja__c h3{margin:0}
+ .ml-page .t2-jb{grid-template-columns:minmax(0,1fr);gap:12px}.ml-page .t2-jb__chev,.ml-page .t2-jb>li:first-child .t2-jb__chev{clip-path:none;border-radius:12px;padding:10px 18px;min-height:0}.ml-page .t2-jb>li>p{margin:8px 0 0 4px}
+ .ml-page .t2-sb{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-aa ul{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t2-ab{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-lb__row{grid-template-columns:minmax(0,1fr)}.ml-page .t2-lb__map{flex-direction:row;flex-wrap:wrap}.ml-page .t2-lb__map .kti-map{max-width:170px}
+ .ml-page .t2-db{grid-template-columns:minmax(0,1fr)}.ml-page .t2-db::before{display:none}.ml-page .t2-db>li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 16px;padding:18px 20px}.ml-page .t2-db>li+li{border-left:0;border-top:1px solid #efe7da}.ml-page .t2-db__n{grid-row:1/3;margin:0}
+ .ml-page .t2-fo3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-fr{grid-template-columns:160px minmax(0,1fr);row-gap:8px;padding:0 20px 0 0}.ml-page .t2-fr__t{grid-row:1/4}.ml-page .t2-fr__m{padding:16px 0 0}.ml-page .t2-fr p.t2-fr__kb{padding-bottom:16px}
+ .ml-page .t2-xa__ways{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ml-page .t2-pa3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:900px){
+ .ml-page .t2-wa,.ml-page .t2-wb,.ml-page .t2-fb,.ml-page .t2-ca,.ml-page .t2-la,.ml-page .t2-da{grid-template-columns:minmax(0,1fr)}
+ .ml-page .t2-ca__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-pb>li{grid-template-columns:minmax(0,1fr);gap:18px}
+ .ml-page .t2-ja__out{grid-template-columns:minmax(0,1fr)}
+ .ml-page .t2-xa{grid-template-columns:minmax(0,1fr)}.ml-page .t2-xa__plus{display:none}.ml-page .t2-xa__s,.ml-page .t2-xa__c{padding:26px 24px}}
+@container klw (max-width:767px){
+ .ml-page .t2-fa,.ml-page .t2-sa,.ml-page .t2-ra{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.ml-page .t2-fa::before,.ml-page .t2-sa::before,.ml-page .t2-ra::before{display:none}
+ .ml-page .t2-fa>li:nth-child(n) .t2-fa__row,.ml-page .t2-sa>li:nth-child(n),.ml-page .t2-ra>li:nth-child(n){border-top:1px solid #efe7da}.ml-page .t2-fa>li:first-child .t2-fa__row,.ml-page .t2-sa>li:first-child,.ml-page .t2-ra>li:first-child{border-top:0}
+ .ml-page .t2-mb>li{grid-template-columns:minmax(0,1fr);gap:10px}.ml-page .t2-mb__ar{display:none}
+ .ml-page .t2-aa__r{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ml-page .t2-lb__ph{display:none}.ml-page .t2-lb__facts{position:static}
+ .ml-page .t2-pb__steps{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pb__s,.ml-page .t2-pb__steps li:first-child .t2-pb__s{clip-path:none;border-radius:10px;padding:10px 16px;min-height:0}
+ .ml-page .t2-xb__hd>div+div{border-left:0}
+ .ml-page .t2-xb,.ml-page .t2-xb__hd,.ml-page .t2-xb ol,.ml-page .t2-xb ol li{display:contents}.ml-page .t2-xb{display:flex}
+ .ml-page .t2-xb__hd>div:first-child{order:0}.ml-page .t2-xb ol li>span:first-child{order:1}.ml-page .t2-xb__hd>div:last-child{order:2}.ml-page .t2-xb ol li>span:last-child{order:3}
+ .ml-page .t2-xb ol li>span{border-top:1px solid #efe7da!important;border-left:0!important}
+ .ml-page .t2-pd{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pd dl{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pd dl>div:nth-child(n){border-left:0;border-top:1px solid #efe7da;padding:12px 0}.ml-page .t2-pd dl>div:first-child{border-top:0}}
+@container klw (max-width:640px){
+ .ml-page .t2-ca__p ul,.ml-page .t2-sb,.ml-page .t2-ab,.ml-page .t2-fo3,.ml-page .t2-pa3,.ml-page .t2-lb__cards,.ml-page .t2-ja__out ul{grid-template-columns:minmax(0,1fr)}
+ .ml-page .t2-rb{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t2-xa__ways,.ml-page .t2-xb__ways ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-wb__steps li{margin-left:calc(var(--k)*10px);padding:14px 16px}
+ .ml-page .t2-fa>li,.ml-page .t2-ra>li{padding:0 18px;margin:0}.ml-page .t2-sa>li{margin:0 18px}
+ .ml-page .t2-fr{grid-template-columns:minmax(0,1fr);padding:0}.ml-page .t2-fr__t{grid-row:auto;flex-direction:row;align-items:center}.ml-page .t2-fr__m,.ml-page .t2-fr__dl,.ml-page .t2-fr p.t2-fr__kb{padding-left:18px;padding-right:18px}.ml-page .t2-fr__m{padding-top:6px}}
+@container klw (max-width:640px){.ml-page .t2-cb{columns:1}}
+@container klw (max-width:560px){
+ .ml-page .t2-wa__caps,.ml-page .t2-wb__facts,.ml-page .t2-ma,.ml-page .t2-ca__tabs,.ml-page .t2-aa ul{grid-template-columns:minmax(0,1fr)}
+ .ml-page .t2-fa__row{grid-template-columns:40px minmax(0,1fr)}.ml-page .t2-fa__n{font-size:30px}.ml-page .t2-fa__go{display:none}
+ .ml-page a.t2-fb__it.klw-card{grid-template-columns:auto minmax(0,1fr)}.ml-page .t2-fb__it .pt-lv{grid-column:2;justify-self:start}.ml-page .t2-fb__ar{display:none}.ml-page .t2-fb__hero{padding:24px 22px 32px}
+ .ml-page .t2-sa>li{grid-template-columns:auto minmax(0,1fr)}.ml-page .t2-sa__n{display:none}
+ .ml-page .t2-la__map{grid-template-columns:minmax(0,1fr)}.ml-page .t2-la__map .kti-map{max-width:220px;justify-self:center}.ml-page .t2-la__pts{padding:4px 18px!important}
+ .ml-page .t2-ra__r{grid-template-columns:auto minmax(0,1fr)}.ml-page .t2-ra__go{display:none}
+ .ml-page .t2-da__tl{padding-left:0!important}.ml-page .t2-da__tl::before{display:none}.ml-page .t2-da__n{position:static;margin:0 0 10px;width:36px;height:36px;font-size:16px;box-shadow:none}
+ .ml-page .t2-ja{padding-left:0!important}.ml-page .t2-ja::before{display:none}.ml-page .t2-ja__n{position:static;margin:0 0 10px;box-shadow:none}
+ .ml-page .t2-xb__ways{padding:20px 18px 26px}}
+@container klw (max-width:420px){.ml-page .t2-rb,.ml-page .t2-xa__ways,.ml-page .t2-xb__ways ol{grid-template-columns:minmax(0,1fr)}.ml-page .t2-fb__hero b{font-size:24px}
+ .ml-page .t2-lb__facts{flex-direction:column}.ml-page .t2-wb__steps li{margin-left:0}}
+@container klw (min-width:641px){.ml-page .t2-pa3{row-gap:0}.ml-page .t2-pc{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.ml-page .t2-pc dl{display:contents}.ml-page .t2-pc dl>div{margin:0 22px}.ml-page .t2-pc dl>div:last-child{padding-bottom:20px}
+ .ml-page .t2-pa3>li{margin-bottom:16px}}
+""".replace("__SF__", SF)
+
 JS = r"""<script>
+(function(){
+if(window.mlT2)return;window.mlT2=1;
+/* Tweaks 2 · §5 option A: the area tabs */
+document.querySelectorAll('.ml-page [data-tabs]').forEach(function(w){var tb=[].slice.call(w.querySelectorAll('[role=tab]')),ps=w.querySelectorAll('[role=tabpanel]');
+ tb.forEach(function(b,i){b.addEventListener('click',function(){tb.forEach(function(o,j){o.setAttribute('aria-selected',j===i?'true':'false');ps[j].hidden=j!==i;});});});});
+})();
 (function(){
 if(window.mlInit)return;window.mlInit=1;
 var faqs=document.querySelectorAll('.ml-page details.klw-faq');
@@ -1908,7 +2568,7 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"

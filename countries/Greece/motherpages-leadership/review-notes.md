@@ -1,5 +1,43 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 2 · 14 sections redesigned, options A / B (2026-12-14, session *MP Leadership Training · Tweaks 2*)
+User: *"Redesign ml-what · ml-featured · ml-catalogue · ml-pathways · ml-popular · ml-journey · ml-skills · ml-applications
+· ml-local · ml-delivery · ml-formats · ml-custom · ml-practice to use SVG icons instead of images · ml-related"*. No
+replacement named → two labelled options per section on draft 9423 (PIPELINE → a redesign item), section head kept, then
+**Option A**, then **Option B**; words, links and the Greek layer unchanged. `ml-popular` read as §7 (H2 "Compare
+popular leadership courses", id `ml-compare`). Builder: a `TWEAKS 2` block (`swap()` replaces each section, `opt()`
+heads each option) + the `T2` CSS layer + the §5 tab script. Saved 9a2cce806815fce9 → **37e43c108ec7a31f** (fix: §5 B
+as columns, §17 A rows lined up at 768). `kti.layoutAt` (preview, signed in) **clean** at 320 / 375 / 768 / 1440 / 1920;
+§5 A tabs switch; 44 course links in each catalogue option.
+
+| § | Option A | Option B |
+|---|---|---|
+| 2 what | Editorial: copy (first line large serif) + navy "At a glance" panel with the 6 facts; the 4 capabilities as a numbered row of cards | Capability ladder: the 4 capabilities as indented steps beside the copy; the 6 facts as tiles with a coloured left edge |
+| 4 featured | Numbered index: 2 columns × 3 rows, large numerals, one white panel | Spotlight: Foundations of Leadership as a navy "Start here" card; the other 5 as compact rows |
+| 5 catalogue | Area tabs left, the chosen area's courses (name, line, level) right | Directory: all 6 areas open as cards in columns, a level dot per course + key |
+| 6 pathways | Rising levels: 3 columns stepping up (Foundation lowest), coloured level heads, the legend line in each | Pathway rows: one row per audience, its 3 courses as arrow (chevron) steps; the legend as a slim key |
+| 7 compare | 4 comparison cards, navy heads, rows lined up (subgrid) | Choose by situation: each "when to choose" line → arrow → its course card |
+| 8 journey | Timeline across: 5 numbered stops on one line, a card under each; outcomes in a navy panel | Chevron ribbon in the 5 colours; outcomes as ticked chips |
+| 9 skills | Numbered list in 2 columns of one panel | Tinted tiles: pale tile per colour, stage tag + large icon on top (the band stays under both) |
+| 10 applications | Function matrix: one row per team, 4 ticked uses in a line | Navy-headed cards with ticked uses (the button row stays) |
+| 11 local | Map-led: navy panel with a larger map, the 4 cities, 44 / 40; the 4 points as a list; **no photo** | Photo band: wide Athens photo with the 2 figures on it; 4 cards + a map card under it |
+| 12 delivery | Vertical timeline + "What you can expect" card | Process bar on a numbered rail; the 8 promises as ticked chips |
+| 13 formats | 6 format cards, duration large in the card's colour | Time-block rows: duration in a coloured block left (the band stays) |
+| 14 custom | Split card (standard navy · customised white, a coral "+"), the 5 ways as cards + button | Paired rows (each standard point beside its customised one); the 5 ways in a navy strip with the button |
+| 17 practice | Icon-headed cards: a large Style D icon on a pale tile (network · summit · cycle), rows lined up | Wide rows: navy side with a white icon + title, the 4 rows 2 × 2 |
+| 19 related | Link list: 2 columns in one panel | Icon tiles: 6 in one row |
+
+**Photos:** §17 has no photo slots now (IMG-03, IMG-04, IMG-05 drop out of Stage 4); §11 Option A drops IMG-02 (B keeps it).
+**Next round:** the picks stay, the other options and the old section code (`sec(…)` calls above the block) go; DESIGN.md
+then records the picked looks. Corporate mother page: none on this domain yet, so nothing inherits this round.
+**Learned:** one-off (this page's layout choices); nothing written as a rule. Unsure: "§17 practice cards use SVG icons,
+not photos" (say "rule" to make it the product default).
+
+**Still open** (defaults in use):
+1. **Greece map borders**: default as drawn (geoBoundaries outline, 4 pins). → `DOMAIN.md` → *Map borders approved*.
+2. **CTA layout:** default copy left with the photo on the right. → this file.
+3. **The 14 option picks:** no default; the page shows both until the next list says A or B per section.
+
 ## Tweaks 1 · layout redesign, undone (2026-12-14, session *MP Leadership Training · Tweaks 1*)
 The user asked for a layout-only redesign (every section a different pattern); it was built and saved on the draft
 (commit dfe9295, last sha 269d72aca2bc1f81), then the user said *"Undo everything."*: the commit is reverted (builder,
