@@ -1,0 +1,7 @@
+# Greece · Corporate mother page · audit log
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-12-14 | 0 | Product set up (session *MP Corporate Training · 1 Intake*; user: *"I know the leadership pages isn't finished yet, but I want you to work on this as fast as you can"*): `add-product corporate`; kti-browser 2026-12-14a installed (bridge 8765, another chat's); live hub **47** (Elementor toggle, 14 tabs `1921`…`19214`, 281 links, WPForms, 94 revisions, rawSha 0c047ca933b934f7); draft slug free; `course-catalogue.md` 280 courses / 14 categories (Portugal's names and lines; 11 site-footer links the parse read into the last tab left out); form **none** and the country's map (the look is the leadership page 5705: no form since its Tweaks 5); `new-country.py check` Stage 0 complete | nothing |
+| 2 | 2026-12-14 | 1 | Intake: hub 47 backed up → `live-page.json` (sha caef121a9a43a8ef); catalogue = backup tab for tab; 280/280 links 200 with content (1 slashless link listed at its final URL); the leadership page's stylesheet as served on live 5705 → `motherpages-leadership/reference-5705.html` (sha 1dab8c6d1443a319; its builder is being tweaked by another session, so the live page is the reference); `DESIGN.md`, `section-map.md` (21 sections, 9 open questions); stand-ins 7059 / 7061 | nothing |
+| 3 | 2026-12-14 | 1 | Section map approved (user: "as fast as you can" = go through to the build): every default settled (no form, buttons → `/contact/`; the map; Portugal's picks and category lines; stand-ins 7059 / 7061) | nothing |
