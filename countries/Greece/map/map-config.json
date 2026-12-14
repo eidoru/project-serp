@@ -1,0 +1,9 @@
+{
+  "iso3": "GRC",
+  "iso2": "gr",
+  "out": "greece-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {},
+  "places": {}
+}
