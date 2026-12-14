@@ -307,6 +307,23 @@ sub1(".mlt-page .mlt-hpX--a::before{content:\"\";position:absolute;left:0;right:
 sub1(".mlt-page .mlt-icB .mlt-aic{border-radius:16px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 72%,#fff) 0%,var(--tone) 48%,color-mix(in srgb,var(--tone) 72%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -10px color-mix(in srgb,var(--tone) 70%,#000)}",
      ".mlt-page .mlt-icB .mlt-aic{border-radius:16px;color:#fff;background:var(--tone);box-shadow:none}")
 
+# ---- 11 · Tweaks 1 follow-up (user, 2026-12-14: "Redesign the search bar in mlt-topics. Remove the 'Showing 1-N of N
+#           talks' and make sure it is a light search bar, with the search bar itself spanning the width of its card"):
+#           a white card (line border, soft shadow) holding one full-width pale field; no count (the element and its
+#           script line go; the grid's own "No talk matches" line stays)
+sub1('<p class="mlt-lvM__show" aria-live="polite"></p>', "")
+sub1("mShow.innerHTML=sh.length?", "if(mShow)mShow.innerHTML=sh.length?")
+SEARCH = """/* the library search (Tweaks 1 follow-up): a light card, one full-width field, no count */
+.mlt-page .mlt-lvM__bar{display:block;padding:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 28px -20px rgba(0,48,90,.4)}
+.mlt-page .mlt-lvM__bar .mlt-lsearch{width:100%;height:56px;gap:12px;padding:0 18px;background:#F6FAFE;border:1px solid #C9D9E8;border-radius:12px;color:var(--navy)}
+.mlt-page .mlt-lvM__bar .mlt-lsearch svg{flex:none;width:20px;height:20px}
+.mlt-page .mlt-lvM__bar .mlt-lsearch:focus-within{background:#fff;border-color:var(--blue)}
+.mlt-page .mlt-lvM__bar .mlt-lsearch input{font-size:17px}
+@container (max-width:767px){.mlt-page .mlt-lvM__bar{padding:12px}.mlt-page .mlt-lvM__bar .mlt-lsearch{height:52px;padding:0 14px}}
+"""
+i = out.index("</style>")
+out = out[:i] + SEARCH + out[i:]
+
 left = re.findall(r"(?i).{40}(?:czech|prague|cz\.knowlesti|9301|6640|6639|merriweather|castle-and-bridge|cz-cct).{30}", out)
 assert not left, left[:5]
 parts = re.split(r"<!--kti:el:(?:shortcode|html)-->", out)

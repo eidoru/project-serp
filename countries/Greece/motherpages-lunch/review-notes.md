@@ -81,6 +81,17 @@ associated with Greece."*
   (7038, the Greek setting too faint). Searched the Media Library (34 images ≥1200px).
 Checks: lint OK both saves · `layoutAt` signed in clean at 6 widths, no broken images · looked at 1440, 1920 and 768.
 
+### Tweaks 1 follow-up (2026-12-14) · ee587e7f → **2032cd8574e4843f**
+User: *"Redesign the search bar in mlt-topics. Remove the 'Showing 1-N of N talks' and make sure it is a light search
+bar, with the search bar itself spanning the width of its card."*
+- The library's search band is a **white card** (1px line border, 16px corners, soft shadow, 16px padding; 12px on
+  phones) holding **one field across its full width** (56px, pale `#F6FAFE` with a `#C9D9E8` border, 12px corners, navy
+  magnifier, 17px text; white with a blue border on focus). The "Showing …" count is gone (its element and its script
+  line, now guarded `if(mShow)`); the grid's "No talk matches your search" line with its reset stays (`from-czech.py`
+  step 11, one `kti.edit`).
+Checks: lint OK · `layoutAt` signed in clean at 6 widths · field 1142 of the card's 1176px at 1440 · "negotiat" → 2
+talks, a no-match search → the reset line, cleared → 12 cards, no script errors · looked at 1440 and 375.
+
 ## Still open (each with its default; settled by the sign-off unless the user says otherwise)
 - Map borders for Greece (country part of `DOMAIN.md`; not shown on this page) → as drawn.
 - Stand-ins: hero 7052 (Acropolis window; alternative 7031 Santorini), facts backdrop 7006 → kept until Stage 4.

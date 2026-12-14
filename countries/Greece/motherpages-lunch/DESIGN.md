@@ -104,3 +104,6 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
 - **Tweaks 1 follow-ups (user, 2026-12-14):** the hero area cards' icon squares are **flat** (one solid area colour, no
   gradient or shadow). Hero stand-in **7052** (a team session with the Acropolis through the window, `object-position:0%
   40%`) replaces 62: the hero photo must say Greece.
+- **Tweaks 1 follow-up (user, 2026-12-14):** the library search is **light**: a white card (line border, soft shadow)
+  with one pale field `#F6FAFE` spanning its full width, navy magnifier; **no "Showing n of N" count** (replaces the navy
+  search band of Czech Republic's catalogue).
