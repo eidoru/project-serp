@@ -221,6 +221,84 @@ LAYER = """
 i = out.index("</style>")
 out = out[:i] + LAYER + out[i:]
 
+# ---- 8 · Tweaks 1 follow-up (user, 2026-12-14: "Can you incorporate Greek SVG icons to the cards in mlt-topics? Same
+#          goes for the area cards."): one Greek line icon per area, 24 grid, stroke currentColor (.f = soft fill,
+#          solid leaves / pupils in currentColor), in every place an area shows an icon: the hero area cards, the
+#          library's area list, the facts' topic-area rows, and the head of every library card (the script reads the
+#          hero tile's icon, AK[k].ic, in place of the six abstract marks)
+LEAF = lambda x, y, r, rx=.95, ry=2: f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" transform="rotate({r} {x} {y})" fill="currentColor" stroke="none"/>'
+WREATH_L = [(7.1, 19.8, 68), (4.8, 16.8, 38), (3.8, 12.8, 8), (4.5, 8.8, -22), (6.5, 5.7, -48)]
+GLYPHS = {
+    # Leadership & Management: a laurel wreath (the victor's crown)
+    "a1": ('<path d="M12 21c-4.4-.6-7.5-4.3-7.5-8.8 0-2.6 1.1-5 2.9-6.7"/><path d="M12 21c4.4-.6 7.5-4.3 7.5-8.8 0-2.6-1.1-5-2.9-6.7"/>'
+           + "".join(LEAF(x, y, r) + LEAF(round(24 - x, 1), y, -r) for x, y, r in WREATH_L)
+           + '<path d="M10.6 21.3 12 20l1.4 1.3"/>'),
+    # Communication & Relationships: a lyre (voices in harmony)
+    "a2": ('<path class="f" d="M7.3 15h9.4c0 3.3-2.1 6-4.7 6s-4.7-2.7-4.7-6z"/>'
+           '<path d="M7.6 3.2C5.8 4.3 5.2 6.3 6.1 8.5 7 10.8 7.3 13 7.3 15c0 3.3 2.1 6 4.7 6s4.7-2.7 4.7-6c0-2 .3-4.2 1.2-6.5.9-2.2.3-4.2-1.5-5.3"/>'
+           '<path d="M6.2 6.6h11.6"/><path d="M10 6.6v11.9M12 6.6V19.4M14 6.6v11.9"/>'),
+    # Productivity & Time: a sundial dial (hour marks, the gnomon's triangle and its shadow)
+    "a3": ('<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/>'
+           '<path d="M12 3v2M21 12h-2M12 21v-2M3 12h2M18.4 5.6l-1.4 1.4M5.6 5.6l1.4 1.4"/>'
+           '<path d="M12 12V5.8l4.6 6.2z" fill="currentColor" stroke-width="1.4"/><path d="M12 12l-3.6 4.6"/>'),
+    # Business, Projects & Technology: an Aegean sailing boat on the waves (trade and enterprise)
+    "a4": ('<path class="f" d="M11.4 2.8v10.4H4.6z"/><path d="M11.4 2.8v10.4H4.6z"/>'
+           '<path class="f" d="M13 5.4v7.8h5.4z"/><path d="M13 5.4v7.8h5.4z"/>'
+           '<path class="f" d="M3 15h18l-2 3.2a2 2 0 0 1-1.7.9H6.7a2 2 0 0 1-1.7-.9z"/><path d="M3 15h18l-2 3.2a2 2 0 0 1-1.7.9H6.7a2 2 0 0 1-1.7-.9z"/>'
+           '<path d="M2.5 21.6c1.6-1 3.2-1 4.8 0s3.2 1 4.8 0 3.2-1 4.8 0 3.2 1 4.8 0"/>'),
+    # Learning, Thinking & Creativity: Athena's owl (wisdom)
+    "a5": ('<path class="f" d="M12 21c-4 0-6.5-3-6.5-7.5V4.5l3.1 2.6c1-.5 2.1-.7 3.4-.7s2.4.2 3.4.7l3.1-2.6v9c0 4.5-2.5 7.5-6.5 7.5z"/>'
+           '<path d="M12 21c-4 0-6.5-3-6.5-7.5V4.5l3.1 2.6c1-.5 2.1-.7 3.4-.7s2.4.2 3.4.7l3.1-2.6v9c0 4.5-2.5 7.5-6.5 7.5z"/>'
+           '<circle cx="9.2" cy="11" r="2.1"/><circle cx="14.8" cy="11" r="2.1"/>'
+           '<circle cx="9.2" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11" r=".8" fill="currentColor" stroke="none"/>'
+           '<path d="M11.1 13.8 12 15.3l.9-1.5"/><path d="M9.2 17.6c1.8.9 3.8.9 5.6 0"/>'),
+    # Mindset & Well-being: an olive branch (peace and calm)
+    "a6": ('<path d="M3.5 20.5C8 16.5 13 11 20.5 3.5"/>'
+           + "".join(LEAF(x, y, r, 1.25, 2.6) for x, y, r in ((7.4, 14.6, -12), (10.4, 17.9, 78), (11.2, 10.8, -14),
+                                                             (14.2, 13.9, 76), (15, 7, -16), (17.9, 10.1, 74), (19.2, 3.2, 40)))
+           + '<circle cx="6.4" cy="19.6" r="1.3" fill="currentColor" stroke="none" opacity=".6"/>'
+             '<circle cx="12.8" cy="16.4" r="1.3" fill="currentColor" stroke="none" opacity=".6"/>'),
+    # Workplace, HR & Compliance: a temple front (the institution, its pillars and rules)
+    "a7": ('<path class="f" d="M2.5 8.5 12 3l9.5 5.5z"/><path d="M2.5 8.5 12 3l9.5 5.5z"/><path d="M3.5 10.5h17"/>'
+           '<path d="M6 10.5v8M10 10.5v8M14 10.5v8M18 10.5v8"/><path d="M3.5 18.5h17M2 21h20"/>'),
+    # Sales & Customer Service: an amphora (goods traded and shared)
+    "a8": ('<path class="f" d="M10 7.5h4c2.9 2.3 4.2 5 4.2 7.6 0 3.3-2.7 5.9-6.2 5.9s-6.2-2.6-6.2-5.9c0-2.6 1.3-5.3 4.2-7.6z"/>'
+           '<path d="M10 7.5h4c2.9 2.3 4.2 5 4.2 7.6 0 3.3-2.7 5.9-6.2 5.9s-6.2-2.6-6.2-5.9c0-2.6 1.3-5.3 4.2-7.6z"/>'
+           '<path d="M9 3h6M10 3v4.5M14 3v4.5"/><path d="M10 4.6c-2.6 0-3.7 2.2-2.4 4.6M14 4.6c2.6 0 3.7 2.2 2.4 4.6"/>'
+           '<path d="M6.4 13.2h11.2"/><path d="M10 21v.6h4V21"/>'),
+}
+GL = lambda k, size: (f'<svg class="mlt-gl" viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" '
+                      'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+                      + GLYPHS[k] + "</svg>")
+n_gl = collections.Counter()
+def _area_btn(m):
+    k, inner = m.group(2), m.group(3)
+    if k not in GLYPHS:
+        return m.group(0)
+    inner, a = re.subn(r'<svg class="mlt-gl" viewBox="0 0 24 24" width="(\d+)" height="\d+".*?</svg>',
+                       lambda g: GL(k, g.group(1)), inner, flags=re.S)
+    inner, b = re.subn(r'<span class="mlt-gfd__ic"><svg .*?</svg></span>', f'<span class="mlt-gfd__ic">{GL(k, 22)}</span>',
+                       inner, flags=re.S)
+    n_gl["gl"] += a; n_gl["facts"] += b
+    return m.group(1) + inner + "</button>"
+out = re.sub(r'(<button type="button" class="mlt-(?:atile|dir__fb)" data-area="(a\d)"[^>]*>)(.*?)</button>', _area_btn, out, flags=re.S)
+assert n_gl == {"gl": 16, "facts": 8}, n_gl
+sub1("'+SHAPES[mHash(x.n)%SHAPES.length]+'", "'+(a.ic||SHAPES[mHash(x.n)%SHAPES.length])+'")
+LAYER2 = """/* Greek area icons (Tweaks 1 follow-up): line glyphs in the library cards' heads and the facts' area rows */
+.mlt-page .mlt-mc__sh svg.mlt-gl{width:44px;height:44px;fill:none;stroke-width:1.6}
+.mlt-page .mlt-mc__sh .mlt-gl .f{fill:currentColor;fill-opacity:.16}
+.mlt-page .mlt-gfd__ic .mlt-gl{width:24px;height:24px;color:var(--tone)}
+.mlt-page .mlt-gfd__ic .mlt-gl .f{fill:var(--tone);fill-opacity:.16}
+"""
+i = out.index("</style>")
+out = out[:i] + LAYER2 + out[i:]
+
+# ---- 9 · Tweaks 1 follow-up (user, 2026-12-14: "Remove the decoration at the top of the side card in the enquiry
+#          section"): no flag-blue edge and no faint meander on the side card's top
+sub1(".mlt-page .mlt-hpX--a::before{content:\"\";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--czblue),var(--navy))}\n"
+     ".mlt-page .mlt-hpX--a::after{content:\"\";position:absolute;left:24px;right:24px;top:10px;height:14px;background:"
+     + KEY("%230D5EAF") + " repeat-x 0 50%/20px 14px;opacity:.22;pointer-events:none}", "")
+
 left = re.findall(r"(?i).{40}(?:czech|prague|cz\.knowlesti|9301|6640|6639|merriweather|castle-and-bridge|cz-cct).{30}", out)
 assert not left, left[:5]
 parts = re.split(r"<!--kti:el:(?:shortcode|html)-->", out)

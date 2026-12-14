@@ -54,6 +54,20 @@ sha equals `from-czech.py`'s output.
 Written down: `DESIGN.md` → Changed in review (this page's look). One-off (say "rule" to make it one): *a new domain's
 lunch mother page may start from the latest finished sibling (here Czech Republic 86) instead of Mauritius 49.*
 
+### Tweaks 1 follow-ups (2026-12-14) · 41fb6d33 → 7c7685e2 → f28e57cf → **9c08be87722af0ff**
+User: *"Can you incorporate Greek SVG icons to the cards in mlt-topics? Same goes for the area cards."* and *"Remove the
+decoration at the top of the side card in the enquiry section."*
+- **Greek area icons** (`from-czech.py` step 8): one 24-grid line glyph per area, white on the hero's area tiles, in the
+  area colour in the library's area list, the facts' topic-area rows (on their white squares) and the head of every
+  library card (44px; the script now takes the hero tile's icon, `AK[k].ic`, instead of the six abstract marks):
+  leadership a **laurel wreath** · communication a **lyre** · productivity a **sundial** dial · business an **Aegean
+  sailing boat** · learning **Athena's owl** · well-being an **olive branch** · HR a **temple front** · sales an
+  **amphora**. Two drafts on the way (a sundial bowl that read as a half orange, a trireme that read as furniture) were
+  redrawn after looking at them at 88px.
+- **Side card top:** the flag-blue edge and the faint meander are gone (step 9); the navy foot keeps its white meander.
+Checks: `check-page.py` OK · lint OK on all three saves · `layoutAt` signed in clean at 6 widths · looked at 1440 (hero
+tiles, library on Business and on Learning, facts rows, side card) · the saved sha equals `from-czech.py`'s output.
+
 ## Still open (each with its default; settled by the sign-off unless the user says otherwise)
 - Map borders for Greece (country part of `DOMAIN.md`; not shown on this page) → as drawn.
 - Stand-ins: hero 62, facts backdrop 7006 → kept until Stage 4.

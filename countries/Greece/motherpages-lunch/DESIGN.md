@@ -96,3 +96,8 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
   leadership `#0D5EAF` · communication `#A84400` · productivity `#8F6400` · business `#C63A20` · learning `#007890` ·
   well-being `#546C0A` · HR `#00305A` · sales `#A3246A` (bougainvillea). Report filters: `{buttons: '.mlt-lvM__chips
   button', items: '.mlt-mc'}`.
+- **Tweaks 1 follow-ups (user, 2026-12-14):** **Greek area icons** everywhere an area shows one (hero tiles, library
+  area list, facts rows, library card heads): laurel wreath (leadership) · lyre (communication) · sundial (productivity) ·
+  Aegean sailing boat (business) · Athena's owl (learning) · olive branch (well-being) · temple front (HR) · amphora
+  (sales); 24-grid line glyphs, stroke 1.8 (1.6 in the 44px card heads), soft `.f` fills, solid leaves. The enquiry side
+  card has **no top decoration** (no edge, no meander); its navy foot keeps the white meander.
