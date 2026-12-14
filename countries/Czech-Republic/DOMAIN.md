@@ -111,7 +111,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-14 (live, pushed) |
+| Status | done 2026-12-14 (live, pushed; Stage 4 skipped, user: "No image session"; stand-ins 6640 hero, 6639 facts kept) |
 | Page title (= H1) | Lunch & Learn Talks in Czech Republic |
 | Live page URL | https://cz.knowlesti.com/lunch-talks-in-czech-republic/ |
 | Live post ID | **86** (publish, title "Lunch Talks in Czech Republic", slug `lunch-talks-in-czech-republic`, modified 2024-05-20T05:33:10, 58 revisions, rawSha `96f15614760f75db`; read 2026-12-14); never edited until the user says "push to live" |

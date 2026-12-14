@@ -11,9 +11,13 @@ Czech Republic"). `kti.report` logged out: 1 H1, form 9301 with reCAPTCHA, no WP
 the hero, layout clean at 320 / 375 / 768 / 1440 / 1920; 112 of 234 talk links answered 520/522 under the parallel
 burst (the host's rate limit, as at the build), rechecked 3 at a time: all 112 answer 200.
 
+Stage 4 skipped: 2026-12-14 (user: *"No image session"*): the stand-ins stay on live 86, hero **6640**
+(`cz-cct-fit-to-team.webp`) and facts backdrop **6639** (`castle-and-bridge-reference.jpg`, 1600px wide: under the 1920px
+a full-bleed band wants, known since Stage 2). No `image-prompts.md`. The job is done; reopened only on the user's word
+("start photo session").
+
 ### Still open
-- Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word; then push again.
-- The draft 9302 stays as the working copy (drop it only on your word).
+- The draft 9302 stays on the site as a draft (drop it only on your word).
 
 ## Tweaks 3 (2026-12-14), draft 9302: 2705a793 → d7db35e4 → 4f9a11d2 → **7d2bf0c8004871e7**
 The user's list (six items) and what changed:
