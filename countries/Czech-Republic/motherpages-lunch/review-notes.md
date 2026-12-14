@@ -115,8 +115,17 @@ width, *outOfBox .mlt-lvN__list ← span (cut off)*: N's list scrolls inside its
 checker counts the rows scrolled out of view; not a fault, goes away if N is not picked. By hand: M filters, pages and
 takes the hero search; N previews (talk 41, Developing Charisma); O lights up "time" (18).
 
+### Tweaks 3, library pick (2026-12-14): ca1bf18c → **ff41570682f37bde**
+User: *"Option M, but remove the 'Knowles Training Institute Czech Republic' eyebrow in each card item. Also, make them as a
+fixed size making sure that no long title would change a card's size."* M kept (the family catalogue); N, O, every option
+label and the leftovers of the earlier rounds removed (option CSS, the copies' classes, the area-name tags on the engine
+list, two unused script strings). Cards: no brand line; one size, 216px (grid rows fixed), head 116px with the name in at
+most three lines, the area name on one line (ellipsis), "View Talk" at the foot. Checks: lint OK · `node --check` ·
+`layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · every card 216px on All and on Communication; the
+longest name ("10 Ways the Busiest People Ever Avoid Burnouts at Work") fits three lines unclipped at 1920.
+
 ### Still open
-- The library pick: M (family catalogue), N (browse and preview) or O (editorial index).
+- Stage 4 (photos): IMG-01 hero (a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 - Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options

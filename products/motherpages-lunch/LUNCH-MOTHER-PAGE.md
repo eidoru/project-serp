@@ -133,6 +133,12 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
    They're just a guide. Please reduce. It's too many."*): show **about 8** areas on the page (merge the catalogue's or
    the mock-up's smaller ones; the catalogue keeps its own as the source, the builder maps them), not every area the
    mock-up's strip shows.
+3b. **On a domain whose leadership and corporate mother pages share a course browser, the library uses that pattern**
+   (user, 2026-12-14, Czech Republic Tweaks 3: five rounds and sixteen designs of the library were turned down: numbered
+   tiles, an index, cards, a table, banner cards and rows, area tabs, shelves, an A–Z index, a menu, a mosaic, a bookshelf,
+   a finder; the pick was the family's own catalogue, "Option M"): search band, area filters, four-column cards, numbered
+   pages; every card one fixed size, the name clamped, no brand line ("make them as a fixed size making sure that no long
+   title would change a card's size"). Start there next time, before inventing a layout.
 4. **Ways in:** the hero button and the problem cards (§ *What does your team need?*) lead into the directory or to one
    talk; every talk named on the page is a real talk page of the domain, linked.
 

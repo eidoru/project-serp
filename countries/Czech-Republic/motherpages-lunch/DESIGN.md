@@ -116,6 +116,10 @@ Inter.
   rising chart, bulb, sprout, shield, headset) in white on a solid area-colour tile with a soft gradient; the library's
   area list uses the same glyphs in the area colour. Side card **C** as the card's foot: a navy panel edge to edge at the
   bottom, growing to the form's foot (232 in gold + line, "Browse all topics →" on a divider, tricolour edge). The
-  library: the banner designs were turned down ("I still don't like the look"); then F/G/H too ("be more creative"); then I–L too ("generate
-  more"); on the draft until the pick: M the family catalogue (as 5823 / 41 browse their courses), N browse and
-  preview, O an editorial index (`review-notes.md`).
+  **library** (after five rounds of options, user picked M): the family catalogue, as the leadership page 5823 and the
+  corporate hub 41 browse their courses: a navy band with the search and "Showing 1–12 of n talks" (gold figures, tricolour
+  top edge), area filter chips with colour dots (navy when on), four columns of cards (3 ≤1100px, 2 ≤900px, 1 on phones),
+  12 a page (6 on phones), numbered pages "‹ Prev 1 2 … 20 Next ›" + "Page n of N". Card, **one fixed size (216px)**: a
+  116px head tinted in the area colour with the name in Merriweather (at most three lines) and one of six small marks in
+  the area colour; below, the area name in small capitals (one line) and an outlined "View Talk →" that fills navy on
+  hover. No brand line, no description. The old list stays as the engine the hero drives, hidden once the script runs.
