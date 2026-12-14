@@ -1,6 +1,6 @@
 # Greece · Lunch mother page · section map
 
-Approved: (open: the user's answer comes with the next session's command)
+Approved: 2026-12-14 (user: "Approve the defaults": questions 1–11 take their defaults)
 
 Stage 1, 2026-12-14 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`,
 `template-2.png`, slices in `templates/sections/`): the checklist's six parts, as Portugal, Mauritius and Czech Republic.
@@ -43,6 +43,8 @@ description and keyphrase.
 | — | Footer | T2 s04 | the site's own footer (`#colophon`, the global KTI footer), as the leadership page | — | — |
 
 ## Open questions (each with the default the build uses)
+Settled 2026-12-14 (user: "Approve the defaults"): every question below takes its default.
+
 1. **Layout:** **A** · the signed-off lunch layout of Mauritius / Portugal, as Czech Republic took it (8 area cards in
    the hero, the directory list, help B2, facts band "E", navy contact card), in the Greek mock-ups' colours (default:
    the user's own choices on the earlier pages; the Greek mock-ups are the same design) · **B** · the Greek mock-ups as

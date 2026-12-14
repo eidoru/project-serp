@@ -103,7 +103,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-14: section map written, waiting for the user's answer; Stage 2 (build) next |
+| Status | intake done 2026-12-14: section map approved (defaults); Stage 2 (build) next |
 | Page title (= H1) | Lunch & Learn Talks in Greece |
 | Live page URL | https://greece.knowlesti.com/lunch-talks-in-greece/ |
 | Live post ID | **36** (publish, title "Lunch Talks in Greece", slug `lunch-talks-in-greece`, modified 2026-11-28T02:45:39, 48 revisions, rawSha `a2dc3cd0128b05ce`; read 2026-12-14); never edited until the user says "push to live" |
@@ -127,5 +127,9 @@ otherwise; note any other answer here with its date.
 - 2026-12-14: job started with `/motherpages-lunch Greece` and no answers. The 2 mock-ups were taken from
   `~/Downloads/Greece Mother Pages Lunch Talks/1.png, 2.png` → `motherpages-lunch/templates/template-1.png, template-2.png`
   (`new-country.py add-product lunch-mother --templates`), sliced (6 slices).
+- 2026-12-14 (user, at the Intake checkpoint): *"Approve the defaults"*: the section map and its 11 defaults (layout A:
+  the Mauritius / Portugal signed-off lunch layout in the Greek mock-ups' colours; a light Greek layer; H1 "Lunch & Learn
+  Talks in Greece"; form 9435; "Request a Proposal" for the download button; facts "30–120 mins" and "20+ Locations
+  Across Greece" for the 50,000 figure; no FAQ; no AI & Digital; stand-ins 62 / 7006; no prices; no map).
 
 ---
