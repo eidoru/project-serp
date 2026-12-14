@@ -185,6 +185,7 @@ def lvchip(lv, word=""):
 
 # ---------------------------------------------------------------- the Greek layer's ornaments (DESIGN.md → Greek decorations)
 def sprig(size=40, flip=False, cls="gr-sprig"):
+    return ""   # Tweaks 3 (user, 2026-12-14: "Remove the leafy decorations"): no olive sprigs or branches anywhere
     """an olive sprig (the mock-ups' own accent): a curved stem with seven leaves, olive #52671C; decorative only"""
     leaves = [(14, 30, -38), (20, 24, 32), (25, 21, -30), (31, 15, 36), (35, 13, -26), (41, 8, 30), (45, 5, -18)]
     lv = "".join(f'<ellipse cx="{x}" cy="{y}" rx="6.4" ry="2.4" transform="rotate({r} {x} {y})"/>' for x, y, r in leaves)
@@ -196,6 +197,7 @@ def laurel(text, tag_="p", cls="gr-line"):
     """a centred line between two olive sprigs (U34: a line with no button is a statement line, not a band)"""
     return f'<{tag_} class="{cls}">{sprig(34)}<span>{text}</span>{sprig(34, True)}</{tag_}>'
 def corner(where):
+    return ""   # Tweaks 3: the leaves removed
     """a large olive branch at a section corner, absolute behind the content (U24)"""
     return f'<span class="gr-branch gr-branch--{where}" aria-hidden="true">{sprig(150, where.endswith("r"), "gr-sprig gr-sprig--big")}</span>'
 # the Greek key (meander): one 16 × 12 tile, repeated along a line (CSS background; the page's <style> block, not style="")
@@ -415,7 +417,7 @@ sec("formats", head("Find the right format", two("Leadership training", "formats
     + gband("signpost", "Not sure which format fits?", "Tell us about your goals, time available and audience, and we’ll help you choose the most effective format.", "Help me choose a format", ENQ))
 
 # ================================================================ §14 STANDARD VS CUSTOMISED: 2 panels (blue-ticked · olive-ticked) + the 5 ways with the centred button (no photo: Q5)
-std = ["<b>Clearly defined learning objectives</b> aligned to leadership outcomes.", "<b>A robust, research-based</b> core framework.",
+std = ["<b>Clearly defined learning objectives</b> aligned to leadership outcomes.", "<b>A robust, research-based</b> core framework that every programme is built on.",
        "<b>High quality standards</b> for design, delivery and the learning experience.", "<b>A practical, interactive methodology</b> that drives engagement and application.",
        "<b>The essential principles</b> that ensure a strong and consistent learning foundation."]
 cus = ["<b>Company scenarios</b> and real business situations that reflect your context.", "<b>Terminology and language</b> to match your industry, culture and ways of working.",
@@ -520,7 +522,7 @@ def faq(k, q, a):
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("Common questions", two("Frequently asked", "questions"), f"Quick answers about our leadership training courses in {COUNTRY}, from choosing a course to cost, duration and onsite delivery.")
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
-    + f'<div class="gr-row gr-row--faq">{sprig(34)}<p><b><em>Still have a question?</em></b></p><a class="pt-btn gr-obtn" href="{ENQ}">Ask us anything {I("arrow", 18)}</a>{sprig(34, True)}</div>',
+    # Tweaks 3 (user): the "Still have a question? · Ask us anything" row removed
     "klw-sec ml-faqsec")
 
 # ================================================================ §21 CTA: navy band, copy left (the photo on the right, no heading over it), 3 points, white + white-outline buttons (no arrows, U32), 4 service points; a Greek key on its top edge
@@ -529,9 +531,8 @@ serv = [("zap", "Fast response"), ("sliders", "Tailored recommendations"), ("mon
 sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-02", "70% 50%")}</div>
 <div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build better leaders <span>across your organisation</span></h2>
 <p>Tell us what needs to improve and get the right programme, format and starting point for your team.</p>
-<ul class="pt-cpts gr-cpts">{"".join(f"<li>{dic(i, 30, '#072845')}<span>{x}</span></li>" for i, x in cpts)}</ul>
 <div class="pt-btns pt-ctas">{ext(HUB, "Explore our corporate training courses", "pt-btn pt-btn--fill")}<a class="pt-btn pt-btn--light" href="{ENQ}">Get a recommendation</a></div>
-<ul class="pt-serv">{"".join(f"<li>{dic(i, 28, '#072845')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
+<ul class="pt-cpts gr-cpts">{"".join(f"<li>{dic(i, 30, '#072845')}<span>{x}</span></li>" for i, x in cpts)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 
 # ================================================================ ENQUIRY (the shortcode widget, Q11): navy panel + the white form card, Forminator 9422
@@ -569,194 +570,162 @@ def tk(n=20):
     return I("check", n)
 ARR = I("arrow", 16)
 
-# §2 what
-P2 = ('<p><b>Leadership training for organisations</b> equips managers and emerging leaders with the practical mindset, skills and tools to lead people, deliver results and create a positive, high-performance culture.</p>'
-      f'<p><b>It matters</b> because stronger leadership drives higher engagement, better collaboration and more consistent business results, all essential for organisations in {COUNTRY}’s competitive and fast-changing environment.</p>'
-      '<p>Through structured, practical learning, your people build leadership capability, improve team performance and gain the confidence to lead through change, uncertainty and new business challenges.</p>')
-wA = (f'<div class="t2-wa"><div class="t2-wa__txt">{P2}<p class="t2-wa__go"><a class="pt-btn gr-obtn t2-btn" href="#ml-catalogue">Browse {N} courses in {len(AREAS)} capability areas {I("arrow", 18)}</a></p></div>'
-      '<aside class="t2-wa__glance"><p class="t2-wa__gl">At a glance</p><dl>'
-      + "".join(f'<div><dt>{dic(i, 28, "#093257")}<b>{a}</b></dt><dd>{b}</dd></div>' for i, t, a, b in facts) + "</dl></aside></div>"
-      '<ol class="t2-wa__caps">' + "".join(f'<li class="klw-card"{cv(t)}><span class="t2-wa__n">{k + 1:02d}</span>{bic(i, t, 30)}<h3>{a}</h3><p>{d}</p></li>' for k, (i, t, a, d) in enumerate(caps)) + "</ol>")
-wB = (f'<div class="t2-wb"><div class="t2-wb__txt">{P2}</div><ol class="t2-wb__steps">'
-      + "".join(f'<li class="klw-card" style="--c:var(--{TV[t]});--k:{k}">{bic(i, t, 36)}<span><small>Step {k + 1}</small><h3>{a}</h3><p>{d}</p></span></li>' for k, (i, t, a, d) in enumerate(caps))
-      + '</ol></div><ul class="t2-wb__facts">'
-      + "".join(f'<li{cv(t)}><span class="t2-wb__fi">{sd(i, 30, INK, TONE[t], "#FFFFFF")}</span><b>{a}</b><span>{b}</span></li>' for i, t, a, b in facts) + "</ul>"
-      + f'<p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>')
+def chips(dl):
+    return "".join(f'<span class="pt-chip pt-chip--{x}">{DEL[x]}</span>' for x in dl)
+CT = ["sky", "olive", "gold", "coral"]
+# ---- Tweaks 3 (user, 2026-12-14): the picks kept (featured A, journey A, skills B, applications B, local A, formats B,
+# custom A, practice A, related A), with the user's fixes; new options A / B (t3-*) for what, catalogue, pathways,
+# compare and delivery ("For the ones I don't like, find me other designs"). Tweaks 2's other options removed.
+def opt3(letter, name, body):
+    return opt(letter, name, body)
+
+# §2 what · NEW options (rejected so far: the original, Tweaks 2 A editorial + navy panel, Tweaks 2 B ladder)
+P3 = [("What it is", "book", "sky", "<b>Leadership training for organisations</b> equips managers and emerging leaders with the practical mindset, skills and tools to lead people, deliver results and create a positive, high-performance culture."),
+      ("Why it matters", "target", "coral", f"Stronger leadership drives higher engagement, better collaboration and more consistent business results, all essential for organisations in {COUNTRY}’s competitive and fast-changing environment."),
+      ("What changes", "chart", "olive", "Through structured, practical learning, your people build leadership capability, improve team performance and gain the confidence to lead through change, uncertainty and new business challenges.")]
+P2 = "".join(f"<p>{x}</p>" for *_, x in P3).replace("<p>Stronger", "<p><b>It matters</b> because stronger")
+AVAIL = f'<p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>'
+w3A = ('<ul class="t3-wq">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t3-wq__h">{bic(i, t, 34)}<h3>{q}</h3></div><p>{x}</p></li>' for q, i, t, x in P3) + "</ul>"
+       + '<div class="t3-wcap"><p class="t3-wcap__l">Capabilities it builds</p><ul>' + "".join(f'<li{cv(t)}>{bic(i, t, 30)}<span><b>{a}</b>{d}</span></li>' for i, t, a, d in caps) + "</ul></div>"
+       + '<dl class="t3-wfx">' + "".join(f'<div{cv(t)}><dt>{sd(i, 26, INK, TONE[t], "#FFFFFF")}{a}</dt><dd>{b}</dd></div>' for i, t, a, b in facts) + "</dl>" + AVAIL)
+w3B = ('<div class="t3-wm"><ul class="t3-wm__mosaic">' + "".join(f'<li{cv(t)}>{sd(i, 44, "#FFFFFF", "#F2B94B", TONE[t])}<small>{k + 1:02d}</small><h3>{a}</h3><p>{d}</p></li>' for k, (i, t, a, d) in enumerate(caps))
+       + f'</ul><div class="t3-wm__txt">{P2}</div></div>'
+       + '<ul class="t3-wm__facts">' + "".join(f'<li{cv(t)}>{bic(i, t, 30)}<b>{a}</b><span>{b}</span></li>' for i, t, a, b in facts) + "</ul>" + AVAIL)
 swap("what", laurel(f"Leadership training available both online and face to face, in {len(CITIES)} places across {COUNTRY}.", "p", "gr-line gr-trust")
      + head("From individual contributor to organisational leader", two("What leadership training", "builds"))
-     + opt("A", "Editorial: the copy with a navy “At a glance” panel of the six facts; the four capabilities as a numbered row", wA)
-     + opt("B", "Capability ladder: the four capabilities as steps beside the copy; the six facts as tiles with a coloured edge", wB) + corner("bl"))
+     + opt3("A", "Three answers: “What it is · Why it matters · What changes” as three cards; the capabilities in one strip; the facts in a grid", w3A)
+     + opt3("B", "Colour mosaic: the four capabilities as solid colour tiles beside the copy; the six facts in one white strip", w3B))
 
-# §4 featured
+# §4 featured · PICKED A (numbered index)
 def fA(k, i, t, g, c, l, a):
     inner = (f'<span class="t2-fa__n">{k + 1:02d}</span><span class="t2-fa__b"><span class="t2-fa__tg">{g}</span><b>{c}</b><small>{l}</small>'
              f'<span class="t2-fa__m"><span>{I("users", 16)}{a}</span>{lvchip(C(c)["level"])}</span></span><span class="t2-fa__go">{I("arrow", 18)}</span>')
     return "<li>" + clink(C(c), inner, "t2-fa__row", t) + "</li>"
-i0, t0, g0, c0, l0, a0 = feat[0]
-fB = ('<div class="t2-fb">' + clink(C(c0), f'<span class="t2-fb__star">Start here</span>{dic(i0, 56, "#093257")}<span class="t2-fb__g">{g0}</span><b>{c0}</b><p>{l0}</p>'
-                                    f'<span class="t2-fb__m"><span>{I("users", 16)}{a0}</span><span>{I("chart", 16)}{C(c0)["level"]}</span></span><span class="t2-fb__btn">View course {I("arrow", 18)}</span>', "t2-fb__hero")
-      + '<ul class="t2-fb__list">' + "".join("<li>" + clink(C(c), f'{bic(i, t, 32)}<span class="t2-fb__nm"><b>{c}</b><small>{g} · {a}</small></span>{lvchip(C(c)["level"])}<span class="t2-fb__ar">{I("arrow", 18)}</span>', "klw-card t2-fb__it", t) + "</li>"
-                                             for i, t, g, c, l, a in feat[1:]) + "</ul></div>")
 swap("featured", head("High-demand programmes", two("Six leadership courses", "teams start with"),
                       "Proven, practical leadership programmes that build core capabilities, drive team performance and create real business impact in Greek organisations.")
-     + opt("A", "Numbered index: the six courses as a two-column list with large numerals, one white panel", '<ol class="t2-fa">' + "".join(fA(k, *f) for k, f in enumerate(feat)) + "</ol>")
-     + opt("B", "Spotlight: the first course as a navy “Start here” card, the other five as compact rows beside it", fB))
+     + '<ol class="t2-fa">' + "".join(fA(k, *f) for k, f in enumerate(feat)) + "</ol>")
 
-# §5 catalogue
-cA = ('<div class="t2-ca" data-tabs><div class="t2-ca__tabs" role="tablist" aria-label="Capability areas">'
-      + "".join(f'<button type="button" role="tab" class="t2-ca__tab" aria-selected="{"true" if k == 0 else "false"}"{cv(t)}>{bic(i, t, 28)}<span><b>{a["name"]}</b><small>{len(a["courses"])} courses</small></span></button>'
-                for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
-      + '</div><div class="t2-ca__panels">'
-      + "".join(f'<div class="t2-ca__p" role="tabpanel"{"" if k == 0 else " hidden"}{cv(t)}><p class="t2-ca__line">{a["line"]}</p><ul>'
-                + "".join("<li>" + clink(c, f'<span><b>{c["name"]}</b><small>{c["line"]}</small></span>{lvchip(c["level"])}', "t2-ca__c") + "</li>" for c in a["courses"]) + "</ul></div>"
-                for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
-      + "</div></div>")
-cB = ('<div class="t2-cb">' + "".join(f'<div class="klw-card t2-cb__a"{cv(t)}><div class="t2-cb__h">{bic(i, t, 30)}<h3>{a["name"]}</h3><span class="t2-cb__n">{len(a["courses"])}</span></div><ul>'
-                                      + "".join("<li>" + clink(c, f'<i class="t2-dot t2-dot--{LV[c["level"]]}"></i><span>{c["name"]}</span>', "t2-cb__c") + "</li>" for c in a["courses"]) + "</ul></div>"
-                                      for a, (i, t) in zip(AREAS, AREA_IC)) + "</div>"
-      + '<p class="t2-cb__key">' + "".join(f'<span><i class="t2-dot t2-dot--{LV[x]}"></i>{x}</span>' for x in LV) + "</p>")
+# §5 catalogue · NEW options (rejected: the accordion, Tweaks 2 A tabs, Tweaks 2 B directory)
+def lvd(c):
+    return f'<i class="t3-lvd t3-lvd--{LV[c["level"]]}" title="{c["level"]}"></i>'
+LVKEY = '<p class="t3-key">' + "".join(f'<span><i class="t3-lvd t3-lvd--{LV[x]}"></i>{x}</span>' for x in LV) + "</p>"
+c3A = ('<div class="t3-cr">' + "".join(f'<div class="t3-cr__r"{cv(t)}><div class="t3-cr__a"><div class="t3-cr__h">{bic(i, t, 34)}<span><h3>{a["name"]}</h3><small>{len(a["courses"])} courses</small></span></div><p>{a["line"]}</p></div><ul>'
+                                      + "".join("<li>" + clink(c, f'{lvd(c)}<span>{c["name"]}</span>', "t3-cr__c") + "</li>" for c in a["courses"]) + "</ul></div>"
+                                      for a, (i, t) in zip(AREAS, AREA_IC)) + "</div>" + LVKEY)
+c3B = ('<div class="t3-cf" data-filter><div class="t3-cf__chips" role="group" aria-label="Filter the courses by capability area">'
+       f'<button type="button" class="t3-cf__chip" aria-pressed="true" data-f="all" style="--c:var(--ptnavy)">All areas <span>{N}</span></button>'
+       + "".join(f'<button type="button" class="t3-cf__chip" aria-pressed="false" data-f="a{k + 1}"{cv(t)}>{a["name"]} <span>{len(a["courses"])}</span></button>' for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
+       + '</div><ul class="t3-cf__g">'
+       + "".join(f'<li data-a="a{k + 1}">' + clink(c, f'<small>{a["name"]}</small><b>{c["name"]}</b>{lvchip(c["level"])}', "klw-card t3-cf__c", t) + "</li>"
+                 for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)) for c in a["courses"]) + "</ul></div>")
 swap("catalogue", head("Explore by capability", two("Browse all", "leadership courses"),
-                       "Find the right leadership training for your team by capability area, from first-time leadership to strategic transformation. Open an area to see its courses.",
+                       "Find the right leadership training for your team by capability area, from first-time leadership to strategic transformation.",
                        side=laurel(f"{N} leadership courses across {len(AREAS)} capability areas", "p", "gr-line gr-count"))
-     + opt("A", "Area tabs: the six areas as tabs on the left, the chosen area’s courses (name, line, level) on the right", cA)
-     + opt("B", "Directory: all six areas open at once, each a card listing its courses with a level dot", cB))
+     + opt3("A", "Area rows: one row per area (name, count, line), its courses as pills with a level dot; everything visible", c3A)
+     + opt3("B", "Filter and grid: area chips on top filter a grid of all 44 course cards (All shown first)", c3B))
 
-# §6 pathways
-def pA(k, i, t, k_, nm, d, lv, cs):
-    ol = "".join("<li>" + clink(C(c), f'<span class="pt-num">{n + 1}</span><span>{c}</span>{lvchip(C(c)["level"])}', "t2-pa__c") + "</li>" for n, c in enumerate(cs))
-    return (f'<li class="klw-card"{cv(t)}><div class="t2-pa__top"><span>Level {k + 1}</span><b>{lv}</b></div><div class="t2-pa__b"><p class="t2-pa__x">{legend[k][2][0].upper() + legend[k][2][1:]}</p>'
-            f'<div class="t2-pa__who">{bic(i, t, 36)}<h3>{nm}</h3></div><p>{d}</p><p class="t2-pa__sh">Your 3-step course pathway</p><ol>{ol}</ol>'
-            + ext(C(cs[0])["url"], f"View recommended pathway {ARR}", "pt-go t2-pa__go") + "</div></li>")
-def pB(i, t, k_, nm, d, lv, cs):
-    ol = "".join("<li>" + clink(C(c), f'<span class="t2-pb__k">{n + 1}</span><span>{c}</span>', "t2-pb__s") + "</li>" for n, c in enumerate(cs))
-    return (f'<li class="klw-card"{cv(t)}><div class="t2-pb__who"><div class="t2-pb__h">{bic(i, t, 36)}<h3>{nm}</h3></div>{lvchip(lv, " level")}<p>{d}</p></div>'
-            f'<div class="t2-pb__path"><ol class="t2-pb__steps">{ol}</ol>' + ext(C(cs[0])["url"], f"View recommended pathway {ARR}", "pt-go t2-pb__go") + "</div></li>")
+# §6 pathways · NEW options (rejected: 3 columns, Tweaks 2 A rising levels, Tweaks 2 B arrow rows)
+def ps_panel(k, i, t, k_, nm, d, lv, cs):
+    ol = "".join("<li>" + clink(C(c), f'<span class="t3-ps__n">{n + 1}</span><span class="t3-ps__t"><b>{c}</b><small>{C(c)["line"]}</small></span>{lvchip(C(c)["level"])}', "t3-ps__c") + "</li>" for n, c in enumerate(cs))
+    return (f'<div class="t3-ps__p" role="tabpanel"{"" if k == 0 else " hidden"}{cv(t)}><div class="t3-ps__who">{bic(i, t, 48)}<h3>{nm}</h3>{lvchip(lv, " level")}<p>{d}</p>'
+            f'<p class="t3-ps__x">{legend[k][1]}: {legend[k][2]}.</p></div><div class="t3-ps__path"><p class="t3-ps__h">Your 3-step course pathway</p><ol>{ol}</ol>'
+            + ext(C(cs[0])["url"], f"View recommended pathway {ARR}", "pt-go") + "</div></div>")
+p3A = ('<div class="t3-ps" data-tabs><div class="t3-ps__tabs" role="tablist" aria-label="Starting level">'
+       + "".join(f'<button type="button" role="tab" class="t3-ps__tab" aria-selected="{"true" if k == 0 else "false"}"{cv(t)}>{bic(i, t, 30)}<span><small>Level {k + 1} · {lv}</small><b>{nm}</b></span></button>'
+                 for k, (i, t, k_, nm, d, lv, cs) in enumerate(paths))
+       + "</div>" + "".join(ps_panel(k, *p) for k, p in enumerate(paths)) + "</div>")
+p3B = ('<div class="t3-pm klw-card"><table><thead><tr><th scope="col">Pathway</th>'
+       + "".join(f'<th scope="col"{cv(t)}><span class="t3-pm__h">{bic(i, t, 32)}<b>{nm}</b>{lvchip(lv, " level")}</span></th>' for i, t, k_, nm, d, lv, cs in paths) + "</tr></thead><tbody>"
+       + '<tr><th scope="row">Who it’s for</th>' + "".join(f"<td>{d}</td>" for i, t, k_, nm, d, lv, cs in paths) + "</tr>"
+       + "".join(f'<tr><th scope="row"><span class="t3-pm__s">{n + 1}</span>Step {n + 1}</th>' + "".join(f'<td{cv(t)}>' + clink(C(cs[n]), f'<b>{cs[n]}</b>{lvchip(C(cs[n])["level"])}', "t3-pm__c") + "</td>" for i, t, k_, nm, d, lv, cs in paths) + "</tr>" for n in range(3))
+       + '<tr><th scope="row"></th>' + "".join(f"<td>{ext(C(cs[0])['url'], f'View pathway {ARR}', 'pt-go')}</td>" for i, t, k_, nm, d, lv, cs in paths) + "</tr></tbody></table></div>"
+       + '<ul class="t3-pm__m">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t3-pm__h">{bic(i, t, 32)}<b>{nm}</b>{lvchip(lv, " level")}</div><p>{d}</p><ol>'
+                                          + "".join("<li>" + clink(C(c), f'<span class="t3-pm__s">{n + 1}</span><b>{c}</b>', "t3-pm__c") + "</li>" for n, c in enumerate(cs)) + "</ol>"
+                                          + ext(C(cs[0])["url"], f"View recommended pathway {ARR}", "pt-go") + "</li>" for i, t, k_, nm, d, lv, cs in paths) + "</ul>")
 swap("pathways", head("Choose your starting level", two("Who it’s for and", "where to start"),
                       "Different experience levels, a clear next step. Choose the pathway that fits you or your team and build leadership capability in a structured, practical way.")
-     + opt("A", "Rising levels: three columns stepping up from Foundation to Advanced, the level legend inside each", '<ol class="t2-pa">' + "".join(pA(k, *p) for k, p in enumerate(paths)) + "</ol>")
-     + opt("B", "Pathway rows: one row per audience, its three courses as arrow steps; the legend as a slim key",
-           '<p class="t2-pb__lg"><b>Course levels</b>' + "".join(f"<span>{lvchip(a)} {x}</span>" for k, a, x in legend) + "</p>"
-           + '<ol class="t2-pb">' + "".join(pB(*p) for p in paths) + "</ol>"))
+     + opt3("A", "Level switcher: three level buttons; the chosen level’s audience on the left, its 3 courses as a numbered stepper on the right", p3A)
+     + opt3("B", "Pathway matrix: a table with one column per audience and one row per step; stacked cards on phones", p3B))
 
-# §7 compare (the user's "ml-popular")
-CT = ["sky", "olive", "gold", "coral"]
-mA = ('<ul class="t2-ma">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t2-ma__h">{dic(i, 30, "#0D3757")}<b>{c}</b></div><div class="t2-ma__r"><small>Level</small>{lvchip(C(c)["level"])}</div>'
-                                     + "".join(f'<div class="t2-ma__r"><small>{q}</small>{v}</div>' for q, v in zip(RQ, (w, pu, b)))
-                                     + '<div class="t2-ma__f">' + clink(C(c), f"View course {ARR}", "pt-go") + "</div></li>"
-                                     for (i, c, w, pu, b), t in zip(cmp, CT)) + "</ul>")
-mB = ('<ol class="t2-mb">' + "".join(f'<li><p class="t2-mb__q"><span class="t2-mb__k">When to choose</span>{w}</p><span class="t2-mb__ar" aria-hidden="true">{I("arrow", 20)}</span>'
-                                     + clink(C(c), f'<span class="t2-mb__h">{bic(i, t, 30)}<b>{c}</b>{lvchip(C(c)["level"])}</span><span class="t2-mb__p">{pu}</span><small><b>Best for:</b> {b}</small>', "klw-card t2-mb__c", t) + "</li>"
-                                     for (i, c, w, pu, b), t in zip(cmp, CT)) + "</ol>")
+# §7 compare · NEW options (rejected: the table, Tweaks 2 A cards with navy heads, Tweaks 2 B situations)
+m3A = ('<ul class="t3-mq">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t3-mq__top">{dic(i, 40, TONE[t])}<span><b>{c}</b>{lvchip(C(c)["level"])}</span></div>'
+                                     f'<div class="t3-mq__b"><p class="t3-mq__q"><small>Choose it when</small>{w}</p><dl><div><dt>Main purpose</dt><dd>{pu}</dd></div><div><dt>Best for</dt><dd>{b}</dd></div></dl>'
+                                     + clink(C(c), f"View course {ARR}", "pt-btn t3-mq__btn") + "</div></li>" for (i, c, w, pu, b), t in zip(cmp, CT)) + "</ul>")
+m3B = ('<div class="t3-ma" data-acc>' + "".join(f'<div class="t3-ma__it{" is-open" if k == 0 else ""}"{cv(t)}><h3 class="t3-ma__hh"><button type="button" class="t3-ma__b" aria-expanded="{"true" if k == 0 else "false"}">{bic(i, t, 32)}<span class="t3-ma__t"><b>{c}</b><small>{pu}</small></span>{lvchip(C(c)["level"])}<span class="t3-ma__ch">{I("chev", 22)}</span></button></h3>'
+                                                f'<div class="t3-ma__p"{"" if k == 0 else " hidden"}><div><small>When to choose</small><p>{w}</p></div><div><small>Best for</small><p>{b}</p></div><div class="t3-ma__go">{clink(C(c), f"View course {ARR}", "pt-go")}</div></div></div>'
+                                                for k, ((i, c, w, pu, b), t) in enumerate(zip(cmp, CT))) + "</div>")
 swap("compare", head("Compare before you choose", two("Compare popular", "leadership courses"))
-     + opt("A", "Comparison cards: four course cards side by side, navy heads, the same rows lined up across them", mA)
-     + opt("B", "Choose by situation: each “when to choose” line leads to its course card", mB))
+     + opt3("A", "Big course cards, 2 × 2: a solid colour head with the course and level, “choose it when” in large type, purpose, audience, a button", m3A)
+     + opt3("B", "Compare rows: one bar per course (purpose and level on the bar); open a bar for when to choose and who it is for", m3B))
 
-# §8 journey
+# §8 journey · PICKED A; the outcomes one line each (user: "each checked item must only be 1 line")
 outc = "".join(f'<li>{tk(20)}<span>{o}</span></li>' for o in outcomes)
-jA = ('<ol class="t2-ja">' + "".join(f'<li{cv(t)}><span class="t2-ja__n">{k + 1}</span><div class="klw-card t2-ja__c"{cv(t)}>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></div></li>' for k, (i, t, nm, d) in enumerate(steps)) + "</ol>"
-      + f'<div class="t2-ja__out"><div class="t2-ja__oh">{dic("target", 44, "#093257")}<span><h3>Leaders become better able to</h3><p>What the training aims for</p></span></div><ul>{outc}</ul></div>')
-jB = ('<ol class="t2-jb">' + "".join(f'<li{cv(t)}><div class="t2-jb__chev"><span>{k + 1}</span><h3>{nm}</h3></div><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(steps)) + "</ol>"
-      + f'<div class="klw-card t2-jb__out"{cv("coral")}><h3>Leaders become better able to</h3><ul>{outc}</ul></div>')
 swap("journey", head("Leadership is built in stages", two("From first-time manager to", "organisational leader"))
-     + opt("A", "Timeline across: five numbered stops on one line, a card under each; the outcomes in a navy panel", jA)
-     + opt("B", "Chevron ribbon: the five stages as one coloured arrow ribbon; the outcomes as ticked chips", jB) + vignette("BG-01", "br"))
+     + '<ol class="t2-ja">' + "".join(f'<li{cv(t)}><span class="t2-ja__n">{k + 1}</span><div class="klw-card t2-ja__c"{cv(t)}>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></div></li>' for k, (i, t, nm, d) in enumerate(steps)) + "</ol>"
+     + f'<div class="t2-ja__out"><div class="t2-ja__oh">{dic("target", 44, "#093257")}<span><h3>Leaders become better able to</h3><p>What the training aims for</p></span></div><ul>{outc}</ul></div>'
+     + vignette("BG-01", "br"))
 
-# §9 skills
-sA = ('<ol class="t2-sa">' + "".join(f'<li{cv(t)}><span class="t2-sa__n">{k + 1:02d}</span>{bic(i, t, 34)}<span class="t2-sa__b"><small>{lv}</small><h3>{nm}</h3><p>{d}</p></span></li>' for k, (i, t, lv, nm, d) in enumerate(skills)) + "</ol>")
-sB = ('<ul class="t2-sb">' + "".join(f'<li style="--c:var(--{TV[t]});--tile:{tint(t)}"><div class="t2-sb__top">{tag(lv, t, up=True)}{sd(i, 60, INK, TONE[t], tint(t))}</div><h3>{nm}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>")
+# §9 skills · PICKED B (tinted tiles)
 swap("skills", head("What leaders actually need", two("Six capabilities that", "strengthen leadership"))
-     + opt("A", "Numbered list: the six capabilities in two columns of one white panel, large numerals", sA)
-     + opt("B", "Tinted tiles: each capability on a pale tile of its colour, the stage tag and a large icon on top", sB)
+     + '<ul class="t2-sb">' + "".join(f'<li style="--c:var(--{TV[t]});--tile:{tint(t)}"><div class="t2-sb__top">{tag(lv, t, up=True)}{sd(i, 60, INK, TONE[t], tint(t))}</div><h3>{nm}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>"
      + gband("book", "From knowledge to capability", "Practical, structured learning that turns leadership knowledge into real-world capability and lasting impact across your organisation.",
              "Explore leadership courses", "#ml-catalogue"))
 
-# §10 applications
-aA = ('<div class="t2-aa">' + "".join(f'<div class="t2-aa__r"{cv(t)}><div class="t2-aa__h">{bic(i, t, 34)}<h3>{nm}</h3></div><ul>' + "".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in bs) + "</ul></div>"
-                                     for i, t, nm, bs in apps) + "</div>")
-aB = ('<ul class="t2-ab">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t2-ab__h">{dic(i, 32, "#093257")}<h3>{nm}</h3></div><ul>' + "".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in bs) + "</ul></li>"
-                                     for i, t, nm, bs in apps) + "</ul>")
+# §10 applications · PICKED B (navy-headed cards)
 swap("applications", head("Where leadership shows up", two("Leadership skills in", "everyday work"))
-     + opt("A", "Function matrix: one row per team, its four uses in a line of ticks", aA)
-     + opt("B", "Navy-headed cards: each team’s card with a navy head and ticked uses", aB)
-     + crow_("Leadership for every team.", "Tell us which teams you want to develop, and we’ll show how the training applies to their work.", "Discuss your use cases", ENQ)
-     + corner("br"))
+     + '<ul class="t2-ab">' + "".join(f'<li class="klw-card"{cv(t)}><div class="t2-ab__h">{dic(i, 32, "#093257")}<h3>{nm}</h3></div><ul>' + "".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in bs) + "</ul></li>"
+                                     for i, t, nm, bs in apps) + "</ul>"
+     + crow_("Leadership for every team.", "Tell us which teams you want to develop, and we’ll show how the training applies to their work.", "Discuss your use cases", ENQ))
 
-# §11 local
+# §11 local · PICKED A (map-led, no photo: IMG-02 leaves the page)
 CITY4 = ["Athens", "Thessaloniki", "Patras", "Heraklion"]
 PIN = I("pin", 16)
-lA = (f'<div class="t2-la"><div class="t2-la__map"><p class="t2-la__eye">Across {COUNTRY}</p>{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}'
-      f'<ul class="t2-la__cities">{"".join(f"<li>{PIN}{x}</li>" for x in CITY4)}</ul>'
-      f'<div class="t2-la__nums">{"".join(f"<span><b>{a}</b>{b}</span>" for i, t, a, b in ltiles)}</div></div>'
-      '<ol class="t2-la__pts">' + "".join(f'<li{cv(t)}>{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local) + "</ol></div>")
-lB = (f'<div class="t2-lb__top"><div class="t2-lb__ph" data-img="IMG-02">{pic("IMG-02", "55% 45%")}</div>'
-      f'<div class="t2-lb__facts">{"".join(f"<span class='t2-lb__f'>{bic(i, t, 34)}<span><b>{a}</b>{b}</span></span>" for i, t, a, b in ltiles)}</div></div>'
-      '<div class="t2-lb__row"><ul class="t2-lb__cards">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 34)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local) + "</ul>"
-      f'<div class="klw-card t2-lb__map">{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}<ul>{"".join(f"<li>{PIN}{x}</li>" for x in CITY4)}</ul></div></div>')
 swap("local", head("Built for organisations in Greece", two("Leadership development in the", "Greek workplace"))
-     + opt("A", "Map-led: a navy panel with a larger map, the four cities and the two figures; the four points as a list (no photo)", lA)
-     + opt("B", "Photo band: a wide Athens photo with the two figures on it; four cards and the map card under it", lB))
+     + f'<div class="t2-la"><div class="t2-la__map"><p class="t2-la__eye">Across {COUNTRY}</p>{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}'
+       f'<ul class="t2-la__cities">{"".join(f"<li>{PIN}{x}</li>" for x in CITY4)}</ul>'
+       f'<div class="t2-la__nums">{"".join(f"<span><b>{a}</b>{b}</span>" for i, t, a, b in ltiles)}</div></div>'
+       '<ol class="t2-la__pts">' + "".join(f'<li{cv(t)}>{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local) + "</ol></div>")
 
-# §12 delivery
-dA = ('<div class="t2-da"><ol class="t2-da__tl">' + "".join(f'<li{cv(t)}><span class="t2-da__n">{k + 1}</span><h3>{sd(i, 26, INK, TONE[t], "#FFFFFF")}{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(dsteps))
-      + f'</ol><div class="klw-card t2-da__x"{cv("olive")}><div class="t2-da__xh">{bic("doc", "coral", 34)}<h3>What you can expect</h3></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in expect)}</ul></div></div>')
-dB = ('<ol class="t2-db">' + "".join(f'<li{cv(t)}><span class="t2-db__n">{k + 1}</span><h3>{sd(i, 26, INK, TONE[t], "#FFFFFF")}{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
-      + f'<div class="t2-db__x"><p>What you can expect</p><ul>{"".join(f"<li>{tk(18)}<span>{x}</span></li>" for x in expect)}</ul></div>')
+# §12 delivery · NEW options (rejected: 5 cards with arrows + navy panel, Tweaks 2 A vertical timeline, Tweaks 2 B process bar)
+XP = "".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in expect)
+d3A = ('<ol class="t3-dz">' + "".join(f'<li class="t3-dz--{"l" if k % 2 == 0 else "r"}"{cv(t)}><span class="t3-dz__n">{k + 1}</span><div class="klw-card t3-dz__c"{cv(t)}>{bic(i, t, 36)}<span><small>Step {k + 1}</small><h3>{nm}</h3><p>{d}</p></span></div></li>'
+                                     for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
+       + f'<div class="t3-dx"><p class="t3-dx__h">What you can expect</p><ul>{XP}</ul></div>')
+d3B = ('<ol class="t3-dn">' + "".join(f'<li class="klw-card"{cv(t)}><span class="t3-dn__n" aria-hidden="true">{k + 1:02d}</span>{bic(i, t, 38)}<h3>{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
+       + f'<div class="t3-dc"><div class="t3-dc__h">{bic("doc", "coral", 40)}<h3>What you can expect</h3><p>In every programme</p></div><ul>{XP}</ul></div>')
 swap("delivery", head("From brief to workplace application", two("How leadership training", "is delivered"))
-     + opt("A", "Vertical timeline: the five steps down a coloured line, “What you can expect” as a card beside them", dA)
-     + opt("B", "Process bar: the five steps as one bar on a numbered rail; the eight promises as ticked chips under it", dB))
+     + opt3("A", "Zig-zag: the five steps left and right of a centre line; the promises in a ticked panel under them", d3A)
+     + opt3("B", "Number tiles: five tiles with large outlined numerals; the promises in a tinted card", d3B))
 
-# §13 formats
-def chips(dl):
-    return "".join(f'<span class="pt-chip pt-chip--{x}">{DEL[x]}</span>' for x in dl)
-oA = ('<ul class="t2-fo3">' + "".join(f'<li class="klw-card t2-fo"{cv(t)}><div class="t2-fo__h">{bic(i, t, 34)}<h3>{nm}</h3></div><p class="t2-fo__d">{du}</p><p class="t2-fo__bf"><small>Best for</small>{bf}</p>'
-                                     f'<p class="t2-fo__dl">{chips(dl)}</p><p class="t2-fo__kb">{tk(18)}<span>{kbs[0]}</span></p></li>'
-                                     for i, t, nm, du, bf, dl, kbs in fmts) + "</ul>")
-oB = ('<ol class="t2-fr3">' + "".join(f'<li class="klw-card t2-fr"{cv(t)}><div class="t2-fr__t">{dic(i, 28, TONE[t])}<b>{du}</b></div><div class="t2-fr__m"><h3>{nm}</h3><p>{bf}</p></div>'
-                                     f'<p class="t2-fr__dl">{chips(dl)}</p><p class="t2-fr__kb">{tk(18)}<span>{kbs[0]}</span></p></li>'
-                                     for i, t, nm, du, bf, dl, kbs in fmts) + "</ol>")
+# §13 formats · PICKED B (time-block rows); the pills and the check items right-aligned (user)
 swap("formats", head("Find the right format", two("Leadership training", "formats"))
-     + opt("A", "Format cards: six cards, the duration large in the card’s colour, delivery chips and the key benefit", oA)
-     + opt("B", "Time-block rows: one row per format, its duration in a coloured block on the left", oB)
+     + '<ol class="t2-fr3">' + "".join(f'<li class="klw-card t2-fr"{cv(t)}><div class="t2-fr__t">{dic(i, 28, TONE[t])}<b>{du}</b></div><div class="t2-fr__m"><h3>{nm}</h3><p>{bf}</p></div>'
+                                      f'<p class="t2-fr__dl">{chips(dl)}</p><p class="t2-fr__kb">{tk(18)}<span>{kbs[0]}</span></p></li>'
+                                      for i, t, nm, du, bf, dl, kbs in fmts) + "</ol>"
      + gband("signpost", "Not sure which format fits?", "Tell us about your goals, time available and audience, and we’ll help you choose the most effective format.", "Help me choose a format", ENQ))
 
-# §14 custom
+# §14 custom · PICKED A (split card); every check item two lines (user: "each check item must wrap to 2 lines")
 SUB_S, SUB_C = "A proven foundation that ensures quality, consistency and impact across all programmes.", "Targeted adjustments that make the programme relevant to your people, business and goals."
-xA = (f'<div class="t2-xa"><div class="t2-xa__s"><div class="t2-xa__hd">{dic("layers", 40, "#093257")}<span><h3>What stays standard</h3><p>{SUB_S}</p></span></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in std)}</ul></div>'
-      f'<span class="t2-xa__plus" aria-hidden="true">+</span>'
-      f'<div class="t2-xa__c"><div class="t2-xa__hd">{bic("sliders", "olive", 40)}<span><h3>What we customise</h3><p>{SUB_C}</p></span></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in cus)}</ul></div></div>'
-      '<p class="t2-xa__wl">How we tailor every course</p><ol class="t2-xa__ways">'
-      + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 34)}<b>{nm}</b><span>{d}</span></li>' for i, t, nm, d in ways)
-      + f'</ol><p class="t2-xa__btn">{ext(CUSTOM, "Discuss customised training " + I("arrow", 18), "pt-btn gr-obtn")}</p>')
-xB = (f'<div class="klw-card t2-xb"><div class="t2-xb__hd"><div{cv("sky")}>{bic("layers", "sky", 36)}<span><h3>What stays standard</h3><p>{SUB_S}</p></span></div>'
-      f'<div{cv("olive")}>{bic("sliders", "olive", 36)}<span><h3>What we customise</h3><p>{SUB_C}</p></span></div></div><ol>'
-      + "".join(f'<li><span{cv("sky")}>{tk(20)}<span>{s}</span></span><span{cv("olive")}>{tk(20)}<span>{c}</span></span></li>' for s, c in zip(std, cus))
-      + '</ol></div><div class="t2-xb__ways"><p class="t2-xb__wl">How we tailor every course</p><ol>'
-      + "".join(f'<li>{dic(i, 28, "#093257")}<span><b>{nm}</b>{d}</span></li>' for i, t, nm, d in ways)
-      + f'</ol>{ext(CUSTOM, "Discuss customised training", "pt-btn t2-wbtn")}</div>')
 swap("custom", head("Standard or tailored", two("What stays standard and", "what we customise"))
-     + opt("A", "Split card: standard (navy) and customised (white) as two halves of one card; the five ways as cards with the button", xA)
-     + opt("B", "Paired rows: each standard point beside its customised counterpart; the five ways in a navy strip with the button", xB) + corner("bl"))
+     + f'<div class="t2-xa"><div class="t2-xa__s"><div class="t2-xa__hd">{dic("layers", 40, "#093257")}<span><h3>What stays standard</h3><p>{SUB_S}</p></span></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in std)}</ul></div>'
+       f'<span class="t2-xa__plus" aria-hidden="true">+</span>'
+       f'<div class="t2-xa__c"><div class="t2-xa__hd">{bic("sliders", "olive", 40)}<span><h3>What we customise</h3><p>{SUB_C}</p></span></div><ul>{"".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in cus)}</ul></div></div>'
+       '<p class="t2-xa__wl">How we tailor every course</p><ol class="t2-xa__ways">'
+     + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 34)}<b>{nm}</b><span>{d}</span></li>' for i, t, nm, d in ways)
+     + f'</ol><p class="t2-xa__btn">{ext(CUSTOM, "Discuss customised training " + I("arrow", 18), "pt-btn gr-obtn")}</p>')
 
-# §17 practice: SVG icons instead of the photos (both options)
+# §17 practice · PICKED A (icon-headed cards; no photos: IMG-03–05 leave the page)
 PIC = {"IMG-03": ("network", "sky"), "IMG-04": ("flag", "olive"), "IMG-05": ("cycle", "coral")}
 def pdl(vals):
     return "".join(f"<div><dt>{bic(ri, rt, 22)}{rk}</dt><dd>{v}</dd></div>" for (ri, rt, rk), v in zip(PROWS, vals))
-qA = ('<ul class="t2-pa3">' + "".join(f'<li class="klw-card t2-pc"{cv(PIC[s][1])}><div class="t2-pc__h" style="--tile:{tint(PIC[s][1])}"><span class="t2-pc__pill">Example programme</span>{sd(PIC[s][0], 88, INK, TONE[PIC[s][1]], tint(PIC[s][1]))}</div><h3>{nm}</h3><dl>{pdl(v)}</dl></li>'
-                                      for s, nm, *v in prac) + "</ul>")
-qB = ('<ol class="t2-pb3">' + "".join(f'<li class="klw-card t2-pd"{cv(PIC[s][1])}><div class="t2-pd__side">{dic(PIC[s][0], 64, "#093257")}<span class="t2-pd__pill">Example programme {k + 1}</span><h3>{nm}</h3></div><dl>{pdl(v)}</dl></li>'
-                                      for k, (s, nm, *v) in enumerate(prac)) + "</ol>")
 swap("practice", head("From course to workplace", two("Leadership training", "in practice"), "Examples of how a leadership programme can be shaped around an organisation’s challenge.")
-     + opt("A", "Icon-headed cards: three cards, each headed by a large two-tone icon on a pale tile (no photos)", qA)
-     + opt("B", "Wide rows: one row per programme, a navy side with a white icon and the title, the four rows in a 2 × 2 grid", qB))
+     + '<ul class="t2-pa3">' + "".join(f'<li class="klw-card t2-pc"{cv(PIC[s][1])}><div class="t2-pc__h" style="--tile:{tint(PIC[s][1])}"><span class="t2-pc__pill">Example programme</span>{sd(PIC[s][0], 88, INK, TONE[PIC[s][1]], tint(PIC[s][1]))}</div><h3>{nm}</h3><dl>{pdl(v)}</dl></li>'
+                                       for s, nm, *v in prac) + "</ul>")
 
-# §19 related
-rA = ('<ul class="t2-ra">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span><span class="t2-ra__go">{I("arrow", 18)}</span>', "t2-ra__r", t) + "</li>"
-                                     for i, t, a, b, n_ in rel) + "</ul>")
-rB = ('<ul class="t2-rb">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 44)}<h3>{a}</h3><p>{b}</p><span class="t2-rb__go">Explore {I("arrow", 16)}</span>', "klw-card t2-rb__t", t) + "</li>"
-                                     for i, t, a, b, n_ in rel) + "</ul>")
+# §19 related · PICKED A (link list)
 swap("related", head("Build the next capability", two("Related corporate", "training topics"))
-     + opt("A", "Link list: the six topics as rows in two columns of one white panel", rA)
-     + opt("B", "Icon tiles: six tiles in one row, a large icon, title, line and “Explore”", rB))
+     + '<ul class="t2-ra">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span><span class="t2-ra__go">{I("arrow", 18)}</span>', "t2-ra__r", t) + "</li>"
+                                     for i, t, a, b, n_ in rel) + "</ul>")
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md), the enquiry after the CTA (Q11)
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
@@ -1969,7 +1938,7 @@ GR = r"""
 .ml-page .pt-hero .pt-btn--light:hover{background:#093257;color:#fff!important}
 .ml-page .pt-hero a:focus-visible{outline-color:#093257}
 .ml-page .pt-htiles{gap:0;padding:8px 6px;border:1px solid #ebe3d6;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,50,87,.06),0 10px 28px rgba(9,50,87,.09)}
-.ml-page .pt-htiles li,.ml-page .pt-htiles li:first-child,.ml-page .pt-htiles li:nth-child(3){padding:12px 18px;border:0;border-left:1px solid #ebe3d6;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#093257}
+.ml-page .pt-htiles li,.ml-page .pt-htiles li:first-child,.ml-page .pt-htiles li:nth-child(3){padding:12px 18px;border:0;border-left:1px solid #ebe3d6;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:#093257}   /* Tweaks 3 (user): no shadow on a tile inside the strip card */
 .ml-page .pt-htiles li:first-child{border-left:0}
 .ml-page .pt-htiles b{color:#093257}
 .ml-page .pt-htiles small{color:#5d626b}
@@ -2085,52 +2054,12 @@ GR = r"""
 # ---------------------------------------------------------------- Tweaks 2 layer (2026-12-14): the A / B options of the 14 redesigned sections
 SF = '"Source Serif 4",Georgia,serif'
 T2 = r"""
-/* ---------------------------------------------------------------- Tweaks 2 (2026-12-14): Option A / B per redesigned section */
-.ml-page .t2-opt{margin:28px 0 0}
-.ml-page .t2-opt+.t2-opt{margin-top:44px;padding-top:32px;border-top:2px dashed #d6c9b4}
-.ml-page .t2-opt>p.t2-opt__l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font-size:14px;font-weight:600;line-height:1.4;color:#5d626b}
-.ml-page .t2-opt>p.t2-opt__l b{padding:4px 10px;border-radius:6px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .ml-page ol[class*="t2-"],.ml-page ul[class*="t2-"],.ml-page [class*="t2-"] dl{margin:0;padding:0;list-style:none}
 .ml-page [class*="t2-"] li{margin:0}
 .ml-page [class*="t2-"] h3{margin:0;font-size:19px;line-height:1.25;color:#093257}
 .ml-page [class*="t2-"] p{margin:0;font-size:15px;line-height:1.55;color:#2e3647}
 .ml-page [class*="t2-"] a{text-decoration:none}
 .ml-page [class*="t2-"] .pt-tk{flex:none;color:var(--c,#52671c)}
-.ml-page .t2-btn{height:auto;min-height:52px;padding:12px 22px;white-space:normal;text-align:left;line-height:1.3}
-/* §2 A */
-.ml-page .t2-wa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
-.ml-page .t2-wa__txt p{margin:0 0 14px;font-size:16.5px;line-height:1.7}
-.ml-page .t2-wa__txt p:first-child{font-family:__SF__;font-size:clamp(20px,1.9cqw,24px);line-height:1.45;color:#093257}
-.ml-page .t2-wa__txt p:first-child b{color:#db4f35}
-.ml-page .t2-wa__txt p.t2-wa__go{margin:22px 0 0}
-.ml-page .t2-wa__glance{position:relative;padding:30px 26px 18px;border-radius:16px;background:#093257;overflow:hidden;box-shadow:0 20px 40px -26px rgba(9,50,87,.9)}
-.ml-page .t2-wa__glance::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_WHITE__ repeat-x 0 0/16px 12px;opacity:.22}
-.ml-page .t2-wa p.t2-wa__gl{margin:0 0 10px;font-family:__SF__;font-size:22px;font-weight:700;color:#fff}
-.ml-page .t2-wa dl>div{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
-.ml-page .t2-wa dt{display:contents}
-.ml-page .t2-wa dt svg{grid-row:1/3}
-.ml-page .t2-wa dt b{font-size:14px;font-weight:700;color:#f2b94b}
-.ml-page .t2-wa dd{grid-column:2;margin:2px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)}
-.ml-page .t2-wa__caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 0!important}
-.ml-page .t2-wa__caps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 14px;padding:20px 20px 22px;border-top:3px solid var(--c)}
-.ml-page .t2-wa__caps .klw-card{border-bottom-width:1px;border-bottom-color:#e9e0d2}
-.ml-page .t2-wa__n{font-family:__SF__;font-size:30px;font-weight:700;line-height:1;color:var(--c)}
-.ml-page .t2-wa__caps .pt-ic{justify-self:end}
-.ml-page .t2-wa__caps h3,.ml-page .t2-wa__caps p{grid-column:1/-1}
-/* §2 B */
-.ml-page .t2-wb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
-.ml-page .t2-wb__txt p{margin:0 0 14px;font-size:16px;line-height:1.7}
-.ml-page .t2-wb__txt p:last-child{margin-bottom:0}
-.ml-page .t2-wb__steps{display:grid;gap:12px}
-.ml-page .t2-wb__steps li{display:flex;align-items:center;gap:16px;margin-left:calc(var(--k)*32px);padding:16px 20px}
-.ml-page .t2-wb__steps small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ml-page .t2-wb__steps h3{margin:2px 0 4px;font-size:20px}
-.ml-page .t2-wb__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 0!important}
-.ml-page .t2-wb__facts li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 16px;border:1px solid #e9e0d2;border-left:4px solid var(--c);border-radius:12px;background:#fff}
-.ml-page .t2-wb__fi{grid-row:1/3;display:block}
-.ml-page .t2-wb__facts b{font-size:14px;color:var(--c)}
-.ml-page .t2-wb__facts li>span:last-child{grid-column:2;margin-top:2px;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .t2-wb~.t2-wb__facts+.pt-avail{margin-top:22px}
 /* §4 A */
 .ml-page .t2-fa{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;padding:4px 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
 .ml-page .t2-fa::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:#e9e0d2}
@@ -2147,110 +2076,7 @@ T2 = r"""
 .ml-page .t2-fa__go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);color:var(--c);transition:background .2s,color .2s}
 .ml-page .t2-fa__row:hover .t2-fa__go{background:var(--c);color:#fff}
 .ml-page .t2-fa__row:hover b{color:var(--c)}
-/* §4 B */
-.ml-page .t2-fb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
-.ml-page .t2-fb__hero{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px 30px 36px;border-radius:16px;background:#093257;color:#fff!important;overflow:hidden;box-shadow:0 20px 40px -26px rgba(9,50,87,.9);transition:transform .22s}
-.ml-page .t2-fb__hero:hover{transform:translateY(-3px)}
-.ml-page .t2-fb__hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_CORAL__ repeat-x 0 0/16px 12px;opacity:.5}
-.ml-page .t2-fb__star{padding:4px 12px;border-radius:99px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.ml-page .t2-fb__g{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f2b94b}
-.ml-page .t2-fb__hero b{font-family:__SF__;font-size:clamp(26px,2.4cqw,32px);line-height:1.15;color:#fff}
-.ml-page .t2-fb__hero p{font-size:16px;color:rgba(255,255,255,.88)}
-.ml-page .t2-fb__m{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
-.ml-page .t2-fb__m span{display:inline-flex;align-items:center;gap:6px}
-.ml-page .t2-fb__btn{display:inline-flex;align-items:center;gap:8px;margin-top:auto;height:48px;padding:0 22px;border-radius:10px;background:#fff;color:#093257;font-size:16px;font-weight:700}
-.ml-page .t2-fb__list{display:grid;grid-template-rows:repeat(5,1fr);gap:10px}
-.ml-page a.t2-fb__it.klw-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;height:100%;padding:12px 18px;border-bottom:1px solid #e9e0d2;border-left:4px solid var(--c);color:inherit;box-sizing:border-box}
-.ml-page .t2-fb__nm b{display:block;font-family:__SF__;font-size:18px;line-height:1.25;color:#093257}
-.ml-page .t2-fb__nm small{display:block;margin-top:2px;font-size:13.5px;color:#5d626b}
-.ml-page .t2-fb__ar{color:var(--c)}
-/* §5 A */
-.ml-page .t2-ca{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:start}
-.ml-page .t2-ca__tabs{display:grid;gap:8px}
-.ml-page .t2-ca__tab{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px;border:1px solid #e9e0d2;border-radius:14px;background:#fff;color:#093257;text-align:left;cursor:pointer;font:inherit;line-height:1.3;box-shadow:none;transition:background .2s,border-color .2s}
-.ml-page .t2-ca__tab b{display:block;font-family:__SF__;font-size:17px;line-height:1.25;color:#093257}
-.ml-page .t2-ca__tab small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:#5d626b}
-.ml-page .t2-ca__tab:hover,.ml-page .t2-ca__tab:focus{background:#fff;border-color:var(--c);color:#093257}
-.ml-page .t2-ca__tab[aria-selected="true"]{background:#093257;border-color:#093257;box-shadow:inset 5px 0 0 var(--c)}
-.ml-page .t2-ca__tab[aria-selected="true"] b{color:#fff}
-.ml-page .t2-ca__tab[aria-selected="true"] small{color:rgba(255,255,255,.75)}
-.ml-page .t2-ca__tab:focus-visible{outline:2px solid #db4f35;outline-offset:2px}
-.ml-page .t2-ca__p{padding:22px 24px 12px;border:1px solid #e9e0d2;border-top:3px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
-.ml-page .t2-ca__p[hidden]{display:none}
-.ml-page .t2-ca__p p.t2-ca__line{margin:0 0 10px;font-size:15.5px}
-.ml-page .t2-ca__p ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-.ml-page .t2-ca__c{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;height:100%;padding:12px 2px;border-top:1px solid #efe7da;color:inherit;box-sizing:border-box}
-.ml-page .t2-ca__c b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;color:#093257;transition:color .2s}
-.ml-page .t2-ca__c small{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:#5d626b}
-.ml-page .t2-ca__c:hover b{color:#db4f35}
-/* §5 B */
-.ml-page .t2-cb{columns:3;column-gap:16px}   /* columns, not a grid: the areas hold 6 to 9 courses, so a grid row leaves empty card feet */
-.ml-page .t2-cb__a{display:flex;flex-direction:column;margin:0 0 16px;padding:0;overflow:hidden;break-inside:avoid}
-.ml-page .t2-cb__h{display:flex;align-items:center;gap:12px;padding:16px 18px;background:color-mix(in srgb,var(--c) 9%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
-.ml-page .t2-cb__h h3{flex:1;font-size:18px}
-.ml-page .t2-cb__n{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:var(--c);color:#fff;font-size:14px;font-weight:800;box-sizing:border-box}
-.ml-page .t2-cb__a ul{padding:6px 18px 12px!important}
-.ml-page .t2-cb__c{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed #e4dacb;font-size:15px;font-weight:600;line-height:1.4;color:#093257!important;transition:color .2s}
-.ml-page .t2-cb__a li:first-child .t2-cb__c{border-top:0}
-.ml-page .t2-cb__c:hover{color:#db4f35!important}
-.ml-page .t2-dot{flex:none;width:9px;height:9px;border-radius:50%}
-.ml-page .t2-dot--f{background:#004a80}.ml-page .t2-dot--i{background:#52671c}.ml-page .t2-dot--a{background:#db4f35}
-.ml-page p.t2-cb__key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0 0;font-size:14px;font-weight:600;color:#5d626b}
-.ml-page .t2-cb__key span{display:inline-flex;align-items:center;gap:8px}
-/* §6 A: three columns stepping up (tops stepped, feet level) */
-.ml-page .t2-pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.ml-page .t2-pa>li{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.ml-page .t2-pa>li:nth-child(1){margin-top:96px}.ml-page .t2-pa>li:nth-child(2){margin-top:48px}
-.ml-page .t2-pa__top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--c);color:#fff}
-.ml-page .t2-pa__top span{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-.ml-page .t2-pa__top b{font-family:__SF__;font-size:20px;color:#fff}
-.ml-page .t2-pa__b{display:flex;flex:1;flex-direction:column;gap:12px;padding:18px 22px 22px}
-.ml-page .t2-pa__b p.t2-pa__x{font-family:__SF__;font-style:italic;font-size:16px;color:#5d626b}
-.ml-page .t2-pa__who{display:flex;align-items:center;gap:12px}
-.ml-page .t2-pa__who h3{font-size:21px}
-.ml-page .t2-pa__b p.t2-pa__sh{margin-top:4px;font-size:14px;font-weight:800;color:#093257}
-.ml-page .t2-pa__c{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #efe7da;font-size:15px;font-weight:600;line-height:1.35;color:#093257!important}
-.ml-page .t2-pa__c:hover{color:var(--c)!important}
-.ml-page .t2-pa__go{margin-top:auto;padding-top:6px}
-/* §6 B */
-.ml-page p.t2-pb__lg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;font-size:14px;color:#5d626b}
-.ml-page .t2-pb__lg b{color:#093257}
-.ml-page .t2-pb{display:grid;gap:14px}
-.ml-page .t2-pb>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center;padding:22px 24px}
-.ml-page .t2-pb__who{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.ml-page .t2-pb__h{display:flex;align-items:center;gap:12px}
-.ml-page .t2-pb__h h3{font-size:21px}
-.ml-page .t2-pb__path{display:flex;flex-direction:column;gap:12px}
-.ml-page .t2-pb__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ml-page .t2-pb__s{display:flex;align-items:center;gap:10px;height:100%;min-height:76px;padding:10px 30px 10px 32px;background:color-mix(in srgb,var(--c) 10%,#fff);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);font-size:15px;font-weight:700;line-height:1.3;color:#093257!important;box-sizing:border-box;transition:background .2s,color .2s}
-.ml-page .t2-pb__steps li:nth-child(2) .t2-pb__s{background:color-mix(in srgb,var(--c) 18%,#fff)}
-.ml-page .t2-pb__steps li:nth-child(3) .t2-pb__s{background:color-mix(in srgb,var(--c) 27%,#fff)}
-.ml-page .t2-pb__steps li:first-child .t2-pb__s{padding-left:18px;border-radius:10px 0 0 10px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
-.ml-page .t2-pb__steps .t2-pb__s:hover{background:var(--c);color:#fff!important}
-.ml-page .t2-pb__k{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:13.5px;font-weight:800}
-.ml-page .t2-pb__s:hover .t2-pb__k{background:#fff;color:var(--c)}
-.ml-page .t2-pb__go{align-self:flex-end}
-/* §7 A: four cards, the rows lined up across them (U14) */
-.ml-page .t2-ma{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,auto);column-gap:16px;row-gap:0}
-.ml-page .t2-ma>li{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;padding:0;overflow:hidden}
-.ml-page .t2-ma__h{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#0d3757}
-.ml-page .t2-ma__h b{font-family:__SF__;font-size:18px;line-height:1.2;color:#fff}
-.ml-page .t2-ma__r{padding:12px 18px;border-top:1px solid #efe7da;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .t2-ma__h+.t2-ma__r{border-top:0;padding-top:14px}
-.ml-page .t2-ma__r small{display:block;margin-bottom:4px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
-.ml-page .t2-ma__f{align-self:end;padding:12px 18px 18px}
-/* §7 B */
-.ml-page .t2-mb{display:grid;gap:14px}
-.ml-page .t2-mb>li{display:grid;grid-template-columns:minmax(0,5fr) 44px minmax(0,7fr);gap:18px;align-items:center}
-.ml-page .t2-mb p.t2-mb__q{font-family:__SF__;font-style:italic;font-size:clamp(18px,1.6cqw,21px);line-height:1.4;color:#093257}
-.ml-page .t2-mb__k{display:block;margin-bottom:4px;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#db4f35}
-.ml-page .t2-mb__ar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#093257;color:#fff}
-.ml-page .t2-mb__c{display:grid;gap:6px;padding:18px 20px;color:inherit}
-.ml-page .t2-mb__h{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
-.ml-page .t2-mb__h b{font-family:__SF__;font-size:19px;line-height:1.25;color:#093257}
-.ml-page .t2-mb__p{font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .t2-mb__c small{font-size:14px;line-height:1.5;color:#5d626b}
-.ml-page .t2-mb__c small b{color:#093257}
+
 /* §8 A */
 .ml-page .t2-ja{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .ml-page .t2-ja::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:2px;background:linear-gradient(90deg,#004a80,#52671c,#ce7e00,#039298,#093257);opacity:.45}
@@ -2264,29 +2090,9 @@ T2 = r"""
 .ml-page .t2-ja__oh h3{font-size:22px;color:#fff}
 .ml-page .t2-ja__oh p{margin-top:2px;font-size:14px;color:rgba(255,255,255,.75)}
 .ml-page .t2-ja__out ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0;padding:0;list-style:none}
-.ml-page .t2-ja__out li,.ml-page .t2-jb__out li,.ml-page .t2-da__x li,.ml-page .t2-db__x li,.ml-page .t2-aa li,.ml-page .t2-ab ul li,.ml-page .t2-xa li{display:flex;align-items:flex-start;gap:10px}
+.ml-page .t2-ja__out li,.ml-page .t2-ab ul li,.ml-page .t2-xa li{display:flex;align-items:flex-start;gap:10px}
 .ml-page .t2-ja__out li{font-size:15px;line-height:1.45;color:#fff}
 .ml-page .t2-ja__out .pt-tk{color:#f2b94b}
-/* §8 B */
-.ml-page .t2-jb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.ml-page .t2-jb__chev{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 30px 10px 34px;background:var(--c);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);box-sizing:border-box}
-.ml-page .t2-jb>li:first-child .t2-jb__chev{padding-left:20px;border-radius:12px 0 0 12px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
-.ml-page .t2-jb__chev span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:800}
-.ml-page .t2-jb__chev h3{font-size:19px;color:#fff}
-.ml-page .t2-jb>li>p{margin:14px 10px 0 20px}
-.ml-page .t2-jb__out{margin:28px 0 0;padding:24px 26px}
-.ml-page .t2-jb__out h3{margin-bottom:14px;font-size:21px}
-.ml-page .t2-jb__out ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.ml-page .t2-jb__out li{align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:99px;background:#f3eae0;font-size:15px;font-weight:600;line-height:1.35;color:#093257}
-.ml-page .t2-jb__out .pt-tk{color:#52671c}
-/* §9 A */
-.ml-page .t2-sa{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;padding:4px 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
-.ml-page .t2-sa::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:#e9e0d2}
-.ml-page .t2-sa>li{display:grid;grid-template-columns:44px auto minmax(0,1fr);gap:16px;align-items:start;margin:0 28px;padding:22px 0}
-.ml-page .t2-sa>li:not(:nth-child(3n+1)){border-top:1px solid #efe7da}
-.ml-page .t2-sa__n{font-family:__SF__;font-size:34px;font-weight:700;line-height:1;color:var(--c)}
-.ml-page .t2-sa__b small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ml-page .t2-sa__b h3{margin:4px 0;font-size:20px}
 /* §9 B */
 .ml-page .t2-sb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ml-page .t2-sb>li{display:flex;flex-direction:column;padding:20px 22px 24px;border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:16px;background:var(--tile);transition:transform .22s,box-shadow .22s}
@@ -2294,13 +2100,6 @@ T2 = r"""
 .ml-page .t2-sb__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
 .ml-page .t2-sb__top .pt-tag{margin:0}
 .ml-page .t2-sb h3{margin-bottom:6px;font-size:21px}
-/* §10 A */
-.ml-page .t2-aa{border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45);overflow:hidden}
-.ml-page .t2-aa__r{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px;align-items:center;padding:16px 24px 16px 20px;border-left:4px solid var(--c)}
-.ml-page .t2-aa__r+.t2-aa__r{border-top:1px solid #efe7da}
-.ml-page .t2-aa__h{display:flex;align-items:center;gap:12px}
-.ml-page .t2-aa ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
-.ml-page .t2-aa li{gap:8px;font-size:14.5px;line-height:1.45;color:#2e3647}
 /* §10 B */
 .ml-page .t2-ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ml-page .t2-ab>li{padding:0;overflow:hidden}
@@ -2316,7 +2115,7 @@ T2 = r"""
 .ml-page .t2-la__map .kti-map{width:100%;max-width:250px;margin:0}
 .ml-page .t2-la__map .km-label{display:none}
 .ml-page .t2-la__cities{display:grid;gap:10px}
-.ml-page .t2-la__cities li,.ml-page .t2-lb__map li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.ml-page .t2-la__cities li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .ml-page .t2-la__cities li{color:#fff}
 .ml-page .t2-la__cities svg{color:#f2b94b}
 .ml-page .t2-la__nums{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
@@ -2326,57 +2125,7 @@ T2 = r"""
 .ml-page .t2-la__pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px 0}
 .ml-page .t2-la__pts li+li{border-top:1px solid #efe7da}
 .ml-page .t2-la__pts h3{margin:2px 0 4px}
-/* §11 B */
-.ml-page .t2-lb__top{position:relative}
-.ml-page .t2-lb__ph{position:relative;aspect-ratio:3/1;border-radius:16px;overflow:hidden}
-.ml-page .t2-lb__ph picture,.ml-page .t2-lb__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .t2-lb__facts{position:absolute;left:20px;bottom:20px;display:flex;flex-wrap:wrap;gap:12px}
-.ml-page .t2-lb__f{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:14px;background:#fff;box-shadow:0 14px 30px -14px rgba(9,50,87,.55);font-size:14px;color:#5d626b}
-.ml-page .t2-lb__f b{display:block;margin-bottom:2px;font-family:__SF__;font-size:28px;line-height:1;color:#093257}
-.ml-page .t2-lb__row{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px;margin:16px 0 0}
-.ml-page .t2-lb__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ml-page .t2-lb__cards li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;padding:18px 20px}
-.ml-page .t2-lb__cards .pt-ic{grid-row:1/3}
-.ml-page .t2-lb__cards h3{margin:4px 0 4px}
-.ml-page .t2-lb__map{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
-.ml-page .t2-lb__map .kti-map{width:100%;max-width:210px;margin:0}
-.ml-page .t2-lb__map .km-label{display:none}
-.ml-page .t2-lb__map ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
-.ml-page .t2-lb__map li{color:#093257}
-.ml-page .t2-lb__map svg:not(.kti-map){color:#039298}
-/* §12 A */
-.ml-page .t2-da{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
-.ml-page .t2-da__tl{position:relative;display:grid;gap:14px;padding:0 0 0 64px!important}
-.ml-page .t2-da__tl::before{content:"";position:absolute;left:21px;top:28px;bottom:28px;width:2px;background:linear-gradient(180deg,#004a80,#52671c,#db4f35,#039298,#ce7e00);opacity:.45}
-.ml-page .t2-da__tl>li{position:relative;padding:16px 20px;border:1px solid #e9e0d2;border-left:3px solid var(--c);border-radius:14px;background:#fff}
-.ml-page .t2-da__n{position:absolute;left:-64px;top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--c);color:#fff;font-family:__SF__;font-size:19px;font-weight:700;box-shadow:0 0 0 6px #f9f5ee}
-.ml-page .t2-da__tl h3,.ml-page .t2-db h3{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-size:19px}
-.ml-page .t2-da__tl h3 svg,.ml-page .t2-db h3 svg{flex:none}
-.ml-page .t2-da__x{padding:24px 24px 22px}
-.ml-page .t2-da__xh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.ml-page .t2-da__xh h3{font-size:21px}
-.ml-page .t2-da__x ul{display:grid;gap:11px}
-.ml-page .t2-da__x li{font-size:15px;line-height:1.45;color:#2e3647}
-/* §12 B */
-.ml-page .t2-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45);overflow:hidden}
-.ml-page .t2-db::before{content:"";position:absolute;left:24px;right:24px;top:41px;height:2px;background:#e9e0d2}
-.ml-page .t2-db>li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:25px 20px 24px}
-.ml-page .t2-db>li+li{border-left:1px solid #efe7da}
-.ml-page .t2-db__n{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;margin-bottom:10px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;font-weight:800;box-shadow:0 0 0 5px #fff}
-.ml-page .t2-db__x{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 0}
-.ml-page .t2-db__x>p{margin:0 6px 0 0;font-family:__SF__;font-size:19px;font-weight:700;color:#093257}
-.ml-page .t2-db__x ul{display:contents}
-.ml-page .t2-db__x li{align-items:center;gap:8px;padding:8px 16px 8px 10px;border:1px solid #e9e0d2;border-radius:99px;background:#fff;font-size:14.5px;font-weight:600;line-height:1.35;color:#093257}
-/* §13 A */
-.ml-page .t2-fo3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ml-page .t2-fo{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:10px;padding:20px 22px}
-.ml-page .t2-fo__h{display:flex;align-items:center;gap:12px}
-.ml-page .t2-fo__h h3{font-size:20px}
-.ml-page .t2-fo p.t2-fo__d{font-family:__SF__;font-size:24px;font-weight:700;line-height:1.15;color:var(--c)}
-.ml-page .t2-fo__d small{margin-left:6px;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;color:#5d626b}
-.ml-page .t2-fo__bf small{display:block;margin-bottom:2px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
-.ml-page .t2-fo p.t2-fo__kb,.ml-page .t2-fr p.t2-fr__kb{display:flex;gap:8px;font-size:14.5px;font-weight:600;color:#093257}
-.ml-page .t2-fo p.t2-fo__kb{padding-top:12px;border-top:1px solid #efe7da}
+.ml-page .t2-fr p.t2-fr__kb{display:flex;gap:8px;font-size:14.5px;font-weight:600;color:#093257}
 /* §13 B */
 .ml-page .t2-fr3{display:grid;gap:12px}
 .ml-page .t2-fr{display:grid;grid-template-columns:180px minmax(0,1.3fr) minmax(0,auto) minmax(0,1.2fr);gap:22px;align-items:center;padding:0 22px 0 0;overflow:hidden}
@@ -2407,27 +2156,6 @@ T2 = r"""
 .ml-page .t2-xa__ways b{font-family:__SF__;font-size:18px;color:#093257}
 .ml-page .t2-xa__ways span:last-child{font-size:14.5px;line-height:1.45;color:#5d626b}
 .ml-page p.t2-xa__btn{display:flex;justify-content:center;margin:22px 0 0}
-/* §14 B */
-.ml-page .t2-xb{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.ml-page .t2-xb__hd{display:grid;grid-template-columns:1fr 1fr}
-.ml-page .t2-xb__hd>div{display:flex;align-items:center;gap:14px;padding:20px 24px;background:color-mix(in srgb,var(--c) 9%,#fff);border-bottom:2px solid var(--c)}
-.ml-page .t2-xb__hd>div+div{border-left:1px solid #efe7da}
-.ml-page .t2-xb__hd h3{font-size:21px}
-.ml-page .t2-xb__hd p{margin-top:2px;font-size:14px;line-height:1.45;color:#5d626b}
-.ml-page .t2-xb ol li{display:grid;grid-template-columns:1fr 1fr}
-.ml-page .t2-xb ol li>span{display:flex;align-items:flex-start;gap:10px;padding:14px 24px;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .t2-xb ol li+li>span{border-top:1px solid #efe7da}
-.ml-page .t2-xb ol li>span+span{border-left:1px solid #efe7da}
-.ml-page .t2-xb ol b{color:#093257}
-.ml-page .t2-xb__ways{position:relative;display:flex;align-items:center;gap:22px;margin:20px 0 0;padding:20px 24px 26px;border-radius:16px;background:#093257;overflow:hidden}
-.ml-page .t2-xb__ways::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_CORAL__ repeat-x 0 0/16px 12px;opacity:.5}
-.ml-page .t2-xb__ways p.t2-xb__wl{flex:none;max-width:150px;font-family:__SF__;font-size:19px;font-weight:700;line-height:1.25;color:#fff}
-.ml-page .t2-xb__ways ol{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.ml-page .t2-xb__ways li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.78)}
-.ml-page .t2-xb__ways li svg{flex:none}
-.ml-page .t2-xb__ways b{display:block;font-size:15px;color:#fff}
-.ml-page .t2-wbtn{flex:none;height:48px;background:#fff;color:#093257!important}
-.ml-page .t2-wbtn:hover{background:#f3eae0}
 /* §17 A: an icon head instead of the photo */
 .ml-page .t2-pa3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ml-page .t2-pc{display:flex;flex-direction:column;padding:0;overflow:hidden}
@@ -2436,21 +2164,10 @@ T2 = r"""
 .ml-page .t2-pc__pill{position:absolute;left:16px;top:16px;padding:4px 10px;border-radius:6px;background:#093257;color:#fff;font-size:12.5px;font-weight:700}
 .ml-page .t2-pc h3{margin:18px 22px 6px;font-size:21px}
 .ml-page .t2-pc dl{padding:0 22px 20px!important}
-.ml-page .t2-pc dl>div,.ml-page .t2-pd dl>div{padding:10px 0;border-top:1px solid #efe7da}
-.ml-page .t2-pc dt,.ml-page .t2-pd dt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
-.ml-page .t2-pc dt .pt-ic,.ml-page .t2-pd dt .pt-ic{padding:4px;border-radius:8px}
-.ml-page .t2-pc dd,.ml-page .t2-pd dd{margin:6px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
-/* §17 B */
-.ml-page .t2-pb3{display:grid;gap:16px}
-.ml-page .t2-pd{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding:0;overflow:hidden}
-.ml-page .t2-pd__side{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:26px 26px 34px;background:#093257}
-.ml-page .t2-pd__side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:__KEY_CORAL__ repeat-x 0 0/16px 12px;opacity:.5}
-.ml-page .t2-pd__pill{padding:4px 10px;border-radius:6px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:700}
-.ml-page .t2-pd__side h3{font-size:22px;color:#fff}
-.ml-page .t2-pd dl{display:grid;grid-template-columns:1fr 1fr;padding:8px 24px!important}
-.ml-page .t2-pd dl>div{padding:14px 14px}
-.ml-page .t2-pd dl>div:nth-child(-n+2){border-top:0}
-.ml-page .t2-pd dl>div:nth-child(even){border-left:1px solid #efe7da}
+.ml-page .t2-pc dl>div{padding:10px 0;border-top:1px solid #efe7da}
+.ml-page .t2-pc dt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
+.ml-page .t2-pc dt .pt-ic{padding:4px;border-radius:8px}
+.ml-page .t2-pc dd{margin:6px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
 /* §19 A */
 .ml-page .t2-ra{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;padding:4px 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
 .ml-page .t2-ra::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:#e9e0d2}
@@ -2462,78 +2179,252 @@ T2 = r"""
 .ml-page .t2-ra__go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:background .2s,color .2s}
 .ml-page .t2-ra__r:hover .t2-ra__go{background:var(--c);color:#fff}
 .ml-page .t2-ra__r:hover h3{color:var(--c)}
-/* §19 B */
-.ml-page .t2-rb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.ml-page a.t2-rb__t.klw-card{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;padding:24px 14px 20px;border-top:4px solid var(--c);border-bottom:1px solid #e9e0d2;text-align:center;color:inherit;box-sizing:border-box}
-.ml-page .t2-rb__t h3{font-size:17px}
-.ml-page .t2-rb__t p{font-size:14px;line-height:1.5;color:#5d626b}
-.ml-page .t2-rb__go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;font-size:14px;font-weight:700;color:var(--c)}
 /* ---------------- Tweaks 2 · narrower widths */
-@container klw (max-width:1150px){.ml-page .t2-rb{grid-template-columns:repeat(3,minmax(0,1fr))}
- .ml-page .t2-xb__ways{flex-wrap:wrap}.ml-page .t2-xb__ways p.t2-xb__wl{max-width:none;flex-basis:100%}.ml-page .t2-xb__ways ol{flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container klw (max-width:1000px){
- .ml-page .t2-wa__caps{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t2-wb__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ml-page .t2-cb{columns:2}
- .ml-page .t2-pa{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pa>li:nth-child(n){margin-top:0}
- .ml-page .t2-ma{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:16px}.ml-page .t2-ma>li{display:flex;flex-direction:column;grid-row:auto}.ml-page .t2-ma__f{margin-top:auto}
  .ml-page .t2-ja{grid-template-columns:minmax(0,1fr);gap:12px;padding-left:64px!important}.ml-page .t2-ja::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,#004a80,#52671c,#ce7e00,#039298,#093257)}
  .ml-page .t2-ja>li{display:block}.ml-page .t2-ja__n{position:absolute;left:-64px;top:50%;margin-top:-22px}.ml-page .t2-ja__c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left}.ml-page .t2-ja__c .pt-ic{grid-row:1/3}.ml-page .t2-ja__c h3{margin:0}
- .ml-page .t2-jb{grid-template-columns:minmax(0,1fr);gap:12px}.ml-page .t2-jb__chev,.ml-page .t2-jb>li:first-child .t2-jb__chev{clip-path:none;border-radius:12px;padding:10px 18px;min-height:0}.ml-page .t2-jb>li>p{margin:8px 0 0 4px}
  .ml-page .t2-sb{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ml-page .t2-aa ul{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t2-ab{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ml-page .t2-lb__row{grid-template-columns:minmax(0,1fr)}.ml-page .t2-lb__map{flex-direction:row;flex-wrap:wrap}.ml-page .t2-lb__map .kti-map{max-width:170px}
- .ml-page .t2-db{grid-template-columns:minmax(0,1fr)}.ml-page .t2-db::before{display:none}.ml-page .t2-db>li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 16px;padding:18px 20px}.ml-page .t2-db>li+li{border-left:0;border-top:1px solid #efe7da}.ml-page .t2-db__n{grid-row:1/3;margin:0}
- .ml-page .t2-fo3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-ab{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-page .t2-fr{grid-template-columns:160px minmax(0,1fr);row-gap:8px;padding:0 20px 0 0}.ml-page .t2-fr__t{grid-row:1/4}.ml-page .t2-fr__m{padding:16px 0 0}.ml-page .t2-fr p.t2-fr__kb{padding-bottom:16px}
  .ml-page .t2-xa__ways{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ml-page .t2-pa3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:900px){
- .ml-page .t2-wa,.ml-page .t2-wb,.ml-page .t2-fb,.ml-page .t2-ca,.ml-page .t2-la,.ml-page .t2-da{grid-template-columns:minmax(0,1fr)}
- .ml-page .t2-ca__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ml-page .t2-pb>li{grid-template-columns:minmax(0,1fr);gap:18px}
+ .ml-page .t2-la{grid-template-columns:minmax(0,1fr)}
  .ml-page .t2-ja__out{grid-template-columns:minmax(0,1fr)}
  .ml-page .t2-xa{grid-template-columns:minmax(0,1fr)}.ml-page .t2-xa__plus{display:none}.ml-page .t2-xa__s,.ml-page .t2-xa__c{padding:26px 24px}}
 @container klw (max-width:767px){
- .ml-page .t2-fa,.ml-page .t2-sa,.ml-page .t2-ra{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.ml-page .t2-fa::before,.ml-page .t2-sa::before,.ml-page .t2-ra::before{display:none}
- .ml-page .t2-fa>li:nth-child(n) .t2-fa__row,.ml-page .t2-sa>li:nth-child(n),.ml-page .t2-ra>li:nth-child(n){border-top:1px solid #efe7da}.ml-page .t2-fa>li:first-child .t2-fa__row,.ml-page .t2-sa>li:first-child,.ml-page .t2-ra>li:first-child{border-top:0}
- .ml-page .t2-mb>li{grid-template-columns:minmax(0,1fr);gap:10px}.ml-page .t2-mb__ar{display:none}
- .ml-page .t2-aa__r{grid-template-columns:minmax(0,1fr);gap:12px}
- .ml-page .t2-lb__ph{display:none}.ml-page .t2-lb__facts{position:static}
- .ml-page .t2-pb__steps{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pb__s,.ml-page .t2-pb__steps li:first-child .t2-pb__s{clip-path:none;border-radius:10px;padding:10px 16px;min-height:0}
- .ml-page .t2-xb__hd>div+div{border-left:0}
- .ml-page .t2-xb,.ml-page .t2-xb__hd,.ml-page .t2-xb ol,.ml-page .t2-xb ol li{display:contents}.ml-page .t2-xb{display:flex}
- .ml-page .t2-xb__hd>div:first-child{order:0}.ml-page .t2-xb ol li>span:first-child{order:1}.ml-page .t2-xb__hd>div:last-child{order:2}.ml-page .t2-xb ol li>span:last-child{order:3}
- .ml-page .t2-xb ol li>span{border-top:1px solid #efe7da!important;border-left:0!important}
- .ml-page .t2-pd{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pd dl{grid-template-columns:minmax(0,1fr)}.ml-page .t2-pd dl>div:nth-child(n){border-left:0;border-top:1px solid #efe7da;padding:12px 0}.ml-page .t2-pd dl>div:first-child{border-top:0}}
+ .ml-page .t2-fa,.ml-page .t2-ra{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.ml-page .t2-fa::before,.ml-page .t2-ra::before{display:none}
+ .ml-page .t2-fa>li:nth-child(n) .t2-fa__row,.ml-page .t2-ra>li:nth-child(n){border-top:1px solid #efe7da}.ml-page .t2-fa>li:first-child .t2-fa__row,.ml-page .t2-ra>li:first-child{border-top:0}
+ }
 @container klw (max-width:640px){
- .ml-page .t2-ca__p ul,.ml-page .t2-sb,.ml-page .t2-ab,.ml-page .t2-fo3,.ml-page .t2-pa3,.ml-page .t2-lb__cards,.ml-page .t2-ja__out ul{grid-template-columns:minmax(0,1fr)}
- .ml-page .t2-rb{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t2-xa__ways,.ml-page .t2-xb__ways ol{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ml-page .t2-wb__steps li{margin-left:calc(var(--k)*10px);padding:14px 16px}
- .ml-page .t2-fa>li,.ml-page .t2-ra>li{padding:0 18px;margin:0}.ml-page .t2-sa>li{margin:0 18px}
+ .ml-page .t2-sb,.ml-page .t2-ab,.ml-page .t2-pa3,.ml-page .t2-ja__out ul{grid-template-columns:minmax(0,1fr)}
+ .ml-page .t2-xa__ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .t2-fa>li,.ml-page .t2-ra>li{padding:0 18px;margin:0}
  .ml-page .t2-fr{grid-template-columns:minmax(0,1fr);padding:0}.ml-page .t2-fr__t{grid-row:auto;flex-direction:row;align-items:center}.ml-page .t2-fr__m,.ml-page .t2-fr__dl,.ml-page .t2-fr p.t2-fr__kb{padding-left:18px;padding-right:18px}.ml-page .t2-fr__m{padding-top:6px}}
-@container klw (max-width:640px){.ml-page .t2-cb{columns:1}}
 @container klw (max-width:560px){
- .ml-page .t2-wa__caps,.ml-page .t2-wb__facts,.ml-page .t2-ma,.ml-page .t2-ca__tabs,.ml-page .t2-aa ul{grid-template-columns:minmax(0,1fr)}
  .ml-page .t2-fa__row{grid-template-columns:40px minmax(0,1fr)}.ml-page .t2-fa__n{font-size:30px}.ml-page .t2-fa__go{display:none}
- .ml-page a.t2-fb__it.klw-card{grid-template-columns:auto minmax(0,1fr)}.ml-page .t2-fb__it .pt-lv{grid-column:2;justify-self:start}.ml-page .t2-fb__ar{display:none}.ml-page .t2-fb__hero{padding:24px 22px 32px}
- .ml-page .t2-sa>li{grid-template-columns:auto minmax(0,1fr)}.ml-page .t2-sa__n{display:none}
  .ml-page .t2-la__map{grid-template-columns:minmax(0,1fr)}.ml-page .t2-la__map .kti-map{max-width:220px;justify-self:center}.ml-page .t2-la__pts{padding:4px 18px!important}
  .ml-page .t2-ra__r{grid-template-columns:auto minmax(0,1fr)}.ml-page .t2-ra__go{display:none}
- .ml-page .t2-da__tl{padding-left:0!important}.ml-page .t2-da__tl::before{display:none}.ml-page .t2-da__n{position:static;margin:0 0 10px;width:36px;height:36px;font-size:16px;box-shadow:none}
  .ml-page .t2-ja{padding-left:0!important}.ml-page .t2-ja::before{display:none}.ml-page .t2-ja__n{position:static;margin:0 0 10px;box-shadow:none}
- .ml-page .t2-xb__ways{padding:20px 18px 26px}}
-@container klw (max-width:420px){.ml-page .t2-rb,.ml-page .t2-xa__ways,.ml-page .t2-xb__ways ol{grid-template-columns:minmax(0,1fr)}.ml-page .t2-fb__hero b{font-size:24px}
- .ml-page .t2-lb__facts{flex-direction:column}.ml-page .t2-wb__steps li{margin-left:0}}
+ }
+@container klw (max-width:420px){.ml-page .t2-xa__ways{grid-template-columns:minmax(0,1fr)}
+ }
 @container klw (min-width:641px){.ml-page .t2-pa3{row-gap:0}.ml-page .t2-pc{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.ml-page .t2-pc dl{display:contents}.ml-page .t2-pc dl>div{margin:0 22px}.ml-page .t2-pc dl>div:last-child{padding-bottom:20px}
  .ml-page .t2-pa3>li{margin-bottom:16px}}
 """.replace("__SF__", SF)
+XAW = "440px"   # §14: the measure that wraps every one of the ten items to two lines at 1440 and 1920 (measured, Tweaks 3)
+T3 = r"""
+/* ---------------------------------------------------------------- Tweaks 3 (2026-12-14): the option labels, the picks' fixes, the new t3 options */
+.ml-page .t2-opt{margin:28px 0 0}
+.ml-page .t2-opt+.t2-opt{margin-top:44px;padding-top:32px;border-top:2px dashed #d6c9b4}
+.ml-page .t2-opt>p.t2-opt__l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;font-size:14px;font-weight:600;line-height:1.4;color:#5d626b}
+.ml-page .t2-opt>p.t2-opt__l b{padding:4px 10px;border-radius:6px;background:#db4f35;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ml-page ol[class*="t3-"],.ml-page ul[class*="t3-"],.ml-page [class*="t3-"] ol,.ml-page [class*="t3-"] ul,.ml-page [class*="t3-"] dl{margin:0;padding:0;list-style:none}
+.ml-page [class*="t3-"] li{margin:0}
+.ml-page [class*="t3-"] .pt-tk{flex:none;color:var(--c,#52671c)}
+/* §8 journey (picked A): the heading over the outcomes, each outcome on one line (user) */
+.ml-page .t2-ja__out{grid-template-columns:minmax(0,1fr);gap:18px}
+.ml-page .t2-ja__out ul{gap:12px 32px}
+.ml-page .t2-ja__out li{white-space:nowrap}
+@container klw (max-width:1000px){.ml-page .t2-ja__out ul{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:560px){.ml-page .t2-ja__out li{white-space:normal}}
+/* §13 formats (picked B): the delivery pills and the key benefit right-aligned (user) */
+.ml-page .t2-fr p.t2-fr__dl{justify-self:end;text-align:right}
+.ml-page .t2-fr p.t2-fr__dl .pt-chip{margin:2px 0 2px 6px}
+.ml-page .t2-fr p.t2-fr__kb{justify-self:end;justify-content:flex-end;text-align:right}
+@container klw (max-width:640px){.ml-page .t2-fr p.t2-fr__dl,.ml-page .t2-fr p.t2-fr__kb{justify-self:stretch;justify-content:flex-start;text-align:left}.ml-page .t2-fr p.t2-fr__dl .pt-chip{margin:2px 6px 2px 0}}
+/* §14 custom (picked A): every check item two lines (user): one measure for all ten */
+.ml-page .t2-xa li>span{max-width:__XAW__}
+/* §2 A · three answers */
+.ml-page .t3-wq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ml-page .t3-wq>li{padding:22px 24px 24px}
+.ml-page .t3-wq__h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ml-page .t3-wq h3{margin:0;font-size:21px;color:#093257}
+.ml-page .t3-wq p{margin:0;font-size:15.5px;line-height:1.65;color:#2e3647}
+.ml-page .t3-wq p b{color:#093257}
+.ml-page .t3-wcap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;margin:16px 0 0;padding:16px 22px;border:1px solid #e9e0d2;border-radius:16px;background:#fff}
+.ml-page .t3-wcap p.t3-wcap__l{margin:0;max-width:110px;font-family:__SF__;font-size:18px;font-weight:700;line-height:1.25;color:#093257}
+.ml-page .t3-wcap ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ml-page .t3-wcap li{display:flex;align-items:flex-start;gap:12px;padding:4px 16px;border-left:1px solid #efe7da;font-size:14px;line-height:1.45;color:#5d626b}
+.ml-page .t3-wcap li b{display:block;font-size:15.5px;color:#093257}
+.ml-page .t3-wfx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 0 0!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff;overflow:hidden}
+.ml-page .t3-wfx>div{padding:16px 20px;border-top:1px solid #efe7da;border-left:1px solid #efe7da}
+.ml-page .t3-wfx>div:nth-child(-n+3){border-top:0}.ml-page .t3-wfx>div:nth-child(3n+1){border-left:0}
+.ml-page .t3-wfx dt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ml-page .t3-wfx dd{margin:6px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
+/* §2 B · colour mosaic */
+.ml-page .t3-wm{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:36px;align-items:center}
+.ml-page .t3-wm__mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ml-page .t3-wm__mosaic li{position:relative;display:flex;flex-direction:column;gap:6px;min-height:190px;padding:22px;border-radius:16px;background:var(--c);overflow:hidden}
+.ml-page .t3-wm__mosaic li:nth-child(2),.ml-page .t3-wm__mosaic li:nth-child(3){background:color-mix(in srgb,var(--c) 88%,#000)}
+.ml-page .t3-wm__mosaic small{position:absolute;right:18px;top:16px;font-family:__SF__;font-size:30px;font-weight:700;line-height:1;color:rgba(255,255,255,.35)}
+.ml-page .t3-wm__mosaic h3{margin:auto 0 0;font-family:__SF__;font-size:22px;line-height:1.2;color:#fff}
+.ml-page .t3-wm__mosaic p{margin:0;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+.ml-page .t3-wm__txt p{margin:0 0 14px;font-size:16px;line-height:1.7;color:#2e3647}
+.ml-page .t3-wm__txt p:last-child{margin:0}
+.ml-page .t3-wm__txt b{color:#093257}
+.ml-page .t3-wm__facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:24px 0 0!important;padding:16px 4px!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff}
+.ml-page .t3-wm__facts li{display:flex;flex-direction:column;gap:6px;padding:4px 16px;border-left:1px solid #efe7da}
+.ml-page .t3-wm__facts li:first-child{border-left:0}
+.ml-page .t3-wm__facts b{font-size:14px;color:var(--c)}
+.ml-page .t3-wm__facts span{font-size:14px;line-height:1.5;color:#2e3647}
+.ml-page .t3-wq~.pt-avail,.ml-page .t3-wm__facts+.pt-avail,.ml-page .t3-wfx+.pt-avail{margin-top:22px}
+/* §5 A · area rows with course pills */
+.ml-page .t3-cr{border:1px solid #e9e0d2;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45);overflow:hidden}
+.ml-page .t3-cr__r{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;padding:22px 24px;border-left:4px solid var(--c)}
+.ml-page .t3-cr__r+.t3-cr__r{border-top:1px solid #efe7da}
+.ml-page .t3-cr__h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ml-page .t3-cr__h h3{margin:0;font-size:19px;line-height:1.25;color:#093257}
+.ml-page .t3-cr__h small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--c)}
+.ml-page .t3-cr__a p{margin:0;font-size:14.5px;line-height:1.5;color:#5d626b}
+.ml-page .t3-cr ul{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
+.ml-page .t3-cr__c{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #e4dacb;border-radius:99px;background:#faf6f0;font-size:14.5px;font-weight:600;line-height:1.3;color:#093257!important;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.ml-page .t3-cr__c:hover{background:var(--c);border-color:var(--c);color:#fff!important}
+.ml-page .t3-lvd{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%}
+.ml-page .t3-lvd--f{background:#004a80}.ml-page .t3-lvd--i{background:#52671c}.ml-page .t3-lvd--a{background:#db4f35}
+.ml-page .t3-cr__c:hover .t3-lvd{box-shadow:0 0 0 2px #fff}
+.ml-page p.t3-key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:16px 0 0;font-size:14px;font-weight:600;color:#5d626b}
+.ml-page .t3-key span{display:inline-flex;align-items:center;gap:8px}
+/* §5 B · filter chips + course grid */
+.ml-page .t3-cf__chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ml-page .t3-cf__chip{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 16px;border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:99px;background:#fff;color:#093257;font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:none;transition:background .2s,color .2s,border-color .2s}
+.ml-page .t3-cf__chip span{padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-size:12.5px}
+.ml-page .t3-cf__chip:hover,.ml-page .t3-cf__chip:focus{background:#fff;border-color:var(--c);color:#093257}
+.ml-page .t3-cf__chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.ml-page .t3-cf__chip[aria-pressed="true"] span{background:rgba(255,255,255,.22);color:#fff}
+.ml-page .t3-cf__chip:focus-visible{outline:2px solid #db4f35;outline-offset:2px}
+.ml-page .t3-cf__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ml-page .t3-cf__g li[hidden]{display:none}
+.ml-page a.t3-cf__c.klw-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;height:100%;padding:14px 16px;border-bottom:1px solid #e9e0d2;border-top:3px solid var(--c);color:inherit;box-sizing:border-box}
+.ml-page .t3-cf__c small{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.ml-page .t3-cf__c b{margin-bottom:auto;padding-bottom:6px;font-size:15.5px;line-height:1.35;color:#093257}
+/* §6 A · level switcher */
+.ml-page .t3-ps__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ml-page .t3-ps__tab{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:14px 16px;border:1.5px solid #e9e0d2;border-radius:14px;background:#fff;color:#093257;text-align:left;font:inherit;line-height:1.3;cursor:pointer;box-shadow:none;transition:background .2s,border-color .2s}
+.ml-page .t3-ps__tab small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ml-page .t3-ps__tab b{display:block;margin-top:2px;font-family:__SF__;font-size:19px;color:#093257}
+.ml-page .t3-ps__tab:hover,.ml-page .t3-ps__tab:focus{background:#fff;border-color:var(--c);color:#093257}
+.ml-page .t3-ps__tab[aria-selected="true"]{background:var(--c);border-color:var(--c)}
+.ml-page .t3-ps__tab[aria-selected="true"] small{color:rgba(255,255,255,.8)}
+.ml-page .t3-ps__tab[aria-selected="true"] b{color:#fff}
+.ml-page .t3-ps__tab:focus-visible{outline:2px solid #db4f35;outline-offset:2px}
+.ml-page .t3-ps__p{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:28px;border:1px solid #e9e0d2;border-top:4px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45)}
+.ml-page .t3-ps__p[hidden]{display:none}
+.ml-page .t3-ps__who{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ml-page .t3-ps__who h3{margin:0;font-size:26px;line-height:1.2;color:#093257}
+.ml-page .t3-ps__who p{margin:0;font-size:15.5px;line-height:1.6;color:#2e3647}
+.ml-page .t3-ps__who p.t3-ps__x{padding-top:12px;border-top:1px solid #efe7da;font-family:__SF__;font-style:italic;font-size:16px;color:#5d626b}
+.ml-page .t3-ps__path p.t3-ps__h{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ml-page .t3-ps__path ol{position:relative}
+.ml-page .t3-ps__path ol::before{content:"";position:absolute;left:17px;top:28px;bottom:28px;width:2px;background:color-mix(in srgb,var(--c) 30%,#fff)}
+.ml-page .t3-ps__c{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;color:inherit;text-decoration:none}
+.ml-page .t3-ps__n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;box-shadow:0 0 0 5px #fff}
+.ml-page .t3-ps__t b{display:block;font-family:__SF__;font-size:18px;line-height:1.25;color:#093257;transition:color .2s}
+.ml-page .t3-ps__t small{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#5d626b}
+.ml-page .t3-ps__c:hover b{color:var(--c)}
+.ml-page .t3-ps__path .pt-go{margin:8px 0 0 50px}
+/* §6 B · pathway matrix */
+.ml-page .t3-pm{padding:0;overflow:hidden}
+.ml-page .t3-pm table{width:100%;margin:0;border-collapse:collapse;table-layout:fixed;border:0}
+.ml-page .t3-pm th,.ml-page .t3-pm td{padding:14px 18px;border:0;border-top:1px solid #efe7da;border-left:1px solid #efe7da;background:none;text-align:left;vertical-align:top;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t3-pm tr>:first-child{width:150px;border-left:0}
+.ml-page .t3-pm thead th{border-top:0;background:color-mix(in srgb,var(--c,#093257) 8%,#fff);border-bottom:3px solid var(--c,#e9e0d2)}
+.ml-page .t3-pm thead th:first-child,.ml-page .t3-pm tbody th{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b;vertical-align:middle}
+.ml-page .t3-pm__h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ml-page .t3-pm__h b{flex:1 1 140px;font-family:__SF__;font-size:19px;line-height:1.2;color:#093257}
+.ml-page .t3-pm__s{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:#093257;color:#fff;font-size:13px;font-weight:800;letter-spacing:0}
+.ml-page .t3-pm__c{display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:inherit;text-decoration:none}
+.ml-page .t3-pm__c b{font-size:15.5px;line-height:1.35;color:#093257;transition:color .2s}
+.ml-page .t3-pm__c:hover b{color:var(--c)}
+.ml-page .t3-pm__m{display:none}
+@container klw (max-width:900px){.ml-page .t3-pm{display:none}.ml-page .t3-pm__m{display:grid;gap:14px}
+ .ml-page .t3-pm__m>li{display:flex;flex-direction:column;gap:10px;padding:20px}.ml-page .t3-pm__m p{margin:0;font-size:15px;line-height:1.55;color:#2e3647}
+ .ml-page .t3-pm__m .t3-pm__c{flex-direction:row;align-items:center;padding:10px 0;border-top:1px solid #efe7da}.ml-page .t3-pm__m .t3-pm__s{flex:none;margin:0;background:var(--c)}}
+/* §7 A · big course cards 2 × 2 */
+.ml-page .t3-mq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ml-page .t3-mq>li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;padding:0;overflow:hidden}   /* the heads share a row, so the bodies start level (U14) */
+.ml-page .t3-mq__top{display:flex;align-items:center;gap:16px;padding:20px 24px;background:var(--c)}
+.ml-page .t3-mq__top b{display:block;margin-bottom:6px;font-family:__SF__;font-size:22px;line-height:1.2;color:#fff}
+.ml-page .t3-mq__b{display:flex;flex:1;flex-direction:column;gap:14px;padding:22px 24px 24px}
+.ml-page .t3-mq p.t3-mq__q{margin:0;font-family:__SF__;font-style:italic;font-size:19px;line-height:1.45;color:#093257}
+.ml-page .t3-mq__q small{display:block;margin-bottom:4px;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ml-page .t3-mq dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ml-page .t3-mq dt,.ml-page .t3-ma__p small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d626b}
+.ml-page .t3-mq dd{margin:4px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t3-mq__btn{align-self:flex-start;gap:8px;margin-top:auto;height:46px;padding:0 20px;background:#093257;color:#fff!important}
+.ml-page .t3-mq__btn:hover{background:var(--c)}
+/* §7 B · compare rows */
+.ml-page .t3-ma{display:grid;gap:10px}
+.ml-page .t3-ma__it{border:1px solid #e9e0d2;border-left:4px solid var(--c);border-radius:14px;background:#fff;box-shadow:0 14px 30px -26px rgba(9,50,87,.45);overflow:hidden}
+.ml-page h3.t3-ma__hh{margin:0;font-size:inherit}
+.ml-page .t3-ma__b{display:grid;grid-template-columns:auto minmax(0,1fr) auto 32px;align-items:center;gap:16px;width:100%;margin:0;padding:16px 20px;border:0;border-radius:0;background:#fff;color:#093257;text-align:left;font:inherit;line-height:1.35;cursor:pointer;box-shadow:none}
+.ml-page .t3-ma__b:hover,.ml-page .t3-ma__b:focus{background:#faf6f0;color:#093257}
+.ml-page .t3-ma__b:focus-visible{outline:2px solid #db4f35;outline-offset:-2px}
+.ml-page .t3-ma__t b{display:block;font-family:__SF__;font-size:20px;line-height:1.25;color:#093257}
+.ml-page .t3-ma__t small{display:block;margin-top:3px;font-size:14.5px;font-weight:500;line-height:1.45;color:#5d626b}
+.ml-page .t3-ma__ch{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:transform .25s}
+.ml-page .t3-ma__it.is-open .t3-ma__ch{transform:rotate(180deg)}
+.ml-page .t3-ma__p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:end;padding:4px 20px 20px 72px}
+.ml-page .t3-ma__p[hidden]{display:none}
+.ml-page .t3-ma__p p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#2e3647}
+/* §12 A · zig-zag */
+.ml-page .t3-dz{position:relative;display:grid;gap:0}
+.ml-page .t3-dz::before{content:"";position:absolute;left:50%;top:30px;bottom:30px;width:2px;margin-left:-1px;background:linear-gradient(180deg,#004a80,#52671c,#db4f35,#039298,#ce7e00);opacity:.45}
+.ml-page .t3-dz>li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;margin-top:-18px}
+.ml-page .t3-dz>li:first-child{margin-top:0}
+.ml-page .t3-dz__n{grid-column:2;grid-row:1;justify-self:center;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-family:__SF__;font-size:20px;font-weight:700;box-shadow:0 0 0 6px #f9f5ee;z-index:1}
+.ml-page .t3-dz__c{grid-row:1;display:flex;align-items:flex-start;gap:14px;padding:18px 20px}
+.ml-page .t3-dz--l .t3-dz__c{grid-column:1}.ml-page .t3-dz--r .t3-dz__c{grid-column:3}
+.ml-page .t3-dz__c small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ml-page .t3-dz__c h3{margin:2px 0 4px;font-size:20px;line-height:1.25;color:#093257}
+.ml-page .t3-dz__c p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t3-dx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:24px 0 0;padding:22px 26px;border:1px solid #e4dacb;border-radius:16px;background:#f3eae0}
+.ml-page .t3-dx p.t3-dx__h{margin:0;max-width:130px;font-family:__SF__;font-size:21px;font-weight:700;line-height:1.2;color:#093257}
+.ml-page .t3-dx ul,.ml-page .t3-dc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.ml-page .t3-dx li,.ml-page .t3-dc li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.45;color:#2e3647}
+.ml-page .t3-dx .pt-tk,.ml-page .t3-dc .pt-tk{color:#52671c}
+/* §12 B · number tiles */
+.ml-page .t3-dn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ml-page .t3-dn>li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 18px 22px;overflow:hidden}
+.ml-page .t3-dn__n{position:absolute;right:10px;top:2px;font-family:__SF__;font-size:68px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 45%,#fff)}
+.ml-page .t3-dn h3{margin:6px 0 0;font-size:20px;line-height:1.25;color:#093257}
+.ml-page .t3-dn p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
+.ml-page .t3-dc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:center;margin:18px 0 0;padding:24px 26px;border:1px solid color-mix(in srgb,#db4f35 22%,#fff);border-radius:16px;background:color-mix(in srgb,#db4f35 6%,#fff)}
+.ml-page .t3-dc__h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+.ml-page .t3-dc__h .pt-ic{grid-row:1/3}
+.ml-page .t3-dc__h h3{margin:0;font-size:22px;line-height:1.2;color:#093257}
+.ml-page .t3-dc__h p{margin:2px 0 0;font-size:14px;color:#5d626b}
+/* ---------------- Tweaks 3 · narrower widths */
+@container klw (max-width:1150px){.ml-page .t3-dn{grid-template-columns:repeat(3,minmax(0,1fr))}.ml-page .t3-wm__facts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.ml-page .t3-wm__facts li:nth-child(4){border-left:0}}
+@container klw (max-width:1000px){.ml-page .t3-wq{grid-template-columns:minmax(0,1fr)}.ml-page .t3-wcap{grid-template-columns:minmax(0,1fr)}.ml-page .t3-wcap p.t3-wcap__l{max-width:none}.ml-page .t3-wcap ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.ml-page .t3-wcap li:nth-child(3){border-left:0}
+ .ml-page .t3-cf__g{grid-template-columns:repeat(3,minmax(0,1fr))}.ml-page .t3-dc{grid-template-columns:minmax(0,1fr)}.ml-page .t3-ma__p{padding-left:20px}}
+@container klw (max-width:900px){.ml-page .t3-wm{grid-template-columns:minmax(0,1fr)}.ml-page .t3-cr__r{grid-template-columns:minmax(0,1fr);gap:14px}.ml-page .t3-ps__p{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px}
+ .ml-page .t3-dz::before{left:23px}.ml-page .t3-dz>li{grid-template-columns:46px minmax(0,1fr);gap:16px;margin-top:12px}.ml-page .t3-dz__n{grid-column:1}.ml-page .t3-dz--l .t3-dz__c,.ml-page .t3-dz--r .t3-dz__c{grid-column:2}.ml-page .t3-dz__n{box-shadow:0 0 0 5px #f9f5ee}
+ .ml-page .t3-dx{grid-template-columns:minmax(0,1fr);gap:14px}.ml-page .t3-dx p.t3-dx__h{max-width:none}}
+@container klw (max-width:767px){.ml-page .t3-wfx{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t3-wfx>div:nth-child(n){border-top:1px solid #efe7da;border-left:1px solid #efe7da}.ml-page .t3-wfx>div:nth-child(-n+2){border-top:0}.ml-page .t3-wfx>div:nth-child(2n+1){border-left:0}
+ .ml-page .t3-mq{grid-template-columns:minmax(0,1fr)}.ml-page .t3-cf__g{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t3-ps__tabs{grid-template-columns:minmax(0,1fr)}
+ .ml-page .t3-ma__b{grid-template-columns:auto minmax(0,1fr) 32px}.ml-page .t3-ma__b .pt-lv{display:none}.ml-page .t3-ma__p{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+ .ml-page .t3-dn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:640px){.ml-page .t3-wm__facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .t3-wm__facts li:nth-child(n){border-left:1px solid #efe7da}.ml-page .t3-wm__facts li:nth-child(2n+1){border-left:0}
+ .ml-page .t3-dx ul,.ml-page .t3-dc ul{grid-template-columns:minmax(0,1fr)}.ml-page .t3-mq dl{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:560px){.ml-page .t3-wcap ul,.ml-page .t3-wfx,.ml-page .t3-wm__mosaic,.ml-page .t3-cf__g,.ml-page .t3-dn{grid-template-columns:minmax(0,1fr)}.ml-page .t3-wcap li,.ml-page .t3-wfx>div:nth-child(n){border-left:0}.ml-page .t3-wcap li{padding:4px 0}.ml-page .t3-wfx>div:nth-child(n+2){border-top:1px solid #efe7da}
+ .ml-page .t3-wm__mosaic li{min-height:0}.ml-page .t3-wm__mosaic h3{margin-top:10px}.ml-page .t3-wm__facts{grid-template-columns:minmax(0,1fr);row-gap:0}.ml-page .t3-wm__facts li:nth-child(n){border-left:0;padding:10px 14px}.ml-page .t3-wm__facts li+li{border-top:1px solid #efe7da}
+ .ml-page .t3-ps__c{grid-template-columns:36px minmax(0,1fr)}.ml-page .t3-ps__c .pt-lv{grid-column:2;justify-self:start}.ml-page .t3-ps__path .pt-go{margin-left:0}.ml-page .t3-cr__r{padding:18px 16px}
+ .ml-page .t3-ma__b{grid-template-columns:minmax(0,1fr) 32px;padding:14px 16px}.ml-page .t3-ma__b .pt-ic{display:none}
+ .ml-page .t3-mq__top{padding:18px}.ml-page .t3-mq__b{padding:18px}.ml-page .t3-dx,.ml-page .t3-dc{padding:18px}}
+""".replace("__SF__", SF).replace("__XAW__", XAW)
 
 JS = r"""<script>
 (function(){
 if(window.mlT2)return;window.mlT2=1;
-/* Tweaks 2 · §5 option A: the area tabs */
+/* the tabs ([data-tabs]: §6 option A) */
 document.querySelectorAll('.ml-page [data-tabs]').forEach(function(w){var tb=[].slice.call(w.querySelectorAll('[role=tab]')),ps=w.querySelectorAll('[role=tabpanel]');
  tb.forEach(function(b,i){b.addEventListener('click',function(){tb.forEach(function(o,j){o.setAttribute('aria-selected',j===i?'true':'false');ps[j].hidden=j!==i;});});});});
+/* Tweaks 3 · §5 option B: the area filter; §7 option B: the compare rows (one open at a time) */
+document.querySelectorAll('.ml-page [data-filter]').forEach(function(w){var bs=[].slice.call(w.querySelectorAll('.t3-cf__chip')),it=w.querySelectorAll('.t3-cf__g>li');
+ bs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');bs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});it.forEach(function(li){li.hidden=f!=='all'&&li.getAttribute('data-a')!==f;});});});});
+document.querySelectorAll('.ml-page [data-acc]').forEach(function(w){var its=[].slice.call(w.children);its.forEach(function(it){it.querySelector('button').addEventListener('click',function(){var open=!it.classList.contains('is-open');
+ its.forEach(function(o){var on=o===it&&open;o.classList.toggle('is-open',on);o.querySelector('button').setAttribute('aria-expanded',on?'true':'false');o.lastElementChild.hidden=!on;});});});});
 })();
 (function(){
 if(window.mlInit)return;window.mlInit=1;
@@ -2568,7 +2459,7 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"

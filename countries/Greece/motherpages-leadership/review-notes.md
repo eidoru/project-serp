@@ -1,5 +1,43 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 3 · the picks, five new option pairs, CTA / leaves / FAQ / hero (2026-12-14, session *MP Leadership Training · Tweaks 2*)
+User: *"i don't like everything, except for: featured A, journey A (but each checked item must only be 1 line), skills B,
+applications B, local A, formats B (but right align the pills and the check items), custom A (each check item must wrap
+to 2 lines), practice A, related A. For the ones I don't like, find me other designs. CTA: Move pt-cpts gr-cpts below
+the hero buttons and remove pt-serv. Remove the leafy decorations. FAQ: Remove Still have a question Ask us Anything.
+Hero: Fix pt-htiles because it has a shadow inside a card inside a card."*
+Saved 37e43c108ec7a31f → b4cf9c36024db061 → **2ac1a89fd8d207e1** (fix: §7 A heads in a shared row, U14 at 768).
+`kti.layoutAt` (preview, signed in) **clean** at 320 / 375 / 768 / 1440 / 1920.
+
+- **Picks kept, the other options removed** (markup and CSS): featured A, journey A, skills B, applications B, local A,
+  formats B, custom A, practice A, related A (DESIGN.md → Section looks).
+  - Journey: the outcomes panel now has its heading on top and the six outcomes in two columns, one line each, measured
+    at 1920 / 1440 / 1024 / 768 (all `1`); phones (375) wrap, the line being wider than the screen.
+  - Formats: the delivery pills and the key benefit right-aligned at every width above 640 (phones: left, stacked).
+  - Custom: every item two lines, measured at 1920 / 1440 / 1024 / 768 (all `2`): a 440px text measure, and the one short
+    item lengthened to *"A robust, research-based core framework that every programme is built on."*; phones wrap to 3.
+- **New options** (t3-*; each different from the original, Tweaks 1, and both Tweaks 2 options):
+  | § | Option A | Option B |
+  |---|---|---|
+  | 2 what | Three answers: "What it is · Why it matters · What changes" cards; capabilities in one strip; the 6 facts in a 3 × 2 grid | Colour mosaic: the 4 capabilities as solid colour tiles beside the copy; the 6 facts in one white strip |
+  | 5 catalogue | Area rows: name, count and line left, the courses as pills with a level dot right; all visible | Filter + grid: area chips (All first) filter 44 compact course cards, 4 across |
+  | 6 pathways | Level switcher: 3 level buttons; the chosen audience left, its 3 courses as a numbered stepper right | Pathway matrix: a table, one column per audience, one row per step (stacked cards up to 900px) |
+  | 7 compare | Big 2 × 2 cards: solid colour head (course + level), "choose it when" in large italic, purpose, audience, a button | Compare rows: one bar per course with its purpose and level; open a bar for when to choose and who it is for |
+  | 12 delivery | Zig-zag: steps left and right of a centre line; the promises in a sand panel | Number tiles with large outlined numerals; the promises in a tinted card |
+- **CTA:** the 3 points moved under the CTA's two buttons (read as the CTA's buttons: the points are the CTA's); the 4
+  service points removed. **Leaves:** every olive sprig and corner branch removed (DESIGN.md). **FAQ:** the "Still have a
+  question? · Ask us anything" row removed. **Hero:** the fact tiles inside the white strip lost their own shadow
+  (Tweaks 1-era rule left on them).
+- **Photos:** §11 (local A) and §17 (practice A) now have no photo: IMG-02, IMG-03, IMG-04, IMG-05 leave Stage 4; the
+  page keeps IMG-01 (hero), BG-02 (CTA) and the BG-01 vignette slot.
+- **Learned:** this page's look only (DESIGN.md). Unsure, say "rule" to make them defaults: "no olive leaves on this
+  family's Greek layer"; "practice cards: icons, not photos".
+
+**Still open** (defaults in use):
+1. **Greece map borders**: default as drawn (geoBoundaries outline, 4 pins). → `DOMAIN.md` → *Map borders approved*.
+2. **CTA layout:** default copy left with the photo on the right. → this file.
+3. **Five option picks** (§2, §5, §6, §7, §12): no default; both options show until the next list says A or B.
+
 ## Tweaks 2 · 14 sections redesigned, options A / B (2026-12-14, session *MP Leadership Training · Tweaks 2*)
 User: *"Redesign ml-what · ml-featured · ml-catalogue · ml-pathways · ml-popular · ml-journey · ml-skills · ml-applications
 · ml-local · ml-delivery · ml-formats · ml-custom · ml-practice to use SVG icons instead of images · ml-related"*. No

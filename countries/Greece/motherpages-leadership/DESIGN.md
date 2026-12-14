@@ -35,7 +35,8 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
   narrowed text), never drawn scenery (U22):
   - **Greek key (meander)** as a thin pattern line: under the section-head bar or on the top edge of the tinted
     panels, the card bands' edges and the CTA's edge (CSS/SVG pattern, navy or coral at low opacity);
-  - **olive branches** (the mock-ups' own accent) as small SVG sprigs at a few section corners and either side of the
+  - ~~olive branches~~ **removed** (user, Tweaks 3, 2026-12-14: *"Remove the leafy decorations"*): no sprigs beside lines, no corner branches;
+    was: **olive branches** (the mock-ups' own accent) as small SVG sprigs at a few section corners and either side of the
     centred lines (§1 trust line slot, §15 line, §16 link, §20 row), olive `#52671C` at low opacity;
   - **classical touches in the icons and frames:** laurel wreaths round the hero fact tiles' or CTA points' icons where
     they fit, a column (Ionic) glyph among the Style D icons (e.g. §8 Organisation, §11), the Aegean blue / white of the
@@ -51,27 +52,27 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
 ## Section looks (from the mock-ups)
 | § | Look |
 |---|---|
-| 1 hero | light: eyebrow, serif H1 in two lines, bold subtitle, intro, 2 buttons; photo right; 4 fact tiles in a white strip under it |
-| 2 what is | copy left (3 paragraphs); right: 4 capability tiles in a row, then a 2 × 3 facts panel; a link with an arrow under it |
+| 1 hero | light: eyebrow, serif H1 in two lines, bold subtitle, intro, 2 buttons; photo right; 4 fact tiles in one white strip (the tiles flat inside it, no shadow of their own: Tweaks 3) |
+| 2 what is | **options on the draft (Tweaks 3)**: A three answer cards + capability strip + facts grid · B colour mosaic + facts strip |
 | 3 problems | 6 cards 3 × 2: tinted icon circle left, tag pill, bold 2-line problem, line, "Explore … →"; coloured foot line; card band |
-| 4 featured | 6 cards 3 × 2: icon, tag pill, course name, line; audience · level under it; "View course →"; coloured foot line |
-| 5 catalogue | the mock-up's **accordion**: one bar per area (icon, name, "<n> Courses" pill, chevron), the first open, one at a time; inside, a line and course cards 4-up (icon, name, line, "View course →"); a "44 leadership courses across 6 capability areas" note right of the H2 |
-| 6 pathways | 3 cards (blue · olive · coral): icon, title, level pill, line, "Your 3-step course pathway" with 3 numbered rows (level chip + course); "View recommended pathway →"; the level legend in a white strip under them |
-| 7 compare | a real table: 4 course columns with tinted heads (icon + name), row heads with icons, level chips in row 1; stacked cards on phones |
-| 8 journey | 5 step cards joined by a line through numbered circles (blue · olive · orange · teal · navy); "Leaders become better able to" card right (6 ticks) |
-| 9 skills | 6 cards 3 × 2 (icon left, stage tag, title, line); card band |
-| 10 applications | 6 function cards 3 × 2 (tinted icon circle, title, 4 bullets in the accent); a centred button row |
-| 11 Greek workplace | photo left, 4 cards 2 × 2 right; a white strip under: 2 fact tiles + the small map with its 4 cities (Q3) |
-| 12 delivery | 5 step cards with arrows between; "What you can expect" panel: navy label block left, ticks in 2 columns right |
-| 13 formats | a table (icon + format, duration, best for, delivery chips, key benefits); card band |
-| 14 standard vs customised | 2 panels (blue-ticked · green-ticked lists); a white strip with the 5 ways (icon, word, line); a centred button |
+| 4 featured | (Tweaks 3 pick, Tweaks 2 A) numbered index: 2 columns × 3 rows in one white panel, large serif numerals in the accent, tag, course, line, audience + level chip, a round arrow |
+| 5 catalogue | **options on the draft (Tweaks 3)**: A area rows with course pills · B filter chips + 44-card grid |
+| 6 pathways | **options on the draft (Tweaks 3)**: A level switcher (tabs) · B pathway matrix table |
+| 7 compare | **options on the draft (Tweaks 3)**: A big 2 × 2 cards with solid colour heads · B compare rows that open |
+| 8 journey | (Tweaks 3 pick, Tweaks 2 A) timeline across: 5 numbered stops on a coloured line, a centred card under each; outcomes in a navy panel, heading on top, 2 columns, **each outcome one line** (user; phones wrap) |
+| 9 skills | (Tweaks 3 pick, Tweaks 2 B) tinted tiles 3 × 2: each on a pale tile of its colour, stage tag + 60px icon on top, title, line; the card band under them |
+| 10 applications | (Tweaks 3 pick, Tweaks 2 B) navy-headed cards 3 × 2 (white icon + title on navy), 4 ticked uses; the centred button row |
+| 11 Greek workplace | (Tweaks 3 pick, Tweaks 2 A) map-led, **no photo**: navy panel with the map (250px), the 4 cities and 44 / 40; the 4 points as a list in a white panel |
+| 12 delivery | **options on the draft (Tweaks 3)**: A zig-zag steps + sand promises panel · B number tiles + tinted promises card |
+| 13 formats | (Tweaks 3 pick, Tweaks 2 B) time-block rows: duration in a solid accent block left, format + best for, then the delivery pills and the key benefit **right-aligned** (user); the card band |
+| 14 standard vs customised | (Tweaks 3 pick, Tweaks 2 A) split card: standard on navy, customised on white, a coral "+" between; **every item two lines** (text measure 440px; user); the 5 ways as cards; outline button |
 | 15 facilitators | 6 small cards in one row (icon, title, coloured foot line); an italic centred line between olive-branch accents |
 | 16 testimonials | 3 quote cards (coloured quote mark, quote, logo + name, coloured foot line); "Read all reviews →" |
-| 17 practice | 3 cards, each headed by a photo with the "Example programme" pill and the title on it; 4 labelled rows with icons |
+| 17 practice | (Tweaks 3 pick, Tweaks 2 A) **no photos** (user): each card headed by an 88px Style D icon on a pale tile (network · summit · cycle) with a faint Greek key, "Example programme" pill; 4 labelled rows lined up across the cards |
 | 18 insights | 5 cards in one row (tinted icon, title, line, coloured foot line) |
-| 19 related | 6 cards 3 × 2 (tinted icon circle left, title, line, "Explore … →") |
-| 20 FAQ | the starter's two columns of five (job guide); the mock-up's 4 groups set the order; a centred "Still have a question?" row |
-| 21 CTA | navy band over the Athens photo, centred: H2, line, 3 points, 2 buttons, 4 service points |
+| 19 related | (Tweaks 3 pick, Tweaks 2 A) link list: 2 columns × 3 rows in one white panel, icon, title, line, a round arrow |
+| 20 FAQ | the starter's two columns of five; no "Still have a question?" row (user, Tweaks 3) |
+| 21 CTA | navy band, copy left, the photo right; H2, line, 2 buttons, then the 3 points under the buttons; no service points (user, Tweaks 3) |
 | — enquiry | the Customized enquiry layout: navy panel + white form card (form 9422) |
 | footer | the site's own footer (Q8) |
 
