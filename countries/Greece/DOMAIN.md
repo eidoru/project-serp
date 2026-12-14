@@ -139,22 +139,22 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 2 (draft), 2026-12-14 |
+| Status | built 2026-12-14 (draft 9656) |
 | Page title (= H1) | Corporate Training Courses in Greece |
 | Live page URL | https://greece.knowlesti.com/corporate-training-courses-in-greece/ |
 | Live post ID | **47** (publish, title "Corporate Training Courses in Greece", slug `corporate-training-courses-in-greece`, modified 2026-08-06, 94 revisions, rawSha `0c047ca933b934f7`; read 2026-12-14); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-14): 1 toggle widget (14 tabs `#elementor-tab-title-1921` … `19214`, 281 links) + 3 text-editor widgets (the 40 places, generic prose, "we will get back to you in less than 1 working day", "give us a call", the Singapore office) + **WPForms**. No template set, Astra page-builder layout, full-width container, no sidebar, title and featured image disabled, no featured image. Yoast title "Corporate Training Courses in Greece", description *"Boost your team’s skills with premier corporate training in Greece…"*, no keyphrase, no breadcrumb title. Backup: `motherpages-corporate/live-page.json` (file sha caef121a9a43a8ef, REST `context=edit`) |
 | Draft slug | corporate-training-courses-in-greece-draft (free: no page of any status has it, 2026-12-14) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://greece.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **9656** (draft, slug `corporate-training-courses-in-greece-draft`, title "Corporate Training Courses in Greece (Draft)", created 2026-12-14 by `kti.elCreate`, template `elementor_header_footer`, Astra meta from 47; ONE Elementor HTML widget; Yoast title, description, keyphrase, breadcrumb set by `kti.seoMeta`) |
+| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=9656&action=edit |
+| Draft preview URL | https://greece.knowlesti.com/?page_id=9656&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (2026-12-14, product default 1: the look is the leadership page 5705, which has no form since its Tweaks 5, user 2026-12-14): no form, no enquiry section; every enquiry button opens the Contact page `/contact/` (34), as on the leadership page. ONE Elementor HTML widget. No form imported (section map Q7) |
 | Look | **the Greece leadership page, live 5705** (product default 1), read at build time from `motherpages-leadership/reference-5705.html` (its stylesheet as served, 2026-12-14; `motherpages-corporate/DESIGN.md`) |
 | Map | the country's one map in §11, as the leadership page (2026-12-14) |
 | Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-14): the same course set as Portugal, Mauritius, Seychelles and Nigeria, so their category names and lines are used; checked against the backup (every tab matches); 280/280 links 200 with content |
 | Final images | |
-| Featured image · Yoast | |
+| Featured image · Yoast | live 47: no featured image; Yoast title "Corporate Training Courses in Greece", description set, keyphrase and breadcrumb empty (2026-12-14) |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

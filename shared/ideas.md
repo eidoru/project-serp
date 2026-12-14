@@ -51,6 +51,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | 67 | `kti_mother.Mother` could list the corporate builder's own `mc-` classes that also exist in the renamed leadership CSS (a class collision drew a 15,000px coral line on the Mauritius draft, 2026-12-08) and fail the build on one | Mauritius corporate Tweaks 1, 2026-12-08 | **open** |
 | 68 | The leadership starter (`products/motherpages-leadership/tools/starter-build.py`) still builds the enquiry section with the form: drop it (`ENQ` → the Contact page, one HTML widget, as Greece's builder since Tweaks 5) at the next new country, as `LEADERSHIP-PAGE.md` → Form now says (user, 2026-12-14) | Greece leadership Tweaks 5, 2026-12-14 | **open** |
 | 69 | A `kti.trash(id)` helper for "remove the draft": on greece.knowlesti.com `kti.rest(…, {method: 'DELETE'})` (and `?_method=DELETE` through `kti.rest`) answered 404 *rest_no_route*; a plain `fetch` POST with `X-HTTP-Method-Override: DELETE` trashed the page. The helper should send that header, never `force=true` | Greece leadership push, 2026-12-14 | **open** |
+| 70 | `hub-catalogue.py` reads a theme footer's course links into the hub's last tab (Greece corporate, 2026-12-14: the 11 *Popular Courses* links of `.kgr-foot` became "Teamwork" courses, 19 instead of 8): stop the parse at the toggle widget's end (or skip `#colophon`). Worked round by hand in the catalogue | open |
 
 ## Done or dropped
 | # | Idea | Status |

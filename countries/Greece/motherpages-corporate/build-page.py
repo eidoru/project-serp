@@ -545,8 +545,13 @@ OWN = r"""
  .mc-page .mc-dir .pt-dir__c b{font-size:16.5px}}
 @container klw (max-width:420px){.mc-page .mc-dir .pt-dir__list{grid-auto-rows:104px}}
 /* §19: three related pages in one row (the leadership list has six in two columns) */
-.mc-page .t2-ra.mc-ra3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@container klw (max-width:900px){.mc-page .t2-ra.mc-ra3{grid-template-columns:1fr}}
+.mc-page .t2-ra.mc-ra3{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row}
+.mc-page .t2-ra.mc-ra3::before{display:none}
+.mc-page .t2-ra.mc-ra3>li{border-top:0!important;margin:0;padding:0 24px}
+.mc-page .t2-ra.mc-ra3>li+li{border-left:1px solid #efe7da}
+@container klw (max-width:900px){.mc-page .t2-ra.mc-ra3{grid-template-columns:minmax(0,1fr)}
+ .mc-page .t2-ra.mc-ra3>li{margin:0 22px;padding:0}
+ .mc-page .t2-ra.mc-ra3>li+li{border-left:0;border-top:1px solid #efe7da!important}}
 """
 for k, v in V.items():
     OWN = OWN.replace(f"@{k}@", v)
