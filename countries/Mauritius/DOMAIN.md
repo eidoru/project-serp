@@ -95,7 +95,7 @@ the Customized page 22194 · /about/ · /contact/.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (live, pushed) |
+| Status | done 2026-12-14 |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
 | Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |

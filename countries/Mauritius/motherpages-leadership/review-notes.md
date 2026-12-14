@@ -228,3 +228,14 @@ rounded card → 4:3, 1600×1200 · BG-01 CTA 0.92 (820) · 1.53 (1440) · 2.71 
 (the prompt places the people for a centred crop); BG-01 gets a real alt (a decorative `(empty)` label would be saved
 as the alt text). Nothing saved on the site this session.
 Still open: nothing (the next step is the user's: generate, upload, then "images uploaded").
+
+## Stage 4 photos in (2026-12-14) · same session
+User: *"I've uploaded the images."* `check-photos.py`: the 3 files right (names with image code `14qzhy`, `.webp`, exact
+sizes, under 400 KB); its only error is an old untracked `countries/Taiwan/map/taiwan-map-preview.png` (not this job's,
+left alone). One upload each: hero 31542, local 31541, CTA 31543. `kti.finalPhotos(7648, 'kti:mauritius-motherpages-leadership-images')`
+on live 7648: 9fff32295cef536a → 223058ef122536fe (3 swapped, Media Library alt text set, featured image = 31542,
+no stand-ins left, flushed), then IMG-02 `object-position:96% 45%` → `50% 45%` (`kti.edit`) → **cf0fba4d39876450**.
+**Final check** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): one H1, 10 FAQs closed, no stand-ins or
+placeholders, contact@knowlesti.sg only, meta description 132, `ogIsHero` (the new hero), 50 links: one 522 (the 5-day
+mastery course) re-checked 200; 768: the footer's 2×2 grid (on purpose since the push). Stage 4 done; Status `done 2026-12-14`.
+Still open: nothing.
