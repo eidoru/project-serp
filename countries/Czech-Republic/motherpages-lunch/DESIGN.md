@@ -60,8 +60,8 @@ pills).
 | Footer | the site's own footer (Astra / Elementor), as 5823 and 41 |
 
 ## Motifs (SVG / CSS, no images)
-- **Prague skyline line art** (castle, St Vitus spires, Charles Bridge arches) in thin gold strokes: the hero's lower
-  right corner behind the area cards' gap and the navy contact card's foot (the mock-ups' hero shows Prague Castle).
+- ~~Prague skyline line art~~: **not drawn** (Stage 2, 2026-12-14): `design-rules.md` U22 bans drawn skylines and
+  landmarks; Prague shows only in the photos (BG-02).
 - A thin tricolour rule (white · `czblue` · `#d7141a`, 3px) under the library H2, as the family's short red rule.
 - Area and help icons: SVG Style D (`shared/icons/`), filled in the area's colour.
 
@@ -73,3 +73,15 @@ As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. 
 Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity & Time (18) ·
 Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) · Mindset &
 Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). 232 in all.
+
+## As built (Stage 2, 2026-12-14; draft 9302)
+The page is Mauritius live 49 (the signed-off layout A) put into this look by `from-mauritius.py`. The wrapper's
+variables keep Mauritius's slot names with the Czech values (`VARS` above plus `red`, `red2`, `czblue`, `gold2`): `orange`
+= the family red, `sky` = the light accent on navy (Mauritius's turquoise slot) = gold `#f2b632` (the hero pill, the
+"At a Glance" pill, steps and chips on the navy card), `aqua` / `band` = light hover tints, `bg` = white. Panels: the
+library = cream (`#f8f0e3` → `#fbf6ee` → `#fdfaf5`), Get in Touch = sky (`#e2eef8` → `#eaf4fb` → `#f4f9fd`). A
+"Czech Republic layer" at the end of the style block holds the navy hero (deep → navy, a faint blue glow), the white H1
+with the gold second line (Merriweather 900, `clamp(32px,3.1cqi,46px)`, 2 lines at 1440), the gold tagline, red filled
+buttons and search button (submit too), the outlined white second button, the hero chips (3), the photo's long left fade
+(smootherstep to 55%) and foot fade, and the tricolour rule under the library H2. Card text, list items and labels stay
+Inter.

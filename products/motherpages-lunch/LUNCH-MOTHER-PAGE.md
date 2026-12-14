@@ -207,7 +207,12 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   build: `--faq 0` / `{faq: 0}`). **Done 2026-12-08 (Portugal):** the wrapper carries `data-faq="0"`, which `check-page.py`
   (also `--faq N`), `kti.lint` (kti 2026-12-08a, also `{faq: N}`) and `kti_starter.write_page` read, so every save path
   (`elCreate`, `elPut`, `edit`, `push`) checks it with no extra option. A page with no form (the user's call, Portugal):
-  ONE HTML widget, `check-page.py --no-form`. After the sign-off: `tools/starter-mockups.py`. The bullets below are for pages before
+  ONE HTML widget, `check-page.py --no-form`. After the sign-off: `tools/starter-mockups.py`. **A domain whose section map takes the signed-off
+  layout (Czech Republic, 2026-12-14: question 1 A, "the Mauritius / Portugal layout in the family look"):** no new
+  builder: copy the signed-off page as saved (Mauritius live 49, `kti.html` → `kti.toDisk`) and convert it with a
+  `P/from-mauritius.py` (Portugal's and Czech Republic's are the examples): the footer, talk links matched by name
+  (`talk-catalogue.md`), site links, stand-ins, form, words, fonts, a colour map (tints recomputed), and a short layer of
+  the domain's own look at the end of the style block. A record of the first paste, never re-run over tweaks. The bullets below are for pages before
   2026-12-08.
 - **The starter:** `products/motherpages-lunch/tools/starter-build.py` (made 2026-12-04 from Nigeria's builder, user:
   "Make the lunch mother page starter"). Copy it to `P/build-page.py` and change only the domain's own, as its docstring

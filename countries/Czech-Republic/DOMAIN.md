@@ -21,7 +21,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Page option field names | n/a (Astra meta, writable by REST, as Nigeria, Seychelles, Portugal) |
 | Revisions | on (leadership page 5823 has 21, 2026-12-14) |
 | WordPress | (not read) |
-| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), as the other Elementor domains (confirm at the first Stage 2); 5823 itself has the default template with the Astra page-builder layout |
+| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), as the other Elementor domains (confirmed 2026-12-14 on the lunch draft 9302); 5823 itself has the default template with the Astra page-builder layout |
 | Page options to set | template `elementor_header_footer` · Astra: page-builder layout, title disabled, no sidebar, featured image disabled (5823 has all four), as Nigeria |
 | Header position | top header (2026-12-14) |
 | Theme fonts loaded | Inter · Plus Jakarta Sans (home page); the 2026-12-10 pages load Merriweather themselves (2026-12-14) |
@@ -46,6 +46,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site logo | https://cz.knowlesti.com/wp-content/uploads/2024/04/cropped-cropped-cropped-cropped-knowles-logo-300x300-1-128x108.jpg |
 | Social | https://www.linkedin.com/company/knowles-training-institute · https://www.facebook.com/KnowlesTrainingInstitute |
 | Footer domain link text | cz.knowlesti.com |
+| Site footer | the Astra footer row holds the **global KTI footer** (`.kcz-foot`: logo, Quick Links, Course Categories, Contact Us, © 2026-2027), made 2026-12-10 outside this project: our pages use it (`data-site-footer`, no in-page footer) (2026-12-14) |
 
 ### Category pages and hub tabs
 (real category pages; hub `#tab-…` hashes where there is none)
@@ -110,15 +111,15 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake done 2026-12-14: section map approved (defaults); Stage 2 (build) next |
+| Status | built 2026-12-14 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Czech Republic |
 | Live page URL | https://cz.knowlesti.com/lunch-talks-in-czech-republic/ |
 | Live post ID | **86** (publish, title "Lunch Talks in Czech Republic", slug `lunch-talks-in-czech-republic`, modified 2024-05-20T05:33:10, 58 revisions, rawSha `96f15614760f75db`; read 2026-12-14); never edited until the user says "push to live" |
 | Live page builder | **Elementor** (edit mode builder; `_elementor_data` 104,809 chars) (2026-12-14): 8 text-editor, 8 heading, 3 image, 5 spacer, 19 button widgets + **2 WPForms** (a "Top 33" download form and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1019.96 against a struck price), "typically lasts for 60 to 90 minutes", "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", a keyword list; "For Booking: Call +65 6714 6663". No template set, Astra page-builder layout, full-width container, no sidebar, title and featured image disabled, no featured image, Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (file sha 33a879985df88c24, REST `context=edit`, as Mauritius) |
 | Draft slug | lunch-talks-in-czech-republic-draft (free: no page of any status has it, 2026-12-14) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://cz.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://cz.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **9302** (draft, "Lunch & Learn Talks in Czech Republic (Draft)", slug `lunch-talks-in-czech-republic-draft`; created 2026-12-14, Stage 2, `kti.elCreate`, layout from 86; three Elementor widgets: HTML · shortcode with form 9301 · HTML; template `elementor_header_footer`; Yoast set by `kti.seoMeta`; the site's own footer) |
+| Draft edit URL | https://cz.knowlesti.com/wp-admin/post.php?post=9302&action=edit |
+| Draft preview URL | https://cz.knowlesti.com/?page_id=9302&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **9301** "Lunch Talks Hub Enquiry (Czech Republic)" (2026-12-14, Stage 0 N6): the leadership form 9300 as re-exported (`shared/tools/.bridge/form-cz-reexport.json`) renamed (name, slug `lunch-talks-hub-enquiry-czech-republic`, subject *Lunch Talk Enquiry (Czech Republic)*, email heading "Lunch Talk Enquiry") → `form-cz-lunch.json`; named "Hub" because form 6629 already has the name "Lunch Talk Enquiry (Czech Republic)". Same fields (Name · Email · Contact Number `cz` · Message · Consent · reCAPTCHA · "Submit enquiry"), from Knowles Training Institute Czech Republic · clyde@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file (sha bbb89ddd73ebad08, `form-cz-lunch-reexport.json`). On no page yet. The other forms stay as they are |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-14): the same talk set as Mauritius and Portugal, so their hand-checked areas are used row by row (2 names tidied by hand: Health, Preventing Sexual Harassment in the Workplace); the same 232 links as the backup; all 232 answer 200 with content, no redirects (4 at a time, 2026-12-14) |
