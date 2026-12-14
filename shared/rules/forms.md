@@ -80,6 +80,13 @@ References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk
   text input in the field by the flag's width: the copy's "+248" was pushed out of its box and vanished), and copies the
   number field's font, line box, padding and height from the field itself at each fit, so it matches at every width
   whatever the page's form CSS. Example: `countries/Seychelles/motherpages-corporate/build-page.py` (`mcDialInit`).
+- **Forminator picks its own column layout, so measure the form card on a fresh load at the width** (Czech Republic lunch
+  mother page, Tweaks 1, 2026-12-14). Forminator sets `forminator-size--small` from the form's width **when it loads**:
+  wider forms show Name and Email side by side, narrower ones stack them (about 150px taller). A tab that was resized
+  after loading keeps the old layout, so a height measured there can be 70px or more off (Czech: on the resized tab the
+  form looked taller than its side card; on a fresh load at 1440 it was 70px shorter). Use `kti.layoutAt` (fresh frames)
+  or reload at each width before evening out the form against its side card (`design-rules.md` U28); scope spacing
+  changes to the width where the fields stack (`@container mltf (…)` on the page's form container).
 - Under the button: "We use your details only to respond to this enquiry. See our privacy policy." (link to the privacy
   page; leave the link out while the site has none).
 - **Lunch Talks** (§13): label "Enquiry Form" + "Tell us about your lunch talk." · the "We're here to help" panel

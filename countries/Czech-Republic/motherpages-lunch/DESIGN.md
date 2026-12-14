@@ -85,3 +85,11 @@ with the gold second line (Merriweather 900, `clamp(32px,3.1cqi,46px)`, 2 lines 
 buttons and search button (submit too), the outlined white second button, the hero chips (3), the photo's long left fade
 (smootherstep to 55%) and foot fade, and the tricolour rule under the library H2. Card text, list items and labels stay
 Inter.
+
+## Changed in review
+- **Tweaks 1 (user, 2026-12-14):** hero controls in three rows: search (navy submit button, so red is only the primary
+  action) · the two buttons one size (212 × 52px; stacked full width ≤1100px) · a gold small-caps meta line
+  `232 topics · 30–120 minutes · onsite, virtual or blended` (two lines ≤1100px) in place of the fact chips; no "Try:"
+  row; the badge is the hero's only pill. Get in Touch: H2 at the navy card's H3 size (Merriweather 800, max 36px) with a
+  muted 16px lead line. Navy card steps: gold connector line fading out, glow rings, lead-ins on their own line. Help
+  cards: no "Tailored to your team" tag on the middle card.

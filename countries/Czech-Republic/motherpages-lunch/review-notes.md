@@ -1,5 +1,41 @@
 # Czech Republic · Lunch mother page · review notes
 
+## Tweaks 1 (2026-12-14), draft 9302: 6955a7fbc553f6c0 → 7ca5198439f5489c → **c406aa1b93cbbfd6**
+The user's list (four areas + responsive + do-not-touch), applied by two `kti.edit` saves, flushed. Nothing on the page is
+a global or reusable Elementor widget: the draft is three widgets of its own (HTML · shortcode · HTML) holding our page
+markup; the form (9301) is this page's own, and every form change is page CSS under `.mlt-page .mlt-ecard`, so Forminator's
+own settings are unchanged. The site header and footer (Astra) were not touched.
+1. **Hero:** the "Try:" row and its four chips removed (its click script left in, harmless with no buttons). Both buttons
+   kept as they were (label, order, style) and made one size: 212 × 52px, padding 0 24px, in a two-column grid; on
+   `@container ≤1100px` (tablet, phone) they stack full width. Search submit button red → **navy** `var(--navy)` (hover
+   deep). The three stat chips → one gold small-caps line `232 topics · 30–120 minutes · onsite, virtual or blended`
+   (`.mlt-hmeta`, 15px 600, `all-small-caps`, .06em); on ≤1100px it breaks into two lines after "minutes" (the second
+   dot hidden). Left in the hero: three rows of controls and one pill (the badge).
+2. **Get in Touch:** the H2 set to the navy card's H3 values (Merriweather 800, `clamp(28px,2.6cqi,36px)`: 36px at
+   1440, line height 1.1, 12px below). New lead line under it (16px / 1.55, `var(--muted)`; the navy card's intro is
+   16px, not 15). Heights: on a fresh load at 1440/1920 Forminator puts Name and Email **side by side**, and the form card
+   came out ~70px shorter than the navy card, not taller (the first save's tighter spacing was undone in the second save). As saved: Forminator's own
+   spacing at desktop (white 820 vs navy 819px at 1920); where the fields stack beside the navy card (961–1100px, the enquiry
+   columns 1:1 there instead of 1.25:1) the inputs are 46px and Name→Email 8px apart (933 vs 937px at 1024). Fields,
+   required marks, reCAPTCHA and the submit button unchanged.
+3. **Steps:** a 2px gold line through the circle centres, fading out below step 3 (`.mlt-steps::before`); each circle
+   has a navy gap ring, a gold ring at 35% and a soft gold glow; the bold lead-ins on their own line; gap 12px. All
+   vertical. "Or start with a topic" unchanged.
+4. **"Tailored to your team" pill** (a `<span class="mlt-hx__tag">` in the middle card, not a heading) removed. Measured:
+   with the pill gone, "Need a customised topic?" sits **level** with the other two headings (2277px at 1440, 2345px at 1024),
+   so **no top padding was added** (it would have pushed it out of line). The cards stay one height at 1024 (417px each,
+   three columns) and stack into one column at 767px and below.
+
+Checks: `kti.edit` lint OK (form 9301) both saves · `layoutAt` (signed in, fresh frames) clean at 320 / 375 / 768 / 1024 /
+1440 / 1920: no sideways scroll, spill, outOfBox, deadSpace, formSide, textStarts · look checked at 1440 (hero, steps).
+
+Sorted: one-off for this page (review notes, `DESIGN.md`). The hero buttons stacking on tablets is this page's
+choice (the user's list) against `design-rules.md` U10 (pairs stay side by side until phones): say "rule" to make it one. Written
+for every product: `shared/rules/forms.md` → Around the form (Forminator's column layout depends on its width when it loads: measure on a fresh load).
+
+### Still open
+- Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word.
+
 ## Stage 2 · build (2026-12-14), draft 9302, sha 6955a7fbc553f6c0
 How it was made: the section map's layout A (approved 2026-12-14) is the signed-off Mauritius / Portugal lunch layout,
 so the first paste is **Mauritius live 49 as saved** (sha 731fe20b7fd8877a, every review tweak in it) put into the Czech
