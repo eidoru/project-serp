@@ -1,5 +1,25 @@
 # Czech Republic · Lunch mother page · review notes
 
+## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options
+User: *"The areas card look so out of place since they look sandwiched between the hero and the topics section. Can you
+suggest options how to display them differently?"* A redesign item: three options on the draft, one under the other,
+each with a dashed "Option" tag. The cards no longer overlap the hero's foot (the 84px pull-up and the hero's 132px foot
+padding are gone; the hero's navy gradient now sits on the whole hero section, so Option A's band continues it).
+- **A · inside the hero** (`#mlt-areas.mlt-aoA`, the original markup): under the copy and photo, after a thin divider, a
+  gold "Browse by area" label and the 8 cards as dark glass tiles (white icon squares, white names, coloured foot bars).
+  The hero and the areas are one navy block; the library follows directly.
+- **B · their own section** (`.mlt-aoB`): a white section with red eyebrow "Browse by area", navy H2 "Find a talk by area"
+  and a line ("Eight areas, 232 talks. Pick an area to see its talks in the library below."), the cards as now (white,
+  coloured foot bars), 4 × 2.
+- **C · a slim strip** (`.mlt-aoC`): one row of 8 compact tiles (round icon, name, count; a coloured underline on hover)
+  on white with a hairline under it, leading straight into the library; 4 × 2 on tablets, 2 columns on phones.
+Every copy filters the library on click (tested on C: Productivity & Time). Checks: lint OK · `layoutAt` clean at 320 /
+375 / 768 / 1024 / 1440 / 1920 · looked at 1440.
+
+### Still open
+- Pick: area cards A / B / C (or what to change).
+- Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word.
+
 ## Tweaks 1 (2026-12-14), draft 9302: 6955a7fbc553f6c0 → 7ca5198439f5489c → **c406aa1b93cbbfd6**
 The user's list (four areas + responsive + do-not-touch), applied by two `kti.edit` saves, flushed. Nothing on the page is
 a global or reusable Elementor widget: the draft is three widgets of its own (HTML · shortcode · HTML) holding our page
