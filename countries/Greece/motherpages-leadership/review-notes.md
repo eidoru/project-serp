@@ -1,5 +1,26 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 6 · the catalogue as the Seychelles course directory, hero button spacing (2026-12-14, session *MP Leadership Training · Tweaks 6*)
+User: *"Change the ml-catalogue to follow this look"* (a screenshot of the Seychelles leadership page 10624's *Browse All
+Leadership Courses*), then *"Also, increase the top padding of the hero buttons. It must have the same padding as the bottom
+padding."* Saved 1379cf3de39e8346 → e11b578a69c530b9 → **dc77d20985053c3f** (whole builds, `kti.elPut` + flush).
+`kti.layoutAt` (preview, signed in) **clean** at 320 / 375 / 768 / 1440 / 1920. By hand at 1440: chips (People &
+Performance 9, Change 7), search "crisis" 2, no match → message, reset → 44.
+
+- **§5 catalogue** = the Seychelles directory (`countries/Seychelles/motherpages-leadership/reference-10624.html`, `sl-`),
+  rebuilt as `gc-` in this page's look: area chips + search, "Showing n of 44 leadership courses", course cards 3 × 2 per
+  page (2 columns ≤900px, 1 column × 3 rows ≤600px, so 15 dots fit at 320), navy banners with the area pill, a Style D
+  icon per course (`GC_IC`, asserted for all 44) and a wave in the area colour lightened (sky and olive barely showed on
+  the navy), serif titles, coral "View course" and search button. Eyebrow "Course directory"; the lead as the screenshot.
+  Nigeria's area list, numbered list and pager (and their CSS) removed.
+- **Pager fix:** the reference script rounds the page count, so an area of 7 courses got 1 dot and the arrows could not
+  reach the 7th card; here a part page counts and the scroll's end is the last page (Change: 2 dots; All: 8). The live
+  Seychelles page 10624 still has that slip (not this job).
+- **Hero:** the space above the buttons 24 → 36px, the same as under them to the fact strip (36 / 36 at 1920 and 375).
+- **Learned / written down:** this site's look → `DESIGN.md` (§5 row, hero row). One-off otherwise; nothing for `rules/`.
+
+**Still open** (defaults in use): the Greece map borders (as drawn, `DOMAIN.md`); the CTA layout (copy left, photo right).
+
 ## Tweaks 5 · Nigeria's what / catalogue / compare / journey, pathways B, formats B, section padding, no enquiry section (2026-12-14, session *MP Leadership Training · Tweaks 5*)
 User: *"Replicate Nigeria's Mother Pages Leadership for ml-what · … for ml-catalogue · Option B for ml-pathways · … for ml-compare ·
 … for ml-journey · Option B for ml-formats, but the pills must be anchored to the bottom, not the description. Also, each

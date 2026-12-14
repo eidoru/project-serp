@@ -668,27 +668,59 @@ swap("what", f'<div class="klw-achieve"><div class="klw-intro"><p class="klw-eye
              f'<ul class="klw-cats2 ml-caps">{CAPS2}</ul></div><ul class="klw-strip klw-glass">{FACTS2}</ul>'
              f'<p class="klw-avail ml-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span></a></p>')
 
-# §5 catalogue · Nigeria's: the head with the course search on the right; the area list (All + the 6 areas) beside the numbered course
-# list, paged sideways (dots + arrows), filtered by area and by the search
-SIDE = (f'<li><button type="button" class="kaf-fb is-on" data-cat="all" aria-pressed="true">{I("list", 18)}<span>All leadership courses</span><b>{N}</b></button></li>'
-        + "".join(f'<li><button type="button" class="kaf-fb" data-cat="a{k + 1}" aria-pressed="false"{cv(t)}>{I(i, 18)}<span>{a["name"]}</span><b>{len(a["courses"])}</b></button></li>'
-                  for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC))))
-ROWS5, n5 = [], 0
-for k, a in enumerate(AREAS):
+# §5 catalogue · Tweaks 6 (user, 2026-12-14: "Change the ml-catalogue to follow this look", a screenshot of the Seychelles
+# leadership page 10624's "Browse All Leadership Courses": countries/Seychelles/motherpages-leadership/reference-10624.html, `sl-`):
+# area chips with the search beside them, "Showing n of 44", course cards 3 × 2 (a navy banner with the area pill, a round icon and
+# a wave in the area's colour; serif title, line, "View course", a chevron), paged sideways with arrows and page dots. Greek palette,
+# serif and Style D icons. Was (Tweaks 5): Nigeria's area list beside a numbered course list.
+CHIP = ["Foundations", "People &amp; Performance", "Communication", "Coaching", "Strategy", "Change"]   # short names of the six areas, in order
+assert len(CHIP) == len(AREAS)
+GC_IC = {   # one Style D icon per course (kti_cardart.ICONS), asserted complete
+ "Foundations of Leadership": "summit", "Transitioning to Leadership": "ladder", "Leadership Skills for New Managers": "compass",
+ "Building Your Leadership Identity": "fingerprint", "Team Building for New Leaders": "people", "Time Management for Leaders": "clock",
+ "Mindful Leadership": "sun", "Short Half Day Leadership": "hourglass",
+ "Leading High-Performance Teams": "trophy", "Performance Management": "gauge", "Delegation and Empowerment": "handshake",
+ "Leading Remote Teams": "monitor", "Leadership in Operations Management": "gears", "Leadership Training for Sales Managers": "target",
+ "Leadership in Retail Management": "storefront", "Leadership in Finance": "coins", "Leadership in IT": "database",
+ "Leadership Communication": "megaphone", "Leadership and Influence": "magnet", "Conflict Resolution for Leaders": "scales",
+ "Cross-Cultural Leadership": "globe", "Ethical Leadership": "balance", "Leadership in Marketing": "pie", "Leadership in Nonprofit Management": "heart",
+ "Coaching and Mentoring Skills": "chat", "Emotional Intelligence in Leadership": "mindset", "Leadership in Human Resources": "id-badge",
+ "Inclusive Leadership": "hand-raised", "Leadership in Diversity and Inclusion": "rainbow", "Women Leadership": "star",
+ "Leadership in Education Administration": "cap",
+ "Strategic Leadership": "chess", "Intensive 5 Full Days Leadership Mastery": "calendar", "Leadership in Sustainable Business": "plant",
+ "Leadership in Healthcare Administration": "stethoscope", "Leadership in Sports Management": "medal", "Leadership in Creative Industries": "palette",
+ "Change Management and Leadership": "cycle", "Adaptive Leadership": "puzzle", "Transformational Leadership": "butterfly",
+ "Crisis Leadership": "lifebuoy", "Leadership in Crisis Management": "shield-alert", "Leadership in Digital Transformation": "network",
+ "Innovation and Leadership": "bulb"}
+assert set(GC_IC) == set(COURSES), set(COURSES) ^ set(GC_IC)
+assert all(v in ca.ICONS for v in GC_IC.values()), [v for v in GC_IC.values() if v not in ca.ICONS]
+def hc(t, light=0):
+    h = (ca.mix(TONE[t], "#FFFFFF", light) if light else TONE[t]).lstrip("#")
+    return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+WAVE = ('<svg class="gc-cc__wave" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        '<path d="M0 13C55 3 115 1 168 8s97 15 132 7V22H0z" fill="currentColor"/></svg>')
+CHIPS6 = (f'<button type="button" class="gc-chip is-on" data-g="all" aria-pressed="true">All Courses</button>'
+          + "".join(f'<button type="button" class="gc-chip" data-g="a{k + 1}" aria-pressed="false" style="--hc:{hc(t)}">{nm}</button>'
+                    for k, (nm, (i, t)) in enumerate(zip(CHIP, AREA_IC))))
+CARDS6 = []
+for k, (a, (ai, t)) in enumerate(zip(AREAS, AREA_IC)):
     for c in a["courses"]:
-        n5 += 1
-        ROWS5.append(f'<li data-cat="a{k + 1}">' + ext(c["url"], f'<span class="kaf-n">{n5:02d}</span><span class="kaf-t">{c["name"]}</span>{I("arrow", 16)}')
-                     .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
-assert n5 == N
-swap("catalogue", f'<div class="kaf-headrow kaf-headrow--search">'
-     + head("Explore by capability", two("Browse all", "leadership courses"),
-            f"Explore every leadership course we run in {COUNTRY}. Choose a capability area or search, then open any course to see its objectives, outline and delivery options.")
-     + f'<div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="ml-q">Search the {N} leadership courses</label><span class="kaf-sform__ic">{I("search", 18)}</span>'
-       f'<input id="ml-q" class="kaf-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div></div>'
-       f'<div class="kaf-all"><ul class="kaf-side" aria-label="Capability areas">{SIDE}</ul>'
-       f'<div class="kaf-listwrap"><ol class="kaf-list" tabindex="0" aria-label="Leadership courses">{"".join(ROWS5)}</ol>'
-       f'<div class="ml-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows ml-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>'
-       f'<p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div></div>')
+        inner = (f'<span class="gc-cc__ban"><span class="gc-cc__pill">{I(ai, 14)}{CHIP[k]}</span>'
+                 f'<span class="gc-cc__ic">{sd(GC_IC[c["name"]], 38, "#FFFFFF", ca.mix(TONE[t], "#FFFFFF", 0.45), "#2A4A68")}</span>{WAVE}</span>'
+                 f'<span class="gc-cc__b"><b>{c["name"]}</b><small>{c["line"]}</small><em>View course</em>{I("chevr", 20).replace("<svg ", "<svg class=\"gc-cc__go\" ", 1)}</span>')
+        CARDS6.append(f'<li data-g="a{k + 1}">' + ext(c["url"], inner, "gc-cc")
+                      .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" style="--hc:{hc(t)};--hw:{hc(t, .3)}" ', 1) + "</li>")
+assert len(CARDS6) == N
+swap("catalogue", head("Course directory", two("Browse all", "leadership courses"),
+                       f"Explore all {N} leadership courses in {COUNTRY}, organised by capability area. Choose an area, then use the arrows to see more.")
+     + f'<div class="gc-tools"><div class="gc-chips" role="group" aria-label="Filter by capability area">{CHIPS6}</div>'
+       f'<form class="gc-search" role="search"><label class="gc-sr" for="ml-q">Search the {N} leadership courses</label>{I("search", 19)}'
+       f'<input id="ml-q" class="gc-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div>'
+       f'<p class="gc-status" aria-live="polite">Showing <b class="gc-count">{N}</b> of {N} leadership courses</p>'
+       f'<p class="gc-empty" hidden>No course matches your search. <button type="button" class="gc-reset">Show all {N} courses</button></p>'
+       f'<ul class="gc-track" tabindex="0" aria-label="Leadership courses">{"".join(CARDS6)}</ul>'
+       f'<div class="gc-nav"><button type="button" class="gc-prev" aria-label="Previous courses" disabled>{I("chevl", 20)}</button>'
+       f'<span class="gc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="gc-next" aria-label="Next courses">{I("chevr", 20)}</button></div>')
 
 # §6 pathways · Tweaks 4 B picked (user): one road 1–9 in three coloured stretches
 p4B = ('<p class="t4-pr__cap">One road from first-time leader to senior leader: start at the step that fits.</p><div class="t4-pr">' + "".join(
@@ -906,19 +938,6 @@ body:has(.ml-page){overflow-x:clip}
  .ml-page .kaf-fcs,.ml-page .ml-g5{grid-template-columns:minmax(0,1fr)}
 }
 /* ---------------------------------------------------------------- Tweaks 4 (user, 2026-12-02) */
-/* catalogue: the pager under the list (dots + arrows); the area list a little taller so 8 rows of two-line names still fit */
-.ml-page .kaf-side{gap:8px;padding:12px}
-.ml-page .ml-pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
-.ml-page .ml-pager .kaf-status{margin:0}
-.ml-page .kaf-list{scroll-padding-left:2px}   /* snap to the list's own 2px padding: All and every area start at the same spot */
-.ml-page .ml-arr{display:flex;align-items:center;gap:16px}
-.ml-page .ml-pager.is-one .ml-arr{visibility:hidden}
-.ml-page .ml-dots{display:flex;align-items:center;gap:8px}
-.ml-page .ml-pager .ml-dots button{box-sizing:content-box;width:9px;height:9px;padding:8px;background-clip:content-box!important;border:0;border-radius:99px;background:#e2d8c6;cursor:pointer;transform:none;transition:width .25s,background .25s}
-.ml-page .ml-pager .ml-dots button:hover{background:#b8a98e;transform:none}
-.ml-page .ml-pager .ml-dots button.is-on{width:30px;background:#032949}
-.ml-page .ml-dots{gap:0!important}
-@container klw (max-width:640px){.ml-page .ml-pager{flex-direction:column;gap:6px}.ml-page .ml-pager .kaf-status{text-align:center}}
 /* what is: four capability cards, number and icon on top, a coloured top edge */
 .ml-page .ml-caps{gap:14px}
 .ml-page .ml-cap{display:flex;flex-direction:column;padding:20px 20px 22px;border:1px solid #dcd6cc;border-top:4px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(3,41,73,.5)}
@@ -2322,6 +2341,64 @@ T6 = ("\n/* Tweaks 5 follow-up: the compare cards' heads always two lines (user:
       f".ml-page .klw-ccard__h b{{max-width:{CCW};min-height:2.5em}}\n") + "\n/* Tweaks 5 follow-up: one solid tone per section, never the same as its neighbours (user) */\n" + "".join(
     f".ml-page.klw #ml-{i}{{background:{BGT[t]}!important;background-image:none!important}}\n" for i, t in SECBG.items())
 
+# ---- Tweaks 6 (user, 2026-12-14): §5 = the Seychelles leadership page's course directory (`sl-` in reference-10624.html) as `gc-`,
+# in this page's palette (navy banners, the area's colour in the wave, the pill icon and the chip; coral search button and links; serif titles)
+T7 = r"""
+/* ---------------------------------------------------------------- Tweaks 6 (2026-12-14): §5 course directory (the user's screenshot) */
+.ml-page .gc-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ml-page .gc-tools{display:flex;align-items:center;gap:16px;margin:22px 0 12px}
+.ml-page .gc-chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0;padding:2px}
+.ml-page .gc-chips::-webkit-scrollbar{display:none}
+.ml-page .gc-chip{flex:none;white-space:nowrap;margin:0;padding:8px 14px;border:1px solid #d6dcc4;border-radius:999px;background:#fff;color:#093257;font:700 13px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.ml-page .gc-chip:hover{transform:translateY(-2px);border-color:rgb(var(--hc,9,50,87));background:#fff;color:#093257}
+.ml-page .gc-chip.is-on,.ml-page .gc-chip.is-on:hover{background:#093257;border-color:#093257;color:#fff}
+.ml-page .gc-search{display:flex;align-items:center;flex:1 1 260px;min-width:260px;max-width:380px;margin:0 0 0 auto;height:50px;border:1px solid #d6dcc4;border-radius:12px;background:#fff;box-shadow:0 10px 24px -18px rgba(9,50,87,.45);overflow:hidden}
+.ml-page .gc-search:focus-within{border-color:#093257;box-shadow:0 0 0 3px rgba(9,50,87,.14)}
+.ml-page .gc-search>svg{flex:0 0 auto;width:44px;color:#5d626b}
+.ml-page .gc-search input.gc-q{flex:1;min-width:0;height:100%;margin:0;padding:0 8px 0 0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font:500 15px/1.2 Inter,sans-serif;color:#2e3647}
+.ml-page .gc-search button{flex:none;height:calc(100% - 10px);margin:5px;padding:0 20px;border:0;border-radius:9px;background:#db4f35;color:#fff;font:700 14.5px/1 Inter,sans-serif;text-transform:none;letter-spacing:0;cursor:pointer;transition:background .2s}
+.ml-page .gc-search button:hover{background:#b93b24}
+.ml-page p.gc-status{margin:0 0 12px;font-size:14px;color:#5d626b}
+.ml-page .gc-status b{color:#093257}
+.ml-page p.gc-empty{margin:4px 0 12px;padding:16px 18px;border:1px dashed #b9c29b;border-radius:14px;background:#fff;color:#2e3647;font-size:15px}
+.ml-page .gc-empty[hidden]{display:none}
+.ml-page .gc-reset{margin:0 0 0 6px;padding:0;border:0;background:none;color:#db4f35;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.ml-page .gc-track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 36px) / 3);gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:4px 2px 14px;list-style:none}
+.ml-page .gc-track.is-one{grid-template-rows:auto}
+.ml-page .gc-track::-webkit-scrollbar{display:none}
+.ml-page .gc-track li{min-width:0;margin:0;padding:0;scroll-snap-align:start}
+.ml-page .gc-track li::before{content:none}
+.ml-page .gc-track li[hidden]{display:none}
+.ml-page a.gc-cc{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #e3dccf;border-radius:16px;background:#fff;color:inherit;text-decoration:none!important;box-shadow:0 10px 24px -16px rgba(9,50,87,.3);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.ml-page a.gc-cc:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(var(--hc),.55);border-color:rgba(var(--hc),.45)}
+.ml-page .gc-cc__ban{position:relative;display:grid;place-items:center;height:118px;overflow:hidden;background:linear-gradient(135deg,#072845 0,#0d3757 55%,rgb(var(--hc)) 160%)}
+.ml-page .gc-cc__ic{position:relative;z-index:1;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 0 8px rgba(255,255,255,.06)}
+.ml-page .gc-cc__wave{position:absolute;left:-10%;bottom:-6px;width:120%;height:34px;color:rgba(var(--hw),.55)}   /* the area colour lightened: sky and olive barely showed on the navy */
+.ml-page .gc-cc__pill{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:4px 10px 4px 7px;border-radius:999px;background:rgba(255,255,255,.93);color:#093257;font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+.ml-page .gc-cc__pill svg{flex:none;color:rgb(var(--hc))}
+.ml-page .gc-cc__b{position:relative;display:flex;flex-direction:column;flex:1 1 auto;padding:16px 44px 16px 18px}
+.ml-page .gc-cc__b b{font-family:__SF__;font-size:17px;font-weight:700;line-height:1.3;color:#093257}
+.ml-page .gc-cc__b small{margin-top:6px;font-size:13.5px;line-height:1.5;color:#5d626b}
+.ml-page .gc-cc__b em{margin-top:auto;padding-top:12px;font-style:normal;font-weight:700;font-size:13.5px;color:#db4f35}
+.ml-page .gc-cc__go{position:absolute;right:14px;top:50%;color:#093257;transition:transform .2s}
+.ml-page a.gc-cc:hover .gc-cc__go{transform:translateX(3px)}
+.ml-page .gc-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.ml-page .gc-nav.is-one{display:none}
+.ml-page .gc-prev,.ml-page .gc-next{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid #d6dcc4;border-radius:12px;background:#fff;color:#093257;cursor:pointer;box-shadow:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.ml-page .gc-prev:hover:not(:disabled),.ml-page .gc-next:hover:not(:disabled){background:#093257;border-color:#093257;color:#fff;transform:translateY(-2px)}
+.ml-page .gc-prev:disabled,.ml-page .gc-next:disabled{opacity:.4;cursor:default}
+.ml-page .gc-dots{display:flex;align-items:center;gap:8px}
+.ml-page .gc-pdot{width:10px;height:10px;margin:0;padding:0;border:0;border-radius:999px;background:#c9cfb4;cursor:pointer;box-shadow:none;transition:width .35s ease,background .35s ease}
+.ml-page .gc-pdot.is-on{width:28px;background:#093257}
+/* Tweaks 6 (user: "increase the top padding of the hero buttons. It must have the same padding as the bottom padding"): the gap above
+   the buttons = the gap under them to the fact strip (its margin-top, 36px); was 24px */
+.ml-page .pt-hero .pt-btns{margin-top:36px}
+@container klw (max-width:960px){.ml-page .gc-tools{flex-direction:column;align-items:stretch;gap:12px}.ml-page .gc-search{order:-1;flex:none;width:100%;min-width:0;max-width:560px;margin:0}}
+@container klw (max-width:900px){.ml-page .gc-track{grid-auto-columns:calc((100% - 18px) / 2)}}
+@container klw (max-width:600px){.ml-page .gc-track{grid-auto-columns:100%;grid-template-rows:repeat(3,auto)}.ml-page .gc-nav{gap:10px}.ml-page .gc-dots{gap:4px;min-width:0}
+ .ml-page .gc-pdot{width:6px;height:6px}.ml-page .gc-pdot.is-on{width:16px}.ml-page .gc-prev,.ml-page .gc-next{width:40px;height:40px}}
+""".replace("__SF__", SF)
+
 JS = r"""<script>
 (function(){
 if(window.mlInit)return;window.mlInit=1;
@@ -2329,30 +2406,27 @@ var faqs=document.querySelectorAll('.ml-page details.klw-faq');
 faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ml-page a[href^="#ml-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
  e.preventDefault();var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});});
-/* the catalogue (Tweaks 5, the reference build's): area filter, search, sideways pages with dots and arrows */
-/* wide (the list box is as tall as the area list): every area keeps the All-courses grid, 8 equal rows, so each course is the same
-   size and in the same slots; narrow (the list takes its own height): only as many equal rows as the courses shown need, so
-   the pager follows straight after them (user, 2026-12-02) */
-var list=document.querySelector('.ml-page .kaf-list');if(!list)return;
-var items=[].slice.call(list.children),btns=[].slice.call(document.querySelectorAll('.ml-page .kaf-fb')),q=document.querySelector('.ml-page .kaf-q'),
- cnt=document.querySelector('.ml-page .kaf-count'),empty=document.querySelector('.ml-page .kaf-empty'),dots=document.querySelector('.ml-page .ml-dots'),pager=document.querySelector('.ml-page .ml-pager'),
- lp=document.querySelector('.ml-page .kaf-lprev'),ln=document.querySelector('.ml-page .kaf-lnext'),cat='all';
-function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+10))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+10))+1);if(dots.children.length!==tot){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
- b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+10),behavior:'smooth'});});dots.appendChild(b);}}
- [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});
- lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
-function step(d){list.scrollBy({left:d*(list.clientWidth+10),behavior:'smooth'});}
-var shown=0;
-/* 6 rows here (the reference: 8 beside its 10 area buttons; this page has 7, so 8 rows were too low for two-line names, Tweaks 5); narrow: 8, as the reference (6 rows made 8 page dots, too wide at 320px) */
-var R=6;function rows(){var wide=list.closest('.klw').clientWidth>900,r=R;if(!wide){var li=items.filter(function(x){return !x.hidden;})[0],cols=li?Math.max(1,Math.round((list.clientWidth+10)/(li.offsetWidth+10))):1;r=Math.min(8,Math.max(1,Math.ceil(shown/cols)));}list.style.gridTemplateRows=wide?'repeat('+R+',minmax(0,1fr))':'repeat('+r+',minmax(57px,1fr))';}
-function apply(){var t=(q.value||'').toLowerCase().trim(),n=0;items.forEach(function(li){var ok=(cat==='all'||li.getAttribute('data-cat')===cat)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);li.hidden=!ok;if(ok)n++;});
- shown=n;rows();list.scrollLeft=0;cnt.textContent=n;empty.hidden=n!==0;
- btns.forEach(function(b){var on=b.getAttribute('data-cat')===cat;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});pages();}
-lp.addEventListener('click',function(){step(-1);});ln.addEventListener('click',function(){step(1);});list.addEventListener('scroll',pages);window.addEventListener('resize',function(){rows();pages();});
-btns.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');apply();});});
-q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e.preventDefault();apply();});
-document.querySelector('.ml-page .kaf-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
-apply();
+/* the catalogue (Tweaks 6, the user's screenshot): area chips, search, sideways pages of 3 × 2 cards with dots and arrows; a part page counts
+   as a page and the scroll's end is the last page (7 courses = 2 pages: the reference rounded to 1) */
+var tr=document.querySelector('.ml-page .gc-track');if(!tr)return;
+var root=tr.closest('.klw-sec'),items=[].slice.call(tr.children),chips=[].slice.call(root.querySelectorAll('.gc-chip')),q=root.querySelector('.gc-q'),
+ cnt=root.querySelector('.gc-count'),em=root.querySelector('.gc-empty'),dots=root.querySelector('.gc-dots'),nav=root.querySelector('.gc-nav'),
+ pv=root.querySelector('.gc-prev'),nx=root.querySelector('.gc-next'),g='all',nd=-1;
+function gap(){return parseFloat(getComputedStyle(tr).columnGap)||16;}
+function pages(){var w=tr.clientWidth;if(!w)return;var gp=gap(),tot=Math.max(1,Math.ceil((tr.scrollWidth+gp)/(w+gp)-.05)),end=tr.scrollLeft>=tr.scrollWidth-w-2,cur=end?tot:Math.min(tot,Math.round(tr.scrollLeft/(w+gp))+1);
+ if(nd!==tot){nd=tot;dots.innerHTML='';for(var k=0;k<tot;k++){var b=document.createElement('button');b.type='button';b.className='gc-pdot';b.setAttribute('aria-label','Page '+(k+1));b.setAttribute('data-p',k);
+  b.addEventListener('click',function(){tr.scrollTo({left:+this.getAttribute('data-p')*(tr.clientWidth+gap()),behavior:'smooth'});});dots.appendChild(b);}}
+ [].forEach.call(dots.children,function(b,k){var on=k===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});
+ pv.disabled=cur===1;nx.disabled=cur===tot;nav.classList.toggle('is-one',tot===1);}
+function apply(){var n=0,s=(q.value||'').trim().toLowerCase();items.forEach(function(li){var ok=(g==='all'||li.getAttribute('data-g')===g)&&(!s||li.textContent.toLowerCase().indexOf(s)!==-1);li.hidden=!ok;if(ok)n++;});
+ tr.classList.toggle('is-one',n<=3);cnt.textContent=n;em.hidden=n!==0;tr.scrollLeft=0;
+ chips.forEach(function(c){var on=c.getAttribute('data-g')===g;c.classList.toggle('is-on',on);c.setAttribute('aria-pressed',on?'true':'false');});nd=-1;pages();}
+chips.forEach(function(c){c.addEventListener('click',function(){g=c.getAttribute('data-g');q.value='';apply();});});
+q.form.addEventListener('submit',function(e){e.preventDefault();g='all';apply();});q.addEventListener('input',function(){g='all';apply();});
+root.querySelector('.gc-reset').addEventListener('click',function(){q.value='';g='all';apply();});
+function step(d){tr.scrollBy({left:d*(tr.clientWidth+gap()),behavior:'smooth'});}
+pv.addEventListener('click',function(){step(-1);});nx.addEventListener('click',function(){step(1);});
+tr.addEventListener('scroll',pages);window.addEventListener('resize',function(){nd=-1;pages();});apply();
 })();
 (function(){
 if(window.mlDialInit)return;window.mlDialInit=1;
@@ -2376,7 +2450,7 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5 + T6).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5 + T6 + T7).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"
