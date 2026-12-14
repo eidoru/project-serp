@@ -104,3 +104,38 @@ otherwise; note any other answer here with its date.
   page. A later leadership job here starts from this part (the backup in `live-page.json` is from 2026-12-14).
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | intake 2026-12-14: section map written, waits for the user's answers |
+| Page title (= H1) | Lunch & Learn Talks in Czech Republic |
+| Live page URL | https://cz.knowlesti.com/lunch-talks-in-czech-republic/ |
+| Live post ID | **86** (publish, title "Lunch Talks in Czech Republic", slug `lunch-talks-in-czech-republic`, modified 2024-05-20T05:33:10, 58 revisions, rawSha `96f15614760f75db`; read 2026-12-14); never edited until the user says "push to live" |
+| Live page builder | **Elementor** (edit mode builder; `_elementor_data` 104,809 chars) (2026-12-14): 8 text-editor, 8 heading, 3 image, 5 spacer, 19 button widgets + **2 WPForms** (a "Top 33" download form and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1019.96 against a struck price), "typically lasts for 60 to 90 minutes", "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", a keyword list; "For Booking: Call +65 6714 6663". No template set, Astra page-builder layout, full-width container, no sidebar, title and featured image disabled, no featured image, Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (file sha 33a879985df88c24, REST `context=edit`, as Mauritius) |
+| Draft slug | lunch-talks-in-czech-republic-draft (free: no page of any status has it, 2026-12-14) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://cz.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://cz.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **9301** "Lunch Talks Hub Enquiry (Czech Republic)" (2026-12-14, Stage 0 N6): the leadership form 9300 as re-exported (`shared/tools/.bridge/form-cz-reexport.json`) renamed (name, slug `lunch-talks-hub-enquiry-czech-republic`, subject *Lunch Talk Enquiry (Czech Republic)*, email heading "Lunch Talk Enquiry") → `form-cz-lunch.json`; named "Hub" because form 6629 already has the name "Lunch Talk Enquiry (Czech Republic)". Same fields (Name · Email · Contact Number `cz` · Message · Consent · reCAPTCHA · "Submit enquiry"), from Knowles Training Institute Czech Republic · clyde@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file (sha bbb89ddd73ebad08, `form-cz-lunch-reexport.json`). On no page yet. The other forms stay as they are |
+| Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-14): the same talk set as Mauritius and Portugal, so their hand-checked areas are used row by row (2 names tidied by hand: Health, Preventing Sexual Harassment in the Workplace); the same 232 links as the backup; all 232 answer 200 with content, no redirects (4 at a time, 2026-12-14) |
+| Theme | **the mock-ups' structure in the domain's family look** (user, 2026-12-14: *"Use the finished Leadership/Corporate Mother Pages as inspiration for the design look"*): Merriweather + Inter, navy `#122e4d`, red `#b3162f`, teal `#11707a`, gold `#f2b632` / `#c27f0c`, cream and sky bands, as leadership 5823 and corporate 41 → `motherpages-lunch/DESIGN.md` |
+| Map | none (the lunch mock-ups show no map, 2026-12-14) |
+| Published figures | home page (2026-12-14): "1500+ Courses", "500+ Organisations (Trained)", "10+ Locations Across Czech Republic", FAQ "Lunch talks are shorter sessions of 30 to 120 minutes" and "Groups of 1 to 25 participants"; the hub: 232 talks, "60 to 90 minutes", "60 minutes long", longer 2, 3 or 4 hours. "50,000+ professionals trained" is published nowhere |
+| Stand-ins (this page) | hero **59** (`2024/04/Corporate-Lunch-and-Learn-Lunch-Time-Talks-Czech-Republic.png`, 2560×1707: four colleagues at a lunch table, no text) · facts backdrop **6639** (Prague castle and bridge, 1600×1067); neither is on 5823 (9263, 9271) or 41 (9294, 9297) (2026-12-14) |
+| Final images | |
+| Featured image · Yoast | live 86: no featured image; Yoast title, description, keyphrase empty (2026-12-14) |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-14 (user, Intake command): *"/motherpages-lunch Czech Republic Use the finished Leadership/Corporate Mother
+  Pages as inspiration for the design look."*: the 2 mock-ups (`~/Downloads/Czech Republic Mother Pages Lunch
+  Talks/1.png, 2.png`) copied to `motherpages-lunch/templates/` (`new-country.py add-product lunch-mother --templates`),
+  sliced (6 slices); the look from 5823 and 41 (`DESIGN.md`).
+- 2026-12-14: draft **9282** "Lunch Talks in Czech Republic (Update Draft 2026-12-10)" (255 KB `wp:html`, `.klt`, made
+  with the 2026-12-10 rebuilds outside this project) is not ours: left alone (section map, question 11).
+
+---

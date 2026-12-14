@@ -1,0 +1,75 @@
+# Czech Republic design system (cz.knowlesti.com) · Lunch Mother Page
+
+The current look only. Written at Stage 1, 2026-12-14. Two sources (user, Intake command 2026-12-14: *"Use the finished
+Leadership/Corporate Mother Pages as inspiration for the design look"*):
+- **Structure and parts:** this page's **own lunch mock-ups** (`templates/template-1.png`, `template-2.png`, from
+  `~/Downloads/Czech Republic Mother Pages Lunch Talks/`; slices in `templates/sections/`): the same six parts as
+  Portugal and Mauritius (`products/motherpages-lunch/rules/lunch-mother-checklist.md`), and, by default, the signed-off
+  lunch layout those two pages reached in review (8 areas, area cards in the hero, the directory list, the facts band;
+  `countries/Mauritius/motherpages-lunch/DESIGN.md` → Changed in review). Section map → open question 1.
+- **The look:** the domain's two finished mother pages, the leadership page **5823** and the corporate hub **41** (both
+  rebuilt 2026-12-10 outside this project as block-editor `wp:html` pages on one `.kcz` stylesheet; seen 2026-12-14 at
+  1440). The lunch page joins that family: the same fonts, palette, section tints, cards and buttons. Its own parts
+  (search, area cards, the library, the facts band) are drawn in that language. **Never copy the `.kcz` CSS** (read the
+  values, write the rules: `.mlt-page` / `mlt-…`).
+- The mock-ups' own palette (`pick-colours.py`, 2026-12-14: near-white `#FAFCFD`, pale aqua `#DBF3F7`, navy `#02325E` /
+  `#051F44`, cream `#FBEFDD`, turquoise and orange accents) is **not** used: the family's values below replace it
+  (navy → the family navy, turquoise → teal, orange → gold, the navy buttons → the family's red primary buttons).
+
+## Feel (the family, as on 5823 and 41)
+Confident and editorial: a **deep navy hero** with the photo to the right edge, a white serif H1 with **"in Czech
+Republic" in gold**, red primary buttons and outlined white secondary ones, a row of small fact chips under the hero
+copy; below, sections alternate **white · cream `#fbf6ee` · sky `#eaf4fb`** with one deep navy band; **red uppercase
+eyebrows** (small, tracked) over **navy serif H2s**; white cards with 14px corners and a soft navy shadow; small
+uppercase **category pills** in teal, red, gold and blue; navy CTA band with a red icon disc. The Czech flag colours
+(red `#d7141a`, blue `#11457e`) appear in small doses (pills, rules), never as large fills.
+
+## Fonts
+- Headings (H1, H2, card titles, figures): **Merriweather** 700 / 900 (the family's; the pages load it themselves from
+  Google Fonts).
+- Body, buttons, pills, lists, form: **Inter** 400 / 500 / 600 / 700 (loaded by Astra).
+- Eyebrows: Inter 700, 12–13px, uppercase, letter-spacing .12em, red (on light) or gold (on navy).
+
+## Build values (read by `build-page.py`)
+The family's values, read from 5823 / 41 (`.kcz` custom properties and most-used colours), 2026-12-14. Keys as
+Mauritius / Portugal (`deep`, `navy`, `orange`…) so the signed-off lunch builder can take them; the family's own names in
+the last column.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"deep": "#0c2038", "navy": "#122e4d", "navy2": "#0f2a4d", "red": "#b3162f", "red2": "#8e1126", "blue": "#1f6aa5", "czblue": "#11457e", "orange": "#b3162f", "gold": "#f2b632", "gold2": "#c27f0c", "teal": "#11707a", "sky": "#eaf4fb", "cream": "#fbf6ee", "aqua": "#eaf4fb", "bg": "#ffffff", "band": "#fbf6ee", "band2": "#eaf4fb", "line": "#e2e8f0", "ink": "#152238", "muted": "#46536a", "white": "#ffffff"}` | the wrapper's colour variables (`orange` = the lunch builder's accent slot → the family red; `gold` only on navy or as icon fill) |
+| `AREA` | `{"leadership": "#b3162f", "communication": "#11707a", "productivity": "#1f6aa5", "project": "#c27f0c", "learning": "#11457e", "wellbeing": "#8e1126", "hr": "#0f7a6c", "sales": "#9a6408"}` | the 8 shown areas' colours (icon fills, number chips, card edges) |
+| `PILL` | `["#b3162f", "#11707a", "#9a6408", "#1f6aa5", "#11457e", "#8e1126"]` | count pills / chips with white 12px bold text (all ≥ 5:1) |
+| `FONTS` | `{"head": "Merriweather, Georgia, serif", "body": "Inter, system-ui, sans-serif"}` | heading and body stacks |
+| `SHADOW` · `RADIUS` | `0 6px 22px rgba(18,46,77,.08)` · `14px` | cards (the family's `--sh`, `--r`) |
+
+Contrast (`shared/rules/design-rules.md`), checked 2026-12-14: white on red `#b3162f` 6.8:1 · on teal `#11707a` 5.8:1 ·
+on blue `#1f6aa5` 5.7:1 · on navy 13.8:1 · on dark gold `#9a6408` 5.0:1; gold `#f2b632` on navy 7.6:1 (the H1's "in Czech
+Republic", eyebrows on navy); navy on sky 12.4:1; muted `#46536a` on white 7.8:1, on cream 7.2:1; red on cream 6.4:1.
+The family's bright gold `#c27f0c` is 3.3:1 on white: **icons and large figures only**, never small text (`#9a6408` for
+pills).
+
+## One row per section (the default layout: question 1, A)
+| Section | Look |
+|---|---|
+| Hero (+ area cards) | deep navy band (`deep` → `navy` gradient), photo IMG-01 to the right edge fading into the navy on its left (as 5823); left: pill "Lunch & Learn Topic Directory" (sky with navy text, or gold eyebrow style), H1 white Merriweather 900, "in Czech Republic" gold on the second line, tagline "Short. Relevant. Impactful." in gold, 2-line intro in `#dbe5f1`, the search field (white, magnifier, square red search button) with its suggestion list, buttons **Explore All Topics →** (red) and **Request a Proposal** (outlined white); under them the family's fact chips row. The 8 **area cards** (white, tinted icon square in the area colour, name, "n topics", arrow, a 3px area-colour foot) overlap the hero's foot onto white |
+| Library | cream band: red eyebrow "Explore the library", navy serif H2 "All Lunch & Learn Topics", one line; the areas down the left (8 buttons with counts, the active one navy with a red edge), the talks as numbered rows (number in a 32px chip of the area colour, 60px rows, 8 a page), arrows + dots; search within topics; no-match line with reset |
+| Help cards | white band: 3 white cards (1px `line` border, 14px corners) with a Style D banner each (target in red, sliders in teal, people in gold), Merriweather H3, 2 lines; the middle card wider (Mauritius B2); the centred red button **Explore Customised Corporate Training →** |
+| Facts | deep navy band with the Prague photo BG-02 fading in from the right (the Mauritius "E" layout): gold pill, white serif H2, red rule, the profile grid (icon square · label · value: 230+ topics, 30–120 minutes, onsite / virtual / blended, industry experts, practical & relevant, 500+ organisations, 10+ locations) and the 8 areas as frosted rows |
+| Get in Touch | sky band: left the white form card (Merriweather "Get in Touch", form 9301, red full-width submit, privacy line without link); right the navy card (contact tiles: phone, email, website; next steps; four real talks as chips), level with the form |
+| Footer | the site's own footer (Astra / Elementor), as 5823 and 41 |
+
+## Motifs (SVG / CSS, no images)
+- **Prague skyline line art** (castle, St Vitus spires, Charles Bridge arches) in thin gold strokes: the hero's lower
+  right corner behind the area cards' gap and the navy contact card's foot (the mock-ups' hero shows Prague Castle).
+- A thin tricolour rule (white · `czblue` · `#d7141a`, 3px) under the library H2, as the family's short red rule.
+- Area and help icons: SVG Style D (`shared/icons/`), filled in the area's colour.
+
+## Section backgrounds (U37, U38: edge to edge, square)
+Hero navy · library cream · help white · facts navy (photo) · Get in Touch sky. Cards inside keep 14px corners.
+
+## Areas (the page shows 8; `talk-catalogue.md` keeps the 16)
+As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. It's too many."*): Leadership &
+Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity & Time (18) ·
+Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) · Mindset &
+Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). 232 in all.
