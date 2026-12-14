@@ -57,8 +57,26 @@ a design that incorporates SVG banners on the list items?"*
 Checks: lint OK · `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · by hand: an area filters E
 (Mindset & Well-being: 38, 4 pages), banners on every visible talk (464 incl. the copy), side card level with the form.
 
+### Tweaks 3, library again (2026-12-14): fd1fcb3f → eba85221 → **6c93917344a192b9**
+User: *"I still don't like the look. Can you suggest a different design altogether?"* The banner designs D and E, their
+sprite, `data-ic` and CSS are out (third library try: so another way to browse, not another card style). The old list
+stays as the **engine** (`.mlt-dir--eng`: the hero search, its suggestions and the area cards still drive it), hidden once
+the script runs (`.mlt-page.mlt-js`); without the script it shows as before. The views are drawn by the script from it:
+- **F · area tabs** (the main library, wired to the engine): nine tabs in one row (glyph, short name, count; scrolling
+  sideways ≤1100px), a white panel with an **intro column in the area's colour** (icon tile, area name, one line on the
+  area, the count, "Not sure which talk? Ask us →", the tricolour foot) and the talks in three columns of eight with
+  numbers and dividers, numbered pages (‹ 1 2 … 10 ›); a search turns the intro into "Search results". The one-line area
+  descriptions are new copy (a gap: no source has them).
+- **G · shelves** (a copy): one row per area (icon tile, name, count, "See all", ‹ ›) that scrolls sideways with snap;
+  "See all" opens the row into a grid; one search filters every shelf and hides empty ones.
+- **H · A–Z index** (a copy): a letter bar (#, A–Z; letters without talks greyed), an area menu, a search; the talks under a
+  large red letter in three columns, each with an area dot and the short area name.
+Fix: the nine tabs needed 1,732px in a 1,166px row → stacked (glyph over name) in nine equal columns.
+Checks: lint OK · JS `node --check` · `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · by hand: a
+hero area card opens F on that area (Mindset & Well-being, 38), F tabs and pages, G's shelves, H's letters.
+
 ### Still open
-- The library pick: D (cards) or E (rows).
+- The library pick: F (tabs), G (shelves) or H (A–Z).
 - Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options

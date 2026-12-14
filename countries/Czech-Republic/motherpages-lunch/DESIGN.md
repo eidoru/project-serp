@@ -116,5 +116,5 @@ Inter.
   rising chart, bulb, sprout, shield, headset) in white on a solid area-colour tile with a soft gradient; the library's
   area list uses the same glyphs in the area colour. Side card **C** as the card's foot: a navy panel edge to edge at the
   bottom, growing to the form's foot (232 in gold + line, "Browse all topics →" on a divider, tricolour edge). The
-  library is between two Style D banner designs (D cards / E rows; navy hills with the area colour in the front hill, an
-  icon per talk) until the pick.
+  library: the banner designs were turned down ("I still don't like the look"); three ways to browse are on the draft
+  until the pick: F area tabs + an intro panel in the area's colour, G shelves, H an A–Z index (`review-notes.md`).
