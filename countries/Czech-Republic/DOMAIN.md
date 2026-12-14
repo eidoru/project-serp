@@ -111,7 +111,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-14 (draft) |
+| Status | built 2026-12-14 (live, pushed) |
 | Page title (= H1) | Lunch & Learn Talks in Czech Republic |
 | Live page URL | https://cz.knowlesti.com/lunch-talks-in-czech-republic/ |
 | Live post ID | **86** (publish, title "Lunch Talks in Czech Republic", slug `lunch-talks-in-czech-republic`, modified 2024-05-20T05:33:10, 58 revisions, rawSha `96f15614760f75db`; read 2026-12-14); never edited until the user says "push to live" |
@@ -120,7 +120,7 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **9302** (draft, "Lunch & Learn Talks in Czech Republic (Draft)", slug `lunch-talks-in-czech-republic-draft`; created 2026-12-14, Stage 2, `kti.elCreate`, layout from 86; three Elementor widgets: HTML · shortcode with form 9301 · HTML; template `elementor_header_footer`; Yoast set by `kti.seoMeta`; the site's own footer) |
 | Draft edit URL | https://cz.knowlesti.com/wp-admin/post.php?post=9302&action=edit |
 | Draft preview URL | https://cz.knowlesti.com/?page_id=9302&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-14**, Push 1: draft 9302 sha b9fb3f3140bb2f77 → live 86 (rawSha b9fb3f3140bb2f77; before 96f15614760f75db = the backup); title, slug and Yoast title of 86 kept; Yoast description + keyphrase set by `kti.seoMeta`. The draft stays the working copy (photos and later tweaks go there, then push again) |
 | Enquiry form ID | **9301** "Lunch Talks Hub Enquiry (Czech Republic)" (2026-12-14, Stage 0 N6): the leadership form 9300 as re-exported (`shared/tools/.bridge/form-cz-reexport.json`) renamed (name, slug `lunch-talks-hub-enquiry-czech-republic`, subject *Lunch Talk Enquiry (Czech Republic)*, email heading "Lunch Talk Enquiry") → `form-cz-lunch.json`; named "Hub" because form 6629 already has the name "Lunch Talk Enquiry (Czech Republic)". Same fields (Name · Email · Contact Number `cz` · Message · Consent · reCAPTCHA · "Submit enquiry"), from Knowles Training Institute Czech Republic · clyde@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file (sha bbb89ddd73ebad08, `form-cz-lunch-reexport.json`). On no page yet. The other forms stay as they are |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-14): the same talk set as Mauritius and Portugal, so their hand-checked areas are used row by row (2 names tidied by hand: Health, Preventing Sexual Harassment in the Workplace); the same 232 links as the backup; all 232 answer 200 with content, no redirects (4 at a time, 2026-12-14) |
 | Theme | **the mock-ups' structure in the domain's family look** (user, 2026-12-14: *"Use the finished Leadership/Corporate Mother Pages as inspiration for the design look"*): Merriweather + Inter, navy `#122e4d`, red `#b3162f`, teal `#11707a`, gold `#f2b632` / `#c27f0c`, cream and sky bands, as leadership 5823 and corporate 41 → `motherpages-lunch/DESIGN.md` |

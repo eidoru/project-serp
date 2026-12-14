@@ -1,5 +1,20 @@
 # Czech Republic · Lunch mother page · review notes
 
+## Push 1 (2026-12-14): draft 9302 → live 86, sha **b9fb3f3140bb2f77**
+User: *"push — push the draft to the live page"* (no sign-off given, so none is recorded; Stage 4 still open).
+`kti.page`: draft 9302 = b9fb3f31 (the last audit row), live 86 rawSha 96f15614 = the backup's. `kti.push(9302, 86)`:
+widgets, content, template `elementor_header_footer` and Astra meta on 86, flushed, read back b9fb3f31; title "Lunch
+Talks in Czech Republic", slug, status and parent kept; no featured image (the draft has none). The old WPForms content
+of 86 is in its revisions and `live-page.json`. Yoast on 86 by `kti.seoMeta`: the section map's description and
+keyphrase; the live page keeps its own Yoast title (prints "Lunch Talks in Czech Republic - Knowles Training Institute
+Czech Republic"). `kti.report` logged out: 1 H1, form 9301 with reCAPTCHA, no WPForms, meta description 138, og image =
+the hero, layout clean at 320 / 375 / 768 / 1440 / 1920; 112 of 234 talk links answered 520/522 under the parallel
+burst (the host's rate limit, as at the build), rechecked 3 at a time: all 112 answer 200.
+
+### Still open
+- Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word; then push again.
+- The draft 9302 stays as the working copy (drop it only on your word).
+
 ## Tweaks 3 (2026-12-14), draft 9302: 2705a793 → d7db35e4 → 4f9a11d2 → **7d2bf0c8004871e7**
 The user's list (six items) and what changed:
 1. *"The two hero buttons' combined width should span the width of the search bar."* Two equal columns in a 540px grid:
