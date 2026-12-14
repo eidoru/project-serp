@@ -78,3 +78,21 @@ As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. 
 Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity &
 Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) ·
 Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). 232 in all.
+
+## Changed in review
+- **Tweaks 1 (user, 2026-12-14: *"Follow the layout and design of Czech Republic's Lunch Talks Mother Pages but keep
+  the design language uniquely Greek"*):** the layout is now Czech Republic's live hub 86 (`from-czech.py`); the rows
+  above describe the Stage 2 build and are replaced by this. **Hero:** navy (`--deep #002040` → `--navy #00305A` →
+  `--navy2 #0B4377`, a faint flag-blue glow), white Plus Jakarta Sans 800 H1 with "in Greece" and the tagline in light
+  orange `#FF9A4D` (7.8:1), the gold `#F6BA4E` pill and meta icons, search with a navy button, **Explore All Topics**
+  in terracotta `#A84400` (white 6.0:1; hover `#8A3700`) and **Request a Proposal** outlined white, the meta line (232
+  topics · 30–120 minutes · onsite, virtual or blended), the photo the full hero height, the 8 area cards inside the hero
+  as glass tiles with white glyphs on area-colour tiles. **Library:** Aegean sky panel (`#E3F2FC` → `#EEF6FC` →
+  `#F6FAFE`), a navy meander line under the H2, the family catalogue (navy search band, area chips, 4 columns of 216px
+  cards, numbered pages). **Help:** white, three cards, olive sprigs either side of the middle icon, terracotta button.
+  **Facts:** navy band with the Acropolis (7006) fading in from the right, a light-orange rule. **Get in Touch:** marble
+  panel (`#F4EEE3` → `#F8F4EC` → `#FCFAF6`), the form card and a light side card (flag-blue edge, a faint blue meander,
+  terracotta eyebrow, icons and steps) ending in a navy foot with a white meander. **Area colours** (white text ≥ 5:1):
+  leadership `#0D5EAF` · communication `#A84400` · productivity `#8F6400` · business `#C63A20` · learning `#007890` ·
+  well-being `#546C0A` · HR `#00305A` · sales `#A3246A` (bougainvillea). Report filters: `{buttons: '.mlt-lvM__chips
+  button', items: '.mlt-mc'}`.

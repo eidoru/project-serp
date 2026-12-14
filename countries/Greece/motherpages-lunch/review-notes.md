@@ -25,3 +25,39 @@ Mauritius page (same names); shorten it at a tweak if it looks heavy.
 - Map borders for Greece (country part of `DOMAIN.md`; not shown on this page) → as drawn.
 - Stand-ins: hero 62 (the hub's lunch café photo, 2560 px), facts backdrop 7006 (Acropolis, 1915 px) → kept until Stage 4.
 - The "Practical & relevant" fact folded into the topics cell, and the shortened search placeholder → as built.
+
+## Tweaks 1 (2026-12-14) · draft 9436, 2c732fa8 → 74b0f9a1 → **41fb6d3388c59e5c**
+
+User: *"Follow the layout and design of Czech Republic's Lunch Talks Mother Pages but keep the design language uniquely
+Greek."*
+
+What changed: the page is now Czech Republic's live hub 86 (sha b9fb3f3140bb2f77, after its Tweaks 1–3) ported by
+`from-czech.py` (`kti.elPut`, flushed): the navy hero with the full-height photo, the three-item meta line and the 8 area
+cards inside it as glass tiles; the family catalogue library (search band, area chips, 4 columns of fixed 216px cards,
+numbered pages); the help cards (no "Tailored" tag); the navy facts band; the light enquiry side card with its navy foot.
+In the Greek look: Aegean navy (`#002040` → `#00305A`), a terracotta primary `#A84400` (the mock-ups' orange made 6:1 for
+white text), "in Greece" and the tagline in a light orange `#FF9A4D` on the navy, the mock-ups' gold on navy, Plus
+Jakarta Sans 800 heads (no Merriweather), the library on Aegean sky, Get in Touch on marble `#F8F4EC`; areas: leadership
+flag blue `#0D5EAF`, communication terracotta, productivity gold `#8F6400`, business coral, learning teal, well-being
+olive, HR navy, sales bougainvillea `#A3246A`. The Czech tricolour became the Greek key: a meander line under the library
+H2, a blue edge + faint meander on the side card, a white meander along its navy foot; olive sprigs on the middle help
+card; the facts rule light orange (follow-up: the terracotta one hardly showed on navy, 41fb6d33). Greece's approved
+words kept where the sections match (hero intro, library lead, help card lines, "232 practical, relevant talks", "20+
+across Greece", the Get in Touch lead); the rest is Czech Republic's wording (side card, "Explore Customised Training").
+Stand-ins 62 (hero, `object-position:58% 42%`) and 7006 (facts).
+
+Checks: `check-page.py` OK (form 9435, site footer, 2 stand-ins) · lint OK both saves · `layoutAt` signed in clean at
+320 / 375 / 768 / 1024 / 1440 / 1920 · looked at 1440 (every section) and 375 (hero, library) · hand checks: Productivity
+& Time chip → 18, "stress" → Stress Management, one card size 281 × 216, talk links on greece.knowlesti.com · the saved
+sha equals `from-czech.py`'s output.
+
+Written down: `DESIGN.md` → Changed in review (this page's look). One-off (say "rule" to make it one): *a new domain's
+lunch mother page may start from the latest finished sibling (here Czech Republic 86) instead of Mauritius 49.*
+
+## Still open (each with its default; settled by the sign-off unless the user says otherwise)
+- Map borders for Greece (country part of `DOMAIN.md`; not shown on this page) → as drawn.
+- Stand-ins: hero 62, facts backdrop 7006 → kept until Stage 4.
+- "Business, Projects & Technology" takes three lines in its hero area card at 1440 (Plus Jakarta Sans is wider than
+  Merriweather) → as built.
+- Help button "Explore Customised Training" (Czech wording; the Greek build said "Explore Customised Corporate Training")
+  → as built.
