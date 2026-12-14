@@ -12,3 +12,4 @@
 | 8 | 2026-12-08 | 3 | Follow-up: hero stand-in 22292 → 22279 (team centred; 22292's focus sat far right); `kti.edit` → 26aee6d43ca8f8ec, flushed; live 44 not pushed | draft saved |
 | 9 | 2026-12-08 | 3 | Push 2: draft 26aee6d43ca8f8ec → live 44 (rawSha f99b162dabb1294a → 26aee6d43ca8f8ec), flushed; logged-out report clean at 5 widths | live |
 | 10 | 2026-12-08 | 3 | Draft 31495 moved to the trash (user: "send to trash the draft"; restorable); tweaks now go on live 44 | draft trashed |
+| 11 | 2026-12-14 | 4 | Signed off (user: "Start photo session"); slots measured on live 44 (sha 26aee6d43ca8f8ec, draft trashed); `image-prompts.md` written: hero 4:3 · local 3:2 · CTA 16:9 | nothing |

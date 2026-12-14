@@ -1,5 +1,30 @@
 # Mauritius · Corporate mother page · review notes
 
+Signed off: 2026-12-14 (user: *"Start photo session"*, the layout as pushed, live 44 sha 26aee6d43ca8f8ec). Settled at
+sign-off: nothing was still open (the stand-ins are replaced at Stage 4).
+
+## Stage 4 · prompts (2026-12-14) · session *MP Corporate Training · 3 Photos* · live 44, sha 26aee6d43ca8f8ec
+
+The draft 31495 is in the trash, so the photos go straight onto **live 44** (`kti.finalPhotos(44, …)`, then `kti.elFlush`).
+`kti.slotsAt` on the live page (the pane reached 1905 px, not 2560):
+
+| Slot | 820 | 1024 | 1280 | 1440 | 1905 | Prompt | Overlaps |
+|---|---|---|---|---|---|---|---|
+| IMG-01 hero | 0.50 | 0.67 | 1.06 | 1.18 | 1.56 | 4:3, 2400×1800 | left fade (clear from 54% of the slot); the 4 tiles over the bottom 18% (slot 0–83% across at 1440) |
+| IMG-02 local | 1.50 | 0.87 | 1.49 | 1.49 | 1.49 | 3:2, 2400×1600 | none; 1024 shows 21–79% across |
+| BG-01 CTA | 1.06 | 1.29 | 1.55 | 1.74 | 2.30 | 16:9, 2400×1350 | left fade (clear from 60%) + navy shade to 76%; the buttons along the bottom 30% |
+
+Scenes: no mock-ups, so each follows the stand-in the user kept (IMG-01: 22279's four people standing waist-up outside a
+glass office, centred, as picked at Tweaks 1; IMG-02: 22277's three colleagues at a table, a mountain behind; BG-01:
+22285's mountain over a lagoon), with new people. The style follows `DOMAIN.md` → Photo style (written the same morning
+by the leadership mother page's photo session); the people differ from the leadership and lunch prompts
+(written in parallel sessions; no repeated age/background/look) and the CTA shows Lion Mountain over Grand Port, not
+the other pages' Le Pouce or Le Morne Brabant. The backdrop
+has a real alt text (`image-prompt-rules.md`, 2026-12-14).
+
+**Next:** the user generates the 3 images (ChatGPT → Codex, `image-prompts.md`), uploads them to the Media Library and
+starts the next session with "images uploaded".
+
 ## Tweaks 1 (2026-12-08) · session *MP Corporate Training · Tweaks 1* · draft 31495, sha edb7d7f9382f95f3 → **f92dd1a0adaef27b**
 
 The list (user): *"1. Remove the red line on the left of the page 2. Change the hero image and make sure it spans the

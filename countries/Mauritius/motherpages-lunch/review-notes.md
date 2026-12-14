@@ -296,3 +296,11 @@ words and look above are unchanged. What the rules changed:
 5. The KTI mark's tagline "Empowering Potential. Elevating Performance." keeps two words the content rules list (it is the
    checklist's fixed line) · or drop it.
 6. Stand-ins 22378 and 22287 until Stage 4.
+
+## Stage 4 · photo prompts, 2026-12-14
+Reopened on the user's word ("Start photo session"; skipped 2026-12-08). Slots on live 49 (sha 8ded6c9600060d33), `kti.slotsAt`
+820–1905 (the pane caps 2560): **IMG-01** hero 0.51–1.41 (object-position 60% 40%, slanted left edge 16%, bottom 160px
+faded, area cards over the last 84px, hidden <768) → **4:3, 2400×1800**: shows 12–92% across at 1440, 30–80% at 1024.
+**BG-02** At a Glance backdrop 0.86–2.36 (50% 60%, navy layer clear only from ~70–77% across at ≥1024; <960 a top strip)
+→ **16:9, 2560×1440**. Hero from the mock-up photo (4 at a lunch table, Le Morne in the window), new people (none of the
+leadership page's); backdrop = the stand-in's Port Louis waterfront scene. Next: the user generates, uploads, "images uploaded".

@@ -147,7 +147,7 @@ otherwise; note any other answer here with its date.
 | Map | none (the lunch mock-ups show no map, 2026-12-08) |
 | Published figures | home page (2026-12-08): "500+ Organisations (Trained)", "10+ Locations Across Mauritius", "1500+ Courses", "Onsite, virtual & blended", FAQ "Lunch talks run from 30 to 120 minutes" and "1 to 25 participants"; the hub: "60 minutes long", longer 2, 3 or 4 hours. "50,000+ professionals trained" is published nowhere |
 | Stand-ins (this page) | hero **22290** (`tropical_resort_business_meeting.webp`, 1672×941: a team over lunch at a lagoon-side table, mountains behind; user's pick of 3, 2026-12-08, alt set in the page; was 22378 `mauritius_corporate_collaboration_right_aligned.webp`, three colleagues at a laptop) · help panel strip **22287** (`golden_hour_waterfront_marina_in_port_louis.webp`, 1672×941: Port Louis waterfront, no people); neither is on the leadership draft (2026-12-08) |
-| Final images | **Stage 4 skipped** (user, 2026-12-08: "Skip the photo session"): stand-ins 22378 (hero) and 22287 (facts backdrop, slot BG-02) stay; a later photo round needs the user's word. Hero → **22290** (user, 2026-12-08: "Find me a better hero image", picked A of 3 Media Library photos) |
+| Final images | **Stage 4 skipped** (user, 2026-12-08: "Skip the photo session"): stand-ins 22378 (hero) and 22287 (facts backdrop, slot BG-02) stay; a later photo round needs the user's word. Hero → **22290** (user, 2026-12-08: "Find me a better hero image", picked A of 3 Media Library photos). **Stage 4 reopened 2026-12-14** (user: "Start photo session"): `motherpages-lunch/image-prompts.md` written for IMG-01 `lunch-talks-mauritius-hero.webp` (2400×1800) and BG-02 `lunch-talks-mauritius-facts.webp` (2560×1440); the photos go on live 49 |
 | Featured image · Yoast | live 49: no featured image; Yoast title, description, keyphrase empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
@@ -168,7 +168,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (live, pushed) |
+| Status | signed off 2026-12-14 |
 | Page title (= H1) | Corporate Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/corporate-training-courses-in-mauritius/ |
 | Live post ID | **44** (publish, title "Corporate Training Courses in Mauritius", slug `corporate-training-courses-in-mauritius`, modified 2026-08-06, 127 revisions, rawSha `7862816e0d320322`; read 2026-12-08); never edited until the user says "push to live". A stray draft **24536** with the same title exists (built outside this project; left alone) |
@@ -182,7 +182,7 @@ otherwise; note any other answer here with its date.
 | Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-08): the same course set as Seychelles and Nigeria, so Seychelles' names and category lines are used; checked against the backup (every tab's links match) |
 | Look | **the Mauritius leadership draft 31314** (user, 2026-12-08: *"copy the style of leadership draft for mauritius"*): its sections' own parts, palette, five-colour line, card bands and in-page global footer, read at build time from `motherpages-leadership/build-page.py` (`motherpages-corporate/DESIGN.md`) |
 | Map | none (as the leadership draft: its §11 is a photo, 4 cards and 2 tiles; 2026-12-08) |
-| Final images | |
+| Final images | prompts written 2026-12-14 (`motherpages-corporate/image-prompts.md`: IMG-01 hero 2400×1800 · IMG-02 local 2400×1600 · BG-01 CTA 2400×1350); waiting for the upload. They go on **live 44** (the draft is in the trash) |
 | Featured image · Yoast | live 44: no featured image; Yoast title "Corporate Training Courses in Mauritius", description set, keyphrase empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says

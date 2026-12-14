@@ -26,3 +26,4 @@ One row per action. `P` = `countries/Mauritius/motherpages-lunch/`.
 | 20 | 2026-12-08 | 3 | Draft 31356 moved to the trash (user: "Trash the draft"; it matched live 49, 4a8edb29; restorable, not deleted permanently); later tweaks go on live 49 | draft trashed |
 | 21 | 2026-12-08 | 3 | Hero photo 22378 → 22290 (user's pick A of 3 Media Library photos), alt set; 4a8edb29 → **fd6bcd68cfda395c**, `layoutAt` clean at 5 widths (768 footer on purpose) | **live** 49 |
 | 22 | 2026-12-08 | 3 | Tweaks 4: directory sidebar no longer sticky (it slid 60px against the list on the jump from At a Glance / the area cards); fd6bcd68cfda395c → **8ded6c9600060d33**, offset 0 through the jump, `layoutAt` clean at 5 widths (768 footer on purpose) | **live** 49 |
+| 23 | 2026-12-14 | 4 | Stage 4 reopened (user: "Start photo session"): `kti.slotsAt` on live 49 (sha 8ded6c9600060d33 checked), `image-prompts.md` written (IMG-01 hero 4:3, BG-02 facts backdrop 16:9) | nothing |
