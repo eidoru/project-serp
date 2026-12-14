@@ -18,7 +18,7 @@ build."):
 - the WORDS: the checklist, then the live page 5705's facts (44 courses, available online and face to face, half a day
   to five days), DOMAIN.md (40 places, the reviews, the reply time), then the mock-ups' wording (their statistics,
   reviewers and case-study results dropped: Q2, Q4, Q6);
-- the ENQUIRY: Forminator 9422 in an enquiry section after the CTA (Q11); every enquiry button → #ml-enquire. Elementor:
+- the ENQUIRY: none since Tweaks 5 (user, 2026-12-14: no enquiry section on leadership pages); every enquiry button → the Contact page. Elementor:
   three widget parts joined by markers (kti.elCreate / kti.elPut), the site's own footer (Q8: it already is the global
   KTI footer, 4 columns, © 2026–2027; data-site-footer).
 The names kti_mother reads (P, BIG, NG, FIXED, TV, FONTS, _hex, _out, _hls, recolour_hex, recolour_rgba) stay literal.
@@ -41,7 +41,7 @@ HUB = S.url("corporate training courses hub")
 CUSTOM = S.url("customized page")
 FORM_ID = S.number("enquiry form id")
 assert FORM_ID == 9422, FORM_ID
-ENQ = "#ml-enquire"
+ENQ = SITE + "/contact/"   # the site's Contact page (34): no enquiry section on leadership pages (user, 2026-12-14, Tweaks 5; Nigeria since 2026-12-04)
 REVIEWS = "https://knowlesti.sg/knowles-training-institute-reviews/"
 _c = S.field("cities")
 CITIES = [re.sub(r"\s*\(.*?\)", "", c).strip() for c in _c.split("): ", 1)[1].split(". (", 1)[0].rstrip(".").split(",")]
@@ -111,6 +111,14 @@ P = {
  "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>',
  "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
  "pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ # Tweaks 5 (Nigeria's §5, §7, §8): the area list, the compare rows, the outcomes heading
+ "list": '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ "layers": '<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
+ "msgs": '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+ "sprout": '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+ "cycle": '<path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/>',
+ "target": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ "compass": '<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2 6.4-6.4 2 2-6.4z"/>',
 }
 BIG = {}   # no picture-card banners on this page (the featured cards are the mock-up's icon cards)
 
@@ -509,7 +517,7 @@ QA = [
  ("What is corporate leadership training?", "A structured development programme that builds the leadership capabilities, mindset and practical skills managers and future leaders need to lead people, drive performance and support business goals."),
  ("Who is it designed for?", "New and aspiring leaders, experienced managers and team leaders, and senior leaders. Our courses are marked Foundation, Intermediate or Advanced, so each group gets the right depth."),
  ("What topics does it typically include?", "Self-awareness, communication, delegation, coaching, performance management, decision-making, influence and leading change, practised through tools and exercises your people can use at work."),
- ("How do I choose the right leadership training for my team?", "Start with the problem you want to fix and the experience of your participants. Tell us about both in the enquiry form and we will recommend the courses, level and format that fit."),
+ ("How do I choose the right leadership training for my team?", "Start with the problem you want to fix and the experience of your participants. Tell us about both and we will recommend the courses, level and format that fit."),
  ("Can it be tailored to our organisation?", "Yes. Every course can be contextualised with examples, scenarios and exercises from your industry and organisation, and aligned to your goals. For a programme built entirely around you, see our customised corporate training."),
  ("Do you offer different levels?", "Yes: Foundation for new and aspiring leaders, Intermediate for managers and team leaders, and Advanced for senior leaders, so you can build a pathway from one level to the next."),
  ("How is it different from general management training?", "Leadership training focuses on direction, influence and bringing people with you; management training covers planning, organising and day-to-day execution. Most managers need both."),
@@ -536,21 +544,8 @@ sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-0
 <ul class="pt-cpts gr-cpts">{"".join(f"<li>{dic(i, 30, '#072845')}<span>{x}</span></li>" for i, x in cpts)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 
-# ================================================================ ENQUIRY (the shortcode widget, Q11): navy panel + the white form card, Forminator 9422
-H = H2
-contacts = [("mail", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'), ("clock", "Quick reply", "In less than 1 working day")]
-rfacts = [(str(N), "leadership courses"), (str(len(CITIES)), f"places across {COUNTRY}"), ("3", "ways to train: onsite, online, blended")]
-nxt = [("Send your enquiry", "Your goals, team size and preferred format."), ("We reply within 1 working day", "With questions or a first recommendation."),
-       ("Receive a tailored proposal", "Courses, format, duration and a quote for your team."), ("Training delivered", f"Onsite, online or blended, anywhere in {COUNTRY}.")]
-sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="kaf-req__card klw-card"><p class="kw-eye">Enquiry form</p><h2 class="kw-h2">Let’s plan training for your leaders</h2>
-<p class="kw-sub">Tell us about your team and your goals. We’ll get back to you in less than 1 working day.</p>
-<div class="ml-form">[forminator_form id="{FORM_ID}"]</div><p class="ml-formnote">We use your details only to respond to this enquiry.</p></div>
-<div class="kaf-req__side kaf-req__panel"><p class="kaf-req__eye">Get a recommendation</p>
-<h3>Tell us about <span>your leaders</span></h3>
-<p class="ml-reqp">One short form is all it takes. We’ll reply with the courses, format and duration that fit your team.</p>
-<ul class="ml-reqf">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in rfacts)}</ul>
-<p class="ml-reqnh">What happens next</p><ol class="ml-next">{"".join(f"<li><span class='ml-nn'>{k + 1}</span><span><b>{a}</b>{b}</span></li>" for k, (a, b) in enumerate(nxt))}</ol>
-<ul class="ml-reqc">{"".join(f"<li><span class='gr-rc'>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, a, b in contacts)}</ul></div></div></div>''', "kaf-req gr-req", wrap=False)
+# ENQUIRY: removed (user, 2026-12-14, Tweaks 5: "there is no enquiry section for Leadership pages. Remove it."); every enquiry button → the
+# Contact page (ENQ). Form 9422 stays on the site, unused (deleting it needs the user's word).
 
 # ================================================================ TWEAKS 2 (user, 2026-12-14): 14 sections redesigned, "Redesign ml-what … ml-related"
 # (no replacement named → PIPELINE.md → Stage 3: two labelled options, A and B, in each section, one under the other; the
@@ -658,143 +653,72 @@ def dux(du):
     """a duration on one line: '3–8 sessions<small>e.g. weekly</small>' → '3–8 sessions · e.g. weekly'"""
     return du.replace("<small>", " · ").replace("</small>", "")
 
-# §2 what · five options (rejected: the original, Tweaks 2 A editorial / B ladder, Tweaks 3 A three answers / B colour mosaic)
-w4A = ('<div class="t4-wd"><div class="t4-wd__entry klw-card"><p class="t4-wd__hw"><b>leadership training</b><i>/ˈliːdəʃɪp ˈtreɪnɪŋ/</i><em>noun</em></p><ol>'
-       + "".join(f'<li{cv(t)}><span class="t4-wd__q">{k + 1}. {q}</span><p>{x}</p></li>' for k, (q, i, t, x) in enumerate(P3)) + "</ol></div>"
-       + '<div class="t4-wd__side"><p class="t4-wd__l">It builds four capabilities</p><ol>'
-       + "".join(f'<li{cv(t)}><span class="t4-wd__rn">{ROMAN[k]}</span><span><b>{a}</b>{d}</span></li>' for k, (i, t, a, d) in enumerate(caps)) + "</ol></div></div>"
-       + '<dl class="t4-wd__fx">' + "".join(f'<div{cv(t)}><dt>{a}</dt><dd>{b}</dd></div>' for i, t, a, b in facts) + "</dl>" + AVAIL)
-w4B = (f'<div class="t4-wt"><div class="t4-wt__ped" aria-hidden="true">{dic("column", 38, "#093257")}</div><p class="t4-wt__arch">{P3[0][3]}</p>'
-       '<ul class="t4-wt__cols">' + "".join(f'<li{cv(t)}><span class="t4-wt__cap" aria-hidden="true"></span><div class="t4-wt__shaft">{bic(i, t, 40)}<h3>{a}</h3><p>{d}</p></div></li>' for i, t, a, d in caps)
-       + '</ul><dl class="t4-wt__base">' + "".join(f'<div{cv(t)}><dt>{sd(i, 24, INK, TONE[t], "#FFFFFF")}{a}</dt><dd>{b}</dd></div>' for i, t, a, b in facts)
-       + '</dl><span class="t4-wt__step" aria-hidden="true"></span><span class="t4-wt__step t4-wt__step--2" aria-hidden="true"></span></div>'
-       + '<div class="t4-wt__why">' + "".join(f'<div{cv(t)}><p class="t4-wt__q">{bic(i, t, 30)}{q}</p><p>{x}</p></div>' for q, i, t, x in P3[1:]) + "</div>" + AVAIL)
-w4C = (f'<p class="t4-ws__big">{P3[0][3]}</p><div class="t4-ws__two">'
-       + "".join(f'<div{cv(t)}><p class="t4-ws__q">{q}</p><p>{x}</p></div>' for q, i, t, x in P3[1:]) + "</div>"
-       + '<ul class="t4-ws__caps">' + "".join(f'<li{cv(t)}>{bic(i, t, 52)}<b>{a}</b><span>{d}</span></li>' for i, t, a, d in caps) + "</ul>"
-       + '<dl class="t4-ws__fx">' + "".join(f'<div><dt>{dic(i, 26, "#0D3757")}{a}</dt><dd>{b}</dd></div>' for i, t, a, b in facts) + "</dl>" + AVAIL)
-WT = [("What it is", "book", "sky"), ("Why it matters", "target", "coral"), ("What changes", "chart", "olive"), ("What it builds", "layers", "teal"), ("At a glance", "doc", "gold")]
-wxp = [f'<div class="t4-wx__ph">{bic(i, t, 56)}<h3>{q}</h3></div><p class="t4-wx__lead">{x}</p>' for q, i, t, x in P3]
-wxp.append('<div class="t4-wx__ph">' + bic("layers", "teal", 56) + '<h3>Four capabilities it builds</h3></div><ul class="t4-wx__caps">'
-           + "".join(f'<li{cv(t)}>{bic(i, t, 34)}<span><b>{a}</b>{d}</span></li>' for i, t, a, d in caps) + "</ul>")
-wxp.append('<div class="t4-wx__ph">' + bic("doc", "gold", 56) + '<h3>Leadership training at a glance</h3></div><dl class="t4-wx__fx">'
-           + "".join(f'<div{cv(t)}><dt>{sd(i, 24, INK, TONE[t], "#FFFFFF")}{a}</dt><dd>{b}</dd></div>' for i, t, a, b in facts) + "</dl>")
-w4D = ('<div class="t4-wx" data-tabs><div class="t4-wx__tabs" role="tablist" aria-label="About leadership training" aria-orientation="vertical">'
-       + "".join(f'<button type="button" role="tab" class="t4-wx__tab" aria-selected="{"true" if k == 0 else "false"}"{cv(t)}>{bic(i, t, 28)}<span><small>{k + 1:02d}</small><b>{q}</b></span>{I("chevr", 18)}</button>'
-                 for k, (q, i, t) in enumerate(WT))
-       + '</div><div class="t4-wx__ps">' + "".join(f'<div class="t4-wx__p" role="tabpanel"{"" if k == 0 else " hidden"}{cv(WT[k][2])}>{x}</div>' for k, x in enumerate(wxp)) + "</div></div>" + AVAIL)
-w4E = ('<div class="t4-wb"><div class="t4-wb__top"><div class="t4-wb__t t4-wb__t--main">' + f'<p class="t4-wb__l">{P3[0][0]}</p><p class="t4-wb__big">{P3[0][3]}</p>{dic("column", 64, "#093257")}</div><div class="t4-wb__side">'
-       + "".join(f'<div class="t4-wb__t t4-wb__t--{("why", "chg")[k]}"{cv(t)}><p class="t4-wb__l">{bic(i, t, 30)}{q}</p><p>{x}</p></div>' for k, (q, i, t, x) in enumerate(P3[1:]))
-       + '</div></div><div class="t4-wb__caps">' + "".join(f'<div class="t4-wb__t t4-wb__t--cap"{cvt(t)}>{sd(i, 48, INK, TONE[t], tint(t))}<h3>{a}</h3><p>{d}</p></div>' for i, t, a, d in caps)
-       + '</div><div class="t4-wb__fxs">' + "".join(f'<div class="t4-wb__t t4-wb__t--fx"{cv(t)}><b>{a}</b><span>{b}</span></div>' for i, t, a, b in facts) + "</div></div>" + AVAIL)
-swap("what", laurel(f"Leadership training available both online and face to face, in {len(CITIES)} places across {COUNTRY}.", "p", "gr-line gr-trust")
-     + head("From individual contributor to organisational leader", two("What leadership training", "builds"))
-     + opt("A", "Dictionary entry: the three answers as the numbered senses of a definition; the four capabilities as Roman numerals beside it; the facts as a spec sheet", w4A)
-     + opt("B", "Greek temple: the definition as the architrave, the four capabilities as columns, the six facts on the base steps; why it matters and what changes under it", w4B)
-     + opt("C", "Statement: the definition as one large serif line, two short columns under it, the capabilities as an open icon row, the facts in a navy band", w4C)
-     + opt("D", "Explorer: five tabs down the left (what it is, why it matters, what changes, what it builds, at a glance); one answer at a time on the right", w4D)
-     + opt("E", "Bento grid: the definition in a large navy tile, why and what changes beside it, then four capability tiles and six fact tiles", w4E))
+# ================================================================ TWEAKS 5 (user, 2026-12-14): "Replicate Nigeria's Mother Pages Leadership for
+# ml-what · ml-catalogue · ml-compare · ml-journey · Option B for ml-pathways · Option B for ml-formats, but the pills must be anchored to
+# the bottom, not the description. Also, each t4-fb__kb content must be 2 lines always · Increase the padding between sections" + "there is
+# no enquiry section for Leadership pages. Remove it." Nigeria's layouts (countries/Nigeria/motherpages-leadership/build-page.py, live
+# 5739) with this page's words, palette, fonts and Style D icons; the Tweaks 4 options and their CSS removed.
 
-# §5 catalogue · three new options (rejected: the accordion, Tweaks 2 tabs / directory, Tweaks 3 area rows / filter grid)
-BY_LV = {lv: [(c, a, t) for a, (i, t) in zip(AREAS, AREA_IC) for c in a["courses"] if c["level"] == lv] for lv in LV}
-assert sum(len(v) for v in BY_LV.values()) == N, {k: len(v) for k, v in BY_LV.items()}
-c4A = ('<div class="t4-cb">' + "".join(
-    f'<div class="t4-cb__{k_} t4-cb__col"><div class="t4-cb__h"><span class="pt-lv pt-lv--{k_}">{lv}</span><b>{len(BY_LV[lv])} courses</b><p>{x[0].upper() + x[1:]}.</p></div><ul>'
-    + "".join("<li>" + clink(c, f'<small>{a["name"]}</small><b>{c["name"]}</b>', "t4-cb__c", t) + "</li>" for c, a, t in BY_LV[lv]) + "</ul></div>"
-    for k_, lv, x in legend) + "</div>")
-c4B = ('<div class="t4-cs">' + "".join(
-    f'<div class="t4-cs__r"{cv(t)}><div class="t4-cs__a">{bic(i, t, 40)}<h3>{a["name"]}</h3><small>{len(a["courses"])} courses</small><p>{a["line"]}</p>'
-    f'<span class="t4-cs__nav"><button type="button" class="t4-cs__b" data-d="-1" aria-label="Scroll back">{I("chevl", 18)}</button><button type="button" class="t4-cs__b" data-d="1" aria-label="Scroll on">{I("chevr", 18)}</button></span></div>'
-    '<ul class="t4-cs__track">' + "".join("<li>" + clink(c, f'<b>{c["name"]}</b><small>{c["line"]}</small>{lvchip(c["level"])}', "klw-card t4-cs__c", t) + "</li>" for c in a["courses"]) + "</ul></div>"
-    for a, (i, t) in zip(AREAS, AREA_IC)) + "</div>")
-AZ = sorted(((c, a, t) for a, (i, t) in zip(AREAS, AREA_IC) for c in a["courses"]), key=lambda x: x[0]["name"].lower())
-AZG = {}
-for c, a, t in AZ:
-    AZG.setdefault(c["name"][0].upper(), []).append((c, a, t))
-def azq(c, a):
-    return re.sub(r"[^a-z0-9 ]", "", f'{c["name"]} {a["name"]} {c["level"]} {c["line"]}'.lower())
-c4C = ('<div class="t4-cz" data-search><div class="t4-cz__bar"><label class="t4-cz__lab" for="ml-cz-q">Find a course</label>'
-       f'<span class="t4-cz__in">{I("search", 20)}<input id="ml-cz-q" type="search" placeholder="Type a topic, e.g. coaching or change" autocomplete="off"></span>'
-       f'<p class="t4-cz__n" aria-live="polite"><b>{N}</b> of {N} courses, A to Z</p></div><div class="t4-cz__g">'
-       + "".join(f'<div class="t4-cz__grp"><p class="t4-cz__L">{L}</p><ul>' + "".join(f'<li data-q="{azq(c, a)}">' + clink(c, f'<i class="t4-dot"></i><span><b>{c["name"]}</b><small>{a["name"]} · {c["level"]}</small></span>', "t4-cz__c", t) + "</li>" for c, a, t in its) + "</ul></div>"
-                 for L, its in AZG.items())
-       + '</div><p class="t4-cz__none" hidden>No course matches that word. Try another, or <a href="#ml-enquire">ask us for a recommendation</a>.</p></div>')
-swap("catalogue", head("Explore by capability", two("Browse all", "leadership courses"),
-                       "Find the right leadership training for your team by capability area, from first-time leadership to strategic transformation.",
-                       side=laurel(f"{N} leadership courses across {len(AREAS)} capability areas", "p", "gr-line gr-count"))
-     + opt("A", "Level board: three columns, Foundation, Intermediate and Advanced, every course listed under its level with its area", c4A)
-     + opt("B", "Shelves: one row per area, its courses on a shelf you scroll sideways (arrows or swipe)", c4B)
-     + opt("C", "Search and A to Z: type a word to filter; every course listed alphabetically under its letter", c4C))
+# §2 what · Nigeria's: the intro (eyebrow, H2, rule, three paragraphs) beside four numbered capability cards; the six facts in a glass
+# strip; the "Available courses" line (the trust line above the section went with the old layout: its fact is in the hero and §11)
+CAPS2 = "".join(f'<li class="ml-cap"{cv(t)}><span class="ml-cap__top">{bic(i, t, 30)}<span class="ml-cap__n">{k + 1:02d}</span></span><h3>{a}</h3><p>{d}</p></li>'
+                for k, (i, t, a, d) in enumerate(caps))
+FACTS2 = "".join(f'<li{cv(t)}>{sd(i, 30, INK, TONE[t], "#FFFFFF")}<b>{a}</b>{b}</li>' for i, t, a, b in facts)
+swap("what", f'<div class="klw-achieve"><div class="klw-intro"><p class="klw-eyebrow">From individual contributor to organisational leader</p>'
+             f'<h2 class="klw-intro__h">{two("What leadership training", "builds")}</h2><span class="klw-intro__rule"></span>{P2}</div>'
+             f'<ul class="klw-cats2 ml-caps">{CAPS2}</ul></div><ul class="klw-strip klw-glass">{FACTS2}</ul>'
+             f'<p class="klw-avail ml-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span></a></p>')
 
-# §6 pathways · three new options (rejected: 3 columns, Tweaks 2 rising levels / arrow rows, Tweaks 3 level switcher / matrix)
-p4A = ('<div class="t4-px klw-card">' + "".join(
-    f'<div class="t4-px__r"{cv(t)}><div class="t4-px__l">{bic(i, t, 40)}<span><small>{lv} line</small><h3>{nm}</h3><p>{d}</p></span></div>'
-    '<ol class="t4-px__st">' + "".join("<li>" + clink(C(c), f'<span class="t4-px__dot" aria-hidden="true"></span><small>Stop {n + 1}</small><b>{c}</b>', "t4-px__c") + "</li>" for n, c in enumerate(cs)) + "</ol>"
-    + ext(C(cs[0])["url"], f"Start here {ARR}", "pt-go t4-px__go") + "</div>"
-    for i, t, k_, nm, d, lv, cs in paths) + "</div>")
+# §5 catalogue · Nigeria's: the head with the course search on the right; the area list (All + the 6 areas) beside the numbered course
+# list, paged sideways (dots + arrows), filtered by area and by the search
+SIDE = (f'<li><button type="button" class="kaf-fb is-on" data-cat="all" aria-pressed="true">{I("list", 18)}<span>All leadership courses</span><b>{N}</b></button></li>'
+        + "".join(f'<li><button type="button" class="kaf-fb" data-cat="a{k + 1}" aria-pressed="false"{cv(t)}>{I(i, 18)}<span>{a["name"]}</span><b>{len(a["courses"])}</b></button></li>'
+                  for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC))))
+ROWS5, n5 = [], 0
+for k, a in enumerate(AREAS):
+    for c in a["courses"]:
+        n5 += 1
+        ROWS5.append(f'<li data-cat="a{k + 1}">' + ext(c["url"], f'<span class="kaf-n">{n5:02d}</span><span class="kaf-t">{c["name"]}</span>{I("arrow", 16)}')
+                     .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
+assert n5 == N
+swap("catalogue", f'<div class="kaf-headrow kaf-headrow--search">'
+     + head("Explore by capability", two("Browse all", "leadership courses"),
+            f"Explore every leadership course we run in {COUNTRY}. Choose a capability area or search, then open any course to see its objectives, outline and delivery options.")
+     + f'<div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="ml-q">Search the {N} leadership courses</label><span class="kaf-sform__ic">{I("search", 18)}</span>'
+       f'<input id="ml-q" class="kaf-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div></div>'
+       f'<div class="kaf-all"><ul class="kaf-side" aria-label="Capability areas">{SIDE}</ul>'
+       f'<div class="kaf-listwrap"><ol class="kaf-list" tabindex="0" aria-label="Leadership courses">{"".join(ROWS5)}</ol>'
+       f'<div class="ml-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows ml-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>'
+       f'<p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div></div>')
+
+# §6 pathways · Tweaks 4 B picked (user): one road 1–9 in three coloured stretches
 p4B = ('<p class="t4-pr__cap">One road from first-time leader to senior leader: start at the step that fits.</p><div class="t4-pr">' + "".join(
     f'<div class="t4-pr__seg"{cvt(t)}><div class="t4-pr__h">{bic(i, t, 36)}<span><h3>{nm}</h3>{lvchip(lv, " level")}</span></div><p class="t4-pr__d">{d}</p>'
     '<ol class="t4-pr__road">' + "".join("<li>" + clink(C(c), f'<span class="t4-pr__n">{3 * k + n + 1}</span><b>{c}</b>', "t4-pr__c") + "</li>" for n, c in enumerate(cs)) + "</ol>"
     + ext(C(cs[0])["url"], f"Start at step {3 * k + 1} {ARR}", "pt-go t4-pr__go") + "</div>"
     for k, (i, t, k_, nm, d, lv, cs) in enumerate(paths)) + "</div>")
-p4C = ('<ul class="t4-pt">' + "".join(
-    f'<li{cvt(t)}><div class="t4-pt__main"><p class="t4-pt__eye">Leadership pathway {k + 1} of 3</p><h3>{nm}</h3><p class="t4-pt__d">{d}</p><ol class="t4-pt__route">'
-    + "".join("<li>" + clink(C(c), f'<small>Stop {n + 1}</small><b>{c}</b>', "t4-pt__c") + "</li>" for n, c in enumerate(cs)) + "</ol></div>"
-    f'<div class="t4-pt__stub">{bic(i, t, 44)}<dl><div><dt>Level</dt><dd>{lvchip(lv)}</dd></div><div><dt>Courses</dt><dd>3</dd></div></dl>'
-    + ext(C(cs[0])["url"], f"View pathway {ARR}", "pt-btn t4-pt__btn") + "</div></li>"
-    for k, (i, t, k_, nm, d, lv, cs) in enumerate(paths)) + "</ul>")
 swap("pathways", head("Choose your starting level", two("Who it’s for and", "where to start"),
                       "Different experience levels, a clear next step. Choose the pathway that fits you or your team and build leadership capability in a structured, practical way.")
-     + opt("A", "Metro map: one coloured line per audience, its three courses as the stops, “Start here” at the end of each line", p4A)
-     + opt("B", "One road: the nine courses as one numbered road from step 1 to 9, in three coloured stretches (one per audience)", p4B)
-     + opt("C", "Boarding passes: one ticket per audience, the three courses as the route, a tear-off stub with the level and the button", p4C))
+     + p4B)
 
-# §7 compare · three new options (rejected: the table, Tweaks 2 navy heads / situations, Tweaks 3 colour-head cards / compare rows)
-R7 = ["When to choose", "Main purpose", "Best for"]
-def h2h(side):
-    out = []
-    for k, ((i, c, w, pu, b), t) in enumerate(zip(cmp, CT)):
-        cells = [f'<div class="t4-mh__x t4-mh__x--h s{side} r1"{cv(t)}>{dic(i, 36, TONE[t])}<span><b>{c}</b>{lvchip(C(c)["level"])}</span></div>']
-        cells += [f'<div class="t4-mh__x s{side} r{n + 2}"><small>{q}</small><p>{v}</p></div>' for n, (q, v) in enumerate(zip(R7, (w, pu, b)))]
-        cells.append(f'<div class="t4-mh__x t4-mh__x--f s{side} r5">' + clink(C(c), f"View course {ARR}", "pt-btn t4-mh__btn", t) + "</div>")
-        out.append(f'<div class="t4-mh__g" data-s="{side}" data-i="{k}"{"" if k == side else " hidden"}>' + "".join(cells) + "</div>")
-    return "".join(out)
-def h2hsel(side):
-    return (f'<label class="t4-mh__sel"><span>{("Compare", "with")[side]}</span><select data-s="{side}">'
-            + "".join(f'<option value="{k}"{" selected" if k == side else ""}>{c}</option>' for k, (i, c, *_) in enumerate(cmp)) + "</select></label>")
-m4A = ('<div class="t4-mh" data-h2h><div class="t4-mh__bar">' + h2hsel(0) + '<span class="t4-mh__vs" aria-hidden="true"></span>' + h2hsel(1) + '</div><div class="t4-mh__grid">'
-       + '<span class="t4-mh__lab t4-mh__lab--vs r1" aria-hidden="true">vs</span>' + "".join(f'<span class="t4-mh__lab r{n + 2}" aria-hidden="true">{q}</span>' for n, q in enumerate(R7))
-       + h2h(0) + h2h(1) + "</div></div>")
-m4B = ('<div class="t4-msp"><p class="t4-msp__axis" aria-hidden="true"><span>New to leadership</span><span>Senior leadership</span></p><ol>'
-       + "".join(f'<li{cv(t)}><span class="t4-msp__mk" aria-hidden="true">{k + 1}</span><div class="klw-card t4-msp__c"><div class="t4-msp__h">{bic(i, t, 34)}{lvchip(C(c)["level"])}</div><h3>{c}</h3>'
-                 f'<p class="t4-msp__w"><small>Choose it when</small>{w}</p><dl><div><dt>Main purpose</dt><dd>{pu}</dd></div><div><dt>Best for</dt><dd>{b}</dd></div></dl>'
-                 + clink(C(c), f"View course {ARR}", "pt-go") + "</div></li>" for k, ((i, c, w, pu, b), t) in enumerate(zip(cmp, CT))) + "</ol></div>")
-m4C = ('<ul class="t4-mf">' + "".join(
-    f'<li class="t4-mf__it"{cv(t)}><div class="t4-mf__in"><div class="t4-mf__fr t4-mf__f">{sd(i, 64, "#FFFFFF", "#F2B94B", TONE[t])}{lvchip(C(c)["level"])}<h3>{c}</h3>'
-    f'<p class="t4-mf__w"><small>Choose it when</small>{w}</p><button type="button" class="t4-mf__flip">Purpose and audience {ARR}</button></div>'
-    f'<div class="t4-mf__bk t4-mf__f" inert><p class="t4-mf__bt">{c}</p><dl><div><dt>Main purpose</dt><dd>{pu}</dd></div><div><dt>Best for</dt><dd>{b}</dd></div></dl>'
-    + clink(C(c), f"View course {ARR}", "pt-btn t4-mf__btn") + f'<button type="button" class="t4-mf__flip t4-mf__flip--back">{I("chevl", 16)} Back</button></div></div></li>'
-    for (i, c, w, pu, b), t in zip(cmp, CT)) + "</ul>")
-swap("compare", head("Compare before you choose", two("Compare popular", "leadership courses"))
-     + opt("A", "Head to head: pick any two of the four courses and read them side by side, row by row", m4A)
-     + opt("B", "Spectrum: the four courses placed along a line from new to senior leadership, a card under each point", m4B)
-     + opt("C", "Flip cards: the front says when to choose the course; turn a card for its purpose, audience and link", m4C))
+# §7 compare · Nigeria's: four cards with navy heads, the rows (level · when to choose · main purpose · best for) shared across them
+def crow5(icon, k, v):
+    return f'<span class="klw-ccard__r">{I(icon, 18)}<span><strong>{k}</strong>{v}</span></span>'
+CC5 = "".join("<li>" + clink(C(c), f'<span class="klw-ccard__h">{bic(i, t, 24)}<b>{c}</b></span><span class="klw-ccard__b">'
+                             + crow5("chart", "Level", C(c)["level"]) + crow5("target", "When to choose", w) + crow5("compass", "Main purpose", pu) + crow5("users", "Best for", b) + "</span>",
+                             "klw-ccard") + "</li>"
+              for (i, c, w, pu, b), t in zip(cmp, CT))
+swap("compare", head("Compare before you choose", two("Compare popular", "leadership courses"),
+                     "See how four of our most requested leadership courses differ, so you can choose the best fit for your goals, your team and your organisation.")
+     + f'<ul class="klw-ccards">{CC5}</ul>')
 
-# §8 journey · the timeline kept; the outcomes panel (t2-ja__out) redesigned as three options; one line each kept (user, Tweaks 3)
-OUTC = list(zip(outcomes, ["target", "msgs", "share", "sprout", "chart", "cycle"], ["sky", "olive", "gold", "teal", "coral", "sky"]))
-j4A = ('<div class="t4-jc"><p class="t4-jc__e">What the training aims for</p><p class="t4-jc__h">Leaders become better able to</p><ul>'
-       + "".join(f'<li{cvt(t)}>{bic(i, t, 24)}<span>{o}</span></li>' for o, i, t in OUTC) + "</ul></div>")
-j4B = ('<div class="t4-jl klw-card"><div class="t4-jl__h"><p class="t4-jl__e">What the training aims for</p><p class="t4-jl__t">Leaders become better able to…</p></div><ol>'
-       + "".join(f'<li{cv(t)}><span class="t4-jl__n">{k + 1:02d}</span><span>{o}</span></li>' for k, (o, i, t) in enumerate(OUTC)) + "</ol></div>")
-j4C = ('<div class="t4-jm"><ul class="t4-jm__s t4-jm__s--l">' + "".join(f'<li{cvt(t)}>{bic(i, t, 28)}<span>{o}</span></li>' for o, i, t in OUTC[:3])
-       + f'</ul><div class="t4-jm__md"><span>{dic("target", 40, "#093257")}<b>Leaders become better able to</b><small>What the training aims for</small></span></div>'
-       + '<ul class="t4-jm__s t4-jm__s--r">' + "".join(f'<li{cvt(t)}>{bic(i, t, 28)}<span>{o}</span></li>' for o, i, t in OUTC[3:]) + "</ul></div>")
-swap("journey", head("Leadership is built in stages", two("From first-time manager to", "organisational leader"))
-     + '<ol class="t2-ja">' + "".join(f'<li{cv(t)}><span class="t2-ja__n">{k + 1}</span><div class="klw-card t2-ja__c"{cv(t)}>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></div></li>' for k, (i, t, nm, d) in enumerate(steps)) + "</ol>"
-     + opt("A", "Outcome chips: the heading centred, the six outcomes as one-line pills under it", j4A)
-     + opt("B", "Light split card: a large serif heading on the left, the six outcomes numbered down the right, one line each", j4B)
-     + opt("C", "Medallion: a navy medallion in the centre, three outcomes either side pointing to it", j4C)
-     + vignette("BG-01", "br"))
+# §8 journey · Nigeria's: the five steps as one-row cards (icon with its number · name · line) beside the outcomes card; the vignette slot stays
+ST5 = "".join(f'<li class="klw-card"{cv(t)}><span class="ml-jic" style="--tile:{tint(t)}">{sd(i, 32, INK, TONE[t], tint(t))}<span class="ml-jn">{k + 1}</span></span>'
+              f'<span class="ml-jt"><h3>{nm}</h3><p>{d}</p></span></li>' for k, (i, t, nm, d) in enumerate(steps))
+swap("journey", head("Leadership is built in stages", two("From first-time manager to", "organisational leader"),
+                     "Leadership training helps your people grow step by step, from self-awareness to leading sustainable change across the organisation.")
+     + f'<div class="klw-journey"><ol class="ml-jsteps">{ST5}</ol><div class="klw-card klw-outc"><h3>{I("target", 24)}Leaders become better able to</h3><ul>'
+     + "".join(f'<li><span class="klw-tick">{_LINE_I("check", 14)}</span>{o}</li>' for o in outcomes) + "</ul></div></div>" + vignette("BG-01", "br"))
 
 # §12 delivery · Tweaks 3's B kept (user: "Option B in ml-delivery"): number tiles + the promises in a tinted card
 XP = "".join(f"<li>{tk(20)}<span>{x}</span></li>" for x in expect)
@@ -802,30 +726,20 @@ swap("delivery", head("From brief to workplace application", two("How leadership
      + '<ol class="t3-dn">' + "".join(f'<li class="klw-card"{cv(t)}><span class="t3-dn__n" aria-hidden="true">{k + 1:02d}</span>{bic(i, t, 38)}<h3>{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
      + f'<div class="t3-dc"><div class="t3-dc__h">{bic("doc", "coral", 40)}<h3>What you can expect</h3><p>In every programme</p></div><ul>{XP}</ul></div>')
 
-# §13 formats · three new options (rejected: the table, Tweaks 2 A, Tweaks 2 B time-block rows)
-FW = [9, 20, 34, 55, 80, 100]   # the time bars (C): a relative length, shortest to longest; the custom pathway striped (flexible)
-f4A = ('<div class="t4-fa"><p class="t4-fa__rule" aria-hidden="true"><span>Shorter</span><span>Longer</span></p><ol>' + "".join(
-    f'<li{cv(t)}><span class="t4-fa__mk">{dic(i, 26, TONE[t])}</span><div class="klw-card t4-fa__c"><p class="t4-fa__du">{dux(du)}</p><h3>{nm}</h3><p class="t4-fa__bf">{bf}</p>'
-    f'<p class="t4-fa__dl">{chips(dl)}</p><p class="t4-fa__kb">{tk(18)}<span>{kbs[0]}</span></p></div></li>' for i, t, nm, du, bf, dl, kbs in fmts) + "</ol></div>")
+# §13 formats · Tweaks 4 B picked (user): duration cards 3 × 2; the delivery pills anchored to the card's foot (above the key benefit), not
+# under the description; every key benefit two lines (T5 CSS: one measure, checked at every width)
 f4B = ('<ul class="t4-fb">' + "".join(
     f'<li class="klw-card"{cvt(t)}><div class="t4-fb__top"><p class="t4-fb__du">{du}</p>{bic(i, t, 36)}</div><h3>{nm}</h3><p class="t4-fb__bf"><small>Best for</small>{bf}</p>'
     f'<p class="t4-fb__dl">{chips(dl)}</p><p class="t4-fb__kb">{tk(18)}<span>{kbs[0]}</span></p></li>' for i, t, nm, du, bf, dl, kbs in fmts) + "</ul>")
-f4C = ('<div class="t4-fc klw-card"><p class="t4-fc__key" aria-hidden="true"><span>Format</span><span>Time it takes · best for</span><span>Delivery · key benefit</span></p><ol>' + "".join(
-    f'<li{cv(t)}><div class="t4-fc__n">{bic(i, t, 32)}<span><h3>{nm}</h3><small>{dux(du)}</small></span></div>'
-    f'<div class="t4-fc__bar"><span class="t4-fc__tr{" t4-fc__tr--flex" if w == 100 else ""}"><i style="width:{w}%"></i></span><p>{bf}</p></div>'
-    f'<div class="t4-fc__r"><p class="t4-fc__dl">{chips(dl)}</p><p class="t4-fc__kb">{tk(16)}<span>{kbs[0]}</span></p></div></li>'
-    for (i, t, nm, du, bf, dl, kbs), w in zip(fmts, FW)) + "</ol></div>")
 swap("formats", head("Find the right format", two("Leadership training", "formats"))
-     + opt("A", "Time ruler: the six formats along a line from shortest to longest, a card under each stop", f4A)
-     + opt("B", "Duration cards: six cards, 3 × 2, the duration large on top, then the format, best for, delivery and the key benefit", f4B)
-     + opt("C", "Time bars: one row per format with a bar showing how much time it takes, delivery and the key benefit on the right", f4C)
+     + f4B
      + gband("signpost", "Not sure which format fits?", "Tell us about your goals, time available and audience, and we’ll help you choose the most effective format.", "Help me choose a format", ENQ))
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md), the enquiry after the CTA (Q11)
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
          "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="ml-([a-z]+)"', h).group(1)
-assert [_id(h) for h in H1] == ORDER and [_id(h) for h in H2] == ["enquire"], [_id(h) for h in H1 + H2]
+assert [_id(h) for h in H1] == ORDER and H2 == [], [_id(h) for h in H1 + H2]
 # U37: never one background for every section. The light hero · then plain (the cream page) and a panel by turns, the
 # panels pale Aegean blue (b) or warm sand (s), never two of a kind in a row (the hero's own warm wash counts as its own) · navy CTA
 PANEL = {"what": "s", "problems": "b", "catalogue": "s", "compare": "b", "skills": "s", "local": "b", "formats": "s", "facilitators": "b",
@@ -2305,186 +2219,6 @@ T3 = r"""
 .ml-page [class*="t4-"] h3{font-family:__SF__}
 .ml-page [class*="t4-"] a{text-decoration:none}
 .ml-page .t2-opt .pt-avail{margin-top:22px}
-/* §2 A · dictionary entry */
-.ml-page .t4-wd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
-.ml-page .t4-wd__entry{position:relative;padding:30px 32px 28px;overflow:hidden}
-.ml-page .t4-wd__entry::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_NAVY__ repeat-x 0 0/16px 12px;opacity:.5}
-.ml-page p.t4-wd__hw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:6px 0 18px;padding-bottom:16px;border-bottom:1px solid #efe7da}
-.ml-page .t4-wd__hw b{font-family:__SF__;font-size:34px;line-height:1.1;color:#093257}
-.ml-page .t4-wd__hw i{font-size:16px;color:#5d626b}
-.ml-page .t4-wd__hw em{font-family:__SF__;font-size:17px;font-style:italic;color:#db4f35}
-.ml-page .t4-wd__entry li+li{margin-top:16px}
-.ml-page .t4-wd__q{display:block;margin-bottom:4px;font-family:__SF__;font-size:19px;font-weight:700;color:var(--c)}
-.ml-page .t4-wd__entry li p{margin:0;font-size:15.5px;line-height:1.65;color:#2e3647}
-.ml-page .t4-wd__entry li p b{color:#093257}
-.ml-page .t4-wd__side{display:flex;flex-direction:column;padding:28px 28px 24px;border-radius:16px;background:#093257;color:#fff}
-.ml-page p.t4-wd__l{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f2b94b}
-.ml-page .t4-wd__side ol{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:14px}
-.ml-page .t4-wd__side li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
-.ml-page .t4-wd__rn{font-family:__SF__;font-size:34px;font-weight:700;line-height:1;text-align:center;color:color-mix(in srgb,var(--c) 45%,#fff)}
-.ml-page .t4-wd__side li span:last-child{font-size:14.5px;line-height:1.45;color:#d7e1ec}
-.ml-page .t4-wd__side li b{display:block;font-family:__SF__;font-size:20px;color:#fff}
-.ml-page .t4-wd__fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:20px 0 0!important;padding:10px 28px!important;border:1px solid #e9e0d2;border-radius:16px;background:#fff}
-.ml-page .t4-wd__fx>div{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dotted #cfc2ad}
-.ml-page .t4-wd__fx>div:nth-last-child(-n+2){border-bottom:0}
-.ml-page .t4-wd__fx dt{flex:none;width:150px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-wd__fx dd{font-size:15px;line-height:1.5;color:#2e3647}
-/* §2 B · Greek temple */
-.ml-page .t4-wt{max-width:1080px;margin:0 auto}
-.ml-page .t4-wt__ped{display:grid;place-items:end center;height:96px;margin:0 -10px;padding-bottom:12px;background:#093257;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.ml-page p.t4-wt__arch{position:relative;margin:0 -10px;padding:18px 40px 30px;background:#0d3757;font-family:__SF__;font-size:19px;line-height:1.55;text-align:center;color:#e6edf5}
-.ml-page p.t4-wt__arch b{color:#fff}
-.ml-page p.t4-wt__arch::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:12px;background:__KEY_WHITE__ repeat-x 0 0/16px 12px;opacity:.35}
-.ml-page .t4-wt__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;padding:0 18px}
-.ml-page .t4-wt__cols>li{display:flex;flex-direction:column}
-.ml-page .t4-wt__cap{display:block;height:16px;margin:0 -12px;border-radius:0 0 6px 6px;background:#e9e0d2;box-shadow:inset 0 -3px 0 var(--c)}
-.ml-page .t4-wt__shaft{display:flex;flex:1;flex-direction:column;align-items:center;gap:8px;padding:24px 16px 26px;background:repeating-linear-gradient(90deg,#fff 0 14px,#f6f0e6 14px 16px);border-left:1px solid #e9e0d2;border-right:1px solid #e9e0d2;text-align:center}
-.ml-page .t4-wt__shaft h3{margin:4px 0 0;font-size:21px;line-height:1.2;color:#093257}
-.ml-page .t4-wt__shaft p{margin:0;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.92);font-size:14.5px;line-height:1.5;color:#2e3647}
-.ml-page .t4-wt__base{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;margin:0 -10px!important;padding:16px 8px!important;border:1px solid #e0d4c2;background:#f3eae0}
-.ml-page .t4-wt__base>div{padding:4px 12px;border-left:1px solid #e0d4c2}
-.ml-page .t4-wt__base>div:nth-child(3n+1){border-left:0}
-.ml-page .t4-wt__base dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-wt__base dd{margin-top:4px;font-size:14.5px;line-height:1.45;color:#2e3647}
-.ml-page .t4-wt__step{display:block;height:12px;margin:0 -22px;background:#e9dccb}
-.ml-page .t4-wt__step--2{margin:0 -34px;background:#dccbb4;border-radius:0 0 6px 6px}
-.ml-page .t4-wt__why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1080px;margin:28px auto 0}
-.ml-page p.t4-wt__q{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-family:__SF__;font-size:20px;font-weight:700;color:#093257}
-.ml-page .t4-wt__why p:not([class]){margin:0;font-size:15.5px;line-height:1.65;color:#2e3647}
-/* §2 C · statement */
-.ml-page p.t4-ws__big{max-width:980px;margin:0;font-family:__SF__;font-size:clamp(22px,2.2cqw,30px);line-height:1.45;color:#093257}
-.ml-page p.t4-ws__big b{color:#db4f35}
-.ml-page .t4-ws__two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;max-width:980px;margin:22px 0 0;padding-top:20px;border-top:1px solid #e0d4c2}
-.ml-page .t4-ws__two>div+div{padding-left:40px;border-left:1px solid #e0d4c2}
-.ml-page p.t4-ws__q{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-ws__two p:not([class]){margin:0;font-size:15.5px;line-height:1.65;color:#2e3647}
-.ml-page .t4-ws__caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 0!important}
-.ml-page .t4-ws__caps li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 24px;border-left:1px solid #e0d4c2}
-.ml-page .t4-ws__caps li:first-child{padding-left:0;border-left:0}
-.ml-page .t4-ws__caps b{margin-top:6px;font-family:__SF__;font-size:21px;color:#093257}
-.ml-page .t4-ws__caps span{font-size:14.5px;line-height:1.5;color:#5d626b}
-.ml-page .t4-ws__fx{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:34px 0 0!important;padding:30px 30px 26px!important;border-radius:16px;background:#0d3757;overflow:hidden}
-.ml-page .t4-ws__fx::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_WHITE__ repeat-x 0 0/16px 12px;opacity:.22}
-.ml-page .t4-ws__fx dt{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#f2b94b}
-.ml-page .t4-ws__fx dd{margin-top:6px;font-size:15px;line-height:1.5;color:#e6edf5}
-/* §2 D · explorer (tabs) */
-.ml-page .t4-wx{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:stretch}
-.ml-page .t4-wx__tabs{display:flex;flex-direction:column;gap:8px}
-.ml-page .t4-wx__tab{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:12px 16px;border:1.5px solid #e9e0d2;border-radius:14px;background:#fff;color:#093257;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
-.ml-page .t4-wx__tab>span:nth-child(2){flex:1}
-.ml-page .t4-wx__tab small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--c)}
-.ml-page .t4-wx__tab b{display:block;font-family:__SF__;font-size:19px;line-height:1.2;color:#093257}
-.ml-page .t4-wx__tab>svg{flex:none;color:#b9ab95;transition:transform .2s}
-.ml-page .t4-wx__tab:hover,.ml-page .t4-wx__tab:focus{background:#fff;border-color:var(--c);color:#093257}
-.ml-page .t4-wx__tab[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff);box-shadow:inset 4px 0 0 var(--c)}
-.ml-page .t4-wx__tab[aria-selected="true"]>svg{color:var(--c);transform:translateX(3px)}
-.ml-page .t4-wx__tab:focus-visible{outline:2px solid #db4f35;outline-offset:2px}
-.ml-page .t4-wx__p{height:100%;padding:32px 34px;border:1px solid #e9e0d2;border-top:4px solid var(--c);border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(9,50,87,.45);box-sizing:border-box}
-.ml-page .t4-wx__p[hidden]{display:none}
-.ml-page .t4-wx__ph{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.ml-page .t4-wx__ph h3{margin:0;font-size:28px;line-height:1.2;color:#093257}
-.ml-page p.t4-wx__lead{margin:0;font-family:__SF__;font-size:21px;line-height:1.6;color:#2e3647}
-.ml-page p.t4-wx__lead b{color:#093257}
-.ml-page .t4-wx__caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
-.ml-page .t4-wx__caps li{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;line-height:1.5;color:#5d626b}
-.ml-page .t4-wx__caps b{display:block;font-family:__SF__;font-size:19px;color:#093257}
-.ml-page .t4-wx__fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
-.ml-page .t4-wx__fx dt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-wx__fx dd{margin-top:4px;font-size:15px;line-height:1.5;color:#2e3647}
-/* §2 E · bento */
-.ml-page .t4-wb{display:grid;gap:14px}
-.ml-page .t4-wb__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.ml-page .t4-wb__side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
-.ml-page .t4-wb__caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.ml-page .t4-wb__fxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ml-page .t4-wb__t{position:relative;padding:22px 24px;border:1px solid #e9e0d2;border-radius:18px;background:#fff;overflow:hidden}
-.ml-page .t4-wb__t--main{display:flex;flex-direction:column;padding:22px 30px 30px;border:0;background:#093257}
-.ml-page .t4-wb__t--main>svg{position:absolute;right:24px;bottom:20px;opacity:.18}
-.ml-page .t4-wb__t--main p.t4-wb__l{color:#f2b94b}
-.ml-page p.t4-wb__big{position:relative;margin:0;font-family:__SF__;font-size:clamp(20px,1.8cqw,25px);line-height:1.5;color:#e6edf5}
-.ml-page p.t4-wb__big b{color:#fff}
-.ml-page .t4-wb__t--why{border:0;background:#f3eae0}
-.ml-page .t4-wb__t--chg{border:0;background:#dfeaf1}
-.ml-page p.t4-wb__l{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#093257}
-.ml-page .t4-wb__t p:not([class]){margin:0;font-size:15px;line-height:1.6;color:#2e3647}
-.ml-page .t4-wb__t--cap{border:0;background:var(--tile)}
-.ml-page .t4-wb__t--cap h3{margin:8px 0 4px;font-size:20px;color:#093257}
-.ml-page .t4-wb__t--cap p{font-size:14.5px;color:#2e3647}
-.ml-page .t4-wb__t--fx{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-top:3px solid var(--c)}
-.ml-page .t4-wb__t--fx b{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-wb__t--fx span{font-size:14px;line-height:1.5;color:#2e3647}
-/* §5 A · level board */
-.ml-page .t4-cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
-.ml-page .t4-cb__i ul{columns:2;column-gap:8px}.ml-page .t4-cb__i li{break-inside:avoid}
-.ml-page .t4-cb__col{border-radius:18px;background:#fff;border:1px solid #e9e0d2;overflow:hidden}
-.ml-page .t4-cb__h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:18px 20px 16px;border-bottom:1px solid #efe7da}
-.ml-page .t4-cb__f .t4-cb__h{background:#eef6fc}.ml-page .t4-cb__i .t4-cb__h{background:#f6f5e6}.ml-page .t4-cb__a .t4-cb__h{background:#fdf0e9}
-.ml-page .t4-cb__h .pt-lv{font-size:14px;padding:5px 16px}
-.ml-page .t4-cb__h b{font-family:__SF__;font-size:19px;color:#093257}
-.ml-page .t4-cb__h p{flex-basis:100%;margin:0;font-size:14px;line-height:1.5;color:#5d626b}
-.ml-page .t4-cb ul{padding:6px 8px!important}
-.ml-page .t4-cb__c{display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 14px;border-left:3px solid var(--c);border-radius:4px 10px 10px 4px;color:inherit;transition:background .2s}
-.ml-page .t4-cb li{padding-bottom:4px}
-.ml-page .t4-cb__c small{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-cb__c b{font-size:15.5px;line-height:1.35;color:#093257}
-.ml-page .t4-cb__c:hover{background:#faf6f0}
-.ml-page .t4-cb__c:hover b{color:var(--c)}
-/* §5 B · shelves */
-.ml-page .t4-cs{display:grid;gap:14px}
-.ml-page .t4-cs__r{display:grid;grid-template-columns:270px minmax(0,1fr);border:1px solid #e9e0d2;border-radius:18px;background:#fff;overflow:hidden}
-.ml-page .t4-cs__a{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;background:color-mix(in srgb,var(--c) 7%,#fff);border-right:4px solid var(--c)}
-.ml-page .t4-cs__a h3{margin:4px 0 0;font-size:19px;line-height:1.25;color:#093257}
-.ml-page .t4-cs__a small{font-size:13px;font-weight:800;color:var(--c)}
-.ml-page .t4-cs__a p{margin:0;font-size:13.5px;line-height:1.5;color:#5d626b}
-.ml-page .t4-cs__nav{display:flex;gap:8px;margin-top:auto;padding-top:8px}
-.ml-page .t4-cs__b{display:grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:50%;background:#fff;color:var(--c);cursor:pointer}
-.ml-page .t4-cs__b:hover,.ml-page .t4-cs__b:focus{background:var(--c);border-color:var(--c);color:#fff}
-.ml-page .t4-cs__b:focus-visible{outline:2px solid #db4f35;outline-offset:2px}
-.ml-page .t4-cs__track{display:flex;gap:12px;padding:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scroll-padding:16px}
-.ml-page .t4-cs__track>li{flex:0 0 230px;scroll-snap-align:start}
-.ml-page a.t4-cs__c.klw-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;height:100%;padding:14px 16px;border-top:3px solid var(--c);box-sizing:border-box;color:inherit}
-.ml-page .t4-cs__c b{font-family:__SF__;font-size:16.5px;line-height:1.3;color:#093257}
-.ml-page .t4-cs__c small{display:-webkit-box;margin-bottom:auto;padding-bottom:6px;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.45;color:#5d626b}
-/* §5 C · search + A to Z */
-.ml-page .t4-cz{padding:24px 26px 26px;border:1px solid #e9e0d2;border-radius:18px;background:#fff}
-.ml-page .t4-cz__bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #efe7da}
-.ml-page .t4-cz__lab{font-family:__SF__;font-size:20px;font-weight:700;color:#093257}
-.ml-page .t4-cz__in{position:relative;display:block}
-.ml-page .t4-cz__in svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#5d626b;pointer-events:none}
-.ml-page .t4-cz__in input{width:100%;height:52px;margin:0;padding:0 18px 0 48px!important;border:1.5px solid #ddd2c1;border-radius:12px;background:#faf6f0;font:inherit;font-size:16px;color:#093257;box-sizing:border-box}
-.ml-page .t4-cz__in input:focus{border-color:#093257;background:#fff;outline:2px solid #db4f35;outline-offset:1px}
-.ml-page p.t4-cz__n{margin:0;font-size:14.5px;color:#5d626b;white-space:nowrap}
-.ml-page p.t4-cz__n b{color:#093257}
-.ml-page .t4-cz__g{columns:3 260px;column-gap:34px;margin-top:18px}
-.ml-page .t4-cz__grp{break-inside:avoid;padding:0 0 12px}
-.ml-page .t4-cz__grp[hidden],.ml-page .t4-cz__g li[hidden]{display:none}
-.ml-page p.t4-cz__L{margin:0 0 4px;padding-bottom:2px;border-bottom:2px solid #f3eae0;font-family:__SF__;font-size:24px;font-weight:700;color:#db4f35}
-.ml-page .t4-cz__c{display:flex;align-items:flex-start;gap:10px;padding:7px 4px;border-radius:8px;color:inherit;transition:background .2s}
-.ml-page .t4-cz__c:hover{background:#faf6f0}
-.ml-page .t4-dot{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--c)}
-.ml-page .t4-cz__c b{display:block;font-size:15px;line-height:1.35;color:#093257}
-.ml-page .t4-cz__c small{display:block;font-size:12.5px;color:#5d626b}
-.ml-page .t4-cz__c:hover b{color:var(--c)}
-.ml-page p.t4-cz__none{margin:16px 0 0;font-size:15px;color:#5d626b}
-.ml-page p.t4-cz__none[hidden]{display:none}
-/* §6 A · metro map */
-.ml-page .t4-px{padding:8px 26px}
-.ml-page .t4-px__r{display:grid;grid-template-columns:300px minmax(0,1fr) auto;gap:28px;align-items:center;padding:24px 0}
-.ml-page .t4-px__r+.t4-px__r{border-top:1px dashed #ddd0bd}
-.ml-page .t4-px__l{display:flex;align-items:flex-start;gap:14px}
-.ml-page .t4-px__l small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-px__l h3{margin:2px 0 4px;font-size:21px;line-height:1.2;color:#093257}
-.ml-page .t4-px__l p{margin:0;font-size:13.5px;line-height:1.5;color:#5d626b}
-.ml-page .t4-px__st{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.ml-page .t4-px__st::before{content:"";position:absolute;left:0;right:0;top:11px;height:8px;border-radius:8px;background:var(--c)}
-.ml-page .t4-px__c{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;text-align:center;color:inherit}
-.ml-page .t4-px__dot{width:30px;height:30px;border:6px solid var(--c);border-radius:50%;background:#fff;box-sizing:border-box;transition:transform .2s}
-.ml-page .t4-px__c small{margin-top:4px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page .t4-px__c b{font-size:15px;line-height:1.35;color:#093257}
-.ml-page .t4-px__c:hover .t4-px__dot{transform:scale(1.15)}
-.ml-page .t4-px__c:hover b{color:var(--c)}
-.ml-page .t4-px__go{padding:10px 16px;border:2px solid var(--c);border-radius:99px;white-space:nowrap}
-.ml-page .t4-px__go:hover{background:var(--c);color:#fff!important}
 /* §6 B · one road */
 .ml-page p.t4-pr__cap{margin:0 0 14px;font-family:__SF__;font-style:italic;font-size:18px;color:#5d626b}
 .ml-page .t4-pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto}
@@ -2501,128 +2235,6 @@ T3 = r"""
 .ml-page .t4-pr__c b{font-size:14.5px;line-height:1.35;color:#093257}
 .ml-page .t4-pr__c:hover .t4-pr__n{background:var(--c);color:#fff}
 .ml-page .t4-pr__go{justify-self:center;margin-top:14px}
-/* §6 C · boarding passes */
-.ml-page .t4-pt{display:grid;gap:16px}
-.ml-page .t4-pt>li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 240px;border-radius:18px;background:#fff;box-shadow:0 16px 34px -26px rgba(9,50,87,.55);filter:drop-shadow(0 1px 0 #e9e0d2)}
-.ml-page .t4-pt__main{padding:24px 28px;border-left:8px solid var(--c);border-radius:18px 0 0 18px}
-.ml-page p.t4-pt__eye{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-pt__main h3{margin:4px 0 6px;font-size:25px;line-height:1.2;color:#093257}
-.ml-page p.t4-pt__d{max-width:640px;margin:0 0 16px;font-size:14.5px;line-height:1.55;color:#5d626b}
-.ml-page .t4-pt__route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ml-page .t4-pt__route li{position:relative}
-.ml-page .t4-pt__route li+li::before{content:"";position:absolute;left:-10px;top:50%;width:8px;height:8px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:translate(-50%,-50%) rotate(45deg)}
-.ml-page .t4-pt__c{display:flex;flex-direction:column;gap:2px;height:100%;padding:10px 14px;border:1.5px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:12px;background:var(--tile);box-sizing:border-box;color:inherit}
-.ml-page .t4-pt__c small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-pt__c b{font-size:15px;line-height:1.35;color:#093257}
-.ml-page .t4-pt__c:hover{border-style:solid;border-color:var(--c)}
-.ml-page .t4-pt__stub{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px 24px 22px;border-left:2px dashed #d6c9b4;border-radius:0 18px 18px 0;background:color-mix(in srgb,var(--c) 6%,#fff)}
-.ml-page .t4-pt__stub::before,.ml-page .t4-pt__stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--pg,#f9f5ee)}
-.ml-page .t4-pt__stub::before{top:-12px}.ml-page .t4-pt__stub::after{bottom:-12px}
-.ml-page .t4-pt__stub dl{display:grid;grid-template-columns:auto auto;gap:4px 18px}
-.ml-page .t4-pt__stub dt{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page .t4-pt__stub dd{font-family:__SF__;font-size:18px;font-weight:700;color:#093257}
-.ml-page .t4-pt__stub div{display:flex;flex-direction:column;gap:4px}
-.ml-page .t4-pt__btn{height:46px;margin-top:auto;padding:0 18px;gap:8px;background:#093257;color:#fff!important}
-.ml-page .t4-pt__btn:hover{background:var(--c)}
-/* §7 A · head to head */
-.ml-page .t4-mh__bar{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);align-items:end;margin-bottom:14px}
-.ml-page .t4-mh__sel{display:flex;flex-direction:column;gap:6px}
-.ml-page .t4-mh__sel span{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page .t4-mh__sel select{width:100%;height:50px;margin:0;padding:0 16px;border:1.5px solid #ddd2c1;border-radius:12px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:#093257;cursor:pointer}
-.ml-page .t4-mh__sel select:focus{border-color:#093257;outline:2px solid #db4f35;outline-offset:1px}
-.ml-page .t4-mh__vs{justify-self:center;align-self:center;margin-top:20px;font-family:__SF__;font-style:italic;font-size:22px;color:#db4f35}
-.ml-page .t4-mh__grid{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr)}
-.ml-page .t4-mh__g{display:contents}
-.ml-page .t4-mh__g[hidden]{display:none}
-.ml-page .r1{grid-row:1}.ml-page .r2{grid-row:2}.ml-page .r3{grid-row:3}.ml-page .r4{grid-row:4}.ml-page .r5{grid-row:5}
-.ml-page .s0{grid-column:1}.ml-page .s1{grid-column:3}
-.ml-page .t4-mh__lab{grid-column:2;align-self:center;padding:0 12px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#5d626b}
-.ml-page .t4-mh__lab--vs{font-family:__SF__;font-style:italic;font-size:26px;font-weight:700;letter-spacing:0;text-transform:none;color:#db4f35}
-.ml-page .t4-mh__x{padding:16px 24px;border:1px solid #e9e0d2;border-width:0 1px;background:#fff}
-.ml-page .t4-mh__x small{display:none}
-.ml-page .t4-mh__x p{margin:0;font-size:15.5px;line-height:1.55;color:#2e3647}
-.ml-page .t4-mh__x.r2 p{font-family:__SF__;font-style:italic;font-size:18px;color:#093257}
-.ml-page .t4-mh__x+.t4-mh__x:not(.r5),.ml-page .t4-mh__x.r3,.ml-page .t4-mh__x.r4{border-top:1px solid #efe7da}
-.ml-page .t4-mh__x--h{display:flex;align-items:center;gap:14px;padding:20px 24px;border:0;border-radius:16px 16px 0 0;background:var(--c)}
-.ml-page .t4-mh__x--h b{display:block;margin-bottom:6px;font-family:__SF__;font-size:22px;line-height:1.2;color:#fff}
-.ml-page .t4-mh__x--f{padding-bottom:22px;border-bottom-width:1px;border-radius:0 0 16px 16px}
-.ml-page .t4-mh__btn{height:46px;gap:8px;padding:0 20px;background:#093257;color:#fff!important}
-.ml-page .t4-mh__btn:hover{background:var(--c)}
-/* §7 B · spectrum */
-.ml-page p.t4-msp__axis{position:relative;display:flex;justify-content:space-between;margin:0 0 20px;padding-bottom:16px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page p.t4-msp__axis::after{content:"";position:absolute;left:0;right:8px;bottom:0;height:6px;border-radius:6px;background:linear-gradient(90deg,#004a80,#52671c,#ce7e00,#db4f35)}
-.ml-page p.t4-msp__axis::before{content:"";position:absolute;right:0;bottom:-5px;border:8px solid transparent;border-left:12px solid #db4f35;border-right:0}
-.ml-page .t4-msp ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ml-page .t4-msp li{display:flex;flex-direction:column;align-items:center}
-.ml-page .t4-msp__mk{display:grid;place-items:center;width:34px;height:34px;margin-top:-41px;border:4px solid #f9f5ee;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:14px}
-.ml-page .t4-msp__mk::after{content:"";position:absolute}
-.ml-page .t4-msp__c{display:flex;flex:1;flex-direction:column;gap:10px;width:100%;margin-top:18px;padding:20px 20px 22px;border-top:4px solid var(--c);box-sizing:border-box}
-.ml-page .t4-msp__h{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ml-page .t4-msp__c h3{margin:0;font-size:21px;line-height:1.2;color:#093257}
-.ml-page p.t4-msp__w{margin:0;font-family:__SF__;font-style:italic;font-size:17px;line-height:1.45;color:#093257}
-.ml-page .t4-msp__w small,.ml-page .t4-mf__w small{display:block;margin-bottom:4px;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ml-page .t4-msp dl,.ml-page .t4-mf dl{display:grid;gap:10px;margin-bottom:auto!important}
-.ml-page .t4-msp dt,.ml-page .t4-mf dt{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page .t4-msp dd,.ml-page .t4-mf dd{margin-top:2px;font-size:14.5px;line-height:1.5;color:#2e3647}
-/* §7 C · flip cards */
-.ml-page .t4-mf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ml-page .t4-mf__it{perspective:1400px}
-.ml-page .t4-mf__in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ml-page .t4-mf__it.is-flip .t4-mf__in{transform:rotateY(180deg)}
-.ml-page .t4-mf__f{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:420px;padding:24px 22px;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-sizing:border-box}
-.ml-page .t4-mf__fr{background:var(--c);box-shadow:0 18px 34px -24px rgba(9,50,87,.7)}
-.ml-page .t4-mf__fr .pt-lv{background:rgba(255,255,255,.92)}
-.ml-page .t4-mf__fr h3{margin:0;font-size:24px;line-height:1.2;color:#fff}
-.ml-page p.t4-mf__w{margin:0 0 auto;font-family:__SF__;font-style:italic;font-size:17.5px;line-height:1.45;color:#fff}
-.ml-page .t4-mf__fr .t4-mf__w small{color:rgba(255,255,255,.75)}
-.ml-page .t4-mf__bk{border:1px solid #e9e0d2;border-top:5px solid var(--c);background:#fff;transform:rotateY(180deg)}
-.ml-page p.t4-mf__bt{margin:0;font-family:__SF__;font-size:20px;font-weight:700;line-height:1.25;color:#093257}
-.ml-page .t4-mf__flip{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.ml-page .t4-mf__flip:hover,.ml-page .t4-mf__flip:focus{background:#fff;border-color:#fff;color:#093257}
-.ml-page .t4-mf__flip:focus-visible{outline:2px solid #f2b94b;outline-offset:2px}
-.ml-page .t4-mf__flip--back{padding:6px 10px;border-color:#ddd2c1;color:#5d626b}
-.ml-page .t4-mf__flip--back:hover,.ml-page .t4-mf__flip--back:focus{background:#f3eae0;border-color:#ddd2c1;color:#093257}
-.ml-page .t4-mf__btn{height:46px;gap:8px;padding:0 18px;background:#093257;color:#fff!important}
-.ml-page .t4-mf__btn:hover{background:var(--c)}
-@media (prefers-reduced-motion:reduce){.ml-page .t4-mf__in{transition:none}}
-/* §8 journey · outcome options (one line each above 560px: user, Tweaks 3) */
-.ml-page .t2-ja+.t2-opt{margin-top:34px}
-.ml-page .t4-jc{text-align:center}
-.ml-page p.t4-jc__e{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3a4c1f}
-.ml-page p.t4-jc__h{margin:4px 0 18px;font-family:__SF__;font-size:28px;font-weight:700;color:#093257}
-.ml-page .t4-jc ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.ml-page .t4-jc li{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:99px;background:#fff;font-size:15.5px;font-weight:600;white-space:nowrap;color:#093257;box-shadow:0 10px 22px -18px rgba(9,50,87,.5)}
-.ml-page .t4-jc li .pt-ic{padding:6px;border-radius:50%}
-.ml-page .t4-jl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;padding:30px 34px}
-.ml-page .t4-jl__h{padding-left:18px;border-left:4px solid #db4f35}
-.ml-page p.t4-jl__e{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3a4c1f}
-.ml-page p.t4-jl__t{margin:6px 0 0;font-family:__SF__;font-size:clamp(28px,2.6cqw,38px);font-weight:700;line-height:1.15;color:#093257}
-.ml-page .t4-jl li{display:flex;align-items:center;gap:16px;padding:10px 0;font-size:16px;font-weight:600;white-space:nowrap;color:#2e3647}
-.ml-page .t4-jl li+li{border-top:1px solid #efe7da}
-.ml-page .t4-jl__n{flex:none;width:34px;font-family:__SF__;font-size:20px;font-weight:700;color:var(--c)}
-.ml-page .t4-jm{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);gap:30px;align-items:center}
-.ml-page .t4-jm__s{display:grid;gap:14px}
-.ml-page .t4-jm__s li{position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #e9e0d2;border-radius:14px;background:#fff;font-size:15.5px;font-weight:600;white-space:nowrap;color:#093257}
-.ml-page .t4-jm__s--l li{flex-direction:row-reverse;text-align:right}
-.ml-page .t4-jm__s li::after{content:"";position:absolute;top:50%;width:30px;height:2px;background:color-mix(in srgb,var(--c) 50%,#fff)}
-.ml-page .t4-jm__s--l li::after{right:-31px}.ml-page .t4-jm__s--r li::after{left:-31px}
-.ml-page .t4-jm__md{display:grid;place-items:center;width:230px;height:230px;border-radius:50%;background:#093257;box-shadow:0 0 0 8px #f9f5ee,0 0 0 10px #d6c9b4,0 24px 40px -22px rgba(9,50,87,.8)}
-.ml-page .t4-jm__md>span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 26px;text-align:center}
-.ml-page .t4-jm__md b{font-family:__SF__;font-size:21px;line-height:1.2;color:#fff}
-.ml-page .t4-jm__md small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f2b94b}
-/* §13 A · time ruler */
-.ml-page p.t4-fa__rule{position:relative;display:flex;justify-content:space-between;margin:0 0 -14px;padding:0 0 30px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page .t4-fa ol{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.ml-page .t4-fa ol::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#093257 0 2px,transparent 2px 14px),#d6c9b4;opacity:.8}
-.ml-page .t4-fa li{position:relative;display:flex;flex-direction:column;align-items:center}
-.ml-page .t4-fa__mk{display:grid;place-items:center;width:46px;height:46px;border:4px solid #f9f5ee;border-radius:50%;background:var(--c);box-sizing:border-box}
-.ml-page .t4-fa__c{display:flex;flex:1;flex-direction:column;gap:8px;width:100%;margin-top:12px;padding:16px 16px 18px;border-top:4px solid var(--c);box-sizing:border-box}
-.ml-page p.t4-fa__du{margin:0;font-size:13px;font-weight:800;color:var(--c)}
-.ml-page .t4-fa__c h3{margin:0;font-size:19px;line-height:1.2;color:#093257}
-.ml-page p.t4-fa__bf{margin:0 0 auto;font-size:14px;line-height:1.5;color:#2e3647}
-.ml-page p.t4-fa__dl{margin:0}
-.ml-page p.t4-fa__kb,.ml-page p.t4-fb__kb,.ml-page p.t4-fc__kb{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13.5px;font-weight:600;line-height:1.45;color:#093257}
-.ml-page .t4-fa .pt-chip,.ml-page .t4-fc .pt-chip{margin:2px 4px 2px 0;padding:3px 10px;font-size:12.5px}
 /* §13 B · duration cards */
 .ml-page .t4-fb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ml-page .t4-fb>li{display:flex;flex-direction:column;gap:10px;padding:0 0 0;overflow:hidden}
@@ -2634,22 +2246,6 @@ T3 = r"""
 .ml-page .t4-fb__bf small{display:block;margin-bottom:2px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
 .ml-page p.t4-fb__dl{margin:0 22px auto}
 .ml-page p.t4-fb__kb{margin:6px 0 0;padding:14px 22px;border-top:1px solid #efe7da;background:#fcfaf6}
-/* §13 C · time bars */
-.ml-page .t4-fc{padding:8px 26px 10px}
-.ml-page p.t4-fc__key{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;gap:28px;margin:0;padding:12px 0;border-bottom:2px solid #efe7da;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d626b}
-.ml-page .t4-fc li{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;gap:28px;align-items:center;padding:16px 0}
-.ml-page .t4-fc li+li{border-top:1px solid #efe7da}
-.ml-page .t4-fc__n{display:flex;align-items:center;gap:12px}
-.ml-page .t4-fc__n h3{margin:0;font-size:19px;line-height:1.2;color:#093257}
-.ml-page .t4-fc__n small{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--c)}
-.ml-page .t4-fc__tr{display:block;height:14px;border-radius:14px;background:#f1ebe1;overflow:hidden}
-.ml-page .t4-fc__tr i{display:block;height:100%;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c))}
-.ml-page .t4-fc__tr--flex i{background:repeating-linear-gradient(135deg,var(--c) 0 10px,color-mix(in srgb,var(--c) 55%,#fff) 10px 20px)}
-.ml-page .t4-fc__bar p{margin:8px 0 0;font-size:14px;line-height:1.45;color:#2e3647}
-.ml-page .t4-fc__r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
-.ml-page .t4-fc__r .pt-chip{margin:2px 0 2px 4px}
-.ml-page p.t4-fc__dl{margin:0}
-.ml-page p.t4-fc__kb{justify-content:flex-end}
 /* §21 CTA · the four points across the content width, equal columns (user); a navy glass strip where it crosses the photo */
 .ml-page .pt-cta__in>.gr-cpts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:none;margin:30px 0 0;padding:16px 0;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(0,26,51,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .ml-page .pt-cta__in>.gr-cpts li,.ml-page .pt-cta__in>.gr-cpts li:first-child{justify-content:center;padding:6px 16px;border-left:1px solid rgba(255,255,255,.18);text-align:left}
@@ -2687,32 +2283,63 @@ T3 = r"""
 @container klw (max-width:420px){.ml-page .t2-sb .pt-tag{white-space:normal}.ml-page .t4-mh__x--h b{font-size:16px;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}.ml-page .pt-cta__in>.gr-cpts{grid-template-columns:minmax(0,1fr)}.ml-page .pt-cta__in>.gr-cpts li{justify-content:flex-start;border-left:0!important}.ml-page .t4-mh__bar,.ml-page .t4-mh__grid{column-gap:6px}.ml-page .t4-mh__x{padding:12px 10px}}
 """.replace("__SF__", SF).replace("__XAW__", XAW)
 
+FBW = "300px"   # §13 B: the key-benefit measure that wraps each of the six to two lines (measured, Tweaks 5)
+T5 = r"""
+/* ---------------------------------------------------------------- Tweaks 5 (2026-12-14): the reference build's §2, 5, 7, 8; §6 B and §13 B kept; section padding */
+/* the padding between sections: 24 → 48px (user: "Increase the padding between sections"); the hero keeps its small top gap */
+.ml-page.klw .klw-sec{padding-top:48px;padding-bottom:48px}
+.ml-page.klw .klw-sec.pt-hero{padding-top:24px}
+@container klw (max-width:767px){.ml-page.klw .klw-sec{padding-top:40px;padding-bottom:40px}.ml-page.klw .klw-sec.pt-hero{padding-top:24px}}
+@container klw (max-width:480px){.ml-page.klw .klw-sec{padding-top:32px;padding-bottom:32px}.ml-page.klw .klw-sec.pt-hero{padding-top:24px}}
+/* §2 · the "Available courses" line under the strip */
+.ml-page .klw-avail{margin:28px 0 0;text-align:center;font-size:17px;line-height:1.4}
+.ml-page .klw-avail a{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:0 2px 6px;border-bottom:2px solid #db4f35;color:#093257!important;text-decoration:none!important;font-family:__SF__;font-weight:700;font-style:italic;transition:color .2s}
+.ml-page .klw-avail a:hover{color:#db4f35!important}
+.ml-page .klw-avail svg{flex:none}
+@container klw (max-width:640px){.ml-page .klw-avail{font-size:15.5px}.ml-page .klw-avail a{align-items:flex-start;text-align:left}}
+/* §8 · the outcomes list fills its card beside the steps (the reference build, 2026-12-04); the step icons on their own tint */
+.ml-page .klw-journey .klw-outc{display:flex;flex-direction:column}
+.ml-page .klw-journey .klw-outc ul{flex:1 1 auto}
+.ml-page .klw-journey .klw-outc li{align-items:center}
+.ml-page .ml-jic{background:var(--tile)}
+/* §13 B · the delivery pills at the card's foot, above the key benefit (user); every key benefit two lines (user) */
+.ml-page p.t4-fb__dl{margin:auto 22px 0}
+.ml-page p.t4-fb__kb{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.45}
+.ml-page p.t4-fb__kb span{max-width:__FBW__;min-height:2.9em}
+@container klw (max-width:420px){.ml-page p.t4-fb__kb{padding:12px 16px;gap:8px;font-size:13.5px}}   /* still two lines at 320px (measured) */
+""".replace("__SF__", SF).replace("__FBW__", FBW)
+
 JS = r"""<script>
-(function(){
-if(window.mlT2)return;window.mlT2=1;
-/* the tabs ([data-tabs]: §2 option D, Tweaks 4) */
-document.querySelectorAll('.ml-page [data-tabs]').forEach(function(w){var tb=[].slice.call(w.querySelectorAll('[role=tab]')),ps=w.querySelectorAll('[role=tabpanel]');
- tb.forEach(function(b,i){b.addEventListener('click',function(){tb.forEach(function(o,j){o.setAttribute('aria-selected',j===i?'true':'false');ps[j].hidden=j!==i;});});});});
-/* Tweaks 4 · §5 C: the course search; §5 B: the shelf arrows; §7 A: head to head; §7 C: flip cards */
-document.querySelectorAll('.ml-page [data-search]').forEach(function(w){var q=w.querySelector('input'),its=[].slice.call(w.querySelectorAll('.t4-cz__g li')),gs=w.querySelectorAll('.t4-cz__grp'),n=w.querySelector('.t4-cz__n b'),no=w.querySelector('.t4-cz__none');
- q.addEventListener('input',function(){var v=q.value.trim().toLowerCase().replace(/[^a-z0-9 ]/g,''),k=0;its.forEach(function(li){var on=!v||li.getAttribute('data-q').indexOf(v)>-1;li.hidden=!on;if(on)k++;});
-  gs.forEach(function(g){g.hidden=!g.querySelector('li:not([hidden])');});n.textContent=k;no.hidden=k>0;});});
-document.querySelectorAll('.ml-page .t4-cs__r').forEach(function(r){var tr=r.querySelector('.t4-cs__track');r.querySelectorAll('.t4-cs__b').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.getAttribute('data-d'))*tr.clientWidth*.8,behavior:'smooth'});});});});
-document.querySelectorAll('.ml-page [data-h2h]').forEach(function(w){w.querySelectorAll('select').forEach(function(sl){sl.addEventListener('change',function(){var s=sl.getAttribute('data-s');
- w.querySelectorAll('.t4-mh__g[data-s="'+s+'"]').forEach(function(g){g.hidden=g.getAttribute('data-i')!==sl.value;});});});});
-document.querySelectorAll('.ml-page .t4-mf__it').forEach(function(it){var f=it.querySelector('.t4-mf__fr'),bk=it.querySelector('.t4-mf__bk');
- it.querySelectorAll('.t4-mf__flip').forEach(function(b){b.addEventListener('click',function(){var on=!it.classList.contains('is-flip');it.classList.toggle('is-flip',on);f.inert=on;bk.inert=!on;(on?bk:f).querySelector('a,button').focus({preventScroll:true});});});});
-})();
 (function(){
 if(window.mlInit)return;window.mlInit=1;
 var faqs=document.querySelectorAll('.ml-page details.klw-faq');
 faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});});});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ml-page a[href^="#ml-"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
  e.preventDefault();var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});});
-/* the catalogue accordion: one area open at a time */
-var its=[].slice.call(document.querySelectorAll('.ml-page .pt-acc__it'));
-its.forEach(function(it){it.querySelector('.pt-acc__h').addEventListener('click',function(){var open=!it.classList.contains('is-open');
- its.forEach(function(o){var on=o===it&&open;o.classList.toggle('is-open',on);o.querySelector('.pt-acc__h').setAttribute('aria-expanded',on?'true':'false');o.querySelector('.pt-acc__p').hidden=!on;});});});
+/* the catalogue (Tweaks 5, the reference build's): area filter, search, sideways pages with dots and arrows */
+/* wide (the list box is as tall as the area list): every area keeps the All-courses grid, 8 equal rows, so each course is the same
+   size and in the same slots; narrow (the list takes its own height): only as many equal rows as the courses shown need, so
+   the pager follows straight after them (user, 2026-12-02) */
+var list=document.querySelector('.ml-page .kaf-list');if(!list)return;
+var items=[].slice.call(list.children),btns=[].slice.call(document.querySelectorAll('.ml-page .kaf-fb')),q=document.querySelector('.ml-page .kaf-q'),
+ cnt=document.querySelector('.ml-page .kaf-count'),empty=document.querySelector('.ml-page .kaf-empty'),dots=document.querySelector('.ml-page .ml-dots'),pager=document.querySelector('.ml-page .ml-pager'),
+ lp=document.querySelector('.ml-page .kaf-lprev'),ln=document.querySelector('.ml-page .kaf-lnext'),cat='all';
+function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+10))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+10))+1);if(dots.children.length!==tot){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
+ b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+10),behavior:'smooth'});});dots.appendChild(b);}}
+ [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});
+ lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
+function step(d){list.scrollBy({left:d*(list.clientWidth+10),behavior:'smooth'});}
+var shown=0;
+/* 6 rows here (the reference: 8 beside its 10 area buttons; this page has 7, so 8 rows were too low for two-line names, Tweaks 5); narrow: 8, as the reference (6 rows made 8 page dots, too wide at 320px) */
+var R=6;function rows(){var wide=list.closest('.klw').clientWidth>900,r=R;if(!wide){var li=items.filter(function(x){return !x.hidden;})[0],cols=li?Math.max(1,Math.round((list.clientWidth+10)/(li.offsetWidth+10))):1;r=Math.min(8,Math.max(1,Math.ceil(shown/cols)));}list.style.gridTemplateRows=wide?'repeat('+R+',minmax(0,1fr))':'repeat('+r+',minmax(57px,1fr))';}
+function apply(){var t=(q.value||'').toLowerCase().trim(),n=0;items.forEach(function(li){var ok=(cat==='all'||li.getAttribute('data-cat')===cat)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);li.hidden=!ok;if(ok)n++;});
+ shown=n;rows();list.scrollLeft=0;cnt.textContent=n;empty.hidden=n!==0;
+ btns.forEach(function(b){var on=b.getAttribute('data-cat')===cat;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});pages();}
+lp.addEventListener('click',function(){step(-1);});ln.addEventListener('click',function(){step(1);});list.addEventListener('scroll',pages);window.addEventListener('resize',function(){rows();pages();});
+btns.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');apply();});});
+q.addEventListener('input',apply);q.form.addEventListener('submit',function(e){e.preventDefault();apply();});
+document.querySelector('.ml-page .kaf-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
+apply();
 })();
 (function(){
 if(window.mlDialInit)return;window.mlDialInit=1;
@@ -2736,17 +2363,14 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"
 
 # ---------------------------------------------------------------- write: three widget parts joined by the markers (kti.elCreate / kti.elPut)
-MARK_SC, MARK_HTML = "<!--kti:el:shortcode-->", "<!--kti:el:html-->"
 part1 = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
-part2 = '<div class="ml-page klw kaf">\n' + "\n".join(H2) + "\n</div>"
-part3 = JS
-page = f"{part1}\n{MARK_SC}\n{part2}\n{MARK_HTML}\n{part3}\n"
+page = f"{part1}\n{JS}\n"   # one HTML widget: no enquiry form since Tweaks 5 (user, 2026-12-14)
 
 body = re.sub(r"<style>.*?</style>|<script\b.*?</script>", " ", page, flags=re.S)
 assert body.count("<h1") == 1, "exactly one H1"
@@ -2759,8 +2383,8 @@ ids = re.findall(r'\sid="([^"]+)"', body)
 assert len(ids) == len(set(ids)), "duplicate ids"
 for h in re.findall(r'href="(#[^"]+)"', body):
     assert h[1:] in ids, h
-assert "[forminator_form" not in part1 + part3 and part2.count(f'[forminator_form id="{FORM_ID}"]') == 1
+assert "[forminator_form" not in page and not H2, "no enquiry section (user, 2026-12-14, Tweaks 5)"
 assert "hand" not in re.findall(r'class="[^"]*"', body).__str__(), "no handwritten lines"
-assert "contact@knowlesti.sg" in body and not re.search(r"[\w.]+@(?!knowlesti\.sg)[\w-]+\.\w+", body), "only contact@knowlesti.sg"
+assert not re.search(r"[\w.]+@(?!knowlesti\.sg)[\w-]+\.\w+", body), "only contact@knowlesti.sg (no email on the page since the enquiry section went, Tweaks 5)"
 open(OUT, "w", encoding="utf-8").write(page)
 print(f"{OUT}: {len(page.encode())} bytes · {len(H1) + len(H2)} sections ({', '.join(map(_id, H1 + H2))})")

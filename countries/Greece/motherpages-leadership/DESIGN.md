@@ -49,22 +49,24 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
   statistics, the brochure band, the logo / top bar and the mock-up footer, section numbers.
 - **Map:** the mock-ups show a small Greece map with 4 pins in §11 (open question 3).
 
+**Section padding (user, Tweaks 5, 2026-12-14: *"Increase the padding between sections"*):** 48px top and bottom (40px ≤767px, 32px ≤480px; the hero's top 24px), instead of D2's 24px.
+
 ## Section looks (from the mock-ups)
 | § | Look |
 |---|---|
 | 1 hero | light: eyebrow, serif H1 in two lines, bold subtitle, intro, 2 buttons; photo right; 4 fact tiles in one white strip (the tiles flat inside it, no shadow of their own: Tweaks 3) |
-| 2 what is | **options on the draft (Tweaks 4)**: A dictionary entry · B Greek temple · C statement + navy facts band · D explorer tabs · E bento |
+| 2 what is | (Tweaks 5, user: Nigeria's) intro (eyebrow, H2, rule, three paragraphs) beside 4 numbered capability cards (coloured top edge); the 6 facts in a glass strip; the "Available courses" line, italic serif with a coral underline. No trust line above |
 | 3 problems | 6 cards 3 × 2: tinted icon circle left, tag pill, bold 2-line problem, line, "Explore … →"; coloured foot line; card band |
 | 4 featured | (Tweaks 3 pick, Tweaks 2 A) numbered index: 2 columns × 3 rows in one white panel, large serif numerals in the accent, tag, course, line, audience + level chip, a round arrow |
-| 5 catalogue | **options on the draft (Tweaks 4)**: A level board · B area shelves (sideways scroll) · C search + A to Z |
-| 6 pathways | **options on the draft (Tweaks 4)**: A metro map · B one road 1–9 · C boarding passes |
-| 7 compare | **options on the draft (Tweaks 4)**: A head to head (two selects) · B spectrum · C flip cards |
-| 8 journey | (Tweaks 3 pick, Tweaks 2 A) timeline across: 5 numbered stops on a coloured line, a centred card under each; the outcomes **options on the draft (Tweaks 4)**: A chips · B light split card · C medallion; **each outcome one line** (user; phones wrap) |
+| 5 catalogue | (Tweaks 5, user: Nigeria's) head with the course search right; area list (All + 6 areas) beside the numbered course list, paged sideways (dots + arrows); **6 rows** per page above 900px (7 area buttons: 8 rows were too low for two-line names), 8 below |
+| 6 pathways | (Tweaks 5 pick, Tweaks 4 B) one road: the 9 courses numbered 1–9 in three coloured stretches, a tinted head per audience |
+| 7 compare | (Tweaks 5, user: Nigeria's) 4 cards with navy heads (Style D tile + course), rows level · when to choose · main purpose · best for shared across them |
+| 8 journey | (Tweaks 5, user: Nigeria's) the 5 steps as one-row cards (Style D icon with its number badge · name · line) beside the outcomes card ("Leaders become better able to", ticks; the list fills the card) |
 | 9 skills | (Tweaks 3 pick, Tweaks 2 B) tinted tiles 3 × 2: each on a pale tile of its colour, stage tag + 60px icon on top, title, line; the card band under them |
 | 10 applications | (Tweaks 3 pick, Tweaks 2 B) navy-headed cards 3 × 2 (white icon + title on navy), 4 ticked uses; the centred button row |
 | 11 Greek workplace | (Tweaks 3 pick, Tweaks 2 A) map-led, **no photo**: navy panel with the map (250px), the 4 cities and 44 / 40; the 4 points as a list in a white panel |
 | 12 delivery | (Tweaks 4 pick, Tweaks 3 B) number tiles with large outlined numerals; the promises in a tinted card |
-| 13 formats | **options on the draft (Tweaks 4)**: A time ruler · B duration cards 3 × 2 · C time bars (Tweaks 3 B time-block rows replaced: user "Redesign ml-formats") |
+| 13 formats | (Tweaks 5 pick, Tweaks 4 B) duration cards 3 × 2, duration large on top; the delivery pills **anchored to the card's foot** above the key benefit (user); **every key benefit two lines** (measure 300px; 13.5px text ≤420px; user) |
 | 14 standard vs customised | (Tweaks 3 pick, Tweaks 2 A) split card: standard on navy, customised on white, a coral "+" between; **every item two lines** (text measure 440px; user); the 5 ways as cards; outline button |
 | 15 facilitators | 6 small cards in one row (icon, title, coloured foot line); an italic centred line between olive-branch accents |
 | 16 testimonials | 3 quote cards (coloured quote mark, quote, logo + name, coloured foot line); "Read all reviews →" |
@@ -73,7 +75,7 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
 | 19 related | (Tweaks 3 pick, Tweaks 2 A) link list: 2 columns × 3 rows in one white panel, icon, title, line, a round arrow |
 | 20 FAQ | the starter's two columns of five; no "Still have a question?" row (user, Tweaks 3) |
 | 21 CTA | navy band, copy left, the photo right; H2, line, 2 buttons, then **4 points in 4 equal columns across the content width** in a navy glass strip (user, Tweaks 4); no service points (user, Tweaks 3) |
-| — enquiry | the Customized enquiry layout: navy panel + white form card (form 9422) |
+| — enquiry | **none** (user, Tweaks 5: no enquiry section on leadership pages); the enquiry buttons → the Contact page |
 | footer | the site's own footer (Q8) |
 
 ## Palette (sampled 2026-12-14)

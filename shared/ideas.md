@@ -49,6 +49,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | 61 | The starter's `CITIES` line reads `DOMAIN.md` → Cities with `re.sub(r"\(\d+\).*", …)`, which keeps the source note and the "(33; …)" tail when the field starts with "from … (date):" (Mauritius). Mauritius parses up to "(<n>;" and asserts 33. A shared `S.cities()` in `kti_build` would end the guessing | Mauritius leadership Stage 2, 2026-12-04 | open |
 | 66 | A shared tool to copy one country's signed-off page onto another country's draft in that country's colours (talk links by name, site links, photos, form, footer, figures, a colour map with tints recomputed). Done by hand once: `countries/Portugal/motherpages-lunch/from-mauritius.py` | Portugal lunch mother page Tweaks 2, 2026-12-08 | **open** |
 | 67 | `kti_mother.Mother` could list the corporate builder's own `mc-` classes that also exist in the renamed leadership CSS (a class collision drew a 15,000px coral line on the Mauritius draft, 2026-12-08) and fail the build on one | Mauritius corporate Tweaks 1, 2026-12-08 | **open** |
+| 68 | The leadership starter (`products/motherpages-leadership/tools/starter-build.py`) still builds the enquiry section with the form: drop it (`ENQ` → the Contact page, one HTML widget, as Greece's builder since Tweaks 5) at the next new country, as `LEADERSHIP-PAGE.md` → Form now says (user, 2026-12-14) | Greece leadership Tweaks 5, 2026-12-14 | **open** |
 
 ## Done or dropped
 | # | Idea | Status |

@@ -1,5 +1,40 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 5 · Nigeria's what / catalogue / compare / journey, pathways B, formats B, section padding, no enquiry section (2026-12-14, session *MP Leadership Training · Tweaks 5*)
+User: *"Replicate Nigeria's Mother Pages Leadership for ml-what · … for ml-catalogue · Option B for ml-pathways · … for ml-compare ·
+… for ml-journey · Option B for ml-formats, but the pills must be anchored to the bottom, not the description. Also, each
+t4-fb__kb content must be 2 lines always to keep consistency. · Increase the padding between sections as well."* Then:
+*"Also, there is no enquiry section for Leadership pages. Remove it."*
+Saved 35d892a7a3a7dee9 → 89e0c71d8ae298c3 → dc42d28a78b1c2e7 → **0e80e8c78fadf559** (whole builds, `kti.elPut` + flush; the
+fix saves: catalogue rows, then the pager at 320px). `kti.layoutAt` (preview, signed in) **clean** at 320 / 375 / 768 / 1440 /
+1920. By hand: catalogue area filter (9), search, no match → message, reset → 44; every key benefit 2 lines at 320 / 375 /
+768 / 1000 / 1440 / 1920, the pills level across each row.
+
+- **§2, §5, §7, §8 = Nigeria's layouts** (`countries/Nigeria/motherpages-leadership/build-page.py`, live 5739, checked the
+  same day), with this page's words, palette, serif headings and Style D icons (Nigeria: line icons):
+  §2 intro beside 4 numbered capability cards, the 6 facts in a glass strip, the "Available courses" line (the trust line
+  above the section went with the old layout; its fact is in the hero and §11) · §5 head + course search, area list
+  beside the numbered course list, paged sideways (Nigeria's script) · §7 4 navy-headed cards, rows shared · §8 one-row
+  step cards beside the outcomes card. New leads under the §7 and §8 headings (Nigeria has them).
+- **§5 rows:** 6 per page above 900px (Nigeria: 8 beside its 10 area buttons; here 7 buttons, so 8 rows were 38px and
+  two-line names spilled: `kti.layoutAt` outOfBox), 8 below 900px (6 made 8 page dots, too wide at 320px).
+- **§6 pathways:** Tweaks 4 B kept (one road 1–9); A and C removed. **§13 formats:** Tweaks 4 B kept; the delivery pills
+  moved to the card's foot (`margin-top:auto`), every key benefit two lines (measure 300px, a 2-line minimum; ≤420px 13.5px
+  text and tighter padding, still 2 lines at 320).
+- **Section padding:** 24 → 48px top and bottom (40 ≤767px, 32 ≤480px); the hero keeps its 24px top.
+- **Enquiry section removed** (one HTML widget now, no form markers); every enquiry button → the Contact page
+  (`/contact/`, 34); one FAQ answer no longer mentions "the enquiry form". Form 9422 stays on the site, unused: deleting it
+  needs your word.
+- The unpicked Tweaks 4 options, their CSS blocks and their script removed.
+- **Learned / written down:** *no enquiry section on leadership pages* → a product rule (`LEADERSHIP-PAGE.md` → Sections, Form;
+  `rules/leadership-checklist.md`), the starter still builds one → `shared/ideas.md` #68. The section padding, the picks,
+  the catalogue's 6 rows → `DESIGN.md` (this site only). Say "rule" to make the 48px padding a rule for every leadership page.
+
+**Still open** (defaults in use):
+1. **Greece map borders**: default as drawn (geoBoundaries outline, 4 pins). → `DOMAIN.md` → *Map borders approved*.
+2. **CTA layout:** default copy left with the photo on the right. → this file.
+3. **Form 9422** (no longer on the page): default keep it on the site, unused. → `DOMAIN.md` → Enquiry form ID.
+
 ## Tweaks 4 · five what options, new catalogue / pathways / compare / outcomes / formats options, delivery B, FAQ fix, CTA points (2026-12-14, session *MP Leadership Training · Tweaks 4*)
 User: *"Generate 5 options for ml-what · Generate more design options for ml-catalogue · I still don't like ml-pathways ·
 More design options for ml-compare · Redesign t2-ja__out in ml-journey · Option B in ml-delivery · Redesign ml-formats ·
