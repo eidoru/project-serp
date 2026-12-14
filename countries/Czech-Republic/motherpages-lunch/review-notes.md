@@ -16,8 +16,13 @@ padding are gone; the hero's navy gradient now sits on the whole hero section, s
 Every copy filters the library on click (tested on C: Productivity & Time). Checks: lint OK · `layoutAt` clean at 320 /
 375 / 768 / 1024 / 1440 / 1920 · looked at 1440.
 
+### Tweaks 2 pick (2026-12-14): ca103e48 → **2705a793bd992845**
+User: *"Keep option A"*. The area cards stay inside the navy hero (`#mlt-areas.mlt-aoA`); Options B and C, the option tag
+and their 21 CSS rules removed, plus what Tweaks 1's side-card pick left (the phone rule naming cards B/C, two comment
+lines). Checks: lint OK · `layoutAt` clean at 320 / 375 / 768 / 1024 / 1440 / 1920 · looked at 1440 (navy hero with the
+cards → cream library, no white between).
+
 ### Still open
-- Pick: area cards A / B / C (or what to change).
 - Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word.
 
 ## Tweaks 1 (2026-12-14), draft 9302: 6955a7fbc553f6c0 → 7ca5198439f5489c → **c406aa1b93cbbfd6**

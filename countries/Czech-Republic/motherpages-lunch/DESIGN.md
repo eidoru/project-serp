@@ -101,3 +101,8 @@ Inter.
   with the tricolour top edge, red eyebrow, navy serif H3, contact rows divided by lines with red icons on a pale-red
   square, red numbered steps on a fading red line, outlined chips that turn red on hover; level with the form card. The
   navy "We're here to help" card is gone.
+- **Tweaks 2 (user, 2026-12-14):** the area cards no longer overlap the hero's foot (*"they look sandwiched"*): they sit
+  **inside the navy hero**, under the copy and photo, after a thin white-12% divider and a gold uppercase "Browse by
+  area" label, as dark glass tiles (white 6% fill, white 14% border, white icon squares, white names, area-colour foot
+  bars). The navy gradient is on the whole hero section; the cream library starts right under it. (Replaces the cream
+  hero background of the Tweaks 1 follow-up.)
