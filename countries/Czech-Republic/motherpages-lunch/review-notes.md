@@ -124,9 +124,18 @@ most three lines, the area name on one line (ellipsis), "View Talk" at the foot.
 `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · every card 216px on All and on Communication; the
 longest name ("10 Ways the Busiest People Ever Avoid Burnouts at Work") fits three lines unclipped at 1920.
 
+### Tweaks 3, follow-ups (2026-12-14): ff415706 → e4daf6b2 → 7f6b55aa → **b9fb3f3140bb2f77**
+- *"The search bar width must be fixed in mlt-topics. Also remove the colored accent at the top."* The library's search
+  field grew and shrank with the "Showing …" text beside it (921–990px at 1440); that text now has a fixed 230px slot (right
+  aligned, one line), so the field keeps one width (874px at 1440) for every result. The navy band's tricolour top edge is
+  gone. On phones the band stacks as before.
+- *"Can you match the hero buttons' bottom padding with the top padding"*: the button text was already centred (16px above
+  and below); the space around the button row was 12px above (search) and 20px below (the meta line): now 12px both.
+Checks: lint OK · `layoutAt` clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · field 874px for "", "zzz", "time", "a" ·
+hero gaps 12 / 12.
+
 ### Still open
 - Stage 4 (photos): IMG-01 hero (a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
-- Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options
 User: *"The areas card look so out of place since they look sandwiched between the hero and the topics section. Can you

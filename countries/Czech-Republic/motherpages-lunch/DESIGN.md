@@ -123,3 +123,4 @@ Inter.
   116px head tinted in the area colour with the name in Merriweather (at most three lines) and one of six small marks in
   the area colour; below, the area name in small capitals (one line) and an outlined "View Talk →" that fills navy on
   hover. No brand line, no description. The old list stays as the engine the hero drives, hidden once the script runs.
+- **Tweaks 3 follow-up (user, 2026-12-14):** the hero button row sits 12px under the search and 12px above the meta line.
