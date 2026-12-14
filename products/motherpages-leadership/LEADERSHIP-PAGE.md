@@ -143,6 +143,10 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
    sign-off and the photos), `done <date>` after it; `DOMAIN.md` → *Pushed to live*. The pre-job backup (`P/live-page.json`) stays as it is.
 4. After the push the user may drop the draft (Nigeria, 2026-12-02: trashed, then deleted permanently on the user's word). Then later tweaks go on the live page
    (`kti.edit` on the live ID, the same Elementor helpers), and `DOMAIN.md` says so.
+   **Before the trash, read both pages again: the draft's sha must equal the live page's** (2026-12-14, Greece lunch hub:
+   a tweak session still open on the same page saved a follow-up on the draft 90 s after Push 1; the check caught it, and
+   since that session was idle and had committed, Push 2 carried it to live before the draft was trashed). A mismatch
+   with a session still working on the draft: stop and tell the user rather than push half a round.
 
 ## Defaults (no questions; the job command may change any of them)
 | # | Decision | Default |

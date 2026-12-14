@@ -1,5 +1,17 @@
 # Greece · Lunch mother page · review notes
 
+## Push 1, Push 2 and the draft removed (2026-12-14, session *MP Lunch Talks · Push*)
+User: *"push the draft to the live page and then remove the draft page"*. Push 1: draft 9436 (ee587e7f8219569b) → live
+**36** by `kti.push` (the live page was still the backup, a2dc3cd0128b05ce), flushed; the live page kept its title
+("Lunch Talks in Greece"), slug and (empty) Yoast title, and took the Yoast description and keyphrase (section map SEO).
+`kti.report` logged out: one H1, no FAQ, form 9435, only our email, og image = the hero, layout clean at 320 / 375 / 768 /
+1440 / 1920; the 116 links that answered 520/522 in the check's burst all answered 200 rechecked 4 at a time. Before the
+trash, the draft's sha no longer matched: *MP Lunch Talks · Tweaks 1* had saved its last follow-up (light full-width
+library search, no count; audit row 10) 90 s after Push 1. That session was idle and committed, so **Push 2** carried it:
+draft 2032cd8574e4843f → live 36, flushed, re-checked logged out (Yoast description still printed, layout clean at 5
+widths). Then draft 9436 → **trash** (restorable; slug now `lunch-talks-in-greece-draft__trashed`). Later tweaks go on
+live 36. Still open below: unchanged (stand-ins until Stage 4).
+
 ## Stage 2 · Build (2026-12-14) · draft 9436, sha 2c732fa8928df35d
 
 Layout A (section map question 1): the signed-off Mauritius lunch page (live 49) in the Greek mock-ups' colours, with a
