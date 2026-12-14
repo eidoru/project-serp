@@ -2,8 +2,76 @@
   "iso3": "GRC",
   "iso2": "gr",
   "out": "greece-map.json",
-  "tolerance_deg": 0.0012,
-  "min_area": 2e-05,
+  "tolerance_deg": 0.006,
+  "min_area": 0.002,
   "groups": {},
-  "places": {}
+  "places": {
+    "Athens": [
+      23.7348,
+      37.9756
+    ],
+    "Thessaloniki": [
+      22.9353,
+      40.6403
+    ],
+    "Patras": [
+      21.7351,
+      38.2462
+    ],
+    "Heraklion": [
+      25.1333,
+      35.3391
+    ]
+  },
+  "page": {
+    "reference": "Greece leadership mother page §11 (mock-up: a small Greece map with 4 pins; section map Q3, 2026-12-14); cities = the mock-up's 4",
+    "projection": {
+      "lon0": 19.25,
+      "lat0": 41.9,
+      "k": 34.0,
+      "lat_c": 38.3
+    },
+    "borders": false,
+    "simplify": {
+      "outline": 0.6,
+      "borders": 0.9,
+      "min_ring": 6
+    },
+    "regions": [
+      [
+        "North",
+        [
+          "Thessaloniki"
+        ]
+      ],
+      [
+        "Attica",
+        [
+          "Athens"
+        ]
+      ],
+      [
+        "West",
+        [
+          "Patras"
+        ]
+      ],
+      [
+        "Crete",
+        [
+          "Heraklion"
+        ]
+      ]
+    ],
+    "labels": {
+      "Patras": "l",
+      "Heraklion": "b"
+    },
+    "pin_r": 7,
+    "label_off": [
+      12,
+      -8
+    ],
+    "approved": ""
+  }
 }

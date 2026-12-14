@@ -43,6 +43,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Contact · About | https://greece.knowlesti.com/contact/ (**34**, the menu's Contact Us: email + WPForms 108; no office, phone or hours) · https://greece.knowlesti.com/about/ (the menu's About Us). `/contact-us/` and `/about-us/` are 404 here (2026-12-14) |
 | Privacy · Terms | none published: `/privacy-policy/` is a **draft** (page 3) and 404, `/terms-and-conditions/` 404 (2026-12-14) → privacy line without a link |
 | Reviews (real testimonials) | no reviews page (`/reviews/` 404, 2026-12-14); the home page shows word-for-word post-course feedback (Singapore Police Force, Alexandra Hospital: knowlesti.sg clients) and the Customized page 6936 uses the Alexandra Hospital, Singapore Police Force and Gammon Construction logos |
+| Site footer | the theme footer (`#colophon`, `.kgr-foot`) already is the global KTI footer: 4 columns (Follow Us · Quick Links · Popular Courses · Contact Us), © 2026-2027 (2026-12-14) → Elementor pages use it (`data-site-footer`) |
 | Site logo | https://greece.knowlesti.com/wp-content/uploads/2024/04/cropped-cropped-cropped-cropped-knowles-logo-300x300-1-128x113.jpg |
 | Social | https://www.linkedin.com/company/knowles-training-institute · https://www.facebook.com/KnowlesTrainingInstitute |
 | Footer domain link text | greece.knowlesti.com |
@@ -57,8 +58,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Field | Value |
 |---|---|
 | Cities | from the corporate hub 47 and the lunch hub 36 (the same list, 2026-12-14; 40): Athens, Thessaloniki, Patras, Heraklion, Larissa, Volos, Ioannina, Chania, Chalcis, Serres, Drama, Kavala, Rhodes, Agrinio, Katerini, Trikala, Lamia, Alexandroupoli, Kozani, Kalamata, Veria, Corfu, Komotini, Mytilene, Giannitsa, Tripoli, Rethymno, Preveza, Xanthi, Amaliada, Santorini (Thira), Mykonos, Delphi, Nafplio, Olympia, Zakynthos (Zante), Corfu Town, Meteora, Rhodes Town, Crete (Heraklion). (The live leadership page 5705 lists 34 **Danish** cities: a copy error, not used.) |
-| Map | not made yet (2026-12-14). The leadership mock-up §11 shows a small Greece map with 4 pins (Athens, Thessaloniki, Patras, Heraklion) in its facts strip: kept or dropped at the leadership section map (Stage 1); if kept, `map/greece-map.json` from `map/map-config.json` (iso GRC / gr set; `shared/tools/make-map-data.py`) is made by the leadership Build, the same map on every product |
-| Map borders approved | (the user's yes to the borders, once per country: date) |
+| Map | **made 2026-12-14** (leadership Build): `map/greece-map.json` (geoBoundaries GRC ADM0/ADM1, tolerance 0.006, min area 0.002; Nominatim hits checked: Athens, Thessaloniki, Patras, Heraklion = the towns) + the `page` block (4 pins, no internal borders); the same map on every product. History: not made at Stage 0; the leadership mock-up §11 shows a small Greece map with 4 pins (Athens, Thessaloniki, Patras, Heraklion) in its facts strip: kept or dropped at the leadership section map (Stage 1); if kept, `map/greece-map.json` from `map/map-config.json` (iso GRC / gr set; `shared/tools/make-map-data.py`) is made by the leadership Build, the same map on every product |
+| Map borders approved | (open: asked at the leadership Build checkpoint, 2026-12-14; default as drawn) |
 | Contact details | Email **contact@knowlesti.sg** only: the Contact page 34 shows no office, phone or hours (2026-12-14) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
@@ -75,15 +76,15 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake (2026-12-14): Stage 0 done; section map approved 2026-12-14 (Q1: plus Greek-inspired decorations); Stage 2 (build) next |
+| Status | built 2026-12-14 (draft) |
 | Page title (= H1) | Leadership Training Courses in Greece |
 | Live page URL | https://greece.knowlesti.com/leadership-training-courses-in-greece/ |
 | Live post ID | **5705** (publish, title "Leadership Training Courses in Greece", modified 2026-11-28, 23 revisions, rawSha `ec56b4fbfe7d349b`, `_elementor_data` sha `10b87740920d7da0`; read 2026-12-14); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-14): `_elementor_data` 22,651 chars, 2 text-editor widgets + 1 WPForms widget (form 5702); template default; Astra page-builder layout, full-width container, no sidebar, title disabled, featured image disabled; no featured image. Text: intro, 34 **Danish** cities (copy error), 44 linked courses with a description each |
 | Draft slug | leadership-training-courses-in-greece-draft |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://greece.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **9423** (draft, `leadership-training-courses-in-greece-draft`, created 2026-12-14 by `kti.elCreate`; template `elementor_header_footer`, Astra meta from 5705; Yoast title, description, keyphrase, breadcrumb set) |
+| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=9423&action=edit |
+| Draft preview URL | https://greece.knowlesti.com/?page_id=9423&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **9422** "Leadership Enquiry (Greece)" (2026-12-14, Stage 0 N6): the Portugal leadership form file (`shared/tools/.bridge/form-pt-lead.json`, itself Nigeria 11723 localised: the Afghanistan reference format) localised → `form-gr-lead.json` (sha 7427ceb5c66dac33): name, slug `leadership-enquiry-greece`, subject *Leadership Training Enquiry (Greece)*, Contact Number `gr`, from Knowles Training Institute Greece · clyde@ssgc.group, to contact@knowlesti.sg, email colours navy #0c3455 / cream #f3ebe1 (sampled from the mock-ups); `check-form.py` OK; imported with `kti.formImport`; re-export (sha 8cc701a2f895caf1) has the same fields and checks OK. On no page yet |
 | Leadership courses | **44** on the live page 5705, every link 200 with content (`kti.siteCheck`, 2026-12-14); the same 44 titles as Nigeria and Portugal (two Greek slugs end `-2` / `-4`) → `motherpages-leadership/course-catalogue.md` (Stage 1) |

@@ -1,0 +1,52 @@
+# Greece · Leadership mother page · review notes
+
+## Stage 2 · first build (2026-12-14, session *MP Leadership Training · 2 Build*)
+Draft **9423** (`leadership-training-courses-in-greece-draft`), sha `22cea00718d1709c`; live 5705 untouched. Elementor:
+3 widget parts (HTML · shortcode with Forminator 9422 · HTML), template `elementor_header_footer`, Astra meta from 5705,
+flushed. Yoast on the draft: title, description (127), keyphrase, breadcrumb title. `kti.layoutAt` (preview, signed in)
+**clean** at 320 / 375 / 768 / 1440 / 1920 (third save; the first two found: the §5 count line and the trust line too wide on
+phones, the small map spilling its strip at 320, §11's descriptions starting at different heights, a §7 table head too
+narrow for "Communication" at ~770px → the four stacked cards up to 900px). `kti.check`: one H1, 10 FAQs closed, form 9422
+with reCAPTCHA, only contact@knowlesti.sg, og image = the hero, 7 stand-ins (expected). The form renders with +30.
+
+Compared with each mock-up slice (`templates/sections/`) at 1440:
+
+| § | Section | Verdict |
+|---|---|---|
+| 1 | Hero | **matches** (light cream, serif H1 in two lines, bold subtitle, intro, navy solid + navy outline buttons, photo right fading into the cream, 4 tiles in a white strip) · *differs on purpose*: "44 courses" (not "20 Featured Courses"), no arrows in the buttons (U32), "in Greece" in coral |
+| 2 | What it builds | **matches** (the trust-line slot between olive sprigs, copy left, 4 capability cards, 6 facts, the course-count link) · *differs on purpose*: the trust line says a real fact ("available both online and face to face, in 40 places across Greece") instead of "Trusted by 500+ organisations" (Q2); duration "Half a day to 5 days" (the real range); the 4 cards are 2 × 2 with a line each (the mock-up: 4 icon tiles in a row) |
+| 3 | Problems | **matches** (6 cards, tag, problem, line, link; the navy card band) · *differs*: each link names one real course; the band has no Acropolis photo (DESIGN.md: dropped) |
+| 4 | Featured | **matches** (the mock-up's 6, all real; catalogue levels) · *differs*: "Performance Management for Leaders" → Performance Management (the real course) |
+| 5 | Catalogue | **matches** the accordion (first area open, one at a time, course cards 4-up, "<n> courses" pills, the count note between olive sprigs) |
+| 6 | Who it's for | **matches** (3 tinted columns, level pills, "Your 3-step course pathway", numbered real courses with chips, "View recommended pathway", the legend) · *differs*: real courses replace "Stepping into Leadership", "Leading a Small Team", "Strategic Thinking for Leaders", "Leading Change and Transformation" (course-catalogue.md) |
+| 7 | Compare | **matches** (real table, navy head row, level chips from the catalogue: Foundation · Intermediate · Intermediate · Advanced, not "All levels · Early–Mid · Mid–Advanced"); stacked cards up to 900px |
+| 8 | Journey | *differs on purpose*: the 5 steps run down a coloured line through numbered circles beside the outcomes card (U26: five cards across beside it would be under 170px); the skyline strip dropped (U24), its place taken by the empty corner slot BG-01 (Stage 4, U22); Organisation has the column (bank) icon |
+| 9 | Skills | **matches** (6 cards 3 × 2 with the stage tags; the navy band) · *differs*: cards centred, icon on top (the mock-up: icon left); the band has no photo |
+| 10 | Applications | **matches** (6 function cards, 4 bullets each in the accent) · *differs on purpose*: the button sits in a centred row with a lead-in line (U39: no band next to §9's) |
+| 11 | Greek workplace | **matches** (Athens photo left, 4 cards 2 × 2 right, the strip with 2 tiles and the small map with 4 cities) · *differs on purpose*: the tiles say **44 leadership courses · 40 places across Greece** (not "500+ organisations · 30+ industries": Q2); the map's own labels hidden (the city list beside it, as drawn) |
+| 12 | Delivery | **matches** (5 steps with arrows in the gaps, the navy "What you can expect" block, ticks in 2 columns) · *differs*: 8 promises (the mock-up's 6 + onsite across Greece or live online + every level) |
+| 13 | Formats | **matches** (the table, navy head row, delivery chips; the navy band) · *differs*: no prices; "Help me choose a format" (C7: shorter label) |
+| 14 | Standard vs customised | **matches** (2 panels with ticks and the sub-lines, the 5 ways, the centred button) · *differs*: 5 + 5 items ("Audience level" folded into "Emphasis"); the 5 ways are a numbered stepper in a card with the button inside; the button is coral (the stepper's own) |
+| 15 | Facilitators | **matches** (6 small cards in one row, the italic line between olive sprigs) · *differs*: a line under each title |
+| 16 | Testimonials | *differs on purpose* (Q4): the 3 real knowlesti.sg reviews this site quotes (Alexandra Hospital, Singapore Police Force, Gammon Construction), word for word, logo + organisation; no stars, no 500+ / 50,000+ / 98% tiles (Q2); "Read all reviews" → knowlesti.sg between olive sprigs |
+| 17 | Practice | **matches** (3 cards with a photo head, pill and title over it, 4 labelled rows) · *differs on purpose* (Q6): pill "Example programme"; no head counts; "Application" says what the programme is designed to do (no "20%", "15%") |
+| 18 | Insights | **matches** (5 cards in a row) · *differs*: no links (no real articles) |
+| 19 | Related | **matches** (6 cards → the corporate hub's real tabs) · *differs*: the real category names; no brochure band (Q7) |
+| 20 | FAQ | *differs on purpose*: the two columns of five (job guide), the mock-up's 4 groups set the order (12 → 10); the centred "Still have a question?" row with olive sprigs |
+| 21 | CTA | **matches** (navy band, the 3 points, white solid + white outline buttons, the 4 service points) · *differs on purpose*: copy left with the photo on the right (the report's "no heading over a photo" and U16: no overlay on a photo behind text); a Greek key along the top edge; "44 leadership courses" replaces "500+ organisations" (Q2) |
+| — | Enquiry | Add (Q11): navy panel + white form card, Forminator 9422 (+30), reCAPTCHA; email only (no phone line); privacy line without a link (no published privacy page) |
+| 22 | Footer | the site's own footer (Q8): it already is the global KTI footer (4 columns, © 2026–2027) |
+
+**Greek layer** (Q1): Greek key (meander) lines along the top of every tinted panel, the foot of the navy card bands and
+the top of the CTA; olive sprigs beside the §2 trust line, the §5 count, the §15 line, the §16 link and the §20 row, and
+large faint branches at three section corners (§2, §10, §14; shown from a 1500px column); the column (bank) icon for
+§8 Organisation; one Acropolis vignette slot (BG-01, §8 corner, empty until Stage 4). Serif headings (Source Serif 4).
+
+**Stand-ins:** IMG-01 7001 · IMG-02 7026 · IMG-03 7005 · IMG-04 7028 · IMG-05 7027 · BG-02 **7039** (the section map's 7030
+is a 1024px portrait, too narrow for the CTA band) · BG-01 empty.
+
+**Still open** (defaults in use):
+1. **Greece map borders** (`countries/Greece/map/`, first map of the country, the same on every product): default **as
+   drawn** (geoBoundaries outline, no internal borders, 4 pins: Athens, Thessaloniki, Patras, Heraklion). → `DOMAIN.md` →
+   *Map borders approved*.
+2. **CTA layout:** default copy left with the photo on the right (the mock-up centres it over the photo). → this file.

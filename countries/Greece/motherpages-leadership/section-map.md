@@ -38,7 +38,8 @@ At the push the live page keeps its title, slug and Yoast title, and takes the d
 | IMG-03 | §17 card 1 head | ~2:1 | two managers in conversation across a desk, open-plan office | 7005 |
 | IMG-04 | §17 card 2 head | ~2:1 | a woman team leader in a one-to-one, smiling | 7028 |
 | IMG-05 | §17 card 3 head | ~2:1 | a senior leader thinking by a window, the Acropolis behind | 7027 |
-| BG-02 | §21 CTA backdrop | ~3:1 | Athens rooftops and the Acropolis under a deep-navy overlay | 7030 |
+| BG-02 | §21 CTA backdrop (built: the right part of the band, copy left) | ~3:2 | Athens rooftops and the Acropolis | 7039 (Stage 2: 7030 is a 1024px portrait, too narrow) |
+| BG-01 | §8 corner vignette (Greek layer, Q1) | ~2:1 | a line-drawn Acropolis vignette on plain white (multiplied in, U22) | empty |
 
 ## Sections
 **§1 Hero** (`ml-hero`, 1-s01) · eyebrow "Leadership development for Greek organisations" · H1 · subtitle "Build better
