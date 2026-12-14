@@ -33,7 +33,8 @@ signed-off lunch builder takes them), plus `olive` and `coral`.
 | `AREA` | `{"leadership": "#00305A", "communication": "#F66C00", "productivity": "#CC9006", "project": "#EA4E30", "learning": "#00849C", "wellbeing": "#66840C", "hr": "#3F7FB5", "sales": "#06A2AE"}` | the 8 shown areas' icon colours (the mock-ups' strip: navy, orange, gold, coral, teal, olive, and the chart's blue and the facts' turquoise); icon fills only, never text |
 | `PILL` | `["#00305A", "#B84F00", "#007890", "#546C0A", "#C63A20", "#8F6400"]` | chips / number chips with white 12px bold text (all ≥ 4.6:1); the mock-up's count pills are pale sky `#B4D8F6` / `#D8EAF6` with navy text |
 | `FONTS` | `{"head": "Plus Jakarta Sans, Inter, system-ui, sans-serif", "body": "Inter, system-ui, sans-serif"}` | heading and body stacks |
-| `SHADOW` · `RADIUS` | `0 6px 22px rgba(0,48,90,.08)` · `14px` | cards |
+| `SHADOW` | `"0 6px 22px rgba(0,48,90,.08)"` | cards (the mock-ups'; the build keeps the signed-off layout's own shadow tokens) |
+| `RADIUS` | `"14px"` | cards (the mock-ups'; the build keeps the signed-off layout's 16px) |
 
 Contrast (`shared/rules/design-rules.md`), checked 2026-12-14: the mock-up's orange `#F66C00` is 3.0:1 on white, so it
 is used **only** for the large bold tagline (≥ 24px) and icons; small orange text (list numbers) is `orange2` `#B84F00`
@@ -60,6 +61,13 @@ Decoration only, behind or beside the content (U24: no height of its own), never
 - Icons: SVG Style D (`shared/icons/`), filled in the area's colour; a column (Ionic) glyph may stand for "Industry
   Experts" or the facts' "Locations" icon.
 - No Acropolis or skyline drawing anywhere: the Acropolis is in the photos (IMG-01, BG-02).
+
+## As built (Stage 2, 2026-12-14)
+The signed-off Mauritius layout's own tokens (16px box radius, its resting / hover shadows, 50px controls) with this
+page's colours; the dark bands (facts, the contact card) use `--night` `#002040` (a deep Aegean navy). Report filter
+selectors: `{buttons: '.mlt-dir__fb', items: '.mlt-dir__list>li'}`. Greek layer as built: a 20 × 14 meander tile (navy
+.5 under the library H2; white .3 along the top of the facts band and the contact card), olive sprigs beside the middle
+help card's icon.
 
 ## Section backgrounds (U37, U38: edge to edge, square)
 Hero page colour (white → page gradient) · library sky · help page colour · facts navy (photo) · Get in Touch sky.

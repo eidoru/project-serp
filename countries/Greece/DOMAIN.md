@@ -103,15 +103,15 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake done 2026-12-14: section map approved (defaults); Stage 2 (build) next |
+| Status | built 2026-12-14 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Greece |
 | Live page URL | https://greece.knowlesti.com/lunch-talks-in-greece/ |
 | Live post ID | **36** (publish, title "Lunch Talks in Greece", slug `lunch-talks-in-greece`, modified 2026-11-28T02:45:39, 48 revisions, rawSha `a2dc3cd0128b05ce`; read 2026-12-14); never edited until the user says "push to live" |
 | Live page builder | **Elementor** (edit mode builder; `_elementor_data` 97,375 chars) (2026-12-14): 8 text-editor, 3 image (103 lunch photo, 6786 partner logos, 136 logo), 3 spacer widgets + **2 WPForms** (a download form and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 – 1,019.96 against a struck price), "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", "For Booking: Call +65 6714 6663 or email contact@greece.knowlesti.com", the Singapore office address. No template set, Astra page-builder layout, full-width container, no sidebar, title and featured image disabled, no featured image, Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (file sha e7e9ab77ad510459, REST `context=edit`, as Czech Republic) |
 | Draft slug | lunch-talks-in-greece-draft (free: no page of any status has it, 2026-12-14) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://greece.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **9436** (draft, slug `lunch-talks-in-greece-draft`, title "Lunch & Learn Talks in Greece (Draft)", created 2026-12-14 by `kti.elCreate`, Astra meta from 36, template `elementor_header_footer`; three Elementor widgets: HTML · shortcode (form 9435) · HTML) |
+| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=9436&action=edit |
+| Draft preview URL | https://greece.knowlesti.com/?page_id=9436&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **9435** "Lunch Talks Hub Enquiry (Greece)" (2026-12-14, Stage 0 N6): the leadership form 9422 as re-exported (`shared/tools/.bridge/form-gr-reexport.json`) renamed (name, slug `lunch-talks-hub-enquiry-greece`, subject *Lunch Talk Enquiry (Greece)*, email heading "Lunch Talk Enquiry") → `form-gr-lunch.json`; "Hub" because form 6988 "Lunch Talks Enquiry in Greece" serves the talk pages. Same fields (Name · Email · Contact Number `gr` · Message · Consent · reCAPTCHA), from Knowles Training Institute Greece · clyde@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file (sha daaba1a3c8e1fcfc, `form-gr-lunch-reexport.json`). On no page yet |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-14): the same talk set as Czech Republic, Mauritius and Portugal, so their hand-checked areas are used row by row (2 names tidied by hand: Health, Preventing Sexual Harassment in the Workplace); the same 232 links as the backup; all 232 answer 200 with content, no redirects (4 at a time, 2026-12-14) |

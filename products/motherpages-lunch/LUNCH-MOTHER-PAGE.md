@@ -32,6 +32,11 @@ lists what to read. This file holds only what is special to the lunch mother pag
 - **Builder:** the first domain (Portugal) writes `P/build-page.py` from its slices on `shared/tools/kti_starter.py`;
   after its sign-off it becomes `tools/starter-mockups.py` for the next domains (Mauritius has its mock-ups too).
   `tools/starter-build.py` stays the starter of the leadership-based pages.
+  **Layout A** (the signed-off Mauritius layout in another domain's look; Portugal, Czech Republic, Greece): the source
+  is Mauritius live 49 as signed off, saved 2026-12-14 as `reference/mauritius-lunch-signed-off.html` (sha
+  731fe20b7fd8877a; its builder lacks Tweaks 2–3, which were saved on the site only). Greece's `build-page.py` (Greece
+  Build, 2026-12-14) writes the markup itself and reads that file's CSS and script, mapping every Mauritius colour to the
+  domain's (`RECOLOUR`, asserted) and adding the domain's own layer: the pattern for the next layout A domain.
 - **Pages built before 2026-12-08** (Nigeria, Seychelles) keep their leadership-based structure and theme; their tweaks
   follow the sections below marked *(pages before 2026-12-08)* and `rules/lunch-mother-checklist-v1.md`.
 
