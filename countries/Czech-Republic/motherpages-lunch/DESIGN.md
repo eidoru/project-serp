@@ -93,3 +93,6 @@ Inter.
   row; the badge is the hero's only pill. Get in Touch: H2 at the navy card's H3 size (Merriweather 800, max 36px) with a
   muted 16px lead line. Navy card steps: gold connector line fading out, glow rings, lead-ins on their own line. Help
   cards: no "Tailored to your team" tag on the middle card.
+- **Tweaks 1 follow-up (user, 2026-12-14):** the hero section's background is the library's cream `#F8F0E3` (the area
+  cards' lower half sat on white: *"I don't want to see it"*); the library has no top border under it. Options on the
+  draft until the pick: the hero meta line and the enquiry side card (`review-notes.md`).

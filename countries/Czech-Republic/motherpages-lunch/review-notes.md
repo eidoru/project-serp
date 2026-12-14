@@ -33,7 +33,31 @@ Sorted: one-off for this page (review notes, `DESIGN.md`). The hero buttons stac
 choice (the user's list) against `design-rules.md` U10 (pairs stay side by side until phones): say "rule" to make it one. Written
 for every product: `shared/rules/forms.md` → Around the form (Forminator's column layout depends on its width when it loads: measure on a fresh load).
 
+### Tweaks 1 follow-up (2026-12-14): c406aa1b → 2a7b9e5e → **ae90f8fe7c6ad43e**
+User: *"I don't like the yellow plain text look for "232 topics·30–120 minutes·onsite, virtual or blended""* · *"Do
+something about the whitespace behind the areas card. I don't want to see it."* · *"Can you suggest a different design to
+the side card in the enquiry section?"*
+1. **White behind the area cards:** it was the hero section's own white showing below the navy (the cards overlap the
+   navy by 84px; the rest of them, about 170px at 1440, sat on white). The hero section now takes the library's top cream
+   `#F8F0E3` and the library's top border is dropped, so the cards run straight into the cream library band. Done, no options.
+2. **Hero meta line, 3 options** in the hero, one under the other (dashed "Option" tags): **A** stat row (white serif
+   figures, grey labels, thin dividers) · **B** one frosted box with three columns (big white figure + small uppercase
+   label: 232 topics · 30–120 minutes · 3 formats, onsite · virtual · blended; stacked rows ≤520px) · **C** three items
+   with gold line icons (book, clock, screen) and white text. No gold text in any.
+3. **Enquiry side card, 3 options:** **A** beside the form: a light white card with the tricolour top edge, red
+   eyebrow, contact rows divided by lines with red icons, red step circles on a fading red line, outlined topic chips
+   (the same height as the form, 820px at 1440) · **B** and **C** in a row under the form, each at the side column's width:
+   **B** two cards, navy contact card on top + white card with a gold top edge for the steps (navy circles) and light-blue chips ·
+   **C** navy card that opens with the reply promise (a big gold "1" + "working day is how soon we reply to every
+   enquiry", the page's own claim), the contacts as white action rows, outlined gold steps on a dashed line, gold-outlined chips.
+   B and C are 911px tall as shown: whichever is picked gets fitted to the form's height (U28) in the next round.
+   The old navy card markup is gone; its CSS (`.mlt-hpA`, `.mlt-steps`) stays until the pick.
+Fixed in the same round: `--sky` on this page is the gold (`DESIGN.md` → As built), so B's chips and C's icon squares first
+came out gold; set to `#EAF4FB`. Checks: lint OK · `layoutAt` clean at 6 widths (the only flag was the 11px option tags as
+small text, now 12px) · looked at 1440.
+
 ### Still open
+- Pick: hero meta line A / B / C; side card A / B / C (or neither: say what to change).
 - Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word.
 
 ## Stage 2 · build (2026-12-14), draft 9302, sha 6955a7fbc553f6c0
