@@ -1,5 +1,18 @@
 # Portugal · Corporate mother page · review notes
 
+Signed off: 2026-12-14 (user: *"start photo session"*, the layout as live, 59 sha cec87ff4368ebf7c). Settled at
+sign-off: item 1 of Tweaks 1 at 1920 (the hero photo moving only ~10px there) → as it is, the final hero photo is
+composed for it; the stand-ins → replaced at Stage 4.
+
+## Stage 4 · photo prompts (2026-12-14, session *MP Corporate Training · 3 Photos*) · live 59, sha cec87ff4368ebf7c
+`kti.slotsAt` 820–2560 on the live page: IMG-01 hero 0.52–2.20 (1.24 at 1440) → **3:2** 2400×1600 · IMG-02 §11 0.60–2.77
+(0.98 from 1280) → **1:1** 1600×1600 · BG-01 CTA 1.23–2.40 (shown from ~1100 px) → **16:9** 2400×1350. Overlaps measured at
+820 / 1024 / 1440 / 1920: hero fact tiles = the photo's bottom ~20%, §11 places panel = its bottom 40%, CTA chips = its
+bottom 21%; both navy photos fade left (clear from ~58%), so the people sit in the right half. Scenes follow the
+stand-ins (no mock-ups): a Lisbon terrace by the Tagus · Porto's Dom Luís I bridge and Ribeira · a Porto meeting room.
+Image code `g9yeh4`; `DOMAIN.md` → Photo style written (Portugal's first Stage 4). Object positions kept (80% 40% ·
+50% 55% · 65% 55%). Next: the user generates the images, uploads them, and says "images uploaded".
+
 ## Push 1 (2026-12-08) · same session · user: *"Push to live"*, then *"After pushing to live, move the draft to trash"*
 Draft 9469 sha 24ffc102b538d81e → **live 59** (`kti.push`; the live content was the backup's, 9e7406b34cc4bc06), Elementor
 flushed; the live page keeps its title, slug and Yoast title; Yoast description (138) + keyphrase set by `kti.seoMeta`.

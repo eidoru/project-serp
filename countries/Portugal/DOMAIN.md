@@ -62,7 +62,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Contact details | Email **contact@knowlesti.sg** · phone **+65 6714 6663** (Singapore; on the lunch hub 53, the only number on the site). No office or business hours on the site (2026-12-08) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
-| Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
+| Photo style (people, dress, places) | (2026-12-14, the first Stage 4: corporate mother page) Professionals of today's mixed Portugal (Portuguese, Cape Verdean, Angolan, Brazilian backgrounds) in tailored suits and blazers (navy, charcoal, camel, stone), open collars, no ties, blouses, light knitwear; light airy rooms and terraces in Lisbon by the Tagus and Porto by the Douro, white limestone and terracotta roofs; clear Atlantic daylight, warm cream and sand grade with soft sky blue. Each scene comes from the mock-up's own photo (no mock-ups: the stand-in in that slot) |
 | Stand-in images | 2026-12-08: 6639 Lisbon office meeting, castle view · 6640 Lisbon office presentation, river view · 6642 Lisbon waterfront business meeting · 6643 Porto riverside executive meeting (all 1672×941); places: 6641 Lisbon panorama with castle · 6644 Porto riverside panorama · 6638 Algarve coast |
 
 ## Notes for this site
@@ -156,7 +156,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-08 (live, pushed) |
+| Status | signed off 2026-12-14 |
 | Page title (= H1) | Corporate Training Courses in Portugal |
 | Live page URL | https://portugal.knowlesti.com/corporate-training-courses-in-portugal/ |
 | Live post ID | **59** (publish, title "Corporate Training Courses in Portugal", slug `corporate-training-courses-in-portugal`, modified 2026-08-06, 51 revisions, rawSha `9e7406b34cc4bc06`; read 2026-12-08); never edited until the user says "push to live". A stray draft **6801** with the same title exists (built outside this project; left alone) |

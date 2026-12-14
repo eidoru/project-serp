@@ -11,3 +11,4 @@
 | 7 | 2026-12-08 | 3 | Push 1: draft 9469 24ffc102 → live 59 (rawSha 24ffc102b538d81e; before 9e7406b3 = backup); title, slug, Yoast title kept; Yoast description + keyphrase on 59; report logged out clean at 5 widths (768 footer known); links: burst 522s, 5 sampled one by one 200 | **live** 59, sha 24ffc102b538d81e |
 | 8 | 2026-12-08 | 3 | Draft 9469 moved to the trash (user: "move the draft to trash"; not deleted permanently); later rounds edit live 59 | nothing (draft trashed) |
 | 9 | 2026-12-14 | 3 | Tweaks 2: §21 CTA photo starts at the band top, top fade removed (the §1 hero had none); `kti.edit` 59 → **cec87ff4368ebf7c**, flushed; layoutAt 375/768/1440 clean (768 footer known) | **live** 59, sha cec87ff4368ebf7c |
+| 10 | 2026-12-14 | 4 | Signed off (user: "start photo session"); slots measured on live 59 (sha cec87ff4368ebf7c, draft trashed); `image-prompts.md` written (code g9yeh4): hero 3:2 · Porto 1:1 · CTA 16:9; DOMAIN Photo style | nothing |
