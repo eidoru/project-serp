@@ -97,3 +97,35 @@ otherwise; note any other answer here with its date.
   `~/Downloads/Greece Mother Pages Leadership/Template 1–7.png` (already in page order) → `templates/template-1…7.png`.
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | intake 2026-12-14: section map written, waiting for the user's answer; Stage 2 (build) next |
+| Page title (= H1) | Lunch & Learn Talks in Greece |
+| Live page URL | https://greece.knowlesti.com/lunch-talks-in-greece/ |
+| Live post ID | **36** (publish, title "Lunch Talks in Greece", slug `lunch-talks-in-greece`, modified 2026-11-28T02:45:39, 48 revisions, rawSha `a2dc3cd0128b05ce`; read 2026-12-14); never edited until the user says "push to live" |
+| Live page builder | **Elementor** (edit mode builder; `_elementor_data` 97,375 chars) (2026-12-14): 8 text-editor, 3 image (103 lunch photo, 6786 partner logos, 136 logo), 3 spacer widgets + **2 WPForms** (a download form and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 – 1,019.96 against a struck price), "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", "For Booking: Call +65 6714 6663 or email contact@greece.knowlesti.com", the Singapore office address. No template set, Astra page-builder layout, full-width container, no sidebar, title and featured image disabled, no featured image, Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (file sha e7e9ab77ad510459, REST `context=edit`, as Czech Republic) |
+| Draft slug | lunch-talks-in-greece-draft (free: no page of any status has it, 2026-12-14) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://greece.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **9435** "Lunch Talks Hub Enquiry (Greece)" (2026-12-14, Stage 0 N6): the leadership form 9422 as re-exported (`shared/tools/.bridge/form-gr-reexport.json`) renamed (name, slug `lunch-talks-hub-enquiry-greece`, subject *Lunch Talk Enquiry (Greece)*, email heading "Lunch Talk Enquiry") → `form-gr-lunch.json`; "Hub" because form 6988 "Lunch Talks Enquiry in Greece" serves the talk pages. Same fields (Name · Email · Contact Number `gr` · Message · Consent · reCAPTCHA), from Knowles Training Institute Greece · clyde@ssgc.group, to contact@knowlesti.sg; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file (sha daaba1a3c8e1fcfc, `form-gr-lunch-reexport.json`). On no page yet |
+| Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-14): the same talk set as Czech Republic, Mauritius and Portugal, so their hand-checked areas are used row by row (2 names tidied by hand: Health, Preventing Sexual Harassment in the Workplace); the same 232 links as the backup; all 232 answer 200 with content, no redirects (4 at a time, 2026-12-14) |
+| Theme | **the mock-ups' own look** (product default 2): Plus Jakarta Sans 800 + Inter, Aegean navy `#00305A`, orange `#F66C00` (large text and icons; `#B84F00` small), teal, olive, coral, gold accents, near-white page and pale sky `#E3F2FC` bands; a light Greek layer (meander, olive sprigs) as the leadership page (section map question 2) → `motherpages-lunch/DESIGN.md`. Differs from the leadership draft 9423 (Source Serif 4 heads, cream page, coral buttons) |
+| Map | none (the lunch mock-ups show no map, 2026-12-14) |
+| Published figures | home page (2026-12-14): "1500+ Courses", "500+ Organisations", "20+ Locations Across Greece", "Onsite / virtual / blended", FAQ "Lunch talks are shorter sessions of 30 to 120 minutes" and "Groups of 1 to 25 participants"; the hub: 232 talks, "60 minutes long", longer 2, 3 or 4 hours, +65 6714 6663. "50,000+ professionals trained" is published nowhere |
+| Stand-ins (this page) | hero **62** (`2024/04/Corporate-Lunch-and-Learn-Lunch-Time-Talks-Greece.png`, 2560×1707: five colleagues over lunch in a café, no text) · facts backdrop **7006** (the Acropolis above Athens at golden hour, 1915×821); neither is on the leadership draft 9423 (2026-12-14) |
+| Final images | |
+| Featured image · Yoast | live 36: no featured image; Yoast title, description, keyphrase empty (2026-12-14) |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-14: job started with `/motherpages-lunch Greece` and no answers. The 2 mock-ups were taken from
+  `~/Downloads/Greece Mother Pages Lunch Talks/1.png, 2.png` → `motherpages-lunch/templates/template-1.png, template-2.png`
+  (`new-country.py add-product lunch-mother --templates`), sliced (6 slices).
+
+---

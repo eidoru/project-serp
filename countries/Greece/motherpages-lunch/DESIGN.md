@@ -1,0 +1,72 @@
+# Greece design system (greece.knowlesti.com) · Lunch Mother Page
+
+The current look only. Written at Stage 1, 2026-12-14, from this page's **own mock-ups** (`templates/template-1.png`,
+`template-2.png`, the user's `~/Downloads/Greece Mother Pages Lunch Talks/1.png, 2.png`; slices in
+`templates/sections/`): the checklist's six parts (`products/motherpages-lunch/rules/lunch-mother-checklist.md`), the
+same design as Portugal, Mauritius and Czech Republic in a Greek dress. No leadership page is read (`kti_mother` is not
+used). **Layout:** by default the signed-off lunch layout of Mauritius / Portugal (as Czech Republic, section map
+question 1). **Look:** the mock-ups' own palette and type (product default 2), plus a light Greek layer (question 2).
+
+## Feel (the mock-ups)
+Bright, clean "topic directory": a near-white page (`#FAFBFA`), **pale sky bands** (`#E3F2FC`) behind the area strip,
+the facts strip and the help panel, white cards with soft shadows and ~14px corners, **Aegean navy** (`#00305A`)
+headings, buttons, promo tile and footer, a **pale blue pill** with navy text, a **vivid orange** tagline and list
+numbers, and the mock-ups' accent set on the icons: **orange, teal, olive, coral, gold** (a Greek-flag navy and white
+with Mediterranean warm tones). Greek touches in the mock-ups: the **Acropolis through the hero window** (the photo) and
+an **Acropolis-and-cypress silhouette** in the navy promo tile (U22: no drawn landmarks → the tile, where the layout keeps
+one, takes the skyline photo IMG-02 under a navy fade, never SVG scenery).
+
+## Fonts
+- Headings (H1, H2, card titles, help-card H3, facts figures, "Get in Touch", "We're Here to Help"): a **heavy geometric
+  sans** (round bowls, tight spacing), as Mauritius: **Plus Jakarta Sans 800** (loaded by the site's home page).
+- Body, buttons, pills, lists, form: **Inter** 400 / 500 / 600 / 700 (loaded by Astra).
+- (The domain's leadership page 9423 uses Source Serif 4 heads: the lunch mock-ups are sans, so the lunch page is too.)
+
+## Build values (read by `build-page.py`)
+Measured with `pick-colours.py` on the whole mock-ups (`#FAFBFA` 60 %, `#E3F2FC` 18 %, `#042D5A` 6 %, `#05123E`) and on
+crops of the buttons, pills, icons, numbers and badges (2026-12-14). The same keys as Mauritius / Czech Republic (so the
+signed-off lunch builder takes them), plus `olive` and `coral`.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"deep": "#05123E", "navy": "#00305A", "navy2": "#0B4377", "blue": "#0B5C94", "orange": "#F66C00", "orange2": "#B84F00", "gold": "#F6BA4E", "cream": "#FFF4E6", "sky": "#B4D8F6", "teal": "#007890", "aqua": "#E3F2FC", "olive": "#546C0A", "coral": "#C63A20", "bg": "#FAFBFA", "band": "#F2F7FB", "band2": "#E3F2FC", "line": "#D8E2EC", "ink": "#05123E", "muted": "#46536A", "white": "#FFFFFF"}` | the page wrapper's colour variables |
+| `AREA` | `{"leadership": "#00305A", "communication": "#F66C00", "productivity": "#CC9006", "project": "#EA4E30", "learning": "#00849C", "wellbeing": "#66840C", "hr": "#3F7FB5", "sales": "#06A2AE"}` | the 8 shown areas' icon colours (the mock-ups' strip: navy, orange, gold, coral, teal, olive, and the chart's blue and the facts' turquoise); icon fills only, never text |
+| `PILL` | `["#00305A", "#B84F00", "#007890", "#546C0A", "#C63A20", "#8F6400"]` | chips / number chips with white 12px bold text (all ≥ 4.6:1); the mock-up's count pills are pale sky `#B4D8F6` / `#D8EAF6` with navy text |
+| `FONTS` | `{"head": "Plus Jakarta Sans, Inter, system-ui, sans-serif", "body": "Inter, system-ui, sans-serif"}` | heading and body stacks |
+| `SHADOW` · `RADIUS` | `0 6px 22px rgba(0,48,90,.08)` · `14px` | cards |
+
+Contrast (`shared/rules/design-rules.md`), checked 2026-12-14: the mock-up's orange `#F66C00` is 3.0:1 on white, so it
+is used **only** for the large bold tagline (≥ 24px) and icons; small orange text (list numbers) is `orange2` `#B84F00`
+(5.1:1). Teal text `#007890` 5.1:1 (the icons' `#00849C` is 4.4:1: icons only). Olive text `#546C0A` 6.0:1, coral text
+`#C63A20` 5.2:1, gold `#CC9006` 2.8:1 (icons only; text `#8F6400` 5.3:1). Navy on white 13.4:1, on the sky band 11.7:1,
+on the pale pill `#B4D8F6` 9.0:1; white on navy 13.4:1; gold `#F6BA4E` on navy 7.7:1; muted `#46536A` on white 7.8:1, on
+the sky band 6.8:1; deep `#05123E` on the page 17.4:1.
+
+## One row per section (the default layout: question 1, A)
+| Section | Look |
+|---|---|
+| Hero (+ area cards) | the near-white page (white → page gradient, as Mauritius): left the pale blue pill "Lunch & Learn Topic Directory" (navy text), H1 in deep navy heavy sans, "in Greece" on its own line, the orange tagline "Short. Relevant. Impactful.", a 2-line intro, a white search field (magnifier left) with a square navy search button and its suggestion list, buttons **Explore All Topics →** (navy) and **Request a Proposal** (outlined navy); right the photo IMG-01 to the right edge, fading into the page on its left (the mock-up's soft left edge). The 8 **area cards** (white, tinted icon square in the area colour, name, "n topics", arrow, a 3px area-colour foot) overlap the hero's foot on a pale sky panel, as the mock-up's icon strip |
+| Library | sky band `#E3F2FC`: H2 "All Lunch & Learn Topics" heavy navy, one line, the search within topics; the areas down the left (8 buttons with counts, the active one navy), the talks as numbered rows (number in a 32px chip of the area colour, 60px rows, 8 a page, 3 / 2 / 1 columns), arrows + dots, the no-match line with a reset |
+| Help cards | the page colour: 3 white cards (1px `line` border, 14px corners), each a large icon in the mock-up's colour (teal magnifier, orange sliders, olive people) beside a bold H3 and 2 lines; the middle card wider (Mauritius B2); the centred navy button **Explore Customised Corporate Training →** |
+| Facts | navy band with the skyline photo BG-02 fading in from the right (the Mauritius "E" layout): pale blue pill, white heavy H2, orange rule, the profile grid (each icon in a solid colour circle as the mock-up: teal book, orange clock, olive laptop, gold cap, coral target, teal building, olive pin) and the 8 areas as frosted rows |
+| Get in Touch | sky band: left the white form card ("Get in Touch" heavy navy, the 3 badges as drawn only if kept (Mauritius dropped them), form 9435, full-width navy submit, privacy line without a link); right the navy card (contact tiles: phone, email, website; next steps; four real talks as chips), level with the form |
+| Footer | the site's own footer (Astra / Elementor `#colophon`, the global KTI footer), as the leadership page |
+
+## Greek layer (question 2, default: yes, light; the domain's leadership page took one at the user's word, 2026-12-14)
+Decoration only, behind or beside the content (U24: no height of its own), never drawn scenery (U22):
+- **Greek key (meander)** as a thin pattern line (navy at low opacity, or white on navy): under the library H2 (the
+  family's short rule) and along the top edge of the navy facts band and the navy contact card.
+- **Olive sprigs** (small SVG, olive `#546C0A` at low opacity) either side of one centred line (the help button row).
+- Icons: SVG Style D (`shared/icons/`), filled in the area's colour; a column (Ionic) glyph may stand for "Industry
+  Experts" or the facts' "Locations" icon.
+- No Acropolis or skyline drawing anywhere: the Acropolis is in the photos (IMG-01, BG-02).
+
+## Section backgrounds (U37, U38: edge to edge, square)
+Hero page colour (white → page gradient) · library sky · help page colour · facts navy (photo) · Get in Touch sky.
+Cards inside keep 14px corners.
+
+## Areas (the page shows 8; `talk-catalogue.md` keeps the 16)
+As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. It's too many."*) and Czech Republic:
+Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity &
+Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) ·
+Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). 232 in all.
