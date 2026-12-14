@@ -139,7 +139,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-14 (draft 9656) |
+| Status | built 2026-12-14 (live, pushed) |
 | Page title (= H1) | Corporate Training Courses in Greece |
 | Live page URL | https://greece.knowlesti.com/corporate-training-courses-in-greece/ |
 | Live post ID | **47** (publish, title "Corporate Training Courses in Greece", slug `corporate-training-courses-in-greece`, modified 2026-08-06, 94 revisions, rawSha `0c047ca933b934f7`; read 2026-12-14); never edited until the user says "push to live" |
@@ -148,7 +148,7 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **9656** (draft, slug `corporate-training-courses-in-greece-draft`, title "Corporate Training Courses in Greece (Draft)", created 2026-12-14 by `kti.elCreate`, template `elementor_header_footer`, Astra meta from 47; ONE Elementor HTML widget; Yoast title, description, keyphrase, breadcrumb set by `kti.seoMeta`) |
 | Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=9656&action=edit |
 | Draft preview URL | https://greece.knowlesti.com/?page_id=9656&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-14**, Push 1: draft 9656 sha 322a35ec474e5467 → live 47 (rawSha 322a35ec474e5467; before 0c047ca933b934f7 = the backup); title, slug and Yoast title of 47 kept; Yoast description, keyphrase and breadcrumb title set by `kti.seoMeta`; checked logged out at 5 widths. The draft stays the working copy (later tweaks: draft first, then push again with `expectLive` 322a35ec474e5467) |
 | Enquiry form ID | **none** (2026-12-14, product default 1: the look is the leadership page 5705, which has no form since its Tweaks 5, user 2026-12-14): no form, no enquiry section; every enquiry button opens the Contact page `/contact/` (34), as on the leadership page. ONE Elementor HTML widget. No form imported (section map Q7) |
 | Look | **the Greece leadership page, live 5705** (product default 1), read at build time from `motherpages-leadership/reference-5705.html` (its stylesheet as served, 2026-12-14; `motherpages-corporate/DESIGN.md`) |
 | Map | the country's one map in §11, as the leadership page (2026-12-14) |
