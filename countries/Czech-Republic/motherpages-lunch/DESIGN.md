@@ -124,3 +124,8 @@ Inter.
   the area colour; below, the area name in small capitals (one line) and an outlined "View Talk →" that fills navy on
   hover. No brand line, no description. The old list stays as the engine the hero drives, hidden once the script runs.
 - **Tweaks 3 follow-up (user, 2026-12-14):** the hero button row sits 12px under the search and 12px above the meta line.
+- **Tweaks 4 (user, 2026-12-14; live 86):** the library's search bar is **option B**, a light card in place of the navy
+  band: white, 1px line border, 16px corners, soft shadow, a 4px red left edge; a pale grey `#f3f6fa` field (58px, 10px
+  corners, navy magnifier, a round ✕ while there is text) that turns white with a navy border on focus; on the right,
+  behind a divider, in the fixed 230px slot, the number of matches in Merriweather 900 navy over "talks / showing 1–12"
+  (red figures). Enquiry form: Name and Email side by side whenever the form container is ≥420px wide (stacked on phones).

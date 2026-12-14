@@ -12,6 +12,22 @@ a reload removes them), above the saved bar, each working (it drives the saved s
   next?" on a thin white line that fills gold on focus; the count as a large gold Merriweather figure on the right.
 Phones: A and C stack; B puts the count under the field. Checked: "negotiat" in C → 2 talks in every option, ✕ → 232.
 
+### Tweaks 4 pick + enquiry form (2026-12-14): live 86 b9fb3f31 → **0e9cb3dc6c0366f4**
+User: *"Option B. Also, in the enquiry section, the Name and Email fields should be in one row, in two columns."*
+One `kti.edit` (7 pairs, flushed):
+- **Library search = B:** the bar is a white card (1px line border, 16px corners, soft shadow) with a 4px red left
+  edge; the field pale grey `#f3f6fa`, 58px, 10px corners, navy magnifier, placeholder "Search talks, e.g.
+  resilience…"; on focus white with a navy border and a faint red ring; a round ✕ (shown while there is text, the
+  script keeps it in step when an area chip or the hero clears or sets the search). The count, behind a divider in the
+  fixed 230px slot: the number of matches in Merriweather 900 30px navy + "talks / showing **1–12**" (red figures);
+  "1 talk", "0 talks / no match". Phones (≤767px container): the count under the field, divided by a line.
+- **Enquiry form:** Forminator stacks Name and Email when the form is narrow when it loads (`forminator-size--small`,
+  574px card at 1440). The page now puts them side by side when the form container is ≥420px wide
+  (`@container mltf (min-width:420px)`, the row that holds `.forminator-field-name`: flex, 16px gap); narrower
+  (phones) they stack. The form card stays level with the side card (its foot panel grows).
+Checks: search "negotiat" → 2 · no match → "0 talks / no match" · ✕ → 232 and hides · an area chip → 46 ·
+`layoutAt` logged out clean at 320 / 375 / 768 / 1440 / 1905 (no spill, outOfBox, deadSpace or formSide findings).
+
 ## Push 1 (2026-12-14): draft 9302 → live 86, sha **b9fb3f3140bb2f77**
 User: *"push — push the draft to the live page"* (no sign-off given, so none is recorded; Stage 4 still open).
 `kti.page`: draft 9302 = b9fb3f31 (the last audit row), live 86 rawSha 96f15614 = the backup's. `kti.push(9302, 86)`:

@@ -87,6 +87,11 @@ References (SOP *Step 1: Forms*, 2026-11-18): `shared/rules/reference/lunch-talk
   form looked taller than its side card; on a fresh load at 1440 it was 70px shorter). Use `kti.layoutAt` (fresh frames)
   or reload at each width before evening out the form against its side card (`design-rules.md` U28); scope spacing
   changes to the width where the fields stack (`@container mltf (…)` on the page's form container).
+- **Name and Email in one row, two columns** (user, 2026-12-14, Czech Republic lunch mother page, Tweaks 4: *"the Name
+  and Email fields should be in one row, in two columns"*). Forminator's `forminator-size--small` stacks them in a form
+  card under about 600px wide (Czech: 574px at 1440). Override it on the page whenever the form container is ≥420px:
+  `@container <form container> (min-width:420px){… .forminator-row:has(>.forminator-field-name){display:flex!important;gap:16px;margin-left:0!important;margin-right:0!important} … >.forminator-col{flex:1 1 0!important;min-width:0;width:auto!important;max-width:none!important;padding:0!important;margin-bottom:0!important}}`;
+  phones keep them stacked. Then check the form card is still level with its side card (U28).
 - Under the button: "We use your details only to respond to this enquiry. See our privacy policy." (link to the privacy
   page; leave the link out while the site has none).
 - **Lunch Talks** (§13): label "Enquiry Form" + "Tell us about your lunch talk." · the "We're here to help" panel
