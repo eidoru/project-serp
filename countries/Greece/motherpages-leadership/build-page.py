@@ -39,8 +39,7 @@ SITE = S.url_site
 UP = SITE + "/wp-content/uploads/"
 HUB = S.url("corporate training courses hub")
 CUSTOM = S.url("customized page")
-FORM_ID = S.number("enquiry form id")
-assert FORM_ID == 9422, FORM_ID
+# no form on the page since Tweaks 5 (user, 2026-12-14): FORM_ID no longer read (DOMAIN.md keeps 9422 as history)
 ENQ = SITE + "/contact/"   # the site's Contact page (34): no enquiry section on leadership pages (user, 2026-12-14, Tweaks 5; Nigeria since 2026-12-04)
 REVIEWS = "https://knowlesti.sg/knowles-training-institute-reviews/"
 _c = S.field("cities")
@@ -2309,6 +2308,20 @@ T5 = r"""
 @container klw (max-width:420px){.ml-page p.t4-fb__kb{padding:12px 16px;gap:8px;font-size:13.5px}}   /* still two lines at 320px (measured) */
 """.replace("__SF__", SF).replace("__FBW__", FBW)
 
+# ---- Tweaks 5 follow-up (user, 2026-12-14: "Can you vary the colors for each section? I hate that some adjacent sections have the same
+# solid background color."): the sand panels faded into the cream of the plain sections around them, so neighbours looked alike. Every
+# section now has its own SOLID light tone (no fade), never the same as the section before or after it; the hero and the navy CTA keep theirs.
+BGT = {"cream": "#F9F5EE", "sand": "#F2E6D6", "aegean": "#DDE9F2", "olive": "#E8ECD9", "blush": "#F9E6DE", "teal": "#DCEEEE", "gold": "#FAEFD6", "white": "#FFFFFF"}
+SECBG = {"what": "sand", "problems": "aegean", "featured": "cream", "catalogue": "olive", "pathways": "white", "compare": "aegean", "journey": "blush",
+         "skills": "cream", "applications": "teal", "local": "sand", "delivery": "gold", "formats": "aegean", "custom": "cream", "facilitators": "olive",
+         "testimonials": "blush", "practice": "teal", "insights": "cream", "related": "sand", "faq": "aegean"}
+_bg = ["hero"] + [SECBG[i] for i in ORDER[1:-1]] + ["navy"]
+assert all(a != b for a, b in zip(_bg, _bg[1:])), _bg
+CCW = "180px"   # §7: wraps every compare head to two lines: wider than "Mentoring Skills" (161px), narrower than "Strategic Leadership" (206px), Inter 800 20px (measured)
+T6 = ("\n/* Tweaks 5 follow-up: the compare cards' heads always two lines (user: \"the klw-cards must have their headers wrap to 2 lines always\") */\n"
+      f".ml-page .klw-ccard__h b{{max-width:{CCW};min-height:2.5em}}\n") + "\n/* Tweaks 5 follow-up: one solid tone per section, never the same as its neighbours (user) */\n" + "".join(
+    f".ml-page.klw #ml-{i}{{background:{BGT[t]}!important;background-image:none!important}}\n" for i, t in SECBG.items())
+
 JS = r"""<script>
 (function(){
 if(window.mlInit)return;window.mlInit=1;
@@ -2363,7 +2376,7 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5 + T6).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"

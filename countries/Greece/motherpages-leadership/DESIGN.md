@@ -14,8 +14,10 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
   `FONTS` change).
 - **Section heads:** a 3 × 16px coral bar, then the eyebrow in dark olive (13px, 700, sentence case as drawn, not
   uppercase), then the navy H2 and the intro.
-- **Sections (U37, U38):** full-width, square-cornered; plain cream `#F9F5EE` sections take turns with warm sand
-  `#F3EAE0 → #F9F5EE` and pale blue `#DFEAF1 → #F1F6FA` panels and the navy bands.
+- **Sections (U37, U38):** full-width, square-cornered; **each section its own solid light tone, never the same as its
+  neighbours** (user, Tweaks 5 follow-up, 2026-12-14): cream `#F9F5EE` · sand `#F2E6D6` · Aegean `#DDE9F2` · olive mist `#E8ECD9` ·
+  blush `#F9E6DE` · teal mist `#DCEEEE` · gold cream `#FAEFD6` · white (`SECBG` in the builder); the light hero, the navy CTA.
+  Was: plain cream sections taking turns with sand / pale blue panels that faded into the cream.
 - **Hero:** light, as drawn (cream page, copy left, photo right fading into the cream); 4 fact tiles in a white strip
   across the content width under it. Navy solid button + navy outline button, 10px corners.
 - **Cards:** white, 14–16px corners, a 3px coloured foot line in the card's accent (the mock-ups' signature card
@@ -60,7 +62,7 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
 | 4 featured | (Tweaks 3 pick, Tweaks 2 A) numbered index: 2 columns × 3 rows in one white panel, large serif numerals in the accent, tag, course, line, audience + level chip, a round arrow |
 | 5 catalogue | (Tweaks 5, user: Nigeria's) head with the course search right; area list (All + 6 areas) beside the numbered course list, paged sideways (dots + arrows); **6 rows** per page above 900px (7 area buttons: 8 rows were too low for two-line names), 8 below |
 | 6 pathways | (Tweaks 5 pick, Tweaks 4 B) one road: the 9 courses numbered 1–9 in three coloured stretches, a tinted head per audience |
-| 7 compare | (Tweaks 5, user: Nigeria's) 4 cards with navy heads (Style D tile + course), rows level · when to choose · main purpose · best for shared across them |
+| 7 compare | (Tweaks 5, user: Nigeria's) 4 cards with navy heads (Style D tile + course, **always two lines**: 180px measure, user), rows level · when to choose · main purpose · best for shared across them |
 | 8 journey | (Tweaks 5, user: Nigeria's) the 5 steps as one-row cards (Style D icon with its number badge · name · line) beside the outcomes card ("Leaders become better able to", ticks; the list fills the card) |
 | 9 skills | (Tweaks 3 pick, Tweaks 2 B) tinted tiles 3 × 2: each on a pale tile of its colour, stage tag + 60px icon on top, title, line; the card band under them |
 | 10 applications | (Tweaks 3 pick, Tweaks 2 B) navy-headed cards 3 × 2 (white icon + title on navy), 4 ticked uses; the centred button row |

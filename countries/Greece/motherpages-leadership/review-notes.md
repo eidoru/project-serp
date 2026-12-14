@@ -30,6 +30,15 @@ fix saves: catalogue rows, then the pager at 320px). `kti.layoutAt` (preview, si
   `rules/leadership-checklist.md`), the starter still builds one → `shared/ideas.md` #68. The section padding, the picks,
   the catalogue's 6 rows → `DESIGN.md` (this site only). Say "rule" to make the 48px padding a rule for every leadership page.
 
+**Follow-ups** (same session): *"Can you vary the colors for each section? I hate that some adjacent sections have the same solid
+background color."* The sand panels faded into the same cream as the plain sections between them. Every section now has its
+own **solid** light tone (no fade), never the same as its neighbours: cream · sand · Aegean blue · olive mist · blush · teal
+mist · gold cream · white (one, pathways); the hero and the navy CTA keep theirs (`SECBG` in the builder, asserted). Then
+*"the klw-cards must have their headers wrap to 2 lines always"*: the §7 compare cards' heads (`klw-ccard__h`; "Strategic
+Leadership" was on one line) now wrap to two lines: a 180px measure (wider than "Mentoring Skills" 161px, narrower than
+"Strategic Leadership" 206px) + a 2-line minimum, 2 lines at 320 / 375 / 768 / 1000 / 1440 / 1920. Saved 0e80e8c78fadf559 →
+37a99c01aebcbcda → **d981423b22673f1b**; `kti.layoutAt` clean at 5 widths. The builder no longer reads the form ID.
+
 **Still open** (defaults in use):
 1. **Greece map borders**: default as drawn (geoBoundaries outline, 4 pins). → `DOMAIN.md` → *Map borders approved*.
 2. **CTA layout:** default copy left with the photo on the right. → this file.
