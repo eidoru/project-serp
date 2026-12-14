@@ -324,6 +324,11 @@ SEARCH = """/* the library search (Tweaks 1 follow-up): a light card, one full-w
 i = out.index("</style>")
 out = out[:i] + SEARCH + out[i:]
 
+# ---- 12 · Tweaks 1 follow-up (user, 2026-12-14: "Remove the decorative thing under the All Lunch & Learn Topics in the
+#           library"): no meander line under the library H2
+out, k = re.subn(r"\.mlt-page \.mlt-topics \.mlt-h2::after\{[^}]*\}\n", "", out)
+assert k == 1
+
 left = re.findall(r"(?i).{40}(?:czech|prague|cz\.knowlesti|9301|6640|6639|merriweather|castle-and-bridge|cz-cct).{30}", out)
 assert not left, left[:5]
 parts = re.split(r"<!--kti:el:(?:shortcode|html)-->", out)

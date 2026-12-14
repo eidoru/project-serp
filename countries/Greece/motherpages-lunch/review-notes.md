@@ -111,3 +111,10 @@ talks, a no-match search → the reset line, cleared → 12 cards, no script err
   Merriweather) → as built.
 - Help button "Explore Customised Training" (Czech wording; the Greek build said "Explore Customised Corporate Training")
   → as built.
+
+### Tweaks 1 follow-up on the live hub (2026-12-14) · live 36, 2032cd85 → **dad4a1f2bad8199f**
+User: *"Remove the decorative thing under the All Lunch & Learn Topics in the library."* The draft 9436 had been pushed
+(Push 1 and 2, session *MP Lunch Talks · Push*) and trashed meanwhile, so the change went on the **live** hub 36 (one
+`kti.edit`, flushed): the meander line under the library H2 is gone (`from-czech.py` step 12). Checks: lint OK ·
+`layoutAt` logged out clean at 6 widths · the H2's `::after` reads `none` on the live URL · the saved sha equals
+`from-czech.py`'s output.

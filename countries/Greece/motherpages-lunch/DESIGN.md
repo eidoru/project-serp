@@ -107,3 +107,5 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
 - **Tweaks 1 follow-up (user, 2026-12-14):** the library search is **light**: a white card (line border, soft shadow)
   with one pale field `#F6FAFE` spanning its full width, navy magnifier; **no "Showing n of N" count** (replaces the navy
   search band of Czech Republic's catalogue).
+- **Tweaks 1 follow-up (user, 2026-12-14, on live 36):** **no meander line under the library H2** (the Greek key stays
+  only along the foot of the enquiry side card's navy panel; the olive sprigs stay on the middle help card).
