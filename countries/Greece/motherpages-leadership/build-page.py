@@ -131,7 +131,13 @@ def _LINE_I(name, size=22):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
 
 
+LINE_GREEK = {"users": "people", "user": "people", "target": "target", "pin": "map-pin", "chart": "chart", "layers": "layers",
+              "msgs": "chat", "msg": "chat", "sprout": "plant", "cycle": "cycle", "compass": "compass", "clock": "clock", "mail": "book", "list": "layers"}
 def I(name, size=22):
+    if name in LINE_GREEK:   # Tweaks 7: a content glyph → its Greek icon, one colour (currentColor), cut-outs in white (it sits on white)
+        n = gname(LINE_GREEK[name])
+        return (f'<svg class="gr-mini" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
+                f'{ca.ICONS[n]("currentColor", "currentColor", "#FFFFFF")}</svg>')
     if name == "check":   # the two-tone tick
         return (f'<svg class="pt-tk" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
                 '<circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M7 12.4l3.2 3.2L17.2 9" fill="none" '
@@ -158,9 +164,26 @@ TONE = {"sky": "#004A80", "teal": "#039298", "olive": "#52671C", "gold": "#CE7E0
 INK = "#093257"        # the glyph on light tiles
 def tint(t):
     return ca.mix(TONE[t], "#FFFFFF", 0.88)
+# Tweaks 7 (user, 2026-12-14: "Change all existing SVG icons with Greek-inspired icons. Scaffold high quality SVG icons for this."):
+# every content icon is drawn from the Greek set (shared/tools/kti_greek.py, set 5 of the Style D library); the earlier subject
+# of each place → its Greek counterpart (one each, so no card set gains a repeat). Arrows, chevrons, search and ticks stay.
+GREEKMAP = {"people": "chorus", "layers": "ionic-column", "target": "greek-bow", "monitor": "beacon", "chart": "column-chart",
+            "chat": "dialogue", "cycle": "ouroboros", "puzzle": "labyrinth", "summit": "olympus", "calendar": "clepsydra",
+            "mindset": "philosopher-bust", "clock": "sundial", "plant": "olive-tree", "handshake": "dexiosis", "map-pin": "cycladic-chapel",
+            "network": "constellation", "signpost": "herm", "book": "scroll", "gears": "antikythera", "bulb": "oil-lamp",
+            "clipboard": "wax-tablet", "compass": "astrolabe", "factory": "anvil", "heart": "pomegranate", "megaphone": "salpinx",
+            "chain": "herakles-knot", "coffee": "kylix", "crown": "laurel", "headset": "winged-sandal", "medal": "discus",
+            "bank": "parthenon", "briefcase": "caduceus", "lectern": "tripod", "org-chart": "phalanx"}
+assert len(set(GREEKMAP.values())) == len(GREEKMAP) and set(GREEKMAP.values()) <= set(ca.GREEK_MEANING)
+def gname(icon):
+    n = SD.get(icon, icon)
+    if n in ca.GREEK_MEANING:
+        return n
+    assert n in GREEKMAP, f"no Greek icon for {n!r} (add it to GREEKMAP)"
+    return GREEKMAP[n]
 def sd(icon, size, g, g2, d, cls="pt-sd"):
     return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-            f'{ca.ICONS[SD.get(icon, icon)](g, g2, d)}</svg>')
+            f'{ca.ICONS[gname(icon)](g, g2, d)}</svg>')
 def bic(icon, t, size=26):
     """a Style D icon on its tinted tile (the tile's flat tint = the icon's cut-out colour)"""
     return f'<span class="pt-ic" style="--c:var(--{TV[t]});--tile:{tint(t)}">{sd(icon, size, INK, TONE[t], tint(t))}</span>'
@@ -256,10 +279,10 @@ sec("what", laurel(f"Leadership training available both online and face to face,
 <p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''' + corner("bl"))
 
 # ================================================================ §3 PROBLEMS: 6 cards (icon left · tag · problem · line · a real course) + the card band
-probs = [("flag", "sky", "New managers", "New managers struggle after promotion.", "Help them build confidence, key leadership skills and a clear game plan.", "Leadership Skills for New Managers"),
-         ("doc", "olive", "Delegation", "Managers avoid delegation.", "Build trust, let go of the right work and grow team ownership.", "Delegation and Empowerment"),
-         ("users", "gold", "Coaching", "Leaders do not coach their people.", "Equip leaders with practical coaching skills to develop and retain talent.", "Coaching and Mentoring Skills"),
-         ("network", "teal", "Team alignment", "Teams lack alignment and pull in different directions.", "Create clarity, strengthen collaboration and get everyone focused on shared goals.", "Leading High-Performance Teams"),
+probs = [("flag", "sky", "New managers", "New managers struggle after promotion.", "Help them build confidence, key leadership skills and a clear game plan for their first months.", "Leadership Skills for New Managers"),
+         ("doc", "olive", "Delegation", "Managers hold on to work instead of delegating.", "Build trust, let go of the right work and grow real ownership and accountability in the team.", "Delegation and Empowerment"),
+         ("users", "gold", "Coaching", "Leaders do not coach their people.", "Give leaders practical coaching skills to develop, engage and keep your best people.", "Coaching and Mentoring Skills"),
+         ("network", "teal", "Team alignment", "Teams lack alignment and pull in different directions.", "Create clarity, build collaboration and get everyone working toward shared goals.", "Leading High-Performance Teams"),
          ("msgs", "coral", "Difficult conversations", "Difficult conversations are avoided.", "Build the confidence and skills to have honest, constructive and productive conversations.", "Conflict Resolution for Leaders"),
          ("cycle", "teal", "Change", "Change efforts stall or lose momentum.", "Help leaders and teams navigate change, maintain engagement and deliver results.", "Change Management and Leadership")]
 def prob(i, t, g, p, l, c):
@@ -575,9 +598,9 @@ def opt3(letter, name, body):
     return opt(letter, name, body)
 
 # §2 what · NEW options (rejected so far: the original, Tweaks 2 A editorial + navy panel, Tweaks 2 B ladder)
-P3 = [("What it is", "book", "sky", "<b>Leadership training for organisations</b> equips managers and emerging leaders with the practical mindset, skills and tools to lead people, deliver results and create a positive, high-performance culture."),
-      ("Why it matters", "target", "coral", f"Stronger leadership drives higher engagement, better collaboration and more consistent business results, all essential for organisations in {COUNTRY}’s competitive and fast-changing environment."),
-      ("What changes", "chart", "olive", "Through structured, practical learning, your people build leadership capability, improve team performance and gain the confidence to lead through change, uncertainty and new business challenges.")]
+P3 = [("What it is", "book", "sky", "<b>Leadership training</b> gives managers and emerging leaders the practical skills and tools to lead people and deliver results."),
+      ("Why it matters", "target", "coral", f"Stronger leadership drives higher engagement, better collaboration and more consistent results, all essential in {COUNTRY}’s competitive, fast-changing market."),
+      ("What changes", "chart", "olive", "Through practical learning, your people build leadership capability and the confidence to lead through change.")]
 P2 = "".join(f"<p>{x}</p>" for *_, x in P3).replace("<p>Stronger", "<p><b>It matters</b> because stronger")
 AVAIL = f'<p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>'
 # §4 featured · PICKED A (numbered index)
@@ -675,25 +698,26 @@ swap("what", f'<div class="klw-achieve"><div class="klw-intro"><p class="klw-eye
 # serif and Style D icons. Was (Tweaks 5): Nigeria's area list beside a numbered course list.
 CHIP = ["Foundations", "People &amp; Performance", "Communication", "Coaching", "Strategy", "Change"]   # short names of the six areas, in order
 assert len(CHIP) == len(AREAS)
-GC_IC = {   # one Style D icon per course (kti_cardart.ICONS), asserted complete
- "Foundations of Leadership": "summit", "Transitioning to Leadership": "ladder", "Leadership Skills for New Managers": "compass",
- "Building Your Leadership Identity": "fingerprint", "Team Building for New Leaders": "people", "Time Management for Leaders": "clock",
- "Mindful Leadership": "sun", "Short Half Day Leadership": "hourglass",
- "Leading High-Performance Teams": "trophy", "Performance Management": "gauge", "Delegation and Empowerment": "handshake",
- "Leading Remote Teams": "monitor", "Leadership in Operations Management": "gears", "Leadership Training for Sales Managers": "target",
- "Leadership in Retail Management": "storefront", "Leadership in Finance": "coins", "Leadership in IT": "database",
- "Leadership Communication": "megaphone", "Leadership and Influence": "magnet", "Conflict Resolution for Leaders": "scales",
- "Cross-Cultural Leadership": "globe", "Ethical Leadership": "balance", "Leadership in Marketing": "pie", "Leadership in Nonprofit Management": "heart",
- "Coaching and Mentoring Skills": "chat", "Emotional Intelligence in Leadership": "mindset", "Leadership in Human Resources": "id-badge",
- "Inclusive Leadership": "hand-raised", "Leadership in Diversity and Inclusion": "rainbow", "Women Leadership": "star",
- "Leadership in Education Administration": "cap",
- "Strategic Leadership": "chess", "Intensive 5 Full Days Leadership Mastery": "calendar", "Leadership in Sustainable Business": "plant",
- "Leadership in Healthcare Administration": "stethoscope", "Leadership in Sports Management": "medal", "Leadership in Creative Industries": "palette",
- "Change Management and Leadership": "cycle", "Adaptive Leadership": "puzzle", "Transformational Leadership": "butterfly",
- "Crisis Leadership": "lifebuoy", "Leadership in Crisis Management": "shield-alert", "Leadership in Digital Transformation": "network",
- "Innovation and Leadership": "bulb"}
+GC_IC = {   # one Greek icon per course (Tweaks 7; set 5, shared/tools/kti_greek.py → MEANING), asserted complete and distinct
+ "Foundations of Leadership": "ionic-column", "Transitioning to Leadership": "krepis", "Leadership Skills for New Managers": "astrolabe",
+ "Building Your Leadership Identity": "bronze-mirror", "Team Building for New Leaders": "phalanx", "Time Management for Leaders": "sundial",
+ "Mindful Leadership": "tripod", "Short Half Day Leadership": "clepsydra",
+ "Leading High-Performance Teams": "trireme", "Performance Management": "column-chart", "Delegation and Empowerment": "torch",
+ "Leading Remote Teams": "beacon", "Leadership in Operations Management": "anvil", "Leadership Training for Sales Managers": "caduceus",
+ "Leadership in Retail Management": "stoa", "Leadership in Finance": "drachma", "Leadership in IT": "abacus",
+ "Leadership Communication": "salpinx", "Leadership and Influence": "lever", "Conflict Resolution for Leaders": "dexiosis",
+ "Cross-Cultural Leadership": "winged-sandal", "Ethical Leadership": "meander-tile", "Leadership in Marketing": "amphora",
+ "Leadership in Nonprofit Management": "pomegranate",
+ "Coaching and Mentoring Skills": "dialogue", "Emotional Intelligence in Leadership": "theatre-masks", "Leadership in Human Resources": "chorus",
+ "Inclusive Leadership": "mosaic", "Leadership in Diversity and Inclusion": "constellation", "Women Leadership": "laurel",
+ "Leadership in Education Administration": "wax-tablet",
+ "Strategic Leadership": "corinthian-helmet", "Intensive 5 Full Days Leadership Mastery": "olympus", "Leadership in Sustainable Business": "olive-tree",
+ "Leadership in Healthcare Administration": "asclepius-rod", "Leadership in Sports Management": "discus", "Leadership in Creative Industries": "lyre",
+ "Change Management and Leadership": "ouroboros", "Adaptive Leadership": "dolphin", "Transformational Leadership": "phoenix",
+ "Crisis Leadership": "aspis", "Leadership in Crisis Management": "labyrinth", "Leadership in Digital Transformation": "antikythera",
+ "Innovation and Leadership": "oil-lamp"}
 assert set(GC_IC) == set(COURSES), set(COURSES) ^ set(GC_IC)
-assert all(v in ca.ICONS for v in GC_IC.values()), [v for v in GC_IC.values() if v not in ca.ICONS]
+assert all(v in ca.GREEK_MEANING for v in GC_IC.values()) and len(set(GC_IC.values())) == len(GC_IC), GC_IC
 def hc(t, light=0):
     h = (ca.mix(TONE[t], "#FFFFFF", light) if light else TONE[t]).lstrip("#")
     return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
@@ -702,12 +726,61 @@ WAVE = ('<svg class="gc-cc__wave" viewBox="0 0 300 22" preserveAspectRatio="none
 CHIPS6 = (f'<button type="button" class="gc-chip is-on" data-g="all" aria-pressed="true">All Courses</button>'
           + "".join(f'<button type="button" class="gc-chip" data-g="a{k + 1}" aria-pressed="false" style="--hc:{hc(t)}">{nm}</button>'
                     for k, (nm, (i, t)) in enumerate(zip(CHIP, AREA_IC))))
+# Tweaks 7 (user, 2026-12-14: "all cards in ml-catalogue are of fixed height … headers may wrap to 2 lines but all descriptions must have
+# 2 lines"): a short card line per course (49–62 characters), each measured to wrap to exactly two lines from 235 to 280px
+# (Inter 13.5px; the finance line from 224px: the box is 231px in a 320px frame); the description box is at most 250px wide. The catalogue's own lines stay in course-catalogue.md.
+CARD_LINE = {
+ "Foundations of Leadership": "Core leadership principles and skills to lead with confidence.",
+ "Transitioning to Leadership": "Move from individual contributor to leader with confidence.",
+ "Leadership Skills for New Managers": "Essential tools to lead a team and manage its performance.",
+ "Building Your Leadership Identity": "Define your leadership style and lead from your strengths.",
+ "Team Building for New Leaders": "Build and lead a strong team in your first leadership role.",
+ "Time Management for Leaders": "Prioritise, manage your time and balance competing demands.",
+ "Mindful Leadership": "Mindfulness for self-awareness, resilience and presence.",
+ "Short Half Day Leadership": "Practical leadership insight in one focused half-day session.",
+ "Leading High-Performance Teams": "Lead through collaboration, motivation and accountability.",
+ "Performance Management": "Set clear expectations, give feedback and drive results.",
+ "Delegation and Empowerment": "Delegate the right work and build ownership in your team.",
+ "Leading Remote Teams": "Lead teams across locations with clear communication.",
+ "Leadership in Operations Management": "Efficiency, process improvement and operational excellence.",
+ "Leadership Training for Sales Managers": "Leadership strategies for sales teams and their performance.",
+ "Leadership in Retail Management": "Lead retail teams: customer service, sales and operations.",
+ "Leadership in Finance": "Lead the finance team: management, risk and results.",
+ "Leadership in IT": "Lead technical teams, technology projects and innovation.",
+ "Leadership Communication": "Persuasive communication and stakeholder engagement.",
+ "Leadership and Influence": "Build credibility, trust and rapport to influence others.",
+ "Conflict Resolution for Leaders": "Resolve conflict constructively and keep collaboration strong.",
+ "Cross-Cultural Leadership": "Cultural intelligence for leading diverse, global teams.",
+ "Ethical Leadership": "Ethical decision-making and leading with integrity.",
+ "Leadership in Marketing": "Lead marketing teams to innovation and brand success.",
+ "Leadership in Nonprofit Management": "Mission-driven leadership for the nonprofit sector.",
+ "Coaching and Mentoring Skills": "Coach and mentor your people to grow and develop.",
+ "Emotional Intelligence in Leadership": "Self-awareness, empathy and influence applied to leadership.",
+ "Leadership in Human Resources": "Lead HR: developing people, performance and engagement.",
+ "Inclusive Leadership": "Build teams where every person feels valued and respected.",
+ "Leadership in Diversity and Inclusion": "Draw on the perspectives and talents of a diverse workforce.",
+ "Women Leadership": "Skills, confidence and strategies for women in leadership.",
+ "Leadership in Education Administration": "Lead institutions and support staff and student success.",
+ "Strategic Leadership": "Strategic thinking and decisions for long-term success.",
+ "Intensive 5 Full Days Leadership Mastery": "Five days of advanced concepts, case studies and practice.",
+ "Leadership in Sustainable Business": "Bring ESG priorities into how the business is led.",
+ "Leadership in Healthcare Administration": "Lead patient care, quality improvement and compliance.",
+ "Leadership in Sports Management": "Team management, event planning and fan engagement.",
+ "Leadership in Creative Industries": "Lead creative teams and foster innovation in your field.",
+ "Change Management and Leadership": "Tools and techniques to lead successful organisational change.",
+ "Adaptive Leadership": "Lead with agility and resilience in uncertain conditions.",
+ "Transformational Leadership": "Inspire people and drive change across the organisation.",
+ "Crisis Leadership": "Lead with clarity and composure when a crisis hits.",
+ "Leadership in Crisis Management": "Strategies that keep the organisation resilient in a crisis.",
+ "Leadership in Digital Transformation": "Use technology to lead digital change and reach your goals.",
+ "Innovation and Leadership": "Build a culture of innovation across your organisation."}
+assert set(CARD_LINE) == set(COURSES) and all(45 <= len(v) <= 64 for v in CARD_LINE.values())
 CARDS6 = []
 for k, (a, (ai, t)) in enumerate(zip(AREAS, AREA_IC)):
     for c in a["courses"]:
         inner = (f'<span class="gc-cc__ban"><span class="gc-cc__pill">{I(ai, 14)}{CHIP[k]}</span>'
                  f'<span class="gc-cc__ic">{sd(GC_IC[c["name"]], 38, "#FFFFFF", ca.mix(TONE[t], "#FFFFFF", 0.45), "#2A4A68")}</span>{WAVE}</span>'
-                 f'<span class="gc-cc__b"><b>{c["name"]}</b><small>{c["line"]}</small><em>View course</em>{I("chevr", 20).replace("<svg ", "<svg class=\"gc-cc__go\" ", 1)}</span>')
+                 f'<span class="gc-cc__b"><b>{c["name"]}</b><small>{CARD_LINE[c["name"]]}</small><em>View course</em>{I("chevr", 20).replace("<svg ", "<svg class=\"gc-cc__go\" ", 1)}</span>')
         CARDS6.append(f'<li data-g="a{k + 1}">' + ext(c["url"], inner, "gc-cc")
                       .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" style="--hc:{hc(t)};--hw:{hc(t, .3)}" ', 1) + "</li>")
 assert len(CARDS6) == N
@@ -2383,7 +2456,7 @@ T7 = r"""
 .ml-page .gc-cc__go{position:absolute;right:14px;top:50%;color:#093257;transition:transform .2s}
 .ml-page a.gc-cc:hover .gc-cc__go{transform:translateX(3px)}
 .ml-page .gc-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
-.ml-page .gc-nav.is-one{display:none}
+.ml-page .gc-nav.is-one{visibility:hidden}   /* one page: the pager's room stays empty, so the section keeps its height (user, Tweaks 7) */
 .ml-page .gc-prev,.ml-page .gc-next{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid #d6dcc4;border-radius:12px;background:#fff;color:#093257;cursor:pointer;box-shadow:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .ml-page .gc-prev:hover:not(:disabled),.ml-page .gc-next:hover:not(:disabled){background:#093257;border-color:#093257;color:#fff;transform:translateY(-2px)}
 .ml-page .gc-prev:disabled,.ml-page .gc-next:disabled{opacity:.4;cursor:default}
@@ -2398,6 +2471,28 @@ T7 = r"""
 @container klw (max-width:600px){.ml-page .gc-track{grid-auto-columns:100%;grid-template-rows:repeat(3,auto)}.ml-page .gc-nav{gap:10px}.ml-page .gc-dots{gap:4px;min-width:0}
  .ml-page .gc-pdot{width:6px;height:6px}.ml-page .gc-pdot.is-on{width:16px}.ml-page .gc-prev,.ml-page .gc-next{width:40px;height:40px}}
 """.replace("__SF__", SF)
+
+T8 = r"""
+/* ---------------------------------------------------------------- Tweaks 7 (2026-12-14) */
+/* §5: every card the same height: the title up to two lines (two lines' room kept), the description exactly two lines (250px measure, short card lines) */
+.ml-page .gc-cc__b b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}
+.ml-page .gc-cc__b small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:250px;height:3em}
+@container klw (max-width:420px){.ml-page .gc-cc__b{padding:16px}.ml-page .gc-cc__go{top:auto;bottom:14px}}
+/* the small Greek glyphs that replaced the content line icons (pills, compare rows, meta lines) */
+.ml-page svg.gr-mini{display:inline-block;flex:none;vertical-align:-.18em;stroke:none!important;fill:currentColor}
+/* every section but the hero carries the Greek key along its top edge (user: "All sections should have the top decorative design
+   except for the hero"); the tinted panels had it already, the CTA keeps its own white one */
+.ml-page.klw .klw-sec:not(.pt-hero):not(.pt-cta):not(.pt-panel)::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:__KEY_NAVY__ repeat-x 0 0/16px 12px;opacity:.16;pointer-events:none}
+/* §2: the text column and the capability cards share their top and their foot: the last line ends at the cards' foot (user) */
+.ml-page #ml-what .klw-achieve{align-items:stretch}
+.ml-page #ml-what .ml-caps{grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch}
+.ml-page #ml-what .klw-intro>p:last-child{margin-bottom:0}
+/* §3: every title two lines, every description three lines (a 262px measure; the copy measured from 228 to 262px: the text
+   column is 233px at 768 and 235px at 320, beside the icon) */
+.ml-page .pt-probs h3{max-width:262px;min-height:2.6em}
+.ml-page .pt-probs h3+p{max-width:262px;min-height:4.5em}
+@container klw (max-width:420px){.ml-page .pt-probs>li{padding-left:18px;padding-right:18px}}
+"""
 
 JS = r"""<script>
 (function(){
@@ -2450,7 +2545,7 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5 + T6 + T7).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + T2 + T3 + T5 + T6 + T7 + T8).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"

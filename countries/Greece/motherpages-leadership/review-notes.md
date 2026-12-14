@@ -1,5 +1,34 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 7 · Greek icons, the Greek key on every section, fixed catalogue cards, §2 and §3 lines (2026-12-14, session *MP Leadership Training · Tweaks 6*, after the push)
+User: *"All sections should have the top decorative design except for the hero. Change all existing SVG icons with
+Greek-inspired icons. Scaffold high quality SVG icons for this."* · *"Make sure all cards in ml-catalogue are of fixed height.
+And all headers may wrap to 2 lines but all descriptions must have 2 lines."* · *"Reduce the length of the paragraphs in the
+ml-what such that its last line is just at the bottom of klw-cats2 ml-caps"* · *"All pt-g3 pt-probs headers must be two lines.
+All descriptions of it must be 3 lines as well."* · *"…no pagination on some categories in the mlt-topics section, just
+leave a whitespace as if there is pagination."* Saved on **live 5705** (no draft since the push): dc77d209 → 3326f27e →
+**de086c0603f1633c** (`kti.elPut` + flush). `kti.layoutAt` logged out **clean** at 320 / 375 / 768 / 1440 / 1920; `kti.check`
+OK (one H1, 10 FAQs closed, no duplicate ids). Measured in frames at the five widths: catalogue cards all 276px, no
+description clipped; §3 titles 2 lines and descriptions 3 everywhere; §2 last line = the cards' foot at 1440 and 1920
+(stacked below); the Greek key on every section but the hero.
+
+- **Icons:** a new **Greek set** of 53 Style D icons (`shared/tools/kti_greek.py`, registered as set 5 in `kti_cardart.py`,
+  exported to `shared/icons/`: 209 icons), checked as rendered sheets on light and navy (tripod, sandal, laurel, sundial,
+  chorus, stele redrawn after the first sheet). Every icon on the page is Greek: 52 subjects, `GREEKMAP` (34 earlier
+  subjects → one Greek each) and `GC_IC` (44 courses, all different); 71 small inline glyphs are the same icons in one colour.
+  Arrows, chevrons, search and ticks stay line icons (controls, not pictures). The page grew 511 → 641 KB.
+- **Greek key:** the nine sections without it (featured, pathways, journey, applications, delivery, custom, testimonials,
+  insights, FAQ) have it now.
+- **§5:** 44 short card lines (`CARD_LINE`, 48–62 characters, each two lines from 224/235 to 280px); the title clamped to two
+  lines with two lines' room; the description box ≤250px; phones: 16px padding, the chevron at the card's foot. One page
+  (an area or a search with ≤6 courses): the pager is hidden but keeps its room. The `mlt-topics` request is the **lunch**
+  page's section: the same done here for the catalogue; the lunch page is not touched in this session.
+- **§2:** paragraphs shortened (3 + 4 + 3 → 2 + 3 + 2 lines at 1440); the cards' column stretches to the text column, so
+  both start together and the last line ends at the cards' foot.
+- **§3:** three lines rewritten (delegation title; the new-managers, coaching and alignment descriptions); 262px measure.
+- **Learned / written down:** this site's look → `DESIGN.md`; the Greek set → `shared/rules/svg-style-guide.md` and
+  `shared/icons/README.md`. One-off otherwise.
+
 ## Push 1 and the draft removed (2026-12-14, session *MP Leadership Training · Tweaks 6*)
 User: *"Push to live. Remove the draft."* Draft 9423 (dc77d20985053c3f) → live **5705** by `kti.push` (the live page was
 still the backup, ec56b4fbfe7d349b), flushed; the live page kept its title, slug and Yoast title, and took the Yoast

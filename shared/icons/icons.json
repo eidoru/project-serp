@@ -1714,6 +1714,377 @@
     "esg",
     "environment"
    ]
+  },
+  {
+   "name": "ionic-column",
+   "set": 5,
+   "file": "svg/ionic-column.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "parthenon",
+   "set": 5,
+   "file": "svg/parthenon.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "amphora",
+   "set": 5,
+   "file": "svg/amphora.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "laurel",
+   "set": 5,
+   "file": "svg/laurel.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "corinthian-helmet",
+   "set": 5,
+   "file": "svg/corinthian-helmet.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "aspis",
+   "set": 5,
+   "file": "svg/aspis.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "trireme",
+   "set": 5,
+   "file": "svg/trireme.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "lyre",
+   "set": 5,
+   "file": "svg/lyre.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "scroll",
+   "set": 5,
+   "file": "svg/scroll.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "torch",
+   "set": 5,
+   "file": "svg/torch.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "labyrinth",
+   "set": 5,
+   "file": "svg/labyrinth.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "sundial",
+   "set": 5,
+   "file": "svg/sundial.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "discus",
+   "set": 5,
+   "file": "svg/discus.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "tripod",
+   "set": 5,
+   "file": "svg/tripod.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "winged-sandal",
+   "set": 5,
+   "file": "svg/winged-sandal.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "asclepius-rod",
+   "set": 5,
+   "file": "svg/asclepius-rod.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "caduceus",
+   "set": 5,
+   "file": "svg/caduceus.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "ostrakon",
+   "set": 5,
+   "file": "svg/ostrakon.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "meander-tile",
+   "set": 5,
+   "file": "svg/meander-tile.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "abacus",
+   "set": 5,
+   "file": "svg/abacus.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "theatre-masks",
+   "set": 5,
+   "file": "svg/theatre-masks.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "clepsydra",
+   "set": 5,
+   "file": "svg/clepsydra.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "philosopher-bust",
+   "set": 5,
+   "file": "svg/philosopher-bust.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "phalanx",
+   "set": 5,
+   "file": "svg/phalanx.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "oil-lamp",
+   "set": 5,
+   "file": "svg/oil-lamp.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "dolphin",
+   "set": 5,
+   "file": "svg/dolphin.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "mosaic",
+   "set": 5,
+   "file": "svg/mosaic.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "lever",
+   "set": 5,
+   "file": "svg/lever.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "antikythera",
+   "set": 5,
+   "file": "svg/antikythera.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "wax-tablet",
+   "set": 5,
+   "file": "svg/wax-tablet.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "bronze-mirror",
+   "set": 5,
+   "file": "svg/bronze-mirror.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "pomegranate",
+   "set": 5,
+   "file": "svg/pomegranate.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "chorus",
+   "set": 5,
+   "file": "svg/chorus.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "salpinx",
+   "set": 5,
+   "file": "svg/salpinx.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "cycladic-chapel",
+   "set": 5,
+   "file": "svg/cycladic-chapel.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "beacon",
+   "set": 5,
+   "file": "svg/beacon.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "greek-bow",
+   "set": 5,
+   "file": "svg/greek-bow.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "dialogue",
+   "set": 5,
+   "file": "svg/dialogue.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "ouroboros",
+   "set": 5,
+   "file": "svg/ouroboros.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "column-chart",
+   "set": 5,
+   "file": "svg/column-chart.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "olympus",
+   "set": 5,
+   "file": "svg/olympus.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "olive-tree",
+   "set": 5,
+   "file": "svg/olive-tree.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "herm",
+   "set": 5,
+   "file": "svg/herm.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "constellation",
+   "set": 5,
+   "file": "svg/constellation.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "dexiosis",
+   "set": 5,
+   "file": "svg/dexiosis.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "anvil",
+   "set": 5,
+   "file": "svg/anvil.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "astrolabe",
+   "set": 5,
+   "file": "svg/astrolabe.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "kylix",
+   "set": 5,
+   "file": "svg/kylix.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "herakles-knot",
+   "set": 5,
+   "file": "svg/herakles-knot.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "krepis",
+   "set": 5,
+   "file": "svg/krepis.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "phoenix",
+   "set": 5,
+   "file": "svg/phoenix.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "stoa",
+   "set": 5,
+   "file": "svg/stoa.svg",
+   "from_reference": false,
+   "keywords": []
+  },
+  {
+   "name": "drachma",
+   "set": 5,
+   "file": "svg/drachma.svg",
+   "from_reference": false,
+   "keywords": []
   }
  ]
 }

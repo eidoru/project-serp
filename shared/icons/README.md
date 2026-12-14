@@ -11,7 +11,7 @@ Use a library icon as it is only when it truly fits that card. The rules: `share
 | File | What it is |
 |---|---|
 | `gallery.html` | Open it in a browser: sample cards and every icon, on the hills / city / waves backdrops, in every palette. Also published as the user's private artifact page (the link is in the style guide) |
-| `svg/<name>.svg` | Each icon alone: a 100×100 box, no backdrop, drawn in three colours (below). 156 icons |
+| `svg/<name>.svg` | Each icon alone: a 100×100 box, no backdrop, drawn in three colours (below). 209 icons (set 5: 53 Greek subjects, `shared/tools/kti_greek.py`, 2026-12-14) |
 | `icons.json` | The index: each icon's name, set (1–4), file, the title keywords that suggest it, and whether it redraws the user's reference cards; the file colours; every palette |
 
 The two reference images the style came from: `shared/rules/reference/svg-style-d-hills.png` and `svg-style-d-city.png`.

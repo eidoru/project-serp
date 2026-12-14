@@ -75,6 +75,16 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
   layers, lectern, magic wand, microscope, paint palette, piggy bank, sailboat, shopping bag, stethoscope, storefront,
   sun, tent, tools, traffic light, wallet, water drop, wifi, wind turbine). A new set must not repeat a subject or
   motif already in the gallery (`SET2`, `SET3`, `SET4` and the rest of `ICONS` list them).
+  **Set 5 — Greek** (53, user's request 2026-12-14, Greece leadership page: *"Change all existing SVG icons with
+  Greek-inspired icons. Scaffold high quality SVG icons for this."*): `shared/tools/kti_greek.py` (registered in
+  `kti_cardart.py` → ICONS), Greek subjects new to the gallery (Ionic column, Parthenon, amphora, laurel, Corinthian helmet,
+  hoplite shield, trireme, lyre, scroll, torch, labyrinth, sundial, discus, Delphic tripod, winged sandal, rod of Asclepius,
+  caduceus, ostrakon, meander tile, abacus, theatre masks, clepsydra, philosopher bust, phalanx, oil lamp, dolphin, mosaic,
+  lever, Antikythera mechanism, wax tablet, bronze mirror, pomegranate, chorus, salpinx, Cycladic chapel, beacon, bow,
+  dialogue, ouroboros, column chart, Olympus, olive tree, herm, constellation, dexiosis stele, anvil, astrolabe, kylix,
+  Herakles knot, krepis, phoenix, stoa, drachma); `MEANING` there says what each stands for. For a Greek page (or any page
+  that asks for a Greek look) draw from this set; check a new icon on a rendered sheet (`rsvg-convert`) on a light and a
+  dark ground before it goes on a page.
   **Set 4** (40, user's request 2026-12-03: "independent of the gallery designs and its color palette") is new
   subjects again (apple, backpack, bicycle, butterfly, chain, cupcake, open door, fire extinguisher, flower, gamepad,
   gauge, glasses, honeycomb, inbox tray, lifebuoy, mouse, music notes, newspaper, noodle bowl, office chair, owl,

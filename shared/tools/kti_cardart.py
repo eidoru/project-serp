@@ -3,7 +3,7 @@
 The user's two references (shared/rules/reference/svg-style-d-hills.png and svg-style-d-city.png, 2026-12-03) and the
 rules: shared/rules/svg-style-guide.md → Style D. Every product's builder can use it.
 
-The 156 icons here (set 1: 40, ten of them redrawn from the reference cards; set 2: 36, drawn independently of
+The 209 icons here (set 5: 53 Greek subjects in kti_greek.py, 2026-12-14; set 1: 40, ten of them redrawn from the reference cards; set 2: 36, drawn independently of
 them; set 3: 40, independent of the references and of sets 1-2; set 4: 40, new subjects again, with its own palettes
 in PRESETS4) are a REFERENCE for the style, not the icon set to use (user, 2026-12-03): draw each card's icon for
 its own topic in this style (a function f(g, g2, d) → SVG markup in a 100×100 box, in the page's builder) and pass it in
@@ -1660,6 +1660,15 @@ PRESETS4 = {
 
 ICONS = {n[3:].replace("_", "-"): f for n, f in sorted(globals().items()) if n.startswith("_i_")}
 
+# set 5 (2026-12-14, user: Greece leadership page, "Greek-inspired icons"): 53 Greek subjects in shared/tools/kti_greek.py,
+# the same f(g, g2, d) contract; MEANING there says what each stands for
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from kti_greek import GREEK as _GREEK, MEANING as GREEK_MEANING
+assert not set(_GREEK) & set(ICONS), set(_GREEK) & set(ICONS)
+ICONS.update(_GREEK)
+SET5 = list(_GREEK)
+
 # keyword → icon; the first match in the title wins (lower case, whole title searched)
 KEYWORDS = [
     ("health and safety", "hard-hat"), ("workplace safety", "hard-hat"), ("first aid", "first-aid"),
@@ -1918,8 +1927,8 @@ def gallery(pals):
     """A check page. `pals`: name → (palette, scene, which); which = "set4" (set 4's own palettes: its sample cards
     and icons), "earlier" (the reference samples and sets 1-3) or "all"."""
     out = []
-    first = [n for n in ICONS if n not in SET2 and n not in SET3 and n not in SET4]
-    sets = {"set4": [("Set 4: new subjects, in its own palettes", SET4)],
+    first = [n for n in ICONS if n not in SET2 and n not in SET3 and n not in SET4 and n not in SET5]
+    sets = {"set4": [("Set 5: Greek-inspired subjects (shared/tools/kti_greek.py)", SET5), ("Set 4: new subjects, in its own palettes", SET4)],
             "earlier": [("Set 3: independent of the reference cards and of sets 1–2", SET3),
                         ("Set 2: drawn independently of the reference cards", SET2),
                         ("Set 1 (◆ = redrawn from your reference cards)", first)]}
@@ -1958,7 +1967,7 @@ EXPORT_PAL = "daylight"            # dark navy glyph, coral second tone, pale cu
 
 
 def icon_set(name):
-    return 4 if name in SET4 else 3 if name in SET3 else 2 if name in SET2 else 1
+    return 5 if name in SET5 else 4 if name in SET4 else 3 if name in SET3 else 2 if name in SET2 else 1
 
 
 def default_looks():
