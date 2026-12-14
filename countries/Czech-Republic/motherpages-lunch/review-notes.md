@@ -75,8 +75,28 @@ Fix: the nine tabs needed 1,732px in a 1,166px row → stacked (glyph over name)
 Checks: lint OK · JS `node --check` · `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · by hand: a
 hero area card opens F on that area (Mindset & Well-being, 38), F tabs and pages, G's shelves, H's letters.
 
+### Tweaks 3, library round 3 (2026-12-14): 6c939173 → **d49871e54a122a9a**
+User: *"I still don't like the options. Make more. Please be more creative."* F, G, H and their CSS out; four concepts
+that each change the idea, drawn by the script from the engine list as before:
+- **I · a lunch menu** (the main library, wired to the engine: hero search, suggestions and area cards open it on the
+  area): a cream menu card with a double rule, "The Lunch & Learn Menu" in serif italic, the eight areas as courses in small
+  capitals; the whole menu shows each course's first five talks as dishes (serif name, dotted leader, "View →") and
+  "All n … talks"; a course shows all its talks in two columns; a search lists the matches by course.
+- **J · an area mosaic**: eight tiles in the area colours sized by talk count (Communication and Mindset large), with the
+  count in large serif, the name, three talk names and the area glyph as a watermark; a tile (or the search) zooms into a
+  colour band over its list in three columns, "← All areas" back.
+- **K · a bookshelf**: brass plaques choose the shelf (Leadership first); every talk a book spine in its area colour
+  (heights, widths and shades varied by name, gold bands), on walnut shelves in a navy case; a book lifts on hover; the
+  search fills the case with the matches.
+- **L · a talk finder**: a navy card "I want my team to…" with eight answers (…lead with confidence, …communicate and
+  connect, …get more done, …run the business better, …think and learn sharper, …stay well and resilient, …work safely
+  and fairly, …win and serve customers); an answer shows its talks numbered in two columns and "Ask us which of these
+  fits your team →". The answer wording and the menu's lines are new copy (a gap).
+Checks: lint OK · `node --check` · `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · by hand: I's
+courses, J zoom (Business, Projects & Technology: 28), K shelf (Communication: 46 books, 3 shelves), L (…get more done: 18).
+
 ### Still open
-- The library pick: F (tabs), G (shelves) or H (A–Z).
+- The library pick: I (menu), J (mosaic), K (bookshelf) or L (finder).
 - Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options
