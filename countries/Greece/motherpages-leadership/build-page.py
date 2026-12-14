@@ -252,7 +252,7 @@ sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "60% 3
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="pt-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="pt-hero__p">Practical leadership training that helps organisations strengthen managers, develop leaders and improve business performance, available both online and face to face across {COUNTRY}.</p>
-<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a><a class="pt-btn pt-btn--light" href="{ENQ}">Help me choose a course</a></div></div>
+<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a><a class="pt-btn pt-btn--light" href="{ENQ}" target="_blank" rel="noopener">Help me choose a course</a></div></div>
 <ul class="pt-htiles">{"".join(f'<li>{bic(i, t, 34)}<span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div>''',
     "klw-sec pt-hero", wrap=False)
 
@@ -562,7 +562,7 @@ serv = [("zap", "Fast response"), ("sliders", "Tailored recommendations"), ("mon
 sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-02", "70% 50%")}</div>
 <div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build better leaders <span>across your organisation</span></h2>
 <p>Tell us what needs to improve and get the right programme, format and starting point for your team.</p>
-<div class="pt-btns pt-ctas">{ext(HUB, "Explore our corporate training courses", "pt-btn pt-btn--fill")}<a class="pt-btn pt-btn--light" href="{ENQ}">Get a recommendation</a></div>
+<div class="pt-btns pt-ctas">{ext(HUB, "Explore our corporate training courses", "pt-btn pt-btn--fill")}<a class="pt-btn pt-btn--light" href="{ENQ}" target="_blank" rel="noopener">Get a recommendation</a></div>
 <ul class="pt-cpts gr-cpts">{"".join(f"<li>{dic(i, 30, '#072845')}<span>{x}</span></li>" for i, x in cpts)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 

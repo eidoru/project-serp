@@ -1,5 +1,19 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 8 · every redirection in a new tab (2026-12-14, session *MP Leadership Training · Tweaks 7*, live 5705)
+List: *"Any redirections should open in a new tab. Confirm this."*
+
+- **Checked** the saved page (sha `de086c0603f1633c`): 89 links, 3 same-page jumps (`#ml-catalogue`, stay), 86 to other pages, 84 already
+  `target="_blank" rel="noopener"`. **Two did not:** the hero's "Help me choose a course" and the CTA's "Get a recommendation"
+  (both → the Contact page; built before D5 named the Contact page).
+- **Changed:** both now `target="_blank" rel="noopener"` (one `kti.edit` on live 5705, flushed) → **`056da2ca4052f7ff`**; the
+  builder's two lines too (`build-page.py`, so a rebuild keeps it).
+- **Confirmed on the live page** (rendered, signed in): 91 links in the sections, 87 open in a new tab, all with `noopener`,
+  the rest are the 3 same-page jumps (+ 1 tel/mailto); the 44 script-built catalogue cards, walked through every pager page:
+  all new tab. No other script navigation on the page.
+- **Not ours:** the theme's header menu and footer (33 links) open in the same tab: site-wide theme settings, outside the page.
+- **Rule:** already `shared/rules/design-rules.md` → D5 (user, 2026-12-14, the Contact page included); nothing new written.
+
 ## Tweaks 7 · Greek icons, the Greek key on every section, fixed catalogue cards, §2 and §3 lines (2026-12-14, session *MP Leadership Training · Tweaks 6*, after the push)
 User: *"All sections should have the top decorative design except for the hero. Change all existing SVG icons with
 Greek-inspired icons. Scaffold high quality SVG icons for this."* · *"Make sure all cards in ml-catalogue are of fixed height.
