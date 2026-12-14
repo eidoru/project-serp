@@ -1,5 +1,13 @@
 # Greece · Leadership mother page · review notes
 
+## Push 1 and the draft removed (2026-12-14, session *MP Leadership Training · Tweaks 6*)
+User: *"Push to live. Remove the draft."* Draft 9423 (dc77d20985053c3f) → live **5705** by `kti.push` (the live page was
+still the backup, ec56b4fbfe7d349b), flushed; the live page kept its title, slug and Yoast title, and took the Yoast
+description and keyphrase (section map Q9). `kti.check` logged out: one H1, 10 FAQs closed, no form, only stand-ins
+(3), og image = the hero; `kti.layoutAt` logged out clean at 320 / 375 / 768 / 1440 / 1920. Then draft 9423 → **trash**
+(restorable; not deleted permanently). Later tweaks go on live 5705. The REST `DELETE` method answers 404 on this host:
+the trash went through a POST with `X-HTTP-Method-Override: DELETE` (`DOMAIN.md`; tool idea `shared/ideas.md` #69).
+
 ## Tweaks 6 · the catalogue as the Seychelles course directory, hero button spacing (2026-12-14, session *MP Leadership Training · Tweaks 6*)
 User: *"Change the ml-catalogue to follow this look"* (a screenshot of the Seychelles leadership page 10624's *Browse All
 Leadership Courses*), then *"Also, increase the top padding of the hero buttons. It must have the same padding as the bottom

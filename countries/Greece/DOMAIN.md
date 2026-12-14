@@ -76,16 +76,16 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-14 (draft) |
+| Status | built 2026-12-14 (live, pushed) |
 | Page title (= H1) | Leadership Training Courses in Greece |
 | Live page URL | https://greece.knowlesti.com/leadership-training-courses-in-greece/ |
 | Live post ID | **5705** (publish, title "Leadership Training Courses in Greece", modified 2026-11-28, 23 revisions, rawSha `ec56b4fbfe7d349b`, `_elementor_data` sha `10b87740920d7da0`; read 2026-12-14); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-14): `_elementor_data` 22,651 chars, 2 text-editor widgets + 1 WPForms widget (form 5702); template default; Astra page-builder layout, full-width container, no sidebar, title disabled, featured image disabled; no featured image. Text: intro, 34 **Danish** cities (copy error), 44 linked courses with a description each |
 | Draft slug | leadership-training-courses-in-greece-draft |
-| Draft post ID | **9423** (draft, `leadership-training-courses-in-greece-draft`, created 2026-12-14 by `kti.elCreate`; template `elementor_header_footer`, Astra meta from 5705; Yoast title, description, keyphrase, breadcrumb set) |
+| Draft post ID | 9423, **in the trash since 2026-12-14** (user: *"Push to live. Remove the draft."*; it matched live 5705, dc77d20985053c3f; not deleted permanently: restorable from Pages → Trash, slug now `…-draft__trashed`). Later tweaks: `kti.edit` / `kti.elPut` on **live 5705** (+ `kti.elFlush`). Was: (draft, `leadership-training-courses-in-greece-draft`, created 2026-12-14 by `kti.elCreate`; template `elementor_header_footer`, Astra meta from 5705; Yoast title, description, keyphrase, breadcrumb set) |
 | Draft edit URL | https://greece.knowlesti.com/wp-admin/post.php?post=9423&action=edit |
 | Draft preview URL | https://greece.knowlesti.com/?page_id=9423&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-14**, Push 1: draft 9423 sha dc77d20985053c3f → live 5705 (rawSha dc77d20985053c3f; before ec56b4fbfe7d349b = the backup); title, slug and Yoast title of 5705 kept; Yoast description + keyphrase set by `kti.seoMeta`; checked logged out at 5 widths. REST `DELETE` answers 404 *rest_no_route* on this host: trash with a POST + `X-HTTP-Method-Override: DELETE` (2026-12-14) |
 | Enquiry form ID | **not on the page since Tweaks 5** (user, 2026-12-14: no enquiry section on leadership pages; buttons → Contact page 34); the form stays on the site, unused (deleting it needs the user's word). Was: **9422** "Leadership Enquiry (Greece)" (2026-12-14, Stage 0 N6): the Portugal leadership form file (`shared/tools/.bridge/form-pt-lead.json`, itself Nigeria 11723 localised: the Afghanistan reference format) localised → `form-gr-lead.json` (sha 7427ceb5c66dac33): name, slug `leadership-enquiry-greece`, subject *Leadership Training Enquiry (Greece)*, Contact Number `gr`, from Knowles Training Institute Greece · clyde@ssgc.group, to contact@knowlesti.sg, email colours navy #0c3455 / cream #f3ebe1 (sampled from the mock-ups); `check-form.py` OK; imported with `kti.formImport`; re-export (sha 8cc701a2f895caf1) has the same fields and checks OK. On no page yet |
 | Leadership courses | **44** on the live page 5705, every link 200 with content (`kti.siteCheck`, 2026-12-14); the same 44 titles as Nigeria and Portugal (two Greek slugs end `-2` / `-4`) → `motherpages-leadership/course-catalogue.md` (Stage 1) |
 | Final images | |
