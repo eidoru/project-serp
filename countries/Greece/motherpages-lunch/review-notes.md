@@ -118,3 +118,17 @@ User: *"Remove the decorative thing under the All Lunch & Learn Topics in the li
 `kti.edit`, flushed): the meander line under the library H2 is gone (`from-czech.py` step 12). Checks: lint OK ·
 `layoutAt` logged out clean at 6 widths · the H2's `::after` reads `none` on the live URL · the saved sha equals
 `from-czech.py`'s output.
+
+### Tweaks 1 follow-up on the live hub (2026-12-14) · live 36, dad4a1f2 → **d3e25433722dcb30**
+User: *"Use the new Greek SVG icons."* The area icons are now the shared **Style D set 5** (53 Greek icons,
+`shared/tools/kti_greek.py`, made for the leadership page's Tweaks 7) in place of this page's own line glyphs
+(`from-czech.py` step 13), picked by `kti_greek.MEANING`: leadership **corinthian-helmet** (strategy, command) ·
+communication **dialogue** · productivity **sundial** · business **caduceus** (commerce) · learning **oil-lamp** (ideas) ·
+well-being **olive-tree** (growth over time) · HR **parthenon** (institutions) · sales **amphora** (a valued product).
+Flat three-tone: white with a light tint on the hero's flat area tiles (cut-outs in the tile colour); the area colour on
+white in the facts rows and the library's area list; the area colour on the card head's tint in every library card (the
+script's `GI` map; 44px). Previewed large in the tab before the save. Checks: lint OK · `layoutAt` logged out clean at 6
+widths · 36 icons, no old glyphs, 12 of 12 cards with an icon (Sales: amphora) · the saved sha equals `from-czech.py`'s
+output.
+Seen, not changed: the HR tile is Aegean navy on the navy hero, so its square hardly shows (the icon reads); a faint
+white edge on that one tile would fix it (say so).

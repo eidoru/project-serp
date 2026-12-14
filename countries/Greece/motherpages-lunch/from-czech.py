@@ -329,6 +329,49 @@ out = out[:i] + SEARCH + out[i:]
 out, k = re.subn(r"\.mlt-page \.mlt-topics \.mlt-h2::after\{[^}]*\}\n", "", out)
 assert k == 1
 
+# ---- 13 · Tweaks 1 follow-up on live 36 (user, 2026-12-14: "Use the new Greek SVG icons"): the shared Style D set 5
+#           (shared/tools/kti_greek.py, made for the leadership page's Tweaks 7) replaces step 8's line glyphs, picked by
+#           kti_greek.MEANING: flat 3-tone icons, g = the glyph, g2 = a tint, d = the backdrop's colour (cut-outs).
+#           White on the hero's flat area tiles; the area colour on white in the facts rows and the library's area list;
+#           the area colour on the card head's tint in every library card (the script's GI map)
+import kti_greek  # noqa: F401  (registers set 5 in kti_cardart)
+GPICK = {"a1": "corinthian-helmet", "a2": "dialogue", "a3": "sundial", "a4": "caduceus", "a5": "oil-lamp",
+         "a6": "olive-tree", "a7": "parthenon", "a8": "amphora"}
+GTONE = {"a1": "#0D5EAF", "a2": "#A84400", "a3": "#8F6400", "a4": "#C63A20", "a5": "#007890", "a6": "#546C0A",
+         "a7": "#00305A", "a8": "#A3246A"}
+def GI(k, size, g, g2, d):
+    return (f'<svg class="mlt-gi" viewBox="0 0 100 100" width="{size}" height="{size}" aria-hidden="true" focusable="false">'
+            + ca._icon(GPICK[k])(g, g2, d) + "</svg>")
+tint = lambda k, t: ca.mix(GTONE[k], "#FFFFFF", t).upper()
+n_gi = collections.Counter()
+def _gi_btn(m):
+    k, inner = m.group(2), m.group(3)
+    hero = 'class="mlt-aic"' in inner
+    if hero:
+        new = GI(k, 32, "#FFFFFF", tint(k, .55), GTONE[k])
+    else:
+        new = GI(k, 24, GTONE[k], tint(k, .5), "#FFFFFF")
+    inner, a = re.subn(r'<svg class="mlt-gl".*?</svg>', lambda _: new, inner, flags=re.S)
+    n_gi["hero" if hero else "list"] += a
+    if 'class="mlt-gfd__ic"' in inner:
+        inner, b = re.subn(r'(<span class="mlt-gfd__ic">)<svg class="mlt-gl".*?</svg>', lambda g_: g_.group(1) + new, inner, flags=re.S)
+    return m.group(1) + inner + "</button>"
+out = re.sub(r'(<button type="button" class="mlt-(?:atile|dir__fb)" data-area="(a\d)"[^>]*>)(.*?)</button>', _gi_btn, out, flags=re.S)
+n_gi["facts"] = out.count('<span class="mlt-gfd__ic"><svg class="mlt-gi"')
+assert n_gi == {"hero": 8, "list": 16, "facts": 8}, n_gi   # list = the library area list + the facts rows
+assert 'class="mlt-gl"' not in out
+import json as _json
+GIJS = "var GI=" + _json.dumps({k: GI(k, 44, GTONE[k], tint(k, .45), tint(k, .86)) for k in GPICK}, separators=(",", ":")) + ";"
+sub1("var MM=root.querySelector('.mlt-lvM'),", GIJS + "\nvar MM=root.querySelector('.mlt-lvM'),")
+sub1("'+(a.ic||SHAPES[mHash(x.n)%SHAPES.length])+'", "'+(GI[x.k]||SHAPES[mHash(x.n)%SHAPES.length])+'")
+GICSS = """/* the Greek icon set (Style D set 5, Tweaks 1 follow-up on live 36) */
+.mlt-page .mlt-ac .mlt-gi{width:32px;height:32px}
+.mlt-page .mlt-gfd__ic .mlt-gi,.mlt-page .mlt-dir__fb .mlt-gi{width:24px;height:24px}
+.mlt-page .mlt-mc__sh svg.mlt-gi{width:44px;height:44px}
+"""
+i = out.index("</style>")
+out = out[:i] + GICSS + out[i:]
+
 left = re.findall(r"(?i).{40}(?:czech|prague|cz\.knowlesti|9301|6640|6639|merriweather|castle-and-bridge|cz-cct).{30}", out)
 assert not left, left[:5]
 parts = re.split(r"<!--kti:el:(?:shortcode|html)-->", out)

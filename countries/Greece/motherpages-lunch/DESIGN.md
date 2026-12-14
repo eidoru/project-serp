@@ -109,3 +109,6 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
   search band of Czech Republic's catalogue).
 - **Tweaks 1 follow-up (user, 2026-12-14, on live 36):** **no meander line under the library H2** (the Greek key stays
   only along the foot of the enquiry side card's navy panel; the olive sprigs stay on the middle help card).
+- **Tweaks 1 follow-up (user, 2026-12-14, on live 36):** the area icons are the shared **Greek icon set** (Style D set 5,
+  `shared/tools/kti_greek.py`): helmet · dialogue · sundial · caduceus · oil lamp · olive tree · Parthenon · amphora (in
+  the areas' order), flat three-tone, white on the hero tiles, the area colour elsewhere.
