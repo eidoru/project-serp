@@ -112,3 +112,9 @@ Inter.
   to 38% at the foot, its width rounded to a whole pixel; the area cards as darker glass (navy 62%, 8px blur) over it.
   Options on the draft until the pick: area icons, the library's talk display, the side card's last block
   (`review-notes.md` → Tweaks 3).
+- **Tweaks 3 picks (user, 2026-12-14):** area icons **B**: 24-grid line glyphs (flag on a summit, speech bubbles, stopwatch,
+  rising chart, bulb, sprout, shield, headset) in white on a solid area-colour tile with a soft gradient; the library's
+  area list uses the same glyphs in the area colour. Side card **C** as the card's foot: a navy panel edge to edge at the
+  bottom, growing to the form's foot (232 in gold + line, "Browse all topics →" on a divider, tricolour edge). The
+  library is between two Style D banner designs (D cards / E rows; navy hills with the area colour in the front hill, an
+  icon per talk) until the pick.

@@ -110,6 +110,8 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
   The starter's `.mlt-page .mlt-fc__top svg{position:relative;width:72px;height:72px}` (written for the card art) also
   caught the new hills graphic, which then sat in the grid as a 72px block and pushed the icon off centre. Give new
   graphics a class and a rule at least as specific (`.mlt-fc__top svg.mlt-hills`), or narrow the old rule.
+  Again 2026-12-14 (Czech Republic Tweaks 3): `.mlt-dir__list a svg{opacity:.4}` (for the arrow) dimmed the new banner
+  art in every talk link to 40%; the banner's own rule sets `opacity:1;transform:none` at a higher specificity.
 - **Order on a new domain:** the leadership page first (its structure settled), then this page. A domain with no
   leadership page uses the leadership starter's structure, and the Intake report says so.
 

@@ -36,8 +36,29 @@ page) and *formSide ".mlt-hp ends 46px above its foot"* at ≥1100 (the card's 3
 no empty space; settled with the pick). By hand: the three libraries filter, search and page on their own; the hero
 buttons 264px each.
 
+### Tweaks 3 picks + banner library (2026-12-14): 7d2bf0c8 → e7bed6bf → 066850f0 → 1a9b78d4 → **fd1fcb3fc216b3f3**
+User: *"Icons B, Library Not Sure, Side Card C (Make sure the height spans the form height). As for Library, can you make me
+a design that incorporates SVG banners on the list items?"*
+- **Icons B kept** (solid area-colour tile, white glyph) in the hero; A, C and the options block removed. The library's area
+  list now uses the same glyphs (line, in the area colour; white on the active row).
+- **Side card C kept**, as the card's foot: the navy panel runs edge to edge at the bottom of the card and grows to the
+  form card's foot (232 in gold and the line on top, "Browse all topics →" on a divider at the bottom, the tricolour edge).
+  A, B and their copies removed.
+- **Library: A, B, C removed** (in the revisions if wanted back); two new designs with **Style D banners** on every talk:
+  a navy hills scene with the area's colour in the front hill and a white-and-gold icon for the talk (73 library icons:
+  `kti_cardart.pick_icon` on the name; a generic or no match takes the area's own set in turn). The art is one sprite of
+  symbols (8 scenes + 73 icons) and the script puts `<use>` banners on the talks (`data-ic` on each).
+  **D** (the main library): cards 4 × 2, banner 2:1 with the short area name as a glass pill, the name in the serif,
+  "View talk →", an area-colour foot line (3 × 2 ≤1100px, 2 × 2 ≤900px, 1 × 4 on phones) · **E** (a copy under it): rows
+  2 × 5, a 120px banner on the left, the area in small capitals, the name, an arrow (1 × 8 ≤900px, 1 × 6 on phones).
+- Fixes along the way: the old `.mlt-dir__list a svg{opacity:.4}` dimmed the banners (now opacity 1 inside `.mlt-bn`);
+  the narrower area list at ≤1100px set to 14px labels so no name takes three lines; D's short names left-aligned.
+
+Checks: lint OK · `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · by hand: an area filters E
+(Mindset & Well-being: 38, 4 pages), banners on every visible talk (464 incl. the copy), side card level with the form.
+
 ### Still open
-- The picks: area icons A / B / C · library A / B / C · side card A / B / C (the next round keeps them and removes the rest).
+- The library pick: D (cards) or E (rows).
 - Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options
