@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-08a';
+kti.version = '2026-12-14a';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -291,7 +291,8 @@ kti.find = async q => (await Promise.all(['pages', 'posts'].map(t => kti.rest(`$
   .then(list => list.map(p => ({ id: p.id, type: t, title: p.title?.rendered, link: p.link, status: p.status, template: p.template }))).catch(() => [])))).flat();
 kti.media = async name => (await kti.rest(`media?search=${encodeURIComponent(name.replace(/\.[a-z]+$/i, ''))}&per_page=20&_fields=id,source_url,alt_text,media_details`))
   .map(m => ({ id: m.id, file: m.source_url.split('/wp-content/uploads/')[1], url: m.source_url, width: m.media_details?.width,
-    height: m.media_details?.height, kb: Math.round((m.media_details?.filesize || 0) / 1024), alt: m.alt_text }));
+    height: m.media_details?.height, kb: Math.round((m.media_details?.filesize || 0) / 1024), alt: m.alt_text,
+    sizes: m.media_details?.sizes || {} }));
 
 // ---------------------------------------------------------------- lint (the same checks as shared/tools/check-page.py)
 // faq: how many FAQs the page must have (default 10, design rule D7); a page whose wrapper carries data-faq="0" (the lunch
@@ -521,6 +522,12 @@ kti.finalPhotos = async (id, images, { expectSha, formId = null, featuredSlot = 
       : t.replace(/^<img/, `<img ${a}="${v}"`);
     tag = set(tag, 'src', m.url);
     if (m.width) tag = set(set(tag, 'width', m.width), 'height', m.height);
+    if (/\ssrcset="/.test(tag) && m.width) {          // 2026-12-14 (Mauritius lunch): a stand-in's srcset would keep showing the stand-in
+      const ws = new Map([[m.width, m.url]]);          // the upload's own sizes of the same shape (no square thumbnails)
+      for (const z of Object.values(m.sizes || {})) if (z.width && z.height && z.width < m.width
+        && Math.abs(z.width / z.height - m.width / m.height) < 0.02) ws.set(z.width, z.source_url);
+      tag = set(tag, 'srcset', [...ws].sort((a, b) => a[0] - b[0]).map(([w, u]) => `${u} ${w}w`).join(', '));
+    }
     tag = set(tag, 'alt', String(it.alt || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;'));
     tag = set(tag.replace(/\sdata-standin="[^"]*"/, ''), 'data-media', m.id);
     s = s.slice(0, i0) + tag + s.slice(i1 + 1);

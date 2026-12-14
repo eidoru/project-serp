@@ -131,7 +131,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-08 (live, pushed 2026-12-08; Stage 4 skipped that day, reopened 2026-12-14, user: "Start photo session") |
+| Status | done 2026-12-14 (final photos in; live, pushed 2026-12-08) |
 | Page title (= H1) | Lunch & Learn Talks in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ |
 | Live post ID | **49** (publish, title "Lunch Talks in Mauritius", slug `lunch-talks-in-mauritius`, modified 2024-06-05, 215 revisions, rawSha `636f46040edef3d4`; read 2026-12-08); never edited until the user says "push to live" |
@@ -147,7 +147,7 @@ otherwise; note any other answer here with its date.
 | Map | none (the lunch mock-ups show no map, 2026-12-08) |
 | Published figures | home page (2026-12-08): "500+ Organisations (Trained)", "10+ Locations Across Mauritius", "1500+ Courses", "Onsite, virtual & blended", FAQ "Lunch talks run from 30 to 120 minutes" and "1 to 25 participants"; the hub: "60 minutes long", longer 2, 3 or 4 hours. "50,000+ professionals trained" is published nowhere |
 | Stand-ins (this page) | hero **22290** (`tropical_resort_business_meeting.webp`, 1672×941: a team over lunch at a lagoon-side table, mountains behind; user's pick of 3, 2026-12-08, alt set in the page; was 22378 `mauritius_corporate_collaboration_right_aligned.webp`, three colleagues at a laptop) · help panel strip **22287** (`golden_hour_waterfront_marina_in_port_louis.webp`, 1672×941: Port Louis waterfront, no people); neither is on the leadership draft (2026-12-08) |
-| Final images | **Stage 4 skipped** (user, 2026-12-08: "Skip the photo session"): stand-ins 22378 (hero) and 22287 (facts backdrop, slot BG-02) stay; a later photo round needs the user's word. Hero → **22290** (user, 2026-12-08: "Find me a better hero image", picked A of 3 Media Library photos). **Stage 4 reopened 2026-12-14** (user: "Start photo session"): `motherpages-lunch/image-prompts.md` written for IMG-01 `lunch-talks-mauritius-hero.webp` (2400×1800) and BG-02 `lunch-talks-mauritius-facts.webp` (2560×1440); the photos go on live 49 |
+| Final images | **Stage 4 skipped** (user, 2026-12-08: "Skip the photo session"): stand-ins 22378 (hero) and 22287 (facts backdrop, slot BG-02) stay; a later photo round needs the user's word. Hero → **22290** (user, 2026-12-08: "Find me a better hero image", picked A of 3 Media Library photos). **Stage 4 reopened 2026-12-14** (user: "Start photo session"): `motherpages-lunch/image-prompts.md` written for IMG-01 `lunch-talks-mauritius-hero.webp` (2400×1800) and BG-02 `lunch-talks-mauritius-facts.webp` (2560×1440). **Final photos in 2026-12-14** (file names with the code `-8bttjt`): hero **31548**, facts backdrop **31547**, alt text set, featured image 31548; live 49 8ded6c96 → **731fe20b7fd8877a** |
 | Featured image · Yoast | live 49: no featured image; Yoast title, description, keyphrase empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says

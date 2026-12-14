@@ -319,7 +319,8 @@ three child pages at once* above holds, with these differences:
    (**`<k>` = `<country>-<product>-images`**, e.g. `belize-customized-corporate-images`, never plain `images`: two photo
    sessions on one site share the file and the browser's storage, and Belize Customized saved the course page's photos
    that way, 2026-11-27; check the received list's file names before the save)
-   each upload by file name, swaps it into its slot (src, size, alt; `data-standin` → `data-media`), sets the **Media
+   each upload by file name, swaps it into its slot (src, `srcset` from the upload's own sizes (kti 2026-12-14a: before, a
+   stand-in's `srcset` stayed and kept showing the stand-in), size, alt; `data-standin` → `data-media`), sets the **Media
    Library alt text** (user, 2026-11-26: automatic, no question) and the **featured image** = IMG-01 (Yoast uses it as the
    Facebook / X image). Slots it lists as `todo` (backdrops drawn in CSS) → one `kti.edit`. No `data-standin` or
    `data-placeholder` may be left: the save then runs the final lint.

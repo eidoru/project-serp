@@ -304,3 +304,7 @@ faded, area cards over the last 84px, hidden <768) → **4:3, 2400×1800**: show
 **BG-02** At a Glance backdrop 0.86–2.36 (50% 60%, navy layer clear only from ~70–77% across at ≥1024; <960 a top strip)
 → **16:9, 2560×1440**. Hero from the mock-up photo (4 at a lunch table, Le Morne in the window), new people (none of the
 leadership page's); backdrop = the stand-in's Port Louis waterfront scene. Next: the user generates, uploads, "images uploaded".
+**Final photos, 2026-12-14** (user: "I've uploaded the images"): hero 31548, backdrop 31547 (2400×1800, 2560×1440, names
+with the code `-8bttjt`), alt text in the page and the Media Library, featured 31548. `kti.finalPhotos` had left the
+stand-ins' `srcset` in place (it set only `src`): fixed in the helper (2026-12-14a). Crops looked at: all four people at
+1440, the middle two at 1024 and below. Report clean logged out at 5 widths (the 768 footer grid on purpose).
