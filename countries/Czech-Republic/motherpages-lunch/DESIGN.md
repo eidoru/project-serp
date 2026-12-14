@@ -116,5 +116,6 @@ Inter.
   rising chart, bulb, sprout, shield, headset) in white on a solid area-colour tile with a soft gradient; the library's
   area list uses the same glyphs in the area colour. Side card **C** as the card's foot: a navy panel edge to edge at the
   bottom, growing to the form's foot (232 in gold + line, "Browse all topics →" on a divider, tricolour edge). The
-  library: the banner designs were turned down ("I still don't like the look"); then F/G/H too ("be more creative"); on the draft
-  until the pick: I a lunch menu, J an area mosaic, K a bookshelf, L a talk finder (`review-notes.md`).
+  library: the banner designs were turned down ("I still don't like the look"); then F/G/H too ("be more creative"); then I–L too ("generate
+  more"); on the draft until the pick: M the family catalogue (as 5823 / 41 browse their courses), N browse and
+  preview, O an editorial index (`review-notes.md`).

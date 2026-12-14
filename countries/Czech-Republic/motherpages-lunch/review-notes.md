@@ -95,8 +95,28 @@ that each change the idea, drawn by the script from the engine list as before:
 Checks: lint OK · `node --check` · `layoutAt` (signed in) clean at 320 / 375 / 768 / 1100 / 1440 / 1920 · by hand: I's
 courses, J zoom (Business, Projects & Technology: 28), K shelf (Communication: 46 books, 3 shelves), L (…get more done: 18).
 
+### Tweaks 3, library round 4 (2026-12-14): d49871e5 → 666869af → f3f96aa0 → **ca1bf18c207acd12**
+User: *"I still don't like all the options. Generate more."* I, J, K, L and their CSS out. This round starts from the
+family: the leadership page 5823 and the corporate hub 41 both browse their courses the same way (navy search band with
+"Showing 1–12 of N", filter chips with colour dots, four-column cards with a tinted head, the brand line, a geometric mark
+and "View Course", numbered pages with "Page 1 of N"), which the lunch page had not used yet.
+- **M · the family catalogue** (the main library, wired to the engine; the engine's search moved into M's navy band): that
+  pattern for the talks, 12 a page (6 on phones), the area colour tinting each card's head, one of six marks per talk,
+  the area name, "View Talk →". No description line: the talks have none of their own (the area line repeated on every
+  card was taken out).
+- **N · browse and preview**: a scrolling list of every talk (search, area menu, count) beside a large panel in the
+  talk's area colour that shows the talk pointed at or focused: "Talk n of 232 · area", the name in large serif, a line on
+  the area, three facts (30–120 minutes · onsite, virtual or blended · tailored to your team), "View this talk" / "Ask
+  about it".
+- **O · an editorial index**: each area a large outlined number (01–08), its name and line in a sticky column, its talks
+  flowing as serif text separated by slashes; the search dims the rest and highlights the matches in place.
+Checks: lint OK · `node --check` · `layoutAt` (signed in) at 320 / 375 / 768 / 1100 / 1440 / 1920: one finding at every
+width, *outOfBox .mlt-lvN__list ← span (cut off)*: N's list scrolls inside its panel (475px of 9,374px shown), so the
+checker counts the rows scrolled out of view; not a fault, goes away if N is not picked. By hand: M filters, pages and
+takes the hero search; N previews (talk 41, Developing Charisma); O lights up "time" (18).
+
 ### Still open
-- The library pick: I (menu), J (mosaic), K (bookshelf) or L (finder).
+- The library pick: M (family catalogue), N (browse and preview) or O (editorial index).
 - Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
 
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options
