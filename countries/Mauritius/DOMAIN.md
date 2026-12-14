@@ -70,7 +70,7 @@ the Customized page 22194 · /about/ · /contact/.
 | Contact details | the Contact page shows only the email (contact@knowlesti.sg) and a WPForms form: no office, phone or hours (2026-12-04) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
-| Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
+| Photo style (people, dress, places) | (2026-12-14, the first Stage 4: leadership mother page) Mauritian professionals of Indo-Mauritian, Creole, Sino-Mauritian and Franco-Mauritian backgrounds, light business clothes for a warm climate (linen or cotton blazers, blouses, open collars, no ties); bright tower offices in Port Louis / Ebène with the Moka range, palms, white buildings and the turquoise lagoon through the windows; fresh near-white and aqua grade. Each scene comes from the mock-up's own photo |
 | Stand-in images | 2026-12-04 (all 1672×941 unless noted): 22293 sunlit waterfront business meeting · 22292 confident team over a seascape · 22288 corporate team by the lagoon · 22282 `mauritius_corporate_hero` · 22279 standing team (1920×1080) · 22378 corporate collaboration. The Customized page uses 22293 and 22315 (1122×1402) |
 
 ## Notes for this site
@@ -95,7 +95,7 @@ the Customized page 22194 · /about/ · /contact/.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | done 2026-12-08 (Stage 4 skipped: stand-ins kept, user); pushed to live 2026-12-08 |
+| Status | built 2026-12-08 (live, pushed) |
 | Page title (= H1) | Leadership Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/leadership-training-courses-in-mauritius/ |
 | Live post ID | **7648** (publish, slug `leadership-training-courses-in-mauritius`, modified 2024-06-26, 16 revisions, rawSha `c41f68241d8f92a4`; read 2026-12-04); never edited until the user says "push to live" |

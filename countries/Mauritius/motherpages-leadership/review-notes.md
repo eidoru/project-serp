@@ -216,3 +216,15 @@ filter check (`.kaf-fb` / `.kaf-list`) does not apply: this page's catalogue is 
 ### Still open
 - Nothing from the section map: every question was settled at its approval (2026-12-04).
 - Photos: 6 stand-ins (hero 22282, local 22293, practice 22279 / 22289 / 22290, CTA 22281) until Stage 4.
+
+## Stage 4 reopened (2026-12-14) · session *MP Leadership Training · 3 Photos*
+User: *"Start photo session"* (the 2026-12-08 skip is withdrawn; Status back to `built 2026-12-08 (live, pushed)` until
+the photos are in). The draft 31314 is in the trash, so the photos go on **live 7648** (sha 9fff32295cef536a, checked).
+Slots (`kti.slotsAt`, 820–2560 px, w×h ratio): IMG-01 hero 0.52 (820) · 1.19 (1440) · 2.11 (2560), fade clear from 55%
+of the slot, focus 72% 35% (50% 35% ≤1199px) → 3:2, 2400×1600 · IMG-02 local 1.50 (820) · 0.87 (1024) · 1.34 (≥1280),
+rounded card → 4:3, 1600×1200 · BG-01 CTA 0.92 (820) · 1.53 (1440) · 2.71 (2560), clear from 60%, navy tint to 76% →
+16:9, 2400×1350. `image-prompts.md` written (3 blocks, every person new: the mock-ups repeat one woman; no flip chart).
+**At the swap:** IMG-02's inline `object-position:96% 45%` (set for stand-in 22293) → `50% 45%` in the same round
+(the prompt places the people for a centred crop); BG-01 gets a real alt (a decorative `(empty)` label would be saved
+as the alt text). Nothing saved on the site this session.
+Still open: nothing (the next step is the user's: generate, upload, then "images uploaded").

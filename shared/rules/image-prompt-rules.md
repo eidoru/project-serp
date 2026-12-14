@@ -96,3 +96,5 @@ those labels exactly.
 - **Width over 2560 px:** WordPress keeps the original and adds a `-scaled` 2560 px copy as the main file (India, 3000×600
   strips): link the original file name, or prompt at 2560 px wide at most.
 - The alt text in this file is used for the page `<img>` and the Media Library item (set automatically at Stage 4).
+  `check-photos.py --map` copies the **Alt text** line as it stands, so a backdrop gets a short real description too,
+  never a label such as "(empty, decorative)": `kti.finalPhotos` would save that label as the alt text (2026-12-14).
