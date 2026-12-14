@@ -75,7 +75,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake (2026-12-14): Stage 0 done |
+| Status | intake (2026-12-14): Stage 0 done; Stage 1 section map written, waiting for the user's approval |
 | Page title (= H1) | Leadership Training Courses in Greece |
 | Live page URL | https://greece.knowlesti.com/leadership-training-courses-in-greece/ |
 | Live post ID | **5705** (publish, title "Leadership Training Courses in Greece", modified 2026-11-28, 23 revisions, rawSha `ec56b4fbfe7d349b`, `_elementor_data` sha `10b87740920d7da0`; read 2026-12-14); never edited until the user says "push to live" |
