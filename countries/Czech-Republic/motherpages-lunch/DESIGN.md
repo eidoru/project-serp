@@ -96,3 +96,8 @@ Inter.
 - **Tweaks 1 follow-up (user, 2026-12-14):** the hero section's background is the library's cream `#F8F0E3` (the area
   cards' lower half sat on white: *"I don't want to see it"*); the library has no top border under it. Options on the
   draft until the pick: the hero meta line and the enquiry side card (`review-notes.md`).
+- **Tweaks 1 picks (user, 2026-12-14):** hero meta line = three items with gold line icons (book, clock, screen) and white
+  15px text, no pills, no gold text. Enquiry side card = a **light white card** (1px line border, 14px corners, soft shadow)
+  with the tricolour top edge, red eyebrow, navy serif H3, contact rows divided by lines with red icons on a pale-red
+  square, red numbered steps on a fading red line, outlined chips that turn red on hover; level with the form card. The
+  navy "We're here to help" card is gone.

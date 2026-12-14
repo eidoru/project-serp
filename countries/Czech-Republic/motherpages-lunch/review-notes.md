@@ -56,8 +56,15 @@ Fixed in the same round: `--sky` on this page is the gold (`DESIGN.md` → As bu
 came out gold; set to `#EAF4FB`. Checks: lint OK · `layoutAt` clean at 6 widths (the only flag was the 11px option tags as
 small text, now 12px) · looked at 1440.
 
+### Tweaks 1 picks (2026-12-14): ae90f8fe → **6cd4494df29195cc**
+User: *"Option C in hero · Option A in enquiry section"*. Kept: the hero meta line **C** (`.mlt-hmC`: gold line icons,
+white text, 20px under the buttons; wraps on narrow columns) and the side card **A** (`.mlt-hpX--a`: light card,
+tricolour edge, red accents; level with the form). Removed: the other options, the option tags, and 94 CSS rules nothing
+uses any more (old navy card `.mlt-hpA`, `.mlt-steps`, `.mlt-hmeta`, `.mlt-hchips`, "Try:" row, `.mlt-hx__tag`, options
+A/B of the meta line, B/C of the card). Rules that share a line with live ones stay (harmless). 252.8 → 233.3 KB. Checks:
+lint OK · `layoutAt` clean at 320 / 375 / 768 / 1024 / 1440 / 1920 (formSide included) · looked at 1440.
+
 ### Still open
-- Pick: hero meta line A / B / C; side card A / B / C (or neither: say what to change).
 - Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word.
 
 ## Stage 2 · build (2026-12-14), draft 9302, sha 6955a7fbc553f6c0
