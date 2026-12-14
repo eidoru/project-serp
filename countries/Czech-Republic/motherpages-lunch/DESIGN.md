@@ -117,8 +117,8 @@ Inter.
   area list uses the same glyphs in the area colour. Side card **C** as the card's foot: a navy panel edge to edge at the
   bottom, growing to the form's foot (232 in gold + line, "Browse all topics →" on a divider, tricolour edge). The
   **library** (after five rounds of options, user picked M): the family catalogue, as the leadership page 5823 and the
-  corporate hub 41 browse their courses: a navy band with the search and "Showing 1–12 of n talks" (gold figures, tricolour
-  top edge), area filter chips with colour dots (navy when on), four columns of cards (3 ≤1100px, 2 ≤900px, 1 on phones),
+  corporate hub 41 browse their courses: a navy band with the search (one fixed width) and "Showing 1–12 of n talks" (gold figures,
+  in a fixed 230px slot; no tricolour edge: user, 2026-12-14), area filter chips with colour dots (navy when on), four columns of cards (3 ≤1100px, 2 ≤900px, 1 on phones),
   12 a page (6 on phones), numbered pages "‹ Prev 1 2 … 20 Next ›" + "Page n of N". Card, **one fixed size (216px)**: a
   116px head tinted in the area colour with the name in Merriweather (at most three lines) and one of six small marks in
   the area colour; below, the area name in small capitals (one line) and an outlined "View Talk →" that fills navy on
