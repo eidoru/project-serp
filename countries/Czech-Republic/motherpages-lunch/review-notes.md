@@ -17,7 +17,7 @@ a full-bleed band wants, known since Stage 2). No `image-prompts.md`. The job is
 ("start photo session").
 
 ### Still open
-- The draft 9302 stays on the site as a draft (drop it only on your word).
+- None. Draft 9302 moved to the trash 2026-12-14 (user: "Remove the draft"; restorable, not deleted permanently); later tweaks go on live 86.
 
 ## Tweaks 3 (2026-12-14), draft 9302: 2705a793 → d7db35e4 → 4f9a11d2 → **7d2bf0c8004871e7**
 The user's list (six items) and what changed:
