@@ -13,7 +13,9 @@ light Greek layer, then reshaped in six tweak rounds (`countries/Greece/motherpa
   saved at Intake as `countries/Greece/motherpages-leadership/reference-5705.html` (the Seychelles way:
   `CORPORATE-PAGE.md` → A leadership page built outside this project), with `ml-` renamed `mc-`. Section ids are the
   leadership page's (`#mc-what` … `#mc-cta`), so each section gets the same solid tone as on the leadership page.
-- **Refresh:** after a leadership look change on live 5705, re-save the reference (curl the public page, keep the fonts
+- **Refresh:** done at Tweaks 1 (2026-12-14, after the leadership Tweaks 7: live de086c06, reference sha ffd6fd0b34603f4d).
+  The leadership page's own §2 rule (text column = cards' height) is undone here in `OWN` (it left 48px empty in this page's
+  capability cards). After a leadership look change on live 5705, re-save the reference (curl the public page, keep the fonts
   link + the `<style>` before `.ml-page`) and rebuild: a corporate tweak round, on the user's word.
 - The corporate builder writes each section in **the leadership page's final markup and classes** (after its Tweaks 2–6
   picks): the words, the catalogue logic and the order come from the corporate starter, Portugal's corporate page (the
@@ -30,13 +32,22 @@ light Greek layer, then reshaped in six tweak rounds (`countries/Greece/motherpa
   blush · teal mist · gold cream · white), as the leadership page's ids.
 - **Cards:** white, 14–16px corners, coloured foot lines, two-tone Style D icons on pale tiles; navy card bands (§3, §9,
   §13); §10's centred outline-button row.
+- **Icons: the Greek set** (Tweaks 1, user 2026-12-14: *"Use Greek-inspired SVG icons we made"*): every content icon from
+  `shared/tools/kti_greek.py` (set 5) through `kg.SUBJECT` (the leadership page's table) + this page's own few (`GREEKMAP`
+  in the builder); the small content glyphs (compare rows, map pin, …) the same icons in one colour (`gr-mini`). Arrows,
+  chevrons, search and ticks stay line icons.
+- **Greek key** along the top of every section but the hero (the leadership page's Tweaks 7 rule, from the reference).
+- **§7 compare:** the navy heads' course name at most two lines (196px measure, clamped), the four heads one height.
+- **Hero photo:** stand-in **7054** `corporate-skills-at-work-greece.webp` (Tweaks 1: 7059 is the lunch hub's picture).
 - **No form, no enquiry section** (as the leadership page since its Tweaks 5): enquiry buttons → the Contact page
   `/contact/` (34). The site's own footer.
 - **Map:** the country's one map in §11 (as the leadership page's §11).
 
 ## The course directory (own layer)
 `CORPORATE-PAGE.md` → About the categories: search on top; All + 14 categories (Style D icon, count) on the left; numbered
-course cards in 2 columns, the category on the top line, the name, an arrow; "Showing … of …" and the pager (dots up to
+course cards in 2 columns, the number, **the category's Greek icon on its tinted tile** (Tweaks 1: `CAT_ICON`, 14 different;
+drawn once in a hidden `<symbol>` sprite, each card a `<use>` the script switches with the shown category; phones ≤420px: a
+22px tile beside the category line), the category (short name) on the top line, the name, an arrow; "Showing … of …" and the pager (dots up to
 9 pages, "Page n of N" beyond) under it; stacked up to 820px; phones: the categories as one scrolling row of chips. The
 old hub tabs `#elementor-tab-title-1921` … `19214` open their category.
 

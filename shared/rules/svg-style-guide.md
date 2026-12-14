@@ -83,7 +83,9 @@ Sources: the user (2026-11-18) + SOP tab *SVG Style Guide*.
   lever, Antikythera mechanism, wax tablet, bronze mirror, pomegranate, chorus, salpinx, Cycladic chapel, beacon, bow,
   dialogue, ouroboros, column chart, Olympus, olive tree, herm, constellation, dexiosis stele, anvil, astrolabe, kylix,
   Herakles knot, krepis, phoenix, stoa, drachma); `MEANING` there says what each stands for. For a Greek page (or any page
-  that asks for a Greek look) draw from this set; check a new icon on a rendered sheet (`rsvg-convert`) on a light and a
+  that asks for a Greek look) draw from this set (`kti_greek.SUBJECT` maps the older subjects, people · layers · target …, to
+  their Greek counterparts as the Greece leadership page did, so a second page of the site gives the same subject the same
+  icon: Greece corporate mother page, Tweaks 1, 2026-12-14); check a new icon on a rendered sheet (`rsvg-convert`) on a light and a
   dark ground before it goes on a page.
   **Set 4** (40, user's request 2026-12-03: "independent of the gallery designs and its color palette") is new
   subjects again (apple, backpack, bicycle, butterfly, chain, cupcake, open door, fire extinguisher, flower, gamepad,

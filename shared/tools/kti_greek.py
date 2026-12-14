@@ -632,3 +632,16 @@ MEANING = {
     "herakles-knot": "a bond, links, connection", "krepis": "steps up, transitions",
     "phoenix": "transformation, renewal", "stoa": "retail, the marketplace", "drachma": "finance, money"}
 assert set(MEANING) == set(GREEK), set(MEANING) ^ set(GREEK)
+
+# ---------------------------------------------------------------- the earlier subjects → their Greek counterparts
+# The Greece leadership mother page's Tweaks 7 table (its build-page.py GREEKMAP, 2026-12-14), shared here so other pages of a
+# Greek site draw the same Greek icon for the same subject (Greece corporate mother page, Tweaks 1, 2026-12-14). One Greek icon
+# per subject (a card set gains no repeat). Arrows, chevrons, search and ticks stay line icons (controls, not pictures).
+SUBJECT = {"people": "chorus", "layers": "ionic-column", "target": "greek-bow", "monitor": "beacon", "chart": "column-chart",
+           "chat": "dialogue", "cycle": "ouroboros", "puzzle": "labyrinth", "summit": "olympus", "calendar": "clepsydra",
+           "mindset": "philosopher-bust", "clock": "sundial", "plant": "olive-tree", "handshake": "dexiosis", "map-pin": "cycladic-chapel",
+           "network": "constellation", "signpost": "herm", "book": "scroll", "gears": "antikythera", "bulb": "oil-lamp",
+           "clipboard": "wax-tablet", "compass": "astrolabe", "factory": "anvil", "heart": "pomegranate", "megaphone": "salpinx",
+           "chain": "herakles-knot", "coffee": "kylix", "crown": "laurel", "headset": "winged-sandal", "medal": "discus",
+           "bank": "parthenon", "briefcase": "caduceus", "lectern": "tripod", "org-chart": "phalanx"}
+assert len(set(SUBJECT.values())) == len(SUBJECT) and set(SUBJECT.values()) <= set(GREEK)

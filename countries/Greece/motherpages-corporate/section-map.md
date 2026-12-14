@@ -41,7 +41,7 @@ breadcrumb title (Q6).
 ## Photos (stand-ins at Stage 2: neither is on the leadership or lunch pages)
 | Slot | Where | Stand-in | Scene for Stage 4 (first guess) |
 |---|---|---|---|
-| IMG-01 | §1 hero, right (fades into the cream) | **7059** `corporate-training-courses-in-greece-hero-1.webp` (1920 × 1080) | a mixed team of Greek professionals in a bright Athens training room |
+| IMG-01 | §1 hero, right (fades into the cream) | **7054** `corporate-skills-at-work-greece.webp` (1600 × 900; Tweaks 1, user: 7059 = the lunch hub's 7052 re-uploaded) | a mixed team of Greek professionals in a bright Athens training room |
 | BG-01 | §21 CTA, right | **7061** `looking-for-corporate-training-courses-in-greece-1.webp` (1800 × 900) | a facilitator and a small team in a Thessaloniki meeting room, sea light |
 
 (The leadership page: hero 7001, CTA 7039; the lunch draft: 62, 7006. 7052 / 7055 are earlier uploads of the same two
@@ -79,7 +79,7 @@ Card bands: §3 · §9 · §13 (the leadership page's); §10's row is a plain ce
 ## Open questions (the build uses the default; settled at approval, 2026-12-14)
 1. **Category lines**: Portugal's (= Mauritius' = Seychelles' = Nigeria's) 14 one-line descriptions. Default: **as written**.
 2. **Problems, popular six, pathways, compare**: Portugal's picks (every course exists here). Default: **as above**.
-3. **Stand-in photos**: hero **7059**, CTA **7061**. Stage 4 only on the user's word.
+3. **Stand-in photos**: hero **7059** (→ **7054** at Tweaks 1, user), CTA **7061**. Stage 4 only on the user's word.
 4. **Course directory**: the product's directory in the leadership page's `pt-dir` parts. Default: **as described**.
 5. **Course names**: four aligned as Portugal (Cultural Sensitivity Business, Job Interview Preparation Skills, … Programme,
    Search Engine Optimisation (SEO)); the site footer's 11 links the parse read into the last tab left out.

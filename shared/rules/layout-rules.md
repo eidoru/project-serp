@@ -47,6 +47,12 @@ Written for Lunch Talks; holds for every product. What the page must *contain* i
   and fix the blur"*: a 1254px square stand-in was stretched over a 1440–1920px hero): a stand-in is at least as wide
   as its slot at 1920 (a full-bleed hero or band: 1920px or more, landscape), with WordPress's own sizes as `srcset`
   when it has them. Check `media_details.width` before picking.
+- **Not a picture another page of the site shows** (Greece corporate mother page, Tweaks 1, user 2026-12-14: *"Use a different
+  hero image because Lunch Talk Topics already use it"*: hero stand-in 7059 `…-hero-1.webp` was 7052 `…-hero.webp` uploaded
+  again, and the lunch hub had since taken 7052). Check **by picture, not by media ID**: a `-1` / `-2` suffix is the same
+  photo re-uploaded. Before picking (and in a tweak round that touches a photo), list the uploads the site's public pages
+  show (curl the home page, the mother pages and the child pages, `grep -o 'uploads/…webp'`, sizes stripped) and pick one
+  that is in none of them.
 - Number slots top to bottom across the whole page (`IMG-01`, `IMG-02`…). Expect about 4 (`fidelity.md`).
 - Record each slot in `section-map.md` / `image-prompts.md` as: ID · section · ratio · stand-in media ID.
 - Final images use the low-end-device technique in design rule D11.

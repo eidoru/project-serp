@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "shared", "tools"))
 import kti_build as kb
 import kti_starter as ks
 import kti_cardart as ca
+import kti_greek as kg
 
 S = kb.site(HERE)
 D = kb.design(HERE)
@@ -75,7 +76,14 @@ P = {
 def _LINE_I(name, size=22):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
+# Tweaks 1 (user, 2026-12-14: "Use Greek-inspired SVG icons we made"): a content glyph → its Greek icon in one colour
+# (currentColor, cut-outs white: it sits on white), as the leadership page's Tweaks 7; arrows, chevrons, search and ticks stay
+LINE_GREEK = {"users": "people", "user": "people", "target": "target", "pin": "map-pin", "chart": "chart", "layers": "layers",
+              "compass": "compass"}
 def I(name, size=22):
+    if name in LINE_GREEK:
+        return (f'<svg class="gr-mini" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
+                f'{ca.ICONS[gname(LINE_GREEK[name])]("currentColor", "currentColor", "#FFFFFF")}</svg>')
     if name == "check":   # the two-tone tick
         return (f'<svg class="pt-tk" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
                 '<circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M7 12.4l3.2 3.2L17.2 9" fill="none" '
@@ -95,9 +103,18 @@ SD = {"users": "people", "user": "mindset", "chart": "chart", "msg": "chat", "ms
 INK = TONE["navy"]
 def tint(t):
     return ca.mix(TONE[t], "#FFFFFF", 0.88)
+# every content icon is drawn from the Greek set (Tweaks 1, user 2026-12-14: "Use Greek-inspired SVG icons we made";
+# shared/tools/kti_greek.py, set 5): the leadership page's subject → Greek table (kg.SUBJECT) + this page's own subjects
+GREEKMAP = dict(kg.SUBJECT, **{"tools": "lever", "rocket": "phoenix", "scales": "ostrakon", "coins": "drachma", "cap": "lyre"})
+def gname(icon):
+    n = SD.get(icon, icon)
+    if n in kg.GREEK:
+        return n
+    assert n in GREEKMAP, f"no Greek icon for {n!r} (add it to GREEKMAP)"
+    return GREEKMAP[n]
 def sd(icon, size, g, g2, d, cls="pt-sd"):
     return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-            f'{ca.ICONS[SD.get(icon, icon)](g, g2, d)}</svg>')
+            f'{ca.ICONS[gname(icon)](g, g2, d)}</svg>')
 def bic(icon, t, size=26):
     return f'<span class="pt-ic" style="--c:var(--{TV[t]});--tile:{tint(t)}">{sd(icon, size, INK, TONE[t], tint(t))}</span>'
 def dic(icon, size=28, d="#072845"):
@@ -153,11 +170,13 @@ N, NC = len(BY_URL), len(CATS)
 assert (N, NC) == (280, 14), (N, NC)
 BY_NAME = {c["name"]: c for c in BY_URL.values()}
 C = BY_NAME.__getitem__
-CAT_ICON = {"Career Skills": "briefcase", "Communication Skills": "chat", "Conflict Resolution & Mediation": "scales",
-            "Customer Service": "headset", "Facilitation, Teaching & Learning": "lectern", "Leadership": "crown",
-            "Mentoring & Coaching": "plant", "Marketing": "megaphone", "Organisational Skills": "org-chart",
-            "Personal Development": "mindset", "Problem Solving & Decision Making": "puzzle", "Sales": "price-tag",
-            "Strategy Tools": "compass", "Teamwork & Collaboration": "people"}
+CAT_ICON = {   # Tweaks 1: one Greek icon per category (kti_greek.MEANING), all different; on the category buttons and every catalogue card
+            "Career Skills": "krepis", "Communication Skills": "dialogue", "Conflict Resolution & Mediation": "dexiosis",
+            "Customer Service": "winged-sandal", "Facilitation, Teaching & Learning": "wax-tablet", "Leadership": "laurel",
+            "Mentoring & Coaching": "torch", "Marketing": "salpinx", "Organisational Skills": "meander-tile",
+            "Personal Development": "bronze-mirror", "Problem Solving & Decision Making": "labyrinth", "Sales": "caduceus",
+            "Strategy Tools": "corinthian-helmet", "Teamwork & Collaboration": "trireme"}
+assert len(set(CAT_ICON.values())) == len(CAT_ICON) and set(CAT_ICON.values()) <= set(kg.GREEK), CAT_ICON
 SHORT = {"Career Skills": "Career skills", "Communication Skills": "Communication", "Conflict Resolution & Mediation": "Conflict resolution",
          "Customer Service": "Customer service", "Facilitation, Teaching & Learning": "Facilitation", "Leadership": "Leadership",
          "Mentoring & Coaching": "Coaching", "Marketing": "Marketing", "Organisational Skills": "Organisational",
@@ -179,7 +198,7 @@ def clink(c, inner, cls, t=None):
     return a.replace("<a ", f"<a{cv(t)} ", 1) if t else a
 
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos; none of them on the leadership or lunch pages)
-PHOTOS = {"IMG-01": ("2026/11/corporate-training-courses-in-greece-hero-1.webp", 7059, 1920, 1080),   # §1 hero
+PHOTOS = {"IMG-01": ("2026/11/corporate-skills-at-work-greece.webp", 7054, 1600, 900),   # §1 hero (Tweaks 1, user: 7059 is the lunch hub's picture; 7054 is on no page)
           "BG-01": ("2026/11/looking-for-corporate-training-courses-in-greece-1.webp", 7061, 1800, 900)}   # §21 CTA, right
 LOGO = {"Alexandra Hospital": ("2026/11/alexandra-hospital-logo.webp", 6981, 200, 150),        # §16, as the leadership page
         "Singapore Police Force": ("2026/11/singapore-police-force-logo.webp", 6983, 200, 150),
@@ -265,18 +284,26 @@ sec("featured", head("Popular with organisations", two("Six corporate courses", 
 side = (f'<li><button type="button" class="pt-dir__a is-on" data-cat="all" aria-pressed="true">{bic("layers", "navy", 26)}<span>All courses</span><b>{N}</b></button></li>'
         + "".join(f'<li><button type="button" class="pt-dir__a" data-cat="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false"{cv(k["tone"])}>'
                   f'{bic(k["icon"], k["tone"], 26)}<span>{k["name"]}</span><b>{len(k["courses"])}</b></button></li>' for k in CATS))
+# Tweaks 1 (user, 2026-12-14: "Find a way to include our Greek SVG icons to the mc-catalogue cards"): every card shows its
+# category's Greek icon on the category's tinted tile, between the number and the name. 14 tiles drawn ONCE in a hidden sprite
+# (<symbol>), each card a <use> (280 inline icons would add ~400 KB); the script switches the <use> with the category label
+# (a course in two categories shows the filtered one). The cards' label is the category's short name (the tile took its room).
+SPRITE = ('<svg class="mc-sprite" width="0" height="0" aria-hidden="true" focusable="false">' + "".join(
+    f'<symbol id="mc-gi-{k["key"]}" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="{tint(k["tone"])}"/>'
+    f'<g transform="translate(15 15) scale(.7)">{ca.ICONS[k["icon"]](INK, TONE[k["tone"]], tint(k["tone"]))}</g></symbol>' for k in CATS) + "</svg>")
 crows = []
 for c in sorted(BY_URL.values(), key=lambda c: c["name"].lower()):
     k0 = CK[c["cats"][0]]
-    inner = (f'<span class="pt-dir__n"></span><span class="pt-dir__b"><span class="pt-dir__m"><small>{k0["name"]}</small></span><b>{c["name"]}</b></span>'
+    inner = (f'<span class="pt-dir__n"></span><svg class="mc-dci" width="44" height="44" aria-hidden="true" focusable="false"><use href="#mc-gi-{k0["key"]}"/></svg>'
+             f'<span class="pt-dir__b"><span class="pt-dir__m"><small>{SHORT[k0["name"]]}</small></span><b>{c["name"]}</b></span>'
              f'<span class="pt-dir__go">{I("arrow", 16)}</span>')
-    crows.append(f'<li data-cat="{" ".join(c["cats"])}" data-cn="{"|".join(CK[x]["name"] for x in c["cats"])}"{cv(k0["tone"])}>'
+    crows.append(f'<li data-cat="{" ".join(c["cats"])}" data-cn="{"|".join(SHORT[CK[x]["name"]] for x in c["cats"])}"{cv(k0["tone"])}>'
                  + ext(c["url"], inner, "pt-dir__c pt-dir__c--a").replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
 sec("catalogue", head("Course directory", two(f"Browse all {N}", "corporate training courses"),
                       f"Every corporate training course we run in {COUNTRY}, A to Z, in {NC} categories. Choose a category or search by name, then open a course for its outline and delivery options.")
     + f'''<div class="pt-dir mc-dir"><div class="pt-dir__bar"><form class="pt-dir__s" role="search"><label class="pt-sr" for="mc-q">Search the {N} corporate training courses</label>{I("search", 20)}<input id="mc-q" class="pt-dir__q" type="search" placeholder="Search {N} courses…" autocomplete="off"></form></div>
 <div class="pt-dir__body"><ul class="pt-dir__areas" aria-label="Course categories">{side}</ul>
-<ol class="pt-dir__list" aria-label="Corporate training courses">{"".join(crows)}</ol>
+{SPRITE}<ol class="pt-dir__list" aria-label="Corporate training courses">{"".join(crows)}</ol>
 <p class="pt-dir__empty" hidden>No course matches. <button type="button" class="pt-dir__reset">Show all {N} courses</button></p>
 <div class="pt-dir__ft"><p class="pt-dir__st" aria-live="polite">Showing <b class="pt-dir__cnt">{N}</b> of {N} courses</p>
 <nav class="pt-dir__pg" aria-label="Pages of courses"><button type="button" class="pt-dir__prev" aria-label="Previous page">{I("chevl", 18)}</button><span class="pt-dir__pp"></span><button type="button" class="pt-dir__next" aria-label="Next page">{I("chevr", 18)}</button></nav></div></div></div>''')
@@ -527,6 +554,24 @@ OWN = r"""
 /* ---------------------------------------------------------------- corporate mother page (Greece, 2026-12-14): only what the leadership page has no part for */
 .mc-page section[id]{scroll-margin-top:16px}
 .admin-bar .mc-page section[id]{scroll-margin-top:48px}
+/* Tweaks 1 (user: "klw-ccards in mc-compare must have their headers wrap to 2 lines only"): the stylesheet's 180px measure
+   broke "Delivering Service Excellence" into three; 196px holds "Delivering Service" (182px) and "Service Excellence" (188px)
+   on a line, and the name is clamped at two lines (two lines' room kept, so the four heads stay one height) */
+.mc-page #mc-compare .klw-ccard__h b{max-width:196px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.4em}
+/* the leadership page's Tweaks 7 §2 rule (its text column = its cards' height, from its own shortened paragraphs) stretched this
+   page's capability cards to its longer text: 48px empty in each card at 1440+ → the cards keep their own height, centred (as before) */
+.mc-page #mc-what .klw-achieve{align-items:center}
+.mc-page #mc-what .mc-caps{grid-template-rows:none;align-content:start}
+/* Tweaks 1: the catalogue cards' Greek category tile (number · tile · name · arrow; phones ≤420px: a 22px tile beside the
+   category line, the name under both at full width: a 40px tile column cut 76 of the 280 names at 320px, this cuts the same 2 as
+   before the round, Dealing with Sexual Harassment… and Intercultural Communication…, at 320 only) */
+.mc-page .mc-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.mc-page .mc-dir .pt-dir__c{grid-template-columns:auto auto minmax(0,1fr) auto}
+.mc-page .mc-dir .mc-dci{display:block;align-self:center;width:44px;height:44px}
+@container klw (max-width:420px){.mc-page .mc-dir .pt-dir__c{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"ic m go" "nm nm go";column-gap:8px;row-gap:6px;align-content:center}
+ .mc-page .mc-dir .pt-dir__b{display:contents}.mc-page .mc-dir .mc-dci{grid-area:ic;width:22px;height:22px}
+ .mc-page .mc-dir .pt-dir__m{grid-area:m;align-self:center;margin:0}.mc-page .mc-dir .pt-dir__c b{grid-area:nm}.mc-page .mc-dir .pt-dir__go{grid-area:go}}
+@container klw (max-width:340px){.mc-page .mc-dir .pt-dir__c b{font-size:15.5px}}
 /* category chips where the leadership page shows level chips: its chip's shape, the category's tone */
 .mc-page .mc-cat{background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 70%,#000)}
 .mc-page .mc-inl{font-weight:700;color:@deep@!important;text-decoration:underline;text-underline-offset:3px}
@@ -583,7 +628,7 @@ function go(i){page=i;show();var top=dir.getBoundingClientRect().top;if(top<0){v
 function apply(){var t=(q.value||'').toLowerCase().trim();
  hits=items.filter(function(li){return (cat==='all'||(' '+li.getAttribute('data-cat')+' ').indexOf(' '+cat+' ')!==-1)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);});
  var w=hits.length>99?3:2;hits.forEach(function(li,i){var s=String(i+1);while(s.length<w)s='0'+s;li.querySelector('.pt-dir__n').textContent=s;
-  var ks=li.getAttribute('data-cat').split(' '),cn=li.getAttribute('data-cn').split('|'),j=cat==='all'?0:Math.max(0,ks.indexOf(cat));li.querySelector('.pt-dir__m small').textContent=cn[j];});
+  var ks=li.getAttribute('data-cat').split(' '),cn=li.getAttribute('data-cn').split('|'),j=cat==='all'?0:Math.max(0,ks.indexOf(cat));li.querySelector('.pt-dir__m small').textContent=cn[j];var u=li.querySelector('.mc-dci use');if(u)u.setAttribute('href','#mc-gi-'+ks[j]);});
  page=0;cnt.textContent=hits.length;empty.hidden=hits.length!==0;
  as.forEach(function(b){var on=b.getAttribute('data-cat')===cat,side=b.closest('.pt-dir__areas');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');
   if(on&&side.scrollWidth>side.clientWidth+4)side.scrollTo({left:b.parentNode.offsetLeft-side.offsetLeft-8,behavior:'smooth'});});show();}
