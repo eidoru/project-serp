@@ -131,7 +131,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | done 2026-12-08 (Stage 4 skipped: stand-in photos kept, user); pushed to live 2026-12-08 |
+| Status | signed off 2026-12-08 (live, pushed 2026-12-08; Stage 4 skipped that day, reopened 2026-12-14, user: "Start photo session") |
 | Page title (= H1) | Lunch & Learn Talks in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/lunch-talks-in-mauritius/ |
 | Live post ID | **49** (publish, title "Lunch Talks in Mauritius", slug `lunch-talks-in-mauritius`, modified 2024-06-05, 215 revisions, rawSha `636f46040edef3d4`; read 2026-12-08); never edited until the user says "push to live" |
