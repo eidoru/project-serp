@@ -28,6 +28,12 @@ One `kti.edit` (7 pairs, flushed):
 Checks: search "negotiat" → 2 · no match → "0 talks / no match" · ✕ → 232 and hides · an area chip → 46 ·
 `layoutAt` logged out clean at 320 / 375 / 768 / 1440 / 1905 (no spill, outOfBox, deadSpace or formSide findings).
 
+### Tweaks 4 follow-up (2026-12-14): live 86 0e9cb3dc → **a9f225d1b3ae9804**
+User: *"Just remove the "N talks showing 1-N" on the search bar and resize the search bar to span the width of its card"*.
+The count is visually hidden (`.mlt-lvM__show` as a screen-reader-only live region: still announced, the script
+unchanged); the field fills the card (1148px of the 1176px card at 1440); the phone rule for the count is gone.
+`kti.edit` (2 pairs), flushed; `layoutAt` logged out clean at 320 / 375 / 768 / 1425 (the pane capped the wide frames).
+
 ## Push 1 (2026-12-14): draft 9302 → live 86, sha **b9fb3f3140bb2f77**
 User: *"push — push the draft to the live page"* (no sign-off given, so none is recorded; Stage 4 still open).
 `kti.page`: draft 9302 = b9fb3f31 (the last audit row), live 86 rawSha 96f15614 = the backup's. `kti.push(9302, 86)`:

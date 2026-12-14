@@ -27,3 +27,4 @@ One row per action. `P` = `countries/Czech-Republic/motherpages-lunch/`.
 | 21 | 2026-12-14 | 4 | Stage 4 skipped (user: "No image session"): stand-ins 6640 (hero) / 6639 (facts) stay on live 86 (sha b9fb3f3140bb2f77); Status → done; draft 9302 left as a draft | nothing |
 | 22 | 2026-12-14 | 3 | Draft 9302 moved to the trash (user: "Remove the draft"; it matched live 86 b9fb3f31; not deleted permanently); later tweaks on live 86 | draft trashed |
 | 23 | 2026-12-14 | 3 | Tweaks 4: library search bar B (white card, red edge, grey field + ✕, count in Merriweather); enquiry Name + Email side by side (container ≥420px); `kti.edit` b9fb3f31 → **0e9cb3dc6c0366f4**, flushed; `layoutAt` clean at 5 widths | live |
+| 24 | 2026-12-14 | 3 | Tweaks 4 follow-up: library search count hidden (screen-reader only), field spans the card; `kti.edit` 0e9cb3dc → **a9f225d1b3ae9804**, flushed; `layoutAt` clean | live |
