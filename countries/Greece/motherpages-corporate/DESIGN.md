@@ -40,7 +40,7 @@ light Greek layer, then reshaped in six tweak rounds (`countries/Greece/motherpa
 - **§7 compare:** the navy heads' course name at most two lines (196px measure, clamped), the four heads one height.
 - **Hero photo:** stand-in **7054** `corporate-skills-at-work-greece.webp` (Tweaks 1: 7059 is the lunch hub's picture).
 - **No form, no enquiry section** (as the leadership page since its Tweaks 5): enquiry buttons → the Contact page
-  `/contact/` (34). The site's own footer.
+  `/contact/` (34), in a new tab like every link that leaves the page (D5; user, 2026-12-14). The site's own footer.
 - **Map:** the country's one map in §11 (as the leadership page's §11).
 
 ## The course directory (own layer)

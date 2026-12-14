@@ -33,5 +33,7 @@ form, 2 stand-ins, og image = the new hero (the burst's 522s on course links rec
   `shared/rules/layout-rules.md` (Image slots); the shared subject → Greek table → `kti_greek.SUBJECT` and
   `shared/rules/svg-style-guide.md` (set 5); this page's look → `DESIGN.md`. One-off otherwise.
 
+**Follow-up (same session):** *"Any redirections should open to a new tab."* The five Contact buttons (Help me choose a course, Get a recommendation ×2, Discuss your use cases, Help me choose a format) opened in the same tab, as on the leadership page; now every one of the 319 links to other pages opens in a new tab, and the 4 same-page jumps stay. Saved 64cb5fa4 → **322a35ec474e5467**. The rule (D5) now names the Contact page. The live leadership page 5705 still has 2 Contact links in the same tab.
+
 **Still open** (defaults in use): none from this round. The 2 course names cut at 320px (as before) stay unless you want
 a third line on phones.

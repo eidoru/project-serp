@@ -131,8 +131,8 @@ def link(href, text, cls, tone=None):
     a = ext(href, text, cls)
     return a.replace("<a ", f"<a{cv(tone)} ", 1) if tone else a
 def btn(href, text, cls):
-    """same-tab for the page's own anchors and the Contact page (as the leadership page), new tab for other pages"""
-    return f'<a class="{cls}" href="{href}">{text}</a>' if href.startswith("#") or href == ENQ else ext(href, text, cls)
+    """same tab for the page's own anchors only; every other page, the Contact page too, opens in a new tab (user, 2026-12-14)"""
+    return f'<a class="{cls}" href="{href}">{text}</a>' if href.startswith("#") else ext(href, text, cls)
 A18 = I("arrow", 18)
 def gband(icon, title, line, text, href):
     """the leadership page's navy card band (a Greek key on its foot)"""
@@ -224,7 +224,7 @@ sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "60% 4
 <h1 id="mc-h1"><span class="mc-l">Corporate Training</span> <span class="mc-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="pt-hero__sub">Build skilled teams. Drive real business results.</p>
 <p class="pt-hero__p">Practical corporate training for every level of your organisation, from communication and customer service to leadership, sales and strategy: {N} courses in {NC} categories, available both online and face to face across {COUNTRY}.</p>
-<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="{CAT}">Browse all {N} courses</a><a class="pt-btn pt-btn--light" href="{ENQ}">Help me choose a course</a></div></div>
+<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="{CAT}">Browse all {N} courses</a>{ext(ENQ, "Help me choose a course", "pt-btn pt-btn--light")}</div></div>
 <ul class="pt-htiles">{"".join(f'<li>{bic(i, t, 34)}<span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div>''',
     "klw-sec pt-hero", wrap=False)
 
@@ -531,7 +531,7 @@ cpts = [("book", f"{N} corporate courses"), ("target", "Practical and relevant")
 sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-01">{pic("BG-01", "65% 50%")}</div>
 <div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build a more capable team <span>across {COUNTRY}</span></h2>
 <p>Tell us what needs to improve and get the right courses, format and starting point for your team.</p>
-<div class="pt-btns pt-ctas"><a class="pt-btn pt-btn--fill" href="{CAT}">Explore all {N} courses</a><a class="pt-btn pt-btn--light" href="{ENQ}">Get a recommendation</a></div>
+<div class="pt-btns pt-ctas"><a class="pt-btn pt-btn--fill" href="{CAT}">Explore all {N} courses</a>{ext(ENQ, "Get a recommendation", "pt-btn pt-btn--light")}</div>
 <ul class="pt-cpts gr-cpts">{"".join(f"<li>{dic(i, 30, '#072845')}<span>{x}</span></li>" for i, x in cpts)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 
