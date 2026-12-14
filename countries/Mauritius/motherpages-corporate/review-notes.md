@@ -167,3 +167,23 @@ shows the reset, which brings back all 280; a skill card's "View courses" opens 
 
 **Still open:** nothing new. The section map's settled defaults hold (stand-ins until Stage 4 on the user's word; at the
 push the live hub keeps its title, slug and Yoast title and takes the description and keyphrase).
+
+## Tweaks 6 (2026-12-14) · session *MP Corporate Training · Tweaks 6* · live 44, f5371d89d75bfc56 → 1bcdb56282fac9fa
+
+**List** (user): *"the hero background photo (four professionals) is cropped — heads cut off at the top. Shift the image down
+to show more headroom … object-position: 50% 0% if it's an <img>. Keep the hero height and text layout unchanged."*
+
+1. **Hero photo focus:** the hero photo (IMG-01, 31546, 2400×1800, `object-fit: cover`) is an `<img>` with an inline
+   `object-position:50% 50%` (set by `kti.finalPhotos`) → **`50% 0%`**. One `kti.edit` on live 44 + `kti.elFlush`.
+   Why it showed at some widths only: the photo box is 585px high at every desktop width; at 1440 it is 684px wide
+   (narrower than 4:3, so only the sides are cropped), at 1920 it is 914px wide, so about 100px of the photo was cut,
+   half of it off the top. Now all of that cut comes off the bottom (the floor, under the tiles). Hero height (585px),
+   copy and tiles unchanged. Phones show no hero photo (the `<picture>` gives them a blank), so nothing changes there.
+
+**Check:** logged-in reload at 1920 × 1000: computed `object-position: 50% 0%`, hero 585px as before, heads with
+headroom; `kti.page(44)` sha 1bcdb56282fac9fa, no layout meta missing. No layout change, so no 5-width report.
+
+**Written down:** `DESIGN.md` → Light hero (the photo's focus). Unsure if lasting (say "rule" to make it one): a hero
+photo of people should be aligned to the top (`50% 0%`) by default when `kti.finalPhotos` sets it, instead of `50% 50%`.
+
+**Still open:** nothing.
