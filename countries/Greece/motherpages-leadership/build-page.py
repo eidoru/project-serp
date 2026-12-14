@@ -214,41 +214,37 @@ def sec(sid, body, cls="klw-sec", wrap=True):
 # ================================================================ §1 HERO: light (cream), copy left, the photo right fading into the cream, 4 fact tiles in a white strip
 htiles = [("layers", "sky", f"{N} courses", f"in {len(AREAS)} capability areas"), ("chart", "olive", "All levels", "Foundation to Advanced"),
           ("monitor", "teal", "3 formats", "Onsite / Virtual / Blended"), ("users", "gold", "Customised to", "your organisation")]
-# Tweaks 1 (2026-12-14, layout redesign): SPLIT-SCREEN BLEED. The copy and a ruled 2 × 2 fact grid on the left, the photo
-# the full hero height off the right edge (fading into the cream); the facts are part of the copy column, not a strip
-sec("hero", f'''<div class="pt-hero__ph ly-hero__ph" data-img="IMG-01">{pic("IMG-01", "60% 35%", hero=True)}</div>
-<div class="klw-wrap ly-hero__in"><div class="pt-hero__copy ly-hero__copy">
+sec("hero", f'''<div class="pt-hero__ph" data-img="IMG-01">{pic("IMG-01", "60% 35%", hero=True)}</div>
+<div class="klw-wrap pt-hero__in"><div class="pt-hero__copy">
 <p class="klw-eyebrow">Leadership development for Greek organisations</p>
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses <span>in {COUNTRY}</span></span></h1>
 <p class="pt-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="pt-hero__p">Practical leadership training that helps organisations strengthen managers, develop leaders and improve business performance, available both online and face to face across {COUNTRY}.</p>
-<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a><a class="pt-btn pt-btn--light" href="{ENQ}">Help me choose a course</a></div>
-<ul class="ly-facts">{"".join(f'<li>{bic(i, t, 30)}<span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div></div>''',
-    "klw-sec pt-hero ly-hero", wrap=False)
+<div class="pt-btns"><a class="pt-btn pt-btn--fill" href="#ml-catalogue">Browse all courses</a><a class="pt-btn pt-btn--light" href="{ENQ}">Help me choose a course</a></div></div>
+<ul class="pt-htiles">{"".join(f'<li>{bic(i, t, 34)}<span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div>''',
+    "klw-sec pt-hero", wrap=False)
 
 # ================================================================ §2 WHAT IS: the trust-line slot (a real fact between olive sprigs) · copy left · 4 capability cards right · the 6 facts · the course-count link
 caps = [("user", "coral", "Lead yourself", "Self-awareness, confidence and personal effectiveness."),
         ("users", "sky", "Lead a team", "Clear direction, delegation and a team that performs."),
         ("sprout", "olive", "Develop others", "Coaching, feedback and growing the next leaders."),
         ("cycle", "teal", "Lead change", "Bringing people with you through change and uncertainty.")]
-capA = ('<ol class="ly-caps">' + "".join(f'<li{cv(t)}>{bic(i, t, 34)}<span><small>{k + 1:02d}</small><h3>{a}</h3><p>{d}</p></span></li>'
-                                       for k, (i, t, a, d) in enumerate(caps)) + "</ol>")
+capA = ('<ul class="pt-capa">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<span><small>{k + 1:02d}</small><h3>{a}</h3><p>{d}</p></span></li>'
+                                        for k, (i, t, a, d) in enumerate(caps)) + "</ul>")
 facts = [("target", "coral", "Best for", "Managers, team leaders and high-potential talent."),
          ("flag", "sky", "Common goals", "Stronger leadership, higher performance, greater engagement."),
          ("layers", "olive", "Learning levels", "Foundation, Intermediate and Advanced."),
          ("clock", "gold", "Typical duration", "Half a day to 5 days, depending on the course."),
          ("monitor", "teal", "Delivery options", f"Onsite in {COUNTRY}, virtual (live online) or blended."),
          ("sliders", "coral", "Customisation", "Tailored to your industry, people and business priorities.")]
-# Tweaks 1: EDITORIAL LONG-FORM + SPEC SHEET. A 7/12 reading column (the first paragraph as a serif lede) beside a 5/12
-# spec card (the 4 capabilities, numbered, ruled); the 6 facts as a ruled label / value sheet across the width
-sec("what", f'''<div class="ly-what"><div class="ly-what__main">{laurel(f"Leadership training available both online and face to face, in {len(CITIES)} places across {COUNTRY}.", "p", "gr-line gr-trust ly-trust")}
-{head("From individual contributor to organisational leader", two("What leadership training", "builds"))}
-<div class="ly-prose"><p class="ly-lede"><b>Leadership training for organisations</b> equips managers and emerging leaders with the practical mindset, skills and tools to lead people, deliver results and create a positive, high-performance culture.</p>
+sec("what", laurel(f"Leadership training available both online and face to face, in {len(CITIES)} places across {COUNTRY}.", "p", "gr-line gr-trust")
+    + f'''<div class="pt-what"><div class="pt-what__txt">{head("From individual contributor to organisational leader", two("What leadership training", "builds"))}
+<p class="pt-what__p1"><b>Leadership training for organisations</b> equips managers and emerging leaders with the practical mindset, skills and tools to lead people, deliver results and create a positive, high-performance culture.</p>
 <p><b>It matters</b> because stronger leadership drives higher engagement, better collaboration and more consistent business results, all essential for organisations in {COUNTRY}’s competitive and fast-changing environment.</p>
-<p>Through structured, practical learning, your people build leadership capability, improve team performance and gain the confidence to lead through change, uncertainty and new business challenges.</p></div></div>
-<div class="klw-card ly-spec">{capA}</div></div>
-<dl class="ly-kv">{"".join(f'<div{cv(t)}>{bic(i, t, 30)}<dt>{a}</dt><dd>{b}</dd></div>' for i, t, a, b in facts)}</dl>
-<p class="pt-avail ly-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''' + corner("bl"))
+<p>Through structured, practical learning, your people build leadership capability, improve team performance and gain the confidence to lead through change, uncertainty and new business challenges.</p></div>
+<div class="pt-capsx">{capA}</div></div>
+<ul class="pt-facts klw-card">{"".join(f'<li{cv(t)}>{bic(i, t, 32)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
+<p class="pt-avail"><a href="#ml-catalogue">{sd("layers", 28, INK, TONE["coral"], "#FFFFFF")}<span>Available courses: {N} courses across {len(AREAS)} capability areas</span>{I("arrow", 18)}</a></p>''' + corner("bl"))
 
 # ================================================================ §3 PROBLEMS: 6 cards (icon left · tag · problem · line · a real course) + the card band
 probs = [("flag", "sky", "New managers", "New managers struggle after promotion.", "Help them build confidence, key leadership skills and a clear game plan.", "Leadership Skills for New Managers"),
@@ -257,13 +253,11 @@ probs = [("flag", "sky", "New managers", "New managers struggle after promotion.
          ("network", "teal", "Team alignment", "Teams lack alignment and pull in different directions.", "Create clarity, strengthen collaboration and get everyone focused on shared goals.", "Leading High-Performance Teams"),
          ("msgs", "coral", "Difficult conversations", "Difficult conversations are avoided.", "Build the confidence and skills to have honest, constructive and productive conversations.", "Conflict Resolution for Leaders"),
          ("cycle", "teal", "Change", "Change efforts stall or lose momentum.", "Help leaders and teams navigate change, maintain engagement and deliver results.", "Change Management and Leadership")]
-# Tweaks 1: PROBLEM / REMEDY LEDGER. One white tray, six ruled rows: the problem (icon, tag, serif line) left, the remedy
-# and its real course right; read down, not across
 def prob(i, t, g, p, l, c):
-    return (f'<li class="ly-prob"{cv(t)}><div class="ly-prob__q">{bic(i, t, 34)}<span>{tag(g, t, up=True)}<h3>{p}</h3></span></div>'
-            f'<div class="ly-prob__a"><p>{l}</p>' + ext(C(c)["url"], f'View {c} {I("arrow", 16)}', "pt-go") + "</div></li>")
+    return (f'<li class="klw-card pt-prob"{cv(t)}>{bic(i, t, 34)}{tag(g, t, up=True)}<h3>{p}</h3><p>{l}</p>'
+            + ext(C(c)["url"], f'View {c} {I("arrow", 16)}', "pt-go pt-prob__go") + "</li>")
 sec("problems", head("Start with the problem", two("What are you trying to fix", "in your team?"))
-    + '<ul class="klw-card ly-ledger">' + "".join(prob(*p) for p in probs) + "</ul>"
+    + '<ul class="pt-g3 pt-probs">' + "".join(prob(*p) for p in probs) + "</ul>"
     + gband("signpost", "Not sure which course is right?", "Tell us about your goals, team challenges or leadership priorities, and we’ll recommend the most relevant courses for your organisation.", "Get a recommendation", ENQ))
 
 # ================================================================ §4 FEATURED: 6 cards (icon · tag · course · line; audience | level; View course)
@@ -273,16 +267,14 @@ feat = [("layers", "sky", "Leadership basics", "Foundations of Leadership", "Bui
         ("cycle", "teal", "Change & transformation", "Change Management and Leadership", "Lead change with clarity, engage your people and turn uncertainty into opportunity for your organisation.", "All leaders"),
         ("users", "gold", "Coaching & development", "Coaching and Mentoring Skills", "Develop your people’s potential through effective coaching, mentoring and development conversations.", "Managers & team leaders"),
         ("chart", "sky", "People performance", "Performance Management", "Set clear goals, give effective feedback and drive higher performance in a fair and motivating way.", "Team leaders & managers")]
-# Tweaks 1: STAGGERED BENTO. A 4-column grid, rows wide · narrow · narrow, then narrow · narrow · wide; the wide cards lay
-# their icon beside the text
 def fcard(i, t, g, c, l, a):
-    inner = (f'{bic(i, t, 40)}<span class="ly-fc__b">{tag(g, t)}<b class="pt-fc__t">{c}</b><small class="pt-fc__l">{l}</small>'
+    inner = (f'{bic(i, t, 40)}{tag(g, t)}<b class="pt-fc__t">{c}</b><small class="pt-fc__l">{l}</small>'
              f'<span class="pt-fc__m"><span>{I("users", 17)}{a}</span><span>{I("chart", 17)}{C(c)["level"]}</span></span>'
-             f'<span class="pt-go">View course {I("arrow", 16)}</span></span>')
-    return "<li>" + link(C(c)["url"], inner, "klw-card ly-fc", t) + "</li>"
+             f'<span class="pt-go pt-fc__go">View course {I("arrow", 16)}</span>')
+    return "<li>" + link(C(c)["url"], inner, "klw-card pt-fc", t) + "</li>"
 sec("featured", head("High-demand programmes", two("Six leadership courses", "teams start with"),
                      f"Proven, practical leadership programmes that build core capabilities, drive team performance and create real business impact in Greek organisations.")
-    + '<ul class="ly-bento">' + "".join(fcard(*f) for f in feat) + "</ul>")
+    + '<ul class="pt-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ §5 CATALOGUE: the mock-up's accordion (the open bar navy, course cards 4-up inside; one open at a time)
 AREA_IC = [("layers", "sky"), ("users", "olive"), ("msgs", "coral"), ("sprout", "gold"), ("chart", "sky"), ("cycle", "teal")]   # one per area of course-catalogue.md
@@ -296,7 +288,7 @@ acc = "".join(f'''<div class="pt-acc__it{" is-open" if k == 0 else ""}"{cv(t)}><
 sec("catalogue", head("Explore by capability", two("Browse all", "leadership courses"),
                       "Find the right leadership training for your team by capability area, from first-time leadership to strategic transformation. Open an area to see its courses.",
                       side=laurel(f"{N} leadership courses across {len(AREAS)} capability areas", "p", "gr-line gr-count"))
-    + f'<div class="pt-acc ly-md">{acc}</div>')   # Tweaks 1: MASTER–DETAIL (the areas as a side rail, the open area's courses in a panel; an accordion on phones)
+    + f'<div class="pt-acc">{acc}</div>')
 
 # ================================================================ §6 PATHWAYS: 3 tinted columns (icon · title · line · level pill · 3 numbered real courses with level chips · the pathway link) + the legend
 paths = [("sprout", "sky", "f", "New and aspiring leaders", "For new managers, team leaders and high-potential people taking on leadership responsibility for the first time.", "Foundation",
@@ -305,21 +297,19 @@ paths = [("sprout", "sky", "f", "New and aspiring leaders", "For new managers, t
           ["Performance Management", "Coaching and Mentoring Skills", "Leading High-Performance Teams"]),
          ("crown", "coral", "a", "Senior leaders", "For senior managers, function heads and business leaders who lead strategically and shape long-term success.", "Advanced",
           ["Adaptive Leadership", "Strategic Leadership", "Transformational Leadership"])]
-# Tweaks 1: SWIMLANES. Three full-width lanes: a tinted profile cell left, the 3-step course track running across; the
-# level legend a compact key beside the heading
 def path(i, t, k_, nm, d, lv, cs):
-    ol = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-num">{n + 1}</span><span class="ly-lane__c">{c}</span>{lvchip(C(c)["level"])}', "ly-lane__a") + "</li>" for n, c in enumerate(cs))
-    return (f'<li class="klw-card ly-lane"{cv(t)}><div class="ly-lane__who">{bic(i, t, 40)}<div><h3>{nm}</h3>{lvchip(lv, " level")}</div><p>{d}</p></div>'
-            f'<div class="ly-lane__track"><p class="gr-path__h">Your 3-step course pathway</p><ol>{ol}</ol>'
-            + ext(C(cs[0])["url"], f'View recommended pathway {I("arrow", 16)}', "pt-go") + "</div></li>")
+    ol = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-num">{n + 1}</span><span class="pt-pc">{c}</span>{lvchip(C(c)["level"])}') + "</li>" for n, c in enumerate(cs))
+    return (f'<li class="klw-card pt-path pt-path--{k_}"{cv(t)}><div class="pt-path__top">{bic(i, t, 40)}<h3>{nm}</h3></div><p class="pt-path__d">{d}</p>'
+            f'<p class="pt-path__lv">{lvchip(lv, " level")}<span class="gr-path__h">Your 3-step course pathway</span></p><ol>{ol}</ol>'
+            + ext(C(cs[0])["url"], f'View recommended pathway {I("arrow", 16)}', "pt-go gr-path__go") + "</li>")
 legend = [("f", "Foundation", "build essential leadership skills and confidence"), ("i", "Intermediate", "develop and apply key leadership capabilities in practice"),
           ("a", "Advanced", "tackle greater complexity, lead strategically and drive organisation-wide impact")]
-lvsA = ('<div class="ly-key"><p class="ly-key__l">Course level legend</p><ol>'
-        + "".join(f'<li>{lvchip(a)}<span>{x[0].upper() + x[1:]}</span></li>' for n, (k, a, x) in enumerate(legend))
+lvsA = ('<div class="pt-lvs"><p class="pt-lvs__l">Course level legend</p><ol class="pt-g3">'
+        + "".join(f'<li class="pt-lvs__s pt-lvs__s--{k}"><span class="pt-lvs__n">{n + 1}</span><span><strong>{a}</strong>{x[0].upper() + x[1:]}</span></li>' for n, (k, a, x) in enumerate(legend))
         + "</ol></div>")
 sec("pathways", head("Choose your starting level", two("Who it’s for and", "where to start"),
-                     "Different experience levels, a clear next step. Choose the pathway that fits you or your team and build leadership capability in a structured, practical way.", side=lvsA)
-    + '<ul class="ly-lanes">' + "".join(path(*p) for p in paths) + "</ul>")
+                     "Different experience levels, a clear next step. Choose the pathway that fits you or your team and build leadership capability in a structured, practical way.")
+    + '<ul class="pt-g3 pt-paths">' + "".join(path(*p) for p in paths) + "</ul>" + lvsA)
 
 # ================================================================ §7 COMPARE: the mock-up's table, a navy head row (icon + course); phones: 4 stacked cards
 cmp = [("layers", "Foundations of Leadership", "When you’re new to leadership or want to build a strong foundation.", "Build a core leadership mindset, skills and practical tools.", "First-time and emerging leaders."),
@@ -334,7 +324,7 @@ ccards = "".join("<li>" + ext(C(c)["url"], f'<span class="pt-ccard__h">{dic(i, 3
                               + "".join(f"<span><small>{q}</small>{v}</span>" for q, v in zip(RQ, (w, pu, b))) + "</span>", "klw-card pt-ccard") + "</li>"
                  for i, c, w, pu, b in cmp)
 sec("compare", head("Compare before you choose", two("Compare popular", "leadership courses"))
-    + f'<div class="pt-cmp klw-card ly-matrix"><table><thead>{thead}</thead><tbody>{tbody}</tbody></table></div><ul class="pt-ccards">{ccards}</ul>')
+    + f'<div class="pt-cmp klw-card"><table><thead>{thead}</thead><tbody>{tbody}</tbody></table></div><ul class="pt-ccards">{ccards}</ul>')
 
 # ================================================================ §8 JOURNEY: 5 steps down a coloured line through numbered circles (U26), the outcomes card beside them; the vignette slot
 steps = [("user", "sky", "Self", "Build self-awareness, confidence and a leader’s mindset."),
@@ -344,12 +334,10 @@ steps = [("user", "sky", "Self", "Build self-awareness, confidence and a leader�
          ("column", "navy", "Organisation", "Think bigger, set direction and lead sustainable change.")]
 outcomes = ["Set a clear direction and priorities", "Communicate expectations with clarity and purpose", "Delegate effectively and build ownership",
             "Coach and develop people’s capability", "Manage performance and drive results", "Lead change with confidence and resilience"]
-# Tweaks 1: ASCENDING STAIRCASE. The five stages climb from left to right (Self lowest, Organisation highest); the
-# outcomes a ruled 3 × 2 tick list under them (sideways steps on tablets, a plain list on phones)
-st = "".join(f'<li class="klw-card ly-step"{cv(t)}><span class="ly-step__n">Stage {k + 1}</span>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(steps))
+st = "".join(f'<li class="klw-card pt-jy"{cv(t)}><span class="pt-jy__n">{k + 1}</span>{bic(i, t, 34)}<h3>{nm}</h3><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(steps))
 sec("journey", head("Leadership is built in stages", two("From first-time manager to", "organisational leader"))
-    + f'<ol class="ly-stairs">{st}</ol><div class="ly-outc"><div class="ly-outc__h">{bic("target", "coral", 30)}<h3>Leaders become better able to</h3><p>What the training aims for</p></div><ul>'
-    + "".join(f'<li>{I("check", 20)}<span>{o}</span></li>' for o in outcomes) + "</ul></div>" + vignette("BG-01", "br"))
+    + f'<div class="pt-journey"><ol class="pt-jys">{st}</ol><div class="klw-card pt-outc"><div class="pt-outc__h">{bic("target", "coral", 30)}<span><h3>Leaders become better able to</h3><p class="pt-outc__p">What the training aims for</p></span></div><ul>'
+    + "".join(f'<li>{I("check", 20)}<span>{o}</span></li>' for o in outcomes) + "</ul></div></div>" + vignette("BG-01", "br"))
 
 # ================================================================ §9 SKILLS: 6 cards 3 × 2 (icon · stage tag · title · line) + the card band
 skills = [("user", "sky", "Stage: Self", "Self-awareness", "Understand your strengths, drivers and impact as a leader."),
@@ -359,9 +347,7 @@ skills = [("user", "sky", "Stage: Self", "Self-awareness", "Understand your stre
           ("megaphone", "gold", "Stage: Influence", "Influence", "Build trust, gain commitment and bring others with you."),
           ("cycle", "teal", "Stage: Organisation", "Change leadership", "Lead through uncertainty and turn change into new opportunities.")]
 sec("skills", head("What leaders actually need", two("Six capabilities that", "strengthen leadership"))
-    # Tweaks 1: STAGGERED NUMBERED INDEX. Two ruled columns, the right one half a row lower, big serif numerals, no cards
-    + '<ol class="ly-index">' + "".join(f'<li class="ly-ix"{cv(t)}><span class="ly-ix__n" aria-hidden="true">{k + 1:02d}</span><div><div class="ly-ix__h">{bic(i, t, 32)}<h3>{nm}</h3></div>{tag(lv, t, up=True)}<p>{d}</p></div></li>'
-                                        for k, (i, t, lv, nm, d) in enumerate(skills)) + "</ol>"
+    + '<ul class="pt-skills gr-skills">' + "".join(f'<li class="klw-card pt-skill"{cv(t)}>{bic(i, t, 40)}{tag(lv, t, up=True)}<h3>{nm}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>"
     + gband("book", "From knowledge to capability", "Practical, structured learning that turns leadership knowledge into real-world capability and lasting impact across your organisation.",
             "Explore leadership courses", "#ml-catalogue"))
 
@@ -377,8 +363,7 @@ def crow_(lead, line, text, href):
     a = f'<a class="pt-btn gr-obtn" href="{href}">{text} {I("arrow", 18)}</a>' if href.startswith("#") else ext(href, f'{text} {I("arrow", 18)}', "pt-btn gr-obtn")
     return f'<div class="gr-row"><p><b>{lead}</b> {line}</p>{a}</div>'
 sec("applications", head("Where leadership shows up", two("Leadership skills in", "everyday work"))
-    # Tweaks 1: ALTERNATING-WIDTH TILES. Rows split 7/5, 5/7, 7/5 (a zig-zag rhythm); the bullets in two columns in every tile
-    + '<ul class="ly-alt">' + "".join(f'<li class="klw-card gr-app"{cv(t)}><div class="gr-app__h">{bic(i, t, 40)}<h3>{nm}</h3></div><ul>'
+    + '<ul class="pt-g3 gr-apps">' + "".join(f'<li class="klw-card gr-app"{cv(t)}><div class="gr-app__h">{bic(i, t, 40)}<h3>{nm}</h3></div><ul>'
                                             + "".join(f"<li>{x}</li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps) + "</ul>"
     + crow_("Leadership for every team.", "Tell us which teams you want to develop, and we’ll show how the training applies to their work.", "Discuss your use cases", ENQ)
     + corner("br"))
@@ -392,11 +377,10 @@ local = [("factory", "sky", "Industry-relevant examples", "Realistic workplace s
          ("pin", "teal", "Regional reach", "Leadership training across Greece, including Athens, Thessaloniki, Patras and Heraklion, onsite or live online.")]
 ltiles = [("book", "sky", str(N), "leadership courses"), ("pin", "olive", str(len(CITIES)), f"places across {COUNTRY}")]
 sec("local", head("Built for organisations in Greece", two("Leadership development in the", "Greek workplace"))
-    # Tweaks 1: TRIPTYCH. A tall photo · the four points as a ruled list · a map card with the two big figures, side by side
-    + f'''<div class="ly-tri"><div class="ly-tri__ph" data-img="IMG-02">{pic("IMG-02", "55% 45%")}</div>
-<ul class="ly-tri__list">{"".join(f'<li{cv(t)}>{bic(i, t, 34)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local)}</ul>
-<div class="klw-card ly-tri__map">{"".join(f'<div class="ly-stat">{bic(i, t, 36)}<span><b>{a}</b>{b}</span></div>' for i, t, a, b in ltiles)}
-<div class="gr-lmap">{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}<ul>{"".join(f"<li>{I('pin', 16)}{x}</li>" for x in ["Athens", "Thessaloniki", "Patras", "Heraklion"])}</ul></div></div></div>''')
+    + f'''<div class="gr-local"><div class="gr-local__ph" data-img="IMG-02">{pic("IMG-02", "55% 45%")}</div>
+<ul class="gr-local__cards">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 36)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local)}</ul></div>
+<div class="klw-card gr-lstrip">{"".join(f'<div class="gr-lstrip__t">{bic(i, t, 40)}<span><b>{a}</b>{b}</span></div>' for i, t, a, b in ltiles)}
+<div class="gr-lmap">{MAP.svg("gr-map", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}<ul>{"".join(f"<li>{I('pin', 16)}{x}</li>" for x in ["Athens", "Thessaloniki", "Patras", "Heraklion"])}</ul></div></div>''')
 
 # ================================================================ §12 DELIVERY: 5 step cards with arrows in the gaps (U26) + "What you can expect"
 dsteps = [("target", "sky", "Understand", "Clarify your goals, challenges and team needs."),
@@ -407,10 +391,8 @@ dsteps = [("target", "sky", "Understand", "Clarify your goals, challenges and te
 expect = ["Practical, hands-on exercises", "Real workplace scenarios and cases", "Structured, ready-to-use materials", f"Onsite across {COUNTRY} or live online",
           "Active participation and team discussion", "Action planning for real impact", "Follow-up recommendations to sustain progress", "Courses at every level, Foundation to Advanced"]
 xt = "".join(f"<li>{I('check', 22)}<span>{x}</span></li>" for x in expect)
-# Tweaks 1: CONNECTED PROCESS RIBBON. Five numbered stops on one dashed rail, the text open beneath each (no boxes);
-# "What you can expect" the full-width navy split band under it
-dlA = ('<ol class="ly-ribbon">' + "".join(f'<li{cv(t)}><span class="ly-ribbon__n">{k + 1}</span>{bic(i, t, 36)}<h3>{nm}</h3><p>{d}</p></li>'
-                                        for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
+dlA = ('<ol class="pt-dla">' + "".join(f'<li{cv(t)}><span class="pt-dla__n">{k + 1}</span><div class="klw-card pt-dla__c">{bic(i, t, 40)}<h3>{nm}</h3><p>{d}</p></div></li>'
+                                      for k, (i, t, nm, d) in enumerate(dsteps)) + "</ol>"
        + f'<div class="pt-dlx"><div class="pt-dlx__h">{dic("doc", 56, "#072845")}<h3>What you can expect</h3></div><ul>{xt}</ul></div>')
 sec("delivery", head("From brief to workplace application", two("How leadership training", "is delivered")) + dlA)
 
@@ -427,15 +409,9 @@ def frow(i, t, nm, du, bf, dl, kbs):
     chips = "".join(f'<span class="pt-chip pt-chip--{x}">{DEL[x]}</span>' for x in dl)
     return (f'<tr><th scope="row"><span class="pt-fmt">{bic(i, t, 24)}{nm}</span></th><td data-l="Duration">{du}</td><td data-l="Best for">{bf}</td>'
             f'<td data-l="Delivery">{chips}</td><td data-l="Key benefits"><ul>' + "".join(f"<li>{I('check', 16)}<span>{x}</span></li>" for x in kbs) + "</ul></td></tr>")
-# Tweaks 1: ALTERNATING AXIS TIMELINE. One axis from the shortest format to the longest, the six formats hanging above
-# and below it in turn, each on a stem (a vertical axis on tablets and phones); the table's column names as row labels
-def fstop(i, t, nm, du, bf, dl, kbs):
-    chips = "".join(f'<span class="pt-chip pt-chip--{x}">{DEL[x]}</span>' for x in dl)
-    return (f'<li class="klw-card ly-fs"{cv(t)}><div class="ly-fs__h">{bic(i, t, 30)}<span><h3>{nm}</h3><b>{du}</b></span></div>'
-            f'<p><strong>Best for:</strong> {bf}</p><p class="ly-fs__c">{chips}</p>'
-            + "".join(f'<p class="ly-fs__k">{I("check", 18)}<span>{x}</span></p>' for x in kbs) + "</li>")
 sec("formats", head("Find the right format", two("Leadership training", "formats"))
-    + '<ol class="ly-axis">' + "".join(fstop(*f) for f in fmts) + "</ol>"
+    + '<div class="klw-cmp klw-fmt pt-fmtt"><table><thead><tr>' + "".join(f'<th scope="col"><span>{dic(i, 26, "#0D3757")}{x}</span></th>' for i, x in fh)
+    + "</tr></thead><tbody>" + "".join(frow(*f) for f in fmts) + "</tbody></table></div>"
     + gband("signpost", "Not sure which format fits?", "Tell us about your goals, time available and audience, and we’ll help you choose the most effective format.", "Help me choose a format", ENQ))
 
 # ================================================================ §14 STANDARD VS CUSTOMISED: 2 panels (blue-ticked · olive-ticked) + the 5 ways with the centred button (no photo: Q5)
@@ -447,16 +423,14 @@ cus = ["<b>Company scenarios</b> and real business situations that reflect your 
        f"<b>Examples</b>, including relevant Greek and international organisational practice."]
 ways = [("target", "sky", "Contextualise", "for your business"), ("users", "olive", "Personalise", "for your people"),
         ("pin", "coral", "Localise", f"for the Greek context"), ("link", "sky", "Align", "with your goals"), ("chart", "olive", "Measure", "the impact")]
-# Tweaks 1: CENTRE-SPINE COMPARISON. One tray split by a vertical rule (standard | customised), each half under a rule in
-# its accent; the five ways a split strip (the label and button left, the ways flowing right)
 def stdbox(title, sub, icon, t, k, items):
-    return (f'<div class="ly-spine__col"{cv(t)}><div class="ly-spine__h">{bic(icon, t, 40)}<span><h3>{title}</h3><p class="gr-std__sub">{sub}</p></span></div><ul>'
+    return (f'<div class="klw-card pt-std__box pt-std__box--{k}"{cv(t)}><div class="pt-std__h">{bic(icon, t, 40)}<span><h3>{title}</h3><p class="gr-std__sub">{sub}</p></span></div><ul>'
             + "".join(f"<li>{I('check', 20)}<span>{x}</span></li>" for x in items) + "</ul></div>")
-waysB = (f'<div class="ly-ways"><div class="ly-ways__l"><p class="ly-ways__t">How we tailor every course</p>{ext(CUSTOM, "Discuss customised training " + I("arrow", 18), "pt-btn gr-obtn")}</div><ol class="ly-ways__r">'
+waysB = ('<div class="pt-wb klw-card"><p class="pt-wb__t">How we tailor every course</p><ol class="pt-wb__l">'
          + "".join(f'<li{cv(t)}><span class="pt-wb__c">{dic(i, 30, "#072845")}<i>{k + 1}</i></span><h4>{nm}</h4><p>{d}</p></li>' for k, (i, t, nm, d) in enumerate(ways))
-         + "</ol></div>")
+         + f'</ol><p class="pt-wb__b">{ext(CUSTOM, "Discuss customised training " + I("arrow", 18), "klw-gband__btn pt-wb__btn")}</p></div>')
 sec("custom", head("Standard or tailored", two("What stays standard and", "what we customise"))
-    + f'<div class="klw-card ly-spine">{stdbox("What stays standard", "A proven foundation that ensures quality, consistency and impact across all programmes.", "layers", "sky", "s", std)}'
+    + f'<div class="pt-std">{stdbox("What stays standard", "A proven foundation that ensures quality, consistency and impact across all programmes.", "layers", "sky", "s", std)}'
       f'{stdbox("What we customise", "Targeted adjustments that make the programme relevant to your people, business and goals.", "sliders", "olive", "c", cus)}</div>'
     + waysB + corner("bl"))
 
@@ -467,25 +441,22 @@ crit = [("target", "coral", "Leadership expertise", "Deep knowledge of leadershi
         ("lectern", "sky", "Facilitation skill", "Engaging, interactive sessions that keep people involved."),
         ("gear", "gold", "Practical application", "Tools and exercises participants can use at work."),
         ("layers", "teal", "Audience fit", "Matched to your participants’ level and roles.")]
-# Tweaks 1: STATEMENT + ICON LIST. The heading and the matching promise as a large serif statement on the left; the six
-# criteria an open two-column icon list on the right (no cards)
-sec("facilitators", '<div class="ly-stmt"><div class="ly-stmt__l">' + head("Matched to your goals", two("The right expertise for", "the programme"))
-    + laurel("<em>We match facilitator expertise to the programme objectives, participant level and organisational context.</em>", "p", "gr-line ly-stmt__q") + "</div>"
-    + '<ul class="ly-icl">' + "".join(f"<li{cv(t)}>{bic(i, t, 38)}<span><h3>{a}</h3><p>{b}</p></span></li>" for i, t, a, b in crit) + "</ul></div>")
+sec("facilitators", head("Matched to your goals", two("The right expertise for", "the programme"))
+    + '<ul class="gr-facs">' + "".join(f"<li class='klw-card gr-fac'{cv(t)}>{bic(i, t, 40)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in crit) + "</ul>"
+    + laurel("<em>We match facilitator expertise to the programme objectives, participant level and organisational context.</em>", "p", "gr-line gr-facline"))
 
 # ================================================================ §16 TESTIMONIALS: the 3 real knowlesti.sg reviews this site already quotes (home page, Customized page 6936), word for word (Q4)
 revs = [("sky", "Alexandra Hospital", "Yes, since it covers highly practical communication techniques that you can use immediately in your daily customer interactions."),
         ("olive", "Singapore Police Force", "Yes, I definitely would. The program teaches you exactly how to approach closing deals and handle tough discussions with confidence."),
         ("gold", "Gammon Construction", "Yes, the communication strategies are practical enough to be used immediately in our everyday project work.")]
-# Tweaks 1: LEAD QUOTE + SIDEBAR. The first review a large serif pull quote over 7/12, the other two stacked beside it
-def rev(t, nm, q, lead=False):
+def rev(t, nm, q):
     f, _, w, h = LOGO[nm]
-    return (f'<figure class="klw-card ly-rv{" ly-rv--lead" if lead else ""}"{cv(t)}><span class="ly-rv__q" aria-hidden="true">“</span><blockquote>{q}</blockquote>'
-            f'<figcaption class="ly-rv__by"><span class="ly-rv__logo"><img src="{UP}{f}" alt="{nm} logo" width="{w}" height="{h}" loading="lazy" decoding="async"></span>'
-            f'<span><b>{nm}</b><small>Post-course feedback</small></span></figcaption></figure>')
+    return (f'<li class="klw-card pt-rv"{cv(t)}><span class="pt-rv__q" aria-hidden="true">“</span><blockquote>{q}</blockquote>'
+            f'<p class="pt-rv__by"><span class="pt-rv__logo"><img src="{UP}{f}" alt="{nm} logo" width="{w}" height="{h}" loading="lazy" decoding="async"></span>'
+            f'<span><b>{nm}</b><small>Post-course feedback</small></span></p></li>')
 sec("testimonials", head("Results in participants’ own words", two("What participants", "say"), "Written feedback from Knowles Training Institute participants, published word for word on our reviews page.")
-    + f'<div class="ly-quotes">{rev(*revs[0], lead=True)}<div class="ly-quotes__side">{"".join(rev(*r) for r in revs[1:])}</div></div>'
-    + f'<p class="pt-more gr-line gr-more ly-more">{sprig(34)}{ext(REVIEWS, "Read all reviews " + I("arrow", 18), "pt-go")}{sprig(34, True)}</p>')
+    + '<ul class="pt-g3 pt-rvs">' + "".join(rev(*r) for r in revs) + "</ul>"
+    + f'<p class="pt-more gr-line gr-more">{sprig(34)}{ext(REVIEWS, "Read all reviews " + I("arrow", 18), "pt-go")}{sprig(34, True)}</p>')
 
 # ================================================================ §17 TRAINING IN PRACTICE: example programmes (no results claimed: Q6), a photo head with the pill and the title over it
 prac = [("IMG-03", "From silos to collaboration",
@@ -504,13 +475,12 @@ prac = [("IMG-03", "From silos to collaboration",
          "Change leadership training focused on communication, resilience and team support.",
          "Designed to help leaders explain the change clearly and keep their teams focused through the transition.")]
 PROWS = [("target", "coral", "Challenge"), ("users", "teal", "Audience"), ("layers", "olive", "Solution"), ("monitor", "sky", "Application")]
-# Tweaks 1: ZIG-ZAG MEDIA ROWS. Each programme one row, the photo on alternate sides (3:2), the four labelled rows 2 × 2
 def case(slot, nm, *vals):
     dl = "".join(f"<div><dt>{bic(ri, rt, 22)}{rk}</dt><dd>{v}</dd></div>" for (ri, rt, rk), v in zip(PROWS, vals))
-    return (f'<li class="ly-zz"><div class="ly-zz__ph" data-img="{slot}">{pic(slot, "50% 30%")}</div>'
-            f'<div class="ly-zz__tx">{tag("Example programme", "coral")}<h3>{nm}</h3><dl>{dl}</dl></div></li>')
+    return (f'<li class="klw-card pt-case"><div class="pt-case__ph" data-img="{slot}">{pic(slot, "50% 30%")}'
+            f'<span class="pt-case__tag">Example programme</span><h3>{nm}</h3></div><dl>{dl}</dl></li>')
 sec("practice", head("From course to workplace", two("Leadership training", "in practice"), "Examples of how a leadership programme can be shaped around an organisation’s challenge.")
-    + '<ul class="ly-zzs">' + "".join(case(*p) for p in prac) + "</ul>")
+    + '<ul class="pt-g3 pt-cases">' + "".join(case(*p) for p in prac) + "</ul>")
 
 # ================================================================ §18 INSIGHTS: 5 cards in a row (icon · title · line), no links (no real articles)
 ins = [("chart", "sky", "Why good performers struggle as new managers", "Technical expertise isn’t enough. Leading people requires a different skill set."),
@@ -519,8 +489,7 @@ ins = [("chart", "sky", "Why good performers struggle as new managers", "Technic
        ("cycle", "teal", "Leadership during change", "Provide clarity, keep people engaged and help your team adapt with confidence."),
        ("target", "coral", "Measuring leadership behaviour after training", "Go beyond satisfaction scores. Track real changes in day-to-day leadership behaviour.")]
 sec("insights", head("Think before you train", two("Leadership development", "insights"))
-    # Tweaks 1: EDITORIAL COLUMNS. The five insights flow through newspaper columns with rules between them
-    + '<ul class="ly-cols">' + "".join(f"<li{cv(t)}>{bic(i, t, 34)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in ins) + "</ul>")
+    + '<ul class="pt-ins5">' + "".join(f"<li class='klw-card pt-ins'{cv(t)}>{bic(i, t, 38)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in ins) + "</ul>")
 
 # ================================================================ §19 RELATED TOPICS → the corporate hub 47's tabs (section-map.md, checked 2026-12-14); no brochure band (no PDF: Q7)
 rel = [("users", "sky", "Organisational skills", "Build strong management capabilities and lead high-performing teams.", "1929"),
@@ -530,8 +499,7 @@ rel = [("users", "sky", "Organisational skills", "Build strong management capabi
        ("share", "coral", "Conflict resolution and mediation", "Build the skills to resolve disagreements and reach better agreements.", "1923"),
        ("bulb", "sky", "Problem solving skills", "Work through complex problems and make better, more confident decisions.", "19211")]
 sec("related", head("Build the next capability", two("Related corporate", "training topics"))
-    # Tweaks 1: DIRECTORY INDEX. A ruled link list in three columns, no tiles
-    + '<ul class="ly-dir">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 34)}<span><h3>{a}</h3><p>{b}</p><em>Explore {a[0].lower() + a[1:]} {I("arrow", 16)}</em></span>', "ly-dir__a", t) + "</li>"
+    + '<ul class="pt-g3 pt-rels">' + "".join("<li>" + link(f"{HUB}#elementor-tab-title-{n_}", f'{bic(i, t, 38)}<span class="pt-rel__t"><h3>{a}</h3><p>{b}</p><em>Explore {a[0].lower() + a[1:]} {I("arrow", 16)}</em></span>', "klw-card pt-rel", t) + "</li>"
                                            for i, t, a, b, n_ in rel) + "</ul>")
 
 # ================================================================ §20 FAQ: exactly 10 (the mock-up's 4 groups set the order: definition · selection · comparison · commercial), two columns of five
@@ -550,25 +518,20 @@ assert len(QA) == 10
 def faq(k, q, a):
     return (f'<details class="klw-faq ml-faq" name="ml-faq"><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
-# Tweaks 1: STICKY SIDE HEADING. The heading and "Still have a question?" hold their place on the left while the ten
-# questions run in one column on the right
-sec("faq", '<div class="ly-faq"><div class="ly-faq__side">'
-    + head("Common questions", two("Frequently asked", "questions"), f"Quick answers about our leadership training courses in {COUNTRY}, from choosing a course to cost, duration and onsite delivery.")
-    + f'<div class="gr-row gr-row--faq ly-faq__ask"><p><b><em>Still have a question?</em></b></p><a class="pt-btn gr-obtn" href="{ENQ}">Ask us anything {I("arrow", 18)}</a></div></div>'
-    + '<div class="ly-faq__list">' + "".join(faq(k + 1, *x) for k, x in enumerate(QA)) + "</div></div>",
+sec("faq", head("Common questions", two("Frequently asked", "questions"), f"Quick answers about our leadership training courses in {COUNTRY}, from choosing a course to cost, duration and onsite delivery.")
+    + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
+    + f'<div class="gr-row gr-row--faq">{sprig(34)}<p><b><em>Still have a question?</em></b></p><a class="pt-btn gr-obtn" href="{ENQ}">Ask us anything {I("arrow", 18)}</a>{sprig(34, True)}</div>',
     "klw-sec ml-faqsec")
 
 # ================================================================ §21 CTA: navy band, copy left (the photo on the right, no heading over it), 3 points, white + white-outline buttons (no arrows, U32), 4 service points; a Greek key on its top edge
 cpts = [("book", f"{N} leadership courses"), ("target", "Practical and relevant"), ("medal", "Experienced facilitators")]
 serv = [("zap", "Fast response"), ("sliders", "Tailored recommendations"), ("monitor", "Flexible delivery"), ("headset", "End-to-end support")]
-# Tweaks 1: MIRRORED SPLIT, FRAMED INSET PHOTO. The photo a framed panel on the LEFT inside the navy band (the hero bleeds
-# right: U33), the copy, points, buttons and service points on the right
-sec("cta", f'''<div class="klw-wrap ly-cta"><div class="ly-cta__ph" data-img="BG-02">{pic("BG-02", "70% 50%")}</div>
-<div class="pt-cta__in ly-cta__tx"><p class="klw-eyebrow">Start the conversation</p><h2>Build better leaders <span>across your organisation</span></h2>
+sec("cta", f'''<div class="pt-cta__ph pt-cta__ph--r" data-img="BG-02">{pic("BG-02", "70% 50%")}</div>
+<div class="klw-wrap pt-cta__in"><p class="klw-eyebrow">Start the conversation</p><h2>Build better leaders <span>across your organisation</span></h2>
 <p>Tell us what needs to improve and get the right programme, format and starting point for your team.</p>
 <ul class="pt-cpts gr-cpts">{"".join(f"<li>{dic(i, 30, '#072845')}<span>{x}</span></li>" for i, x in cpts)}</ul>
 <div class="pt-btns pt-ctas">{ext(HUB, "Explore our corporate training courses", "pt-btn pt-btn--fill")}<a class="pt-btn pt-btn--light" href="{ENQ}">Get a recommendation</a></div>
-<ul class="pt-serv">{"".join(f"<li>{dic(i, 28, '#072845')}<span>{x}</span></li>" for i, x in serv)}</ul></div></div>''',
+<ul class="pt-serv">{"".join(f"<li>{dic(i, 28, '#072845')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
     "klw-sec pt-cta", wrap=False)
 
 # ================================================================ ENQUIRY (the shortcode widget, Q11): navy panel + the white form card, Forminator 9422
@@ -588,23 +551,15 @@ sec("enquire", f'''<div class="klw-wrap"><div class="kaf-req__grid"><div class="
 <ul class="ml-reqc">{"".join(f"<li><span class='gr-rc'>{I(i, 20)}</span><span><b>{a}</b>{b}</span></li>" for i, a, b in contacts)}</ul></div></div></div>''', "kaf-req gr-req", wrap=False)
 
 # ---------------------------------------------------------------- order: the mock-ups' 01–21 (section-map.md), the enquiry after the CTA (Q11)
-# Tweaks 1 (2026-12-14, the user's layout redesign: "section structure and ordering" may change): the journey follows
-# "what it builds" (the stages explain it), the example programmes sit beside the reviews, and the FAQ follows the CTA
-# (CTA → FAQ → enquiry: D9's order). The sections stay in the builder in the mock-ups' order; H1 is sorted here.
-ORDER = ["hero", "what", "journey", "problems", "featured", "catalogue", "pathways", "compare", "skills", "applications", "local",
-         "practice", "testimonials", "delivery", "formats", "custom", "facilitators", "insights", "related", "cta", "faq"]
+ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
+         "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 _id = lambda h: re.match(r'<section id="ml-([a-z]+)"', h).group(1)
-assert sorted(_id(h) for h in H1) == sorted(ORDER), [_id(h) for h in H1]
-H1.sort(key=lambda h: ORDER.index(_id(h)))
 assert [_id(h) for h in H1] == ORDER and [_id(h) for h in H2] == ["enquire"], [_id(h) for h in H1 + H2]
 # U37: never one background for every section. The light hero · then plain (the cream page) and a panel by turns, the
 # panels pale Aegean blue (b) or warm sand (s), never two of a kind in a row (the hero's own warm wash counts as its own) · navy CTA
-PANEL = {"what": "s", "problems": "b", "catalogue": "s", "compare": "b", "applications": "s", "practice": "b", "delivery": "s", "custom": "b",
-         "insights": "s"}
+PANEL = {"what": "s", "problems": "b", "catalogue": "s", "compare": "b", "skills": "s", "local": "b", "formats": "s", "facilitators": "b",
+         "practice": "s", "related": "b"}
 H1[:] = [h.replace('class="klw-sec', f'class="klw-sec pt-panel pt-panel--{PANEL[_id(h)]}', 1) if _id(h) in PANEL else h for h in H1]
-# Tweaks 1: the vertical pacing. Dense sections tighter (32px), statement sections more air (64px), the rest 48px (C4's scale)
-PACE = {"catalogue": "s", "compare": "s", "facilitators": "l", "testimonials": "l", "cta": "l", "hero": "0"}
-H1[:] = [h.replace('class="klw-sec', f'class="klw-sec ly-pace ly-pace--{PACE.get(_id(h), "m")}', 1) for h in H1]
 _k = [PANEL.get(i, {"hero": "h", "cta": "n"}.get(i, "p")) for i in ORDER]
 assert all(a != b for a, b in zip(_k, _k[1:])), _k
 # U39: card bands 2–3 sections apart or more, never in adjacent sections
@@ -1919,359 +1874,6 @@ GR = r"""
 .ml-page .ml-form .forminator-ui .forminator-button-submit:hover{background:#db4f35!important}
 """
 
-# ---------------------------------------------------------------- Tweaks 1 (2026-12-14): the LAYOUT layer, last so it wins
-# The user: "Redesign the LAYOUT of this page — not its visual design … Every section uses a DIFFERENT layout pattern".
-# Composition only: the colours, type, spacing scale, radii, shadows, cards, buttons, icons and copy are the layers above.
-LY = r"""
-/* ================================================================ Tweaks 1: layout layer (composition only) */
-/* pacing: 48px by default, 32px for dense sections, 64px for statement sections (C4 scale); phones 32 / 24 / 48 */
-.ml-page .klw-sec.ly-pace--m{padding:48px 0}
-.ml-page .klw-sec.ly-pace--s{padding:32px 0}
-.ml-page .klw-sec.ly-pace--l{padding:64px 0}
-@container klw (max-width:640px){.ml-page .klw-sec.ly-pace--m{padding:32px 0}.ml-page .klw-sec.ly-pace--s{padding:24px 0}.ml-page .klw-sec.ly-pace--l{padding:48px 0}}
-.ml-page .ly-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* §1 hero · split-screen bleed: copy + a ruled 2 × 2 fact grid left, the photo the full height off the right edge */
-.ml-page .klw-sec.ly-hero{padding:32px 0 48px}
-.ml-page .ly-hero__in{position:relative;z-index:2}
-.ml-page .ly-hero .ly-hero__ph{width:52cqw}
-.ml-page .ly-hero__copy{max-width:min(620px,46cqw)}
-.ml-page .ly-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:32px 0 0;padding:0;list-style:none}
-.ml-page .ly-facts li{display:flex;align-items:flex-start;gap:12px;margin:0;padding:16px 0 4px;border-top:1px solid #ddd2c1}
-.ml-page .ly-facts b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:700;line-height:1.2;color:#093257}
-.ml-page .ly-facts small{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#5d626b}
-@container klw (max-width:1000px){.ml-page .ly-hero__copy{max-width:58cqw}.ml-page .ly-hero .ly-hero__ph{width:44cqw}}
-@container klw (max-width:767px){.ml-page .ly-hero__copy{max-width:none}}
-@container klw (max-width:420px){.ml-page .ly-facts{grid-template-columns:minmax(0,1fr)}}
-
-/* §2 what · editorial long-form + spec sheet */
-.ml-page .ly-what{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:start}
-.ml-page .ly-trust{justify-content:flex-start;margin:0 0 24px;text-align:left}
-.ml-page .ly-prose{max-width:64ch}
-.ml-page .ly-prose p{margin:0 0 16px;font-size:16.5px;line-height:1.7;color:#2e3647;text-wrap:pretty}
-.ml-page .ly-prose p:last-child{margin-bottom:0}
-.ml-page .ly-prose .ly-lede{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,1.6cqw,22px);line-height:1.55;color:#093257}
-.ml-page .ly-prose b{color:#093257}
-.ml-page .ly-spec{padding:8px 28px;border-bottom:3px solid #db4f35}
-.ml-page .ly-caps{margin:0;padding:0;list-style:none}
-.ml-page .ly-caps li{display:flex;align-items:flex-start;gap:16px;margin:0;padding:20px 0;border-top:1px solid #ebe3d6}
-.ml-page .ly-caps li:first-child{border-top:0}
-.ml-page .ly-caps small{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;color:#5d626b}
-.ml-page .ly-caps h3{margin:2px 0 4px;font-size:20px;line-height:1.25;color:#093257}
-.ml-page .ly-caps p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin:40px 0 0;padding:0}
-.ml-page .ly-kv>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start;padding:16px 0;border-top:1px solid #ddd2c1}
-.ml-page .ly-kv .pt-ic{grid-row:1/3}
-.ml-page .ly-kv dt{margin:0;font-size:15px;font-weight:700;line-height:1.35;color:#093257}
-.ml-page .ly-kv dd{margin:4px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-avail{margin:24px 0 0}
-@container klw (max-width:1000px){.ml-page .ly-what{grid-template-columns:minmax(0,1fr)}.ml-page .ly-kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .ly-kv{grid-template-columns:minmax(0,1fr)}.ml-page .ly-spec{padding:4px 18px}}
-
-/* §3 journey · ascending staircase */
-.ml-page .ly-stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:end;margin:8px 0 0;padding:0;list-style:none}
-.ml-page .ly-step{display:flex;flex-direction:column;gap:10px;margin:0;padding:20px 18px 22px}
-.ml-page .ly-step:nth-child(1){margin-bottom:0}
-.ml-page .ly-step:nth-child(2){margin-bottom:32px}
-.ml-page .ly-step:nth-child(3){margin-bottom:64px}
-.ml-page .ly-step:nth-child(4){margin-bottom:96px}
-.ml-page .ly-step:nth-child(5){margin-bottom:128px}
-.ml-page .ly-step>.pt-ic,.ml-page .ly-fc>.pt-ic{align-self:flex-start}
-.ml-page .ly-step__n{font-size:13px;font-weight:700;letter-spacing:.04em;color:#5d626b}
-.ml-page .ly-step h3{margin:0;font-size:21px;line-height:1.2;color:#093257}
-.ml-page .ly-step p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-outc{--c:#52671c;margin-top:40px;padding-top:24px;border-top:1px solid #ddd2c1}
-.ml-page .ly-outc__h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.ml-page .ly-outc__h h3{margin:0;font-size:22px;line-height:1.2;color:#093257}
-.ml-page .ly-outc__h p{margin:0;font-size:15px;color:#5d626b}
-.ml-page .ly-outc ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 40px;margin:20px 0 0;padding:0;list-style:none}
-.ml-page .ly-outc li{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:16px;line-height:1.5;color:#2e3647}
-@container klw (max-width:1000px){.ml-page .ly-stairs{grid-template-columns:minmax(0,1fr);gap:12px}
- .ml-page .ly-step,.ml-page .ly-step:nth-child(n){display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin-bottom:0}
- .ml-page .ly-step:nth-child(2){margin-left:24px}.ml-page .ly-step:nth-child(3){margin-left:48px}.ml-page .ly-step:nth-child(4){margin-left:72px}.ml-page .ly-step:nth-child(5){margin-left:96px}
- .ml-page .ly-step .pt-ic{grid-row:1/4;grid-column:1}.ml-page .ly-step>:not(.pt-ic){grid-column:2}
- .ml-page .ly-outc ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .ly-step:nth-child(n){margin-left:0}.ml-page .ly-outc ul{grid-template-columns:minmax(0,1fr)}}
-
-/* §4 problems · problem / remedy ledger in one tray */
-.ml-page .ly-ledger{margin:0;padding:4px 32px;list-style:none;border-bottom:3px solid #093257}
-.ml-page .ly-prob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:center;margin:0;padding:22px 0;border-top:1px solid #ebe3d6}
-.ml-page .ly-prob:first-child{border-top:0}
-.ml-page .ly-prob__q{display:flex;align-items:center;gap:16px}
-.ml-page .ly-prob__q h3{margin:8px 0 0;font-size:20px;line-height:1.25;color:#093257;text-wrap:balance}
-.ml-page .ly-prob__a{display:flex;align-items:center;justify-content:space-between;gap:12px 32px}
-.ml-page .ly-prob__a p{margin:0;max-width:48ch;font-size:16px;line-height:1.55;color:#2e3647}
-.ml-page .ly-prob__a .pt-go{flex:0 0 220px}
-@container klw (max-width:1000px){.ml-page .ly-prob__a{flex-direction:column;align-items:flex-start}.ml-page .ly-prob__a .pt-go{flex:none}}
-@container klw (max-width:767px){.ml-page .ly-prob{grid-template-columns:minmax(0,1fr)}.ml-page .ly-prob__a{padding-left:66px}}
-@container klw (max-width:480px){.ml-page .ly-ledger{padding:4px 18px}.ml-page .ly-prob__a{padding-left:0}}
-
-/* §5 featured · staggered bento */
-.ml-page .ly-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .ly-bento>li{display:flex;margin:0}
-.ml-page .ly-bento>li:nth-child(1),.ml-page .ly-bento>li:nth-child(6){grid-column:span 2}
-.ml-page .ly-fc{display:flex;flex-direction:column;gap:14px;width:100%;padding:24px;color:inherit!important;text-decoration:none}
-.ml-page .ly-bento>li:nth-child(1) .ly-fc,.ml-page .ly-bento>li:nth-child(6) .ly-fc{flex-direction:row;align-items:flex-start;gap:24px;padding:28px 32px}
-.ml-page .ly-fc__b{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-.ml-page .ly-fc .pt-fc__t{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:700;line-height:1.25;color:#093257}
-.ml-page .ly-bento>li:nth-child(1) .pt-fc__t,.ml-page .ly-bento>li:nth-child(6) .pt-fc__t{font-size:clamp(22px,2cqw,26px)}
-.ml-page .ly-fc .pt-fc__l{font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-fc .pt-fc__m{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:8px;font-size:14px;color:#5d626b}
-.ml-page .ly-fc .pt-fc__m>span{display:inline-flex;align-items:center;gap:6px}
-.ml-page a.ly-fc:hover{transform:translateY(-3px);box-shadow:0 18px 32px -20px color-mix(in srgb,var(--c) 55%,transparent)}
-.ml-page a.ly-fc:active{transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.ml-page a.ly-fc:hover{transform:none}}
-@container klw (max-width:1000px){.ml-page .ly-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .ly-bento{grid-template-columns:minmax(0,1fr)}.ml-page .ly-bento>li:nth-child(n){grid-column:auto}
- .ml-page .ly-bento>li:nth-child(n) .ly-fc{flex-direction:column;gap:14px;padding:22px}}
-
-/* §6 catalogue · master–detail: the areas a side rail, the open area's courses in the panel (an accordion up to 900px) */
-@container klw (min-width:901px){
- .ml-page .ly-md{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);grid-template-rows:repeat(6,auto) 1fr;gap:10px 24px;align-items:start}
- .ml-page .ly-md .pt-acc__it{display:contents}
- .ml-page .ly-md .pt-acc__hh{grid-column:1;margin:0;border:1px solid #e6e0d6;border-radius:12px;overflow:hidden;background:#fff}
- .ml-page .ly-md .pt-acc__it:nth-child(1) .pt-acc__hh{grid-row:1}.ml-page .ly-md .pt-acc__it:nth-child(2) .pt-acc__hh{grid-row:2}
- .ml-page .ly-md .pt-acc__it:nth-child(3) .pt-acc__hh{grid-row:3}.ml-page .ly-md .pt-acc__it:nth-child(4) .pt-acc__hh{grid-row:4}
- .ml-page .ly-md .pt-acc__it:nth-child(5) .pt-acc__hh{grid-row:5}.ml-page .ly-md .pt-acc__it:nth-child(6) .pt-acc__hh{grid-row:6}
- .ml-page .ly-md .pt-acc__h{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 16px}
- .ml-page .ly-md .pt-acc__ic{grid-row:1/3}
- .ml-page .ly-md .pt-acc__t{grid-column:2;font-size:17px;line-height:1.25}
- .ml-page .ly-md .pt-acc__n{grid-column:2;grid-row:2;justify-self:start;padding:2px 10px;font-size:13px}
- .ml-page .ly-md .pt-acc__chev{display:none}
- .ml-page .ly-md .pt-acc__p{grid-column:2;grid-row:1/-1;align-self:stretch;padding:24px 24px 12px;border:1px solid #e6e0d6;border-bottom:3px solid var(--c);border-radius:16px;box-shadow:0 14px 30px -24px rgba(3,41,73,.45)}
- .ml-page .ly-md .pt-acc__p[hidden]{display:none}
- .ml-page .ly-md .pt-acc__g{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* §7 pathways · swimlanes */
-.ml-page .ly-key{flex:0 1 420px;margin-bottom:4px}
-.ml-page .ly-key__l{margin:0 0 8px;font-size:14px;font-weight:700;color:#3a4c1f}
-.ml-page .ly-key ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.ml-page .ly-key li{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;margin:0;font-size:14.5px;line-height:1.4;color:#2e3647}
-.ml-page .ly-key .pt-lv{justify-self:start}
-.ml-page .ly-lanes{display:grid;gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .ly-lane{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 40px;align-items:center;margin:0;padding:0 32px 0 0;overflow:hidden}
-.ml-page .ly-lane__who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;align-self:stretch;padding:24px 24px 24px 28px;background:color-mix(in srgb,var(--c) 9%,#fff)}
-.ml-page .ly-lane__who h3{margin:0 0 6px;font-size:22px;line-height:1.2;color:#093257}
-.ml-page .ly-lane__who p{grid-column:1/-1;margin:4px 0 0;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-lane__track{padding:24px 0}
-.ml-page .ly-lane__track .gr-path__h{margin:0 0 14px}
-.ml-page .ly-lane__track ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px;padding:0;list-style:none}
-.ml-page .ly-lane__track li{position:relative;margin:0}
-.ml-page .ly-lane__track li:not(:last-child)::after{content:"";position:absolute;top:13px;left:40px;right:-8px;height:2px;background:color-mix(in srgb,var(--c) 30%,#fff)}
-.ml-page .ly-lane__a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#093257!important;text-decoration:none}
-.ml-page .ly-lane__a .pt-num{position:relative;z-index:1}
-.ml-page .ly-lane__c{font-size:15.5px;font-weight:700;line-height:1.35}
-.ml-page .ly-lane__a:hover .ly-lane__c{text-decoration:underline;text-underline-offset:3px}
-@container klw (max-width:1000px){.ml-page .ly-lane{grid-template-columns:minmax(0,1fr);padding:0}.ml-page .ly-lane__track{padding:0 24px 24px}}
-@container klw (max-width:640px){.ml-page .ly-key{flex:1 1 100%}.ml-page .ly-lane__track ol{grid-template-columns:minmax(0,1fr)}.ml-page .ly-lane__track li:not(:last-child)::after{display:none}
- .ml-page .ly-lane__a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.ml-page .ly-lane__a .pt-num{grid-row:1/3}.ml-page .ly-lane__a .pt-lv{justify-self:start}
- .ml-page .ly-lane__who{padding:20px 18px}.ml-page .ly-lane__track{padding:0 18px 20px}}
-
-/* §8 compare · comparison matrix: the row heads tinted and sticky, zebra rows */
-.ml-page .ly-matrix tbody th{background:#f6f0e6}
-.ml-page .ly-matrix tbody tr:nth-child(even) td{background:#fbf8f3}
-
-/* §9 skills · staggered numbered index (the right column half a row lower) */
-.ml-page .ly-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;column-gap:64px;margin:0 0 8px;padding:0;list-style:none}
-.ml-page .ly-ix{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 12px;margin:0;padding:24px 0;border-top:1px solid #ddd2c1}
-.ml-page .ly-ix:nth-child(odd){grid-column:1}.ml-page .ly-ix:nth-child(even){grid-column:2}
-.ml-page .ly-ix:nth-child(1){grid-row:1/3}.ml-page .ly-ix:nth-child(3){grid-row:3/5}.ml-page .ly-ix:nth-child(5){grid-row:5/7}
-.ml-page .ly-ix:nth-child(2){grid-row:2/4}.ml-page .ly-ix:nth-child(4){grid-row:4/6}.ml-page .ly-ix:nth-child(6){grid-row:6/8}
-.ml-page .ly-ix__n{font-family:"Source Serif 4",Georgia,serif;font-size:48px;font-weight:700;line-height:1;color:#093257}
-.ml-page .ly-ix__h{display:flex;align-items:center;gap:12px}
-.ml-page .ly-ix h3{margin:0;font-size:22px;line-height:1.2;color:#093257}
-.ml-page .ly-ix .pt-tag{margin:12px 0 0}
-.ml-page .ly-ix p{margin:10px 0 0;max-width:46ch;font-size:16px;line-height:1.55;color:#2e3647}
-@container klw (max-width:767px){.ml-page .ly-index{grid-template-columns:minmax(0,1fr)}.ml-page .ly-ix:nth-child(n){grid-column:1;grid-row:auto}.ml-page .ly-ix{grid-template-columns:56px minmax(0,1fr)}.ml-page .ly-ix__n{font-size:36px}}
-
-/* §10 applications · alternating-width tiles (7/5, 5/7, 7/5) */
-.ml-page .ly-alt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .ly-alt>li{margin:0}
-.ml-page .ly-alt>li:nth-child(4n+1),.ml-page .ly-alt>li:nth-child(4n){grid-column:span 7}
-.ml-page .ly-alt>li:nth-child(4n+2),.ml-page .ly-alt>li:nth-child(4n+3){grid-column:span 5}
-.ml-page .ly-alt ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-/* the wide tiles' bullets wrap less: more air between their two rows, so a row's two tiles end level (no dead foot) */
-@container klw (min-width:901px){.ml-page .ly-alt>li:nth-child(4n+1) ul,.ml-page .ly-alt>li:nth-child(4n) ul{row-gap:22px}}
-@container klw (max-width:900px){.ml-page .ly-alt>li:nth-child(n){grid-column:1/-1}}
-@container klw (max-width:560px){.ml-page .ly-alt ul{grid-template-columns:minmax(0,1fr)}}
-
-/* §11 Greek workplace · triptych: photo · ruled list · map card */
-.ml-page .ly-tri{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:32px;align-items:stretch}
-.ml-page .ly-tri__ph{position:relative;min-height:420px;border-radius:16px;overflow:hidden}
-.ml-page .ly-tri__ph picture,.ml-page .ly-tri__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .ly-tri__list{display:grid;align-content:space-between;margin:0;padding:0;list-style:none}
-.ml-page .ly-tri__list li{display:flex;align-items:flex-start;gap:14px;margin:0;padding:18px 0;border-top:1px solid #ddd2c1}
-.ml-page .ly-tri__list li:first-child{padding-top:4px;border-top:0}
-.ml-page .ly-tri__list h3{margin:2px 0 4px;font-size:19px;line-height:1.25;color:#093257}
-.ml-page .ly-tri__list p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-tri__map{display:flex;flex-direction:column;gap:16px;padding:22px;border-bottom:3px solid #039298}
-.ml-page .ly-stat{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid #ebe3d6}
-.ml-page .ly-stat b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;line-height:1;color:#093257}
-.ml-page .ly-stat span{font-size:15px;line-height:1.35;color:#5d626b}
-.ml-page .ly-tri__map .gr-lmap{flex-direction:column;align-items:flex-start;gap:12px;padding:0;margin-top:auto}
-.ml-page .ly-tri__map .gr-lmap .kti-map{width:180px;max-width:100%}
-.ml-page .ly-tri__map .gr-lmap ul{grid-template-columns:repeat(2,auto);column-gap:20px}
-@container klw (max-width:1100px){.ml-page .ly-tri{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .ml-page .ly-tri__map{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}.ml-page .ly-tri__map>*{flex:1 1 200px}
- .ml-page .ly-stat{padding-bottom:0;border-bottom:0}.ml-page .ly-tri__map .gr-lmap{flex-direction:row;align-items:center;margin-top:0}}
-@container klw (max-width:767px){.ml-page .ly-tri{grid-template-columns:minmax(0,1fr)}.ml-page .ly-tri__ph{display:none}}
-
-/* §12 practice · zig-zag media rows */
-.ml-page .ly-zzs{display:grid;gap:40px;margin:0;padding:0;list-style:none}
-.ml-page .ly-zz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center;margin:0}
-.ml-page .ly-zz:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.ml-page .ly-zz:nth-child(even) .ly-zz__ph{order:2}
-.ml-page .ly-zz__ph{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(3,41,73,.45)}
-.ml-page .ly-zz__ph picture,.ml-page .ly-zz__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .ly-zz__tx h3{margin:12px 0 20px;font-size:clamp(22px,2cqw,28px);line-height:1.2;color:#093257;text-wrap:balance}
-.ml-page .ly-zz dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:0}
-.ml-page .ly-zz dl>div{padding-top:14px;border-top:1px solid #c9d8e4}
-.ml-page .ly-zz dt{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;font-weight:700;color:#093257}
-.ml-page .ly-zz dd{margin:8px 0 0;font-size:15px;line-height:1.55;color:#2e3647}
-@container klw (max-width:900px){.ml-page .ly-zz,.ml-page .ly-zz:nth-child(even){grid-template-columns:minmax(0,1fr)}.ml-page .ly-zz:nth-child(even) .ly-zz__ph{order:0}.ml-page .ly-zz__ph{aspect-ratio:16/9}}
-@container klw (max-width:767px){.ml-page .ly-zz__ph{display:none}}
-@container klw (max-width:560px){.ml-page .ly-zz dl{grid-template-columns:minmax(0,1fr)}}
-
-/* §13 testimonials · lead quote + sidebar */
-.ml-page .ly-quotes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:stretch}
-.ml-page .ly-quotes__side{display:grid;gap:24px}
-.ml-page .ly-rv{display:flex;flex-direction:column;gap:14px;margin:0;padding:28px}
-.ml-page .ly-rv__q{display:block;height:28px;font-family:"Source Serif 4",Georgia,serif;font-size:64px;font-weight:700;line-height:.9;color:var(--c)}
-.ml-page .ly-rv blockquote{margin:0;padding:0;border:0;background:none;font-family:Inter,system-ui,sans-serif;font-size:16px;font-style:normal;line-height:1.6;color:#2e3647;quotes:none}
-.ml-page .ly-rv blockquote::before,.ml-page .ly-rv blockquote::after{content:none}
-.ml-page .ly-rv--lead{justify-content:center;gap:24px;padding:48px}
-.ml-page .ly-rv--lead .ly-rv__q{height:48px;font-size:112px}
-.ml-page .ly-rv--lead blockquote{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,2.1cqw,30px);line-height:1.4;color:#093257;text-wrap:pretty}
-.ml-page .ly-rv__by{display:flex;align-items:center;gap:14px;margin:auto 0 0}
-.ml-page .ly-rv--lead .ly-rv__by{margin-top:8px}
-.ml-page .ly-rv__logo{display:grid;flex:none;place-items:center;width:64px;height:48px;border:1px solid #ebe3d6;border-radius:10px;background:#fff}
-.ml-page .ly-rv__logo img{width:auto;height:auto;max-width:52px;max-height:38px}
-.ml-page .ly-rv__by b{display:block;font-size:16px;line-height:1.3;color:#093257}
-.ml-page .ly-rv__by small{display:block;font-size:14px;color:#5d626b}
-.ml-page .ly-more{justify-content:flex-start;margin-top:24px}
-@container klw (max-width:900px){.ml-page .ly-quotes{grid-template-columns:minmax(0,1fr)}.ml-page .ly-rv--lead{padding:32px 28px}}
-@container klw (max-width:480px){.ml-page .ly-rv,.ml-page .ly-rv--lead{padding:22px 18px}}
-
-/* §14 delivery · connected process ribbon (numbered stops on a dashed rail, U26), the navy split band under it */
-.ml-page .ly-ribbon{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:8px 0 32px;padding:0;list-style:none}
-.ml-page .ly-ribbon::before{content:"";position:absolute;top:21px;left:22px;right:calc((100% - 96px) / 5 - 22px);height:2px;background:repeating-linear-gradient(90deg,#b5a68e 0 8px,transparent 8px 14px)}
-.ml-page .ly-ribbon li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0}
-.ml-page .ly-ribbon__n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;border-radius:50%;background:color-mix(in srgb,var(--c) 85%,#000);box-shadow:0 0 0 6px #f6efe6;color:#fff;font-size:16px;font-weight:700}
-.ml-page .ly-ribbon h3{margin:0;font-size:20px;line-height:1.25;color:#093257}
-.ml-page .ly-ribbon p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
-@container klw (max-width:1000px){.ml-page .ly-ribbon{grid-template-columns:minmax(0,1fr);gap:20px}
- .ml-page .ly-ribbon::before{top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,#b5a68e 0 8px,transparent 8px 14px)}
- .ml-page .ly-ribbon li{display:grid;grid-template-columns:44px auto minmax(0,1fr);align-items:center;gap:4px 16px}
- .ml-page .ly-ribbon__n{grid-row:1/3;align-self:start;margin:0}.ml-page .ly-ribbon .pt-ic{grid-row:1/3;align-self:start}
- .ml-page .ly-ribbon h3{grid-column:3}.ml-page .ly-ribbon p{grid-column:3}}
-@container klw (max-width:480px){.ml-page .ly-ribbon li{grid-template-columns:44px minmax(0,1fr)}.ml-page .ly-ribbon .pt-ic{display:none}.ml-page .ly-ribbon h3,.ml-page .ly-ribbon p{grid-column:2}}
-
-/* §15 formats · alternating axis timeline (above / below one axis; vertical up to 1000px) */
-.ml-page .ly-axis{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto 56px auto;column-gap:16px;margin:8px 0 0;padding:0;list-style:none}
-.ml-page .ly-axis::before{content:"";grid-row:2;grid-column:1/-1;align-self:center;height:2px;background:#093257;opacity:.28}
-.ml-page .ly-fs{position:relative;display:flex;flex-direction:column;gap:10px;margin:0;padding:20px 20px 18px}
-.ml-page .ly-fs:nth-child(odd){grid-row:1;align-self:end}
-.ml-page .ly-fs:nth-child(even){grid-row:3;align-self:start}
-.ml-page .ly-fs:nth-child(1){grid-column:1/3}.ml-page .ly-fs:nth-child(3){grid-column:3/5}.ml-page .ly-fs:nth-child(5){grid-column:5/7}
-.ml-page .ly-fs:nth-child(2){grid-column:2/4}.ml-page .ly-fs:nth-child(4){grid-column:4/6}.ml-page .ly-fs:nth-child(6){grid-column:6/8}
-.ml-page .ly-fs::before{content:"";position:absolute;left:34px;width:2px;height:28px;background:var(--c)}
-.ml-page .ly-fs::after{content:"";position:absolute;left:29px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #f9f5ee}
-.ml-page .ly-fs:nth-child(odd)::before{top:calc(100% + 3px)}
-.ml-page .ly-fs:nth-child(odd)::after{top:calc(100% + 25px)}
-.ml-page .ly-fs:nth-child(even)::before{bottom:calc(100% + 1px);height:27px}
-.ml-page .ly-fs:nth-child(even)::after{bottom:calc(100% + 22px)}
-.ml-page .ly-fs__h{display:flex;align-items:center;gap:12px}
-.ml-page .ly-fs__h h3{margin:0;font-size:19px;line-height:1.2;color:#093257}
-.ml-page .ly-fs__h b{display:block;margin-top:2px;font-size:14.5px;font-weight:700;color:#5d626b}
-.ml-page .ly-fs__h b small{font-weight:600}
-.ml-page .ly-fs p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-fs strong{color:#093257}
-.ml-page .ly-fs__c .pt-chip{margin:2px 6px 2px 0}
-.ml-page .ly-fs__k{display:flex;align-items:flex-start;gap:8px}
-@container klw (max-width:1000px){.ml-page .ly-axis{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:16px;padding-left:40px}
- .ml-page .ly-axis::before{position:absolute;top:8px;bottom:8px;left:11px;width:2px;height:auto}
- .ml-page .ly-fs:nth-child(n){grid-column:1;grid-row:auto;align-self:auto}
- .ml-page .ly-fs:nth-child(n)::before{top:34px;bottom:auto;left:-29px;width:28px;height:2px}
- .ml-page .ly-fs:nth-child(n)::after{top:29px;bottom:auto;left:-35px}}
-@container klw (max-width:480px){.ml-page .ly-axis{padding-left:28px}.ml-page .ly-axis::before{left:5px}.ml-page .ly-fs:nth-child(n)::before{left:-23px;width:22px}.ml-page .ly-fs:nth-child(n)::after{left:-29px}.ml-page .ly-fs{padding:18px 16px}}
-
-/* §16 standard vs customised · centre-spine comparison + the split strip of the five ways */
-.ml-page .ly-spine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;overflow:hidden;border-bottom:3px solid #093257}
-.ml-page .ly-spine__col{padding:28px 32px 30px}
-.ml-page .ly-spine__col+.ly-spine__col{border-left:1px solid #e6e0d6}
-.ml-page .ly-spine__h{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-bottom:18px;border-bottom:2px solid var(--c)}
-.ml-page .ly-spine__h h3{margin:0;font-size:22px;line-height:1.2;color:#093257}
-.ml-page .ly-spine ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.ml-page .ly-spine li{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:16px;line-height:1.5;color:#2e3647}
-.ml-page .ly-spine li b{color:#093257}
-.ml-page .ly-ways{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px 48px;align-items:center;margin-top:32px;padding-top:32px;border-top:1px solid #c9d8e4}
-.ml-page .ly-ways__t{margin:0 0 16px;font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;line-height:1.2;color:#093257}
-.ml-page .ly-ways__r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
-.ml-page .ly-ways__r li{margin:0}
-.ml-page .ly-ways__r .pt-wb__c{box-shadow:0 0 0 6px #e9f0f6,0 10px 20px -10px var(--c)}
-.ml-page .ly-ways__r h4{margin:14px 0 4px;font-size:18px;line-height:1.25;color:#093257}
-.ml-page .ly-ways__r p{margin:0;font-size:15px;line-height:1.45;color:#5d626b}
-@container klw (max-width:1100px){.ml-page .ly-ways{grid-template-columns:minmax(0,1fr)}}
-@container klw (max-width:900px){.ml-page .ly-spine{grid-template-columns:minmax(0,1fr)}.ml-page .ly-spine__col+.ly-spine__col{border-top:1px solid #e6e0d6;border-left:0}.ml-page .ly-ways__r{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .ly-ways__r{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .ly-spine__col{padding:22px 18px}}
-
-/* §17 facilitators · statement + icon list */
-.ml-page .ly-stmt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
-.ml-page .ly-stmt .klw-head{margin-bottom:0}
-.ml-page .ly-stmt__q{flex-direction:column;align-items:flex-start;gap:12px;margin:28px 0 0;padding-left:20px;border-left:3px solid #db4f35;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,1.9cqw,26px);line-height:1.45;color:#093257;text-align:left}
-.ml-page .ly-stmt__q .gr-sprig:last-child{display:none}
-.ml-page .ly-icl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;margin:0;padding:8px 0 0;list-style:none}
-.ml-page .ly-icl li{display:flex;align-items:flex-start;gap:16px;margin:0}
-.ml-page .ly-icl h3{margin:2px 0 4px;font-size:19px;line-height:1.25;color:#093257}
-.ml-page .ly-icl p{margin:0;font-size:15px;line-height:1.5;color:#2e3647}
-@container klw (max-width:900px){.ml-page .ly-stmt{grid-template-columns:minmax(0,1fr)}}
-@container klw (max-width:560px){.ml-page .ly-icl{grid-template-columns:minmax(0,1fr);gap:24px}}
-
-/* §18 insights · editorial columns with rules */
-.ml-page .ly-cols{column-count:3;column-gap:56px;column-rule:1px solid #ddd2c1;margin:0;padding:0;list-style:none}
-.ml-page .ly-cols li{display:block;margin:0 0 32px;break-inside:avoid}
-.ml-page .ly-cols .pt-ic{margin-bottom:12px}
-.ml-page .ly-cols h3{margin:0 0 8px;font-size:20px;line-height:1.25;color:#093257;text-wrap:balance}
-.ml-page .ly-cols p{margin:0;font-size:15.5px;line-height:1.6;color:#2e3647}
-@container klw (max-width:900px){.ml-page .ly-cols{column-count:2}}
-@container klw (max-width:560px){.ml-page .ly-cols{column-count:1}}
-
-/* §19 related · directory index */
-.ml-page .ly-dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;margin:0;padding:0;list-style:none;border-top:1px solid #ddd2c1}
-.ml-page .ly-dir li{margin:0;border-bottom:1px solid #ddd2c1}
-.ml-page .ly-dir__a{display:flex;align-items:flex-start;gap:14px;height:100%;padding:22px 8px 20px;color:inherit!important;text-decoration:none;transition:background .2s}
-.ml-page .ly-dir__a h3{margin:2px 0 4px;font-size:19px;line-height:1.25;color:#093257}
-.ml-page .ly-dir__a p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#2e3647}
-.ml-page .ly-dir__a em{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-style:normal;font-weight:700;color:#1660a8}
-.ml-page .ly-dir__a:hover{background:rgba(255,255,255,.65)}
-.ml-page .ly-dir__a:hover h3{text-decoration:underline;text-underline-offset:4px}
-@container klw (max-width:900px){.ml-page .ly-dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .ly-dir{grid-template-columns:minmax(0,1fr)}}
-
-/* §20 CTA · mirrored split: a framed photo left inside the navy band, the copy right */
-.ml-page .ly-cta{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
-.ml-page .ly-cta__ph{position:relative;align-self:stretch;min-height:360px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 50px -30px rgba(0,0,0,.6)}
-.ml-page .ly-cta__ph picture,.ml-page .ly-cta__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .ly-cta__tx h2{margin-left:0;margin-right:0}
-.ml-page .ly-cta__tx>p{margin-left:0;margin-right:0}
-.ml-page .ly-cta__tx .klw-eyebrow{justify-content:flex-start}
-.ml-page .ly-cta__tx>.pt-serv{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
-@container klw (max-width:767px){.ml-page .ly-cta{grid-template-columns:minmax(0,1fr)}.ml-page .ly-cta__ph{display:none}}
-@container klw (max-width:900px){.ml-page .ly-cta__tx>.pt-serv{grid-template-columns:minmax(0,1fr)}}
-
-/* §21 FAQ · sticky side heading, one column of questions */
-.ml-page .ly-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 56px;align-items:start}
-.ml-page .ly-faq__side{position:sticky;top:96px}
-.ml-page .ly-faq__side .klw-head{margin-bottom:0}
-.ml-page .ly-faq__ask{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;margin-top:28px;text-align:left}
-.ml-page .ly-faq__list{display:grid;gap:12px}
-.ml-page .ly-faq__list .klw-faq{margin:0}
-@container klw (max-width:900px){.ml-page .ly-faq{grid-template-columns:minmax(0,1fr)}.ml-page .ly-faq__side{position:static}}
-
-/* the enquiry · panel-left split: the navy panel narrow on the left, the form card wide (U28: one height) */
-@container klw (min-width:1001px){.ml-page .gr-req .kaf-req__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.ml-page .gr-req .kaf-req__side{order:-1}}
-"""
-
 JS = r"""<script>
 (function(){
 if(window.mlInit)return;window.mlInit=1;
@@ -2282,7 +1884,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* the catalogue accordion: one area open at a time */
 var its=[].slice.call(document.querySelectorAll('.ml-page .pt-acc__it'));
 its.forEach(function(it){it.querySelector('.pt-acc__h').addEventListener('click',function(){var open=!it.classList.contains('is-open');
- if(!open&&getComputedStyle(it).display==='contents')return;/* the master-detail rail (Tweaks 1): one area always open */
  its.forEach(function(o){var on=o===it&&open;o.classList.toggle('is-open',on);o.querySelector('.pt-acc__h').setAttribute('aria-expanded',on?'true':'false');o.querySelector('.pt-acc__p').hidden=!on;});});});
 })();
 (function(){
@@ -2307,7 +1908,7 @@ ZONE = ["olive", "sky", "coral", "teal"]   # the map's pins, one per region of m
 MAPCSS = ks.map_css("ml", ZONE, land="#E7DFD2", edge="#B5A68E", text="#093257")
 for k, v in {"olive": "#52671C", "sky": "#004A80", "coral": "#DB4F35", "teal": "#039298"}.items():
     MAPCSS = MAPCSS.replace(f"var(--{k})", v)
-CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR + LY).replace("__MASK__", MASK) \
+CSS = (REFCSS + to_greece(NG) + ca.css(".ml-page") + MAPCSS + GR).replace("__MASK__", MASK) \
     .replace("__KEY_NAVY__", key_url("#093257")).replace("__KEY_CORAL__", key_url("#F2B94B")).replace("__KEY_WHITE__", key_url("#FFFFFF"))
 assert "__" not in re.sub(r"__[a-z]", "", CSS) or "__KEY" not in CSS and "__MASK__" not in CSS, "a placeholder left in the CSS"
 assert "#colophon{display:none" not in CSS, "the site's own footer stays (Q8)"

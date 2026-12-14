@@ -48,14 +48,7 @@ look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired dec
   statistics, the brochure band, the logo / top bar and the mock-up footer, section numbers.
 - **Map:** the mock-ups show a small Greece map with 4 pins in §11 (open question 3).
 
-## Section layouts (Tweaks 1, 2026-12-14: the user's layout redesign, composition only)
-The page no longer follows the mock-ups' layouts: every section has its own pattern (the table in `review-notes.md` →
-Tweaks 1, built by the `LY` layer of `build-page.py`). Order: hero · what · journey · problems · featured · catalogue ·
-pathways · compare · skills · applications · local · practice · testimonials · delivery · formats · custom · facilitators ·
-insights · related · CTA · FAQ · enquiry. Pacing 48px, dense sections 32px, statement sections 64px. The CTA's photo is
-now a framed panel on the left (the hero bleeds right). The table below is where each section's parts came from.
-
-## Section looks (from the mock-ups; the parts each section holds)
+## Section looks (from the mock-ups)
 | § | Look |
 |---|---|
 | 1 hero | light: eyebrow, serif H1 in two lines, bold subtitle, intro, 2 buttons; photo right; 4 fact tiles in a white strip under it |

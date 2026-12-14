@@ -1,68 +1,10 @@
 # Greece · Leadership mother page · review notes
 
-## Tweaks 1 · layout redesign (2026-12-14, session *MP Leadership Training · Tweaks 1*)
-The user's list, one item: *"Redesign the LAYOUT of this page — not its visual design."* KEEP the palette and each
-colour's role, the type (families, weights, scale, line-heights), the spacing scale, radii, shadows, borders, dividers,
-the icon style, the button / input / card styling, the copy's tone and words. CHANGE the section structure and order, the
-grid and alignment ("break the centered-everything pattern"), how content is grouped, the image placement and scale, the
-vertical pacing. **Every section a different layout pattern**; no new colours, fonts or components; responsive and
-accessible; the plan listed before coding (it was, in chat).
-
-Done in the builder (the page had no tweaks since its build, so the builder was re-pasted: `kti.elPut`): every section's
-HTML re-composed from the same parts, and a new last CSS layer `LY` (composition only) after the Greece layer `GR`.
-**Order:** the journey moved up after "What it builds", the example programmes beside the reviews, the FAQ after the CTA
-(CTA → FAQ → enquiry, D9's order). **Backgrounds** re-dealt for the new order (U37: never two of a kind in a row);
-**card bands** still in problems · skills · formats (U39). **Pacing:** 48px sections, 32px for the dense catalogue and
-compare, 64px for facilitators, testimonials and the CTA (phones 32 / 24 / 48).
-
-| § | Section | Layout pattern |
-|---|---|---|
-| 1 | Hero | split-screen bleed: the copy + a ruled 2 × 2 fact grid left, the photo the full height off the right edge |
-| 2 | What it builds | editorial long-form (serif lede) 7/12 + a spec card 5/12 (4 numbered capabilities); the 6 facts a ruled label / value sheet |
-| 3 | Journey (was §8) | ascending staircase: the 5 stages climb left to right; the outcomes a ruled 3 × 2 tick list (sideways steps on tablets) |
-| 4 | Problems | problem / remedy ledger: one tray, 6 ruled rows, the problem left, the remedy and its course right |
-| 5 | Featured | staggered bento: 4 columns, wide · narrow · narrow, then narrow · narrow · wide (icon beside the text in the wide ones) |
-| 6 | Catalogue | master–detail: the areas a side rail, the open area's courses in a panel (one always open; an accordion ≤900px) |
-| 7 | Pathways | swimlanes: a tinted profile cell + the 3-step track across; the level legend a key beside the heading |
-| 8 | Compare | comparison matrix: the table, tinted row heads, zebra rows (stacked cards ≤900px, as before) |
-| 9 | Skills | staggered numbered index: 2 ruled columns, the right half a row lower, big serif numerals, no cards; the band |
-| 10 | Applications | alternating-width tiles: rows 7/5 · 5/7 · 7/5, bullets in two columns |
-| 11 | Greek workplace | triptych: a tall photo · the 4 points as a ruled list · a map card with the two big figures |
-| 12 | Practice (was §17) | zig-zag media rows: the photo on alternate sides (3:2), the 4 labelled rows 2 × 2 |
-| 13 | Testimonials (was §16) | lead quote + sidebar: the first review a large serif pull quote, the other two stacked |
-| 14 | Delivery | connected process ribbon: 5 numbered stops on a dashed rail, open text (no boxes); the navy "What you can expect" band |
-| 15 | Formats | alternating axis timeline: the 6 formats above / below one axis, shortest to longest (vertical ≤1000px); the band |
-| 16 | Standard vs customised | centre-spine comparison in one tray; the 5 ways a split strip (label + outline button left, the ways right) |
-| 17 | Facilitators | statement + icon list: the promise a large serif statement (coral rule) left, the 6 criteria in 2 columns right |
-| 18 | Insights | editorial columns: 3 newspaper columns with rules |
-| 19 | Related | directory index: a ruled link list in 3 columns |
-| 20 | CTA (was §21) | mirrored split: a framed photo LEFT inside the navy band (the hero bleeds right, U33), the copy right |
-| 21 | FAQ (was §20) | sticky side heading + one column of the 10 questions |
-| — | Enquiry | panel-left split: the navy panel 5/12 left, the form card 7/12 right (one height, U28); the form first on phones |
-
-Words unchanged. Three labels kept from the parts they came from: the formats table's column names now read
-**"Best for:"** before each line; the 5 ways keep their heading "How we tailor every course"; the stage numbers
-show as "Stage 1–5" (the old numbered circles).
-
-Saves: `kti.elPut` 22cea00718d1709c → 69779763d5d292e8 (first pass) → 0894aad5ead14dfa (formats stems as pseudo-elements,
-applications bullets two columns) → 3bf62c1a62637730 (CTA service points one column on phones, applications row gap) →
-**269d72aca2bc1f81** (CTA service points one column ≤900px). Draft only; live page 5705 untouched.
-Checks: `kti.report` (preview, signed in): one H1, 10 FAQs closed, form 9422 + reCAPTCHA, only contact@knowlesti.sg, no
-`<p>` added, no duplicate ids, 46 / 46 page links 200 (the first run's 522s were the server, gone on the re-run).
-`kti.layoutAt` **clean** at 320 / 375 / 768 / 1440 / 1920 (no sideways scroll, spill, text out of its box, dead space,
-uneven rows or text starts); the catalogue rail tested (one area always open, `aria-expanded` follows).
-
-**Photo slots changed shape** (Stage 4 prompts): IMG-01 ~6:5–3:2, IMG-02 ~4:5, IMG-03–05 3:2, BG-02 ~5:6 →
-`section-map.md` → Photos updated.
-
-**Written down:** `DESIGN.md` → Section layouts (this product's look on this site: the new table replaces the mock-up
-layout table); this file. **One-off**, not a rule: the redesign is this page's (say "rule" to make any pattern a default
-for other leadership pages). The corporate mother page (`/motherpages-corporate`) reads `NG`, `FIXED` and the names from this
-builder, not the `LY` layer, so this layout does **not** reach it (Greece has no corporate mother page job yet).
-
-**Still open** (defaults in use):
-1. **Greece map borders**: default as drawn (4 pins: Athens, Thessaloniki, Patras, Heraklion) → `DOMAIN.md`.
-2. **CTA layout**: since Tweaks 1 a framed photo left, the copy right (was: copy left, photo right) → `DESIGN.md`.
+## Tweaks 1 · layout redesign, undone (2026-12-14, session *MP Leadership Training · Tweaks 1*)
+The user asked for a layout-only redesign (every section a different pattern); it was built and saved on the draft
+(commit dfe9295, last sha 269d72aca2bc1f81), then the user said *"Undo everything."*: the commit is reverted (builder,
+`DESIGN.md`, `section-map.md` as before) and the Stage 2 page re-pasted, sha **22cea00718d1709c**, identical to the build.
+Nothing written as a rule. The draft is as the Stage 2 notes below describe.
 
 ## Stage 2 · first build (2026-12-14, session *MP Leadership Training · 2 Build*)
 Draft **9423** (`leadership-training-courses-in-greece-draft`), sha `22cea00718d1709c`; live 5705 untouched. Elementor:
