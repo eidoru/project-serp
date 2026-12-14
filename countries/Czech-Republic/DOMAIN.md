@@ -80,7 +80,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake: Stage 0 done 2026-12-14; Stage 1 waits for the user's answer on the 2026-12-10 rebuild of 5823 |
+| Status | done 2026-12-14: no job (user, at the Stage 0 checkpoint: the 2026-12-10 rebuild of 5823 stays as the page; no section map, no draft) |
 | Page title (= H1) | Leadership Training Courses in Czech Republic |
 | Live page URL | https://cz.knowlesti.com/leadership-training-courses-in-czech-republic/ |
 | Live post ID | **5823** (publish, slug `leadership-training-courses-in-czech-republic`, modified 2026-12-10T06:02:21, 21 revisions, rawSha `d4751d71043ab7f7`; read 2026-12-14); never edited until the user says "push to live" |
@@ -99,5 +99,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-14 (user, after Stage 0, asked how to go on given the 2026-12-10 rebuild of the live page on these mock-ups):
+  **"Stop: page is done"**. No section map, no draft; live 5823 is left as it is. Form 9300 stays in Forminator, on no
+  page. A later leadership job here starts from this part (the backup in `live-page.json` is from 2026-12-14).
 
 ---
