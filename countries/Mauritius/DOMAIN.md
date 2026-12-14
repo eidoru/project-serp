@@ -168,7 +168,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-14 |
+| Status | done 2026-12-14 |
 | Page title (= H1) | Corporate Training Courses in Mauritius |
 | Live page URL | https://mauritius.knowlesti.com/corporate-training-courses-in-mauritius/ |
 | Live post ID | **44** (publish, title "Corporate Training Courses in Mauritius", slug `corporate-training-courses-in-mauritius`, modified 2026-08-06, 127 revisions, rawSha `7862816e0d320322`; read 2026-12-08); never edited until the user says "push to live". A stray draft **24536** with the same title exists (built outside this project; left alone) |
@@ -182,8 +182,8 @@ otherwise; note any other answer here with its date.
 | Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-08): the same course set as Seychelles and Nigeria, so Seychelles' names and category lines are used; checked against the backup (every tab's links match) |
 | Look | **the Mauritius leadership draft 31314** (user, 2026-12-08: *"copy the style of leadership draft for mauritius"*): its sections' own parts, palette, five-colour line, card bands and in-page global footer, read at build time from `motherpages-leadership/build-page.py` (`motherpages-corporate/DESIGN.md`) |
 | Map | none (as the leadership draft: its §11 is a photo, 4 cards and 2 tiles; 2026-12-08) |
-| Final images | prompts written 2026-12-14 (`motherpages-corporate/image-prompts.md`: IMG-01 hero 2400×1800 · IMG-02 local 2400×1600 · BG-01 CTA 2400×1350); waiting for the upload. They go on **live 44** (the draft is in the trash) |
-| Featured image · Yoast | live 44: no featured image; Yoast title "Corporate Training Courses in Mauritius", description set, keyphrase empty (2026-12-08) |
+| Final images | **in on live 44** 2026-12-14 (`kti.finalPhotos`, sha 26aee6d43ca8f8ec → f5371d89d75bfc56, flushed): IMG-01 hero **31546** `corporate-training-mauritius-hero-464yoh.webp` 2400×1800 · IMG-02 local **31545** `…-local-464yoh.webp` 2400×1600 · BG-01 CTA **31544** `…-cta-464yoh.webp` 2400×1350; Media Library alt text set; prompts in `motherpages-corporate/image-prompts.md` |
+| Featured image · Yoast | live 44: featured image **31546** (the hero, 2026-12-14; og:image follows it); Yoast title "Corporate Training Courses in Mauritius", description set, keyphrase empty (2026-12-08) |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

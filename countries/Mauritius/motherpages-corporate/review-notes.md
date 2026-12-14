@@ -3,6 +3,20 @@
 Signed off: 2026-12-14 (user: *"Start photo session"*, the layout as pushed, live 44 sha 26aee6d43ca8f8ec). Settled at
 sign-off: nothing was still open (the stand-ins are replaced at Stage 4).
 
+## Stage 4 · final photos (2026-12-14, same session) · live 44, sha 26aee6d43ca8f8ec → **f5371d89d75bfc56**
+
+User: *"I've uploaded the images."* The 3 `.webp` files came back at the prompted sizes (names with ChatGPT's `-464yoh`
+suffix, uploaded so); looked at before the save: no text, the people and faces where the prompts put them.
+- `check-photos.py --map` (its only error: another country's stray file, `countries/Taiwan/map/taiwan-map-preview.png`)
+  → bridge key `mauritius-motherpages-corporate-images` → `kti.finalPhotos(44, …)`: IMG-01 → 31546, IMG-02 → 31545,
+  BG-01 → 31544 swapped (src, size, alt), Media Library alt text set, featured image 31546, 0 stand-ins left, flushed.
+- **Final check** (`kti.report` logged out, 5 widths): HTTP 200, one H1, 10 FAQs closed, 0 stand-ins / placeholders,
+  contact@knowlesti.sg only, no form, description 139, og:image = the new hero; no broken image; 2 photos + 1 backdrop
+  shown from 768 up, none on phones; layout as before (only the two *differs on purpose* items). **Links:** the burst got
+  139 × 520/522 (Cloudflare, as on 2026-12-08), none 404; 5 of them re-fetched one at a time → all 200. The save changed
+  no link.
+- `retro.md` written. Status `done 2026-12-14`.
+
 ## Stage 4 · prompts (2026-12-14) · session *MP Corporate Training · 3 Photos* · live 44, sha 26aee6d43ca8f8ec
 
 The draft 31495 is in the trash, so the photos go straight onto **live 44** (`kti.finalPhotos(44, …)`, then `kti.elFlush`).
