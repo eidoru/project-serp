@@ -159,7 +159,7 @@ def catchip(c, short=True):
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos; DOMAIN.md → Stand-in images)
 PHOTOS = {"IMG-01": ("2026/11/lisbon_waterfront_business_meeting.webp", 6642, 1672, 941),                 # §1 hero
           "IMG-02": ("2026/11/porto_riverside_panorama_with_dom_luis_i_bridge.webp", 6644, 1672, 941),    # §11 Portugal context
-          "BG-01": ("2026/11/porto_riverside_executive_meeting.webp", 6643, 1672, 941)}                   # §21 CTA, right
+          "BG-01": ("2026/12/corporate-training-portugal-cta-g9yeh4.webp", 9507, 2400, 1350)}           # §21 CTA, right: FINAL photo (2026-12-14; was stand-in 6643)
 LOGO = L["LOGO"]   # §16: the knowlesti.sg reviewers' logos, as the leadership draft shows them
 
 

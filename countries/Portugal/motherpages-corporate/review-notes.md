@@ -103,3 +103,8 @@ the top edge, no dark navy gradient blending into it."*
 - `kti.edit` on 59 (expectSha 24ffc102b538d81e) → **cec87ff4368ebf7c**, flushed; served page checked at 1440 (photo top 0,
   mask none); `kti.layoutAt` 375 / 768 / 1440: clean but the known 768 footer dead space.
 - Written: `DESIGN.md` (CTA photo line), builder `OWN` (§21 rule). Sorted as this page's look (one-off); say "rule" to make it one.
+- Follow-up (user, 2026-12-14: *"I uploaded a new CTA image. corporate-training-portugal-cta-g9yeh4.webp. Use it."*): the
+  final BG-01 photo (media **9507**, 2400 × 1350) replaces stand-in 6643 in §21 by `kti.finalPhotos` (that slot only; alt
+  from `image-prompts.md`, also set on the media item; focus `65% 55%` kept) → **d2b5d73d99ec2de5**, flushed. Served page:
+  the new file at 2400 × 1350, the facilitator clear at 1440; `kti.layoutAt` 375 / 768 / 1440 clean but the known 768
+  footer. Still stand-ins: IMG-01 (6642), IMG-02 (6644) until Stage 4; featured image not set (it takes IMG-01).

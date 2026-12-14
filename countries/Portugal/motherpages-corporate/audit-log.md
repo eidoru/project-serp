@@ -12,3 +12,4 @@
 | 8 | 2026-12-08 | 3 | Draft 9469 moved to the trash (user: "move the draft to trash"; not deleted permanently); later rounds edit live 59 | nothing (draft trashed) |
 | 9 | 2026-12-14 | 3 | Tweaks 2: §21 CTA photo starts at the band top, top fade removed (the §1 hero had none); `kti.edit` 59 → **cec87ff4368ebf7c**, flushed; layoutAt 375/768/1440 clean (768 footer known) | **live** 59, sha cec87ff4368ebf7c |
 | 10 | 2026-12-14 | 4 | Signed off (user: "start photo session"); slots measured on live 59 (sha cec87ff4368ebf7c, draft trashed); `image-prompts.md` written (code g9yeh4): hero 3:2 · Porto 1:1 · CTA 16:9; DOMAIN Photo style | nothing |
+| 10 | 2026-12-14 | 3 | Tweaks 2 follow-up: final CTA photo BG-01 (media 9507, corporate-training-portugal-cta-g9yeh4.webp) for stand-in 6643, alt set; `kti.finalPhotos` 59 → **d2b5d73d99ec2de5**, flushed; layoutAt 375/768/1440 clean (768 footer known); 2 stand-ins left | **live** 59, sha d2b5d73d99ec2de5 |
