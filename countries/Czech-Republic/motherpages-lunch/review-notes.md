@@ -1,5 +1,17 @@
 # Czech Republic · Lunch mother page · review notes
 
+## Tweaks 4 (2026-12-14), live 86 at **b9fb3f3140bb2f77**: library search bar options (nothing saved yet)
+User: *"Can you redesign the search bar in mlt-topics?"* A redesign item with no replacement named, so three options.
+Page 86 is live and the draft is trashed, so the options are **in the browser pane's page tab only** (DOM, not saved;
+a reload removes them), above the saved bar, each working (it drives the saved search; ✕ clears, the count follows):
+- **A · Spotlight:** a navy band with a soft glow; one centred pill field (720px, 60px tall) with a magnifier, a `/`
+  key hint (pressing `/` jumps to it), a ✕ and a round gold search button; "Showing 1–12 of 232 talks" centred under it.
+- **B · Light card:** no navy band: a white card with a red left edge; a pale grey field that turns white with a navy
+  border on focus; on the right, behind a divider, the match count in Merriweather ("232 talks · showing 1–12").
+- **C · Editorial:** the navy band; a gold "Find a talk" eyebrow, a serif italic prompt "What should your team learn
+  next?" on a thin white line that fills gold on focus; the count as a large gold Merriweather figure on the right.
+Phones: A and C stack; B puts the count under the field. Checked: "negotiat" in C → 2 talks in every option, ✕ → 232.
+
 ## Push 1 (2026-12-14): draft 9302 → live 86, sha **b9fb3f3140bb2f77**
 User: *"push — push the draft to the live page"* (no sign-off given, so none is recorded; Stage 4 still open).
 `kti.page`: draft 9302 = b9fb3f31 (the last audit row), live 86 rawSha 96f15614 = the backup's. `kti.push(9302, 86)`:
