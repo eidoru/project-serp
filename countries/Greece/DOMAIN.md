@@ -118,7 +118,7 @@ otherwise; note any other answer here with its date.
 | Theme | **the mock-ups' own look** (product default 2): Plus Jakarta Sans 800 + Inter, Aegean navy `#00305A`, orange `#F66C00` (large text and icons; `#B84F00` small), teal, olive, coral, gold accents, near-white page and pale sky `#E3F2FC` bands; a light Greek layer (meander, olive sprigs) as the leadership page (section map question 2) → `motherpages-lunch/DESIGN.md`. Differs from the leadership draft 9423 (Source Serif 4 heads, cream page, coral buttons) |
 | Map | none (the lunch mock-ups show no map, 2026-12-14) |
 | Published figures | home page (2026-12-14): "1500+ Courses", "500+ Organisations", "20+ Locations Across Greece", "Onsite / virtual / blended", FAQ "Lunch talks are shorter sessions of 30 to 120 minutes" and "Groups of 1 to 25 participants"; the hub: 232 talks, "60 minutes long", longer 2, 3 or 4 hours, +65 6714 6663. "50,000+ professionals trained" is published nowhere |
-| Stand-ins (this page) | hero **62** (`2024/04/Corporate-Lunch-and-Learn-Lunch-Time-Talks-Greece.png`, 2560×1707: five colleagues over lunch in a café, no text) · facts backdrop **7006** (the Acropolis above Athens at golden hour, 1915×821); neither is on the leadership draft 9423 (2026-12-14) |
+| Stand-ins (this page) | hero **7052** (`2026/11/corporate-training-courses-in-greece-hero.webp`, 1800×1200: a team session with the Acropolis through the window; Tweaks 1, 2026-12-14, was 62, a café lunch) · facts backdrop **7006** (the Acropolis above Athens at golden hour, 1915×821); neither is on the leadership draft 9423 (2026-12-14) |
 | Final images | |
 | Featured image · Yoast | live 36: no featured image; Yoast title, description, keyphrase empty (2026-12-14) |
 

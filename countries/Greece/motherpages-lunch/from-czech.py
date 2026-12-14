@@ -62,9 +62,12 @@ sub1(f'href="{CZ}/" target="_blank" rel="noopener">cz.knowlesti.com</a>',
 # ---- 3 · photos: the Czech stand-ins -> the Greek ones (DOMAIN.md → Stand-ins: hero 62, facts 7006)
 P62 = "2024/04/Corporate-Lunch-and-Learn-Lunch-Time-Talks-Greece"
 P7006 = "2026/11/customized-corporate-training-greece-athens-golden-hour"
+P7052 = "2026/11/corporate-training-courses-in-greece-hero"
 PHOTOS = {
-    "IMG-01": (62, P62 + ".png", 2560, 1707, [(f"{P62}-768x512.png", 768), (f"{P62}-1024x683.png", 1024),
-               (f"{P62}-1536x1024.png", 1536), (f"{P62}-2048x1366.png", 2048), (P62 + ".png", 2560)]),
+    # IMG-01: 7052, a team session with the Acropolis through the window (Tweaks 1 follow-up, user 2026-12-14: "Find a
+    # better hero image, one that is associated with Greece"; was 62, a café lunch with no Greek setting)
+    "IMG-01": (7052, P7052 + ".webp", 1800, 1200, [(f"{P7052}-768x512.webp", 768), (f"{P7052}-1024x683.webp", 1024),
+               (f"{P7052}-1536x1024.webp", 1536), (P7052 + ".webp", 1800)]),
     "BG-02": (7006, P7006 + ".webp", 1915, 821, [(f"{P7006}-768x329.webp", 768), (f"{P7006}-1024x439.webp", 1024),
               (f"{P7006}-1536x659.webp", 1536), (P7006 + ".webp", 1915)]),
 }
@@ -77,7 +80,7 @@ for slot, (mid, path, w, h, sizes) in PHOTOS.items():
     t = re.sub(r'srcset="[^"]+"', 'srcset="' + ", ".join(f"{GR}/wp-content/uploads/{p} {sw}w" for p, sw in sizes) + '"', t)
     t = re.sub(r'width="\d+" height="\d+"', f'width="{w}" height="{h}"', t)
     out = out[:m.start()] + t + out[m.end():]
-sub1("object-fit:cover;object-position:88% 30%", "object-fit:cover;object-position:58% 42%")   # IMG-01: the table
+sub1("object-fit:cover;object-position:88% 30%", "object-fit:cover;object-position:0% 40%")   # IMG-01: the Acropolis window left, the team right
 
 # ---- 4 · the form and the words (Greece section-map.md, approved 2026-12-14, where the sections match)
 WORDS = [
@@ -298,6 +301,11 @@ out = out[:i] + LAYER2 + out[i:]
 sub1(".mlt-page .mlt-hpX--a::before{content:\"\";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--czblue),var(--navy))}\n"
      ".mlt-page .mlt-hpX--a::after{content:\"\";position:absolute;left:24px;right:24px;top:10px;height:14px;background:"
      + KEY("%230D5EAF") + " repeat-x 0 50%/20px 14px;opacity:.22;pointer-events:none}", "")
+
+# ---- 10 · Tweaks 1 follow-up (user, 2026-12-14: "Make the icon backgrounds flat in the area cards in the hero"): the
+#           hero tiles' icon squares one solid area colour, no gradient, no inner highlight or drop shadow
+sub1(".mlt-page .mlt-icB .mlt-aic{border-radius:16px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 72%,#fff) 0%,var(--tone) 48%,color-mix(in srgb,var(--tone) 72%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -10px color-mix(in srgb,var(--tone) 70%,#000)}",
+     ".mlt-page .mlt-icB .mlt-aic{border-radius:16px;color:#fff;background:var(--tone);box-shadow:none}")
 
 left = re.findall(r"(?i).{40}(?:czech|prague|cz\.knowlesti|9301|6640|6639|merriweather|castle-and-bridge|cz-cct).{30}", out)
 assert not left, left[:5]

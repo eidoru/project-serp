@@ -101,3 +101,6 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
   Aegean sailing boat (business) · Athena's owl (learning) · olive branch (well-being) · temple front (HR) · amphora
   (sales); 24-grid line glyphs, stroke 1.8 (1.6 in the 44px card heads), soft `.f` fills, solid leaves. The enquiry side
   card has **no top decoration** (no edge, no meander); its navy foot keeps the white meander.
+- **Tweaks 1 follow-ups (user, 2026-12-14):** the hero area cards' icon squares are **flat** (one solid area colour, no
+  gradient or shadow). Hero stand-in **7052** (a team session with the Acropolis through the window, `object-position:0%
+  40%`) replaces 62: the hero photo must say Greece.

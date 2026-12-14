@@ -68,9 +68,22 @@ decoration at the top of the side card in the enquiry section."*
 Checks: `check-page.py` OK · lint OK on all three saves · `layoutAt` signed in clean at 6 widths · looked at 1440 (hero
 tiles, library on Business and on Learning, facts rows, side card) · the saved sha equals `from-czech.py`'s output.
 
+### Tweaks 1 follow-ups (2026-12-14) · 9c08be87 → 6a25f525 → **ee587e7f8219569b**
+User: *"Make the icon backgrounds flat in the area cards in the hero"* and *"Find a better hero image, one that is
+associated with Greece."*
+- **Flat icon tiles** (`from-czech.py` step 10): the hero area cards' icon squares are one solid area colour; no
+  gradient, no inner highlight, no drop shadow (`kti.edit`).
+- **Hero photo:** stand-in **7052** (`corporate-training-courses-in-greece-hero.webp`, 1800 × 1200: a team session
+  with the Acropolis through the window; on neither the leadership draft 9423 nor this page before), in place of 62 (a
+  café lunch with no Greek setting), `object-position:0% 40%` so the Acropolis window sits right of the fade and the team
+  at the right edge. This is the mock-ups' own hero idea (the Acropolis through the window). Tried in the tab first: Oia,
+  Santorini at dusk (7031, the alternative: pure scenery, blends into the navy) and a team lunch with an Aegean view
+  (7038, the Greek setting too faint). Searched the Media Library (34 images ≥1200px).
+Checks: lint OK both saves · `layoutAt` signed in clean at 6 widths, no broken images · looked at 1440, 1920 and 768.
+
 ## Still open (each with its default; settled by the sign-off unless the user says otherwise)
 - Map borders for Greece (country part of `DOMAIN.md`; not shown on this page) → as drawn.
-- Stand-ins: hero 62, facts backdrop 7006 → kept until Stage 4.
+- Stand-ins: hero 7052 (Acropolis window; alternative 7031 Santorini), facts backdrop 7006 → kept until Stage 4.
 - "Business, Projects & Technology" takes three lines in its hero area card at 1440 (Plus Jakarta Sans is wider than
   Merriweather) → as built.
 - Help button "Explore Customised Training" (Czech wording; the Greek build said "Explore Customised Corporate Training")
