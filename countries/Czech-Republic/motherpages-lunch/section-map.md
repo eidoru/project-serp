@@ -1,6 +1,6 @@
 # Czech Republic · Lunch mother page · section map
 
-Approved: ← (the user's answer to the open questions below, with the next session's command)
+Approved: 2026-12-14 (user: "Approve the defaults": questions 1–11 take their defaults)
 
 Stage 1, 2026-12-14 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`,
 `template-2.png`, slices in `templates/sections/`): the checklist's six parts, as Portugal and Mauritius. **Look:** the

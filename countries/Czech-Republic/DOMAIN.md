@@ -110,7 +110,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-14: section map written, waits for the user's answers |
+| Status | intake done 2026-12-14: section map approved (defaults); Stage 2 (build) next |
 | Page title (= H1) | Lunch & Learn Talks in Czech Republic |
 | Live page URL | https://cz.knowlesti.com/lunch-talks-in-czech-republic/ |
 | Live post ID | **86** (publish, title "Lunch Talks in Czech Republic", slug `lunch-talks-in-czech-republic`, modified 2024-05-20T05:33:10, 58 revisions, rawSha `96f15614760f75db`; read 2026-12-14); never edited until the user says "push to live" |
@@ -137,5 +137,9 @@ otherwise; note any other answer here with its date.
   sliced (6 slices); the look from 5823 and 41 (`DESIGN.md`).
 - 2026-12-14: draft **9282** "Lunch Talks in Czech Republic (Update Draft 2026-12-10)" (255 KB `wp:html`, `.klt`, made
   with the 2026-12-10 rebuilds outside this project) is not ours: left alone (section map, question 11).
+- 2026-12-14 (user, at the Intake checkpoint): *"Approve the defaults"*: the section map and its 11 defaults (layout A:
+  the Mauritius / Portugal signed-off lunch layout in the 5823 / 41 family look; H1 "Lunch & Learn Talks in Czech
+  Republic"; form 9301; navy hero; "Request a Proposal" for the download button; facts "30–120 mins" and "10+
+  Locations" for the 50,000 figure; no FAQ; no AI & Digital; stand-ins 59 / 6639; no prices; draft 9282 left alone).
 
 ---
