@@ -1,0 +1,7 @@
+# Czech Republic · Leadership mother page · audit log
+
+One row per action (`shared/PIPELINE.md` → The audit log). Live page 5823; the draft page is created at Stage 2.
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-12-14 | 0 | Country part + product part (session *MP Leadership Training · 1 Intake*, the one Czech session): folder and `DOMAIN.md` (site is **cz.knowlesti.com**: `new-country.py` wrote czech-republic.knowlesti.com, fixed); 7 mock-ups from Downloads placed in name order (the second file is "Template  2.png", two spaces: copied by number). Astra 4.14.4 + Elementor 4.4.3, Forminator 1.58.6 with reCAPTCHA v2 keys, sender clyde@ssgc.group; kti 2026-12-08a installed. Live page **5823** found: a block-editor `wp:html` page **rebuilt 2026-12-10 outside this project on these same mock-ups** (rawSha d4751d71043ab7f7, 21 revisions); the corporate hub 41 too (its footer category tab links now land on nothing). Live page backed up → `live-page.json` (file baf05118d3b0750d). 44 courses (the live page's 6 areas) + 6 related links checked, all 200 with content → `course-catalogue.md`. Form **9300** "Leadership Enquiry (Czech Republic)" imported (Nigeria 11723 localised, `check-form.py` OK, re-export same fields, sha 60cd6c026a1eb408). Cities (33) from the lunch hub 86; no map (the mock-ups show none). `new-country.py check` exit 0 | form 9300 added (on no page); pages unchanged |
