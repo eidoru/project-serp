@@ -1,5 +1,45 @@
 # Czech Republic · Lunch mother page · review notes
 
+## Tweaks 3 (2026-12-14), draft 9302: 2705a793 → d7db35e4 → 4f9a11d2 → **7d2bf0c8004871e7**
+The user's list (six items) and what changed:
+1. *"The two hero buttons' combined width should span the width of the search bar."* Two equal columns in a 540px grid:
+   264 + 12 + 264 = 540px, the search bar's width (stacked full width ≤1100px, as before).
+2. *"Remove the horizontal line divider and 'Browse By Area' label … move the area cards closer to the hero."* The H2
+   label and the white-12% rule are gone (the list keeps `aria-label="Browse by area"`); the copy's foot padding 56 → 32px:
+   the cards start 32px under the meta line (about 80px closer).
+3. *"Find me other SVG icons for the area cards. Something nicer."* New 24-grid line glyphs drawn for this page (flag on a
+   summit, two speech bubbles, stopwatch, rising chart, light bulb with a spark, sprout, shield with a tick, headset), one
+   shape per icon softly filled. Three options: **A** (in the hero) the glyph in the area colour on the white tile ·
+   **B** (options block under the hero) a solid area-colour tile with a soft gradient and a white glyph · **C** a gold
+   glyph in a thin gold ring, no tile. The library's area list keeps the old icons until the pick.
+4. *"Find a different hero image … make sure that the image can fit the height of the hero section."* Stand-in 59 (3:2,
+   a lunch table) → **6640** `cz-cct-fit-to-team.webp` (1200 × 1080, near square: a speaker at a flip chart, Prague in the
+   window), and the photo now runs the **full height of the hero** (copy and area cards, 843px at 1440) instead of
+   stopping above the cards; it dims towards the foot (to 38%) and the cards sit on it as darker glass. Its width is rounded
+   down to a whole pixel: at 712.5px the faded left edge showed a 1px seam. The final IMG-01 (Stage 4) wants about 4:5–1:1.
+5. *"Give me different options of displaying the lunch & learn topics in the library."* Three working libraries, one under
+   the other (each with its own search, areas and pager; B and C are copies the script fills from the main list):
+   **A** (the main library) an index in one white panel: two columns of rows divided by lines, an area-colour bar, the name
+   and the area under it, 20 a page · **B** topic cards 3 × 3: a colour edge on top, the area in small capitals, the name
+   in the serif, "View talk →" · **C** a catalogue table: No. · Topic · Area (colour dot) · arrow, 10 a page.
+6. *"I don't like having pills in the 'Or start with a topic' section … replace it with something else."* The block is
+   gone. Options: **A** (in the card) "Good to know": three cream tiles (30–120 min per talk · onsite or virtual, or
+   blended · 232 topics in 8 areas) · **B** "Browse by area": the 8 areas as two columns of rows (icon, name, count) that
+   filter the library and scroll to it · **C** a navy panel: "232" in gold, "lunch & learn topics in 8 areas, 30 to 120
+   minutes each", a "Browse all topics →" link, the tricolour foot. B and C are shown below the enquiry section in copies
+   of the card.
+
+Checks: lint OK · `layoutAt` (signed in) at 320 / 375 / 768 / 1100 / 1440 / 1920: no sideways scroll, spill, outOfBox,
+deadSpace, headingOverPhoto or textStarts findings. Two known: *brokenImages castle-and-bridge-reference.jpg* (BG-02's
+lazy image is not reached in the checker's frames now that the option copies make the page longer; it loads in the
+page) and *formSide ".mlt-hp ends 46px above its foot"* at ≥1100 (the card's 32px padding plus option A's tile padding,
+no empty space; settled with the pick). By hand: the three libraries filter, search and page on their own; the hero
+buttons 264px each.
+
+### Still open
+- The picks: area icons A / B / C · library A / B / C · side card A / B / C (the next round keeps them and removes the rest).
+- Stage 4 (photos): IMG-01 hero (now a full-height slot, about 4:5–1:1) and BG-02 facts backdrop, on your word.
+
 ## Tweaks 2 (2026-12-14), draft 9302: 6cd4494d → **ca103e48820eaef7**: area card options
 User: *"The areas card look so out of place since they look sandwiched between the hero and the topics section. Can you
 suggest options how to display them differently?"* A redesign item: three options on the draft, one under the other,

@@ -106,3 +106,9 @@ Inter.
   area" label, as dark glass tiles (white 6% fill, white 14% border, white icon squares, white names, area-colour foot
   bars). The navy gradient is on the whole hero section; the cream library starts right under it. (Replaces the cream
   hero background of the Tweaks 1 follow-up.)
+- **Tweaks 3 (user, 2026-12-14):** the two hero buttons together as wide as the search bar (2 × 264px + 12px gap = 540px);
+  no divider and no "Browse by area" label over the area cards (the list keeps it as its `aria-label`), the cards 32px
+  under the meta line; the hero photo (stand-in 6640, near square) runs the full height of the hero, copy and cards, dimming
+  to 38% at the foot, its width rounded to a whole pixel; the area cards as darker glass (navy 62%, 8px blur) over it.
+  Options on the draft until the pick: area icons, the library's talk display, the side card's last block
+  (`review-notes.md` → Tweaks 3).
