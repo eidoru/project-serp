@@ -33,13 +33,13 @@ At the push the live page keeps its title, slug and Yoast title, and takes the d
 ## Photos (stand-ins at Stage 2; hidden on phones ≤767px except the hero)
 | Slot | Where | Ratio (first guess; measured at Stage 4) | Scene (from the mock-up) | Stand-in |
 |---|---|---|---|---|
-| IMG-01 | §1 hero, right | ~4:3 | a woman facilitator at a "Leadership Workshop" flip chart with three colleagues, the Acropolis through the window (no writing on the chart in the final) | 7001 |
-| IMG-02 | §11, left | ~5:4 | an empty Athens meeting room, the Acropolis through the glass | 7026 |
-| IMG-03 | §17 card 1 head | ~2:1 | two managers in conversation across a desk, open-plan office | 7005 |
-| IMG-04 | §17 card 2 head | ~2:1 | a woman team leader in a one-to-one, smiling | 7028 |
-| IMG-05 | §17 card 3 head | ~2:1 | a senior leader thinking by a window, the Acropolis behind | 7027 |
-| BG-02 | §21 CTA backdrop (built: the right part of the band, copy left) | ~3:2 | Athens rooftops and the Acropolis | 7039 (Stage 2: 7030 is a 1024px portrait, too narrow) |
-| BG-01 | §8 corner vignette (Greek layer, Q1) | ~2:1 | a line-drawn Acropolis vignette on plain white (multiplied in, U22) | empty |
+| IMG-01 | §1 hero, right (Tweaks 1: the full hero height off the right edge, ~52% wide; measured 749 × 637 at 1440, 998 × 637 at 1920) | ~6:5 to 3:2 | a woman facilitator at a "Leadership Workshop" flip chart with three colleagues, the Acropolis through the window (no writing on the chart in the final) | 7001 |
+| IMG-02 | §11, left of the triptych (Tweaks 1: a tall panel; 376 × 465 at 1440) | ~4:5 | an empty Athens meeting room, the Acropolis through the glass | 7026 |
+| IMG-03 | §12 practice row 1, left (Tweaks 1: zig-zag rows; 477 × 318 at 1440, 16:9 on tablets) | 3:2 | two managers in conversation across a desk, open-plan office | 7005 |
+| IMG-04 | §12 practice row 2, right (Tweaks 1) | 3:2 | a woman team leader in a one-to-one, smiling | 7028 |
+| IMG-05 | §12 practice row 3, left (Tweaks 1) | 3:2 | a senior leader thinking by a window, the Acropolis behind | 7027 |
+| BG-02 | CTA, a framed photo LEFT inside the navy band (Tweaks 1; 473 × 564 at 1440) | ~5:6 | Athens rooftops and the Acropolis | 7039 (Stage 2: 7030 is a 1024px portrait, too narrow) |
+| BG-01 | journey (§3 since Tweaks 1) corner vignette (Greek layer, Q1) | ~2:1 | a line-drawn Acropolis vignette on plain white (multiplied in, U22) | empty |
 
 ## Sections
 **§1 Hero** (`ml-hero`, 1-s01) · eyebrow "Leadership development for Greek organisations" · H1 · subtitle "Build better
