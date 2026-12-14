@@ -1,7 +1,7 @@
 # Greece design system (greece.knowlesti.com) · Leadership Mother Page
 
 Written at Stage 1 (2026-12-14) from the 7 Greece mock-ups (`templates/`, slices in `templates/sections/`). The current
-look only. Not yet approved: open question 1 in `section-map.md`.
+look only. Approved 2026-12-14 with the section map (Q1: plus Greek-inspired decorations).
 
 ## Look (default, open question 1)
 - **Base:** the **mock-ups decide every section's layout** (parts, card counts and arrangement, where the photos sit: the
@@ -30,7 +30,21 @@ look only. Not yet approved: open question 1 in `section-map.md`.
 - **Kept from the mock-ups:** the colour-coded accents (blue · olive · amber · teal · coral), the pale level chips, the
   navy table heads, the journey's numbered circles on a line, the delivery arrows, the olive-branch accents as small
   decorative SVG at section corners (optional, behind content, U24).
-- **Dropped:** the line-drawn Acropolis vignettes and skyline strips (decorative scenery, U22), the stars, all
+- **Greek decorations (user, 2026-12-14, Q1: *"Include Greek-inspired decorations and designs as well."*):** a
+  light, repeated Greek layer on top of the finish, always behind or beside the content (U24: no height of its own, no
+  narrowed text), never drawn scenery (U22):
+  - **Greek key (meander)** as a thin pattern line: under the section-head bar or on the top edge of the tinted
+    panels, the card bands' edges and the CTA's edge (CSS/SVG pattern, navy or coral at low opacity);
+  - **olive branches** (the mock-ups' own accent) as small SVG sprigs at a few section corners and either side of the
+    centred lines (§1 trust line slot, §15 line, §16 link, §20 row), olive `#52671C` at low opacity;
+  - **classical touches in the icons and frames:** laurel wreaths round the hero fact tiles' or CTA points' icons where
+    they fit, a column (Ionic) glyph among the Style D icons (e.g. §8 Organisation, §11), the Aegean blue / white of the
+    palette;
+  - the mock-ups' **line-drawn Acropolis vignettes** (section corners, §8's skyline strip) come back only as **image
+    slots** (`BG-xx`, `data-standin="empty"`, a faint wash until Stage 4, prompted in `image-prompts.md`; U22), behind
+    content at a corner, never as a strip of their own, and never in two sections in a row (U19).
+  The Build picks the spots and keeps it sparing: every section may carry one touch, none carries all.
+- **Dropped:** the skyline strips as strips (U24; the vignettes return as corner image slots, above), the stars, all
   statistics, the brochure band, the logo / top bar and the mock-up footer, section numbers.
 - **Map:** the mock-ups show a small Greece map with 4 pins in §11 (open question 3).
 

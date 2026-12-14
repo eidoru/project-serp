@@ -1,5 +1,9 @@
 # Greece · Leadership mother page · section map
 
+Approved: 2026-12-14 (user: *"1. Include Greek-inspired decorations and designs as well. Aside from that, I approve the
+build."*): Q1 as answered (the default look **plus Greek-inspired decorations**: `DESIGN.md` → Greek decorations), every
+other open question takes its default.
+
 Stage 1, 2026-12-14. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), the user's
 `Template 1–7.png` (`~/Downloads/Greece Mother Pages Leadership/`), already in page order: each file's last section leads
 into the next file's first. The sections come in that order (the checklist's 01–21), then the enquiry. Courses:
@@ -158,7 +162,8 @@ line without a link (no published privacy page) (Q11).
 Accessibility …) is dropped.
 
 ## Open questions (the build uses the default)
-1. **The look:** default the mock-ups' layouts with **Nigeria's finish** in the Greece palette and the mock-ups'
+1. **The look** → **Answered 2026-12-14** (user): *"Include Greek-inspired decorations and designs as well."* The default
+   below plus Greek decorations (`DESIGN.md` → Greek decorations). Was: default the mock-ups' layouts with **Nigeria's finish** in the Greece palette and the mock-ups'
    **serif headings** (Source Serif 4 + Inter): `DESIGN.md` → Look. Alternatives: the mock-ups' own finish as drawn, or
    Portugal's sans headings (Bricolage Grotesque).
 2. **Statistics** (500+ organisations, 30+ industries, 50,000+ professionals, 98% satisfaction): AI mock-up figures.
@@ -182,3 +187,9 @@ Accessibility …) is dropped.
     new tab (9422 then stays unused).
 12. **Draft:** "Leadership Training Courses in Greece (Draft)", slug `leadership-training-courses-in-greece-draft`
     (free, 2026-12-14).
+
+Settled at approval (2026-12-14): 2 no statistics · 3 the small Greece map with 4 cities (made by the Build) · 4 the 3
+knowlesti.sg reviews (Alexandra Hospital, Singapore Police Force, Gammon Construction) · 5 no §14 photo · 6 example
+programmes with 3 photos · 7 no brochure · 8 the site's own footer · 9 the live title, slug and Yoast title kept,
+description + keyphrase at the push · 10 the mock-ups' 6 areas · 11 form 9422 in an enquiry section after the CTA,
+buttons → `#ml-enquire` · 12 the draft's title and slug as above.
