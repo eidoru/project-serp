@@ -34,6 +34,10 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
   session instead of two; the user reviews everything at once on the saved page).
 - Stop and ask only when the job cannot go on without the user: a sign-in, a password or key, a fact no page shows (a
   price, a contact detail), a deletion, or publishing a draft. Ask everything open in **one** message.
+- **Commit only your own files** (2026-12-14, Mauritius: three photo sessions of one country ran at once in one folder,
+  and a `git add -A countries/Mauritius` in one session committed another's half-written prompts, then the reverse):
+  `git add` your `P/` files by path, never a whole country folder or `-A`; a shared file (`C/DOMAIN.md`) is staged with
+  only your own lines (`git diff <file>` first: other sessions' edits stay unstaged).
 - **End of every session:** commit; then one line: what changed on the website (**live** / **draft saved** / nothing),
   the sha saved now, and the next command for the user to type, ready to copy.
 - **Say when it is time for a new session** (user, 2026-12-02: *"I would prefer to opt to start a new session once the
