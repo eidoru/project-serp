@@ -1,5 +1,38 @@
 # Greece · Leadership mother page · review notes
 
+## Tweaks 4 · five what options, new catalogue / pathways / compare / outcomes / formats options, delivery B, FAQ fix, CTA points (2026-12-14, session *MP Leadership Training · Tweaks 4*)
+User: *"Generate 5 options for ml-what · Generate more design options for ml-catalogue · I still don't like ml-pathways ·
+More design options for ml-compare · Redesign t2-ja__out in ml-journey · Option B in ml-delivery · Redesign ml-formats ·
+Fix the ml-faq section · Turn the pt-cpts gr-cpts in CTA to 4 and span the entire thing to content width with equal spacing"*
+Saved 2ac1a89fd8d207e1 → ec2457c101c7e706 → 486445a47faaf750 → b38b458aa21f7d4a → **35d892a7a3a7dee9** (whole builds,
+`kti.elPut` + flush; the fix saves: paragraph colours in the new options, the temple's base 3 × 2, the level board's
+double Intermediate column, a CSS brace slip of mine in the Tweaks 2 layer, journey C stacked below 1150px).
+`kti.layoutAt` (preview, signed in) **clean** at 320 / 375 / 768 / 1440 / 1920. By hand: §2 D tabs, §5 C search ("coach" → 7,
+none → message, empty → 44), §5 B shelf scroll, §7 A selects, §7 C flip and back (focus moves to the face shown).
+
+- **New options** (t4-*; Tweaks 3's options of §2, 5, 6, 7 and their CSS removed; words and links unchanged):
+  | § | A | B | C | D | E |
+  |---|---|---|---|---|---|
+  | 2 what | dictionary entry: the 3 answers as numbered senses, the 4 capabilities as Roman numerals I–IV on navy, the facts as a spec sheet | Greek temple: definition as the architrave under a pediment (column icon), 4 fluted columns, the 6 facts on the base steps, why / what changes under it | statement: the definition as one large serif line, 2 columns, an open icon row, the facts in a navy band | explorer: 5 tabs down the left, one answer at a time | bento: navy definition tile + why / what changes, 4 capability tiles, 6 fact tiles |
+  | 5 catalogue | level board: Foundation (10) · Intermediate (28, double column) · Advanced (6), each course with its area | shelves: one row per area, its course cards on a sideways-scrolling shelf with arrows | search + A to Z: live filter, all 44 under their letters | | |
+  | 6 pathways | metro map: one coloured line per audience, 3 course stops, "Start here" | one road: the 9 courses numbered 1–9 in three coloured stretches | boarding passes: a ticket per audience, the 3 courses as the route, a tear-off stub | | |
+  | 7 compare | head to head: pick any two of the four, read them row by row | spectrum: the four along a line from new to senior leadership | flip cards: front = when to choose; turn for purpose, audience, link | | |
+  | 8 outcomes (t2-ja__out; the timeline kept) | chips: one-line pills under a centred heading | light split card: serif heading left, numbered outcomes right | medallion: navy medallion, three outcomes either side | | |
+  | 13 formats | time ruler: the six along a line, shortest to longest, a card under each | duration cards 3 × 2, duration large on top | time bars: a bar per format showing the time it takes | | |
+- **§12 delivery:** Tweaks 3's B kept (number tiles + the tinted promises card); A removed.
+- **§20 FAQ (fixed):** a missing comma in the builder (Tweaks 3, when the "Still have a question?" row came out) glued the
+  section's class string onto its content: the FAQ lost `ml-faqsec` (narrow, unstyled questions) and showed the text
+  "klw-sec ml-faqsec" under it. Comma back: the two styled columns of five again.
+- **§21 CTA:** 4 points (*Onsite or live online* added: a real fact, DOMAIN.md) in 4 equal columns across the content
+  width, in a navy glass strip where it crosses the photo (no text straight on the photo, U16); 2 × 2 on phones, 1 column ≤420px.
+- **Also fixed at 320px** (older sections): applications B items and heading, skills B stage tags no longer overflow.
+- **Learned:** one-off (this page). The FAQ slip is a builder mistake, not a rule. Nothing new for `rules/`.
+
+**Still open** (defaults in use):
+1. **Greece map borders**: default as drawn (geoBoundaries outline, 4 pins). → `DOMAIN.md` → *Map borders approved*.
+2. **CTA layout:** default copy left with the photo on the right. → this file.
+3. **Option picks:** §2 (A–E), §5, §6, §7, §8 outcomes, §13 (A–C each): no default; all options show until the next list picks.
+
 ## Tweaks 3 · the picks, five new option pairs, CTA / leaves / FAQ / hero (2026-12-14, session *MP Leadership Training · Tweaks 2*)
 User: *"i don't like everything, except for: featured A, journey A (but each checked item must only be 1 line), skills B,
 applications B, local A, formats B (but right align the pills and the check items), custom A (each check item must wrap
