@@ -79,3 +79,14 @@ search covers every course (typing goes back to All); 16 courses a page at 2 col
 | 21 | CTA | **matches** (left-aligned, photo right, 4 service chips) |
 
 Still open: none beyond the section map's settled defaults; the stand-ins wait for Stage 4 (on the user's word).
+
+## Tweaks 2 · 2026-12-14 (session *MP Corporate Training · Tweaks 2*), on live 59
+List (user): *"Remove the gradient overlay/fade at the top of the hero image section — I want the photo to start clean at
+the top edge, no dark navy gradient blending into it."*
+- The top hero (§1) has no top fade (its photo starts at the section's top; only the left edge blends into the navy, as
+  the leadership page). The one navy fade at a photo's top was the **§21 CTA band** (the hero-style navy section at the
+  foot; Tweaks 1: photo 56px lower, 72px top fade). Removed: the photo starts at the band's top edge, no mask; focus
+  `65% 55%` kept (faces clear at 1440). If the top hero's left-edge blend was meant, say so: a new round.
+- `kti.edit` on 59 (expectSha 24ffc102b538d81e) → **cec87ff4368ebf7c**, flushed; served page checked at 1440 (photo top 0,
+  mask none); `kti.layoutAt` 375 / 768 / 1440: clean but the known 768 footer dead space.
+- Written: `DESIGN.md` (CTA photo line), builder `OWN` (§21 rule). Sorted as this page's look (one-off); say "rule" to make it one.

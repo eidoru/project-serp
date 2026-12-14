@@ -36,8 +36,9 @@ starter's look recoloured:
 - **Card bands:** navy strips on the content width, 16px corners, a Style D icon in white + gold, white button on the right.
   On this page in §3 · §6 · §9 · §13 · §17: 2–3 sections apart, none in the FAQ (U39, Tweaks 1, 2026-12-08); §15's band
   is a plain centred row (bold lead-in, line, navy outline button: own layer `mc-act`).
-- **Hero photo** focus `80% 40%` (Tweaks 1: the people further left, clear of the fade). **CTA photo** starts 56px below
-  the band's top, its top edge fading into the navy over 72px (Tweaks 1: the people further down).
+- **Hero photo** focus `80% 40%` (Tweaks 1: the people further left, clear of the fade). **CTA photo** starts clean at the
+  band's top edge, no top fade (Tweaks 2, 2026-12-14, user: *"no dark navy gradient blending into it"*; Tweaks 1 had it
+  56px lower with a 72px fade).
 - **Popular (§4) course titles:** 22px, always two lines (a set break per title, `FC2` in the builder; Tweaks 1).
 - **Footer:** the global KTI footer in the page (coral accents), the theme's footer hidden on this page.
 - **No form, no enquiry section, no map** (as the leadership draft): enquiry buttons → `/contact-us/` in a new tab.

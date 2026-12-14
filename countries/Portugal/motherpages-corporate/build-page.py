@@ -562,9 +562,8 @@ OWN = r"""
 .mc-page .mc-act__btn:hover{background:@deep@;color:#fff!important}
 .mc-page .mc-act__btn:focus-visible{outline:2px solid @coral@;outline-offset:2px}
 @container klw (max-width:420px){.mc-page .mc-act__btn{width:100%}}
-/* §21 CTA: the photo starts 56px lower (the people further down), its top edge fading into the navy */
-.mc-page .pt-cta__ph{top:56px}
-.mc-page .pt-cta__ph img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 72px);mask-image:linear-gradient(180deg,transparent 0,#000 72px)}
+/* §21 CTA: the photo starts at the band's top edge, no fade (Tweaks 2, 2026-12-14) */
+.mc-page .pt-cta__ph{top:0}
 """
 for k, v in V.items():
     OWN = OWN.replace(f"@{k}@", v)
