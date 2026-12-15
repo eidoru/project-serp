@@ -1,5 +1,13 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 4 follow-up · 2026-12-15 · hero photo hidden on phones (sha 8bc9e512413bedb2 → bb46ba0bcd207f03)
+User asked whether hero images don't load on phones. Found: the shared rule (2026-11-19) hides photos on phones; the
+leadership checklist keeps the hero ("except the hero"); the Nigeria starter hides it. User: **"Hide it on phones"**.
+The hero `<picture>` gets the 1×1 GIF source at ≤767px (not downloaded, like the other photos) and `.ml-hero__ph` is
+hidden at a ≤767 container; the facts card sits 28px under the buttons. Tweaks 4's arch fix now shows from 768 up only.
+`kti.layoutAt` signed in at 7 widths: clean (known flags); 320–767: no hero photo, GIF loaded. Builder + section map too.
+Unsure whether this is the product default (checklist + starter disagree): one-off for now.
+
 ## Tweaks 4 · 2026-12-15 · draft 92358 (sha 56264742dd3e2d9a → 8bc9e512413bedb2)
 The user's list "mobile fixes" (4 items), in the same session as Tweaks 3:
 1. **Hero arch (phones):** the gold line's left edge was at 14px, 4px outside the content edge (18px) that the facts card

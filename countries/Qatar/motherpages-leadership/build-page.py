@@ -73,11 +73,11 @@ POS = {"IMG-01": "21% 50%", "IMG-08": "61% 50%", "IMG-09": "44% 50%", "IMG-10": 
 
 
 def pic(slot, cls="ml-img", hero=False, bg=False):
-    """A photo slot. D11: a 1×1 GIF on phones (≤767px), so it is not downloaded there; the hero shows on phones too
-    (section-map.md → Photos). Stand-in: data-standin (the final photos at Stage 4)."""
+    """A photo slot. D11: a 1×1 GIF on phones (≤767px), so it is not downloaded there; the hero too since 2026-12-15
+    (user, after Tweaks 4: "Hide it on phones"). Stand-in: data-standin (the final photos at Stage 4)."""
     src, mid, w, h = PHOTOS[slot]
     load = 'fetchpriority="high"' if hero else 'loading="lazy"'
-    phone = "" if hero else f'<source media="(max-width:767px)" srcset="{kb.GIF}">'
+    phone = f'<source media="(max-width:767px)" srcset="{kb.GIF}">'
     return (f'<picture>{phone}<img class="{cls}" src="{UP}{src}" alt="" data-standin="{mid}" width="{w}" height="{h}" '
             f'{load} decoding="async" style="object-position:{POS[slot]}"></picture>')
 
@@ -1233,6 +1233,8 @@ body:has(.ml-page) #main{padding:0!important}
 /* Tweaks 4 (user, 2026-12-15, phones): the arch's gold line inside the content edge; the facts card even (every row 16px
    above and below, a divider between each, 48px tiles); band buttons fill the band's padded box */
 @container (max-width:767px){.ml-page .ml-arch{left:20px}.ml-page .ml-hfacts{gap:0;padding:4px 20px}.ml-page .ml-hfacts li:nth-child(n){align-items:center;gap:14px;padding:16px 0;border-left:0;border-top:0}.ml-page .ml-hfacts li:nth-child(n)+li{border-top:1px solid var(--line)}.ml-page .ml-hfacts .ml-ic{flex:none;width:48px;height:48px}.ml-page .ml-hfacts b{margin-top:0}.ml-page .ml-band .ml-btn{justify-self:stretch;width:100%;box-sizing:border-box;justify-content:center}}
+/* the hero photo hidden on phones too (user, 2026-12-15); the facts card 28px under the buttons */
+@container (max-width:767px){.ml-page .ml-hero__ph{display:none}.ml-page .ml-hfacts{margin-top:28px}}
 @container (max-width:420px){.ml-page .ml-place__f{grid-template-columns:minmax(0,1fr)}.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}.ml-page .ml-path__foot{padding:12px 18px}}
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-mk__pulse{animation:none;opacity:0}}
 """

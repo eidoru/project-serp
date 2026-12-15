@@ -46,7 +46,7 @@ intro, no section numbers (D1). Look: `DESIGN.md`.
 
 The live page's Yoast fields are empty today; the push sets the description and keyphrase (and the title, Q7).
 
-## Photos (stand-ins at Stage 2 with `data-standin`; the user's files at Stage 4; hidden on phones ≤767px except the hero)
+## Photos (stand-ins at Stage 2 with `data-standin`; the user's files at Stage 4; hidden on phones ≤767px, the hero too since 2026-12-15 (user))
 | Slot | Where | File (`images/`, code `1kehcd`) | Size | object-position (placement guide) |
 |---|---|---|---|---|
 | IMG-01 | §1 hero, right, under the maroon arch | `…-hero-` | 1536×1024 | 21% 50% |

@@ -92,3 +92,5 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 - **Phones (≤767):** the hero arch's gold line stays inside the content column; the facts card is one column with even
   16px rows and a divider between each; every card band's button fills the band's padded box.
 - **Catalogue search:** the full content width, aligned with the accordion (no 600px cap).
+- **Hero photo hidden on phones** (≤767, follow-up): no photo is shown or downloaded on phones; the facts card follows
+  the buttons 28px down.
