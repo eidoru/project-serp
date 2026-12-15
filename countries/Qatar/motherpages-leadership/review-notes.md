@@ -8,6 +8,17 @@ Settled at sign-off: Yoast SEO title → the H1 (set on the draft; the push sets
 until the photo session · the map → drawn in this page's builder, left as is · the theme side-header icons → left as the
 theme draws them. The 404 footer link found in Tweaks 5 follow-up 2: fixed in Tweaks 6 (below).
 
+Signed off again after Tweaks 6: 2026-12-15 (user: "Qatar tweaks has been signed off. Proceed with the next stage. Do not
+do the photo session for now."; asked in chat, the user chose "Push to live now").
+Push 1: 2026-12-15, draft 92358 sha 3ac48992186f98e1 → live 81405 (rawSha before 7a3e7a51d5205f6b = the backup, after
+0192d13f158e83c8); template 100% Width; editor on 81405: title bar No, first featured image No, footer widgets and
+copyright `no` (Avada 7.17 hidden inputs), Yoast title / description / keyphrase / breadcrumb from the section map.
+The draft stays the working copy (photos later: draft first, then Push 2). Stage 4 still on hold (stand-ins live).
+Check after Push 1 (logged out, 7 widths): HTTP 200, title / H1 / meta (126) right, 10 FAQs, contact@knowlesti.sg only, no
+bad links or words, no WPForms; 5 stand-ins (expected); og:image none until Stage 4 sets the featured image. Layout: the
+known flags only (footer columns 768/1280, §14 cards 90px at 768) + `.ml-g3` text starts 4px at 1440. The plain URL showed
+the old page for ~3 min (host cache, `DOMAIN.md` → Caching).
+
 ## Tweaks 6 · 2026-12-15 · footer details from the home page (sha 449b67084b3baeff → 3ac48992186f98e1)
 User (after the sign-off): *"In regards to the footer, use the footer details instead in the home page"*. The in-page
 footer keeps its look; its details now follow the home page's footer (`footer.kqh-foot`, details in `DOMAIN.md` → Footer

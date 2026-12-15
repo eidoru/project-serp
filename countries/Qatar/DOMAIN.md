@@ -19,6 +19,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Full-width template name | *100% Width* (Avada) |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No**. On Avada 7.17 (2026-12-15) `kti.options()` reports the footer fields NOT FOUND: they are now the hidden inputs `_fusion[footer_widgets]` and `_fusion[footer_copyright]` (value `default` → set to `no` before `kti.editorSave`) |
 | Theme padding | Avada's 100% Width template pads `#main` 40px left and right: every page here needs `body:has(.<x>-page) #main{padding:0!important}` (Lunch Talk; leadership mother page 2026-12-15) |
+| Caching | Cloudflare in front, pages `cf-cache-status: DYNAMIC`, yet a host page cache served the old live page 81405 at its plain URL for about 3 minutes after Push 1 (2026-12-15, as Belize); `?v=` / `?nc=` got the new page at once, but `kti.layoutAt`'s own `?kti=` got the old copy (its first run found no `.ml-page`): after a push, wait ~3 min or pass a URL with `?nc=<time>` |
 | Header position | **Left side header (~360px)** → container queries |
 | Theme fonts loaded | **Plus Jakarta Sans** (home page, 2026-12-15; was Raleway + Google Sans Text/Display on 2026-11-18). No serif loaded |
 | Forms plugin | **Forminator 1.59.0**, active (2026-12-15; was 1.58.6). WPForms Lite 2.0.5.3 also active (the old leadership page uses WPForms 87554; never used by our pages) |
@@ -104,7 +105,7 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-15 |
+| Status | built 2026-12-15 (live, pushed) |
 | Page title (= H1) | Leadership Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/leadership-training-courses-in-qatar/ |
 | Live post ID | **81405** (publish, title "Leadership Training Courses in Qatar", slug `leadership-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-12, 8 revisions, rawSha `7a3e7a51d5205f6b`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-15); never edited until the user says "push to live" |
@@ -113,7 +114,7 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 | Draft post ID | **92358** (draft, created 2026-12-15 by `kti.create`, template 100% Width, slug `leadership-training-courses-in-qatar-draft`) |
 | Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=92358&action=edit |
 | Draft preview URL | https://qatar.knowlesti.com/?page_id=92358&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **Push 1** 2026-12-15 (user): draft 92358 sha `3ac48992186f98e1` → live 81405, rawSha `7a3e7a51d5205f6b` → **`0192d13f158e83c8`** (the next push's `expectLive`); template 100% Width, title bar No, first featured image No, footer widgets/copyright `no`, Yoast title / description / keyphrase / breadcrumb from the section map; stand-ins live (photos on hold). The draft stays the working copy |
 | Enquiry form ID | **none** (user, 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://qatar.knowlesti.com/contact-us/). No form imported |
 | Map | none (the Qatar mock-ups show no map; LEADERSHIP-PAGE.md → Stage 0) |
 | Leadership courses | **74** linked on the live page 81405 (its text still says 44: the 44 titles every domain has + 30 two-day titles), every link 200 with content (`kti.siteCheck`, 2026-12-15) → `motherpages-leadership/course-catalogue.md` (the mock-ups' 6 areas: 13 · 11 · 10 · 8 · 14 · 18) |
