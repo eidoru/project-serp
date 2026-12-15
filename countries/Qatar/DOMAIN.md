@@ -132,7 +132,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | section map approved 2026-12-15 |
 | Page title (= H1) | Lunch & Learn Talks in Qatar |
 | Live page URL | https://qatar.knowlesti.com/lunch-talks-in-qatar/ |
 | Live post ID | **79516** (publish, title "Corporate Lunchtime (Lunch & Learn) Talks in Qatar", slug `lunch-talks-in-qatar`, template default, no featured image, modified 2026-12-08, 40 revisions, rawSha `83031e97ed3fce9c`; read 2026-12-15); never edited until the user says "push to live" |
@@ -159,5 +159,9 @@ otherwise; note any other answer here with its date.
   `templates/mobile.png`, `Readme-Lunch.txt` → `templates/kit-readme.txt`, `Lunch-Topics.csv` → `templates/kit-topics.csv`,
   `Qatar-Lunch-Preview.html` → `templates/kit-preview.html` (embedded images stripped), `Qatar-Lunch-Hero.webp` →
   `images/lunch-talks-qatar-hero-5ew91v.webp`. The readme's open points are answered in `section-map.md` → The kit's readme.
+- 2026-12-15 (user, at the Intake checkpoint): section map approved: layout B (the kit) with the family catalogue as a
+  second library option on the draft; H1 "Lunch & Learn Talks in Qatar"; the live page's talk names; the other lunch
+  hubs' facts band with Qatar's figures; "Request a Proposal"; form 92480; stand-in 90601 (the user's photo needs
+  adjusting); no FAQ, map, testimonials or prices; Plus Jakarta Sans + Inter.
 
 ---

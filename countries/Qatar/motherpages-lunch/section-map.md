@@ -1,5 +1,7 @@
 # Qatar · Lunch mother page · section map
 
+Approved: 2026-12-15 (user: 1 build B with A's library as a second option; 2 the H1; 3 the live page's talk names; 4 the facts from our other lunch hubs; 5–9 as answered below)
+
 Stage 1, 2026-12-15 (Intake, **special run**: the user's Qatar lunch kit, `~/Downloads/Qatar-Lunch-Kit/`).
 **Structure and look:** the kit's desktop mock-ups (`templates/template-1–3.png`, slices in `templates/sections/`), its
 phone mock-up (`templates/mobile.png`) and its HTML preview (`templates/kit-preview.html`, exact CSS values) →
@@ -61,6 +63,16 @@ are not the mock-up's 7-item strip (still open: what replaces it) · **5** *"we 
 webpages we've made"*: as the other lunch hubs, "Request a Proposal" (→ `#mlt-enquire`) · **6** form 92480, not the
 mock-up's fields · **7** stand-in 90601 at Stage 2: the user's photo needs adjusting first · **8** no FAQ, map,
 testimonials or prices · **9** the mock-up's fonts: Plus Jakarta Sans headings, Inter body.
+
+Second answers 2026-12-15 (user): **1** *"Let's follow your suggestion"*: build **B** (the kit as drawn, 8 areas) and,
+on the draft, the library twice, headed *Option A* (B's area cards with 4 talks + the promo tile) and *Option B* (the
+family catalogue of Czech Republic / Greece: area buttons, fixed-size talk cards, numbered pages); the user picks by
+looking, the next round removes the other · **3** *"follow what's on the live page. Not the mock-up"*: each talk's own
+page name (the catalogue's `Talk` column) · **4** *"follow the facts from our other lunch hubs"*: §5 is the facts band of
+the other lunch hubs (Mauritius "E", as Czech Republic and Greece: navy band, heading, the label · value grid with icons,
+the 8 areas as rows) with Qatar's published figures: 230+ topics · 60–90 minutes · onsite, virtual or blended ·
+industry experts · practical & relevant · 1,000+ satisfied clients · Qatar-wide delivery; no photo backdrop (the kit has
+one photo).
 
 1. **Layout:** **B · the Qatar kit as drawn** (light hero with search, the area strip, area cards with 4 talks and the
    promo tile, help cards, the navy facts strip, Get in Touch with the side panel), with the house rules on top (8 areas,
