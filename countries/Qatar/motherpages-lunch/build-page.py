@@ -2,12 +2,11 @@
 """Qatar · Lunch mother page ("Lunch & Learn Talks in Qatar") · Stage 2 builder (2026-12-15).
 
 The first lunch page drawn from the user's own **Qatar lunch kit** (special run; section-map.md, approved 2026-12-15):
-layout **B**, the kit as drawn (light hero with search, the area strip, the area-card library with its promo tile, the
-help cards, the facts band, Get in Touch with its side panel), with the house rules on top (8 areas, every talk real and
-linked, published figures only). The library is shown **twice** on the draft (user, question 1: "Let's follow your
-suggestion"): *Option A* the kit's area cards (4 talks each + the promo tile, "View all" opens the card) and *Option B*
-the family catalogue of the other lunch hubs (area buttons, fixed-size talk cards, numbered pages); the user picks by
-looking, the next round removes the other. §5 is the other lunch hubs' facts band (question 4: navy, a label · value grid
+layout **B**, the kit as drawn (light hero with search, the area strip, the library, the help cards, the facts band,
+Get in Touch with its side panel), with the house rules on top (8 areas, every talk real and linked, published figures
+only). The library is the family catalogue of the other lunch hubs (area buttons, fixed-size talk cards, numbered pages):
+*Option B*, picked in Tweaks 1 (user, 2026-12-15), which also gave the full-bleed hero photo with the arcs, the white
+search and pills, the site-palette card banners and the side panel's "What happens next". §5 is the other lunch hubs' facts band (question 4: navy, a label · value grid
 with icons, the 8 areas as rows), with Qatar's published figures.
 
   * words: section-map.md · talks: talk-catalogue.md (the build's only source; 16 areas shown as 8, DESIGN.md → Areas)
@@ -116,19 +115,19 @@ def ic(name, size=20, cls="", sw=2):
     return (f'<svg{c} viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="{sw}" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{LINE[name]}</svg>')
 
-FLAG = ('<svg class="mlt-flag" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false">'
-        '<rect width="28" height="18" rx="2" fill="#8F0E35"/><path d="M0 0h9l3 1-3 1 3 1-3 1 3 1-3 1 3 1-3 1 3 1-3 1 3 1-3 1 3 1-3 1 3 1-3 1 3 1-3 1H0z" fill="#fff"/>'
-        '<rect x=".5" y=".5" width="27" height="17" rx="1.5" fill="none" stroke="#0B1F4D" stroke-opacity=".12"/></svg>')
-
 # ---------------------------------------------------------------- photo: the stand-in (section-map.md → Photo slots)
 HERO = ("2026/12/lunch-talk-qatar-hero", ".webp", 90601, 1600, 1600)
 def hero_pic():
     b, ext_, mid, w, h = HERO
     srcset = ", ".join(f"{UP}{b}-{s}x{s}{ext_} {s}w" for s in (768, 1024, 1536)) + f", {UP}{b}{ext_} {w}w"
     return (f'<figure class="{x}-photo {x}-lowhide" data-img="IMG-01"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
-            f'<img src="{UP}{b}{ext_}" srcset="{srcset}" sizes="(min-width:1280px) 520px, 90vw" alt="" data-standin="{mid}" '
-            f'width="{w}" height="{h}" fetchpriority="high" decoding="async"></picture>'
-            f'<span class="{x}-loc">{FLAG}Doha, Qatar</span></figure>')
+            f'<img src="{UP}{b}{ext_}" srcset="{srcset}" sizes="(min-width:768px) 46vw, 1px" alt="" data-standin="{mid}" '
+            f'width="{w}" height="{h}" fetchpriority="high" decoding="async"></picture>{ARCS}</figure>')
+# Tweaks 1 (user, 2026-12-15): three thin quarter-circle strokes at the photo's lower left (wine, gold, wine), the old circle motif
+ARCS = (f'<svg class="{x}-arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false">'
+        + "".join(f'<path d="M0 {200 - r}A{r} {r} 0 0 1 {r} 200" fill="none" stroke="{c}" stroke-width="{w_}" stroke-linecap="round"/>'
+                  for r, c, w_ in ((92, "#8F0E35", 3.5), (128, "#F2A01A", 3), (164, "#8F0E35", 3.5)))
+        + '</svg>')
 
 SEC = []
 def sec(sid, body, cls=""):
@@ -138,7 +137,7 @@ def eyebrow(t, centre=False):
     return f'<p class="{x}-eyebrow{" " + x + "-eyebrow--c" if centre else ""}">{t}</p>'
 
 # ================================================================ §1 hero
-sec("hero", f"""<span class="{x}-swirl" aria-hidden="true"></span><div class="{x}-wrap {x}-hero__grid"><div class="{x}-hero__copy">
+sec("hero", f"""<div class="{x}-wrap {x}-hero__grid"><div class="{x}-hero__copy">
 <p class="{x}-pill">{ic("book", 20, sw=1.8)}Lunch &amp; Learn Topic Directory</p>
 <h1 class="{x}-h1">Lunch &amp; Learn Talks <em>in Qatar</em></h1>
 <p class="{x}-tag">Short. Relevant. Impactful.</p>
@@ -152,39 +151,20 @@ TILES = "".join(f'<li><button type="button" class="{x}-cat" data-area="{a["key"]
                 f'<span class="{x}-disc">{art(a["icon"], a["tone"], 30)}</span><span>{e(a["chip"])}</span></button></li>' for a in AR)
 SEC.append(f'<div id="{x}-areas" class="{x}-areas"><div class="{x}-wrap"><ul class="{x}-cats" aria-label="Browse by area">{TILES}</ul></div></div>')
 
-# ================================================================ §3 library: Option A (the kit's area cards) + Option B (the family catalogue)
+# ================================================================ §3 library: the family catalogue (Option B, picked in Tweaks 1, 2026-12-15)
 def talk_li(i, t, a):
     s = ea(f'{t["name"]} {a["chip"]} {a["name"]}'.lower())
     return (f'<li data-area="{a["key"]}" data-s="{s}"><a href="{t["url"]}" target="_blank" rel="noopener">'
             f'<span class="{x}-tn">{i}</span><span class="{x}-tt">{e(t["name"])}</span></a></li>')
 
-def card(a):
-    n = len(a["talks"])
-    li = "".join(talk_li(i, t, a) for i, t in enumerate(a["talks"], 1))
-    return (f'<li class="{x}-tc" data-area="{a["key"]}" style="--tone:{a["tone"]};--tint:{a["tint"]};--ttext:{a["text"]}">'
-            f'<div class="{x}-tc__top"><span class="{x}-tc__ic">{art(a["icon"], a["tone"], 30)}</span><h3>{e(a["name"])}</h3>'
-            f'<span class="{x}-count" aria-label="{n} topics">{n}</span></div>'
-            f'<ol class="{x}-tc__list" aria-label="{ea(a["name"])} talks">{li}</ol>'
-            f'<button type="button" class="{x}-more" aria-expanded="false"><span>View all {n} topics</span>{ic("arrow", 18)}</button></li>')
-
-PROMO = (f'<li class="{x}-promo"><span class="{x}-orbit" aria-hidden="true"></span>{ic("star", 40, cls=x + "-promo__star", sw=1.6)}'
-         f'<p class="{x}-promo__h">{NPLUS}{NB}Topics. Countless Learning Possibilities.</p>'
-         f'<a class="{x}-promo__a" href="#{x}-enquire">Ask for a recommendation{ic("arrow", 18)}</a></li>')
-CHIPS = (f'<button type="button" data-area="all" aria-pressed="true" class="is-on">All topics <b>{N}</b></button>'
-         + "".join(f'<button type="button" data-area="{a["key"]}" aria-pressed="false" style="--tone:{a["tone"]}"><i></i>{e(a["chip"])} <b>{len(a["talks"])}</b></button>' for a in AR))
-OPT_A = f"""<div class="{x}-lvA"><p class="{x}-opt"><b>Option A</b> · area cards, as the mock-up</p>
-<div class="{x}-tools"><label class="{x}-field" role="search">{ic("search", 20, sw=1.8)}<span class="{x}-sr">Search within the {N} topics</span><input class="{x}-aq" type="search" placeholder="Search within topics…" autocomplete="off"></label>
-<button type="button" class="{x}-filter" aria-expanded="false">{ic("filter", 20)}Filter</button></div>
-<div class="{x}-choices" role="group" aria-label="Talk areas" hidden>{CHIPS}</div>
-<p class="{x}-status" aria-live="polite"></p>
-<ul class="{x}-res" aria-label="Matching talks" hidden></ul>
-<ul class="{x}-grid">{"".join(card(a) for a in AR)}{PROMO}</ul></div>"""
-OPT_B = f"""<div class="{x}-lvM"><p class="{x}-opt"><b>Option B</b> · the family catalogue, as our other lunch hubs</p>
-<div class="{x}-lvM__bar"><label class="{x}-field" role="search">{ic("search", 20, sw=1.8)}<span class="{x}-sr">Search the {N} topics</span><input class="{x}-mq" type="search" placeholder="Search talks…" autocomplete="off"></label><p class="{x}-lvM__show" aria-live="polite"></p></div>
-<div class="{x}-lvM__chips" role="group" aria-label="Talk areas"></div><ul class="{x}-lvM__grid" aria-label="Lunch talks"></ul><div class="{x}-lvM__pager"></div></div>"""
+SRC = "".join(talk_li(i, t, a) for a in AR for i, t in enumerate(a["talks"], 1))
+LIB = f"""<div class="{x}-lvM">
+<div class="{x}-lvM__bar"><label class="{x}-field" role="search">{ic("search", 20, sw=2)}<span class="{x}-sr">Search the {N} topics</span><input class="{x}-mq" type="search" placeholder="Search talks…" autocomplete="off"></label><p class="{x}-lvM__show" aria-live="polite"></p></div>
+<div class="{x}-lvM__chips" role="group" aria-label="Talk areas"></div><ul class="{x}-lvM__grid" aria-label="Lunch talks"></ul><div class="{x}-lvM__pager"></div>
+<ol class="{x}-src" aria-label="All {N} lunch talks">{SRC}</ol></div>"""
 sec("topics", f"""<div class="{x}-wrap"><div class="{x}-libhead">{eyebrow("Browse the directory")}
 <h2 class="{x}-h2">All Lunch &amp; Learn Topics <em>({N})</em></h2><p class="{x}-lead">Browse topics by capability, business challenge or workplace need.</p></div>
-{OPT_A}{OPT_B}</div>""")
+{LIB}</div>""")
 
 # ================================================================ §4 help
 HELP = [("magnifier", V["blue"], "Can’t find the right topic?", "Tell us which skill your team needs.", True),
@@ -216,16 +196,12 @@ sec("facts", f"""<div class="{x}-wrap {x}-gfd__grid"><div>{eyebrow("At a glance"
 
 # ================================================================ Get in Touch (form 92480)
 BADGES = [("bolt", V["amberText"], "Fast Response"), ("shield", "#2E8050", "No Obligation"), ("sliders", V["blue"], "Tailored Solutions")]
-BARS = "".join(f'<rect x="{6 + i * 19}" y="{88 - h}" width="13" height="{h}" rx="4" fill="{a["tone"]}"{"" if i % 2 else ' opacity=".75"'}/>'
-               for i, (a, h) in enumerate(zip(AR, (18, 30, 22, 40, 56, 44, 66, 82))))
-CHART = (f'<svg class="{x}-bars" viewBox="0 0 160 92" width="160" height="92" aria-hidden="true" focusable="false">{BARS}'
-         f'<path d="M2 90h156" stroke="#DCE3F0" stroke-width="2.5" stroke-linecap="round"/></svg>')
-LOGO = re.search(r"https://\S+?\.(?:png|webp|jpg)", S.field("site logo")).group(0)
+NEXT = ["Tell us your goals", "We suggest topics", "Book your lunch session"]   # Tweaks 1 (user, 2026-12-15)
 SIDE = f"""<aside class="{x}-help" aria-label="Contact details"><div class="{x}-help__h"><span class="{x}-help__ic">{art("chat", V["wine"], 30)}</span><h3>We’re Here to Help</h3></div>
 <p>Tell us who’s attending and how much time you have. We’ll suggest topics that fit your team’s goals and schedule.</p>
 <ul class="{x}-det"><li>{ic("phone", 22, sw=1.8)}<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li><li>{ic("mail", 22, sw=1.8)}<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li>
 <li>{ic("globe", 22, sw=1.8)}<a href="{SITE}/" target="_blank" rel="noopener">{S.field("footer domain link text")}</a></li></ul>
-<div class="{x}-brand">{CHART}<img src="{LOGO}" alt="Knowles Training Institute Qatar" width="120" height="120" loading="lazy" decoding="async"></div>
+<div class="{x}-next"><p class="{x}-next__h">What happens next</p><ol>{"".join(f'<li><span>{i}</span>{t}</li>' for i, t in enumerate(NEXT, 1))}</ol></div>
 <p class="{x}-motto">Empowering Potential. Elevating Performance.</p></aside>"""
 sec("enquire", f"""<div class="{x}-wrap {x}-contact"><div class="{x}-contact__main">{eyebrow("Plan your lunch talk")}<h2 class="{x}-h2">Get in Touch</h2>
 <ul class="{x}-benefits">{"".join(f'<li style="--tone:{c}">{ic(i, 20, sw=1.8)}{t}</li>' for i, c, t in BADGES)}</ul>
@@ -275,8 +251,10 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-btn--wine:hover{{background:var(--wine2)}}
 /* §1 hero */
 .mlt-page .mlt-hero{{overflow:hidden;isolation:isolate;padding:56px 0 64px;background:linear-gradient(109deg,#fff 34%,#fcf8f8 62%,var(--pinkWash))}}
-.mlt-page .mlt-swirl{{position:absolute;z-index:-1;width:42cqi;aspect-ratio:1;right:-14cqi;top:-12cqi;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle closest-side,transparent 0 10px,rgba(242,160,26,.45) 10px 11px);-webkit-mask-image:radial-gradient(circle closest-side,transparent 60%,#000 61%,#000 99%,transparent 100%);mask-image:radial-gradient(circle closest-side,transparent 60%,#000 61%,#000 99%,transparent 100%)}}
-.mlt-page .mlt-hero__grid{{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:center}}
+.mlt-page .mlt-hero{{--phw:44cqi;--lft:max(40px,calc((100cqi - 1272px) / 2 + 40px));min-height:640px;display:flex;align-items:center}}
+.mlt-page .mlt-hero>.mlt-wrap{{width:100%}}
+.mlt-page .mlt-hero__grid{{display:block}}
+.mlt-page .mlt-hero__copy{{max-width:calc(100cqi - var(--phw) - var(--lft) - 56px)}}
 .mlt-page .mlt-pill{{display:inline-flex;align-items:center;gap:9px;margin:0;padding:9px 17px;border-radius:999px;background:#FBEAF0;color:var(--wine);font:700 14px/1.2 var(--hf)}}
 .mlt-page .mlt-h1{{font-size:clamp(40px,5.6cqi,64px)!important;line-height:1.06!important;letter-spacing:-.045em;margin:20px 0 16px!important}}
 .mlt-page .mlt-h1 em{{display:block}}
@@ -290,11 +268,11 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-hsearch button{{height:100%;padding:0 26px;border:0;border-radius:11px;background:var(--wine);color:#fff;font:700 16px/1 var(--hf);transition:background-color .2s var(--ease)}}
 .mlt-page .mlt-hsearch button:hover{{background:var(--wine2)}}
 .mlt-page .mlt-btns{{display:flex;flex-wrap:wrap;gap:14px}}
-.mlt-page .mlt-photo{{position:relative;isolation:isolate;margin:0 14px 14px 0;overflow:visible}}
-.mlt-page .mlt-photo::before{{content:"";position:absolute;z-index:-1;inset:14px -14px -14px 14px;border-radius:28px {RAD["photo"] * 2}px 28px 28px;background:var(--wine)}}
-.mlt-page .mlt-photo::after{{content:"";position:absolute;z-index:-2;left:-40px;bottom:-34px;width:150px;height:126px;background:radial-gradient(circle,rgba(143,14,53,.4) 1.7px,transparent 2px) 0 0/14px 14px}}
-.mlt-page .mlt-photo img{{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;object-position:50% 50%;border-radius:28px {RAD["photo"] * 2}px 28px 28px}}
-.mlt-page .mlt-loc{{position:absolute;left:-24px;bottom:36px;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:14px;background:#fff;box-shadow:0 7px 26px rgba(11,31,77,.13);font:700 16px/1 var(--hf);color:var(--navy)}}
+/* the photo: full height, flush with the section's top, right and bottom; left corners rounded (Tweaks 1, user 2026-12-15) */
+.mlt-page .mlt-photo{{position:absolute;top:0;right:0;bottom:0;width:var(--phw);margin:0;overflow:hidden;border-radius:{RAD["photo"]}px 0 0 {RAD["photo"]}px}}
+.mlt-page .mlt-photo picture{{display:block;height:100%}}
+.mlt-page .mlt-arcs{{position:absolute;left:0;bottom:0;width:min(200px,40%);height:auto;pointer-events:none}}
+.mlt-page .mlt-photo img{{display:block;width:100%;height:100%!important;object-fit:cover;object-position:50% 50%}}
 /* §2 area strip */
 .mlt-page .mlt-areas{{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}}
 .mlt-page .mlt-cats{{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:28px 0}}
@@ -305,73 +283,41 @@ body:has(.mlt-page) #main{{padding:0!important}}
 /* §3 library */
 .mlt-page .mlt-topics{{background:var(--soft)}}
 .mlt-page .mlt-libhead{{margin-bottom:28px}}
-.mlt-page .mlt-opt{{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:10px 16px;border:1px dashed #C9D1E0;border-radius:12px;background:#fff;font-size:14px;color:var(--muted)}}
-.mlt-page .mlt-opt b{{padding:3px 10px;border-radius:999px;background:var(--navy);color:#fff;font:800 12px/1.4 var(--hf);letter-spacing:.06em;text-transform:uppercase}}
-.mlt-page .mlt-lvM{{margin-top:56px}}
-.mlt-page .mlt-tools{{display:flex;gap:12px;margin-bottom:16px}}
 .mlt-page .mlt-field{{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:50px;padding:0 16px;border:1px solid #CFD7E5;border-radius:11px;background:#fff;color:#626E87;cursor:text}}
 .mlt-page .mlt-field:focus-within{{border-color:var(--blue)}}
 .mlt-page .mlt-field input{{flex:1;min-width:0;height:100%;border:0!important;outline:0;background:none!important;box-shadow:none!important;padding:0!important;font:16px var(--bf);color:var(--ink)}}
-.mlt-page .mlt-filter{{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 20px;border:1px solid #CFD7E5;border-radius:11px;background:#fff;color:var(--navy);font:700 16px/1 var(--hf);transition:border-color .2s var(--ease),background-color .2s var(--ease)}}
-.mlt-page .mlt-filter:hover,.mlt-page .mlt-filter[aria-expanded=true]{{border-color:var(--navy)}}
-.mlt-page .mlt-choices,.mlt-page .mlt-lvM__chips{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}}
-.mlt-page .mlt-choices button,.mlt-page .mlt-lvM__chips button{{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid #D5DDE8;border-radius:999px;background:#fff;font:600 14px/1.2 var(--bf);color:var(--navy);transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}}
-.mlt-page .mlt-choices i,.mlt-page .mlt-lvM__chips i{{width:8px;height:8px;border-radius:50%;background:var(--tone)}}
-.mlt-page .mlt-choices b,.mlt-page .mlt-lvM__chips b{{font-size:12px;color:var(--muted)}}
-.mlt-page .mlt-choices button:hover,.mlt-page .mlt-lvM__chips button:hover{{border-color:var(--navy)}}
-.mlt-page .mlt-choices button.is-on,.mlt-page .mlt-lvM__chips button.is-on{{background:var(--navy);border-color:var(--navy);color:#fff}}
-.mlt-page .mlt-choices button.is-on b,.mlt-page .mlt-lvM__chips button.is-on b{{color:#FFD58A}}
-.mlt-page .mlt-choices button.is-on i,.mlt-page .mlt-lvM__chips button.is-on i{{background:#FFD58A}}
-.mlt-page .mlt-status{{margin:0 0 16px;font-size:16px;color:var(--navy)}}
-.mlt-page .mlt-status:empty{{display:none}}
-.mlt-page .mlt-status button,.mlt-page .mlt-reset{{margin-left:6px;padding:0;border:0;background:none;color:var(--wine);font:700 16px var(--bf);text-decoration:underline;text-underline-offset:3px}}
-.mlt-page .mlt-grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}}
-.mlt-page .mlt-tc{{display:flex;flex-direction:column;min-width:0;padding:24px 24px 0;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}}
-.mlt-page .mlt-tc__top{{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:56px}}
-.mlt-page .mlt-tc__ic{{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--tint)}}
-.mlt-page .mlt-tc h3{{font-size:19px!important;line-height:1.25!important;letter-spacing:-.03em}}
-.mlt-page .mlt-count{{padding:4px 11px;border-radius:999px;background:var(--tint);color:var(--ttext);font:800 15px/1.3 var(--hf)}}
-.mlt-page ol.mlt-tc__list{{flex:1;margin:16px 0 12px;padding:0;list-style:none}}
-.mlt-page .mlt-tc__list li{{margin:0}}
-.mlt-page .mlt-tc__list li:nth-child(n+5){{display:none}}
-.mlt-page .mlt-tc__list a{{display:flex;gap:10px;padding:7px 0;font-size:16px;font-weight:500;line-height:1.45;color:var(--navy);transition:color .2s var(--ease)}}
-.mlt-page .mlt-tc__list li:nth-child(even) a{{color:var(--blue)}}
-.mlt-page .mlt-tc__list a:hover .mlt-tt{{text-decoration:underline;text-underline-offset:3px}}
-.mlt-page .mlt-tn{{flex:none;min-width:22px;text-align:right;font-weight:700;color:var(--tone)}}
-.mlt-page .mlt-tc__list li:nth-child(even) .mlt-tn{{color:var(--blue)}}
-.mlt-page .mlt-more{{display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 0 19px;border:0;border-top:1px solid #E8EAF1;background:none;color:var(--wine);font:700 15px/1.2 var(--hf);text-align:left}}
-.mlt-page .mlt-more svg{{transition:transform .2s var(--ease)}}
-.mlt-page .mlt-more:hover span{{text-decoration:underline;text-underline-offset:3px}}
-.mlt-page .mlt-tc.is-open{{grid-column:1 / -1}}
-.mlt-page .mlt-tc.is-open .mlt-tc__list{{columns:3 260px;column-gap:32px}}
-.mlt-page .mlt-tc.is-open .mlt-tc__list li{{display:block;break-inside:avoid}}
-.mlt-page .mlt-tc.is-open .mlt-more svg{{transform:rotate(-90deg)}}
-.mlt-page .mlt-promo{{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;min-height:300px;padding:34px;border-radius:var(--r);background:linear-gradient(135deg,#710D2C,#97163C 72%,#7C0F2F);color:#fff}}
-.mlt-page .mlt-orbit{{position:absolute;z-index:-1;width:360px;height:360px;right:-170px;top:-120px;border-radius:50%;opacity:.55;background:repeating-radial-gradient(circle closest-side,transparent 0 10px,rgba(242,160,26,.5) 10px 11px)}}
-.mlt-page .mlt-promo__star{{color:#FFCC70;fill:rgba(255,204,112,.15)}}
-.mlt-page .mlt-promo__h{{margin:0;font:800 clamp(26px,2.8cqi,32px)/1.18 var(--hf);letter-spacing:-.035em;color:#fff}}
-.mlt-page .mlt-promo__a{{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.2 var(--hf);color:#fff!important}}
-.mlt-page .mlt-promo__a:hover{{text-decoration:underline;text-underline-offset:4px}}
-.mlt-page .mlt-grid.is-one .mlt-promo{{display:none}}
-.mlt-page ul.mlt-res{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px;padding:0;list-style:none}}
-.mlt-page .mlt-res a{{display:flex;align-items:center;gap:12px;height:100%;min-height:64px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--tone);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;line-height:1.35;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}}
-.mlt-page .mlt-res a:hover{{transform:translateY(-3px);box-shadow:0 14px 24px -16px var(--tone)}}
-.mlt-page .mlt-res small{{display:block;margin-top:2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+/* the area pills (Tweaks 1, user 2026-12-15): white, 1px light line, the area dot, the count in a tinted badge; on = wine */
+.mlt-page .mlt-lvM__chips{{display:flex;flex-wrap:wrap;gap:8px}}
+.mlt-page .mlt-lvM__chips button{{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 8px 6px 14px;border:1px solid #E7DEE2;border-radius:999px;background:#fff;font:600 14px/1.2 var(--bf);color:var(--navy);transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}}
+.mlt-page .mlt-lvM__chips i{{width:8px;height:8px;border-radius:50%;background:var(--tone)}}
+.mlt-page .mlt-lvM__chips b{{min-width:26px;padding:3px 8px;border-radius:999px;background:#FBEFF3;color:var(--wine);font:700 12px/1.2 var(--bf);text-align:center}}
+.mlt-page .mlt-lvM__chips button:hover{{background:#FBEFF3;border-color:#EBD3DC}}
+.mlt-page .mlt-lvM__chips button:hover b{{background:#fff}}
+.mlt-page .mlt-lvM__chips button.is-on{{background:var(--wine);border-color:var(--wine);color:#fff}}
+.mlt-page .mlt-lvM__chips button.is-on b{{background:rgba(255,255,255,.2);color:#fff}}
+.mlt-page .mlt-lvM__chips button.is-on i{{background:#fff}}
+.mlt-page .mlt-reset{{margin-left:6px;padding:0;border:0;background:none;color:var(--wine);font:700 16px var(--bf);text-decoration:underline;text-underline-offset:3px}}
 /* Option B: the family catalogue ("Option M"), in the kit's colours */
-.mlt-page .mlt-lvM__bar{{display:flex;align-items:center;gap:24px;padding:20px 24px;border-radius:var(--r) var(--r) 14px 14px;background:linear-gradient(120deg,var(--deep),var(--navy))}}
-.mlt-page .mlt-lvM__bar .mlt-field{{border-color:transparent;height:52px}}
-.mlt-page .mlt-lvM__show{{flex:0 0 230px;margin:0;font-size:15px;color:#DCE4F0;text-align:right;white-space:nowrap}}
-.mlt-page .mlt-lvM__show b{{color:#FFD58A}}
-.mlt-page .mlt-lvM__chips{{margin:20px 0 22px}}
+/* the search (Tweaks 1, user 2026-12-15): one white rounded input, wine magnifier and focus ring; the count under it, right */
+.mlt-page .mlt-lvM__bar{{display:flex;flex-direction:column;gap:8px}}
+.mlt-page .mlt-lvM__bar .mlt-field{{flex:none;height:56px;padding:0 20px;border:1.5px solid #E4DADF;border-radius:14px;background:#fff;color:var(--wine);box-shadow:0 6px 22px rgba(11,31,77,.06),0 1px 3px rgba(11,31,77,.04);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}}
+.mlt-page .mlt-lvM__bar .mlt-field:focus-within{{border-color:var(--wine);box-shadow:0 0 0 4px rgba(143,14,53,.14),0 6px 22px rgba(11,31,77,.06)}}
+.mlt-page .mlt-lvM__show{{margin:0;font-size:13px;color:var(--navy);text-align:right}}
+.mlt-page .mlt-lvM__show b{{font-weight:700;color:var(--navy)}}
+.mlt-page .mlt-lvM__chips{{margin:14px 0 22px}}
+/* every talk as a plain list: the links for search engines, and the list itself where script does not run */
+.mlt-page ol.mlt-src{{columns:3 260px;column-gap:32px;margin:0;padding:0 0 0 1.4em}}
+.mlt-page.mlt-js ol.mlt-src{{display:none}}
+.mlt-page .mlt-src .mlt-tn{{display:none}}
 .mlt-page ul.mlt-lvM__grid{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:216px;gap:18px}}
 .mlt-page .mlt-lvM__grid li{{min-width:0;margin:0}}
 .mlt-page .mlt-mc{{display:flex;flex-direction:column;height:100%;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);color:var(--navy)!important;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}}
 .mlt-page .mlt-mc:hover{{transform:translateY(-3px);box-shadow:0 18px 30px -18px color-mix(in srgb,var(--tone) 60%,#000)}}
-.mlt-page .mlt-mc__hd{{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;height:116px;padding:14px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 20%,#fff),color-mix(in srgb,var(--tone) 8%,#fff))}}
+.mlt-page .mlt-mc__hd{{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;height:116px;padding:14px 16px;background:linear-gradient(135deg,var(--bbg),color-mix(in srgb,var(--bbg) 40%,#fff))}}
 .mlt-page .mlt-mc__t{{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:800 16.5px/1.3 var(--hf);color:var(--navy)}}
 .mlt-page .mlt-mc__sh svg{{display:block;width:40px;height:40px}}
 .mlt-page .mlt-mc__bd{{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px 16px 16px}}
-.mlt-page .mlt-mc__a{{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tone) 72%,#000);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.mlt-page .mlt-mc__a{{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blab);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .mlt-page .mlt-mc__btn{{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:auto;padding:9px 12px;border:1px solid #D5DDE8;border-radius:10px;font-size:14px;font-weight:700;color:var(--navy);transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}}
 .mlt-page .mlt-mc:hover .mlt-mc__btn{{background:var(--navy);border-color:var(--navy);color:#fff}}
 .mlt-page .mlt-lvM__none{{grid-column:1 / -1;padding:24px;background:#fff;border:1px dashed var(--line);border-radius:var(--r);font-weight:600;color:var(--navy)}}
@@ -431,28 +377,33 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-det li{{display:flex;align-items:center;gap:16px;margin:0;padding:9px 0;color:var(--wine)}}
 .mlt-page .mlt-det a{{font:600 18px/1.3 var(--bf);color:var(--navy);overflow-wrap:anywhere}}
 .mlt-page .mlt-det a:hover{{color:var(--wine)}}
-.mlt-page .mlt-brand{{flex:1;display:flex;align-items:center;justify-content:space-around;gap:16px;margin:24px 0 16px;padding-top:24px;border-top:1px solid var(--line)}}
-.mlt-page .mlt-brand img{{width:120px;height:auto}}
-.mlt-page .mlt-motto{{margin:0;text-align:center;font:700 16px/1.3 var(--hf);color:var(--wine)}}
+/* What happens next (Tweaks 1, user 2026-12-15): three numbered wine circles, centred in the space between the details and the motto */
+.mlt-page .mlt-next{{margin:auto 0;padding:28px 0}}
+.mlt-page .mlt-next__h{{margin:0 0 16px;font:800 13px/1.2 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)!important}}
+.mlt-page .mlt-next ol{{position:relative;display:flex;flex-direction:column;gap:20px;margin:0;padding:0;list-style:none}}
+.mlt-page .mlt-next ol::before{{content:"";position:absolute;left:16px;top:18px;bottom:18px;border-left:2px dashed #EBCFD9}}
+.mlt-page .mlt-next li{{position:relative;display:flex;align-items:center;gap:14px;margin:0;font:600 17px/1.35 var(--bf);color:var(--navy)}}
+.mlt-page .mlt-next li span{{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;font:800 15px/1 var(--hf);box-shadow:0 0 0 4px #fff}}
+.mlt-page .mlt-help>.mlt-motto{{margin:0;padding-top:22px;border-top:1px solid var(--line);text-align:center;font:700 16px/1.3 var(--hf);color:var(--wine)}}
 /* footer */
 {ks.footer_css(x, accent="var(--wine)", accent_dark="var(--wine2)")}
 .mlt-page .mlt-footer{{border-top:1px solid var(--line)}}
 /* widths */
 @container (max-width:1150px){{
 .mlt-page .mlt-wrap{{padding:0 32px}}
-.mlt-page .mlt-hero__grid{{gap:40px}}
+.mlt-page .mlt-hero{{--phw:40cqi;--lft:32px}}
 .mlt-page .mlt-cats{{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}}
-.mlt-page .mlt-tc{{padding:20px 20px 0}}
-.mlt-page .mlt-tc__top{{grid-template-columns:46px minmax(0,1fr) auto;gap:12px}}
-.mlt-page .mlt-tc__ic{{width:46px;height:46px;border-radius:13px}}
-.mlt-page .mlt-tc h3{{font-size:17.5px!important}}
 .mlt-page ul.mlt-lvM__grid{{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mlt-page .mlt-contact{{gap:40px}}
 .mlt-page .mlt-help{{padding:30px 28px}}
 }}
+/* mid widths (laptops 1024-1280 beside the side header): the photo drops under the text, still flush right and bottom */
+@container (max-width:999px){{
+.mlt-page .mlt-hero{{min-height:0;display:block;padding-bottom:0}}
+.mlt-page .mlt-hero__copy{{max-width:640px}}
+.mlt-page .mlt-photo{{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:clamp(300px,44cqi,420px);margin:44px -32px 0 0}}
+}}
 @container (max-width:960px){{
-.mlt-page .mlt-grid,.mlt-page ul.mlt-res{{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mlt-page .mlt-promo{{grid-column:1 / -1;min-height:0}}
 .mlt-page .mlt-gfd__grid{{grid-template-columns:minmax(0,1fr);gap:32px}}
 .mlt-page ul.mlt-gglass{{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mlt-page .mlt-contact{{grid-template-columns:minmax(0,1fr)}}
@@ -464,22 +415,17 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-wrap{{padding:0 18px}}
 .mlt-page .mlt-section{{padding:44px 0}}
 .mlt-page .mlt-hero{{padding:32px 0 44px}}
-.mlt-page .mlt-hero__grid{{grid-template-columns:minmax(0,1fr)}}
+.mlt-page .mlt-hero{{min-height:0;display:block}}
+.mlt-page .mlt-hero__copy{{max-width:none}}
 .mlt-page .mlt-hero__p{{font-size:16px}}
 .mlt-page .mlt-hsearch{{height:56px;padding:5px 5px 5px 12px;gap:8px}}
 .mlt-page .mlt-hsearch button{{padding:0 16px;font-size:15px}}
 .mlt-page .mlt-btns .mlt-btn{{flex:1 1 200px;padding:0 16px}}
-.mlt-page .mlt-swirl{{width:70cqi;right:-30cqi;top:-20cqi}}
 .mlt-page .mlt-cats{{padding:22px 0;gap:16px 8px}}
 .mlt-page .mlt-cat{{font-size:13px}}
 .mlt-page .mlt-disc{{width:50px;height:50px}}
-.mlt-page .mlt-grid,.mlt-page ul.mlt-res{{grid-template-columns:minmax(0,1fr)}}
-.mlt-page .mlt-tc.is-open .mlt-tc__list{{columns:1}}
-.mlt-page .mlt-lvM__bar{{flex-direction:column;align-items:stretch;gap:10px;padding:16px 14px}}
-.mlt-page .mlt-lvM__bar .mlt-field{{flex:none}}
-.mlt-page .mlt-lvM__show{{flex:none;text-align:left}}
-.mlt-page .mlt-lvM__chips,.mlt-page .mlt-choices{{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
-.mlt-page .mlt-lvM__chips button,.mlt-page .mlt-choices button{{flex:none}}
+.mlt-page .mlt-lvM__chips{{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
+.mlt-page .mlt-lvM__chips button{{flex:none}}
 .mlt-page ul.mlt-lvM__grid{{grid-template-columns:minmax(0,1fr)}}
 .mlt-page ul.mlt-gglass,.mlt-page dl.mlt-gl__grid{{grid-template-columns:minmax(0,1fr)}}
 .mlt-page .mlt-gl__grid>div,.mlt-page .mlt-gl__grid>div:nth-child(even){{padding:12px 0;border-left:0}}
@@ -487,19 +433,11 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-help{{padding:24px 20px}}
 .mlt-page .mlt-det a{{font-size:16px}}
 }}
-@container (max-width:420px){{
-.mlt-page .mlt-tools{{flex-wrap:wrap}}
-.mlt-page .mlt-filter{{flex:1}}
-.mlt-page .mlt-brand .mlt-bars{{width:120px;height:auto}}
-.mlt-page .mlt-brand img{{width:96px}}
-}}
 @media (prefers-reduced-motion:reduce){{.mlt-page *{{transition:none!important}}}}
-/* fixes after the first save (2026-12-15): [hidden] beats the display rules; the side chart; the phone strip and tools */
+/* fixes after the first save (2026-12-15): [hidden] beats the display rules; the phone strip */
 .mlt-page [hidden]{{display:none!important}}
-.mlt-page .mlt-bars{{flex:none}}
 @container (max-width:767px){{.mlt-page .mlt-btn--wine{{white-space:normal;height:auto;min-height:52px;padding:12px 20px;line-height:1.3;text-align:center}}}}
-@container (max-width:480px){{.mlt-page .mlt-cats{{column-gap:2px}}.mlt-page .mlt-cat{{padding:6px 0;font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}}
-.mlt-page .mlt-tools .mlt-field{{flex:1 1 100%}}}}
+@container (max-width:480px){{.mlt-page .mlt-cats{{column-gap:2px}}.mlt-page .mlt-cat{{padding:6px 0;font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}}}}
 /* the form: the signed-off family's (the reference page), Name and Email in one row from 420px (forms.md) */
 {FORM_CSS}
 @container mltf (min-width:420px){{.mlt-page .mlt-form .forminator-ui .forminator-row:has(>.forminator-field-name),.mlt-page .mlt-form .forminator-ui .forminator-row:has(>.forminator-col>.forminator-field-name){{display:flex!important;gap:16px;margin-left:0!important;margin-right:0!important}}
@@ -509,11 +447,16 @@ CSS = ks.base_css(x, PAGE_VARS, [], fonts=("Inter", "Plus Jakarta Sans")) + OWN
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
 
-# ================================================================ script: same-page scroll, the area strip, Option A, Option B, the hero search
+# ================================================================ script: same-page scroll, the area strip, the library, the hero search
 SHAPES = [ca.ICONS[n] for n in ("target", "star", "chart", "cube", "puzzle", "bulb")]
-SHAPES_JS = json.dumps({a["key"]: [f'<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">{s(a["tone"], ca.mix(a["tone"], "#FFFFFF", .42), "#FFFFFF")}</svg>'
-                                     for s in SHAPES] for a in AR})
-AREAS_JS = json.dumps([dict(k=a["key"], n=a["name"], sh=a["chip"], t=a["tone"]) for a in AR])
+# the talk cards' banners in the site palette, not the area colours (Tweaks 1, user 2026-12-15): icon wine / navy / gold in
+# turn, the banner pale rose or pale navy in turn; the area label wine or navy (both >= 9:1 on white, titles navy on the tints)
+BAN = [(V["wine"], "#FBEFF3", V["wine"]), (V["navy"], "#EDF1F8", V["navy"]), ("#D18A0F", "#FBEFF3", V["wine"]),
+       (V["wine"], "#EDF1F8", V["wine"]), (V["navy"], "#FBEFF3", V["navy"]), ("#D18A0F", "#EDF1F8", V["navy"]),
+       (V["wine2"], "#FBEFF3", V["wine2"]), (V["navy"], "#EDF1F8", V["navy"])]
+SHAPES_JS = json.dumps({a["key"]: [f'<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">{s(BAN[i][0], ca.mix(BAN[i][0], "#FFFFFF", .42), "#FFFFFF")}</svg>'
+                                     for s in SHAPES] for i, a in enumerate(AR)})
+AREAS_JS = json.dumps([dict(k=a["key"], n=a["name"], sh=a["chip"], t=a["tone"], bt=BAN[i][0], bb=BAN[i][1], bl=BAN[i][2]) for i, a in enumerate(AR)])
 JS = """<script>
 (function(){var root=document.querySelector('.mlt-page');if(!root)return;root.classList.add('mlt-js');
 var AREAS=@@AREAS@@,AK={};AREAS.forEach(function(a){AK[a.k]=a;});
@@ -521,27 +464,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ').trim();}
 function go(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
 var ARW='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-var TALKS=[].map.call(root.querySelectorAll('.mlt-tc__list li'),function(li){var a=li.querySelector('a');return {n:li.querySelector('.mlt-tt').textContent,u:a.href,k:li.getAttribute('data-area'),s:norm(li.getAttribute('data-s'))};});
+var TALKS=[].map.call(root.querySelectorAll('.mlt-src li'),function(li){var a=li.querySelector('a');return {n:li.querySelector('.mlt-tt').textContent,u:a.href,k:li.getAttribute('data-area'),s:norm(li.getAttribute('data-s'))};});
 var N=TALKS.length,lib=document.getElementById('mlt-topics');
-/* Option A: the kit's area cards: search lists every match, the filter shows one area's card opened, "View all" opens a card */
-var A=root.querySelector('.mlt-lvA'),aq=A.querySelector('.mlt-aq'),grid=A.querySelector('.mlt-grid'),res=A.querySelector('.mlt-res'),st=A.querySelector('.mlt-status'),
- ch=A.querySelector('.mlt-choices'),fb=A.querySelector('.mlt-filter'),cards=[].slice.call(grid.querySelectorAll('.mlt-tc')),area='all';
-function openCard(c,on){c.classList.toggle('is-open',on);var b=c.querySelector('.mlt-more'),n=c.querySelectorAll('.mlt-tc__list li').length;b.setAttribute('aria-expanded',on?'true':'false');b.querySelector('span').textContent=on?'Show fewer topics':'View all '+n+' topics';}
-function renderA(){var t=norm(aq.value);
- [].forEach.call(ch.children,function(b){var on=b.getAttribute('data-area')===area;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
- if(t){var sh=TALKS.filter(function(x){return (area==='all'||x.k===area)&&x.s.indexOf(t)!==-1;});grid.hidden=true;res.hidden=!sh.length;
-  res.innerHTML=sh.map(function(x){var a=AK[x.k];return '<li style="--tone:'+a.t+'"><a href="'+esc(x.u)+'" target="_blank" rel="noopener"><span>'+esc(x.n)+'<small>'+esc(a.n)+'</small></span></a></li>';}).join('');
-  st.innerHTML=sh.length?'<b>'+sh.length+'</b> topic'+(sh.length>1?'s':'')+' match “'+esc(aq.value.trim())+'”'+(area!=='all'?' in '+esc(AK[area].n):'')+'. <button type="button" class="mlt-reset">Show all '+N+' topics</button>'
-   :'No topic matches “'+esc(aq.value.trim())+'”. <button type="button" class="mlt-reset">Show all '+N+' topics</button>';return;}
- res.hidden=true;res.innerHTML='';grid.hidden=false;grid.classList.toggle('is-one',area!=='all');
- cards.forEach(function(c){var on=area==='all'||c.getAttribute('data-area')===area;c.hidden=!on;openCard(c,area!=='all'&&on);});
- st.innerHTML=area==='all'?'':'Showing the '+cards.filter(function(c){return !c.hidden;})[0].querySelectorAll('li').length+' topics in '+esc(AK[area].n)+'. <button type="button" class="mlt-reset">Show all areas</button>';}
-grid.addEventListener('click',function(e){var b=e.target.closest('.mlt-more');if(!b)return;var c=b.closest('.mlt-tc'),on=!c.classList.contains('is-open');openCard(c,on);if(!on&&c.getBoundingClientRect().top<0)go(c);});
-fb.addEventListener('click',function(){var on=ch.hidden;ch.hidden=!on;fb.setAttribute('aria-expanded',on?'true':'false');});
-ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setArea(b.getAttribute('data-area'),false);});
-aq.addEventListener('input',function(){area='all';strip.forEach(function(b){b.setAttribute('aria-pressed','false');});renderA();});
-A.addEventListener('click',function(e){if(e.target.closest('.mlt-reset')){aq.value='';setArea('all',false);}});
-/* Option B: the family catalogue ("Option M"): area buttons, fixed-size cards, numbered pages */
+/* the library: the family catalogue ("Option M"): area buttons, fixed-size cards, numbered pages */
 var M=root.querySelector('.mlt-lvM'),mq=M.querySelector('.mlt-mq'),mChips=M.querySelector('.mlt-lvM__chips'),mGrid=M.querySelector('.mlt-lvM__grid'),mPager=M.querySelector('.mlt-lvM__pager'),mShow=M.querySelector('.mlt-lvM__show'),mPage=0,mArea='all',SHAPES=@@SHAPES@@;
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
 mChips.innerHTML=[{k:'all',sh:'All talks',t:'#0B1F4D'}].concat(AREAS).map(function(a){var c=a.k==='all'?N:TALKS.filter(function(x){return x.k===a.k;}).length;return '<button type="button" data-area="'+a.k+'" style="--tone:'+a.t+'" aria-pressed="false"><i></i>'+esc(a.sh)+' <b>'+c+'</b></button>';}).join('');
@@ -550,7 +475,7 @@ function renderM(keep){var t=norm(mq.value),sh=TALKS.filter(function(x){return (
  [].forEach.call(mChips.children,function(b){var on=b.getAttribute('data-area')===mArea;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
  mShow.innerHTML=sh.length?'Showing <b>'+(mPage*pp+1)+'–'+Math.min(sh.length,mPage*pp+pp)+'</b> of '+sh.length+' talks':'No talk matches';
  mGrid.innerHTML=sh.length?sh.slice(mPage*pp,mPage*pp+pp).map(function(x){var a=AK[x.k],s=SHAPES[x.k][hash(x.n)%6];
-  return '<li><a class="mlt-mc" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="--tone:'+a.t+'"><span class="mlt-mc__hd"><span class="mlt-mc__t">'+esc(x.n)+'</span><span class="mlt-mc__sh">'+s+'</span></span>'+
+  return '<li><a class="mlt-mc" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="--tone:'+a.bt+';--bbg:'+a.bb+';--blab:'+a.bl+'"><span class="mlt-mc__hd"><span class="mlt-mc__t">'+esc(x.n)+'</span><span class="mlt-mc__sh">'+s+'</span></span>'+
   '<span class="mlt-mc__bd"><span class="mlt-mc__a">'+esc(a.n)+'</span><span class="mlt-mc__btn">View Talk '+ARW+'</span></span></a></li>';}).join('')
   :'<li class="mlt-lvM__none">No talk matches your search. <button type="button" class="mlt-reset">Show all '+N+' talks</button></li>';
  var h='',L=[],i;for(i=0;i<P;i++)if(i===0||i===P-1||Math.abs(i-mPage)<=1)L.push(i);
@@ -558,22 +483,22 @@ function renderM(keep){var t=norm(mq.value),sh=TALKS.filter(function(x){return (
  L.forEach(function(p,j){if(j&&p-L[j-1]>1)h+='<span>…</span>';h+='<button type="button" data-p="'+p+'"'+(p===mPage?' class="is-on" aria-current="true"':'')+' aria-label="Page '+(p+1)+' of '+P+'">'+(p+1)+'</button>';});
  h+='<button type="button" data-p="'+(mPage+1)+'"'+(mPage>=P-1?' disabled':'')+'>Next ›</button>';
  mPager.innerHTML=P>1?'<div>'+h+'</div><p>Page '+(mPage+1)+' of '+P+'</p>':'';}
-mChips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mArea=b.getAttribute('data-area');mq.value='';renderM();});
-mq.addEventListener('input',function(){mArea='all';renderM();});
+mChips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setArea(b.getAttribute('data-area'),false);});
+mq.addEventListener('input',function(){mArea='all';strip.forEach(function(b){b.setAttribute('aria-pressed','false');});renderM();});
 mPager.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;mPage=+b.getAttribute('data-p');renderM(true);if(M.getBoundingClientRect().top<0)go(M);});
-mGrid.addEventListener('click',function(e){if(e.target.closest('.mlt-reset')){mq.value='';mArea='all';renderM();}});
+mGrid.addEventListener('click',function(e){if(e.target.closest('.mlt-reset'))setArea('all',false);});
 var rw=M.clientWidth;window.addEventListener('resize',function(){if(M.clientWidth!==rw){rw=M.clientWidth;renderM(true);}});
-/* one area for the whole page: the strip, the facts band rows, the Option A filter and the Option B buttons */
+/* one area for the whole page: the strip, the facts band rows and the library's buttons */
 var strip=[].slice.call(root.querySelectorAll('.mlt-cat'));
-function setArea(k,scroll){area=k;mArea=k;aq.value='';mq.value='';
+function setArea(k,scroll){mArea=k;mq.value='';
  strip.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===k?'true':'false');});
- if(k!=='all'){ch.hidden=false;fb.setAttribute('aria-expanded','true');}renderA();renderM();if(scroll)go(lib);}
+ renderM();if(scroll)go(lib);}
 root.addEventListener('click',function(e){var t=e.target.closest('.mlt-cat,.mlt-gtile');if(t){var k=t.getAttribute('data-area');setArea(t.classList.contains('mlt-cat')&&t.getAttribute('aria-pressed')==='true'?'all':k,true);return;}
  var a=e.target.closest('a[href^="#mlt-"]');if(!a)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();go(el);});
-/* the hero search: its words go to Option A's search (both options list the matches) */
-var hs=root.querySelector('.mlt-hsearch');hs.addEventListener('submit',function(e){e.preventDefault();var v=hs.querySelector('input').value;area='all';mArea='all';aq.value=v;mq.value=v;
- strip.forEach(function(b){b.setAttribute('aria-pressed','false');});renderA();renderM();go(lib);});
-renderA();renderM();
+/* the hero search: its words go to the library's search */
+var hs=root.querySelector('.mlt-hsearch');hs.addEventListener('submit',function(e){e.preventDefault();mArea='all';mq.value=hs.querySelector('input').value;
+ strip.forEach(function(b){b.setAttribute('aria-pressed','false');});renderM();go(lib);});
+renderM();
 })();
 @@DIAL@@
 </script>""".replace("@@AREAS@@", AREAS_JS).replace("@@SHAPES@@", SHAPES_JS).replace("@@DIAL@@", DIAL_JS.strip())
