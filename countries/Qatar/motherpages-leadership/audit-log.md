@@ -21,3 +21,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 81405 (Av
 | 15 | 2026-12-15 | 3 | Tweaks 5 follow-up: §6 course lists spread to the shared row (no empty space under the shorter lists at 1920); clean at 7 widths, known flags only (sha b150673a37d96c55) | draft saved |
 | 16 | 2026-12-15 | 3 | Tweaks 5 follow-up 2: §11 navy card ends exactly with the 2×2 cards (card margin → grid row-gap; stats top, map centred, "Live online" at the foot; map 200px); 0px at 1440–2560; known flags only (sha 449b67084b3baeff) | draft saved |
 | 17 | 2026-12-15 | 3 | Signed off (user); Stage 4 photos on hold (user); stand-ins stay, live 81405 untouched, not pushed; draft sha 449b67084b3baeff | nothing |
+| 18 | 2026-12-15 | 3 | Tweaks 6: footer details from the home page (8 categories with own pages, brochure link, phone, © bar links); builder too; known flags only, new links 200 (sha 3ac48992186f98e1) | draft saved |

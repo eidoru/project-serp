@@ -6,8 +6,22 @@ Stage 4 on hold: 2026-12-15 (user: "Hold off the photo session for now"): the st
 IMG-09 87828 · IMG-10 + BG-01 90156); the user's 10 photos stay in `images/`, not uploaded. Nothing saved.
 Settled at sign-off: Yoast SEO title → the H1 (set on the draft; the push sets it on the live page) · stand-ins → kept
 until the photo session · the map → drawn in this page's builder, left as is · the theme side-header icons → left as the
-theme draws them. Not settled (found in passing, Tweaks 5 follow-up 2): the in-page footer's "Leadership Training" link
-`/leadership-skills-training-courses-workshops-in-Qatar/` is 404: unchanged, for a tweak list.
+theme draws them. The 404 footer link found in Tweaks 5 follow-up 2: fixed in Tweaks 6 (below).
+
+## Tweaks 6 · 2026-12-15 · footer details from the home page (sha 449b67084b3baeff → 3ac48992186f98e1)
+User (after the sign-off): *"In regards to the footer, use the footer details instead in the home page"*. The in-page
+footer keeps its look; its details now follow the home page's footer (`footer.kqh-foot`, details in `DOMAIN.md` → Footer
+details): Quick Links + Download Course Brochure · the home page's 8 Course Categories, each linked to its own page
+(Leadership Training → `/leadership-training-courses-in-qatar/`, fixing the 404) · the phone +65 6714 6663 first under
+Contact Us (library icon `smartphone`) · the © bar as the home page's: Copyright © 2026–2027 | Knowles Training Institute
+Qatar (→ home) | All Rights Reserved | Privacy Policy | Terms and Conditions | Cookies. "Copyright ©" rather than the
+home page's "© Copyright": the © check needs the years right after ©. The bar's CSS is scoped to `.ml-footer`
+(`.ml-fbar` is also §13's format bar class, a grid). One `kti.edit` (footer swapped whole through the bridge + 5 CSS lines);
+builder too. Checks: `kti.report` signed in at 320–1920: only the known flags (footer columns at 768/1280, §14 at 768,
+`.ml-g3 4px`); the 9 new site links 200 with content; the bar one line at 1920.
+Learned: Qatar's footer details → `DOMAIN.md` (a site fact). One-off for this page so far: the other Qatar pages (Lunch
+Talk, lunch mother draft 92558, …) keep the starter footer until asked; say "rule" to make the home page footer the
+source on every domain.
 
 ## Tweaks 5 follow-up 2 · 2026-12-15 · §11 navy card level with the 2×2 cards (sha b150673a37d96c55 → 449b67084b3baeff)
 User: the navy card still ended below the second row of cards. Cause: each `.ml-kway` card had `margin-bottom:20px` (the

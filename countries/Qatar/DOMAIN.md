@@ -42,6 +42,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Footer domain link text | qatar.knowlesti.com |
 | Site logo | https://qatar.knowlesti.com/wp-content/uploads/2025/03/Knowles-Training-Institute-Qatar-Retina-Mobile-Logo-200x200-1.png (the Lunch Talk's footer logo; read by `kti_starter.site_footer`, 2026-12-15) |
 | Footer Quick Links + Course Category URLs | built into `lunch-talks/build-page.py` (looked up at build time) |
+| Footer details (the home page's) | user, 2026-12-15 (leadership Tweaks 6): *"use the footer details instead in the home page"*. The home page (13307, `footer.kqh-foot`) has: Quick Links + **Download Course Brochure** `/download-2021-brochure/` · Course Categories = Leadership Training · Management Training · Corporate Communication · Sales Training · Negotiation Skills · Customer Service · Soft Skills · HR Management, each `/<slug>-training-courses-in-qatar/` (slugs: leadership, management, corporate-communication, sales, negotiation-skills, customer-service, soft-skills, human-resource-management; all 200, 2026-12-15) · Contact: phone **+65 6714 6663** (`tel:+6567146663`) first · © bar: Copyright © 2026–2027 · Knowles Training Institute Qatar (→ home) · All Rights Reserved · Privacy Policy / Terms and Conditions / Cookies (knowlesti.sg/privacy-policy/, /terms-conditions/, /cookies/), "|" between. Applied on the leadership draft 92358; the other Qatar pages still have the starter footer |
 
 ## Country content (every product)
 | Field | Value |

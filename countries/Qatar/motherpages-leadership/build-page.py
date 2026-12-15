@@ -654,14 +654,28 @@ H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-cta__bg" data-im
 
 # ================================================================ §22 FOOTER: the site-wide KTI global footer in the page (Avada; user, Q8), the theme's hidden
 CC = HUB.rstrip("/") + "/"
-CATS = [("Leadership Training", SITE + "/leadership-skills-training-courses-workshops-in-Qatar/")] + [(c, CC) for c in
-        ["Communication Skills", "Customer Service", "Soft Skills", "Problem Solving", "Teamwork and Collaboration", "Personal Development", "Conflict Resolution"]]
+# the home page's footer details (user, 2026-12-15, Tweaks 6: "use the footer details instead in the home page"): its
+# 8 categories with their own pages, + Download Course Brochure, + the phone line, + its © bar links (below)
+CATS = [(c, f"{SITE}/{s}-training-courses-in-qatar/") for c, s in [
+        ("Leadership Training", "leadership"), ("Management Training", "management"),
+        ("Corporate Communication", "corporate-communication"), ("Sales Training", "sales"),
+        ("Negotiation Skills", "negotiation-skills"), ("Customer Service", "customer-service"),
+        ("Soft Skills", "soft-skills"), ("HR Management", "human-resource-management")]]
 _FT = ks.site_footer(X, S, CATS, spelling="UK")
 # the footer's line icons → the library set too (this page only, user 2026-12-15: "all icons"); LinkedIn / Facebook stay brand marks
 _FI = kb.icons(ks.FOOT_ICONS, ks.FOOT_FILLED)
 for _n, _lib in {"mail": "envelope", "globe": "globe", "pin": "map-pin", "clock": "clock", "arrow": "arrow"}.items():
     assert _FI(_n) in _FT, f"footer icon {_n} not found"
     _FT = _FT.replace(_FI(_n), LI(_lib, 18))
+for _a, _b in [(">Contact Us</a></li></ul>", f">Contact Us</a></li><li>{ext(SITE + '/download-2021-brochure/', 'Download Course Brochure')}</li></ul>"),
+               ("<h3>Contact Us</h3><ul>", f'<h3>Contact Us</h3><ul><li>{LI("smartphone", 18)}<a href="tel:+6567146663">+65 6714 6663</a></li>')]:
+    assert _FT.count(_a) == 1, _a
+    _FT = _FT.replace(_a, _b)
+_FT, _n = re.subn(r'<div class="ml-fbar">.*?</div>', '<div class="ml-fbar">' + "".join([
+    f"<span>Copyright © {ks.YEARS}</span>", ext(SITE + "/", "Knowles Training Institute Qatar"), "<span>All Rights Reserved</span>",
+    ext("https://knowlesti.sg/privacy-policy/", "Privacy Policy"), ext("https://knowlesti.sg/terms-conditions/", "Terms and Conditions"),
+    ext("https://knowlesti.sg/cookies/", "Cookies")]) + "</div>", _FT)
+assert _n == 1
 H.append(_FT)
 
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
@@ -1136,6 +1150,11 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-cta__svc svg{color:#fff;opacity:.85}
 /* footer: the global KTI footer, maroon accents */
 .ml-page .ml-footer{border-top:1px solid var(--line)}
+.ml-page .ml-footer .ml-fbar{display:block;line-height:1.9}
+.ml-page .ml-footer .ml-fbar>*{display:inline-block}
+.ml-page .ml-footer .ml-fbar>*+*::before{content:"|";margin:0 10px;color:#C9CCD3}
+.ml-page .ml-footer .ml-fbar a{color:inherit;text-decoration:none}
+.ml-page .ml-footer .ml-fbar a:hover{color:#7A1737;text-decoration:underline}
 /* ---------------------------------------------------------------- widths (container queries: the side header, wordpress-rules.md) */
 @container (max-width:1180px){
  .ml-page .ml-hfacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;justify-content:stretch;--x:0}
