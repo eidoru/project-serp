@@ -66,3 +66,20 @@ measured at 320 / 375 / 768 / 1024 / 1280 / 1440 / 1920 px. Nothing was changed 
   (homepage, hub, REST API). Not caused by page edits; worth reporting to whoever manages the server.
 - Footer link check (2026-11-18): 19 of 20 links work. "Leadership Training" →
   /leadership-skills-training-courses-workshops-in-Qatar/ returns 404. **User chose to leave it as is.**
+
+## Footer details from the home page · 2026-12-15 · live 79666 (sha c033f078a330d18f → f16ab5411ae2a3b1)
+User (from the leadership session, Tweaks 6): *"Yes, update the footer on all Qatar pages"*, the in-page footer's details
+to follow the home page's footer (`DOMAIN.md` → Footer details). This replaces the 2026-11-18 "leave the Leadership link
+as is". One `kti.edit` (5 changes), Updated live: Quick Links + Download Course Brochure · the home page's 8 Course
+Categories, each to its own page (Leadership Training → `/leadership-training-courses-in-qatar/`, was a 404) · phone
++65 6714 6663 first under Contact Us (a line phone icon in the page's own icon style) · a © bar, which the page lacked:
+Copyright © 2026–2027 | Knowles Training Institute Qatar | All Rights Reserved | Privacy Policy | Terms and Conditions |
+Cookies (the knowlesti.sg pages), full width under the columns. Builder too.
+- Saved sha before the change was `c033f078a330d18f` (modified 2026-12-07), not the last logged `99c8515ba7b5847d`: the
+  page had changed since the last log; worked from what was saved.
+- The unsaved preview version of 2026-11-19 (autosave 90299, the mobile alignment tweak) was left as it is. It holds the
+  old footer, so restoring it in the editor would undo this change. Still open.
+- Checks: `kti.report` at 320–1920: no footer flags (the body flags `.lt-steps`, `.lt-grid`, `.lt-wp__cards`,
+  `.lt-regions` were there before); the © bar one line at 1920. The link check's one bad link, `/privacy-policy/` 404,
+  is the line under the form ("See our privacy policy"), not the footer: unchanged.
+- Seen: the page now answers at `/10-ways-to-overcome-a-fear-of-networking-lunch-talk-in-qatar/` (the logged URL redirects there).

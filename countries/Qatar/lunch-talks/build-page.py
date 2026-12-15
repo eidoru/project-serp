@@ -448,6 +448,12 @@ body:has(.lt-page) #main>.fusion-row,.fusion-fullwidth:has(.lt-page),.fusion-ful
 .lt-fcol .lt-more{color:var(--m);font-weight:700}
 .lt-fcontact li{display:flex;gap:12px;align-items:flex-start}
 .lt-fcontact svg{width:20px;height:20px;color:var(--m);flex:none;margin-top:3px}
+/* footer © bar: the home page's details (user, 2026-12-15) */
+.lt-footer .lt-fbar{margin:20px 0 -8px;padding:16px 24px 0;border-top:1px solid var(--line);font-size:14px;color:#5D6475;text-align:center;line-height:1.9}
+.lt-footer .lt-fbar>*{display:inline-block}
+.lt-footer .lt-fbar>*+*::before{content:"|";margin:0 10px;color:#C9CCD3}
+.lt-footer .lt-fbar a{color:inherit;text-decoration:none}
+.lt-footer .lt-fbar a:hover{color:var(--m);text-decoration:underline}
 
 /* RESPONSIVE */
 @container lt (max-width:1100px){
@@ -819,9 +825,16 @@ H.append(f'''<section id="lt-contact" class="lt-section lt-tint lt-corner-bl">
 # FOOTER
 CC = S.url("corporate training courses hub").rstrip("/") + "/"
 quick = [("Home", SITE + "/"),("Corporate Training Courses", CC),("Lunch Talks", HUB),("Customized Training", SITE + "/customized-corporate-training-in-qatar/"),
-         ("About Us", SITE + "/about-us/"),("Contact Us", SITE + "/contact-us/")]
-cats = [("Leadership Training", SITE + "/leadership-skills-training-courses-workshops-in-Qatar/")] + [(c, CC) for c in
-        ["Communication Skills","Customer Service","Soft Skills","Problem Solving","Teamwork and Collaboration","Personal Development","Conflict Resolution"]]
+         ("About Us", SITE + "/about-us/"),("Contact Us", SITE + "/contact-us/"),("Download Course Brochure", SITE + "/download-2021-brochure/")]
+# the home page's footer details (user, 2026-12-15: "use the footer details instead in the home page"; DOMAIN.md → Footer details)
+cats = [(c, f"{SITE}/{sl}-training-courses-in-qatar/") for c, sl in [("Leadership Training","leadership"),("Management Training","management"),
+        ("Corporate Communication","corporate-communication"),("Sales Training","sales"),("Negotiation Skills","negotiation-skills"),
+        ("Customer Service","customer-service"),("Soft Skills","soft-skills"),("HR Management","human-resource-management")]]
+PHONE_I = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+           '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>')
+FBAR = ('<div class="lt-fbar"><span>Copyright © 2026&ndash;2027</span>' + ext(SITE + "/", "Knowles Training Institute Qatar") + '<span>All Rights Reserved</span>'
+        + ext("https://knowlesti.sg/privacy-policy/", "Privacy Policy") + ext("https://knowlesti.sg/terms-conditions/", "Terms and Conditions")
+        + ext("https://knowlesti.sg/cookies/", "Cookies") + '</div>')
 H.append(f'''<footer id="lt-footer" class="lt-footer"><div class="lt-wrap"><div class="lt-fgrid">
 <div class="lt-fcol"><div class="lt-logo"><img src="{UP}2025/03/Knowles-Training-Institute-Qatar-Retina-Mobile-Logo-200x200-1.png" alt="Knowles Training Institute Qatar logo" width="54" height="54" loading="lazy"><div><b>KNOWLES</b><span>Training Institute Qatar</span></div></div>
 <p>Empowering organisations in Qatar with world-class corporate training solutions that build skills, drive performance and support business growth.</p>
@@ -829,12 +842,13 @@ H.append(f'''<footer id="lt-footer" class="lt-footer"><div class="lt-wrap"><div 
 <div class="lt-fcol"><h3>Quick Links</h3><ul>{"".join(f"<li>{ext(h,t)}</li>" for t,h in quick)}</ul></div>
 <div class="lt-fcol"><h3>Course Categories</h3><ul>{"".join(f"<li>{ext(h,t)}</li>" for t,h in cats)}<li>{ext(CC, "View All Categories &rarr;", "lt-more")}</li></ul></div>
 <div class="lt-fcol lt-fcontact"><h3>Contact Us</h3><ul>
+<li>{PHONE_I}<a href="tel:+6567146663">+65 6714 6663</a></li>
 <li>{I("mail")}<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li>
 <li>{I("globe")}{ext(SITE + "/", "qatar.knowlesti.com")}</li>
 <li>{I("pin")}<span>Training delivered across Qatar, onsite or online</span></li>
 <li>{I("clock")}<span>We reply in less than 1 working day</span></li>
 <li>{ext(SITE + "/contact-us/", "Send an Enquiry &rarr;", "lt-more")}</li></ul></div>
-</div></div></footer>''')
+</div></div>{FBAR}</footer>''')
 
 JS = r"""<script>
 (function(){var root=document.querySelector('.lt-page');if(!root)return;

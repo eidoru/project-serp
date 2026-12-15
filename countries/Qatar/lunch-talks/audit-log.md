@@ -64,3 +64,9 @@ User: on phones the last "Commonly known as" chip (`.lt-chip.c-p`, §About) and 
 must not be centred. Added to the ≤640px container query: chip `justify-content:flex-start`, strip stacked in a
 left-aligned column. Diff-pasted into post 79666 (sha 164a4ca193f33b2b), preview autosave saved, checked at 375px.
 **Not Updated.** Server still throwing intermittent 500s on preview loads.
+
+## Footer details from the home page (2026-12-15)
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 26 | 2026-12-15 | 3 | Footer details from the home page (user: "update the footer on all Qatar pages"): its 8 categories with their own pages (Leadership 404 fixed), Download Course Brochure, phone, © bar with links (the page had none); builder too; report: no footer flags (sha c033f078a330d18f → f16ab5411ae2a3b1) | live |
