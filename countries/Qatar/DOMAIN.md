@@ -17,7 +17,8 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Theme · editor | **Avada 7.17.1 + Avada Builder 3.17.1**, Avada Core 5.17.1 (`kti.siteCheck`, 2026-12-15; was Builder 3.16 on 2026-11-18). Elementor 4.4 installed but not used |
 | WordPress | 7.2 (2026-12-15; was 7.1.4) |
 | Full-width template name | *100% Width* (Avada) |
-| Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
+| Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No**. On Avada 7.17 (2026-12-15) `kti.options()` reports the footer fields NOT FOUND: they are now the hidden inputs `_fusion[footer_widgets]` and `_fusion[footer_copyright]` (value `default` → set to `no` before `kti.editorSave`) |
+| Theme padding | Avada's 100% Width template pads `#main` 40px left and right: every page here needs `body:has(.<x>-page) #main{padding:0!important}` (Lunch Talk; leadership mother page 2026-12-15) |
 | Header position | **Left side header (~360px)** → container queries |
 | Theme fonts loaded | **Plus Jakarta Sans** (home page, 2026-12-15; was Raleway + Google Sans Text/Display on 2026-11-18). No serif loaded |
 | Forms plugin | **Forminator 1.59.0**, active (2026-12-15; was 1.58.6). WPForms Lite 2.0.5.3 also active (the old leadership page uses WPForms 87554; never used by our pages) |
@@ -39,6 +40,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Reviews on the home page | Verizon Media · Singapore Police Force · Ministry of Education · Euraco (quotes with their course, 2026-12-15) |
 | Social | LinkedIn https://www.linkedin.com/company/knowles-training-institute/ · Facebook https://www.facebook.com/KnowlesTrainingInstitute (as linked on the hub page) |
 | Footer domain link text | qatar.knowlesti.com |
+| Site logo | https://qatar.knowlesti.com/wp-content/uploads/2025/03/Knowles-Training-Institute-Qatar-Retina-Mobile-Logo-200x200-1.png (the Lunch Talk's footer logo; read by `kti_starter.site_footer`, 2026-12-15) |
 | Footer Quick Links + Course Category URLs | built into `lunch-talks/build-page.py` (looked up at build time) |
 
 ## Country content (every product)
@@ -101,15 +103,15 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-15 |
+| Status | built 2026-12-15 (draft) |
 | Page title (= H1) | Leadership Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/leadership-training-courses-in-qatar/ |
 | Live post ID | **81405** (publish, title "Leadership Training Courses in Qatar", slug `leadership-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-12, 8 revisions, rawSha `7a3e7a51d5205f6b`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-15); never edited until the user says "push to live" |
 | Live page builder | **Avada Builder** (2026-12-15): `fusion_builder_container` / `fusion_text` / `fusion_imageframe` blocks, 47,788 bytes: intro, a 31-place city line, 74 linked courses with a line each (its text says "44"), the KTI logo, the Singapore office line, **WPForms 87554**. Backup: `motherpages-leadership/live-page.html` (sha 7a3e7a51d5205f6b) |
 | Draft slug | leadership-training-courses-in-qatar-draft (free, 2026-12-15) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://qatar.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **92358** (draft, created 2026-12-15 by `kti.create`, template 100% Width, slug `leadership-training-courses-in-qatar-draft`) |
+| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=92358&action=edit |
+| Draft preview URL | https://qatar.knowlesti.com/?page_id=92358&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (user, 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://qatar.knowlesti.com/contact-us/). No form imported |
 | Map | none (the Qatar mock-ups show no map; LEADERSHIP-PAGE.md → Stage 0) |
