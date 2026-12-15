@@ -14,18 +14,18 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | wp-admin | https://qatar.knowlesti.com/wp-admin/ |
 | Login | Hidden by **WPS Hide Login**: `/wp-admin/` returns 404 when logged out. The user signs in in the built-in browser; the session persists |
 | Page builder (`shared/domains.md`) | **Avada** (old domain; user, 2026-11-21) |
-| Theme · editor | Avada theme, **classic editor + Avada Builder 3.16** (confirmed in the editor 2026-11-18). Elementor 4.4 installed but not used |
-| WordPress | 7.1.4 |
+| Theme · editor | **Avada 7.17.1 + Avada Builder 3.17.1**, Avada Core 5.17.1 (`kti.siteCheck`, 2026-12-15; was Builder 3.16 on 2026-11-18). Elementor 4.4 installed but not used |
+| WordPress | 7.2 (2026-12-15; was 7.1.4) |
 | Full-width template name | *100% Width* (Avada) |
 | Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
 | Header position | **Left side header (~360px)** → container queries |
-| Theme fonts loaded | Raleway (theme), Google Sans Text/Display. No serif loaded |
-| Forms plugin | **Forminator 1.58.6**, active (WPForms Lite is also active but not used) |
+| Theme fonts loaded | **Plus Jakarta Sans** (home page, 2026-12-15; was Raleway + Google Sans Text/Display on 2026-11-18). No serif loaded |
+| Forms plugin | **Forminator 1.59.0**, active (2026-12-15; was 1.58.6). WPForms Lite 2.0.5.3 also active (the old leadership page uses WPForms 87554; never used by our pages) |
 | Contact email | **contact@knowlesti.sg** (the mock-up shows `contact@knowlestii.sg`, which is wrong) |
 | Form "From" | Knowles Training Institute Qatar · **clyde@ssgc.group** (WP Mail SMTP From, checked 2026-11-18; force-from off) |
 | Phone default | Qatar `qa` +974 |
 | Server stable? | **No**: intermittent HTTP 500s on about half of requests (2026-11-18 afternoon, still on 2026-11-19). Report it if it persists |
-| Access confirmed on | **2026-11-18**, built-in browser (wp-admin + post 79666 editor opened, nothing changed) |
+| Access confirmed on | **2026-12-15**, built-in browser, signed in already; kti-browser 2026-12-14a installed (was 2026-11-27a). First: 2026-11-18 |
 
 ## URLs
 | Page | URL |
@@ -34,7 +34,9 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Customized page | https://qatar.knowlesti.com/customized-corporate-training-in-qatar/ (page 90199, found 2026-11-18) |
 | Lunch talks hub | https://qatar.knowlesti.com/lunch-talks-in-qatar/ (found 2026-11-18) |
 | Contact · About | https://qatar.knowlesti.com/contact-us/ · https://qatar.knowlesti.com/about-us/ |
-| Privacy | https://qatar.knowlesti.com/privacy-policy/ |
+| Privacy | https://qatar.knowlesti.com/privacy-policy/ (**404** on 2026-12-15) |
+| Reviews page | https://qatar.knowlesti.com/knowles-training-institute-review-qatar/ (site menu); the home page's "Read All Reviews" goes to https://knowlesti.sg/knowles-training-institute-reviews/ (2026-12-15) |
+| Reviews on the home page | Verizon Media · Singapore Police Force · Ministry of Education · Euraco (quotes with their course, 2026-12-15) |
 | Social | LinkedIn https://www.linkedin.com/company/knowles-training-institute/ · Facebook https://www.facebook.com/KnowlesTrainingInstitute (as linked on the hub page) |
 | Footer domain link text | qatar.knowlesti.com |
 | Footer Quick Links + Course Category URLs | built into `lunch-talks/build-page.py` (looked up at build time) |
@@ -93,3 +95,34 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 - The staging page is **published and public**, so every Update is visible live. The agent never clicks Update; the
   user checks the preview and updates it.
 - Reference build for Lunch Talks: `countries/Qatar/lunch-talks/build-page.py`.
+
+---
+
+# Leadership Mother Page
+| Field | Value |
+|---|---|
+| Status | not started |
+| Page title (= H1) | Leadership Training Courses in Qatar |
+| Live page URL | https://qatar.knowlesti.com/leadership-training-courses-in-qatar/ |
+| Live post ID | **81405** (publish, title "Leadership Training Courses in Qatar", slug `leadership-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-12, 8 revisions, rawSha `7a3e7a51d5205f6b`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-15); never edited until the user says "push to live" |
+| Live page builder | **Avada Builder** (2026-12-15): `fusion_builder_container` / `fusion_text` / `fusion_imageframe` blocks, 47,788 bytes: intro, a 31-place city line, 74 linked courses with a line each (its text says "44"), the KTI logo, the Singapore office line, **WPForms 87554**. Backup: `motherpages-leadership/live-page.html` (sha 7a3e7a51d5205f6b) |
+| Draft slug | leadership-training-courses-in-qatar-draft (free, 2026-12-15) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://qatar.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **none** (user, 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://qatar.knowlesti.com/contact-us/). No form imported |
+| Map | none (the Qatar mock-ups show no map; LEADERSHIP-PAGE.md → Stage 0) |
+| Leadership courses | **74** linked on the live page 81405 (its text still says 44: the 44 titles every domain has + 30 two-day titles), every link 200 with content (`kti.siteCheck`, 2026-12-15) → `motherpages-leadership/course-catalogue.md` (the mock-ups' 6 areas: 13 · 11 · 10 · 8 · 14 · 18) |
+| Final images | the user's 10 photos, in `motherpages-leadership/images/` (code 1kehcd, 2026-12-15), **not uploaded yet**: the user uploads them before Stage 4 |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-15: job started with `/motherpages-leadership Qatar` as a **special run** (user): mock-ups + design plan from
+  `~/Downloads/Qatar/Qatar-mockup/` (`Template 1–7.png`, in page order → `templates/template-1…7.png`;
+  `Qatar-design-plan.md`), final photos from `~/Downloads/Qatar/Qatar-images/` (*"Use the WebP ones"*, renamed to our
+  spec into `motherpages-leadership/images/`), *"in the drafting stage, just use placeholders"* (stand-ins; the user
+  has not uploaded the photos yet).
+
+---
