@@ -132,15 +132,15 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-15 |
+| Status | built 2026-12-15 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Qatar |
 | Live page URL | https://qatar.knowlesti.com/lunch-talks-in-qatar/ |
 | Live post ID | **79516** (publish, title "Corporate Lunchtime (Lunch & Learn) Talks in Qatar", slug `lunch-talks-in-qatar`, template default, no featured image, modified 2026-12-08, 40 revisions, rawSha `83031e97ed3fce9c`; read 2026-12-15); never edited until the user says "push to live" |
 | Live page builder | **Avada Builder** (2026-12-15): `fusion_builder_container` / `fusion_text` / `fusion_imageframe` blocks, 112,200 bytes: the "Top 33" download band with **WPForms 86757**, "Over 100 … talk topics", a 31-place city line, "60-90 minutes", one A–Z list of 232 talks with prices (USD 661.00 – 1,079.96 against a struck price), the partner-logo image, the KTI logo. Backup: `motherpages-lunch/live-page.html` (sha 83031e97ed3fce9c) |
 | Draft slug | lunch-talks-in-qatar-draft (free: no page of any status has it, 2026-12-15) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://qatar.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **92558** (created 2026-12-15, Stage 2: draft, slug `lunch-talks-in-qatar-draft`, title "Lunch & Learn Talks in Qatar (Draft)", template 100-width.php, one Avada Code Block; first sha d2f100aaaf5c099e) |
+| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=92558&action=edit |
+| Draft preview URL | https://qatar.knowlesti.com/?page_id=92558&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **92480** "Lunch Talks Hub Enquiry (Qatar)" (2026-12-15, Stage 0 N6): Qatar has no leadership form (user, 2026-12-14), so the newest lunch hub form of another domain, Greece 9435 as re-exported (`shared/tools/.bridge/form-gr-lunch-reexport.json`), localised → `form-qa-lunch.json`: name, slug `lunch-talks-hub-enquiry-qatar`, subject *Lunch Talk Enquiry (Qatar)*, Contact Number `qa`, from Knowles Training Institute Qatar · clyde@ssgc.group (the WP Mail SMTP sender), to contact@knowlesti.sg, the email's navy `#0c3455` → wine `#8F0E35` (lines `#E2E6EF`, `#F6F7FB`); fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup (it opened late: ideas #41); the re-export equals the file field for field (sha f808582eb9b07e14, `form-qa-lunch-reexport.json`). "Hub" because form 90291 "Lunch Talks Enquiry in Qatar" serves the talk pages. On no page yet. The other forms (90291, 90267, 90197) stay as they are |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-15): the same talk set as Greece, Czech Republic, Mauritius and Portugal, so their hand-checked areas are used row by row (1 name fixed: Developing a Lunch and Learn); the same 232 links as the backup; all 232 answer 200 with content (139 at the first pass, the other 100 after Cloudflare 522s on a slow sequential re-check, 2026-12-15: ideas #71) |
@@ -149,7 +149,7 @@ otherwise; note any other answer here with its date.
 | Published figures | the hub (2026-12-15): 232 talks, "60-90 minutes", "Over 100 … topics", +65 6714 6663 (site header); the home page: "500+ Courses", "1,000+ Satisfied clients", "Qatar‑wide", "Onsite, virtual or blended", "Expert-led training", trainers "experts in their own fields". The kit's "30–120 mins", "500+ Organizations Trained" and "50,000+ Professionals Trained" are published nowhere for Qatar |
 | Stand-ins (this page) | hero **90601** `2026/12/lunch-talk-qatar-hero.webp` (1600×1600, a lunch scene); not on the leadership draft 92358 (87760, 87800, 87828, 90156) |
 | Final images | the user's hero photo from the kit, renamed `motherpages-lunch/images/lunch-talks-qatar-hero-5ew91v.webp` (1254×1254, code 5ew91v, 2026-12-15), **not uploaded yet** |
-| Featured image · Yoast | live 79516: no featured image; Yoast title / description / keyphrase to read at Stage 2 |
+| Featured image · Yoast | live 79516: no featured image. Draft 92558 (2026-12-15): Yoast title "Lunch & Learn Talks in Qatar", description and keyphrase from the section map, breadcrumb = H1; no featured image (Stage 4) |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

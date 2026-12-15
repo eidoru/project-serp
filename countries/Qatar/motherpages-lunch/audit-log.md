@@ -8,3 +8,5 @@
 | 4 | 2026-12-15 | 1 | Catalogue checked: 232 links = the backup's, all 200 with content; DESIGN.md from the kit; section-map.md (SEO checked, 9 open questions) | nothing |
 | 5 | 2026-12-15 | 1 | Checkpoint answers recorded (2, 5–9 settled; 1, 3, 4 still open) | nothing |
 | 6 | 2026-12-15 | 1 | Section map approved (B + the catalogue as a second library option, page names, the hubs' facts band) | nothing |
+| 7 | 2026-12-15 | 2 | Draft **92558** created (kti.create, like 79516, form 92480; sha d2f100aaaf5c099e), template 100% Width; page options (title bar, footer widgets/copyright, first featured image off) + Yoast (SEO title, description, keyphrase, breadcrumb) in the editor | draft saved |
+| 8 | 2026-12-15 | 2 | Fixes after the first check ([hidden] vs display rules, side chart, phone strip/tools/button; sha 447f6350cc61c5b9) and search → All (sha 906c892388ab7a8b); report clean at 7 widths (shared footer flag noted), 232 links 200, hand checks done; review-notes.md | draft saved |

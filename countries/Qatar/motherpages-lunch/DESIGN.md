@@ -18,8 +18,8 @@ flag's) is the brand colour; the flag shows only as the small chip icon in the h
 ## Fonts
 - Headings, H1, figures, card titles, buttons: **Plus Jakarta Sans** 700 / 800, tight letter-spacing (−.02 to −.035em).
   The theme loads it (`DOMAIN.md` → Theme fonts).
-- Body, lists, labels, form: **Inter** 400 / 500 / 600 (the kit's; load it on the page, or fall back to Plus Jakarta
-  Sans if the theme does not load it: decide at the build, note it here).
+- Body, lists, labels, form: **Inter** 400 / 500 / 600 (the kit's), **loaded by the page** (a Google Fonts link at the
+  top of the Code Block, with Plus Jakarta Sans 600–800; section map question 9; Stage 2, 2026-12-15).
 - Eyebrows: Plus Jakarta Sans 800, 12–13 px, uppercase, letter-spacing .16em, wine, with a 28 px amber rule before (and
   after, when centred).
 
@@ -31,7 +31,7 @@ From the kit's CSS (`kit-preview.html` custom properties) and `pick-colours.py t
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"navy": "#0B1F4D", "wine": "#8F0E35", "wine2": "#A41D47", "amber": "#F2A01A", "amberText": "#B06A00", "blue": "#1666C5", "teal": "#12786E", "ink": "#0B1F4D", "muted": "#51607A", "bg": "#FFFFFF", "soft": "#F6F7FB", "line": "#E2E6EF", "pinkWash": "#FBEFF3"}` | the page wrapper's colour variables. `amber` only for rules, icons and text on navy (2.1:1 on white); `amberText` for the tagline (large text, 4.0:1) |
-| `AREA` | see *Areas* | the 8 area colours: icon colour, tint, text colour on the tint (≥ 4.5:1) |
+| `AREA` | `[["#A41D47", "#FCE9EF", "#A41D47"], ["#1666C5", "#E8F2FF", "#1666C5"], ["#0A7991", "#DEF5FC", "#086A80"], ["#5148BD", "#ECECFF", "#5148BD"], ["#AF6204", "#FFF1D7", "#965302"], ["#CE4069", "#FFEAF1", "#B0305A"], ["#2E8050", "#DEF6EE", "#266D44"], ["#087E71", "#DEF6EE", "#076B60"]]` | the 8 area colours in *Areas* order: icon colour, tint, text colour on the tint (≥ 4.5:1) |
 | `RADIUS` | `{"card": 18, "btn": 8, "pill": 999, "photo": 44}` | corners as the mock-ups |
 | `SHADOW` | `0 10px 30px rgba(11,31,77,.06)` | the cards' soft navy shadow |
 
@@ -65,4 +65,6 @@ on its tint.
 | — | Footer | Avada: the in-page global KTI footer (`shared/rules/footer.md`; the mock-up's slim link bar is the same idea), as the Qatar leadership page |
 
 ## Selectors (for `kti.report` filters)
-Set at the build: the library's area filter buttons and the talk rows / cards (`{filters: [{buttons, items}]}`).
+Set at the build (2026-12-15): Option B `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}` (one size and
+place across areas); Option A `{buttons: '.mlt-choices button', items: '.mlt-grid > li:not([hidden])'}` changes size on
+purpose (a filtered area opens its card). Area strip `.mlt-cat`, facts rows `.mlt-gtile` (both set the area of both options).

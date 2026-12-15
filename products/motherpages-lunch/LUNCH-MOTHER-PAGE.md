@@ -222,6 +222,11 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   (`talk-catalogue.md`), site links, stand-ins, form, words, fonts, a colour map (tints recomputed), and a short layer of
   the domain's own look at the end of the style block. A record of the first paste, never re-run over tweaks. The bullets below are for pages before
   2026-12-08.
+- **A page written from the kit (Qatar, 2026-12-15): two traps caught at the first check.** (1) A list or card hidden with
+  the `hidden` attribute still shows when a page rule gives it `display:flex/grid`: add `.mlt-page [hidden]{display:none!important}`
+  (Option A's filter chips showed on load). (2) An unquoted SVG attribute right before `/>` (`opacity=.75/>`) takes the
+  slash as part of its value, so the element is not closed and the next shapes nest inside it and vanish (the side
+  panel's chart showed one bar): quote every attribute value in generated SVG.
 - **The starter:** `products/motherpages-lunch/tools/starter-build.py` (made 2026-12-04 from Nigeria's builder, user:
   "Make the lunch mother page starter"). Copy it to `P/build-page.py` and change only the domain's own, as its docstring
   lists: `DEMONYM`, `H1_LEAD` ("Lunch &amp; Learn Talks", the checklist's, user 2026-12-04), the stand-in
