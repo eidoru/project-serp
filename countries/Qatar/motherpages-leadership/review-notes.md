@@ -232,3 +232,16 @@ List (user): *"can you change the placeholder images to something related to Qat
 - IMG-10 + BG-01 kept: 90156 Doha skyline (already Qatar, on no other page).
 - Builder too (`PHOTOS`, the stand-in's own object-position as a 5th value). Checked at 1500: all four slots load, no
   broken images; phones unchanged (photos hidden ≤767). Live 81405 still has the old stand-ins until a push.
+
+### Tweaks 7 follow-up · 2026-12-15 · sha 58594bdbe5ddc188 → ab00cdca54fe01e3
+User: *"Can you find other images?"* Went through all 247 wide photos of the Media Library (not only keyword hits) and
+took Gulf / Middle-East looking office scenes that no home, mother or child page shows (each appears only in old blog
+posts, which the no-repeat rule does not cover), so the rule holds again (no repeats with the home or Customized pages):
+- IMG-01 hero: 90239 → **88721** `2025/08/pexels-mart-production-7255384-2048x1365.jpg` (a presenter in a suit at a
+  whiteboard), 72% 50%.
+- IMG-08 pathways: 90237 → **87889** `2025/08/man-7956041_1280.jpg` (a smiling executive on a high-rise balcony, city
+  skyline), 40% 50%.
+- IMG-09 workplace applications: 90157 → **89195** `2025/08/19-1536x1024.jpg` (a team at laptops, a colleague in a green
+  hijab), 50% 22%.
+- IMG-10 + BG-01: 90156 Doha skyline kept. Other candidates if wanted: 89664 (an executive at a laptop on a city street).
+- Builder too. After the save: all four slots load, no broken images.

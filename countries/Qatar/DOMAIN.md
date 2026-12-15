@@ -149,7 +149,7 @@ otherwise; note any other answer here with its date.
 | Theme | **the kit's own look** (product default 2): Plus Jakarta Sans 800 + Inter, navy `#0B1F4D`, wine `#8F0E35`, amber `#F2A01A` rules and tagline, blue / teal / purple / pink area accents, near-white and mist `#F6F7FB` bands → `motherpages-lunch/DESIGN.md`. Shares Qatar's maroon + navy brand pair with the leadership draft 92358 (`#7A1737` / `#141B3F`); differs by its light pink-wash hero, amber accents, mist bands and Inter body |
 | Map | none (the lunch kit shows no map, 2026-12-15) |
 | Published figures | the hub (2026-12-15): 232 talks, "60-90 minutes", "Over 100 … topics", +65 6714 6663 (site header); the home page: "500+ Courses", "1,000+ Satisfied clients", "Qatar‑wide", "Onsite, virtual or blended", "Expert-led training", trainers "experts in their own fields". The kit's "30–120 mins", "500+ Organizations Trained" and "50,000+ Professionals Trained" are published nowhere for Qatar |
-| Stand-ins (this page) | hero **90601** `2026/12/lunch-talk-qatar-hero.webp` (1600×1600, a lunch scene); not on the leadership draft 92358 (90239, 90237, 90157, 90156 since Tweaks 7, 2026-12-15) |
+| Stand-ins (this page) | hero **90601** `2026/12/lunch-talk-qatar-hero.webp` (1600×1600, a lunch scene); not on the leadership draft 92358 (88721, 87889, 89195, 90156 since Tweaks 7, 2026-12-15) |
 | Final images | the user's hero photo from the kit, renamed `motherpages-lunch/images/lunch-talks-qatar-hero-5ew91v.webp` (1254×1254, code 5ew91v, 2026-12-15), **not uploaded yet** |
 | Featured image · Yoast | live 79516: no featured image. Draft 92558 (2026-12-15): Yoast title "Lunch & Learn Talks in Qatar", description and keyphrase from the section map, breadcrumb = H1; no featured image (Stage 4) |
 

@@ -65,12 +65,12 @@ assert N == 74 and len(AREAS) == 6, (N, len(AREAS))
 C = COURSES.__getitem__
 
 # ---------------------------------------------------------------- photos: stand-ins (Media Library, 2026-12-15)
-# Tweaks 7 (user, 2026-12-15: "change the placeholder images to something related to Qatar"; reuse other pages' photos):
-# IMG-01/08/09 are Qatari office photos the home and Customized pages also show (the user's call over the no-repeat rule).
-# The 5th value is the stand-in's own object-position (POS below is the placement guide for the final photos).
-PHOTOS = {"IMG-01": ("2026/11/qa-cct-hero-background.webp", 90239, 1600, 1100, "64% 50%"),  # §1 hero, under the arch
-          "IMG-08": ("2026/11/qa-cct-context-photo.webp", 90237, 1200, 1080, "50% 50%"),    # §6 pathways
-          "IMG-09": ("2026/10/qatar-office-banner.webp", 90157, 1881, 836, "35% 50%"),      # §10 workplace applications
+# Tweaks 7 (user, 2026-12-15: "change the placeholder images to something related to Qatar", then "Can you find other
+# images?"): Gulf / Middle-East looking office photos from the library, on no home, mother or child page (only in old
+# blog posts). The 5th value is the stand-in's own object-position (POS below is the placement guide for the final photos).
+PHOTOS = {"IMG-01": ("2025/08/pexels-mart-production-7255384-2048x1365.jpg", 88721, 2048, 1365, "72% 50%"),  # §1 hero
+          "IMG-08": ("2025/08/man-7956041_1280.jpg", 87889, 1280, 853, "40% 50%"),                  # §6 pathways
+          "IMG-09": ("2025/08/19-1536x1024.jpg", 89195, 1536, 1024, "50% 22%"),                     # §10 applications
           "IMG-10": ("2026/10/doha-skyline-hero-v1.webp", 90156, 1672, 941)}            # §18 insights; also BG-01 (§21)
 POS = {"IMG-01": "21% 50%", "IMG-08": "61% 50%", "IMG-09": "44% 50%", "IMG-10": "41% 50%"}   # the placement guide
 
