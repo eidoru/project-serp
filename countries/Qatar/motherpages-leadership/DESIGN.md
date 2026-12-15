@@ -102,3 +102,8 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 - **Pathway cards (§6):** no coloured level foot bar; each course keeps its level chip, and every course in a pathway is
   at that pathway's level. The list rows spread to the shared row height (`align-content: space-between`), so no card
   ends in empty space.
+
+## Changed by the user (Tweaks 7, 2026-12-15)
+- **Hero photo:** its bottom-left corner is square (the arch curve top-left, 14px top-right and bottom-right).
+- **Stand-ins:** Gulf / Middle-East looking office scenes from the library (hero 88721, pathways 87889, applications 89195),
+  none shown on another home, mother or child page; the Doha skyline 90156 stays on insights and the CTA.

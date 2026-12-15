@@ -792,7 +792,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-arch{position:absolute;inset:0 0 0 18px;border-top-left-radius:min(260px,21cqi) min(300px,40%);background:var(--maroon);padding-left:16px}
 .ml-page .ml-arch::before{content:"";position:absolute;top:-1px;bottom:0;left:-18px;width:60%;border:2px solid var(--gold);border-right:0;border-bottom:0;border-top-left-radius:inherit;pointer-events:none}
 .ml-page .ml-arch picture,.ml-page .ml-arch img{display:block;width:100%;height:100%}
-.ml-page .ml-arch img{object-fit:cover;border-top-left-radius:min(244px,20cqi) min(290px,39%)}
+.ml-page .ml-arch img{object-fit:cover;border-top-left-radius:min(244px,20cqi) min(290px,39%);border-bottom-left-radius:0}
 .ml-page .ml-hfacts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:36px;padding:20px 28px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 40px -26px rgba(20,27,63,.35)}
 .ml-page .ml-hfacts li{display:flex;align-items:flex-start;gap:14px;padding:0 24px;border-left:1px solid var(--line)}
 .ml-page .ml-hfacts li:first-child{border-left:0;padding-left:0}

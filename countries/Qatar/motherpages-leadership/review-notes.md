@@ -245,3 +245,10 @@ posts, which the no-repeat rule does not cover), so the rule holds again (no rep
   hijab), 50% 22%.
 - IMG-10 + BG-01: 90156 Doha skyline kept. Other candidates if wanted: 89664 (an executive at a laptop on a city street).
 - Builder too. After the save: all four slots load, no broken images.
+
+### Tweaks 7 follow-up 2 · 2026-12-15 · sha ab00cdca54fe01e3 → 75cb992838dcbdc1
+User: the hero photo's bottom-left corner square, the other three corners as they are, nothing else in the hero touched.
+The rounding was on the hero `<img>` (the arch curve top-left from `.ml-arch img`; 14px on the other three from the general
+`.ml-img` rule): `border-bottom-left-radius:0` added to `.ml-arch img` only, so the other photos (20px / 16px) and the
+maroon/gold arch are unchanged. Checked at 1440: hero img radii = arch | 14px | 14px | 0px. Phones unchanged (the hero
+photo is hidden at ≤767). Builder too.
