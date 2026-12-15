@@ -1,5 +1,20 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 3 · 2026-12-15 · draft 92358 (sha b9b83af1169a66ce → 56264742dd3e2d9a)
+The user's list (one item, §13 *Programme formats & duration*): the clock on the six format cards.
+1. **Moved** from the card's top-right corner into the figure row, straight after the duration ("½ day ◷"), centred on
+   the big figure (within 2px). **Enlarged** to 30px (it was 30px, but the library's filled stopwatch read ~20px).
+   **Coloured** by `currentColor` = the card's `--c` (the same variable as the figure, bar and legend). **Outline**: the
+   line clock (`P["clock"]`, 1.75 stroke) instead of the library's filled glyph, as the user asked (the one exception to
+   the Tweaks 2 library set). **Gap** 10px. **Smaller** on narrow widths: 26px at ≤767, 22px at ≤420; the figure row
+   is `nowrap`, so it never wraps (at 320 "Weeks to months" + clock fills the card exactly). `aria-hidden="true"`,
+   `role="presentation"`, no title.
+Not changed: the duration words, descriptions, bars, legends, notes, padding, grid; the head's "Half a day to five
+days" fact keeps its library clock (not on the cards). One `kti.edit` (CSS rule + 6 cards by one regex); the builder
+has the same change (`FMT_CLOCK`). `kti.layoutAt` signed in at 320/375/768/1180/1280/1440/1920: clean (only the known
+flags: footer columns, §14 at 768, `.ml-g3 4px`).
+Written down: `DESIGN.md` → Changed by the user (Tweaks 3). One-off otherwise.
+
 ## Tweaks 2 follow-up · 2026-12-15 · all icons from the library (sha 2a89bbe9317475d1 → b9b83af1169a66ce)
 User: *"A lot of the icons in the web page still use flat icons. I want all icons changed."* Asked which way (the
 remaining outline icons vs the library's flat set): **"All to the library set"**. Every remaining outline icon on the

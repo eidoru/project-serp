@@ -483,10 +483,14 @@ fmts = [("½", "day", "maroon", "Half-day", "Focused skill development and pract
         ("Weeks", "to months", "purple", "Multi-session", "Ongoing development and leadership programmes.", "ovb", "Reinforced between real work."),
         ("Your", "pathway", "cyan", "Custom pathway", "Unique organisational needs and strategic priorities.", "ovb", "Courses built around your goals.")]
 DEL = [("o", "Onsite"), ("v", "Virtual"), ("b", "Blended")]
+# Tweaks 3 (user, 2026-12-15): the clock sits inline after the duration, 30px (26 at 767, 22 at 420), an outline in the
+# card accent (currentColor = var(--c)), decorative; the one outline icon left after the Tweaks 2 library set.
+FMT_CLOCK = ('<svg class="ml-fmt__ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="presentation" focusable="false">' + P["clock"] + "</svg>")
 def fmt(fig, unit, t, nm, bf, dl, kb_):
     bar = "".join(f'<i class="{"on" if k in dl else "off"}"></i>' for k, _ in DEL)
     lg = "".join(f'<li class="on c{n + 1}"><i></i>{w}</li>' for n, (k, w) in enumerate(DEL) if k in dl)
-    return (f'<li class="ml-card ml-fmt{tc(t)}"><span class="ml-fmt__top"><span class="ml-fig{" ml-fig--w" if len(fig) > 2 else ""}"><b>{fig}</b>{unit}</span>{LI("clock", 30)}</span>'
+    return (f'<li class="ml-card ml-fmt{tc(t)}"><span class="ml-fmt__top"><span class="ml-fig{" ml-fig--w" if len(fig) > 2 else ""}"><b>{fig}</b>{unit}{FMT_CLOCK}</span></span>'
             f'<h3>{nm}</h3><p>{bf}</p><span class="ml-fbar">{bar}</span><ul class="ml-flg">{lg}</ul><p class="ml-fmt__k">{LI("star", 16, g2=VARS["maroon"])}<span>{kb_}</span></p></li>')
 sec("formats", head("Match the format to the outcome", "Programme formats & duration",
         "Choose a format that fits your goals, timeline and team availability, from half-day intensives to five-day deep dives.",
@@ -1000,7 +1004,11 @@ body:has(.ml-page) #main{padding:0!important}
 /* §13 formats */
 .ml-page .ml-fmts{row-gap:0}
 .ml-page .ml-fmt{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin-bottom:20px;padding:24px}
-.ml-page .ml-fmt__top{display:flex;align-items:flex-end;justify-content:space-between;height:56px;color:var(--c)}
+.ml-page .ml-fmt__top{display:flex;align-items:flex-end;justify-content:flex-start;height:56px;color:var(--c)}
+.ml-page .ml-fmts .ml-fig{white-space:nowrap}
+.ml-page .ml-fmt__ic{flex:none;align-self:center;width:30px;height:30px;margin-left:2px}
+@container (max-width:767px){.ml-page .ml-fmt__ic{width:26px;height:26px}}
+@container (max-width:420px){.ml-page .ml-fmt__ic{width:22px;height:22px;margin-left:0}}
 .ml-page .ml-fig b{line-height:1}
 .ml-page .ml-fig{display:flex;align-items:baseline;gap:8px;font-family:var(--hf);font-size:18px;font-weight:700;color:var(--c)}
 .ml-page .ml-fig b{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.04em}

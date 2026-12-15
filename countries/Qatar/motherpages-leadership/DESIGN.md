@@ -83,3 +83,7 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 - **Catalogue head:** the course count on the H2's line, right (under the intro on phones).
 - **Format cards:** descriptions hold two lines; one-line notes.
 
+## Changed by the user (Tweaks 3, 2026-12-15)
+- **Format cards' clock:** inline after the duration figure (10px gap, centred on it), an **outline** clock in the card
+  accent (`currentColor` = `--c`), 30px (26 at ≤767, 22 at ≤420), decorative; the figure row never wraps. The one
+  outline icon on the page (the user's call over the Tweaks 2 library set).
