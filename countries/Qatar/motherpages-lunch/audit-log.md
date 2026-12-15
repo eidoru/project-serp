@@ -15,3 +15,4 @@
 | 11 | 2026-12-15 | 3 | Tweaks 1 follow-up 2: side panel proof block (badge + muted stat line) and even gaps (47/46/46 at 1440); footer from the home page (brochure, 8 categories, phone, © bar links); sha 837c5ae7a3919118; clean at 7 widths (footer flag) | draft saved |
 | 12 | 2026-12-15 | 3 | Side card redesign: 3 options on the draft (sha 064e674357d6d194, 44c2b2f22c608c97); user picked B (wine head, contact tiles, steps across), A/C removed; sha 9455d9736fc93d59; clean at 7 widths (footer flag) | draft saved |
 | 13 | 2026-12-15 | 3 | Hero background: vertical white → #FBF8F6 gradient (photo and arch untinted); sha 87873f34b1fefd9a; checked at 1440 / 1180 | draft saved |
+| 14 | 2026-12-15 | 3 | Tweaks 2: hero search bar removed (CSS, script), buttons in its place; 3 options for the space (A facts row, B popular talks, C hero 540 px); sha 71337e2c9a9ec426; clean at 6 widths (footer flag) | draft saved |

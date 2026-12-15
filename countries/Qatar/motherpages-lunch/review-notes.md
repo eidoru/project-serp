@@ -82,3 +82,12 @@ User: the hero band from pure white to a warm off-white. Now `linear-gradient(18
 | 3 | Trust line: "1,000+ satisfied clients · 230+ lunch talks" (published), no stars, for the asked-for "Rated 4.9 by 200+ teams" (not published) | as built; a published rating or client logos would replace it | Tweaks 1 follow-up |
 
 Settled in Tweaks 1: library → Option B (the family catalogue), Option A removed.
+
+### Tweaks 2 (2026-12-15) · sha 87873f34b1fefd9a → 71337e2c9a9ec426
+User: *"Remove the search bar in the hero, and move the hero buttons to its position. However, doing this introduces a huge whitespace. I need your suggestions on what to do."*
+1. **Search bar removed** (markup, its CSS on desktop and phone, and the script that sent its words to the library). The buttons sit where it was (30 px under the intro). The library's own search is unchanged. The field placeholder rule now names only the form's fields.
+2. **The space it leaves: 3 options on the draft**, one under the other, each headed by a navy *Option* strip (copies have no id, their title is a `<p class="mlt-h1">` so the page keeps one H1, the photo lazy):
+   - **A · facts under the buttons:** a thin rule, then 4 facts in 2 × 2 with wine line icons: **232** talks in 8 areas · **60–90** minute sessions · Onsite, virtual or blended · Qatar-wide delivery (all published on the page: intro and facts strip). Copy 497 px in the 640 px hero.
+   - **B · popular talks:** a small wine eyebrow "Popular talks" and 5 pill links to real talk pages (Time Management, Emotional Intelligence, Stress Management, Presentation Skills, Customer Service; new tab, as the library), taking over the search bar's "find a topic fast" job. Copy 524 px, hero 644 px.
+   - **C · a shorter hero:** nothing added; the hero's height 640 → 540 px (page ≥ 1000 px), the copy stays centred, the photo crops shorter.
+   Same words, buttons and photo in all three. `kti.layoutAt` signed in at 375 / 768 / 1024 / 1180 / 1440 / 1920: clean but the shared footer's known flag at 768 / 1180; one H1. Looked at by eye at 1440.
