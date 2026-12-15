@@ -64,16 +64,17 @@ N = len(COURSES)
 assert N == 74 and len(AREAS) == 6, (N, len(AREAS))
 C = COURSES.__getitem__
 
-# ---------------------------------------------------------------- photos: stand-ins (Media Library, 2026-12-15)
-# Tweaks 7 (user, 2026-12-15: "change the placeholder images to something related to Qatar", then "Can you find other
-# images?"): Gulf / Middle-East looking office photos from the library, on no home, mother or child page (only in old
-# blog posts). The 5th value is the stand-in's own object-position (POS below is the placement guide for the final photos).
-PHOTOS = {"IMG-01": ("2025/08/pexels-mart-production-7255384-2048x1365.jpg", 88721, 2048, 1365, "72% 50%"),  # §1 hero
-          "IMG-08": ("2025/08/man-7956041_1280.jpg", 87889, 1280, 853, "40% 50%"),                  # §6 pathways
-          "IMG-09": ("2025/08/19-1536x1024.jpg", 89195, 1536, 1024, "50% 22%"),                     # §10 applications
-          "IMG-10": ("2026/10/doha-skyline-hero-v1.webp", 90156, 1672, 941)}            # §18 insights; also BG-01 (§21)
-POS = {"IMG-01": "21% 50%", "IMG-08": "61% 50%", "IMG-09": "44% 50%", "IMG-10": "41% 50%"}   # the placement guide
-
+# ---------------------------------------------------------------- photos: the final set (Stage 4, 2026-12-15)
+# The user's 6 final WebP photos (image-prompts.md), uploaded to the Media Library; BG-01 has a file of its own; IMG-11
+# (executive coaching, 92848) is a spare with no slot. The 5th value is the object-position, set from kti.slotsAt
+# (hero arch 0.5–1.24, pathways 0.98–2.2, applications 2.6, insights 1.03–2.6, CTA 1.77–2.97). Stand-ins before:
+# 88721 / 87889 / 89195 / 90156 (Tweaks 7). pic() still writes data-standin: after a re-paste run kti.finalPhotos again.
+PHOTOS = {"IMG-01": ("2026/12/leadership-training-courses-in-qatar-hero-1kehcd.webp", 92844, 2400, 850, "65% 50%"),  # §1 hero
+          "IMG-08": ("2026/12/leadership-development-training-in-qatar-1kehcd.webp", 92846, 1200, 700, "40% 25%"),    # §6 pathways
+          "IMG-09": ("2026/12/practical-leadership-skills-workshop-qatar-1kehcd.webp", 92843, 1800, 1200, "50% 15%"), # §10 applications
+          "IMG-10": ("2026/12/corporate-leadership-training-across-qatar-1kehcd.webp", 92847, 2560, 1100, "90% 30%"), # §18 insights
+          "BG-01": ("2026/12/leadership-development-programmes-qatar-cta-1kehcd.webp", 92845, 2400, 800, "95% 50%")}  # §21 CTA backdrop
+POS = {}
 
 def pic(slot, cls="ml-img", hero=False, bg=False):
     """A photo slot. D11: a 1×1 GIF on phones (≤767px), so it is not downloaded there; the hero too since 2026-12-15
@@ -647,7 +648,7 @@ sec("faq", head("Frequently asked questions", f"Common questions about leadershi
 # ================================================================ §21 CTA (mock-up 7-s05–s07: maroon band, BG-01 faint under it + the pattern; centred)
 pts = [("library", f"{N} leadership courses"), ("target", "Practical and relevant"), ("badge", "Experienced facilitators")]
 svc = [("zap", "Fast response"), ("sliders", "Tailored recommendations"), ("devices", "Flexible delivery"), ("headset", "End-to-end support")]
-H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-cta__bg" data-img="BG-01">{pic("IMG-10", "ml-cta__img")}</div>
+H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-cta__bg" data-img="BG-01">{pic("BG-01", "ml-cta__img")}</div>
 <div class="ml-wrap ml-cta__in"><p class="ml-eye ml-eye--c">Leadership development in {COUNTRY}</p>
 <h2 class="ml-h2">Build better leaders across your organisation</h2>
 <p class="ml-cta__p">Tell us what your managers need to do better, and we’ll recommend the courses, format and duration that fit your team.</p>

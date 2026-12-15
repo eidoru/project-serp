@@ -47,14 +47,14 @@ intro, no section numbers (D1). Look: `DESIGN.md`.
 The live page's Yoast fields are empty today; the push sets the description and keyphrase (and the title, Q7).
 
 ## Photos (stand-ins at Stage 2 with `data-standin`; the user's files at Stage 4; hidden on phones ≤767px, the hero too since 2026-12-15 (user))
-| Slot | Where | File (`images/`, code `1kehcd`) | Size | object-position (placement guide) |
+| Slot | Where | File (`images/`, code `1kehcd`) | Size | object-position (set at Stage 4 from `kti.slotsAt`) |
 |---|---|---|---|---|
-| IMG-01 | §1 hero, right, under the maroon arch | `leadership-training-courses-in-qatar-hero-` | 2400×850 | 80% 50% |
+| IMG-01 | §1 hero, right, under the maroon arch | `leadership-training-courses-in-qatar-hero-` | 2400×850 | 65% 50% |
 | ~~IMG-02…07~~ | **not on the page** (user, Q5: the featured cards take SVG icon headers); no files since the final set | – | – | – |
-| IMG-08 | §6 pathways, beside the cards | `leadership-development-training-in-qatar-` | 1200×700 | 50% 15% |
+| IMG-08 | §6 pathways, beside the cards | `leadership-development-training-in-qatar-` | 1200×700 | 40% 25% |
 | IMG-09 | §10 workplace applications | `practical-leadership-skills-workshop-qatar-` | 1800×1200 | 50% 15% |
-| IMG-10 | §18 insights, left | `corporate-leadership-training-across-qatar-` | 2560×1100 | 75% 70% |
-| BG-01 | §21 CTA backdrop under the maroon overlay | `leadership-development-programmes-qatar-cta-` (its own file since 2026-12-15) | 2400×800 | 70% 50% |
+| IMG-10 | §18 insights, left | `corporate-leadership-training-across-qatar-` | 2560×1100 | 90% 30% |
+| BG-01 | §21 CTA backdrop under the maroon overlay | `leadership-development-programmes-qatar-cta-` (its own file since 2026-12-15) | 2400×800 | 95% 50% |
 | IMG-11 | spare, no slot (default: not placed) | `executive-leadership-coaching-mentoring-qatar-` | 1800×1200 | – |
 
 Final set 2026-12-15 (user): 6 files replace the earlier 10; `image-prompts.md` lists them. The checklist's §14 and §17 photos have no file in the set: those sections go without one (Q5). Stand-ins: the site's

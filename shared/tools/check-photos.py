@@ -57,6 +57,9 @@ def slot_map(pdir):
         m = re.search(r"\*\*Alt text:\*\*\s*(.+?)\s*$", line)
         if m:
             cur["alt"] = m.group(1).strip()
+    for x in out:                       # a backdrop's alt stays empty (2026-12-15: "(empty: …)" notes were copied as alt)
+        if x["slot"].startswith("BG-") or x["alt"].startswith("("):
+            x["alt"] = ""
     return [x for x in out if x["file"]]
 
 

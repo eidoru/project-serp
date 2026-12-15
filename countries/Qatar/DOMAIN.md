@@ -106,7 +106,7 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-15 (live, pushed) |
+| Status | done 2026-12-15 (final photos on draft 92358, sha 92ca574577d463eb; live 81405 keeps the stand-ins until the next push) |
 | Page title (= H1) | Leadership Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/leadership-training-courses-in-qatar/ |
 | Live post ID | **81405** (publish, title "Leadership Training Courses in Qatar", slug `leadership-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-12, 8 revisions, rawSha `7a3e7a51d5205f6b`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-15); never edited until the user says "push to live" |
@@ -119,8 +119,8 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 | Enquiry form ID | **none** (user, 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://qatar.knowlesti.com/contact-us/). No form imported |
 | Map | none (the Qatar mock-ups show no map; LEADERSHIP-PAGE.md → Stage 0) |
 | Leadership courses | **74** linked on the live page 81405 (its text still says 44: the 44 titles every domain has + 30 two-day titles), every link 200 with content (`kti.siteCheck`, 2026-12-15) → `motherpages-leadership/course-catalogue.md` (the mock-ups' 6 areas: 13 · 11 · 10 · 8 · 14 · 18) |
-| Final images | the user's 10 photos, in `motherpages-leadership/images/` (code 1kehcd, 2026-12-15), **not uploaded yet**: the user uploads them before Stage 4 |
-| Featured image · Yoast | |
+| Final images | the user's final set of 6 (2026-12-15), in `motherpages-leadership/images/` (code 1kehcd), uploaded: **92844** hero · **92846** pathways · **92843** applications · **92847** insights · **92845** CTA backdrop (BG-01) · **92848** spare (no slot); Media Library alt texts set. The earlier 10 were never uploaded |
+| Featured image · Yoast | **92844** (the hero, set on draft 92358 by `kti.finalPhotos`, 2026-12-15; `ogIsHero` true); Yoast as Push 2 |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

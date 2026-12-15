@@ -27,13 +27,13 @@ starting values from the photos' subjects; Stage 4 measures the slots (`kti.slot
 - **File name:** leadership-training-courses-in-qatar-hero-1kehcd.webp
 - **Dimensions:** 2400×850 px · **Ratio:** ~2.8:1 · **Format:** .webp
 - **Alt text:** A facilitator leads a leadership training session at a boardroom table overlooking the Doha skyline
-- **Placement:** §1 hero, right, in the arch; the left ~45% of the file is plain navy, so crop to the people: object-position 80% 50%.
+- **Placement:** §1 hero, right, in the arch; the left ~45% of the file is plain navy, so crop to the presenter: object-position 65% 50% (set at Stage 4).
 
 ## IMG-08 · Pathways
 - **File name:** leadership-development-training-in-qatar-1kehcd.webp
 - **Dimensions:** 1200×700 px · **Ratio:** ~1.7:1 · **Format:** .webp
 - **Alt text:** A facilitator guides a small team of Qatar professionals through a leadership discussion
-- **Placement:** §6 pathways, beside the cards; object-position 50% 15% (faces in the upper third).
+- **Placement:** §6 pathways, beside the cards; object-position 40% 25% (set at Stage 4).
 
 ## IMG-09 · Workplace applications
 - **File name:** practical-leadership-skills-workshop-qatar-1kehcd.webp
@@ -45,13 +45,13 @@ starting values from the photos' subjects; Stage 4 measures the slots (`kti.slot
 - **File name:** corporate-leadership-training-across-qatar-1kehcd.webp
 - **Dimensions:** 2560×1100 px · **Ratio:** ~2.3:1 · **Format:** .webp
 - **Alt text:** The Doha West Bay skyline lit up at dusk across the water
-- **Placement:** §18 left under the heading; the towers sit on the right: object-position 75% 70%.
+- **Placement:** §18 left under the heading; the towers sit on the right: object-position 90% 30% (set at Stage 4).
 
 ## BG-01 · CTA backdrop
 - **File name:** leadership-development-programmes-qatar-cta-1kehcd.webp
 - **Dimensions:** 2400×800 px · **Ratio:** 3:1 · **Format:** .webp
 - **Alt text:** (empty: decorative, under the maroon overlay)
-- **Placement:** §21 CTA backdrop (was the IMG-10 file until 2026-12-15); the left ~40% is plain navy, people on the right: object-position 70% 50%.
+- **Placement:** §21 CTA backdrop (was the IMG-10 file until 2026-12-15); the left ~40% is plain navy, people on the right: object-position 95% 50% (set at Stage 4).
 
 ## IMG-11 · Spare: executive coaching
 - **File name:** executive-leadership-coaching-mentoring-qatar-1kehcd.webp

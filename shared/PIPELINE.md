@@ -325,7 +325,10 @@ three child pages at once* above holds, with these differences:
    each upload by file name, swaps it into its slot (src, `srcset` from the upload's own sizes (kti 2026-12-14a: before, a
    stand-in's `srcset` stayed and kept showing the stand-in), size, alt; `data-standin` → `data-media`), sets the **Media
    Library alt text** (user, 2026-11-26: automatic, no question) and the **featured image** = IMG-01 (Yoast uses it as the
-   Facebook / X image). Slots it lists as `todo` (backdrops drawn in CSS) → one `kti.edit`. No `data-standin` or
+   Facebook / X image). Slots it lists as `todo` (backdrops drawn in CSS) → one `kti.edit`.
+   It keeps each `<img>`'s inline `object-position` (the stand-in's): when the final photos' shapes differ, set their
+   positions from the `kti.slotsAt` numbers in one `kti.edit` straight after (2026-12-15, Qatar leadership: a 2.8:1 hero
+   in a 0.5–1.2 arch). No `data-standin` or
    `data-placeholder` may be left: the save then runs the final lint.
 4. **Final check:** `kti.report('<page path>')` (logged out, 5 widths): no 404 links, all images load, `ogIsHero`,
    10 FAQs closed with one open at a time, the form shows with its CAPTCHA, SEO title / meta / breadcrumb = the H1,
