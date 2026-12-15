@@ -146,7 +146,7 @@ P = {
 }
 
 
-def I(name, size=22, sw=1.75):
+def I_line(name, size=22, sw=1.75):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>')
 
@@ -172,11 +172,40 @@ def sd(name, tone, size=84):
 def _i_arrow(g, g2, d, rot=0):
     return (f'<g transform="rotate({rot} 50 50)"><circle cx="50" cy="50" r="46" fill="{g}"/>'
             f'<path d="M28 50h40M52 33l17 17-17 17" fill="none" stroke="{d}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>')
+def _i_tick(g, g2, d):
+    return (f'<circle cx="50" cy="50" r="46" fill="{g}"/>'
+            f'<path d="M29 51l14 14 29-30" fill="none" stroke="{d}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>')
+def _i_close(g, g2, d):
+    return (f'<circle cx="50" cy="50" r="46" fill="{g}"/>'
+            f'<path d="M34 34l32 32M66 34L34 66" fill="none" stroke="{d}" stroke-width="11" stroke-linecap="round"/>')
 LIB_ARROWS = {"arrow": 0, "down": 90, "upright": -45}
+DRAWN = {"tick": _i_tick, "close": _i_close}
 def LI(name, size=16, g="currentColor", g2=None, d="#fff"):
     g2 = g2 or VARS["gold"]
-    body = _i_arrow(g, g2, d, LIB_ARROWS[name]) if name in LIB_ARROWS else ca.ICONS[name](g, g2, d)
+    body = (_i_arrow(g, g2, d, LIB_ARROWS[name]) if name in LIB_ARROWS else DRAWN[name](g, g2, d) if name in DRAWN
+            else ca.ICONS[name](g, g2, d))
     return f'<svg class="ml-li" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">{body}</svg>'
+# Every icon of the page from the library (user, 2026-12-15, after Tweaks 2: "I want all icons changed"): the old line
+# names → library names, chosen so no two cards of one set share an icon; tick and close drawn like the arrow.
+# The testimonial quote mark stays a typographic mark (I_line "quote").
+LMAP = {"users": "people", "user": "id-badge", "userplus": "people", "chart": "chart", "bars": "column-chart", "msg": "chat",
+        "msgs": "dialogue", "cycle": "cycle", "crown": "crown", "book": "book", "library": "book", "compass": "compass",
+        "sprout": "plant", "target": "target", "clock": "clock", "timer": "hourglass", "monitor": "monitor", "devices": "smartphone",
+        "gear": "gears", "building": "bank", "bank": "bank", "truck": "truck", "hotel": "house", "pin": "map-pin", "badge": "medal",
+        "help": "signpost", "cal": "calendar", "layers": "layers", "trophy": "trophy", "swap": "scales", "bulb": "bulb",
+        "search": "magnifier", "doc": "pen", "trend": "rocket", "tree": "org-chart", "cap": "cap", "share": "network", "spark": "star",
+        "heart": "heart", "sliders": "toggle", "globe": "globe", "briefcase": "briefcase", "handshake": "handshake",
+        "headset": "headset", "zap": "magic-wand", "listcheck": "clipboard", "presentation": "lectern", "filter": "funnel",
+        "scale": "scales", "check": "tick", "checkc": "tick", "x": "close", "chevr": "arrow", "arrow": "arrow", "down": "down",
+        "upright": "upright", "plus": "close"}
+def _mixhex(a, b, t):
+    a, b = a.lstrip("#"), b.lstrip("#")
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * t + int(b[i:i + 2], 16) * (1 - t)):02X}" for i in (0, 2, 4))
+def I(name, size=22, sw=None, t=None, d=None, g2=None):
+    """A library icon in the place of a line icon: t = the card tone whose tint is behind it (the cut-outs take it)."""
+    if name == "quote":
+        return I_line(name, size, 0)
+    return LI(LMAP.get(name, name), size, g2=g2, d=d or (VARS[TINT[t]] if t else "#fff"))
 BAND_LIB = {"compass": "compass", "trend": "chart", "briefcase": "briefcase", "cal": "calendar", "sliders": "toggle", "badge": "medal", "msg": "chat"}
 
 
@@ -184,14 +213,15 @@ TV = {"maroon": "maroon", "blue": "blue", "green": "green", "amber": "amber", "p
 def tc(t):
     return f" t-{t}"
 def tile(icon, t, size=22, cls="ml-ic"):
-    return f'<span class="{cls} t-{t}">{I(icon, size)}</span>'
+    d = _mixhex(VARS[t], "#141B3F", .7) if "--solid" in cls else VARS[TINT[t]]
+    return f'<span class="{cls} t-{t}">{I(icon, size, d=d)}</span>'
 def head(eye, h2, lead=None, center=False, side=""):
     h = (f'<div class="ml-head{" ml-head--c" if center else ""}"><p class="ml-eye">{eye}</p><h2 class="ml-h2">{h2}</h2>'
          + (f'<p class="ml-lead">{lead}</p>' if lead else "") + "</div>")
     return f'<div class="ml-headrow">{h}<div class="ml-headside">{side}</div></div>' if side else h
 LVT = {"Foundation": "green", "Intermediate": "blue", "Advanced": "maroon"}
 def lvchip(lv):
-    return f'<span class="ml-lv t-{LVT[lv]}">{I("bars", 14, 2)}{lv}</span>'
+    return f'<span class="ml-lv t-{LVT[lv]}">{I("bars", 14, t=LVT[lv])}{lv}</span>'
 def go(text, icon="arrow"):
     return f'<span class="ml-go">{text}{LI(icon, 16)}</span>'
 def cta(href, text, cls="ml-btn"):
@@ -239,7 +269,7 @@ sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Build cap
 <p>Our courses build those skills through practice, not theory alone. Participants work on real situations from their own teams, from a first difficult conversation to leading a change programme.</p>
 <p>Every course can be shaped for {COUNTRY} workplaces, with your industry’s examples and your organisation’s goals, delivered online or face to face, from half-day intensives to five-day deep dives.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap{tc(t)}">{tile(i, t)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in caps)}</ul></div>
-<ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-fi">{I(i, 24)}</span><span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
+<ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-fi">{I(i, 24, t=t)}</span><span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
 <p class="ml-more"><a href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas {LI("down", 16)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS (mock-up 2-s11–s12 "business need" cards, 3 × 2) + the card band
@@ -317,7 +347,7 @@ def path(i, lv, nm, pr, d, cs):
             f'<h3>{nm}</h3><p class="ml-path__pr">{pr}</p><p>{d}</p><p class="ml-path__h">Start with</p><ol>{ol}</ol>'
             f'<span class="ml-path__foot">{I("bars", 16, 2)}{lv} level</span></li>')
 sec("pathways", f'''<div class="ml-sel"><div class="ml-sel__ph" data-img="IMG-08">{pic("IMG-08")}
-<p class="ml-qcard">{I("help", 26)}<span>Which decisions will this leader need to own next year?</span></p></div>
+<p class="ml-qcard">{I("help", 26, d=VARS["maroon"], g2="#fff")}<span>Which decisions will this leader need to own next year?</span></p></div>
 <div class="ml-sel__r">{head("A path for every leadership stage", "Who it’s for and where to start", "Start from the leader’s next step, not the job title. Each pathway pairs a level with three real courses to begin with.")}
 <ul class="ml-steps3">{"".join(f'<li>{tile(i, LVT[lv])}<span><b>{lv}</b>{d[0].upper() + d[1:]}</span></li>' for lv, i, d in LEG)}</ul></div></div>
 <ul class="ml-g3 ml-paths">{"".join(path(*p) for p in paths)}</ul>'''
@@ -349,7 +379,7 @@ aims = ["More confident leaders in difficult conversations", "Clearer direction 
         "Regular coaching and feedback habits", "Sounder decisions under pressure", "Leaders who carry change through"]
 sec("journey", head("From individual contributor to organisational leader", "Leadership development journey",
         "Leadership grows in stages. Our courses meet leaders at each one, from self-awareness to organisation-wide impact.", center=True)
-    + '<ol class="ml-journey">' + "".join(f'<li class="t-{t}"><span class="ml-jc">{I(i, 30)}<span class="ml-jn">{k + 1}</span></span><h3>{a}</h3><p>{b}</p></li>'
+    + '<ol class="ml-journey">' + "".join(f'<li class="t-{t}"><span class="ml-jc">{I(i, 30, t=t)}<span class="ml-jn">{k + 1}</span></span><h3>{a}</h3><p>{b}</p></li>'
                                         for k, (i, t, a, b) in enumerate(steps)) + "</ol>"
     + f'<div class="ml-outc"><p class="ml-outc__h">{tile("target", "maroon", 22)}<span><b>What our programmes aim for</b>The outcomes each course is designed around</span></p><ul>'
     + "".join(f'<li>{I("checkc", 20)}<span>{o}</span></li>' for o in aims) + "</ul></div>")
@@ -377,7 +407,7 @@ apps = [("gear", "maroon", "Operations", ["Brief shifts and set clear priorities
         ("crown", "cyan", "Senior management", ["Set direction and strategy", "Lead organisational change", "Communicate decisions across levels", "Build a strong leadership team"])]
 sec("applications", f'''<div class="ml-apphead">{head("Leadership where work actually happens", "Workplace applications", "Leadership skills show up in every function. Here is how they apply in the teams our clients most often train.")}
 <div class="ml-apphead__ph" data-img="IMG-09">{pic("IMG-09")}</div></div>
-<ul class="ml-g3 ml-apps">{"".join(f'<li class="ml-card ml-app{tc(t)}"><span class="ml-app__h t-{t}">{I(i, 22)}<h3>{nm}</h3></span><ul>' + "".join(f"<li>{I('check', 16, 2.2)}{x}</li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps)}</ul>'''
+<ul class="ml-g3 ml-apps">{"".join(f'<li class="ml-card ml-app{tc(t)}"><span class="ml-app__h t-{t}">{I(i, 22, t=t)}<h3>{nm}</h3></span><ul>' + "".join(f"<li>{I('check', 16, 2.2)}{x}</li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps)}</ul>'''
     + band("briefcase", "Discuss your use cases.", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
 
 # ================================================================ §11 IN QATAR (mock-up 4-s07–s08: copy left, the place panel right with a "Doha, Qatar" pin chip)
@@ -426,8 +456,8 @@ sec("local", f'''<div class="ml-local"><div class="ml-local__l">{head(f"Built fo
 <div class="ml-place"><span class="ml-chip">{I("pin", 18, 2)}Doha, {COUNTRY}</span><p class="ml-place__h">Across {COUNTRY}, onsite or online</p>
 <ul class="ml-place__f"><li><b>{N}</b><span>leadership courses in {len(AREAS)} capability areas</span></li><li><b>2 ways</b><span>onsite across {COUNTRY} or live online</span></li></ul>
 <div class="ml-place__geo">{qmap()}
-<ul class="ml-place__c" aria-label="Cities">{"".join(f'<li data-city="{c}">{I("pin", 14, 2)}{c}</li>' for c in CITIES4)}</ul></div>
-<p class="ml-place__note">{I("monitor", 16, 2)}<span>Live online: wherever your teams work in {COUNTRY}</span></p></div></div>''', "ml-section ml-band-grey")
+<ul class="ml-place__c" aria-label="Cities">{"".join(f'<li data-city="{c}">{I("pin", 14, d="#1A2352", g2="#fff")}{c}</li>' for c in CITIES4)}</ul></div>
+<p class="ml-place__note">{I("monitor", 16, d="#1A2352", g2="#fff")}<span>Live online: wherever your teams work in {COUNTRY}</span></p></div></div>''', "ml-section ml-band-grey")
 
 # ================================================================ §12 DELIVERY (mock-up 5-s03: the step row with hairlines; 4-s07's ticks)
 dsteps = [("search", "maroon", "Understand", "We learn about your goals, your people and the challenges they face."),
@@ -525,7 +555,7 @@ for c in ["Transitioning to Leadership", "Leadership Communication", "Change Man
     assert c in COURSES, c   # the courses the example programmes name
 def case(i, t, sector, title, *vals):
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in zip(["Challenge", "Audience", "Solution", "Application"], vals))
-    return (f'<li class="ml-card ml-case{tc(t)}"><span class="ml-case__h t-{t}">{I(i, 24)}<b>{sector}</b></span>'
+    return (f'<li class="ml-card ml-case{tc(t)}"><span class="ml-case__h t-{t}">{I(i, 24, t=t)}<b>{sector}</b></span>'
             f'<h3>{title}</h3><dl>{dl}</dl></li>')
 sec("practice", head("Illustrative examples", "Training in practice",
         "Example programmes showing how leadership training is shaped around an organisation’s challenge. Illustrations of our approach, not client case studies.")
@@ -596,7 +626,7 @@ assert sum(len(g[3]) for g in GROUPS) == 10
 n_ = 0
 def fgroup(i, t, name, qs):
     global n_
-    out = f'<div class="ml-fg t-{t}"><p class="ml-fg__h">{I(i, 22)}<b>{name}</b></p>'
+    out = f'<div class="ml-fg t-{t}"><p class="ml-fg__h">{I(i, 22, t=t)}<b>{name}</b></p>'
     for q, a in qs:
         n_ += 1
         out += (f'<details class="ml-faq" name="ml-faq"><summary><span class="ml-faq__n">{n_:02d}</span><span class="ml-faq__q">{q}</span>'
@@ -615,15 +645,21 @@ H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-cta__bg" data-im
 <div class="ml-wrap ml-cta__in"><p class="ml-eye ml-eye--c">Leadership development in {COUNTRY}</p>
 <h2 class="ml-h2">Build better leaders across your organisation</h2>
 <p class="ml-cta__p">Tell us what your managers need to do better, and we’ll recommend the courses, format and duration that fit your team.</p>
-<ul class="ml-cta__pts">{"".join(f"<li>{I(i, 20)}{x}</li>" for i, x in pts)}</ul>
+<ul class="ml-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul>
 <div class="ml-btns ml-btns--c">{ext(HUB, "Explore Corporate Training", "ml-btn ml-btn--white")}{ext(CONTACT, "Get a Recommendation", "ml-btn ml-btn--wline")}</div>
-<ul class="ml-cta__svc">{"".join(f"<li>{I(i, 20)}{x}</li>" for i, x in svc)}</ul></div></section>''')
+<ul class="ml-cta__svc">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#F2D49A')}{x}</li>" for i, x in svc)}</ul></div></section>''')
 
 # ================================================================ §22 FOOTER: the site-wide KTI global footer in the page (Avada; user, Q8), the theme's hidden
 CC = HUB.rstrip("/") + "/"
 CATS = [("Leadership Training", SITE + "/leadership-skills-training-courses-workshops-in-Qatar/")] + [(c, CC) for c in
         ["Communication Skills", "Customer Service", "Soft Skills", "Problem Solving", "Teamwork and Collaboration", "Personal Development", "Conflict Resolution"]]
-H.append(ks.site_footer(X, S, CATS, spelling="UK"))
+_FT = ks.site_footer(X, S, CATS, spelling="UK")
+# the footer's line icons → the library set too (this page only, user 2026-12-15: "all icons"); LinkedIn / Facebook stay brand marks
+_FI = kb.icons(ks.FOOT_ICONS, ks.FOOT_FILLED)
+for _n, _lib in {"mail": "envelope", "globe": "globe", "pin": "map-pin", "clock": "clock", "arrow": "arrow"}.items():
+    assert _FI(_n) in _FT, f"footer icon {_n} not found"
+    _FT = _FT.replace(_FI(_n), LI(_lib, 18))
+H.append(_FT)
 
 ORDER = ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
          "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]

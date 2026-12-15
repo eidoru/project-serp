@@ -78,7 +78,7 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 ## Changed by the user (Tweaks 2, 2026-12-15)
 - **Icons:** the small icons are the shared Style D library's (`shared/icons`) in one flat two-tone style (`LI()` in the
   builder: the icon in its context colour, gold or maroon accent, cut-outs in the colour behind); arrows are a drawn flat
-  disc with the arrow cut out; the larger tinted-tile icons (cards, steps, areas) stay line icons.
+  disc with the arrow cut out; since the follow-up (user: "all icons") every icon of the page is from the library, footer included (`I()` maps the old line names, `LMAP`); only the quote marks and the LinkedIn / Facebook brand marks are not.
 - **Featured cards:** description under its title, meta + "View Course" pinned to the foot.
 - **Catalogue head:** the course count on the H2's line, right (under the intro on phones).
 - **Format cards:** descriptions hold two lines; one-line notes.

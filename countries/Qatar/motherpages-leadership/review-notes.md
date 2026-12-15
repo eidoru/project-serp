@@ -1,5 +1,16 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 2 follow-up · 2026-12-15 · all icons from the library (sha 2a89bbe9317475d1 → b9b83af1169a66ce)
+User: *"A lot of the icons in the web page still use flat icons. I want all icons changed."* Asked which way (the
+remaining outline icons vs the library's flat set): **"All to the library set"**. Every remaining outline icon on the
+page is now a shared-library icon (`LMAP` in the builder: tiles of every card set, hero and facts chips, journey
+circles, application and practice heads, FAQ group heads, level chips, ticks (a drawn flat tick), the search clear (a
+drawn flat ×), pins, CTA points and services, the delivery-step arrows). Cut-outs take the colour behind each icon (the
+card's tint, the navy or the maroon). No two cards of one set share an icon. The in-page footer's mail, website,
+location, clock and arrows too (this page only). Kept: the three testimonial quote marks (typographic), the LinkedIn /
+Facebook brand marks, the Featured illustrations, the theme's sidebar icons (site-wide, not this page). Page 371 KB
+(was 294 KB: the library icons are larger than line icons). `kti.layoutAt` signed in at 7 widths: clean (the known flags).
+
 ## Tweaks 2 · 2026-12-15 · draft 92358 (sha d921db9840c159ce → 2a89bbe9317475d1)
 The user's second list (7 items), sent in the same session as Tweaks 1 (renamed *MP Leadership Training · Tweaks 2*).
 Builder changed, its build saved with `kti.put` (67fbc5b3b207e8db · 37f1bcd1912cfb84 · 2a89bbe9317475d1).
