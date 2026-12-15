@@ -17,3 +17,4 @@
 | 13 | 2026-12-15 | 3 | Hero background: vertical white → #FBF8F6 gradient (photo and arch untinted); sha 87873f34b1fefd9a; checked at 1440 / 1180 | draft saved |
 | 14 | 2026-12-15 | 3 | Tweaks 2: hero search bar removed (CSS, script), buttons in its place; 3 options for the space (A facts row, B popular talks, C hero 540 px); sha 71337e2c9a9ec426; clean at 6 widths (footer flag) | draft saved |
 | 15 | 2026-12-15 | 3 | Tweaks 2: user picked hero Option A (facts row under the buttons); B, C, labels and their CSS removed; sha 0f6a0f8049aaf7ba; clean at 6 widths (footer flag) | draft saved |
+| 16 | 2026-12-15 | 3 | Push 1 (user): live 79516 rawSha 83031e97ed3fce9c (backup), f57fd5fb254f15fc after the editor saves; options + Yoast desc/keyphrase; logged-out report clean, footer flag only; draft 92558 → live 79516, page sha 0f6a0f8049aaf7ba | live |
