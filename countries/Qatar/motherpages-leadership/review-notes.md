@@ -1,5 +1,14 @@
 # Qatar · Leadership mother page · review notes
 
+Signed off: 2026-12-15 (user: "Qatar tweaks have been signed off. Hold off the photo session for now.") · draft 92358
+sha 449b67084b3baeff (Tweaks 5 follow-up 2) · live 81405 untouched, not pushed (the push waits for the user's "push to live").
+Stage 4 on hold: 2026-12-15 (user: "Hold off the photo session for now"): the stand-ins stay (IMG-01 87760 · IMG-08 87800 ·
+IMG-09 87828 · IMG-10 + BG-01 90156); the user's 10 photos stay in `images/`, not uploaded. Nothing saved.
+Settled at sign-off: Yoast SEO title → the H1 (set on the draft; the push sets it on the live page) · stand-ins → kept
+until the photo session · the map → drawn in this page's builder, left as is · the theme side-header icons → left as the
+theme draws them. Not settled (found in passing, Tweaks 5 follow-up 2): the in-page footer's "Leadership Training" link
+`/leadership-skills-training-courses-workshops-in-Qatar/` is 404: unchanged, for a tweak list.
+
 ## Tweaks 5 follow-up 2 · 2026-12-15 · §11 navy card level with the 2×2 cards (sha b150673a37d96c55 → 449b67084b3baeff)
 User: the navy card still ended below the second row of cards. Cause: each `.ml-kway` card had `margin-bottom:20px` (the
 row spacing of the subgrid cards), so the grid's box, and the stretched navy card, ended 20px below the visible cards (the
