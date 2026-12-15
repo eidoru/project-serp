@@ -118,6 +118,9 @@ Taiwan's three pages did it as a special run on 2026-12-01.)
 - **Push, on the user's word only** ("push to live"; "push when built" / "push at sign-off" in a job command count):
   1. `kti.page` on both: the draft's sha = the last audit row; `expectLive` = the live page's `rawSha` now, which must be
      the backup's sha (first push) or the last push's `rawSha` (else someone changed the live page: stop and say so).
+     On Avada, the editor save after a push (step 3) re-saves the content and changes `rawSha` (Avada adds its default
+     shortcode attributes) while the page sha stays: take `rawSha` after that save as the next `expectLive`, or check the
+     latest revision is that save before going on (2026-12-15, Qatar leadership Push 2).
   2. `kti.push(draft, live, {expectSha, expectLive, formId})`: the draft's content (Avada Code Block container, or the
      Elementor widgets + content), template, theme meta and featured image go onto the live ID; its title, slug, status,
      parent and Yoast stay. It reads the result back (live sha = draft sha).

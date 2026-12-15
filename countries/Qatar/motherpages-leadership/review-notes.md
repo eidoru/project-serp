@@ -252,3 +252,12 @@ The rounding was on the hero `<img>` (the arch curve top-left from `.ml-arch img
 `.ml-img` rule): `border-bottom-left-radius:0` added to `.ml-arch img` only, so the other photos (20px / 16px) and the
 maroon/gold arch are unchanged. Checked at 1440: hero img radii = arch | 14px | 14px | 0px. Phones unchanged (the hero
 photo is hidden at ≤767). Builder too.
+
+## Push 2 · 2026-12-15 (user: "push the draft to the live page")
+Draft 92358 sha `75cb992838dcbdc1` → live 81405. Before: the live rawSha was `7b097b065358a300`, not Push 1's `0192d13f…`:
+revision 92730 (same account, 28 s after the push) was Push 1's own editor save (options + Yoast), where Avada added its
+default column attributes (`background_blend_mode`, `hover_type`, `border_position`); the page HTML was still Push 1's
+(sha `3ac48992…`), so nobody else had changed it. `kti.push` with `expectLive: 7b097b065358a300` → live sha = draft sha,
+rawSha `4deb31af6b3bf5db`; no editor step (second push: options and Yoast stay). `kti.report` logged out at
+320/375/768/1440/1920: 200, title and H1 as before, 10 FAQs, 90 links with none bad, no title bar, no broken images; known
+flags only (footer columns + §14 cards at 768, `.ml-g3 4px`). The plain (cached) URL serves the new hero too.
