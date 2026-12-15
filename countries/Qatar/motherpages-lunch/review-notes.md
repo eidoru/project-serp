@@ -61,6 +61,12 @@ The user's three-part list:
 
 Saved as before (the build = the saved draft): `kti.put` with `expectSha` e28ff90d4ba9c144. `kti.layoutAt` signed in at 320 / 375 / 768 / 1180 / 1280 / 1440 / 1920: clean but the shared footer's known flag at 768–1280; one card size across the library's buttons. Screenshots at 1440 (hero, strip with Learning on, side panel) and 1180 (the photo under the text, arch kept) looked right.
 
+### Tweaks 1 follow-up 2 (2026-12-15) · sha eac6a5dd2197c0a1 → 837c5ae7a3919118
+1. **Side panel rhythm:** the reply badge and the stat line are one block (`.mlt-proof`, 10 px apart); the stat line is plain muted text under the badge, its award icon now wine, 16 px, stroke 2 like the badge's clock, aligned with it (gold dropped). The card's free height is split in three equal gaps (auto margins, no padding above the proof block or the steps): details → proof 47 px · proof → What happens next 46 px · steps → the motto's rule 46 px at 1440 (before: 54 · 55 · 31). The card still ends level with the form (780 px). When the card stacks under the form (≤ 960 px page), fixed 28 px gaps.
+2. **Footer** (user, mid-round): the home page's details as in `DOMAIN.md` → Footer details, the same as leadership draft 92358 Tweaks 6 and Lunch Talk 79666: Download Course Brochure in Quick Links; the 8 Course Categories each to its own page (Leadership, Management, Corporate Communication, Sales, Negotiation Skills, Customer Service, Soft Skills, HR Management); +65 6714 6663 first under Contact Us; the © bar "Copyright © 2026–2027 | Knowles Training Institute Qatar | All Rights Reserved | Privacy Policy | Terms and Conditions | Cookies" with its links.
+
+Two saves (`kti.put`, the build = the saved draft): 05cf1509badda214 (both) · 837c5ae7a3919118 (the even gaps, tried in the page first). Footer links: the 15 qatar.knowlesti.com links answer 200; the three knowlesti.sg links can't be fetched from this site (cross-origin), the same URLs as on the leadership draft. `kti.layoutAt` signed in at 7 widths: clean but the shared footer's known flag at 768–1280.
+
 ## Still open
 | # | Question | Default | Where |
 |---|---|---|---|
