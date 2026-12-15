@@ -165,6 +165,21 @@ def sd(name, tone, size=84):
             f'{ca.ICONS[name](g, VARS["gold"], d)}</svg>')
 
 
+# Tweaks 2 (user, 2026-12-15: "a consistent set pulled from our existing icon library"): the small icons (course meta,
+# arrows, the formats' clocks and notes, the card bands, the head facts, the search) come from the shared Style D library
+# (shared/icons, kti_cardart) in one flat two-tone style: g = the icon (currentColor), g2 = the accent, d = the cut-outs
+# (the colour behind). The library has no arrow: it is drawn here in the same style (a filled disc, the arrow cut out).
+def _i_arrow(g, g2, d, rot=0):
+    return (f'<g transform="rotate({rot} 50 50)"><circle cx="50" cy="50" r="46" fill="{g}"/>'
+            f'<path d="M28 50h40M52 33l17 17-17 17" fill="none" stroke="{d}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>')
+LIB_ARROWS = {"arrow": 0, "down": 90, "upright": -45}
+def LI(name, size=16, g="currentColor", g2=None, d="#fff"):
+    g2 = g2 or VARS["gold"]
+    body = _i_arrow(g, g2, d, LIB_ARROWS[name]) if name in LIB_ARROWS else ca.ICONS[name](g, g2, d)
+    return f'<svg class="ml-li" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">{body}</svg>'
+BAND_LIB = {"compass": "compass", "trend": "chart", "briefcase": "briefcase", "cal": "calendar", "sliders": "toggle", "badge": "medal", "msg": "chat"}
+
+
 TV = {"maroon": "maroon", "blue": "blue", "green": "green", "amber": "amber", "purple": "purple", "cyan": "cyan"}
 def tc(t):
     return f" t-{t}"
@@ -178,12 +193,12 @@ LVT = {"Foundation": "green", "Intermediate": "blue", "Advanced": "maroon"}
 def lvchip(lv):
     return f'<span class="ml-lv t-{LVT[lv]}">{I("bars", 14, 2)}{lv}</span>'
 def go(text, icon="arrow"):
-    return f'<span class="ml-go">{text}{I(icon, 16, 2)}</span>'
+    return f'<span class="ml-go">{text}{LI(icon, 16)}</span>'
 def cta(href, text, cls="ml-btn"):
     return f'<a class="{cls}" href="{href}">{text}</a>' if href.startswith("#") else ext(href, text, cls)
 def band(icon, title, line, text, href, dark=False):
     """A card band (D8: a button outside the hero and CTA), content width, 16px corners (U38), 2–3 sections apart (U39)."""
-    return (f'<div class="ml-band{" ml-band--dark" if dark else ""}"><span class="ml-band__ic">{I(icon, 26)}</span>'
+    return (f'<div class="ml-band{" ml-band--dark" if dark else ""}"><span class="ml-band__ic">{LI(BAND_LIB[icon], 28, "#141B3F", VARS["maroon"], VARS["gold"]) if dark else LI(BAND_LIB[icon], 28, "#fff", "#E6C27A", VARS["maroon"])}</span>'
             f'<span class="ml-band__t"><b>{title}</b><span>{line}</span></span>{cta(href, text, "ml-btn ml-btn--light" if dark else "ml-btn")}</div>')
 def row(lead, line, text, href):
     """The plain centred row where a band would sit next to another band's section (U39)."""
@@ -216,16 +231,16 @@ caps = [("compass", "maroon", "Lead yourself", "Set priorities, manage pressure 
         ("users", "blue", "Lead a team", "Delegate work, agree goals and keep performance on track."),
         ("sprout", "green", "Develop others", "Coach through better questions and useful feedback."),
         ("cycle", "amber", "Lead change", "Guide people through uncertainty and new ways of working.")]
-facts = [("users", "maroon", "Best for", "Organisations of all sizes"), ("target", "blue", "Common goals", "Delegation, coaching, change and performance"),
+facts = [("users", "maroon", "Best for", "Organisations of all sizes"), ("target", "blue", "Common goals", "Delegation, coaching, change"),
          ("bars", "green", "Learning levels", "Emerging to senior leaders"), ("clock", "amber", "Typical duration", "Half a day to five days"),
-         ("monitor", "purple", "Delivery options", "Onsite, online or blended"), ("sliders", "cyan", "Customisation", "Your industry, cases and language")]
+         ("monitor", "purple", "Delivery options", "Onsite, online or blended"), ("sliders", "cyan", "Customisation", "Your industry and language")]
 sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Build capability, not just knowledge", "What is leadership training for organisations?")}
 <p>Leadership training helps the people who guide others do it well: set direction, communicate clearly, delegate, coach and make sound decisions under pressure.</p>
 <p>Our courses build those skills through practice, not theory alone. Participants work on real situations from their own teams, from a first difficult conversation to leading a change programme.</p>
 <p>Every course can be shaped for {COUNTRY} workplaces, with your industry’s examples and your organisation’s goals, delivered online or face to face, from half-day intensives to five-day deep dives.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap{tc(t)}">{tile(i, t)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in caps)}</ul></div>
 <ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-fi">{I(i, 24)}</span><span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
-<p class="ml-more"><a href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas {I("down", 16, 2)}</a></p>''')
+<p class="ml-more"><a href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas {LI("down", 16)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS (mock-up 2-s11–s12 "business need" cards, 3 × 2) + the card band
 probs = [("userplus", "maroon", "New leaders", "“Our best specialists were promoted, but nobody taught them to lead.”", "Help new leaders move from doing the work to leading the people who do it.", "Transitioning to Leadership"),
@@ -234,7 +249,7 @@ probs = [("userplus", "maroon", "New leaders", "“Our best specialists were pro
          ("sprout", "amber", "Talent development", "“Our managers solve every problem instead of growing their people.”", "Use coaching questions and feedback to build capability in the team.", "Coaching and Mentoring Skills"),
          ("cycle", "purple", "Change", "“People understand the new strategy but struggle to lead the change.”", "Communicate change, handle resistance and keep teams moving forward.", "Change Management and Leadership"),
          ("compass", "cyan", "Senior leadership", "“Experienced managers need a broader, more strategic view.”", "Strengthen strategic thinking, judgement and influence at senior level.", "Strategic Leadership")]
-ARR16 = I("arrow", 16, 2)
+ARR16 = LI("arrow", 16)
 def prob(i, t, g, p, l, c):
     return (f'<li class="ml-card ml-prob{tc(t)}"><span class="ml-prob__top">{tile(i, t)}<span class="ml-tag t-{t}">{g}</span></span>'
             f'<h3>{p}</h3><p>{l}</p><span class="ml-prob__rec"><small>Recommended course</small>{ext(C(c)["url"], c + " " + ARR16, "ml-link")}</span></li>')
@@ -251,13 +266,14 @@ feat = [("ladder", "maroon", "New managers", "Leadership Skills for New Managers
         ("megaphone", "amber", "Communication", "Leadership Communication", "Team leaders"),
         ("trophy", "purple", "Team performance", "Leading High-Performance Teams", "Managers"),
         ("cycle", "cyan", "Change", "Change Management and Leadership", "Change leads")]
+FEAT_TITLE = {"Change Management and Leadership": "Change Management &amp; Leadership"}   # one line (Tweaks 2)
 def fcard(ic, t, g, c, a):
     inner = (f'<span class="ml-fc__h t-{t}">{sd(ic, t)}<span class="ml-pill t-{t}"><i></i>{g}</span></span>'
-             f'<span class="ml-fc__b"><b>{c}</b><small>{C(c)["line"]}</small>'
-             f'<span class="ml-fc__f"><span class="ml-meta"><span>{I("users", 16)}{a}</span><span>{I("bars", 16)}{C(c)["level"]}</span></span>{go("View Course")}</span></span>')
+             f'<span class="ml-fc__b"><b>{FEAT_TITLE.get(c, c)}</b><small>{C(c)["line"]}</small>'
+             f'<span class="ml-fc__f"><span class="ml-meta"><span>{LI("people", 16)}{a}</span><span>{LI("column-chart", 16)}{C(c)["level"]}</span></span>{go("View Course")}</span></span>')
     return "<li>" + ext(C(c)["url"], inner, f"ml-card ml-fc t-{t}") + "</li>"
 sec("featured", head("Course highlights", "Featured leadership courses", None,
-        side=f'<a class="ml-link" href="#ml-catalogue">Browse all {N} courses {I("down", 16, 2)}</a>')
+        side=f'<a class="ml-link" href="#ml-catalogue">Browse all {N} courses {LI("down", 16)}</a>')
     + '<ul class="ml-g3 ml-fcs">' + "".join(fcard(*f) for f in feat) + "</ul>")
 
 # ================================================================ §5 CATALOGUE (mock-up 2-s01–s08: the accordion, first open, one at a time)
@@ -274,11 +290,12 @@ for k, a in enumerate(AREAS):
                f'<span class="ml-count">{len(a["courses"])} courses</span><span class="ml-pm" aria-hidden="true"></span></button></h3>'
                f'<div class="ml-area__p" id="ml-ap{k + 1}" role="region" aria-labelledby="ml-ab{k + 1}"{"" if op else " hidden"}>'
                f'<ul class="ml-ccs">{"".join(course_card(c) for c in a["courses"])}</ul></div></li>')
-sec("catalogue", head("Course directory", "Browse all leadership courses", f"Every leadership course we run in {COUNTRY}, in six capability areas. Open an area, then any course for its objectives, outline and delivery options.",
-        side=f'<p class="ml-sidefact">{I("library", 20)}<span>{N} courses across {len(AREAS)} areas</span></p>')
-    + f'<div class="ml-search" role="search"><div class="ml-search__f">{I("search", 20, 2)}<input type="search" id="ml-q" placeholder="Search {N} courses by name, skill or topic" aria-label="Search the leadership courses" aria-controls="ml-acc" autocomplete="off" spellcheck="false">'
+sec("catalogue", f'<div class="ml-head ml-head--side"><p class="ml-eye">Course directory</p><h2 class="ml-h2">Browse all leadership courses</h2>'
+        f'<p class="ml-sidefact">{LI("book", 20)}<span>{N} courses across {len(AREAS)} areas</span></p>'
+        f'<p class="ml-lead">Every leadership course we run in {COUNTRY}, in six capability areas. Open an area, then any course for its objectives, outline and delivery options.</p></div>'
+    + f'<div class="ml-search" role="search"><div class="ml-search__f">{LI("magnifier", 20, g2=VARS["maroon"])}<input type="search" id="ml-q" placeholder="Search {N} courses by name, skill or topic" aria-label="Search the leadership courses" aria-controls="ml-acc" autocomplete="off" spellcheck="false">'
       f'<button type="button" class="ml-search__x" aria-label="Clear the search" hidden>{I("x", 18, 2.2)}</button></div><p class="ml-search__s" aria-live="polite"></p></div>'
-    + f'<p class="ml-nores" hidden>{I("search", 22, 2)}<span>No courses match “<b class="ml-nores__q"></b>”. Try a shorter word or another topic, or {ext(CONTACT, "ask us to recommend one", "ml-link")}.</span></p>'
+    + f'<p class="ml-nores" hidden>{LI("magnifier", 22, g2=VARS["maroon"])}<span>No courses match “<b class="ml-nores__q"></b>”. Try a shorter word or another topic, or {ext(CONTACT, "ask us to recommend one", "ml-link")}.</span></p>'
     + f'<ul class="ml-acc" id="ml-acc">{"".join(acc)}</ul>', "ml-section ml-band-grey")
 
 # ================================================================ §6 PATHWAYS (mock-up 3-s05: photo with the maroon card + icon steps; 3-s01–s04: the audience cards)
@@ -399,10 +416,10 @@ def qmap():
                   f'{dots}<text class="ml-mk__l" x="{dx}" y="{dy}" text-anchor="{an}">{c}</text></g>')
     return (f'<svg class="ml-qmap" viewBox="0 0 560 680" role="group" aria-label="Map of {COUNTRY}: we deliver onsite in {", ".join(CITIES4[:-1])} and {CITIES4[-1]}">'
             f'<path class="ml-qmap__land" d="{"".join(land)}"/>{"".join(mk)}</svg>')
-kways = [("briefcase", "maroon", "Industry-relevant examples", "Scenarios and examples matched to your sector and your teams’ daily work."),
-         ("globe", "blue", "Leading across cultures", f"Practical tools for leading multicultural teams, a daily reality in {COUNTRY} workplaces."),
-         ("users", "green", "Facilitators who know the region", "Facilitators matched to your audience, your industry and the way work happens in the region."),
-         ("pin", "amber", "Regional reach", f"Onsite in {', '.join(CITIES4[:-1])} and {CITIES4[-1]}, or live online wherever your teams work.")]
+kways = [("briefcase", "maroon", "Industry examples", "Scenarios matched to your sector and your teams’ daily work."),
+         ("globe", "blue", "Multicultural teams", f"Practical tools for leading the mixed teams of {COUNTRY}’s workplaces."),
+         ("users", "green", "Regional facilitators", "Facilitators matched to your audience, industry and ways of working."),
+         ("pin", "amber", "Regional reach", f"Onsite in {COUNTRY}’s main cities, or live online wherever your teams are.")]
 sec("local", f'''<div class="ml-local"><div class="ml-local__l">{head(f"Built for {COUNTRY} workplaces", f"Leadership training in {COUNTRY}",
         f"Leadership courses for organisations across {COUNTRY}, delivered onsite at your premises or live online, with examples that fit the way your teams work.")}
 <ul class="ml-g2 ml-kways">{"".join(f'<li class="ml-card ml-kway{tc(t)}">{tile(i, t)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in kways)}</ul></div>
@@ -418,8 +435,8 @@ dsteps = [("search", "maroon", "Understand", "We learn about your goals, your pe
           ("presentation", "green", "Learn", "Participants gain practical tools and frameworks from an experienced facilitator."),
           ("msgs", "amber", "Practise", "Role plays, discussions and exercises let everyone try the skills safely."),
           ("listcheck", "purple", "Apply", "Each participant leaves with an action plan for their own team.")]
-expect = ["Expert-led, facilitated discussion", "Realistic leadership scenarios", "Practical exercises and tools", "Peer learning across functions",
-          "Reflection on your own leadership style", "An action plan for the workplace", "Course materials to keep"]
+expect = ["Expert-led, facilitated discussion", "Practical exercises and tools", "Reflection on your own leadership style",       # left
+          "Realistic leadership scenarios", "Peer learning across functions", "An action plan for the workplace"]                   # right
 sec("delivery", head("A practical learning experience", "How training is delivered",
         "Every course follows the same five steps, so learning turns into action back at work.")
     + '<ol class="ml-dsteps">' + "".join(f'<li class="t-{t}"><span class="ml-ds__top">{tile(i, t)}<small>Step {k + 1}</small></span><h3>{a}</h3><p>{b}</p>'
@@ -429,21 +446,21 @@ sec("delivery", head("A practical learning experience", "How training is deliver
     + "".join(f'<li>{I("checkc", 20)}<span>{x}</span></li>' for x in expect) + "</ul></div>")
 
 # ================================================================ §13 FORMATS (mock-up 4-s03–s06: big figure + unit, bar, legend) + the band
-fmts = [("½", "day", "maroon", "Half-day", "Focused skill development and practical tools.", "ov", "One skill, practised in a single session."),
-        ("1", "day", "blue", "1-day", "Core leadership capabilities for a team.", "ovb", "Balanced depth and practical application."),
-        ("2", "days", "green", "2-day", "In-depth learning, behaviour change and action planning.", "ovb", "Time to practise, get feedback and plan."),
-        ("5", "days", "amber", "5-day intensive", "A full leadership programme in one block.", "ov", "The deepest practice: each day builds on the last."),
-        ("Weeks", "to months", "purple", "Multi-session", "Ongoing development and leadership programmes.", "ovb", "Learning reinforced over time, between real work."),
-        ("Your", "pathway", "cyan", "Custom pathway", "Unique organisational needs and strategic priorities.", "ovb", "A sequence of courses built around your goals.")]
+fmts = [("½", "day", "maroon", "Half-day", "Focused skill development and practical tools.", "ov", "One skill, practised in depth."),
+        ("1", "day", "blue", "1-day", "Core leadership capabilities for a team.", "ovb", "Balanced depth and practice."),
+        ("2", "days", "green", "2-day", "In-depth learning, behaviour change and action planning.", "ovb", "Practise, get feedback, plan."),
+        ("5", "days", "amber", "5-day intensive", "A full leadership programme in one block.", "ov", "Each day builds on the last."),
+        ("Weeks", "to months", "purple", "Multi-session", "Ongoing development and leadership programmes.", "ovb", "Reinforced between real work."),
+        ("Your", "pathway", "cyan", "Custom pathway", "Unique organisational needs and strategic priorities.", "ovb", "Courses built around your goals.")]
 DEL = [("o", "Onsite"), ("v", "Virtual"), ("b", "Blended")]
 def fmt(fig, unit, t, nm, bf, dl, kb_):
     bar = "".join(f'<i class="{"on" if k in dl else "off"}"></i>' for k, _ in DEL)
     lg = "".join(f'<li class="on c{n + 1}"><i></i>{w}</li>' for n, (k, w) in enumerate(DEL) if k in dl)
-    return (f'<li class="ml-card ml-fmt{tc(t)}"><span class="ml-fmt__top"><span class="ml-fig{" ml-fig--w" if len(fig) > 2 else ""}"><b>{fig}</b>{unit}</span>{I("timer", 30)}</span>'
-            f'<h3>{nm}</h3><p>{bf}</p><span class="ml-fbar">{bar}</span><ul class="ml-flg">{lg}</ul><p class="ml-fmt__k">{I("spark", 16, 2)}<span>{kb_}</span></p></li>')
+    return (f'<li class="ml-card ml-fmt{tc(t)}"><span class="ml-fmt__top"><span class="ml-fig{" ml-fig--w" if len(fig) > 2 else ""}"><b>{fig}</b>{unit}</span>{LI("clock", 30)}</span>'
+            f'<h3>{nm}</h3><p>{bf}</p><span class="ml-fbar">{bar}</span><ul class="ml-flg">{lg}</ul><p class="ml-fmt__k">{LI("star", 16, g2=VARS["maroon"])}<span>{kb_}</span></p></li>')
 sec("formats", head("Match the format to the outcome", "Programme formats & duration",
         "Choose a format that fits your goals, timeline and team availability, from half-day intensives to five-day deep dives.",
-        side=f'<p class="ml-sidefact">{I("clock", 20)}<span>Half a day to five days</span></p>')
+        side=f'<p class="ml-sidefact">{LI("clock", 20)}<span>Half a day to five days</span></p>')
     + '<ul class="ml-g3 ml-fmts">' + "".join(fmt(*f) for f in fmts) + "</ul>"
     + band("cal", "Help me choose the right format", "Tell us about your goals, audience and timeline, and we’ll recommend the format that fits.", "Get a Recommendation", CONTACT),
     "ml-section ml-band-grey")
@@ -488,7 +505,7 @@ revs = [("Singapore Institute of Management", "2023/05/Singapore-Institute-of-Ma
         ("FrieslandCampina Development Centre AMEA Pte Ltd", "2023/05/Friesland.png", 200, 132,
          "I was totally engaged in his training and was able to pick up the theoretical information from his excellent communication skill.")]
 sec("testimonials", head("Client feedback", "What participants say", None,
-        side=ext(REVIEWS, f'Read All Reviews {I("upright", 16, 2)}', "ml-link ml-link--light"))
+        side=ext(REVIEWS, f'Read All Reviews {LI("upright", 16, d="#1A2352")}', "ml-link ml-link--light"))
     + '<ul class="ml-g3 ml-revs">' + "".join(f'<li class="ml-rev"><span class="ml-rev__q">{I("quote", 26, 0)}</span><blockquote>“{q}”</blockquote>'
                                            f'<p class="ml-rev__by"><span class="ml-rev__logo"><img src="{UP}{f}" alt="{nm} logo" width="{w}" height="{h}" loading="lazy" decoding="async"></span><b>{nm}</b></p></li>'
                                            for nm, f, w, h, q in revs) + "</ul>", "ml-section ml-navy")
@@ -557,7 +574,7 @@ def rel_art(k):
             f'<rect class="k0" width="400" height="84"/><g class="mv">{REL_ART[k]}</g></svg></span>')
 sec("related", head("Related topics", f"Explore more training in {COUNTRY}",
         "Leadership rarely works alone. Build the skills around it with our other corporate training categories.")
-    + '<ul class="ml-g3 ml-rels">' + "".join("<li>" + ext(f"{HUB.rstrip('/')}/#tab-{TABS[a]}", f'{rel_art(k)}<span class="ml-rel__row">{tile(i, t)}<b>{a.replace("&", "&amp;")}</b><span class="ml-rel__go">{I("arrow", 18, 2)}</span></span>', f"ml-card ml-rel t-{t}") + "</li>"
+    + '<ul class="ml-g3 ml-rels">' + "".join("<li>" + ext(f"{HUB.rstrip('/')}/#tab-{TABS[a]}", f'{rel_art(k)}<span class="ml-rel__row">{tile(i, t)}<b>{a.replace("&", "&amp;")}</b><span class="ml-rel__go">{LI("arrow", 18)}</span></span>', f"ml-card ml-rel t-{t}") + "</li>"
                                            for k, (i, t, a) in enumerate(rel)) + "</ul>")
 
 # ================================================================ §20 FAQ: exactly 10, two columns of five, the mock-up's 4 group heads (7-s01–s04)
@@ -646,6 +663,14 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-headside{flex:none;padding-bottom:6px}
 .ml-page .ml-sidefact{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;font-weight:600;color:var(--mut)}
 .ml-page .ml-sidefact svg{color:var(--maroon)}
+/* Tweaks 2: the catalogue head: the count sits on the H2's last line, right, flush with the list; under the intro on phones */
+.ml-page .ml-head--side{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"eye eye" "h2 side" "lead lead";column-gap:32px;align-items:last baseline}
+.ml-page .ml-head--side .ml-eye{grid-area:eye}
+.ml-page .ml-head--side .ml-h2{grid-area:h2}
+.ml-page .ml-head--side .ml-sidefact{grid-area:side;display:block;white-space:nowrap}
+.ml-page .ml-head--side .ml-sidefact svg{display:inline-block;vertical-align:-4px;margin-right:10px}
+.ml-page .ml-head--side .ml-lead{grid-area:lead}
+.ml-page .ml-li{flex:none}
 .ml-page .ml-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;color:var(--maroon)!important}
 .ml-page .ml-link svg{transition:transform .2s var(--ease)}
 .ml-page .ml-link:hover svg{transform:translateX(3px)}
@@ -730,7 +755,7 @@ body:has(.ml-page) #main{padding:0!important}
 /* the facts panel: tinted, a maroon-to-gold top line, each fact a mini-card with its icon in a pastel chip (Tweaks 1, 2026-12-15) */
 .ml-page .ml-facts{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px;padding:24px;border:1px solid color-mix(in srgb,var(--maroon) 12%,var(--line));border-radius:18px;background:linear-gradient(160deg,#FFFFFF 0,#F8F6F9 50%,#F5EEF2 100%);box-shadow:0 1px 2px rgba(20,27,63,.04),0 20px 44px -28px rgba(20,27,63,.28)}
 .ml-page .ml-facts::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--maroon) 0,var(--maroon) 55%,var(--gold) 100%)}
-.ml-page .ml-facts li{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid rgba(230,230,236,.9);border-radius:14px;background:rgba(255,255,255,.82);transition:transform .22s var(--ease),background-color .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.ml-page .ml-facts li{display:flex;gap:12px;align-items:flex-start;padding:18px;border:1px solid rgba(230,230,236,.9);border-radius:14px;background:rgba(255,255,255,.82);transition:transform .22s var(--ease),background-color .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
 .ml-page .ml-facts li:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--ct) 45%,#fff);border-color:color-mix(in srgb,var(--c) 28%,#fff);box-shadow:0 14px 26px -16px color-mix(in srgb,var(--c) 45%,transparent)}
 .ml-page .ml-fi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--ct);color:var(--c);transition:background-color .22s var(--ease),color .22s var(--ease)}
 .ml-page .ml-facts li:hover .ml-fi{background:var(--c);color:#fff}
@@ -750,12 +775,12 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-prob__rec .ml-link{margin-top:2px;font-size:15px}
 /* §4 featured: an SVG icon header (Q5), the area pill, title, line, meta, View Course */
 .ml-page .ml-fcs{row-gap:0}
-.ml-page .ml-fcs>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;margin-bottom:20px}
-.ml-page a.ml-fc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;overflow:hidden}
-.ml-page .ml-fc__b{display:contents}
+.ml-page .ml-fcs>li{display:flex;margin-bottom:20px}
+.ml-page a.ml-fc{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.ml-page .ml-fc__b{flex:1;display:flex;flex-direction:column}
 .ml-page .ml-fc__b>b{padding:20px 24px 0}
 .ml-page .ml-fc__b>small{padding:0 24px}
-.ml-page .ml-fc__f{display:flex;flex-direction:column;padding:0 24px 22px}
+.ml-page .ml-fc__f{display:flex;flex-direction:column;margin-top:auto;padding:0 24px 22px}
 .ml-page .ml-fc__h{position:relative;display:grid;place-items:center;height:150px;background:radial-gradient(60% 90% at 50% 100%,#fff 0,transparent 70%),var(--ct)}
 .ml-page .ml-fc__h svg{width:88px;height:88px;transition:transform .3s var(--ease)}
 .ml-page .ml-fc:hover .ml-fc__h svg{transform:translateY(-3px) scale(1.03)}
@@ -889,11 +914,11 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-kway>span:last-child{display:contents}
 .ml-page .ml-kway h3{margin:0;font-size:17px;font-weight:800}
 .ml-page .ml-kway p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
-.ml-page .ml-place{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:30px;border-radius:20px;background:linear-gradient(150deg,#141B3F 0,#1E295B 100%);color:#D5D8E6}
+.ml-page .ml-place{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:22px 30px;border-radius:20px;background:linear-gradient(150deg,#141B3F 0,#1E295B 100%);color:#D5D8E6}
 .ml-page .ml-place::before{content:"";position:absolute;inset:0;z-index:-1;background-image:@@PATW@@;background-size:88px 88px;opacity:.08;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
 .ml-page .ml-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--maroon);font-weight:700;font-size:15px}
-.ml-page .ml-place__h{margin:18px 0 0;font-family:var(--hf);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff}
-.ml-page .ml-place__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.ml-page .ml-place__h{margin:14px 0 0;font-family:var(--hf);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.ml-page .ml-place__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
 .ml-page .ml-place__f li{padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06)}
 .ml-page .ml-place__f b{display:block;font-family:var(--hf);font-size:28px;font-weight:800;line-height:1.1;color:#E6C27A}
 .ml-page .ml-place__f span{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#D5D8E6}
@@ -903,12 +928,12 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-place__c li{transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
 .ml-page .ml-place__c li.is-hot{background:#E6C27A;border-color:#E6C27A;color:#141B3F}
 .ml-page .ml-place__c li.is-hot svg{color:var(--maroon)}
-.ml-page .ml-place__note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:#C9CDE0}
+.ml-page .ml-place__note{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:#C9CDE0}
 .ml-page .ml-place__note svg{flex:none;color:#E6C27A}
 /* the map of Qatar (Tweaks 1): gold outline on navy, maroon pins ringed in gold, Doha largest; a pin ↔ its city chip */
-.ml-page .ml-place__geo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:20px}
+.ml-page .ml-place__geo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:14px}
 .ml-page .ml-place__geo .ml-place__c{flex:0 1 auto;flex-direction:column;align-items:flex-start;margin:0}
-.ml-page .ml-qmap{display:block;flex:1 1 190px;min-width:0;max-height:290px;overflow:visible}
+.ml-page .ml-qmap{display:block;flex:1 1 190px;min-width:0;max-height:220px;overflow:visible}
 .ml-page .ml-qmap__land{fill:rgba(255,255,255,.07);stroke:#E6C27A;stroke-width:2.4;stroke-linejoin:round}
 .ml-page .ml-mk{cursor:pointer;outline:0}
 .ml-page .ml-mk__dot{fill:var(--maroon);stroke:#E6C27A;stroke-width:3.5;transition:fill .2s var(--ease),stroke .2s var(--ease)}
@@ -933,7 +958,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-expect{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px 40px;align-items:center;margin-top:24px;padding:24px 30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh)}
 .ml-page .ml-expect__h{display:flex;align-items:center;gap:12px;margin:0;color:var(--green)}
 .ml-page .ml-expect__h b{font-family:var(--hf);font-size:20px;font-weight:800;color:var(--n)}
-.ml-page .ml-expect ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.ml-page .ml-expect ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px 32px}
 .ml-page .ml-expect li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--n)}
 .ml-page .ml-expect li svg{flex:none;color:var(--green)}
 /* §13 formats */
@@ -945,7 +970,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-fig b{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.04em}
 .ml-page .ml-fig--w b{font-size:34px;letter-spacing:-.03em}
 .ml-page .ml-fmt h3{margin:16px 0 0;font-size:20px;font-weight:800}
-.ml-page .ml-fmt>p:not([class]){margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
+.ml-page .ml-fmt>p:not([class]){margin:6px 0 0;min-height:3em;min-height:2lh;font-size:15px;line-height:1.5;color:var(--mut)}
 .ml-page .ml-fbar{display:grid;grid-template-columns:1fr 1.6fr .8fr;gap:4px;margin-top:18px}
 .ml-page .ml-fbar i{height:8px;border-radius:99px;background:#E6E6EC}
 .ml-page .ml-fbar i.on:nth-child(1){background:var(--c)}
@@ -1135,6 +1160,7 @@ body:has(.ml-page) #main{padding:0!important}
  .ml-page .ml-hfacts{grid-template-columns:minmax(0,1fr);gap:14px}
  .ml-page .ml-hfacts li,.ml-page .ml-hfacts li:nth-child(3){border-left:0;padding:0}
  .ml-page .ml-hfacts li+li{padding-top:14px;border-top:1px solid var(--line)}
+ .ml-page .ml-expect ul{grid-template-rows:none;grid-auto-flow:row}
  .ml-page .ml-g3,.ml-page .ml-g2,.ml-page .ml-caps,.ml-page .ml-ccs,.ml-page .ml-facts,.ml-page .ml-cmpc,.ml-page .ml-outc ul,.ml-page .ml-expect ul{grid-template-columns:minmax(0,1fr)}
  .ml-page .ml-facts{padding:16px;gap:10px}
  .ml-page .ml-facts li{padding:14px}
@@ -1156,6 +1182,8 @@ body:has(.ml-page) #main{padding:0!important}
  .ml-page .ml-cta__bg{display:none}
  .ml-page .ml-btns .ml-btn{flex:1 1 100%}
  .ml-page .ml-headside{padding-bottom:0}
+ .ml-page .ml-head--side{grid-template-columns:minmax(0,1fr);grid-template-areas:"eye" "h2" "lead" "side"}
+ .ml-page .ml-head--side .ml-sidefact{margin-top:12px;white-space:normal}
  .ml-page .ml-skill .ml-lv{float:none;display:inline-flex;margin-left:12px;vertical-align:middle}
 }
 @container (max-width:420px){.ml-page .ml-place__f{grid-template-columns:minmax(0,1fr)}.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}.ml-page .ml-path__foot{padding:12px 18px}}

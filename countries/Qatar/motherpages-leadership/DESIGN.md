@@ -74,3 +74,12 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
   chips beside it as its legend (pin ↔ chip light up together), "Live online" as a note. Columns 1.35 : 1.
 - **Card bands, not plain rows,** after §10 applications and §14 standard vs customised (the user's call on this page).
 - **Format cards** share their rows (subgrid), so bars, legends and notes line up.
+
+## Changed by the user (Tweaks 2, 2026-12-15)
+- **Icons:** the small icons are the shared Style D library's (`shared/icons`) in one flat two-tone style (`LI()` in the
+  builder: the icon in its context colour, gold or maroon accent, cut-outs in the colour behind); arrows are a drawn flat
+  disc with the arrow cut out; the larger tinted-tile icons (cards, steps, areas) stay line icons.
+- **Featured cards:** description under its title, meta + "View Course" pinned to the foot.
+- **Catalogue head:** the course count on the H2's line, right (under the intro on phones).
+- **Format cards:** descriptions hold two lines; one-line notes.
+

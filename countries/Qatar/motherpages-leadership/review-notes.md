@@ -1,5 +1,34 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 2 · 2026-12-15 · draft 92358 (sha d921db9840c159ce → 2a89bbe9317475d1)
+The user's second list (7 items), sent in the same session as Tweaks 1 (renamed *MP Leadership Training · Tweaks 2*).
+Builder changed, its build saved with `kti.put` (67fbc5b3b207e8db · 37f1bcd1912cfb84 · 2a89bbe9317475d1).
+
+| # | Item | What changed |
+|---|---|---|
+| 1 | Fact cards | one line each at desktop widths (3 columns, ≥1061px container): Common goals "Delegation, coaching, change" (the suggested "Delegation, coaching, performance" is 250px, wider than the 211–222px a card holds there), Customisation "Your industry and language"; the others already fitted; chip gap 12px; same height |
+| 2 | Featured cards | flex column: each description right under its own title, the meta row (audience · level) and "View Course" pinned to the foot (`margin-top: auto`), so they line up per row; "Change Management and Leadership" shown as "Change Management &amp; Leadership" (one line at 1920; the link and title attribute keep the full name) |
+| 3 | "74 courses across 6 areas" | on the H2's line, right, last-baseline aligned, right edge flush with the list (grid head); on phones under the intro, left |
+| 4 | What you can expect | 6 items, 3 a column (left: discussion · exercises · reflection; right: scenarios · peer learning · action plan); "Course materials to keep" removed; label centred; one row grid |
+| 5 | Leadership training in Qatar | panel padding 22px top/bottom (was 30), tighter gaps, map ≤220px tall; card titles one line ("Industry examples", "Multicultural teams", "Regional facilitators", "Regional reach") and texts of even length, so both rows are 133px at 1440 and 1920; columns end level (within ~10px at 1440 and 1920); no 1fr / 100 % stretch, no centring, still 2 columns |
+| 6 | Format cards | descriptions `min-height: 2lh` (3em fallback), so every card's bar, legend and ✦ line sit at the same place in every row; the rows stay on subgrid (it also holds when a description wraps to 3 lines on a narrow width, where flex alone would not); notes one line: "One skill, practised in depth." · "Balanced depth and practice." · "Practise, get feedback, plan." · "Each day builds on the last." · "Reinforced between real work." · "Courses built around your goals." (the suggested "Courses sequenced around your goals." is 275px, wider than a card's 247px) |
+| 7 | Icons | one flat two-tone set from the shared library (`shared/icons`, kti_cardart): people + column-chart (course meta), clock (format cards and the formats head), calendar / compass / chart / briefcase / toggle / medal / chat (all seven card bands, so they match), star (✦ notes), book (catalogue count), magnifier (search). The library has no arrow: one drawn in the same style (filled disc, arrow cut out), used for every arrow (View Course, Browse all ↓, Available courses ↓, Read All Reviews ↗, recommended course, related cards). Sizes as before (band icons 28px). The Featured illustrations unchanged |
+
+Not changed: the sidebar's search, LinkedIn and Facebook icons belong to the theme's side header (every page of the site),
+not to this page: left as they are (still open below).
+
+Check: `kti.layoutAt` signed in at 320/375/768/1180/1280/1440/1920: no side scroll, spill, cut text or broken image;
+flags only the known ones (footer columns, §14 at 768, `.ml-g3 4px` from the level pills).
+
+Learned: this page's look → `DESIGN.md`. One-off (say "rule" to make it one): small UI icons from the shared Style D
+library with a drawn flat arrow (here at the user's word; other pages use line icons).
+
+Still open (defaults applied):
+1. Yoast SEO title = the H1 (Q7, the user checks it later): set on the draft; the push sets it on the live page.
+2. Stand-ins are replaced by the user's photos at Stage 4 (the user uploads `images/` first).
+3. The map is drawn in this page's builder from the country's map data (no `page` block in `map-config.json` yet): leave it.
+4. The sidebar (theme side header) icons: left as the theme draws them; changing them changes every page of the site.
+
 ## Tweaks 1 · 2026-12-15 · draft 92358 (sha 35f021f505e4a552 → d921db9840c159ce)
 Session *MP Leadership Training · Tweaks 1*. The user's list of 10, all saved on the draft (the builder's output was
 byte-identical to the saved page, so the builder was changed and its build saved with `kti.put`, four saves:
