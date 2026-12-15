@@ -135,13 +135,11 @@ leadership experience · audience fit · industry relevance · delivery capabili
 "Matched to your organisational goals" → Contact page.
 
 **§16 Testimonials** (`ml-testimonials`; look ← mock-up 5-s08–s09 navy band, without the statistics) · "Read All
-Reviews ↗" → `/knowles-training-institute-review-qatar/` · 3 real reviews, word for word (home page, 2026-12-15):
-Euraco · Corporate Social Responsibility Course · *"Overall, keep up the great work! The training was highly effective
-and very well-executed."* · Ministry of Education · Handling Difficult Customers Course · *"Yes, I would definitely
-recommend this training to my colleagues because the core concepts and practical exercises are very relevant and
-useful."* · Verizon Media · Cross Cultural Intelligence Course · *"The most valuable aspect of the session was the
-trainer's deep expertise and the strong credibility he brought, which were clearly backed by his extensive real-world
-experience."*
+Reviews ↗" → `/knowles-training-institute-review-qatar/` · 3 real reviews, word for word, each with its logo, no
+course line (Tweaks 1, user 2026-12-15: *"the testimonials we already use on our other Knowles pages"*; the Portugal and
+Mauritius leadership mother pages' knowlesti.sg reviews): Singapore Institute of Management · Global PSA ·
+FrieslandCampina Development Centre AMEA Pte Ltd. Before (Stage 2): the home page's Euraco · Ministry of Education ·
+Verizon Media.
 
 **§17 Training in practice** (`ml-practice`; look ← mock-up 6-s01–s03: tinted-head cards with a 4-row table) · 3
 example leadership programmes (sector only, no company names): challenge · audience · solution (real courses) ·

@@ -1,5 +1,39 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 1 · 2026-12-15 · draft 92358 (sha 35f021f505e4a552 → d921db9840c159ce)
+Session *MP Leadership Training · Tweaks 1*. The user's list of 10, all saved on the draft (the builder's output was
+byte-identical to the saved page, so the builder was changed and its build saved with `kti.put`, four saves:
+99e7fee93275b965 · ef6b937ee9024570 · c55ac22e2601fa71 · d921db9840c159ce).
+
+| # | Item | What changed |
+|---|---|---|
+| 1 | Hero image | the arch photo now runs the full hero height (top to bottom, behind the fact strip) and is wider: 48 % of the width (was 42 %; 44 % under 1000px), right edge flush; the copy column narrowed to match; arch band + gold line unchanged, rescaled; `object-fit: cover` kept |
+| 2 | `.ml-facts` | white-to-blush gradient panel, soft border + shadow, a maroon-to-gold top line; each fact a mini-card (no dividers) with its icon in a 46px pastel chip; hover lifts the card, tints it and fills the chip in the card colour; 2 columns ≤1060px, 1 on phones; words unchanged |
+| 3 | Catalogue search | a rounded search field (search icon, maroon focus ring, × clear) under the intro; live filter on course name, line and area (every word must match); matching areas open, others hide, count pills say "n matches"; status line "n courses in n areas"; a "no results" card with a contact link; Esc or × restores the accordion as it was |
+| 4 | Pathway lines | shortened to two lines at every width (320–1920): "For first-time supervisors, team leads and high-potential staff." · "For managers who delegate, coach and manage performance." · "For heads of department and executives who lead strategy." |
+| 5 | §10 "Discuss your use cases" | the plain row → the page's card band (briefcase icon), copy and button as they were |
+| 6 | Map of Qatar | in the navy panel under the two stats (now side by side): the real outline (`C/map/qatar-map.json`) as a gold line on navy, maroon pins ringed in gold at the true positions of Doha (largest, with a pulse), Al Rayyan, Al Wakrah, Al Khor; the city chips sit beside it as its legend; pin ↔ chip light up together on hover, focus or tap; "Live online: wherever your teams work in Qatar" as a note, no pin. Labels never overlap (one scale at every width). The panel is a little wider (columns 1.35 : 1, were 1.75 : 1) so it ends level with the left column (614px at 1440) |
+| 7 | Format cards | the six cards share their rows (subgrid): descriptions, bars, legends and the ✦ notes line up per row at every width; equal heights; nothing truncated |
+| 8 | §14 "Discuss Customised Training" | the plain row → the card band (sliders icon), copy and button as they were |
+| 9 | Testimonials | the three knowlesti.sg reviews the Portugal and Mauritius leadership mother pages quote, word for word (Singapore Institute of Management · Global PSA · FrieslandCampina Development Centre AMEA Pte Ltd); each with its logo from this site's Media Library (78866, 78867, 78868; 168–200px shown at 44px) in a 60px white chip beside the name; course lines removed; "Read All Reviews" unchanged |
+| 10 | Related topics | a 76px inline SVG banner on top of each card (`viewBox` + `xMidYMid slice`, width 100 %): waves · rings · meeting lines on a grid · overlapping circles · stripes and a diamond · rising steps, in the card's pastel with one gold line and one maroon dot; icon, name and arrow below; hover lifts the card, nudges the arrow and shifts the banner |
+
+Check: `kti.layoutAt` signed in at 320/375/768/1180/1280/1440/1920: no side scroll, spill, cut text or broken image;
+flags are the Stage 2 ones (the shared footer's columns, §14's two cards at 768) and `.ml-g3 4px` (the pathway / skill
+cards' right-aligned level pills, unchanged). Search, clear and restore tried in the page.
+
+Learned (where written):
+- this page's look (hero, facts panel, search, map panel, reviews, related banners) → `DESIGN.md`;
+- the reviews → `section-map.md` §16;
+- one-off (say "rule" to make it one): **card bands instead of the plain rows (U39) on this page**: §9 · §10 and §13 · §14 ·
+  §15 now each have a band, next to each other (the user's call here; U39 says 2–3 sections apart).
+
+Still open (defaults applied):
+1. Yoast SEO title = the H1 (Q7, the user checks it later): set on the draft; the push sets it on the live page.
+2. Stand-ins are replaced by the user's photos at Stage 4 (the user uploads `images/` first).
+3. The map is drawn in this page's builder from the country's map data (`C/map/map-config.json` has no `page` block
+   for the shared `kti_build.country_map` yet; the Qatar Lunch Talk draws its own too): default, leave it as is.
+
 ## Stage 2 · 2026-12-15 · draft 92358 (sha 35f021f505e4a552)
 Preview (signed in): https://qatar.knowlesti.com/?page_id=92358&preview=true. Built from `build-page.py` (no starter
 components left: each section's shapes from its mock-up slice, `section-map.md` → look ←). Stand-ins (shown on no other

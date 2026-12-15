@@ -123,6 +123,7 @@ P = {
  "trophy": '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',
  "swap": '<path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>',
  "bulb": '<path d="M9 18h6M10 22h4"/><path d="M15.1 14c.2-1 .7-1.7 1.4-2.5A4.6 4.6 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>',
+ "x": '<path d="M18 6 6 18M6 6l12 12"/>',
  "search": '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',
  "doc": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
  "trend": '<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
@@ -223,7 +224,7 @@ sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Build cap
 <p>Our courses build those skills through practice, not theory alone. Participants work on real situations from their own teams, from a first difficult conversation to leading a change programme.</p>
 <p>Every course can be shaped for {COUNTRY} workplaces, with your industry’s examples and your organisation’s goals, delivered online or face to face, from half-day intensives to five-day deep dives.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap{tc(t)}">{tile(i, t)}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in caps)}</ul></div>
-<ul class="ml-facts">{"".join(f'<li class="t-{t}">{I(i, 26)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
+<ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-fi">{I(i, 24)}</span><span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
 <p class="ml-more"><a href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas {I("down", 16, 2)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS (mock-up 2-s11–s12 "business need" cards, 3 × 2) + the card band
@@ -275,17 +276,20 @@ for k, a in enumerate(AREAS):
                f'<ul class="ml-ccs">{"".join(course_card(c) for c in a["courses"])}</ul></div></li>')
 sec("catalogue", head("Course directory", "Browse all leadership courses", f"Every leadership course we run in {COUNTRY}, in six capability areas. Open an area, then any course for its objectives, outline and delivery options.",
         side=f'<p class="ml-sidefact">{I("library", 20)}<span>{N} courses across {len(AREAS)} areas</span></p>')
-    + f'<ul class="ml-acc">{"".join(acc)}</ul>', "ml-section ml-band-grey")
+    + f'<div class="ml-search" role="search"><div class="ml-search__f">{I("search", 20, 2)}<input type="search" id="ml-q" placeholder="Search {N} courses by name, skill or topic" aria-label="Search the leadership courses" aria-controls="ml-acc" autocomplete="off" spellcheck="false">'
+      f'<button type="button" class="ml-search__x" aria-label="Clear the search" hidden>{I("x", 18, 2.2)}</button></div><p class="ml-search__s" aria-live="polite"></p></div>'
+    + f'<p class="ml-nores" hidden>{I("search", 22, 2)}<span>No courses match “<b class="ml-nores__q"></b>”. Try a shorter word or another topic, or {ext(CONTACT, "ask us to recommend one", "ml-link")}.</span></p>'
+    + f'<ul class="ml-acc" id="ml-acc">{"".join(acc)}</ul>', "ml-section ml-band-grey")
 
 # ================================================================ §6 PATHWAYS (mock-up 3-s05: photo with the maroon card + icon steps; 3-s01–s04: the audience cards)
 paths = [("user", "Foundation", "Emerging leaders", "Build the confidence to lead from day one.",
-          "For first-time supervisors, team leads and high-potential staff stepping into their first leadership role.",
+          "For first-time supervisors, team leads and high-potential staff.",
           ["Foundations of Leadership", "Transitioning to Leadership", "Leadership Skills for New Managers"]),
          ("users", "Intermediate", "Managers & team leaders", "Lead people, not just work.",
-          "For managers who lead teams and need to delegate, coach and manage performance well.",
+          "For managers who delegate, coach and manage performance.",
           ["Leading High-Performance Teams", "Coaching and Mentoring Skills", "Performance Management"]),
          ("crown", "Advanced", "Senior leaders", "Shape direction across the organisation.",
-          "For heads of department and executives who set strategy, lead change and influence at the top.",
+          "For heads of department and executives who lead strategy.",
           ["Strategic Leadership", "Change Management and Leadership", "Transformational Leadership"])]
 LEG = [("Foundation", "user", "new and aspiring leaders: core skills and confidence"), ("Intermediate", "users", "managers and team leaders: people and performance"),
        ("Advanced", "crown", "senior leaders: strategy, change and influence")]
@@ -357,10 +361,44 @@ apps = [("gear", "maroon", "Operations", ["Brief shifts and set clear priorities
 sec("applications", f'''<div class="ml-apphead">{head("Leadership where work actually happens", "Workplace applications", "Leadership skills show up in every function. Here is how they apply in the teams our clients most often train.")}
 <div class="ml-apphead__ph" data-img="IMG-09">{pic("IMG-09")}</div></div>
 <ul class="ml-g3 ml-apps">{"".join(f'<li class="ml-card ml-app{tc(t)}"><span class="ml-app__h t-{t}">{I(i, 22)}<h3>{nm}</h3></span><ul>' + "".join(f"<li>{I('check', 16, 2.2)}{x}</li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps)}</ul>'''
-    + row("Discuss your use cases.", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
+    + band("briefcase", "Discuss your use cases.", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
 
 # ================================================================ §11 IN QATAR (mock-up 4-s07–s08: copy left, the place panel right with a "Doha, Qatar" pin chip)
 CITIES4 = ["Doha", "Al Rayyan", "Al Wakrah", "Al Khor"]
+# The map (Tweaks 1, 2026-12-15): the real outline (countries/Qatar/map/qatar-map.json: geoBoundaries, places from
+# OpenStreetMap), equirectangular at 25.3°N, gold line on navy, the four cities at their true positions, Doha largest.
+# Labels sit east of the pins (in the sea) and Al Rayyan's west of its pin, so none overlap at any width (one scale).
+QMAP = json.load(open(os.path.join(HERE, "..", "map", "qatar-map.json"), encoding="utf-8"))
+QK = 380.0; QKX = QK * 0.90408                                   # cos(25.3°)
+qx = lambda lon: (lon - 50.70) * QKX
+qy = lambda lat: (26.22 - lat) * QK
+def _qdp(pts, tol):
+    if len(pts) < 3: return pts
+    (ax, ay), (bx, by) = pts[0], pts[-1]; dx, dy = bx - ax, by - ay; L = (dx * dx + dy * dy) ** .5
+    dmax, idx = 0, 0
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]
+        d = abs(dy * px - dx * py + bx * ay - by * ax) / L if L else ((px - ax) ** 2 + (py - ay) ** 2) ** .5
+        if d > dmax: dmax, idx = d, i
+    return _qdp(pts[:idx + 1], tol)[:-1] + _qdp(pts[idx:], tol) if dmax > tol else [pts[0], pts[-1]]
+def qmap():
+    land = []
+    for r in QMAP["country"]:
+        p = _qdp([(qx(a), qy(b)) for a, b in r], 0.9)
+        xs, ys = [a for a, _ in p], [b for _, b in p]
+        if len(p) < 4 or (max(xs) - min(xs)) * (max(ys) - min(ys)) < 12: continue
+        land.append("M" + " ".join(f"{a:.1f} {b:.1f}" for a, b in p[:-1]) + "Z")
+    lbl = {"Doha": (20, 11, "start"), "Al Rayyan": (-16, 10, "end"), "Al Wakrah": (16, 22, "start"), "Al Khor": (16, 10, "start")}
+    mk = []
+    for c in CITIES4:
+        x, y = qx(QMAP["places"][c][0]), qy(QMAP["places"][c][1]); dx, dy, an = lbl[c]
+        main = c == "Doha"
+        dots = ('<circle class="ml-mk__halo" r="24"/><circle class="ml-mk__pulse" r="12"/><circle class="ml-mk__dot" r="12"/><circle class="ml-mk__in" r="4.5"/>'
+                if main else '<circle class="ml-mk__hit" r="18"/><circle class="ml-mk__dot" r="8"/>')
+        mk.append(f'<g class="ml-mk{" ml-mk--main" if main else ""}" data-city="{c}" transform="translate({x:.1f} {y:.1f})" tabindex="0" role="button" aria-label="{c}">'
+                  f'{dots}<text class="ml-mk__l" x="{dx}" y="{dy}" text-anchor="{an}">{c}</text></g>')
+    return (f'<svg class="ml-qmap" viewBox="0 0 560 680" role="group" aria-label="Map of {COUNTRY}: we deliver onsite in {", ".join(CITIES4[:-1])} and {CITIES4[-1]}">'
+            f'<path class="ml-qmap__land" d="{"".join(land)}"/>{"".join(mk)}</svg>')
 kways = [("briefcase", "maroon", "Industry-relevant examples", "Scenarios and examples matched to your sector and your teams’ daily work."),
          ("globe", "blue", "Leading across cultures", f"Practical tools for leading multicultural teams, a daily reality in {COUNTRY} workplaces."),
          ("users", "green", "Facilitators who know the region", "Facilitators matched to your audience, your industry and the way work happens in the region."),
@@ -370,7 +408,9 @@ sec("local", f'''<div class="ml-local"><div class="ml-local__l">{head(f"Built fo
 <ul class="ml-g2 ml-kways">{"".join(f'<li class="ml-card ml-kway{tc(t)}">{tile(i, t)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in kways)}</ul></div>
 <div class="ml-place"><span class="ml-chip">{I("pin", 18, 2)}Doha, {COUNTRY}</span><p class="ml-place__h">Across {COUNTRY}, onsite or online</p>
 <ul class="ml-place__f"><li><b>{N}</b><span>leadership courses in {len(AREAS)} capability areas</span></li><li><b>2 ways</b><span>onsite across {COUNTRY} or live online</span></li></ul>
-<ul class="ml-place__c" aria-label="Cities">{"".join(f"<li>{I('pin', 14, 2)}{c}</li>" for c in CITIES4)}</ul></div></div>''', "ml-section ml-band-grey")
+<div class="ml-place__geo">{qmap()}
+<ul class="ml-place__c" aria-label="Cities">{"".join(f'<li data-city="{c}">{I("pin", 14, 2)}{c}</li>' for c in CITIES4)}</ul></div>
+<p class="ml-place__note">{I("monitor", 16, 2)}<span>Live online: wherever your teams work in {COUNTRY}</span></p></div></div>''', "ml-section ml-band-grey")
 
 # ================================================================ §12 DELIVERY (mock-up 5-s03: the step row with hairlines; 4-s07's ticks)
 dsteps = [("search", "maroon", "Understand", "We learn about your goals, your people and the challenges they face."),
@@ -422,7 +462,7 @@ sec("custom", head("Programme design", "Standard or customised training?",
         "Proven frameworks stay the same; the examples, activities and focus change to fit your organisation.", center=True)
     + f'<div class="ml-g2 ml-stds">{stdbox("What stays standard", "book", "blue", std)}{stdbox("What we customise", "sliders", "maroon", cus)}</div>'
     + '<ul class="ml-ways">' + "".join(f'<li class="t-{t}">{I(i, 26)}<b>{a}</b><span>{b}</span></li>' for i, t, a, b in ways) + "</ul>"
-    + row("Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss Customised Training", CUSTOM))
+    + band("sliders", "Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss Customised Training", CUSTOM))
 
 # ================================================================ §15 FACILITATORS (mock-up 5-s05–s07: 3 × 2 cards) + the band
 crit = [("cap", "maroon", "Subject expertise", "Deep knowledge of leadership models and practice."),
@@ -438,14 +478,20 @@ sec("facilitators", head("Expert facilitators", "The right expertise for the req
     "ml-section ml-band-grey")
 
 # ================================================================ §16 TESTIMONIALS (mock-up 5-s08–s09: navy band, 3 white quote cards; no statistics)
-# The 3 reviews on the site's home page, word for word (section-map.md §16, read 2026-12-15)
-revs = [("Euraco", "Corporate Social Responsibility Course", "Overall, keep up the great work! The training was highly effective and very well-executed."),
-        ("Ministry of Education", "Handling Difficult Customers Course", "Yes, I would definitely recommend this training to my colleagues because the core concepts and practical exercises are very relevant and useful."),
-        ("Verizon Media", "Cross Cultural Intelligence Course", "The most valuable aspect of the session was the trainer's deep expertise and the strong credibility he brought, which were clearly backed by his extensive real-world experience.")]
+# Tweaks 1 (user, 2026-12-15: "the testimonials we already use on our other Knowles pages"): the 3 knowlesti.sg reviews the
+# Portugal and Mauritius leadership mother pages quote, word for word; each organisation's logo from this site's Media
+# Library (natural width >= 2.5x shown); no course line (content-rules.md -> Testimonial card format)
+revs = [("Singapore Institute of Management", "2023/05/Singapore-Institute-of-Management-Group-Limited-200x96-1.png", 200, 96,
+         "Good if can also tailor to the level of participants in the workshop (similar to how it was conducted today). The trainer is very flexible!"),
+        ("Global PSA", "2023/05/Global-PSA-Singapore.png", 168, 81,
+         "It’s a great session with Karan, really appreciate the well-planned training materials and his facilitating skills."),
+        ("FrieslandCampina Development Centre AMEA Pte Ltd", "2023/05/Friesland.png", 200, 132,
+         "I was totally engaged in his training and was able to pick up the theoretical information from his excellent communication skill.")]
 sec("testimonials", head("Client feedback", "What participants say", None,
         side=ext(REVIEWS, f'Read All Reviews {I("upright", 16, 2)}', "ml-link ml-link--light"))
     + '<ul class="ml-g3 ml-revs">' + "".join(f'<li class="ml-rev"><span class="ml-rev__q">{I("quote", 26, 0)}</span><blockquote>“{q}”</blockquote>'
-                                           f'<p><b>{nm}</b><small>{c}</small></p></li>' for nm, c, q in revs) + "</ul>", "ml-section ml-navy")
+                                           f'<p class="ml-rev__by"><span class="ml-rev__logo"><img src="{UP}{f}" alt="{nm} logo" width="{w}" height="{h}" loading="lazy" decoding="async"></span><b>{nm}</b></p></li>'
+                                           for nm, f, w, h, q in revs) + "</ul>", "ml-section ml-navy")
 
 # ================================================================ §17 TRAINING IN PRACTICE (mock-up 6-s01–s03: tinted-head cards, a 4-row table; example programmes, no results)
 prac = [("hotel", "maroon", "Hospitality", "From supervisor to people leader",
@@ -485,10 +531,34 @@ TABS = {"Communication Skills": "8cc442b847d03d94cc4", "Mentoring and Coaching":
         "Problem Solving & Decision Making": "00648c0cedb1c9c94d5", "Personal Development": "f932085f08a537d2624"}
 rel = [("msgs", "maroon", "Communication Skills"), ("sprout", "blue", "Mentoring and Coaching"), ("handshake", "green", "Conflict Resolution and Mediation"),
        ("users", "amber", "Teamwork and Collaboration"), ("bulb", "purple", "Problem Solving & Decision Making"), ("user", "cyan", "Personal Development")]
+# Tweaks 1 (user, 2026-12-15): a slim abstract SVG banner on each card, in the card's pastel with a maroon / gold accent;
+# one pattern per card (waves · rings · meeting lines on a grid · overlapping circles · stripes and a diamond · rising
+# steps), the same flat style; the CSS colours them (k0 ground · k1/k2 deeper tints · kl tint lines · kg gold · km maroon)
+def _dots(x0, y0, nx, ny, step, r=2):
+    return "".join(f'<circle class="k2" cx="{x0 + i * step}" cy="{y0 + j * step}" r="{r}"/>' for i in range(nx) for j in range(ny))
+REL_ART = [
+    '<path class="k1" d="M0 50C60 28 120 70 200 46S330 24 400 42V84H0z"/><path class="k2" d="M0 66C70 50 140 82 220 62S340 46 400 58V84H0z"/>'
+    '<path class="kg" d="M0 38C70 18 130 56 210 34S330 14 400 28"/><circle class="km" cx="318" cy="22" r="4.5"/><circle class="k2" cx="342" cy="31" r="3"/>',
+    '<g class="kl"><circle cx="360" cy="98" r="34"/><circle cx="360" cy="98" r="58"/><circle cx="360" cy="98" r="82"/><circle cx="360" cy="98" r="106"/></g>'
+    '<circle class="k1" cx="360" cy="98" r="34"/><path class="kg" d="M254 98A106 106 0 0 1 300 11"/>' + _dots(28, 20, 6, 3, 16) + '<circle class="km" cx="300" cy="11" r="4.5"/>',
+    '<g class="kl kl--faint">' + "".join(f'<path d="M{x} 0V84"/>' for x in range(20, 400, 28)) + '<path d="M0 28H400M0 56H400"/></g>'
+    '<path class="kw" d="M0 18C110 18 150 42 200 42M0 66C110 66 150 42 200 42"/><path class="kw kw--2" d="M200 42H400"/>'
+    '<circle class="k0 kring" cx="200" cy="42" r="10"/><circle class="km" cx="200" cy="42" r="4.5"/>',
+    '<circle class="k1" cx="292" cy="44" r="30"/><circle class="k2 kop" cx="326" cy="34" r="30"/><circle class="k1 kop" cx="320" cy="66" r="24"/>'
+    '<circle class="kg" cx="270" cy="22" r="7"/>' + _dots(24, 18, 9, 3, 18, 2.2) + '<circle class="km" cx="352" cy="58" r="4.5"/>',
+    '<g class="kl">' + "".join(f'<path d="M{x} 84L{x + 60} 0"/>' for x in range(-40, 200, 18)) + '</g>'
+    '<rect class="k2" x="292" y="18" width="48" height="48" rx="8" transform="rotate(45 316 42)"/><rect class="k0 kring" x="304" y="30" width="24" height="24" rx="5" transform="rotate(45 316 42)"/>'
+    '<path class="kg kdash" d="M210 70C240 70 250 20 280 20"/><circle class="km" cx="372" cy="22" r="4.5"/>',
+    '<path class="k1" d="M0 84V68H70V56H140V44H210V32H280V20H400V84z"/><path class="k2" d="M0 84V76H90V66H180V56H270V46H400V84z"/>'
+    '<circle class="k0 kring" cx="346" cy="22" r="13"/><path class="kg" d="M20 60C110 58 220 40 330 24"/><circle class="km" cx="330" cy="24" r="4.5"/>',
+]
+def rel_art(k):
+    return (f'<span class="ml-rel__art" aria-hidden="true"><svg viewBox="0 0 400 84" preserveAspectRatio="xMidYMid slice" focusable="false">'
+            f'<rect class="k0" width="400" height="84"/><g class="mv">{REL_ART[k]}</g></svg></span>')
 sec("related", head("Related topics", f"Explore more training in {COUNTRY}",
         "Leadership rarely works alone. Build the skills around it with our other corporate training categories.")
-    + '<ul class="ml-g3 ml-rels">' + "".join("<li>" + ext(f"{HUB.rstrip('/')}/#tab-{TABS[a]}", f'{tile(i, t)}<b>{a.replace("&", "&amp;")}</b><span class="ml-rel__go">{I("arrow", 18, 2)}</span>', f"ml-card ml-rel t-{t}") + "</li>"
-                                           for i, t, a in rel) + "</ul>")
+    + '<ul class="ml-g3 ml-rels">' + "".join("<li>" + ext(f"{HUB.rstrip('/')}/#tab-{TABS[a]}", f'{rel_art(k)}<span class="ml-rel__row">{tile(i, t)}<b>{a.replace("&", "&amp;")}</b><span class="ml-rel__go">{I("arrow", 18, 2)}</span></span>', f"ml-card ml-rel t-{t}") + "</li>"
+                                           for k, (i, t, a) in enumerate(rel)) + "</ul>")
 
 # ================================================================ §20 FAQ: exactly 10, two columns of five, the mock-up's 4 group heads (7-s01–s04)
 GROUPS = [("book", "maroon", "Definition", [
@@ -629,7 +699,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-hero{position:relative;overflow:hidden;isolation:isolate;padding:40px 0 32px;background:linear-gradient(180deg,#FFFDFB 0,#FBF7F5 100%)}
 .ml-page .ml-hero::before{content:"";position:absolute;left:0;top:0;width:60%;height:75%;z-index:-1;background-image:@@PATN@@;background-size:88px 88px;opacity:.05;-webkit-mask-image:radial-gradient(70% 80% at 0 0,#000,transparent);mask-image:radial-gradient(70% 80% at 0 0,#000,transparent)}
 .ml-page .ml-hero__in{position:relative;z-index:1}
-.ml-page .ml-hero__copy{max-width:min(640px,calc(58cqi - max(32px,(100cqi - 1240px)/2) - 40px));padding-top:16px}
+.ml-page .ml-hero__copy{max-width:min(640px,calc(52cqi - max(32px,(100cqi - 1240px)/2) - 40px));padding-top:16px}
 .ml-page .ml-hero__eye{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon)}
 .ml-page .ml-hero__eye svg{flex:none}
 .ml-page .ml-hero h1{margin:0;font-size:clamp(36px,4.5cqi,64px)!important;font-weight:800;line-height:1.05;letter-spacing:-.035em;color:var(--n)}
@@ -637,7 +707,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-hero h1 em{font-style:normal;color:var(--maroon)}
 .ml-page .ml-hero__sub{margin:18px 0 0;font-family:var(--hf);font-size:clamp(18px,1.7cqi,22px);font-weight:800;letter-spacing:-.02em;color:var(--n)}
 .ml-page .ml-hero__p{margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--ink);max-width:58ch}
-.ml-page .ml-hero__ph{position:absolute;top:0;right:0;bottom:calc(32px + var(--hs,46px));width:42cqi;z-index:0}
+.ml-page .ml-hero__ph{position:absolute;top:0;right:0;bottom:0;width:48cqi;z-index:0}
 .ml-page .ml-arch{position:absolute;inset:0 0 0 18px;border-top-left-radius:min(260px,21cqi) min(300px,40%);background:var(--maroon);padding-left:16px}
 .ml-page .ml-arch::before{content:"";position:absolute;top:-1px;bottom:0;left:-18px;width:60%;border:2px solid var(--gold);border-right:0;border-bottom:0;border-top-left-radius:inherit;pointer-events:none}
 .ml-page .ml-arch picture,.ml-page .ml-arch img{display:block;width:100%;height:100%}
@@ -657,12 +727,15 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-cap{padding:22px}
 .ml-page .ml-cap h3{margin:16px 0 0;font-size:19px;font-weight:800}
 .ml-page .ml-cap p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
-.ml-page .ml-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:32px;padding:6px 30px;border:1px solid var(--line);border-radius:16px;background:var(--band)}
-.ml-page .ml-facts li{display:flex;gap:14px;align-items:flex-start;padding:22px 0}
-.ml-page .ml-facts li:nth-child(n+4){border-top:1px solid var(--line)}
-.ml-page .ml-facts svg{flex:none;color:var(--c);margin-top:2px}
+/* the facts panel: tinted, a maroon-to-gold top line, each fact a mini-card with its icon in a pastel chip (Tweaks 1, 2026-12-15) */
+.ml-page .ml-facts{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px;padding:24px;border:1px solid color-mix(in srgb,var(--maroon) 12%,var(--line));border-radius:18px;background:linear-gradient(160deg,#FFFFFF 0,#F8F6F9 50%,#F5EEF2 100%);box-shadow:0 1px 2px rgba(20,27,63,.04),0 20px 44px -28px rgba(20,27,63,.28)}
+.ml-page .ml-facts::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--maroon) 0,var(--maroon) 55%,var(--gold) 100%)}
+.ml-page .ml-facts li{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid rgba(230,230,236,.9);border-radius:14px;background:rgba(255,255,255,.82);transition:transform .22s var(--ease),background-color .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.ml-page .ml-facts li:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--ct) 45%,#fff);border-color:color-mix(in srgb,var(--c) 28%,#fff);box-shadow:0 14px 26px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.ml-page .ml-fi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--ct);color:var(--c);transition:background-color .22s var(--ease),color .22s var(--ease)}
+.ml-page .ml-facts li:hover .ml-fi{background:var(--c);color:#fff}
 .ml-page .ml-facts b{display:block;font-size:16px;color:var(--n)}
-.ml-page .ml-facts span{font-size:15px;line-height:1.5;color:var(--ink)}
+.ml-page .ml-facts li>span:last-child{font-size:15px;line-height:1.5;color:var(--ink)}
 .ml-page .ml-more{margin:28px 0 0;text-align:center}
 .ml-page .ml-more a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--maroon)!important}
 .ml-page .ml-more a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -709,6 +782,22 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-pm::after{transform:rotate(90deg)}
 .ml-page .is-open .ml-pm::after,.ml-page details[open] .ml-pm::after{transform:rotate(0)}
 .ml-page .ml-area__p{padding:0 22px 22px}
+/* the catalogue search (Tweaks 1, 2026-12-15): live filter by name, line and area; the accordion stays */
+.ml-page .ml-search{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:28px 0 18px}
+.ml-page .ml-search__f{position:relative;flex:1 1 380px;max-width:600px}
+.ml-page .ml-search__f>svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--maroon);pointer-events:none}
+.ml-page .ml-search input[type=search]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%!important;height:54px!important;margin:0!important;padding:0 54px 0 50px!important;border:1px solid #DCDDE5!important;border-radius:99px!important;background:#fff!important;box-shadow:0 1px 2px rgba(20,27,63,.05),0 10px 24px -16px rgba(20,27,63,.28)!important;font-family:var(--bf)!important;font-size:16px!important;line-height:normal!important;color:var(--n)!important;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.ml-page .ml-search input[type=search]::placeholder{color:#7A7F90;opacity:1}
+.ml-page .ml-search input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.ml-page .ml-search input[type=search]:hover{border-color:#C6C8D4!important}
+.ml-page .ml-search input[type=search]:focus{outline:0;border-color:var(--maroon)!important;box-shadow:0 0 0 4px rgba(122,23,55,.16),0 10px 24px -16px rgba(122,23,55,.4)!important}
+.ml-page .ml-search__x{position:absolute;right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:var(--band);color:var(--n);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.ml-page .ml-search__x:hover{background:var(--tMaroon);color:var(--maroon)}
+.ml-page .ml-search__s{margin:0;font-size:15px;font-weight:600;color:var(--mut)}
+.ml-page .ml-nores{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:20px 24px;border:1px dashed color-mix(in srgb,var(--maroon) 30%,#fff);border-radius:14px;background:#fff;font-size:15.5px;color:var(--ink)}
+.ml-page .ml-nores>svg{flex:none;color:var(--maroon)}
+.ml-page .ml-nores .ml-link{display:inline;font-size:inherit}
+.ml-page .ml-search [hidden],.ml-page .ml-nores[hidden],.ml-page .ml-acc [hidden]{display:none!important}
 .ml-page .ml-ccs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ml-page .ml-ccs>li{display:flex}
 .ml-page .ml-cc{flex:1;display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
@@ -792,7 +881,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-app li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--ink)}
 .ml-page .ml-app li svg{flex:none;margin-top:3px;color:var(--c)}
 /* §11 in Qatar */
-.ml-page .ml-local{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.ml-page .ml-local{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:stretch}
 .ml-page .ml-kways{margin-top:28px}
 .ml-page .ml-kways{row-gap:0}
 .ml-page .ml-kway{display:grid;grid-template-columns:auto minmax(0,1fr);grid-row:span 2;grid-template-rows:subgrid;column-gap:16px;row-gap:0;margin-bottom:20px;padding:20px}
@@ -804,13 +893,34 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-place::before{content:"";position:absolute;inset:0;z-index:-1;background-image:@@PATW@@;background-size:88px 88px;opacity:.08;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
 .ml-page .ml-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--maroon);font-weight:700;font-size:15px}
 .ml-page .ml-place__h{margin:18px 0 0;font-family:var(--hf);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff}
-.ml-page .ml-place__f{display:grid;gap:12px;margin:20px 0 0}
-.ml-page .ml-place__f li{padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06)}
-.ml-page .ml-place__f b{display:block;font-family:var(--hf);font-size:30px;font-weight:800;line-height:1.1;color:#E6C27A}
-.ml-page .ml-place__f span{font-size:15px;color:#D5D8E6}
+.ml-page .ml-place__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.ml-page .ml-place__f li{padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06)}
+.ml-page .ml-place__f b{display:block;font-family:var(--hf);font-size:28px;font-weight:800;line-height:1.1;color:#E6C27A}
+.ml-page .ml-place__f span{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#D5D8E6}
 .ml-page .ml-place__c{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .ml-page .ml-place__c li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(255,255,255,.2);border-radius:99px;font-size:14px;color:#fff}
 .ml-page .ml-place__c svg{color:#E6C27A}
+.ml-page .ml-place__c li{transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.ml-page .ml-place__c li.is-hot{background:#E6C27A;border-color:#E6C27A;color:#141B3F}
+.ml-page .ml-place__c li.is-hot svg{color:var(--maroon)}
+.ml-page .ml-place__note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:#C9CDE0}
+.ml-page .ml-place__note svg{flex:none;color:#E6C27A}
+/* the map of Qatar (Tweaks 1): gold outline on navy, maroon pins ringed in gold, Doha largest; a pin ↔ its city chip */
+.ml-page .ml-place__geo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:20px}
+.ml-page .ml-place__geo .ml-place__c{flex:0 1 auto;flex-direction:column;align-items:flex-start;margin:0}
+.ml-page .ml-qmap{display:block;flex:1 1 190px;min-width:0;max-height:290px;overflow:visible}
+.ml-page .ml-qmap__land{fill:rgba(255,255,255,.07);stroke:#E6C27A;stroke-width:2.4;stroke-linejoin:round}
+.ml-page .ml-mk{cursor:pointer;outline:0}
+.ml-page .ml-mk__dot{fill:var(--maroon);stroke:#E6C27A;stroke-width:3.5;transition:fill .2s var(--ease),stroke .2s var(--ease)}
+.ml-page .ml-mk__hit{fill:transparent}
+.ml-page .ml-mk__in{fill:#fff}
+.ml-page .ml-mk__halo{fill:rgba(230,194,122,.2)}
+.ml-page .ml-mk__pulse{fill:none;stroke:#E6C27A;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:mlpulse 2.6s ease-out infinite}
+@keyframes mlpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.7);opacity:0}}
+.ml-page .ml-mk__l{fill:#fff;font-family:var(--bf);font-size:30px;font-weight:600;stroke:#18214A;stroke-width:6px;paint-order:stroke;stroke-linejoin:round;transition:fill .2s var(--ease)}
+.ml-page .ml-mk--main .ml-mk__l{font-family:var(--hf);font-size:38px;font-weight:800}
+.ml-page .ml-mk.is-hot .ml-mk__dot,.ml-page .ml-mk:focus-visible .ml-mk__dot{fill:#E6C27A;stroke:#fff}
+.ml-page .ml-mk.is-hot .ml-mk__l,.ml-page .ml-mk:focus-visible .ml-mk__l{fill:#E6C27A}
 /* §12 delivery: a step row with hairlines; the arrows sit on the hairlines (U26) */
 .ml-page .ml-dsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:32px 0 0;padding:6px 0;list-style:none;border:1px solid var(--line);border-radius:16px;background:var(--band)}
 .ml-page .ml-dsteps li{position:relative;padding:22px 24px}
@@ -827,7 +937,8 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-expect li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--n)}
 .ml-page .ml-expect li svg{flex:none;color:var(--green)}
 /* §13 formats */
-.ml-page .ml-fmt{display:flex;flex-direction:column;padding:24px}
+.ml-page .ml-fmts{row-gap:0}
+.ml-page .ml-fmt{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin-bottom:20px;padding:24px}
 .ml-page .ml-fmt__top{display:flex;align-items:flex-end;justify-content:space-between;height:56px;color:var(--c)}
 .ml-page .ml-fig b{line-height:1}
 .ml-page .ml-fig{display:flex;align-items:baseline;gap:8px;font-family:var(--hf);font-size:18px;font-weight:700;color:var(--c)}
@@ -847,7 +958,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-flg li.c1 i{background:var(--c)}
 .ml-page .ml-flg li.c2 i{background:color-mix(in srgb,var(--c) 62%,#fff)}
 .ml-page .ml-flg li.c3 i{background:color-mix(in srgb,var(--c) 34%,#fff)}
-.ml-page .ml-fmt__k{display:flex;gap:8px;align-items:flex-start;margin:auto 0 0;padding-top:16px;font-size:14.5px;font-weight:600;color:var(--n)}
+.ml-page .ml-fmt__k{display:flex;gap:8px;align-items:flex-start;align-self:end;margin:0;padding-top:16px;font-size:14.5px;font-weight:600;color:var(--n)}
 .ml-page .ml-fmt__k svg{flex:none;margin-top:3px;color:var(--gold)}
 .ml-page .ml-fmt__k{border-top:0}
 .ml-page .ml-fmts .ml-flg{padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -876,9 +987,10 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-rev__q{color:var(--maroon)}
 .ml-page .ml-rev__q svg{fill:currentColor;stroke:none}
 .ml-page .ml-rev blockquote{margin:14px 0 0!important;font-size:17px!important;line-height:1.6;color:var(--n)!important;font-style:normal}
-.ml-page .ml-rev p{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line)}
-.ml-page .ml-rev p b{display:block;font-family:var(--hf);font-size:17px;font-weight:800;color:var(--n)}
-.ml-page .ml-rev p small{display:block;margin-top:2px;font-size:14px;color:var(--mut)}
+.ml-page .ml-rev p{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.ml-page .ml-rev p b{display:block;font-family:var(--hf);font-size:17px;font-weight:800;line-height:1.3;color:var(--n)}
+.ml-page .ml-rev__logo{flex:none;display:grid;place-items:center;width:60px;height:60px;padding:7px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 12px -8px rgba(20,27,63,.35)}
+.ml-page .ml-rev__logo img{display:block;width:100%!important;height:100%!important;object-fit:contain}
 /* §17 training in practice: the rows of the three cards line up (subgrid) */
 .ml-page .ml-cases{row-gap:0}
 .ml-page .ml-case{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin-bottom:20px;overflow:hidden}
@@ -903,7 +1015,25 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-ins__r p{margin:3px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
 /* §19 related */
 .ml-page .ml-rels>li{display:flex}
-.ml-page .ml-rel{flex:1;flex-direction:row!important;align-items:center;gap:16px;padding:18px 20px}
+.ml-page .ml-rel{flex:1;overflow:hidden;padding:0}
+.ml-page .ml-rel__art{display:block;height:76px;background:var(--ct);border-bottom:1px solid color-mix(in srgb,var(--c) 14%,#fff)}
+.ml-page .ml-rel__art svg{display:block;width:100%;height:100%}
+.ml-page .ml-rel__art .k0{fill:var(--ct)}
+.ml-page .ml-rel__art .k1{fill:color-mix(in srgb,var(--c) 14%,var(--ct))}
+.ml-page .ml-rel__art .k2{fill:color-mix(in srgb,var(--c) 28%,var(--ct))}
+.ml-page .ml-rel__art .kop{opacity:.8}
+.ml-page .ml-rel__art .kl{fill:none;stroke:color-mix(in srgb,var(--c) 26%,var(--ct));stroke-width:2}
+.ml-page .ml-rel__art .kl--faint{stroke:color-mix(in srgb,var(--c) 12%,var(--ct));stroke-width:1.2}
+.ml-page .ml-rel__art .kw{fill:none;stroke:color-mix(in srgb,var(--c) 34%,var(--ct));stroke-width:7;stroke-linecap:round}
+.ml-page .ml-rel__art .kw--2{stroke:color-mix(in srgb,var(--c) 52%,var(--ct))}
+.ml-page .ml-rel__art .kring{stroke:var(--gold);stroke-width:2.5}
+.ml-page .ml-rel__art .kg{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round}
+.ml-page .ml-rel__art circle.kg{fill:var(--gold);stroke:none}
+.ml-page .ml-rel__art .kdash{stroke-dasharray:5 6}
+.ml-page .ml-rel__art .km{fill:var(--maroon)}
+.ml-page .ml-rel__art .mv{transition:transform .5s var(--ease)}
+.ml-page .ml-rel:hover .ml-rel__art .mv{transform:translateX(-10px)}
+.ml-page .ml-rel__row{flex:1;display:flex;align-items:center;gap:16px;padding:16px 20px 18px}
 .ml-page .ml-rel b{flex:1;font-family:var(--hf);font-size:17px;font-weight:800;line-height:1.3;color:var(--n)}
 .ml-page .ml-rel__go{flex:none;color:var(--maroon);transition:transform .2s var(--ease)}
 .ml-page .ml-rel:hover .ml-rel__go{transform:translateX(3px)}
@@ -949,6 +1079,7 @@ body:has(.ml-page) #main{padding:0!important}
 }
 @container (max-width:1060px){
  .ml-page .ml-what{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-page .ml-g3,.ml-page .ml-ccs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-page .ml-journey{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
  .ml-page .ml-journey li:nth-child(3)::after{display:none}
@@ -967,7 +1098,7 @@ body:has(.ml-page) #main{padding:0!important}
  .ml-page .ml-ways li:nth-child(4){border-left:0}
  .ml-page .ml-sel{gap:40px}
 }
-@container (max-width:1000px){.ml-page .ml-hero__ph{width:36cqi}.ml-page .ml-hero__copy{max-width:calc(64cqi - 72px)}.ml-page .ml-btn{padding:0 18px;font-size:15px}}
+@container (max-width:1000px){.ml-page .ml-hero__ph{width:44cqi}.ml-page .ml-hero__copy{max-width:calc(56cqi - 72px)}.ml-page .ml-btn{padding:0 18px;font-size:15px}}
 @container (max-width:900px){
  .ml-page .ml-sel,.ml-page .ml-apphead{grid-template-columns:minmax(0,1fr)}
  .ml-page .ml-sel__ph{min-height:0;aspect-ratio:2.2/1}
@@ -1005,8 +1136,8 @@ body:has(.ml-page) #main{padding:0!important}
  .ml-page .ml-hfacts li,.ml-page .ml-hfacts li:nth-child(3){border-left:0;padding:0}
  .ml-page .ml-hfacts li+li{padding-top:14px;border-top:1px solid var(--line)}
  .ml-page .ml-g3,.ml-page .ml-g2,.ml-page .ml-caps,.ml-page .ml-ccs,.ml-page .ml-facts,.ml-page .ml-cmpc,.ml-page .ml-outc ul,.ml-page .ml-expect ul{grid-template-columns:minmax(0,1fr)}
- .ml-page .ml-facts li:nth-child(n+2){border-top:1px solid var(--line)}
- .ml-page .ml-facts{padding:0 20px}
+ .ml-page .ml-facts{padding:16px;gap:10px}
+ .ml-page .ml-facts li{padding:14px}
  .ml-page .ml-band{grid-template-columns:auto minmax(0,1fr);padding:20px}
  .ml-page .ml-band .ml-btn{grid-column:1/-1;justify-self:start}
  .ml-page .ml-area__bar{grid-template-columns:auto minmax(0,1fr) auto;padding:14px 16px;gap:12px}
@@ -1027,8 +1158,8 @@ body:has(.ml-page) #main{padding:0!important}
  .ml-page .ml-headside{padding-bottom:0}
  .ml-page .ml-skill .ml-lv{float:none;display:inline-flex;margin-left:12px;vertical-align:middle}
 }
-@container (max-width:420px){.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}.ml-page .ml-path__foot{padding:12px 18px}}
-@media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}}
+@container (max-width:420px){.ml-page .ml-place__f{grid-template-columns:minmax(0,1fr)}.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}.ml-page .ml-path__foot{padding:12px 18px}}
+@media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-mk__pulse{animation:none;opacity:0}}
 """
 
 JS = r"""<script>
@@ -1042,8 +1173,34 @@ root.addEventListener('click',function(e){var a=e.target.closest&&e.target.close
 var faqs=root.querySelectorAll('details.ml-faq');faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});});});
 /* catalogue: one area open at a time (the first on load) */
 var areas=[].slice.call(root.querySelectorAll('.ml-area'));
+function setOpen(o,on){o.classList.toggle('is-open',on);o.querySelector('.ml-area__bar').setAttribute('aria-expanded',on?'true':'false');o.querySelector('.ml-area__p').hidden=!on;}
 areas.forEach(function(ar){var b=ar.querySelector('.ml-area__bar');b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';
- areas.forEach(function(o){var ob=o.querySelector('.ml-area__bar'),p=o.querySelector('.ml-area__p'),on=o===ar&&open;o.classList.toggle('is-open',on);ob.setAttribute('aria-expanded',on?'true':'false');p.hidden=!on;});});});
+ areas.forEach(function(o){setOpen(o,o===ar&&open);});});});
+/* catalogue search: every word must match a course's name, line or area; matching areas open, the rest hide; cleared → the accordion as it was */
+var q=root.querySelector('#ml-q');
+if(q){var x=root.querySelector('.ml-search__x'),st=root.querySelector('.ml-search__s'),nr=root.querySelector('.ml-nores'),saved=null;
+ var norm=function(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();};
+ areas.forEach(function(ar){var an=ar.querySelector('.ml-area__n').textContent;ar._cnt=ar.querySelector('.ml-count');ar._c0=ar._cnt?ar._cnt.textContent:'';
+  ar._items=[].slice.call(ar.querySelectorAll('.ml-ccs>li')).map(function(li){return [li,' '+norm(li.textContent+' '+an)];});});
+ var run=function(){var v=norm(q.value),terms=v?v.split(' '):[];x.hidden=!q.value;
+  if(!terms.length){areas.forEach(function(ar){ar.hidden=false;ar._items.forEach(function(it){it[0].hidden=false;});if(ar._cnt)ar._cnt.textContent=ar._c0;});
+   if(saved){areas.forEach(function(ar,i){setOpen(ar,saved[i]);});saved=null;}st.textContent='';nr.hidden=true;return;}
+  if(!saved)saved=areas.map(function(ar){return ar.classList.contains('is-open');});
+  var total=0,shown=0;
+  areas.forEach(function(ar){var n=0;ar._items.forEach(function(it){var ok=terms.every(function(t){return it[1].indexOf(t)>-1;});it[0].hidden=!ok;if(ok)n++;});
+   ar.hidden=!n;if(ar._cnt)ar._cnt.textContent=n+(n===1?' match':' matches');setOpen(ar,n>0);total+=n;if(n)shown++;});
+  st.textContent=total?total+(total===1?' course':' courses')+' in '+shown+(shown===1?' area':' areas'):'';
+  nr.hidden=!!total;if(!total)nr.querySelector('.ml-nores__q').textContent=q.value.trim();};
+ q.addEventListener('input',run);x.addEventListener('click',function(){q.value='';run();q.focus();});
+ q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';run();}});}
+/* the map: a pin and its city chip light up together (hover, focus, tap) */
+var mks=[].slice.call(root.querySelectorAll('.ml-mk')),chips=[].slice.call(root.querySelectorAll('.ml-place__c [data-city]')),pinned=null;
+var hot=function(c){mks.concat(chips).forEach(function(el){el.classList.toggle('is-hot',!!c&&el.getAttribute('data-city')===c);});};
+mks.concat(chips).forEach(function(el){var c=el.getAttribute('data-city');
+ el.addEventListener('mouseenter',function(){hot(c);});el.addEventListener('mouseleave',function(){hot(pinned);});
+ el.addEventListener('focus',function(){hot(c);});el.addEventListener('blur',function(){hot(pinned);});
+ el.addEventListener('click',function(){pinned=pinned===c?null:c;hot(pinned);});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=pinned===c?null:c;hot(pinned);}});});
 })();
 </script>"""
 

@@ -35,10 +35,10 @@ content area … Plus Jakarta Sans sets the headings and Inter sets the body and
 ## Section looks (from the mock-ups)
 | § | Look |
 |---|---|
-| 1 hero | eyebrow with a small maroon flag mark; H1 in two lines, "Qatar" maroon; bold navy subtitle; buttons; arch photo right; fact strip across its foot |
-| 2 what | copy left (3 paragraphs), 2×2 capability cards right; a grey rounded facts panel (3×2, icons in rotation colours, a hairline between the rows); centred maroon link |
+| 1 hero | eyebrow with a small maroon flag mark; H1 in two lines, "Qatar" maroon; bold navy subtitle; buttons; arch photo right, **the full hero height and 48 % of the width** (user, Tweaks 1), right edge flush; fact strip across its foot, over the photo |
+| 2 what | copy left (3 paragraphs), 2×2 capability cards right; the facts panel (Tweaks 1): white-to-blush gradient, soft border + shadow, maroon-to-gold top line, 3×2 mini-cards with the icon in a pastel chip, hover lift + tint + filled chip; centred maroon link |
 | 3 featured | grey band; head with the link right; 3×2 cards: a tinted SVG icon header (not the drawn photo, user 2026-12-15) with the area pill, title, line, hairline, audience · level, maroon "View Course →" |
-| 4 catalogue | head with "74 courses across 6 areas" right; accordion rows (tinted icon, area name, count pill in the area's tint, +/−); the open one pale maroon with 3-across white course cards |
+| 4 catalogue | head with "74 courses across 6 areas" right; a rounded search field under it (icon, maroon focus ring, × clear; live filter, Tweaks 1); accordion rows (tinted icon, area name, count pill in the area's tint, +/−); the open one pale maroon with 3-across white course cards |
 | 5 talks | navy band, pattern right; 3×2 translucent cards (icon in a tinted square, white title, pale line) |
 | 6 needs | white; 2×2 wide cards: tinted icon left, title, maroon talk link with arrow |
 | 7 audience | grey; 4 cards across: icon, title, question, hairline, maroon talk link + arrow at the foot |
@@ -49,10 +49,10 @@ content area … Plus Jakarta Sans sets the headings and Inter sets the body and
 | 12 onsite | white; copy left with green-circle ticks and the button; photo right (rounded) with a white "Doha, Qatar" pin chip |
 | 13 standard vs customised | grey; centred head; 2 cards side by side (blue ticks · maroon ticks); 5 steps in a row with vertical hairlines; centred button |
 | 14 facilitators | white; 3×2 cards (tinted icon left, title, line); centred line with a maroon check badge |
-| 15 reviews | navy band, pattern right; head with "Read All Reviews ↗" right; 3 white quote cards (maroon quote mark, quote, hairline, company, course) |
+| 15 reviews | navy band, pattern right; head with "Read All Reviews ↗" right; 3 white quote cards (maroon quote mark, quote, hairline, the logo in a 60px white chip beside the company; no course: Tweaks 1) |
 | 16 practice | white; 3 cards with tinted heads (icon + sector), title, a 4-row Challenge / Audience / Solution / Application table |
 | 17 insights | grey; head and rounded photo left; 5 stacked white idea cards right |
-| 18 related | white; 3×2 link cards (tinted icon, name, arrow) |
+| 18 related | white; 3×2 link cards: a 76px abstract SVG banner in the card's pastel (one pattern per card, a gold line and a maroon dot; Tweaks 1), then tinted icon, name, arrow |
 | 19 FAQ | grey; two columns of five in white cards; centred "Still have a question?" + maroon button |
 | 20 CTA | maroon band, skyline photo under a maroon overlay + pattern; centred white H2, line, 3 gold-icon points, white solid + outline buttons, hairline, 4 service points |
 
@@ -67,3 +67,10 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 | `VARS` | `{"deep": "#141B3F", "navy": "#141B3F", "navy2": "#1E295B", "maroon": "#7A1737", "maroon2": "#62203B", "ink": "#2B3044", "mut": "#5A6072", "bg": "#FFFFFF", "band": "#F6F5F8", "line": "#E6E6EC", "gold": "#C9962B", "blue": "#1D3F9A", "green": "#0F7A5C", "amber": "#B45F06", "purple": "#6B3FB8", "cyan": "#0E6E87", "tMaroon": "#F8E8EE", "tBlue": "#E8EEFC", "tGreen": "#E2F4EE", "tAmber": "#FDF0DA", "tPurple": "#EFE9FB", "tCyan": "#E0F2F7"}` | the page wrapper's colour variables |
 | `ROT` | `["maroon", "blue", "green", "amber", "purple", "cyan"]` | icon / tag colour rotation (the mock-ups' order: the catalogue's six areas) |
 | `FONTS` | `{"head": "Plus Jakarta Sans", "body": "Inter"}` | Google Fonts (Plus Jakarta Sans is also the theme's) |
+
+## Changed by the user (Tweaks 1, 2026-12-15)
+- **The Qatar panel (§11 on the page):** two stats side by side, then a **map of Qatar** (the real outline from
+  `C/map/qatar-map.json`, gold line on navy; maroon pins ringed in gold; Doha largest with a pulse) with the four city
+  chips beside it as its legend (pin ↔ chip light up together), "Live online" as a note. Columns 1.35 : 1.
+- **Card bands, not plain rows,** after §10 applications and §14 standard vs customised (the user's call on this page).
+- **Format cards** share their rows (subgrid), so bars, legends and notes line up.
