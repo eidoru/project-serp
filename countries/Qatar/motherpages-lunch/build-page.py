@@ -204,8 +204,8 @@ SIDE = f"""<aside class="{x}-help" aria-label="Contact details"><div class="{x}-
 <p>Tell us who’s attending and how much time you have. We’ll suggest topics that fit your team’s goals and schedule.</p>
 <ul class="{x}-det"><li>{ic("phone", 22, sw=1.8)}<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li><li>{ic("mail", 22, sw=1.8)}<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li>
 <li>{ic("globe", 22, sw=1.8)}<a href="{SITE}/" target="_blank" rel="noopener">{S.field("footer domain link text")}</a></li></ul>
-<p class="{x}-reply">{ic("clock", 16, sw=2)}We reply within 1 business day</p>
-<p class="{x}-trust">{ic("award", 18, sw=1.8)}<span><b>1,000+</b> satisfied clients · <b>{NPLUS}</b> lunch talks</span></p>
+<div class="{x}-proof"><p class="{x}-reply">{ic("clock", 16, sw=2)}We reply within 1 business day</p>
+<p class="{x}-trust">{ic("award", 16, sw=2)}<span><b>1,000+</b> satisfied clients · <b>{NPLUS}</b> lunch talks</span></p></div>
 <div class="{x}-next"><p class="{x}-next__h">What happens next</p><ol>{"".join(f'<li><span>{i}</span>{t}</li>' for i, t in enumerate(NEXT, 1))}</ol></div>
 <p class="{x}-motto">Empowering Potential. Elevating Performance.</p></aside>"""
 sec("enquire", f"""<div class="{x}-wrap {x}-contact"><div class="{x}-contact__main">{eyebrow("Plan your lunch talk")}<h2 class="{x}-h2">Get in Touch</h2>
@@ -214,8 +214,25 @@ sec("enquire", f"""<div class="{x}-wrap {x}-contact"><div class="{x}-contact__ma
 
 # ================================================================ footer: the global KTI footer in the page (Avada), as the Qatar leadership page
 CC = HUB.rstrip("/") + "/"
-CATS = [("Leadership Training", SITE + "/leadership-skills-training-courses-workshops-in-Qatar/")] + [(c, CC) for c in ks.FOOT_CATEGORIES[1:]]
-SEC.append(ks.site_footer(x, S, CATS, spelling="UK"))
+# the home page's footer details (user, 2026-12-15, as the leadership draft's Tweaks 6 and the Lunch Talk; DOMAIN.md → Footer
+# details): its 8 categories with their own pages, + Download Course Brochure, the phone line first, its © bar with links
+CATS = [(c, f"{SITE}/{sl}-training-courses-in-qatar/") for c, sl in [
+        ("Leadership Training", "leadership"), ("Management Training", "management"),
+        ("Corporate Communication", "corporate-communication"), ("Sales Training", "sales"),
+        ("Negotiation Skills", "negotiation-skills"), ("Customer Service", "customer-service"),
+        ("Soft Skills", "soft-skills"), ("HR Management", "human-resource-management")]]
+_FT = ks.site_footer(x, S, CATS, spelling="UK")
+_PH = kb.icons({**ks.FOOT_ICONS, "phone": LINE["phone"]}, ks.FOOT_FILLED)("phone")
+for _a, _b in [(">Contact Us</a></li></ul>", f">Contact Us</a></li><li>{kb.ext(SITE + '/download-2021-brochure/', 'Download Course Brochure')}</li></ul>"),
+               ("<h3>Contact Us</h3><ul>", f'<h3>Contact Us</h3><ul><li>{_PH}<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li>')]:
+    assert _FT.count(_a) == 1, _a
+    _FT = _FT.replace(_a, _b)
+_FT, _n = re.subn(r'<div class="mlt-fbar">.*?</div>', '<div class="mlt-fbar">' + "".join([
+    f"<span>Copyright © {ks.YEARS}</span>", kb.ext(SITE + "/", "Knowles Training Institute Qatar"), "<span>All Rights Reserved</span>",
+    kb.ext("https://knowlesti.sg/privacy-policy/", "Privacy Policy"), kb.ext("https://knowlesti.sg/terms-conditions/", "Terms and Conditions"),
+    kb.ext("https://knowlesti.sg/cookies/", "Cookies")]) + "</div>", _FT)
+assert _n == 1
+SEC.append(_FT)
 
 # ================================================================ CSS
 def ref_part(start, end):
@@ -395,21 +412,29 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-det a{{font:600 18px/1.3 var(--bf);color:var(--navy);overflow-wrap:anywhere}}
 .mlt-page .mlt-det a:hover{{color:var(--wine)}}
 /* follow-up (user, 2026-12-15): the reply badge and a trust line under the details (published figures, no stars: Honesty) */
-.mlt-page .mlt-help>p.mlt-reply{{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px;border:1px solid #F1DCC0;border-radius:999px;background:linear-gradient(90deg,#FBEAF0,#FDF3E2);font:600 14px/1.3 var(--bf);color:var(--wine)}}
-.mlt-page .mlt-help>p.mlt-trust{{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}}
-.mlt-page .mlt-trust svg{{flex:none;color:#D18A0F}}
+/* second follow-up (user, 2026-12-15): one proof block (the badge, the stat line under it with the same wine 16px icon,
+   aligned with the badge's icon); the card's free height split in three equal gaps: details · proof · next · motto */
+.mlt-page .mlt-proof{{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:auto}}
+.mlt-page .mlt-proof p.mlt-reply{{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border:1px solid #F1DCC0;border-radius:999px;background:linear-gradient(90deg,#FBEAF0,#FDF3E2);font:600 14px/1.3 var(--bf);color:var(--wine)}}
+.mlt-page .mlt-proof p.mlt-trust{{display:flex;align-items:center;gap:8px;margin:0;padding-left:15px;font-size:14px;line-height:1.4;color:var(--muted)}}
+.mlt-page .mlt-trust svg{{flex:none;color:var(--wine)}}
 .mlt-page .mlt-trust b{{font-weight:700;color:var(--navy)}}
 /* What happens next (Tweaks 1, user 2026-12-15): three numbered wine circles, centred in the space between the details and the motto */
-.mlt-page .mlt-next{{margin:auto 0;padding:28px 0}}
+.mlt-page .mlt-next{{margin:auto 0 0;padding:0}}
 .mlt-page .mlt-next__h{{margin:0 0 16px;font:800 13px/1.2 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)!important}}
 .mlt-page .mlt-next ol{{position:relative;display:flex;flex-direction:column;gap:20px;margin:0;padding:0;list-style:none}}
 .mlt-page .mlt-next ol::before{{content:"";position:absolute;left:16px;top:18px;bottom:18px;border-left:2px dashed #EBCFD9}}
 .mlt-page .mlt-next li{{position:relative;display:flex;align-items:center;gap:14px;margin:0;font:600 17px/1.35 var(--bf);color:var(--navy)}}
 .mlt-page .mlt-next li span{{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;font:800 15px/1 var(--hf);box-shadow:0 0 0 4px #fff}}
-.mlt-page .mlt-help>.mlt-motto{{margin:0;padding-top:22px;border-top:1px solid var(--line);text-align:center;font:700 16px/1.3 var(--hf);color:var(--wine)}}
+.mlt-page .mlt-help>.mlt-motto{{margin:auto 0 0;padding-top:22px;border-top:1px solid var(--line);text-align:center;font:700 16px/1.3 var(--hf);color:var(--wine)}}
 /* footer */
 {ks.footer_css(x, accent="var(--wine)", accent_dark="var(--wine2)")}
 .mlt-page .mlt-footer{{border-top:1px solid var(--line)}}
+.mlt-page .mlt-footer .mlt-fbar{{display:block;line-height:1.9}}
+.mlt-page .mlt-footer .mlt-fbar>*{{display:inline-block}}
+.mlt-page .mlt-footer .mlt-fbar>*+*::before{{content:"|";margin:0 10px;color:#C9CCD3}}
+.mlt-page .mlt-footer .mlt-fbar a{{color:inherit;text-decoration:none}}
+.mlt-page .mlt-footer .mlt-fbar a:hover{{color:var(--wine);text-decoration:underline}}
 /* widths */
 @container (max-width:1150px){{
 .mlt-page .mlt-wrap{{padding:0 32px}}
@@ -426,6 +451,7 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-photo{{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:clamp(300px,44cqi,420px);margin:44px -32px 0 18px}}
 }}
 @container (max-width:960px){{
+.mlt-page .mlt-proof,.mlt-page .mlt-next,.mlt-page .mlt-help>.mlt-motto{{margin-top:28px}}
 .mlt-page .mlt-gfd__grid{{grid-template-columns:minmax(0,1fr);gap:32px}}
 .mlt-page ul.mlt-gglass{{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mlt-page .mlt-contact{{grid-template-columns:minmax(0,1fr)}}
