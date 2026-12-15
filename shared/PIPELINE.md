@@ -130,6 +130,9 @@ Taiwan's three pages did it as a special run on 2026-12-01.)
      **A later push that brings the first featured image** (the Stage 4 push of a page whose live copy had none) needs
      this editor save again: the REST push sets the featured image but Yoast keeps its old indexable, so og:image stays
      empty logged out until an editor save (2026-12-15, Qatar leadership Push 3).
+     **Yoast's score needs the wait:** on a Code Block page the editor's first analysis reads the base64 blob (~3 min on
+     480 KB) and an early `kti.editorSave` stores SEO score 0 (grey dot). Wait for it, `YoastSEO.app.refresh()`, check
+     `#yoast_wpseo_linkdex` > 0, then save (`shared/ideas.md` → 72, 2026-12-15).
   4. `kti.report` on the live URL **logged out** at 5 widths; audit row `Push <n>: draft <sha> → live <ID> (rawSha …)`;
      Status `built <date> (live, pushed)` (or `done <date>` after Stage 4); `C/DOMAIN.md` → *Pushed to live* (date, shas).
 - **After a push** the draft stays the working copy: later tweaks and the photos go on the draft, then push again
