@@ -331,7 +331,10 @@ three child pages at once* above holds, with these differences:
    Facebook / X image). Slots it lists as `todo` (backdrops drawn in CSS) → one `kti.edit`.
    It keeps each `<img>`'s inline `object-position` (the stand-in's): when the final photos' shapes differ, set their
    positions from the `kti.slotsAt` numbers in one `kti.edit` straight after (2026-12-15, Qatar leadership: a 2.8:1 hero
-   in a 0.5–1.2 arch). No `data-standin` or
+   in a 0.5–1.2 arch). **Even when the shapes match**, check the people against every width's slot: a slot that changes
+   shape with the width crops a square photo hard, and the position may sit in the page's stylesheet, not inline
+   (2026-12-15, Qatar lunch hub: a 1:1 hero in a 718×338 slot at 768 and 444×640 at 1440; `50% 50%` cut off the standing
+   presenter's head at 768 → `50% 28%`). No `data-standin` or
    `data-placeholder` may be left: the save then runs the final lint.
 4. **Final check:** `kti.report('<page path>')` (logged out, 5 widths): no 404 links, all images load, `ogIsHero`,
    10 FAQs closed with one open at a time, the form shows with its CAPTCHA, SEO title / meta / breadcrumb = the H1,
