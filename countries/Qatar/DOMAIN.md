@@ -35,6 +35,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Corporate training courses hub | https://qatar.knowlesti.com/corporate-training-courses-in-qatar/ (categories are tabs; Leadership also has `/leadership-skills-training-courses-workshops-in-Qatar/`) |
 | Customized page | https://qatar.knowlesti.com/customized-corporate-training-in-qatar/ (page 90199, found 2026-11-18) |
 | Lunch talks hub | https://qatar.knowlesti.com/lunch-talks-in-qatar/ (found 2026-11-18) |
+| Home page | https://qatar.knowlesti.com/ (page **13307**, published Gutenberg `wp:html` block, classes `kqh-`; not a Code Block, so `kti.grep`/`kti.edit` refuse it: edit by REST with a sha check). Special-run edits: `home-page/audit-log.md` (2026-12-15) |
 | Contact · About | https://qatar.knowlesti.com/contact-us/ · https://qatar.knowlesti.com/about-us/ |
 | Privacy | https://qatar.knowlesti.com/privacy-policy/ (**404** on 2026-12-15) |
 | Reviews page | https://qatar.knowlesti.com/knowles-training-institute-review-qatar/ (site menu); the home page's "Read All Reviews" goes to https://knowlesti.sg/knowles-training-institute-reviews/ (2026-12-15) |
