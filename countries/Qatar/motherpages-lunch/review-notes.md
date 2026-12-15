@@ -77,7 +77,7 @@ User: the hero band from pure white to a warm off-white. Now `linear-gradient(18
 ## Still open
 | # | Question | Default | Where |
 |---|---|---|---|
-| 1 | Hero photo | stand-in 90601 until Stage 4, then the user's adjusted photo (`images/lunch-talks-qatar-hero-5ew91v.webp`) | section-map.md → Photo slots |
+| 1 | Hero photo | stand-in 90601 until Stage 4, then the user's photo (`images/lunch-talks-qatar-hero-5ew91v.webp`: the user's new 1200×1200 photo since 2026-12-15, after Push 1) | section-map.md → Photo slots |
 | 2 | Help card 2 ("Need a customised topic?") is not a link | as the section map: static (the button under the cards goes to the Customized page) | section-map.md §4 |
 | 3 | Trust line: "1,000+ satisfied clients · 230+ lunch talks" (published), no stars, for the asked-for "Rated 4.9 by 200+ teams" (not published) | as built; a published rating or client logos would replace it | Tweaks 1 follow-up |
 

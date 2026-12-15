@@ -39,7 +39,7 @@ takes the description and keyphrase.
 ## Photo slots
 | Slot | Where | Ratio | Stand-in (Stage 2) | Final (Stage 4) |
 |---|---|---|---|---|
-| IMG-01 | hero, right: rounded card (44 px top-right curve) over a wine slab, "Doha, Qatar" chip at its lower left | ~1:1 (the kit's 1254×1254) | **90601** `2026/12/lunch-talk-qatar-hero.webp` (a lunch scene; not on the leadership draft, which uses 87760, 87800, 87828, 90156) | the user's own photo, already in `images/lunch-talks-qatar-hero-5ew91v.webp` (the kit's `Qatar-Lunch-Hero.webp`, 1254×1254: four colleagues at lunch, West Bay behind) |
+| IMG-01 | hero, right: rounded card (44 px top-right curve) over a wine slab, "Doha, Qatar" chip at its lower left | ~1:1 (the kit's 1254×1254) | **90601** `2026/12/lunch-talk-qatar-hero.webp` (a lunch scene; not on the leadership draft, which uses 87760, 87800, 87828, 90156) | the user's own photo in `images/lunch-talks-qatar-hero-5ew91v.webp`: since 2026-12-15 the user's new 1200×1200 photo (a lunch meeting, a presenter standing, West Bay behind), in place of the kit's `Qatar-Lunch-Hero.webp` (1254×1254) |
 
 The kit has one photo: the promo tile, help cards, facts strip and side panel are drawn (CSS / SVG), so there is no
 IMG-02 (the checklist's skyline strip is not in these mock-ups).
