@@ -217,3 +217,18 @@ Differs on purpose / for the user to decide:
 Still open (defaults applied):
 1. Yoast SEO title = the H1 (Q7, the user checks it later): set on the draft; the push sets it on the live page.
 2. Stand-ins are replaced by the user's photos at Stage 4 (the user uploads `images/` first).
+
+## Tweaks 7 · 2026-12-15 · draft 92358 (sha 3ac48992186f98e1 → 58594bdbe5ddc188)
+List (user): *"can you change the placeholder images to something related to Qatar and to the webpage?"*
+- Every unused Qatar photo in the Media Library was scenery (Khor Al Adaid dunes 90229; the Doha skyline 90156 is already
+  IMG-10); every Qatari office photo is on another public page; the rest is generic stock or watermarked iStock comps.
+  Asked once; user: **reuse other pages' photos** (over the 2026-12-14 no-repeat rule, this page only: one-off).
+- IMG-01 hero: 87760 → **90239** `2026/11/qa-cct-hero-background.webp` (1600×1100, three colleagues, one in a ghutra, West
+  Bay window; also the Customized page's hero), object-position 64% 50%.
+- IMG-08 pathways: 87800 → **90237** `2026/11/qa-cct-context-photo.webp` (1200×1080, a facilitator at a flip chart, Doha
+  skyline; also on the Customized page), 50% 50%.
+- IMG-09 workplace applications: 87828 → **90157** `2026/10/qatar-office-banner.webp` (1881×836, a boardroom meeting; also
+  on the home page), 35% 50%.
+- IMG-10 + BG-01 kept: 90156 Doha skyline (already Qatar, on no other page).
+- Builder too (`PHOTOS`, the stand-in's own object-position as a 5th value). Checked at 1500: all four slots load, no
+  broken images; phones unchanged (photos hidden ≤767). Live 81405 still has the old stand-ins until a push.

@@ -23,3 +23,4 @@ One row per action (`shared/PIPELINE.md` → The audit log). Live page 81405 (Av
 | 17 | 2026-12-15 | 3 | Signed off (user); Stage 4 photos on hold (user); stand-ins stay, live 81405 untouched, not pushed; draft sha 449b67084b3baeff | nothing |
 | 18 | 2026-12-15 | 3 | Tweaks 6: footer details from the home page (8 categories with own pages, brochure link, phone, © bar links); builder too; known flags only, new links 200 (sha 3ac48992186f98e1) | draft saved |
 | 19 | 2026-12-15 | 3 | Push 1 (user: "Push to live now"): draft 92358 sha 3ac48992186f98e1 → live 81405 (rawSha 7a3e7a51d5205f6b → 0192d13f158e83c8); options + footer `no` + Yoast set; report logged out clean, known flags only; stand-ins live, photos on hold | live |
+| 20 | 2026-12-15 | 3 | Tweaks 7: Qatar stand-ins (user: reuse other pages' photos): IMG-01 → 90239, IMG-08 → 90237, IMG-09 → 90157; IMG-10/BG-01 90156 kept; builder too; images load, none broken (sha 58594bdbe5ddc188) | draft saved |

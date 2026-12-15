@@ -64,10 +64,13 @@ N = len(COURSES)
 assert N == 74 and len(AREAS) == 6, (N, len(AREAS))
 C = COURSES.__getitem__
 
-# ---------------------------------------------------------------- photos: stand-ins (Media Library, shown on no other public page, 2026-12-15)
-PHOTOS = {"IMG-01": ("2025/08/person-working-office-scaled.jpg", 87760, 2560, 1700),    # §1 hero, under the arch
-          "IMG-08": ("2025/08/meeting-5331971_1280.jpg", 87800, 1280, 853),            # §6 pathways
-          "IMG-09": ("2025/08/teamwork-3213924_1280.jpg", 87828, 1280, 807),           # §10 workplace applications
+# ---------------------------------------------------------------- photos: stand-ins (Media Library, 2026-12-15)
+# Tweaks 7 (user, 2026-12-15: "change the placeholder images to something related to Qatar"; reuse other pages' photos):
+# IMG-01/08/09 are Qatari office photos the home and Customized pages also show (the user's call over the no-repeat rule).
+# The 5th value is the stand-in's own object-position (POS below is the placement guide for the final photos).
+PHOTOS = {"IMG-01": ("2026/11/qa-cct-hero-background.webp", 90239, 1600, 1100, "64% 50%"),  # §1 hero, under the arch
+          "IMG-08": ("2026/11/qa-cct-context-photo.webp", 90237, 1200, 1080, "50% 50%"),    # §6 pathways
+          "IMG-09": ("2026/10/qatar-office-banner.webp", 90157, 1881, 836, "35% 50%"),      # §10 workplace applications
           "IMG-10": ("2026/10/doha-skyline-hero-v1.webp", 90156, 1672, 941)}            # §18 insights; also BG-01 (§21)
 POS = {"IMG-01": "21% 50%", "IMG-08": "61% 50%", "IMG-09": "44% 50%", "IMG-10": "41% 50%"}   # the placement guide
 
@@ -75,11 +78,11 @@ POS = {"IMG-01": "21% 50%", "IMG-08": "61% 50%", "IMG-09": "44% 50%", "IMG-10": 
 def pic(slot, cls="ml-img", hero=False, bg=False):
     """A photo slot. D11: a 1×1 GIF on phones (≤767px), so it is not downloaded there; the hero too since 2026-12-15
     (user, after Tweaks 4: "Hide it on phones"). Stand-in: data-standin (the final photos at Stage 4)."""
-    src, mid, w, h = PHOTOS[slot]
+    src, mid, w, h, *pos = PHOTOS[slot]
     load = 'fetchpriority="high"' if hero else 'loading="lazy"'
     phone = f'<source media="(max-width:767px)" srcset="{kb.GIF}">'
     return (f'<picture>{phone}<img class="{cls}" src="{UP}{src}" alt="" data-standin="{mid}" width="{w}" height="{h}" '
-            f'{load} decoding="async" style="object-position:{POS[slot]}"></picture>')
+            f'{load} decoding="async" style="object-position:{pos[0] if pos else POS[slot]}"></picture>')
 
 
 # ---------------------------------------------------------------- line icons (Lucide-style, 24×24, as the mock-ups draw them)
