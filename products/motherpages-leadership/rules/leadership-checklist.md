@@ -15,9 +15,10 @@ without new mock-ups, the Nigeria page's `DESIGN.md` re-coloured for the domain.
 - Spelling: the domain's (UK on Nigeria). Ids `ml-<name>` in the `.ml-page` wrapper.
 - **Optional** (keep if the domain's mock-ups have them): handwritten taglines (U21 spacing), the skyline art in section
   headers, the small country silhouettes (decorative only, behind content, U24).
-- **Order and sections** (user, 2026-12-04; `shared/rules/fidelity.md` → Section order): the rows below come in the
-  page's order, which is the domain's mock-ups' (01–21, the enquiry after the CTA); no section the mock-ups lack
-  (no logo strip).
+- **Order and sections** (user, 2026-12-15, Qatar: *"The mock-ups are there for the design. So do not follow the
+  mock-ups as the definitive source of the content."*): the rows below, in this order, whatever a domain's mock-ups
+  hold; the mock-ups give each section its look (`LEADERSHIP-PAGE.md` → About). Was (2026-12-04): the domain's mock-ups'
+  order and set.
 
 | # | id | Section | Must contain |
 |---|---|---|---|

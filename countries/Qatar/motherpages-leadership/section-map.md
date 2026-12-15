@@ -6,174 +6,174 @@ design plan and the final photos came ready-made from `~/Downloads/Qatar/` (`Qat
 WordPress, so in the drafting stage, just use placeholders."* So: stand-ins at Stage 2, the user's photos at Stage 4
 (already in `images/`, renamed to the spec: `image-prompts.md`, no prompts to write).
 
-Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), in page order. Courses: `course-catalogue.md`
-(**74** real courses in the mock-ups' 6 areas). Live page **81405** (Avada Builder) backed up as `live-page.html`; the work
-goes on a **new draft page** (Stage 2). UK spelling (organisation, programme, customised: as the mock-ups). Every section:
-eyebrow with the gold line + H2 + the mock-up's intro, no section numbers (D1). Look: `DESIGN.md`.
+**Content source (user, 2026-12-15, same session):** *"Does the live web display 44 courses …? If so, we will use that
+as our source of truth, not the mock-ups. The mock-ups are there for the design. So do not follow the mock-ups as the
+definitive source of the content."* The live page 81405 shows **74** courses (all 74 links visible, logged out too; only
+its intro text says "44"), so the page carries **74**. The sections are the **checklist's** (`leadership-checklist.md`,
+§1–§21 + footer, in its order); the mock-ups give **only the look**: each section below borrows the layout of a mock-up
+section (*look ←*). The mock-ups' Lunch & Learn sections (their §2, §5–§11 topics, durations and onsite talk copy) and
+their example copy are not content (open question 1).
+
+Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`). Courses: `course-catalogue.md` (**74** real
+courses in 6 areas). Live page **81405** (Avada Builder) backed up as `live-page.html`; the work goes on a **new draft
+page** (Stage 2). UK spelling (organisation, programme, customised). Every section: eyebrow with the gold line + H2 +
+intro, no section numbers (D1). Look: `DESIGN.md`.
 
 ## Where the words come from
-1. **The checklist** (`products/motherpages-leadership/rules/leadership-checklist.md`) where a mock-up section matches
-   one of its sections (open question 1).
-2. **The live page 81405** (`live-page.html`): the 74 course links and the line under each; "available both online &
-   face to face", half-day to five-day courses. Not used: its prose, city line, WPForms 87554, the Singapore office line.
+1. **The checklist**: what each section holds.
+2. **The live page 81405** (`live-page.html`): the 74 courses (names, links, the line under each: `course-catalogue.md`);
+   "available both online & face to face"; "from half-day intensives to five-day deep dives". Not used: its other prose,
+   the city line, WPForms 87554, the Singapore office line.
 3. **The site:** the 3 reviews (home page, word for word), the reviews page, the corporate hub's tabs, the lunch hub's
-   talk pages (every link below answered 200 with content, 2026-12-15).
-4. **The mock-ups and the user's design plan** (`Qatar-design-plan.md`): the layout and the wording. Its "Checks before
-   publishing" are applied: no 500+ / 50,000+ / 98% figures, no "2026 trends" label, scenarios labelled illustrative,
-   course and talk names real and linked.
+   facts (lunch talks "60 minutes long", longer "2 hours, 3 hours and even 4 hours" on request), the Customized page.
+4. **The mock-ups** (and the design plan): layout and look only; their wording only where 1–3 leave a gap, and never
+   their figures, course names or scenarios as facts.
 5. New copy only to fill a gap.
 
 ## SEO
 - H1: Leadership Training Courses in Qatar
 - SEO title: Leadership Training Courses in Qatar
 - Keyphrase: leadership training courses in Qatar
-- Meta description: Leadership training courses in Qatar for new, mid-level and senior leaders: 74 practical courses, plus 60–90 minute Lunch & Learns.
+- Meta description: Leadership training courses in Qatar for new, mid-level and senior leaders: 74 practical courses in 6 areas, onsite or online.
 - Breadcrumb title: Leadership Training Courses in Qatar
 
-The live page's Yoast fields are empty today; the push sets the description and keyphrase (and the title, Q9).
+The live page's Yoast fields are empty today; the push sets the description and keyphrase (and the title, Q7).
 
 ## Photos (stand-ins at Stage 2 with `data-standin`; the user's files at Stage 4; hidden on phones ≤767px except the hero)
 | Slot | Where | File (`images/`, code `1kehcd`) | Size | object-position (placement guide) |
 |---|---|---|---|---|
 | IMG-01 | §1 hero, right, under the maroon arch | `…-hero-` | 1536×1024 | 21% 50% |
-| IMG-02…07 | §3 the 6 featured course cards (top, ~2:1 crop) | `…-featured-new-managers-` · `-strategic-leadership-` · `-coaching-mentoring-` · `-leadership-communication-` · `-high-performance-teams-` · `-leading-change-` | 506×506 | 50% 15 / 27 / 24 / 8 / 25 / 10% |
-| IMG-08 | §8 selection guide, left (the quote card over its foot) | `…-selection-guide-` | 1254×412 | 61% 50% |
-| IMG-09 | §12 onsite, right ("Doha, Qatar" chip) | `…-onsite-` | 1254×412 | 44% 50% |
-| IMG-10 | §17 insights, left | `…-insights-` | 1254×412 | 41% 50% |
-| BG-01 | §20 CTA backdrop under the maroon overlay | the same file as IMG-10 (guide: "Insights and closing banner") | 1254×412 | 41% 50% |
+| IMG-02…07 | §4 the 6 featured course cards (top, ~2:1 crop) | `…-featured-new-managers-` · `-strategic-leadership-` · `-coaching-mentoring-` · `-leadership-communication-` · `-high-performance-teams-` · `-leading-change-` | 506×506 | 50% 15 / 27 / 24 / 8 / 25 / 10% |
+| IMG-08 | §6 pathways, beside the cards | `…-selection-guide-` | 1254×412 | 61% 50% |
+| IMG-09 | §10 workplace applications | `…-onsite-` | 1254×412 | 44% 50% |
+| IMG-10 | §18 insights, left | `…-insights-` | 1254×412 | 41% 50% |
+| BG-01 | §21 CTA backdrop under the maroon overlay | the same file as IMG-10 (guide: "Insights and closing banner") | 1254×412 | 41% 50% |
 
-Stand-ins: the site's Media Library (`DOMAIN.md` → Stand-in images: 90157, 90224, 87855, 90160, + more picked at the
-build). The mock-up's §8 and §12 frames are about 4:3; the files are 3:1: the build crops them with the guide's
-positions (Q7).
+The checklist's §14 and §17 photos have no file in the set: those sections go without one (Q5). Stand-ins: the site's
+Media Library (`DOMAIN.md` → Stand-in images: 90157, 90224, 87855, 90160, + more picked at the build).
 
-## Sections (the mock-ups' order; ids `ml-…`)
-**§1 Hero** (`ml-hero`, 1-s01–s02) · eyebrow "Knowles Training Institute | Qatar" with the maroon flag mark (mock-up; U23
-product label) · H1 "Leadership Training Courses in **Qatar**" (country in maroon) · subtitle "Build Better Leaders. Drive
-Real Business Results." · intro "Help managers delegate, coach and lead change with practical workshops and short Lunch &
-Learns for teams across Qatar." · buttons **Browse All Courses ↓** (`#ml-catalogue`) · **Help Me Choose a Course** (→
-Contact page) · photo right in a maroon/gold arch · 4 fact tiles across the photo's foot: **74 Courses** (6 capability
-areas) · **All Levels** (new to senior leaders) · **3 Formats** (onsite, virtual or blended) · **Customised** (to your
-organisation). Dropped: "Trusted by 500+ organisations*" (unpublished).
+## Sections (the checklist's order; ids `ml-…`; *look ←* the mock-up section whose layout it takes)
+**§1 Hero** (`ml-hero`; look ← mock-up hero 1-s01–s02: arch photo, fact strip across its foot) · eyebrow "Leadership
+development for Qatar organisations" · H1 "Leadership Training Courses in **Qatar**" · subtitle "Build better leaders.
+Drive real business results." · 2–3 line intro (emerging supervisors to senior leaders; communication, coaching, team
+leadership, strategy, change, performance; online or face to face across Qatar) · **Browse All Courses ↓**
+(`#ml-catalogue`) · **Help Me Choose a Course** (Contact page) · 4 tiles: **74 Courses** (6 capability areas) · **All
+Levels** (new to senior leaders) · **3 Formats** (onsite, virtual or blended) · **Customised** (to your organisation). No
+trust line (no published figure).
 
-**§2 What is a Lunch & Learn?** (`ml-what`, 1-s03–s06; checklist §2) · eyebrow "Leadership over lunch" · 3 paragraphs
-(mock-up) · 4 capability cards 2×2: Lead Yourself · Lead a Team · Develop Others · Lead Change (= checklist) · facts strip
-(6): Best for · Common goals · Learning levels · Typical duration "60–90 minutes per lunch talk; courses from half a day to
-five days" · Delivery options · Customisation · link "Available courses: 74 courses across 6 capability areas ↓".
+**§2 What is leadership training for organisations?** (`ml-what`; look ← mock-up 1-s03–s06: copy left, 2×2 cards right,
+facts panel, centred link) · 3 paragraphs (what it is · the practical skills · built for Qatar workplaces) · 4 cards: Lead
+yourself · Lead a team · Develop others · Lead change · facts (6): Best for (organisations of all sizes) · Common goals ·
+Learning levels (emerging to senior) · Typical duration (half a day to five days) · Delivery (onsite, online or blended) ·
+Customisation · link "Available courses: 74 courses across 6 capability areas ↓".
 
-**§3 Featured leadership courses** (`ml-featured`, 1-s07–s13; grey band) · eyebrow "Course highlights" · link "Browse all
-74 courses ↓" · 6 photo cards (tag pill on the photo, name, line, audience · level, "View Course →", whole card a link),
-all real: Leadership Skills for New Managers (Foundation) · Strategic Leadership (Advanced) · Coaching and Mentoring
-Skills (Intermediate) · Leadership Communication (Intermediate) · Leading High-Performance Teams (Intermediate) · Change
-Management and Leadership (Intermediate). Levels from the catalogue (the mock-up's "All levels" / "Advanced" yield).
+**§3 What are you trying to fix in your team?** (`ml-problems`; look ← mock-up 2-s11–s12 "business need" cards, 3×2) ·
+6 cards: tag (New leaders · Team performance · Communication · Talent development · Change · Senior leadership), the
+problem in a manager's words, 1 line, link to one real course (Transitioning to Leadership · Performance Management ·
+Leadership Communication · Coaching and Mentoring Skills · Change Management and Leadership · Strategic Leadership) ·
+card band "Not sure which course is right?" → Contact page.
 
-**§4 Browse All Leadership Courses** (`ml-catalogue`, 2-s01–s08; checklist §5) · eyebrow "Course directory" · "74
-courses across 6 areas" · accordion, first open, one open at a time: Leadership foundations (13) · Team leadership and
-performance (11) · Communication and influence (10) · Coaching and talent development (8) · Strategy, innovation and
-change (14) · Leadership by industry and function (18); area icon in its tint, count pill, +/−; inside, 3-across course
-cards (name, line, "View Course →").
+**§4 Featured Leadership Courses** (`ml-featured`; look ← mock-up 1-s07–s13: 3×2 photo cards on the grey band) · 6 real
+courses with the user's photos: Leadership Skills for New Managers (Foundation) · Strategic Leadership (Advanced) ·
+Coaching and Mentoring Skills (Intermediate) · Leadership Communication (Intermediate) · Leading High-Performance Teams
+(Intermediate) · Change Management and Leadership (Intermediate); area tag, line from the catalogue, audience · level,
+"View Course →" (whole card a link) · link "Browse all 74 courses ↓".
 
-**§5 Featured corporate lunch talk topics** (`ml-talks`, 2-s09–s10; navy band with a faint Islamic-geometry pattern) ·
-eyebrow "Lunch & Learn in Qatar" · H2 "Featured Corporate Lunch Talk Topics" (the mock-up's "Trending … for 2026" needs
-enquiry data: design plan, Q4) · intro "Explore a single leadership skill in a 60- to 90-minute team session." · 6 cards,
-each a real lunch talk page: Critical Thinking · Emotional Intelligence · Giving and Receiving Feedback · Change
-Management · Win-Win Negotiation · Stress Management (mock-up lines).
+**§5 Browse All Leadership Courses** (`ml-catalogue`; look ← mock-up 2-s01–s08 accordion) · **all 74** in 6 areas,
+first open, one at a time: Leadership foundations (13) · Team leadership and performance (11) · Communication and
+influence (10) · Coaching and talent development (8) · Strategy, innovation and change (14) · Leadership by industry and
+function (18); area icon, name, line, count pill; course cards 3 across (name, line, "View Course →").
 
-**§6 Find a Lunch Talk by Business Need** (`ml-problems`, 2-s11–s12; checklist §3) · eyebrow "Workplace challenges" · 4
-problem cards 2×2, each → one real talk: Handover details get lost → Communication Strategies · Teams disagree on
-priorities → Win-Win Negotiation · Managers avoid tough reviews → Giving and Receiving Feedback · A new process has
-stalled → Change Management.
+**§6 Who it's for and where to start** (`ml-pathways`; look ← mock-up 3-s01–s04 audience cards + 3-s05's photo with the
+maroon quote card) · intro · 3 pathway cards: Emerging leaders (Foundation) · Managers & team leaders (Intermediate) ·
+Senior leaders (Advanced): a promise, 2 lines, 3 numbered real courses with level chips, a level foot bar · photo IMG-08 ·
+band "Not sure where to start?" → Contact page + level legend.
 
-**§7 Find a Lunch Talk by Audience** (`ml-audience`, 3-s01–s04; grey; checklist §6's audiences) · eyebrow "Who's
-attending?" · 4 cards: New managers → Giving and Receiving Feedback · Team leaders → Communication Strategies · Senior
-leaders → Change Management · Mixed teams → Active Listening (real talk pages; mock-up questions).
+**§7 Compare popular courses** (`ml-compare`; look ← the mock-ups' card finish: navy table head, tinted level chips) ·
+4 real courses (Leadership Skills for New Managers · Leading High-Performance Teams · Coaching and Mentoring Skills ·
+Strategic Leadership) × Level · When to choose · Main purpose · Best for; 4 stacked cards on phones.
 
-**§8 How to Choose the Right Lunch & Learn Topic** (`ml-choose`, 3-s05) · photo IMG-08 left with the maroon quote card
-"What should people do differently tomorrow?" over its foot · eyebrow "Selection guide" · 3 icon steps: Name a recurring
-problem · Identify who can change it · Agree on one action.
+**§8 Leadership development journey** (`ml-journey`; look ← mock-up 4-s01–s02: tinted circles on a dashed line) · 5
+steps (Prepare · Lead · Develop · Influence · Transform), icon + 1–2 lines · Outcomes panel: 6 ticked aims (no claimed
+results).
 
-**§9 Lunch Talk Recommendation Tool** (`ml-applications`, 3-s06–s09; grey; checklist §10) · eyebrow "Ideas by
-department" · intro · 4 department cards with tinted heads (Human Resources · Sales · Operations · Customer Service), 4
-ticks each (mock-up) · button **Discuss Your Use Cases →** (Contact page), plain centred row.
+**§9 Skills & capabilities** (`ml-skills`; look ← mock-up 2-s09–s10 navy band with 6 translucent cards) · 6 skill cards
+with level chip (Direction · Communication · Delegation · Coaching · Influence · Strategic judgement) · band "From
+knowledge to capability" → `#ml-catalogue`.
 
-**§10 How a Knowles Lunch & Learn Works** (`ml-delivery`, 4-s01–s02; checklist §12) · centred head, eyebrow "From
-enquiry to follow-up" · 4 steps in tinted circles on a dashed line: Share the brief · Shape the session · Practise
-together · Follow up at work.
+**§10 Workplace applications** (`ml-applications`; look ← mock-up 3-s06–s09 department cards with tinted heads) · 6
+function cards (Operations · Sales · Customer service · HR & people teams · Project teams · Senior management), 4 bullets
+each · photo IMG-09 · button "Discuss your use cases" (Contact page) + 1 line.
 
-**§11 Duration Options** (`ml-formats`, 4-s03–s06; grey; checklist §13) · eyebrow "Plan your lunch break" · "Sample
-agendas" note · 3 cards: **60** minutes Focused introduction (15 · 30 · 15) · **75** Guided practice (15 · 45 · 15) ·
-**90** Case workshop (20 · 50 · 20), each with its 3-part bar and legend. No prices.
+**§11 Leadership training in Qatar** (`ml-local`; look ← mock-up 4-s07–s08: copy + ticks left, photo-side panel right
+with a "Doha, Qatar" pin chip) · 4 cards: industry-relevant examples · leading across cultures · facilitators who know
+the region · regional reach (Doha, Al Rayyan, Al Wakrah, Al Khor: `DOMAIN.md` cities; onsite or online) · 2 fact cards:
+74 leadership courses · onsite across Qatar or live online.
 
-**§12 Onsite Lunch Talks at Your Office** (`ml-local`, 4-s07–s08; checklist §11) · eyebrow "In person across Qatar" ·
-"Bring your colleagues together in a meeting room in Doha, Al Rayyan or Al Wakrah…" · 3 ticks · button **Plan an Onsite
-Lunch Talk →** (Contact page) · photo IMG-09 right with the "Doha, Qatar" pin chip.
+**§12 How training is delivered** (`ml-delivery`; look ← mock-up 5-s03 step row with hairlines + 4-s07's ticks) · 5
+numbered steps with arrows (Understand · Contextualise · Learn · Practise · Apply) · "What you can expect" (7 ticks).
 
-**§13 Standard or customised training?** (`ml-custom`, 5-s01–s04; grey; checklist §14) · centred head, eyebrow
-"Programme design" · 2 cards (What Stays Standard · What We Customise, 4 ticks each, mock-up) · 5 steps in a row
-(Contextualise · Personalise · Localise · Align · Measure) · button **Discuss Customised Training →** (the Customized page).
+**§13 Programme formats & duration** (`ml-formats`; look ← mock-up 4-s03–s06 duration cards: big figure + unit, bar,
+legend) · 6 formats: Lunch & learn (60 minutes; longer on request) · Half-day · 1-day · 2-day · Multi-session · Custom
+pathway, each: duration · best for · delivery chips · key benefit; no prices · band "Help me choose the right format" →
+Contact page.
 
-**§14 What makes a session work?** (`ml-facilitators`, 5-s05–s07; checklist §15) · eyebrow "Expert facilitators" · 6
-cards 3×2 (Workplace experience · Guided discussion · Cultural awareness · Realistic practice · Specific feedback · Action
-planning) · line "We match facilitators to your learning goals, audience and workplace challenges."
+**§14 Standard vs customised** (`ml-custom`; look ← mock-up 5-s01–s04) · What stays standard · What we customise (5
+ticks each) · 5 steps (Contextualise · Personalise · Localise · Align · Measure) · button "Discuss customised training" →
+the Customized page.
 
-**§15 What participants say** (`ml-testimonials`, 5-s08–s09; navy band with the pattern) · eyebrow "Client feedback" ·
-"Read All Reviews ↗" → `/knowles-training-institute-review-qatar/` (the site's reviews page) · 3 real reviews, word for
-word (home page, 2026-12-15): Euraco · Corporate Social Responsibility Course · *"Overall, keep up the great work! The
-training was highly effective and very well-executed."* · Ministry of Education · Handling Difficult Customers Course ·
-*"Yes, I would definitely recommend this training to my colleagues because the core concepts and practical exercises are
-very relevant and useful."* · Verizon Media · Cross Cultural Intelligence Course · *"The most valuable aspect of the
-session was the trainer's deep expertise and the strong credibility he brought, which were clearly backed by his
-extensive real-world experience."* Dropped: the 3 statistics and their footnote.
+**§15 Expert facilitators** (`ml-facilitators`; look ← mock-up 5-s05–s07: 3×2 cards) · 6 criteria (subject expertise ·
+leadership experience · audience fit · industry relevance · delivery capability · programme requirements) · band
+"Matched to your organisational goals" → Contact page.
 
-**§16 Training in Practice** (`ml-practice`, 6-s01–s03; checklist §17) · eyebrow "Illustrative Qatar scenarios" · intro ·
-3 cards with tinted heads (Hospitality in Doha · Logistics in Al Wakrah · Banking in West Bay): title, Challenge ·
-Audience · Solution · Application (mock-up; no results claimed, no company names).
+**§16 Testimonials** (`ml-testimonials`; look ← mock-up 5-s08–s09 navy band, without the statistics) · "Read All
+Reviews ↗" → `/knowles-training-institute-review-qatar/` · 3 real reviews, word for word (home page, 2026-12-15):
+Euraco · Corporate Social Responsibility Course · *"Overall, keep up the great work! The training was highly effective
+and very well-executed."* · Ministry of Education · Handling Difficult Customers Course · *"Yes, I would definitely
+recommend this training to my colleagues because the core concepts and practical exercises are very relevant and
+useful."* · Verizon Media · Cross Cultural Intelligence Course · *"The most valuable aspect of the session was the
+trainer's deep expertise and the strong credibility he brought, which were clearly backed by his extensive real-world
+experience."*
 
-**§17 Ideas for your next team meeting** (`ml-insights`, 6-s04–s06; grey; checklist §18) · eyebrow "Leadership
-insights" · photo IMG-10 under the H2, left · 5 idea cards right (mock-up titles and lines), **no arrows or links** (no
-articles exist).
+**§17 Training in practice** (`ml-practice`; look ← mock-up 6-s01–s03: tinted-head cards with a 4-row table) · 3
+example leadership programmes (sector only, no company names): challenge · audience · solution (real courses) ·
+application, as what the programme is designed to do (no results).
 
-**§18 Explore more training in Qatar** (`ml-related`, 6-s07–s10; checklist §19) · eyebrow "Related topics" · 6 cards →
-the corporate hub's tabs: Communication Skills · Strategy Tools · Conflict Resolution and Mediation · Personal Development
-· Teamwork and Collaboration · Mentoring and Coaching (Q5) · brochure band dropped (Q6).
+**§18 Insights** (`ml-insights`; look ← mock-up 6-s04–s06: photo IMG-10 left, 5 stacked cards right) · 5 ideas:
+promotion is not preparation · pathways beat one-offs · managers learn through practice · levels need different depth ·
+context changes application; no links or arrows (no articles).
 
-**§19 FAQ** (`ml-faq`, 7-s01–s04; grey; checklist §20) · eyebrow "Frequently asked questions" · H2 "Leadership training
-and Lunch & Learns in Qatar" · **10** questions in the starter's two columns of five (the user's rule; the mock-up's 4
-groups of 3 set the order), closed on load, one open at a time: What is leadership training? · What does a Lunch & Learn
-cover? · Which course suits a first-time manager? · How do we choose one topic for a mixed team? · Can you help us
-shortlist courses for our goals? | How does a lunch talk differ from a full course? · When should we customise the
-content? · What changes between onsite and virtual delivery? · How do we request a quotation in Qatar? · Can you deliver
-a session at our office in Doha? Dropped: "Who can attend…" (covered) and "How many people can join…" (no published
-number). Answers: KTI's published facts, no prices, "within 1 working day" · row "Still have a question?" **Ask Us
-Anything** (Contact page).
+**§19 Related topics** (`ml-related`; look ← mock-up 6-s07–s09) · 6 cards → the corporate hub's tabs: Communication
+Skills · Mentoring and Coaching · Conflict Resolution and Mediation · Teamwork and Collaboration · Problem Solving &
+Decision Making · Personal Development · no brochure band (no current PDF; the site's brochure page is 2021).
 
-**§20 Build stronger leaders in Qatar** (`ml-cta`, 7-s05–s07; maroon band, BG-01 skyline under the overlay + pattern) ·
-"Tell us what your managers need to do better and we'll recommend a course or lunch talk." · 3 points: **74 Leadership
-Courses** (for "500+ Organisations*") · Practical & Relevant · Experienced Facilitators · buttons **Explore Our Corporate
-Training Courses →** (hub) · **Get a Recommendation** (Contact page) · 4 service points (Fast Response · Tailored
-Recommendations · Flexible Delivery · End-to-End Support).
+**§20 FAQ** (`ml-faq`; look ← mock-up 7-s01–s04 group heads, in the starter's two columns of five) · **10**, closed on
+load, one open at a time, in 4 groups (Definition · Selection · Comparison · Commercial & logistics); answers from KTI's
+published facts (online or face to face, half a day to five days, customisable, a reply "within 1 working day"; no
+prices) · row "Still have a question?" → Contact page.
 
-**§21 Footer** (7-s08) · Avada site: the in-page global footer (`shared/rules/footer.md`), not the mock-up's legal line.
+**§21 Build better leaders across your organisation** (`ml-cta`; look ← mock-up 7-s05–s07 maroon band, BG-01 under the
+overlay) · eyebrow, H2, intro, 3 benefit points (no counts but the course count), 2 buttons: Explore our corporate
+training courses (hub) · Get a recommendation (Contact page) · 4 service points (Fast response · Tailored
+recommendations · Flexible delivery · End-to-end support).
+
+**§22 Footer** · Avada site: the in-page global footer (`shared/rules/footer.md`), not the mock-up's legal line.
 
 Contact page for every enquiry button: `https://qatar.knowlesti.com/contact-us/`, new tab (D5). No form on the page.
 
 ## Open questions (the build uses the default)
-1. **Mock-ups over checklist.** The Qatar mock-ups (and the design plan) make this a leadership + Lunch & Learn page: they
-   have no pathways, compare table, journey, skills or delivery-steps sections, and add 5 lunch-talk sections (§5–§9).
-   Default: **the mock-ups' 20 sections in their order** (`fidelity.md` → Section order; LEADERSHIP-PAGE.md 2026-12-04:
-   only the mock-ups' sections), the checklist's content where a section matches.
-2. **74 courses, not 44.** The live page links 74 courses (its text says 44). Default: all 74 in the catalogue and the
-   counts (74 · 6 areas); areas and levels as `course-catalogue.md` sets them.
-3. **No enquiry form.** Default: none (user, 2026-12-14); every enquiry button → Contact page; no leadership form
-   imported.
-4. **Lunch talk heading.** Default "Featured Corporate Lunch Talk Topics" (the design plan's own advice), not "Trending
-   … for 2026".
-5. **Related topics.** Default: the 6 hub tabs above (the site has no category pages for Corporate Communication,
-   Strategic Thinking, Project Management or Human Resources).
-6. **Brochure band.** The site has a `/download-2021-brochure/` page (2021). Default: dropped (no current PDF).
-7. **Photo crops.** §8 and §12 photos are 3:1 files in ~4:3 frames. Default: cover with the guide's positions; else
-   wider frames.
-8. **Durations.** "60–90 minutes per lunch talk" and the 60 / 75 / 90 sample agendas come from the user's design plan
-   and mock-ups. Default: shown as drawn ("sample agendas").
-9. **Yoast title.** Default: the H1 (product rule). The design plan suggests "Leadership Training Courses in Qatar |
+1. **Lunch & Learn sections.** The mock-ups add Lunch & Learn content (topic cards, talk finder, recommendation tool,
+   durations, onsite talks) that neither the live page nor the checklist has. Default: **not on the page** (mock-ups =
+   design only); lunch talks appear as a format (§13) and in the FAQ. Say so to add a lunch talks band linking the
+   lunch talks hub.
+2. **Areas and levels.** Default: `course-catalogue.md` as written (the 6 area names drawn in the mock-ups; levels from
+   the signed-off domains).
+3. **No enquiry form.** Default: none (user, 2026-12-14); every enquiry button → Contact page.
+4. **Related topics.** Default: the 6 hub tabs above (no category pages exist).
+5. **Photos.** The set has none for §14 and §17. Default: those sections without a photo; the 3:1 files are cropped with
+   the guide's positions.
+6. **Section looks and order.** Default: each checklist section takes the mock-up look named above (*look ←*), in the
+   checklist's order (the mock-ups' own sections do not match the checklist's, so their order cannot be followed).
+7. **Yoast title.** Default: the H1 (product rule). The design plan suggests "Leadership Training Courses in Qatar |
    Knowles Training Institute": say so to use it.
-10. **Footer.** Default: the in-page global KTI footer (Avada sites), not the mock-up's one-line legal footer.
+8. **Footer.** Default: the in-page global KTI footer (Avada sites), not the mock-up's one-line legal footer.

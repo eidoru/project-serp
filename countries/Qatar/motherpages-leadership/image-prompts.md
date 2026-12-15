@@ -4,7 +4,8 @@
 (`~/Downloads/Qatar/Qatar-images/`, with `Placement-guide.txt`) and copied from its `WebP/` folder into `images/` on
 2026-12-15, renamed to the spec (`leadership-training-qatar-<section>-<code>.webp`, image code **1kehcd** from
 `image-code.py`). The source's own notes: AI-generated illustrations, fictional people, an artistic skyline. The user
-uploads them to the Media Library before Stage 4; the build uses stand-ins until then. Alt texts adapted from the
+uploads them to the Media Library before Stage 4; the build uses stand-ins until then. Slots as `section-map.md` → Photos (moved 2026-12-15 when the checklist's sections
+replaced the mock-ups'; the file names keep the guide's subjects). Alt texts adapted from the
 placement guide. `check-photos.py` reads the blocks below.
 
 | Source file | Renamed to |
@@ -30,53 +31,53 @@ placement guide. `check-photos.py` reads the blocks below.
 - **File name:** leadership-training-qatar-featured-new-managers-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A manager listens to a colleague in a one-to-one meeting
-- **Placement:** §3 card 1 photo; object-position 50% 15%.
+- **Placement:** §4 card 1 photo; object-position 50% 15%.
 
 ## IMG-03 · Featured: Strategic Leadership
 - **File name:** leadership-training-qatar-featured-strategic-leadership-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A colleague presents a plan using notes on a glass wall
-- **Placement:** §3 card 2 photo; object-position 50% 27%.
+- **Placement:** §4 card 2 photo; object-position 50% 27%.
 
 ## IMG-04 · Featured: Coaching and Mentoring Skills
 - **File name:** leadership-training-qatar-featured-coaching-mentoring-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** Two colleagues discuss a problem during a coaching session
-- **Placement:** §3 card 3 photo; object-position 50% 24%.
+- **Placement:** §4 card 3 photo; object-position 50% 24%.
 
 ## IMG-05 · Featured: Leadership Communication
 - **File name:** leadership-training-qatar-featured-leadership-communication-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A woman explains an idea to colleagues in a meeting
-- **Placement:** §3 card 4 photo; object-position 50% 8%.
+- **Placement:** §4 card 4 photo; object-position 50% 8%.
 
 ## IMG-06 · Featured: Leading High-Performance Teams
 - **File name:** leadership-training-qatar-featured-high-performance-teams-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** Three colleagues review a document together
-- **Placement:** §3 card 5 photo; object-position 50% 25%.
+- **Placement:** §4 card 5 photo; object-position 50% 25%.
 
 ## IMG-07 · Featured: Change Management and Leadership
 - **File name:** leadership-training-qatar-featured-leading-change-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A senior manager explains a decision to a colleague
-- **Placement:** §3 card 6 photo; object-position 50% 10%.
+- **Placement:** §4 card 6 photo; object-position 50% 10%.
 
-## IMG-08 · Selection guide
+## IMG-08 · Pathways
 - **File name:** leadership-training-qatar-selection-guide-1kehcd.webp
 - **Dimensions:** 1254×412 px · **Ratio:** ~3:1 · **Format:** .webp
 - **Alt text:** A woman listens during a workplace discussion
-- **Placement:** §8 left, under the quote card; object-position 61% 50%.
+- **Placement:** §6 pathways, beside the cards (the guide's "selection guide" photo); object-position 61% 50%.
 
-## IMG-09 · Onsite lunch talks
+## IMG-09 · Workplace applications
 - **File name:** leadership-training-qatar-onsite-1kehcd.webp
 - **Dimensions:** 1254×412 px · **Ratio:** ~3:1 · **Format:** .webp
 - **Alt text:** A group discusses a workplace example around a conference table in Doha
-- **Placement:** §12 right, with the "Doha, Qatar" chip; object-position 44% 50%.
+- **Placement:** §10 workplace applications (the guide's "onsite" photo); object-position 44% 50%.
 
 ## IMG-10 · Insights (also BG-01, the CTA backdrop)
 - **File name:** leadership-training-qatar-insights-1kehcd.webp
 - **Dimensions:** 1254×412 px · **Ratio:** ~3:1 · **Format:** .webp
 - **Alt text:** A wooden dhow on the water in front of the Doha skyline
-- **Placement:** §17 left under the heading; object-position 41% 50%. The same file is the §20 CTA backdrop (BG-01,
+- **Placement:** §18 left under the heading; object-position 41% 50%. The same file is the §21 CTA backdrop (BG-01,
   empty alt, under the maroon overlay).

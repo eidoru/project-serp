@@ -35,6 +35,14 @@ lists what to read. This file holds only what is special to the leadership mothe
   "50,000+ professionals", "98% satisfaction", "1,000+", "30+ industries"), named reviewers with photos and the case
   studies' results are AI-made. Only figures KTI publishes (the user or a KTI page, recorded in `DOMAIN.md`) are shown; the
   course count is the real count.
+- **The live page is the source of truth for the content; the mock-ups are for the design** (user, 2026-12-15, Qatar:
+  *"Does the live web display 44 courses for the Leadership Training Courses? If so, we will use that as our source of
+  truth, not the mock-ups. The mock-ups are there for the design. So do not follow the mock-ups as the definitive source
+  of the content."*). So: the course list and count are what the live page **shows** (Qatar: 74 links, though its text
+  says 44); the sections are the checklist's, in its order; each takes its **look** from a mock-up section. A mock-up
+  section with content neither the checklist nor the live page has (Qatar: five Lunch & Learn sections) is not built;
+  it may lend its layout to a checklist section. This overrides, for this product, the 2026-12-04 *mock-ups' order and
+  set* below and in `shared/rules/fidelity.md` → Section order.
 - **Reference builds:** none yet (Nigeria is the first). Techniques from the Customized builders
   (`countries/India/customized-corporate/build-page.py`); never another domain's look.
 

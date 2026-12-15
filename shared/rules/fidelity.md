@@ -19,6 +19,8 @@ simpler equivalent that still feels like the template.
 User, 2026-12-04 (Nigeria mother pages): *"It seems we did not follow the template's order of sections. If there are
 missing sections we did not include in the templates, please include them"*, then: *"The mock-up order and 21 sections
 are based on the templates. So for new countries, always follow their respective mock-up's section order."*
+- **Exception, the leadership mother page** (user, 2026-12-15): its mock-ups are design only; the checklist's sections
+  and order and the live page's content rule (`products/motherpages-leadership/LEADERSHIP-PAGE.md`).
 - **Order:** a page's sections come in its own mock-ups' order (their numbers, or top to bottom across `template-1…n`).
   The section map lists them in that order and the builder's order follows the section map. A reference page (e.g. the
   Afghanistan leadership page) may give a section its layout, never the page its order.

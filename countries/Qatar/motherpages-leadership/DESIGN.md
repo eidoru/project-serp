@@ -2,8 +2,9 @@
 
 Written at Stage 1 (2026-12-15) from the 7 Qatar mock-ups (`templates/`, slices in `templates/sections/`) and the user's
 design plan (`~/Downloads/Qatar/Qatar-mockup/Qatar-design-plan.md`: *"The desktop canvas is 1,440 px wide with a 1,240 px
-content area … Plus Jakarta Sans sets the headings and Inter sets the body and controls. The icon set is Lucide."*). The
-current look only.
+content area … Plus Jakarta Sans sets the headings and Inter sets the body and controls. The icon set is Lucide."*). **The mock-ups are design only** (user, 2026-12-15:
+*"The mock-ups are there for the design"*): the sections and words are the checklist's and the live page's
+(`section-map.md`); the table below is the library of looks each section borrows. The current look only.
 
 ## Look
 - **Base:** the **mock-ups decide every section's layout** (parts, card counts and arrangement, where the photos sit:
