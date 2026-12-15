@@ -261,3 +261,12 @@ default column attributes (`background_blend_mode`, `hover_type`, `border_positi
 rawSha `4deb31af6b3bf5db`; no editor step (second push: options and Yoast stay). `kti.report` logged out at
 320/375/768/1440/1920: 200, title and H1 as before, 10 FAQs, 90 links with none bad, no title bar, no broken images; known
 flags only (footer columns + §14 cards at 768, `.ml-g3 4px`). The plain (cached) URL serves the new hero too.
+
+## Push 3 · 2026-12-15 (user: "Push to live") · the final photos
+Draft 92358 sha `92ca574577d463eb` → live 81405 (`expectLive` `4deb31af6b3bf5db` = Push 2's rawSha) → rawSha `2f39e5c83ee37e62`,
+featured 92844 carried over. `kti.report` logged out at 320/375/768/1440/1920: 200, title and H1, 10 FAQs closed, 90 links none
+bad, 0 stand-ins, every image loads; known flags only (footer columns + §14 cards at 768, `.ml-g3 4px`). **But og:image was
+empty:** the live page had no featured image before, and the REST push does not rebuild Yoast's indexable. A fresh editor
+tab of 81405 → `kti.options()` + `kti.seo({…})` (the section map's values) + `kti.editorSave({expectId: 81405})` → Yoast
+og:image = the hero, `ogIsHero` true logged out; rawSha `8fc7a65fca66524d` (Avada's attributes, page sha unchanged).
+

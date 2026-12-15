@@ -127,6 +127,9 @@ Taiwan's three pages did it as a special run on 2026-12-01.)
   3. SEO and options on the live page: Avada: a fresh editor tab of the live page → `kti.options()` + `kti.seo({…})`
      (the section map's SEO) + `kti.editorSave({expectId: live})`, as `next` says; Elementor: `kti.seoMeta(live, {…})`.
      A product may keep the live page's own Yoast title (its job guide says so).
+     **A later push that brings the first featured image** (the Stage 4 push of a page whose live copy had none) needs
+     this editor save again: the REST push sets the featured image but Yoast keeps its old indexable, so og:image stays
+     empty logged out until an editor save (2026-12-15, Qatar leadership Push 3).
   4. `kti.report` on the live URL **logged out** at 5 widths; audit row `Push <n>: draft <sha> → live <ID> (rawSha …)`;
      Status `built <date> (live, pushed)` (or `done <date>` after Stage 4); `C/DOMAIN.md` → *Pushed to live* (date, shas).
 - **After a push** the draft stays the working copy: later tweaks and the photos go on the draft, then push again
