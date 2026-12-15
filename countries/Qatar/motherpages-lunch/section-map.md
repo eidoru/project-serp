@@ -54,6 +54,14 @@ IMG-02 (the checklist's skyline strip is not in these mock-ups).
 | — | Footer | T3 | the in-page global KTI footer (Avada; `shared/rules/footer.md`), as the Qatar leadership page | — | — |
 
 ## Open questions (each with the default the build uses)
+Answers 2026-12-15 (user, at the Intake checkpoint): **1** unsure between A and B (still open) · **2** "We use H1":
+"Lunch & Learn Talks in Qatar" · **3** asked what talk names means (still open: 40 of the kit's 204 names differ from the
+page names, e.g. "Leading through change" for Change Management) · **4** *"let's not base from the mock-up"*: the facts
+are not the mock-up's 7-item strip (still open: what replaces it) · **5** *"we refer to other Lunch Talk Topics on other
+webpages we've made"*: as the other lunch hubs, "Request a Proposal" (→ `#mlt-enquire`) · **6** form 92480, not the
+mock-up's fields · **7** stand-in 90601 at Stage 2: the user's photo needs adjusting first · **8** no FAQ, map,
+testimonials or prices · **9** the mock-up's fonts: Plus Jakarta Sans headings, Inter body.
+
 1. **Layout:** **B · the Qatar kit as drawn** (light hero with search, the area strip, area cards with 4 talks and the
    promo tile, help cards, the navy facts strip, Get in Touch with the side panel), with the house rules on top (8 areas,
    every talk real and linked, published figures) (default: this is a special run with a kit made for this page) · **A ·**
