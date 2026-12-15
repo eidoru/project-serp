@@ -87,3 +87,8 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 - **Format cards' clock:** inline after the duration figure (10px gap, centred on it), an **outline** clock in the card
   accent (`currentColor` = `--c`), 30px (26 at ≤767, 22 at ≤420), decorative; the figure row never wraps. The one
   outline icon on the page (the user's call over the Tweaks 2 library set).
+
+## Changed by the user (Tweaks 4, 2026-12-15)
+- **Phones (≤767):** the hero arch's gold line stays inside the content column; the facts card is one column with even
+  16px rows and a divider between each; every card band's button fills the band's padded box.
+- **Catalogue search:** the full content width, aligned with the accordion (no 600px cap).

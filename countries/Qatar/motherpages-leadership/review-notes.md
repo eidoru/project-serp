@@ -1,5 +1,20 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 4 · 2026-12-15 · draft 92358 (sha 56264742dd3e2d9a → 8bc9e512413bedb2)
+The user's list "mobile fixes" (4 items), in the same session as Tweaks 3:
+1. **Hero arch (phones):** the gold line's left edge was at 14px, 4px outside the content edge (18px) that the facts card
+   keeps. Now at 20px (arch `left:20px` at ≤767): the whole frame sits inside the column.
+2. **Facts card (phones):** the tablet rule `li:nth-child(3){padding:0}` out-ranked `li+li{padding-top:14px}`, so the
+   divider above "3 Formats" touched the row. Now every row 16px above and below, a 1px divider between each (none
+   above the first), card padding 4px 20px, tiles 48px (40px at ≤420, as before), icons centred on the two lines.
+3. **Course search:** the field was capped at 600px; now the full content width at every width (same left and right as
+   the accordion, measured 320–1920). The "showing" line goes under it.
+4. **Card bands (all 8):** on phones (≤767, where the band stacks) the button is `width:100%` of the padded box,
+   centred label. Wider screens keep the one-row band with the button on the right (a full-width button there would
+   break the row).
+One `kti.edit`; the builder has the same CSS. `kti.layoutAt` signed in at 7 widths: clean (the known flags only).
+Written down: `DESIGN.md` → Changed by the user (Tweaks 4).
+
 ## Tweaks 3 · 2026-12-15 · draft 92358 (sha b9b83af1169a66ce → 56264742dd3e2d9a)
 The user's list (one item, §13 *Programme formats & duration*): the clock on the six format cards.
 1. **Moved** from the card's top-right corner into the figure row, straight after the duration ("½ day ◷"), centred on

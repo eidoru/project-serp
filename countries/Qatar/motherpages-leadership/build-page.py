@@ -849,7 +849,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-area__p{padding:0 22px 22px}
 /* the catalogue search (Tweaks 1, 2026-12-15): live filter by name, line and area; the accordion stays */
 .ml-page .ml-search{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:28px 0 18px}
-.ml-page .ml-search__f{position:relative;flex:1 1 380px;max-width:600px}
+.ml-page .ml-search__f{position:relative;flex:1 1 100%;max-width:none}
 .ml-page .ml-search__f>svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--maroon);pointer-events:none}
 .ml-page .ml-search input[type=search]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%!important;height:54px!important;margin:0!important;padding:0 54px 0 50px!important;border:1px solid #DCDDE5!important;border-radius:99px!important;background:#fff!important;box-shadow:0 1px 2px rgba(20,27,63,.05),0 10px 24px -16px rgba(20,27,63,.28)!important;font-family:var(--bf)!important;font-size:16px!important;line-height:normal!important;color:var(--n)!important;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
 .ml-page .ml-search input[type=search]::placeholder{color:#7A7F90;opacity:1}
@@ -1230,6 +1230,9 @@ body:has(.ml-page) #main{padding:0!important}
  .ml-page .ml-head--side .ml-sidefact{margin-top:12px;white-space:normal}
  .ml-page .ml-skill .ml-lv{float:none;display:inline-flex;margin-left:12px;vertical-align:middle}
 }
+/* Tweaks 4 (user, 2026-12-15, phones): the arch's gold line inside the content edge; the facts card even (every row 16px
+   above and below, a divider between each, 48px tiles); band buttons fill the band's padded box */
+@container (max-width:767px){.ml-page .ml-arch{left:20px}.ml-page .ml-hfacts{gap:0;padding:4px 20px}.ml-page .ml-hfacts li:nth-child(n){align-items:center;gap:14px;padding:16px 0;border-left:0;border-top:0}.ml-page .ml-hfacts li:nth-child(n)+li{border-top:1px solid var(--line)}.ml-page .ml-hfacts .ml-ic{flex:none;width:48px;height:48px}.ml-page .ml-hfacts b{margin-top:0}.ml-page .ml-band .ml-btn{justify-self:stretch;width:100%;box-sizing:border-box;justify-content:center}}
 @container (max-width:420px){.ml-page .ml-place__f{grid-template-columns:minmax(0,1fr)}.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}.ml-page .ml-path__foot{padding:12px 18px}}
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-mk__pulse{animation:none;opacity:0}}
 """
