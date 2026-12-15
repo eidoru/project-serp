@@ -71,6 +71,11 @@ Qatar. Each site's own facts (versions, template names, header, fonts) are in it
   the H1. The Facebook and X images come from the featured image (Yoast uses it when no social image is set): set the
   **featured image = the hero** at Stage 4 (`kti.finalPhotos` / `kti.settings`). Only if the page has an old Yoast social
   image of its own (the report shows `ogIsHero: false`): clear it or set it to the hero in the editor.
+- **The grey (or red) Yoast dots on Code Block pages are expected** (Nigeria lunch hub 2026-12-03, Qatar lunch hub
+  2026-12-15, when the user asked why): Yoast scores only the text it finds in the editor, and our Avada pages keep the
+  whole page in one Code Block, stored base64-encoded, so it reads ~30 words of shortcodes. Its analysis gives no SEO
+  result (stored score 0 = grey "not available") and a red readability score (30). Not public: Google reads the rendered
+  page, and the title, description, keyphrase, og:image and schema are what count. Never add hidden text to colour the dot.
 - **Edits left unsaved for the user are lost on a reload** (knowlesti.sg, 2026-12-03): WordPress's "restore the backup
   in your browser" brings back only the title and content, never the slug or the Yoast fields, so an Update after a
   reload saves the text but keeps the old slug and SEO. After the user's Update, read the saved page by REST and set
