@@ -109,7 +109,9 @@ LINE = {"search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
         "phone": '<path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6v3.2A2 2 0 0 1 16.6 19 14.5 14.5 0 0 1 3 5.4 2 2 0 0 1 5 3.5z"/>',
         "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
         "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
-        "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'}
+        "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+        "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+        "award": '<circle cx="12" cy="9" r="6"/><path d="m8.6 14-1.6 7 5-2.8 5 2.8-1.6-7"/>'}
 def ic(name, size=20, cls="", sw=2):
     c = f' class="{cls}"' if cls else ""
     return (f'<svg{c} viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="{sw}" '
@@ -122,13 +124,7 @@ def hero_pic():
     srcset = ", ".join(f"{UP}{b}-{s}x{s}{ext_} {s}w" for s in (768, 1024, 1536)) + f", {UP}{b}{ext_} {w}w"
     return (f'<figure class="{x}-photo {x}-lowhide" data-img="IMG-01"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
             f'<img src="{UP}{b}{ext_}" srcset="{srcset}" sizes="(min-width:768px) 46vw, 1px" alt="" data-standin="{mid}" '
-            f'width="{w}" height="{h}" fetchpriority="high" decoding="async"></picture>{ARCS}</figure>')
-# Tweaks 1 (user, 2026-12-15): three thin quarter-circle strokes at the photo's lower left (wine, gold, wine), the old circle motif
-ARCS = (f'<svg class="{x}-arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false">'
-        + "".join(f'<path d="M0 {200 - r}A{r} {r} 0 0 1 {r} 200" fill="none" stroke="{c}" stroke-width="{w_}" stroke-linecap="round"/>'
-                  for r, c, w_ in ((92, "#8F0E35", 3.5), (128, "#F2A01A", 3), (164, "#8F0E35", 3.5)))
-        + '</svg>')
-
+            f'width="{w}" height="{h}" fetchpriority="high" decoding="async"></picture></figure>')
 SEC = []
 def sec(sid, body, cls=""):
     SEC.append(f'<section id="{x}-{sid}" class="{x}-section {x}-{sid}{(" " + cls) if cls else ""}">{body}</section>')
@@ -147,8 +143,15 @@ sec("hero", f"""<div class="{x}-wrap {x}-hero__grid"><div class="{x}-hero__copy"
 </div>{hero_pic()}</div>""")
 
 # ================================================================ §2 area strip
-TILES = "".join(f'<li><button type="button" class="{x}-cat" data-area="{a["key"]}" aria-pressed="false" style="--tone:{a["tone"]};--tint:{a["tint"]}">'
-                f'<span class="{x}-disc">{art(a["icon"], a["tone"], 30)}</span><span>{e(a["chip"])}</span></button></li>' for a in AR)
+# the strip in the brand palette (Tweaks 1 follow-up, user 2026-12-15): wine icons with gold accents on a pale wine disc; on = a
+# wine disc with the white icon; the talk count under each label, as the library's pills
+def strip_art(name, on):
+    g, g2, gl = ("#FFFFFF", V["amber"], V["wine"]) if on else (V["wine"], V["amber"], "#FFFFFF")
+    return (f'<svg class="{x}-disc__{"on" if on else "off"}" viewBox="0 0 100 100" width="40" height="40" aria-hidden="true" focusable="false">'
+            f'{ca.ICONS[name](g, g2, gl)}</svg>')
+TILES = "".join(f'<li><button type="button" class="{x}-cat" data-area="{a["key"]}" aria-pressed="false" aria-label="{ea(a["name"])}: {len(a["talks"])} talks">'
+                f'<span class="{x}-disc">{strip_art(a["icon"], False)}{strip_art(a["icon"], True)}</span><span>{e(a["chip"])}</span>'
+                f'<small>{len(a["talks"])}</small></button></li>' for a in AR)
 SEC.append(f'<div id="{x}-areas" class="{x}-areas"><div class="{x}-wrap"><ul class="{x}-cats" aria-label="Browse by area">{TILES}</ul></div></div>')
 
 # ================================================================ §3 library: the family catalogue (Option B, picked in Tweaks 1, 2026-12-15)
@@ -201,6 +204,8 @@ SIDE = f"""<aside class="{x}-help" aria-label="Contact details"><div class="{x}-
 <p>Tell us who’s attending and how much time you have. We’ll suggest topics that fit your team’s goals and schedule.</p>
 <ul class="{x}-det"><li>{ic("phone", 22, sw=1.8)}<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li><li>{ic("mail", 22, sw=1.8)}<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li>
 <li>{ic("globe", 22, sw=1.8)}<a href="{SITE}/" target="_blank" rel="noopener">{S.field("footer domain link text")}</a></li></ul>
+<p class="{x}-reply">{ic("clock", 16, sw=2)}We reply within 1 business day</p>
+<p class="{x}-trust">{ic("award", 18, sw=1.8)}<span><b>1,000+</b> satisfied clients · <b>{NPLUS}</b> lunch talks</span></p>
 <div class="{x}-next"><p class="{x}-next__h">What happens next</p><ol>{"".join(f'<li><span>{i}</span>{t}</li>' for i, t in enumerate(NEXT, 1))}</ol></div>
 <p class="{x}-motto">Empowering Potential. Elevating Performance.</p></aside>"""
 sec("enquire", f"""<div class="{x}-wrap {x}-contact"><div class="{x}-contact__main">{eyebrow("Plan your lunch talk")}<h2 class="{x}-h2">Get in Touch</h2>
@@ -269,17 +274,29 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-hsearch button:hover{{background:var(--wine2)}}
 .mlt-page .mlt-btns{{display:flex;flex-wrap:wrap;gap:14px}}
 /* the photo: full height, flush with the section's top, right and bottom; left corners rounded (Tweaks 1, user 2026-12-15) */
-.mlt-page .mlt-photo{{position:absolute;top:0;right:0;bottom:0;width:var(--phw);margin:0;overflow:hidden;border-radius:{RAD["photo"]}px 0 0 {RAD["photo"]}px}}
+/* follow-up (user, 2026-12-15): the leadership page's arch: a very large top-left curve, a thick wine band along it, a thin gold
+   line just outside; the other corners square (flush right and bottom, the bottom-left square) */
+.mlt-page .mlt-photo{{--arch:min(260px,21cqi) min(300px,40%);position:absolute;top:0;right:0;bottom:0;width:var(--phw);margin:0;padding-left:16px;overflow:visible;background:var(--wine);border-top-left-radius:var(--arch)}}
+.mlt-page .mlt-photo::before{{content:"";position:absolute;top:0;bottom:0;left:-18px;width:60%;border:2px solid var(--amber);border-right:0;border-bottom:0;border-top-left-radius:var(--arch);pointer-events:none}}
 .mlt-page .mlt-photo picture{{display:block;height:100%}}
-.mlt-page .mlt-arcs{{position:absolute;left:0;bottom:0;width:min(200px,40%);height:auto;pointer-events:none}}
-.mlt-page .mlt-photo img{{display:block;width:100%;height:100%!important;object-fit:cover;object-position:50% 50%}}
+.mlt-page .mlt-photo img{{display:block;width:100%;height:100%!important;object-fit:cover;object-position:50% 50%;border-top-left-radius:min(244px,20cqi) min(290px,39%)}}
 /* §2 area strip */
-.mlt-page .mlt-areas{{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}}
+.mlt-page .mlt-areas{{position:relative;border-bottom:1px solid var(--line);background:#FDF9F7}}
+.mlt-page .mlt-areas::before{{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--wine) 0 62%,var(--amber) 62% 100%)}}
 .mlt-page .mlt-cats{{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:28px 0}}
 .mlt-page .mlt-cat{{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:6px 4px;border:0;border-radius:14px;background:none;color:var(--navy);font:600 14px/1.25 var(--bf);text-align:center;transition:color .2s var(--ease)}}
-.mlt-page .mlt-disc{{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--tint);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}}
-.mlt-page .mlt-cat:hover,.mlt-page .mlt-cat[aria-pressed=true]{{color:var(--tone)}}
-.mlt-page .mlt-cat:hover .mlt-disc,.mlt-page .mlt-cat[aria-pressed=true] .mlt-disc{{transform:translateY(-3px);box-shadow:0 10px 20px -10px var(--tone)}}
+.mlt-page .mlt-cat{{cursor:pointer}}
+.mlt-page .mlt-cat small{{margin-top:-6px;font:500 12px/1.2 var(--bf);color:var(--muted)}}
+.mlt-page .mlt-disc{{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#FBEAF0;box-shadow:0 0 0 0 rgba(143,14,53,0);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease)}}
+.mlt-page .mlt-disc svg{{grid-area:1 / 1}}
+.mlt-page .mlt-disc__on{{opacity:0;transition:opacity .2s var(--ease)}}
+.mlt-page .mlt-cat:hover{{color:var(--wine)}}
+.mlt-page .mlt-cat:hover .mlt-disc{{transform:translateY(-3px);background:#F6DAE4;box-shadow:0 0 0 3px rgba(143,14,53,.12),0 10px 18px -10px rgba(143,14,53,.55)}}
+.mlt-page .mlt-cat[aria-pressed=true]{{color:var(--wine)}}
+.mlt-page .mlt-cat[aria-pressed=true] .mlt-disc{{transform:translateY(-3px);background:var(--wine);box-shadow:0 10px 18px -8px rgba(143,14,53,.6)}}
+.mlt-page .mlt-cat[aria-pressed=true] .mlt-disc__on{{opacity:1}}
+.mlt-page .mlt-cat[aria-pressed=true] .mlt-disc__off{{opacity:0}}
+.mlt-page .mlt-cat:focus-visible{{outline:2px solid var(--wine);outline-offset:2px}}
 /* §3 library */
 .mlt-page .mlt-topics{{background:var(--soft)}}
 .mlt-page .mlt-libhead{{margin-bottom:28px}}
@@ -377,6 +394,11 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-det li{{display:flex;align-items:center;gap:16px;margin:0;padding:9px 0;color:var(--wine)}}
 .mlt-page .mlt-det a{{font:600 18px/1.3 var(--bf);color:var(--navy);overflow-wrap:anywhere}}
 .mlt-page .mlt-det a:hover{{color:var(--wine)}}
+/* follow-up (user, 2026-12-15): the reply badge and a trust line under the details (published figures, no stars: Honesty) */
+.mlt-page .mlt-help>p.mlt-reply{{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px;border:1px solid #F1DCC0;border-radius:999px;background:linear-gradient(90deg,#FBEAF0,#FDF3E2);font:600 14px/1.3 var(--bf);color:var(--wine)}}
+.mlt-page .mlt-help>p.mlt-trust{{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}}
+.mlt-page .mlt-trust svg{{flex:none;color:#D18A0F}}
+.mlt-page .mlt-trust b{{font-weight:700;color:var(--navy)}}
 /* What happens next (Tweaks 1, user 2026-12-15): three numbered wine circles, centred in the space between the details and the motto */
 .mlt-page .mlt-next{{margin:auto 0;padding:28px 0}}
 .mlt-page .mlt-next__h{{margin:0 0 16px;font:800 13px/1.2 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)!important}}
@@ -401,7 +423,7 @@ body:has(.mlt-page) #main{{padding:0!important}}
 @container (max-width:999px){{
 .mlt-page .mlt-hero{{min-height:0;display:block;padding-bottom:0}}
 .mlt-page .mlt-hero__copy{{max-width:640px}}
-.mlt-page .mlt-photo{{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:clamp(300px,44cqi,420px);margin:44px -32px 0 0}}
+.mlt-page .mlt-photo{{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:clamp(300px,44cqi,420px);margin:44px -32px 0 18px}}
 }}
 @container (max-width:960px){{
 .mlt-page .mlt-gfd__grid{{grid-template-columns:minmax(0,1fr);gap:32px}}
@@ -424,6 +446,7 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-cats{{padding:22px 0;gap:16px 8px}}
 .mlt-page .mlt-cat{{font-size:13px}}
 .mlt-page .mlt-disc{{width:50px;height:50px}}
+.mlt-page .mlt-disc svg{{width:36px;height:36px}}
 .mlt-page .mlt-lvM__chips{{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
 .mlt-page .mlt-lvM__chips button{{flex:none}}
 .mlt-page ul.mlt-lvM__grid{{grid-template-columns:minmax(0,1fr)}}

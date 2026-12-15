@@ -53,10 +53,19 @@ The user's list (15 items, `/motherpages-lunch Qatar tweaks`):
 
 **Lessons sorted:** this site's look → `DESIGN.md` (hero, library, side panel). One-off: everything else (say "rule" to make the site-palette card banners or the white search and pills the default for every lunch hub's catalogue).
 
+### Tweaks 1 follow-up (2026-12-15) · sha e28ff90d4ba9c144 → eac6a5dd2197c0a1
+The user's three-part list:
+1. **Hero photo:** the Qatar leadership page's arch: a very large top-left curve (`min(260px,21cqi) min(300px,40%)`), a 16 px wine band along it, a 2 px gold line just outside; the quarter-circle strokes of Tweaks 1 removed (an SVG overlay: deleted, the photo untouched). The bottom-left corner square. The top-right and bottom-right corners stay square because they sit flush with the section's edges, as on the leadership page (the user's "keep the existing rounded corners on the other three" assumed rounded corners there).
+2. **Area strip:** one brand disc for all 8 (pale wine `#FBEAF0`), Style D icons in wine with gold accents at 40 px in the 56 px disc (36 / 50 on phones); on = wine disc, white icon, wine label; hover = lift, a faint wine ring, a deeper disc, pointer; the talk count under each label (12 px muted: 16 · 46 · 18 · 28 · 33 · 38 · 33 · 20); background warm off-white `#FDF9F7` with a 3 px wine-and-gold rule at its top edge.
+3. **Side panel:** under the details, a pill "We reply within 1 business day" (clock icon, wine on a pale wine-to-gold tint; already published by the Qatar Lunch Talk page: "We reply within one business day"), then a trust line with a gold award icon: **"1,000+ satisfied clients · 230+ lunch talks"** (12 px muted, the figures navy). **Not the asked-for "★★★★★ Rated 4.9 by 200+ teams in Qatar":** no such rating or count is published anywhere (the reviews page has none, checked 2026-12-15), and `shared/rules/content-rules.md` → Honesty forbids invented ratings and stars. No client or partner logos on the site, so none shown. The space is now even: 34 px above and below "What happens next" at 1440.
+
+Saved as before (the build = the saved draft): `kti.put` with `expectSha` e28ff90d4ba9c144. `kti.layoutAt` signed in at 320 / 375 / 768 / 1180 / 1280 / 1440 / 1920: clean but the shared footer's known flag at 768–1280; one card size across the library's buttons. Screenshots at 1440 (hero, strip with Learning on, side panel) and 1180 (the photo under the text, arch kept) looked right.
+
 ## Still open
 | # | Question | Default | Where |
 |---|---|---|---|
 | 1 | Hero photo | stand-in 90601 until Stage 4, then the user's adjusted photo (`images/lunch-talks-qatar-hero-5ew91v.webp`) | section-map.md → Photo slots |
 | 2 | Help card 2 ("Need a customised topic?") is not a link | as the section map: static (the button under the cards goes to the Customized page) | section-map.md §4 |
+| 3 | Trust line: "1,000+ satisfied clients · 230+ lunch talks" (published), no stars, for the asked-for "Rated 4.9 by 200+ teams" (not published) | as built; a published rating or client logos would replace it | Tweaks 1 follow-up |
 
 Settled in Tweaks 1: library → Option B (the family catalogue), Option A removed.
