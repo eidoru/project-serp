@@ -71,6 +71,9 @@ Two saves (`kti.put`, the build = the saved draft): 05cf1509badda214 (both) · 8
 User: *"Redesign the side card in the enquiry section. Give me 3 options to choose from."* Three options saved on the draft in the card's column, one under the other, each headed and shown at the form's height (sha 064e674357d6d194, then 44c2b2f22c608c97 after fitting B to the form's height and keeping the labels on one line): **A** navy panel (gold details, the same order as before) · **B** maroon header (a wine head with the reply pill, the contact details as three tiles "Call us / Email us / Visit our website", the three steps as a timeline across, the trust line, the motto on a pale rose strip) · **C** rose card (call and email buttons, the two figures as tiles, big outlined step numbers). Same words and links in all three.
 **Picked: "Option B."** A and C, the labels and the old card's CSS removed; B stretches to the form (780 / 780 px at 1440); phones: the steps stack. `kti.layoutAt` signed in at 7 widths: clean but the shared footer's known flag at 768–1280.
 
+### Hero background (2026-12-15) · sha 9455d9736fc93d59 → 87873f34b1fefd9a
+User: the hero band from pure white to a warm off-white. Now `linear-gradient(180deg, #fff, #FBF8F6)` (white at the top into the tint at the foot; it was a sideways white → pink wash). The photo and its arch sit on top, untinted: the wine band and the gold line read as before. Text, chip, buttons and the white search field unchanged. The strip below (`#FDF9F7`) keeps its 3 px wine-and-gold top rule, which still marks the hero's bottom edge. Background only (no layout change): checked by eye at 1440 and 1180.
+
 ## Still open
 | # | Question | Default | Where |
 |---|---|---|---|

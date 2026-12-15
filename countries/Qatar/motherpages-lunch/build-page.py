@@ -282,7 +282,8 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-btn--wine{{background:var(--wine);color:#fff!important}}
 .mlt-page .mlt-btn--wine:hover{{background:var(--wine2)}}
 /* §1 hero */
-.mlt-page .mlt-hero{{overflow:hidden;isolation:isolate;padding:56px 0 64px;background:linear-gradient(109deg,#fff 34%,#fcf8f8 62%,var(--pinkWash))}}
+.mlt-page .mlt-hero{{overflow:hidden;isolation:isolate;padding:56px 0 64px;background:linear-gradient(180deg,#fff 0%,#FBF8F6 100%)}}
+/* warm off-white, white at the top (user, 2026-12-15); the photo and arch sit on top, untinted */
 .mlt-page .mlt-hero{{--phw:44cqi;--lft:max(40px,calc((100cqi - 1272px) / 2 + 40px));min-height:640px;display:flex;align-items:center}}
 .mlt-page .mlt-hero>.mlt-wrap{{width:100%}}
 .mlt-page .mlt-hero__grid{{display:block}}
