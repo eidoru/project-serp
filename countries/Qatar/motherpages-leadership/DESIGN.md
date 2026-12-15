@@ -94,3 +94,10 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 - **Catalogue search:** the full content width, aligned with the accordion (no 600px cap).
 - **Hero photo hidden on phones** (≤767, follow-up): no photo is shown or downloaded on phones; the facts card follows
   the buttons 28px down.
+
+## Changed by the user (Tweaks 5, 2026-12-15)
+- **The Qatar panel (§11):** no "Doha, Qatar" pill: the panel opens with its heading, and its bottom is level with the
+  2×2 cards at 1440+.
+- **Pathway cards (§6):** no coloured level foot bar; each course keeps its level chip, and every course in a pathway is
+  at that pathway's level. The list rows spread to the shared row height (`align-content: space-between`), so no card
+  ends in empty space.

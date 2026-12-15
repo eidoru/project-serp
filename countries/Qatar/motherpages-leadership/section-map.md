@@ -94,7 +94,7 @@ function (18); area icon, name, line, count pill; course cards 3 across (name, l
 
 **§6 Who it's for and where to start** (`ml-pathways`; look ← mock-up 3-s01–s04 audience cards + 3-s05's photo with the
 maroon quote card) · intro · 3 pathway cards: Emerging leaders (Foundation) · Managers & team leaders (Intermediate) ·
-Senior leaders (Advanced): a promise, 2 lines, 3 numbered real courses with level chips, a level foot bar · photo IMG-08 ·
+Senior leaders (Advanced): a promise, 2 lines, 3 numbered real courses with level chips (Senior: all three Advanced; no level foot bar since Tweaks 5) · photo IMG-08 ·
 band "Not sure where to start?" → Contact page + level legend.
 
 **§7 Compare popular courses** (`ml-compare`; look ← the mock-ups' card finish: navy table head, tinted level chips) ·
@@ -113,8 +113,8 @@ knowledge to capability" → `#ml-catalogue`.
 function cards (Operations · Sales · Customer service · HR & people teams · Project teams · Senior management), 4 bullets
 each · photo IMG-09 · button "Discuss your use cases" (Contact page) + 1 line.
 
-**§11 Leadership training in Qatar** (`ml-local`; look ← mock-up 4-s07–s08: copy + ticks left, photo-side panel right
-with a "Doha, Qatar" pin chip) · 4 cards: industry-relevant examples · leading across cultures · facilitators who know
+**§11 Leadership training in Qatar** (`ml-local`; look ← mock-up 4-s07–s08: copy + ticks left, photo-side panel right;
+no pin chip since Tweaks 5) · 4 cards: industry-relevant examples · leading across cultures · facilitators who know
 the region · regional reach (Doha, Al Rayyan, Al Wakrah, Al Khor: `DOMAIN.md` cities; onsite or online) · 2 fact cards:
 74 leadership courses · onsite across Qatar or live online.
 

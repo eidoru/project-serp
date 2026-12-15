@@ -1,5 +1,25 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 5 · 2026-12-15 · draft 92358 (sha bb46ba0bcd207f03 → 95f775d3019e189a → b150673a37d96c55)
+Session named Tweaks 5 because the audit log already had a Tweaks 4 (the sessions list had only up to Tweaks 3).
+1. §11 navy map card: the white "Doha, Qatar" pill is gone; the heading moves up to the card's top padding (its 14px top
+   margin is now 0; the unused `.ml-chip` CSS has been removed).
+2. Navy card height: removing the pill was enough: card 515 → 485px at 1920 (was 29px below the 2×2 grid), bottoms level
+   at 1440 and 1920 (0px apart). Padding and map (220px) unchanged; stats, map, city chips, "Live online" kept. Below 1440
+   the section stacks, so there's nothing to line up.
+3. §6 Senior leaders: "Change Management and Leadership" (Intermediate) → **Change Management and Organizational
+   Leadership** (Advanced in `course-catalogue.md`, the site's own level; page 200). The level was not relabelled. The
+   same theme (change), so the card's line "strategy, change and influence" still holds. Other Advanced candidates if
+   the user prefers: Transformational Leadership: Inspiring Change and Empowering Teams · Adaptive Leadership · Crisis
+   Leadership · Strategic Vision and Planning. §3/§4/§17 keep the Intermediate course (not in the list).
+4. §6 pathway cards: the three coloured level foot bars are gone (`grid-row: span 7` → 6, foot CSS removed incl. the
+   ≤420 rule); per-course level chips kept.
+   Follow-up: at 1920 the new name wraps, so the other two cards had 20px of empty space under their lists → the list rows
+   now spread evenly (`align-content: space-between`), and every card ends 21px under its last course at every width.
+Checks: cards equal height per row (1440/1920: 3 across; 1024–1280: 2 + 1; ≤768 stacked, no clipping);
+`kti.report` signed in at 320/375/768/1024/1280/1440/1920: only the known flags (footer columns, §14 at 768, `.ml-g3 4px`
+from the level pills); link check empty. Builder + section map + DESIGN.md too.
+
 ## Tweaks 4 follow-up · 2026-12-15 · hero photo hidden on phones (sha 8bc9e512413bedb2 → bb46ba0bcd207f03)
 User asked whether hero images don't load on phones. Found: the shared rule (2026-11-19) hides photos on phones; the
 leadership checklist keeps the hero ("except the hero"); the Nigeria starter hides it. User: **"Hide it on phones"**.

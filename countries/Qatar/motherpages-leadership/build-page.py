@@ -337,15 +337,14 @@ paths = [("user", "Foundation", "Emerging leaders", "Build the confidence to lea
           ["Leading High-Performance Teams", "Coaching and Mentoring Skills", "Performance Management"]),
          ("crown", "Advanced", "Senior leaders", "Shape direction across the organisation.",
           "For heads of department and executives who lead strategy.",
-          ["Strategic Leadership", "Change Management and Leadership", "Transformational Leadership"])]
+          ["Strategic Leadership", "Change Management and Organizational Leadership", "Transformational Leadership"])]   # an Advanced course (Tweaks 5)
 LEG = [("Foundation", "user", "new and aspiring leaders: core skills and confidence"), ("Intermediate", "users", "managers and team leaders: people and performance"),
        ("Advanced", "crown", "senior leaders: strategy, change and influence")]
 def path(i, lv, nm, pr, d, cs):
     t = LVT[lv]
     ol = "".join("<li>" + ext(C(c)["url"], f'<span class="ml-num">{k + 1}</span><span>{c}</span>{lvchip(C(c)["level"])}') + "</li>" for k, c in enumerate(cs))
     return (f'<li class="ml-card ml-path{tc(t)}"><span class="ml-path__top">{tile(i, t, 24)}<span class="ml-tag t-{t}">{lv}</span></span>'
-            f'<h3>{nm}</h3><p class="ml-path__pr">{pr}</p><p>{d}</p><p class="ml-path__h">Start with</p><ol>{ol}</ol>'
-            f'<span class="ml-path__foot">{I("bars", 16, 2)}{lv} level</span></li>')
+            f'<h3>{nm}</h3><p class="ml-path__pr">{pr}</p><p>{d}</p><p class="ml-path__h">Start with</p><ol>{ol}</ol></li>')   # no level foot bar (Tweaks 5)
 sec("pathways", f'''<div class="ml-sel"><div class="ml-sel__ph" data-img="IMG-08">{pic("IMG-08")}
 <p class="ml-qcard">{I("help", 26, d=VARS["maroon"], g2="#fff")}<span>Which decisions will this leader need to own next year?</span></p></div>
 <div class="ml-sel__r">{head("A path for every leadership stage", "Who it’s for and where to start", "Start from the leader’s next step, not the job title. Each pathway pairs a level with three real courses to begin with.")}
@@ -453,7 +452,7 @@ kways = [("briefcase", "maroon", "Industry examples", "Scenarios matched to your
 sec("local", f'''<div class="ml-local"><div class="ml-local__l">{head(f"Built for {COUNTRY} workplaces", f"Leadership training in {COUNTRY}",
         f"Leadership courses for organisations across {COUNTRY}, delivered onsite at your premises or live online, with examples that fit the way your teams work.")}
 <ul class="ml-g2 ml-kways">{"".join(f'<li class="ml-card ml-kway{tc(t)}">{tile(i, t)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in kways)}</ul></div>
-<div class="ml-place"><span class="ml-chip">{I("pin", 18, 2)}Doha, {COUNTRY}</span><p class="ml-place__h">Across {COUNTRY}, onsite or online</p>
+<div class="ml-place"><p class="ml-place__h">Across {COUNTRY}, onsite or online</p>
 <ul class="ml-place__f"><li><b>{N}</b><span>leadership courses in {len(AREAS)} capability areas</span></li><li><b>2 ways</b><span>onsite across {COUNTRY} or live online</span></li></ul>
 <div class="ml-place__geo">{qmap()}
 <ul class="ml-place__c" aria-label="Cities">{"".join(f'<li data-city="{c}">{I("pin", 14, d="#1A2352", g2="#fff")}{c}</li>' for c in CITIES4)}</ul></div>
@@ -884,19 +883,18 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-steps3 b{display:block;font-family:var(--hf);font-size:18px;font-weight:800;color:var(--n)}
 .ml-page .ml-steps3 span span,.ml-page .ml-steps3 li>span:last-child{font-size:15px;line-height:1.5;color:var(--mut)}
 .ml-page .ml-paths{row-gap:0}
-.ml-page .ml-path{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;margin-bottom:20px;overflow:hidden;border-top:4px solid var(--c)}
+.ml-page .ml-path{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin-bottom:20px;overflow:hidden;border-top:4px solid var(--c)}
 .ml-page .ml-path__top{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 0}
 .ml-page .ml-path h3{margin:0;padding:16px 22px 0;font-size:21px;font-weight:800;letter-spacing:-.02em}
 .ml-page .ml-path__pr{margin:0;padding:4px 22px 0;font-weight:700;font-size:15.5px;color:var(--c)}
 .ml-page .ml-path>p:not([class]){margin:0;padding:8px 22px 0;font-size:15px;line-height:1.5;color:var(--mut)}
 .ml-page .ml-path__h{margin:0;padding:18px 22px 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.ml-page .ml-path ol{display:grid;gap:8px;margin:0;padding:0 22px 20px;align-content:start}
+.ml-page .ml-path ol{display:grid;gap:8px;margin:0;padding:0 22px 20px;align-content:space-between}
 .ml-page .ml-path ol a{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:4px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--n)!important;font-size:14.5px;font-weight:600;line-height:1.35;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
 .ml-page .ml-path ol a:hover{border-color:var(--c);background:color-mix(in srgb,var(--ct) 50%,#fff)}
 .ml-page .ml-path ol a .ml-lv{grid-column:2;justify-self:start}
 .ml-page .ml-path ol a .ml-num{grid-row:span 2}
 .ml-page .ml-num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:800}
-.ml-page .ml-path__foot{display:flex;align-items:center;gap:8px;padding:12px 22px;background:var(--ct);color:color-mix(in srgb,var(--c) 85%,#000);font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 /* §7 compare */
 .ml-page .ml-cmp{margin-top:32px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
 .ml-page .ml-cmp table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;border:0}
@@ -956,8 +954,7 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-kway p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
 .ml-page .ml-place{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:22px 30px;border-radius:20px;background:linear-gradient(150deg,#141B3F 0,#1E295B 100%);color:#D5D8E6}
 .ml-page .ml-place::before{content:"";position:absolute;inset:0;z-index:-1;background-image:@@PATW@@;background-size:88px 88px;opacity:.08;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
-.ml-page .ml-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--maroon);font-weight:700;font-size:15px}
-.ml-page .ml-place__h{margin:14px 0 0;font-family:var(--hf);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.ml-page .ml-place__h{margin:0;font-family:var(--hf);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff}
 .ml-page .ml-place__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
 .ml-page .ml-place__f li{padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06)}
 .ml-page .ml-place__f b{display:block;font-family:var(--hf);font-size:28px;font-weight:800;line-height:1.1;color:#E6C27A}
@@ -1235,7 +1232,7 @@ body:has(.ml-page) #main{padding:0!important}
 @container (max-width:767px){.ml-page .ml-arch{left:20px}.ml-page .ml-hfacts{gap:0;padding:4px 20px}.ml-page .ml-hfacts li:nth-child(n){align-items:center;gap:14px;padding:16px 0;border-left:0;border-top:0}.ml-page .ml-hfacts li:nth-child(n)+li{border-top:1px solid var(--line)}.ml-page .ml-hfacts .ml-ic{flex:none;width:48px;height:48px}.ml-page .ml-hfacts b{margin-top:0}.ml-page .ml-band .ml-btn{justify-self:stretch;width:100%;box-sizing:border-box;justify-content:center}}
 /* the hero photo hidden on phones too (user, 2026-12-15); the facts card 28px under the buttons */
 @container (max-width:767px){.ml-page .ml-hero__ph{display:none}.ml-page .ml-hfacts{margin-top:28px}}
-@container (max-width:420px){.ml-page .ml-place__f{grid-template-columns:minmax(0,1fr)}.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}.ml-page .ml-path__foot{padding:12px 18px}}
+@container (max-width:420px){.ml-page .ml-place__f{grid-template-columns:minmax(0,1fr)}.ml-page .ml-btn{padding:0 14px;font-size:14.5px}.ml-page .ml-hero h1{font-size:33px!important}.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-hfacts .ml-ic{width:40px;height:40px}.ml-page .ml-prob__top,.ml-page .ml-path__top{padding:18px 18px 0}.ml-page .ml-prob h3,.ml-page .ml-path h3,.ml-page .ml-path__pr,.ml-page .ml-path>p:not([class]),.ml-page .ml-path__h{padding-left:18px;padding-right:18px}.ml-page .ml-prob>p,.ml-page .ml-prob__rec,.ml-page .ml-path ol{padding-left:18px;padding-right:18px}}
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-mk__pulse{animation:none;opacity:0}}
 """
 
