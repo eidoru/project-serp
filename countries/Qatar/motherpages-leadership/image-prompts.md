@@ -31,37 +31,37 @@ placement guide. `check-photos.py` reads the blocks below.
 - **File name:** leadership-training-qatar-featured-new-managers-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A manager listens to a colleague in a one-to-one meeting
-- **Placement:** §4 card 1 photo; object-position 50% 15%.
+- **Placement:** not on the page (user, 2026-12-15: SVG icon card headers; was §4 card 1); object-position 50% 15%.
 
 ## IMG-03 · Featured: Strategic Leadership
 - **File name:** leadership-training-qatar-featured-strategic-leadership-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A colleague presents a plan using notes on a glass wall
-- **Placement:** §4 card 2 photo; object-position 50% 27%.
+- **Placement:** not on the page (user, 2026-12-15: SVG icon card headers; was §4 card 2); object-position 50% 27%.
 
 ## IMG-04 · Featured: Coaching and Mentoring Skills
 - **File name:** leadership-training-qatar-featured-coaching-mentoring-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** Two colleagues discuss a problem during a coaching session
-- **Placement:** §4 card 3 photo; object-position 50% 24%.
+- **Placement:** not on the page (user, 2026-12-15: SVG icon card headers; was §4 card 3); object-position 50% 24%.
 
 ## IMG-05 · Featured: Leadership Communication
 - **File name:** leadership-training-qatar-featured-leadership-communication-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A woman explains an idea to colleagues in a meeting
-- **Placement:** §4 card 4 photo; object-position 50% 8%.
+- **Placement:** not on the page (user, 2026-12-15: SVG icon card headers; was §4 card 4); object-position 50% 8%.
 
 ## IMG-06 · Featured: Leading High-Performance Teams
 - **File name:** leadership-training-qatar-featured-high-performance-teams-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** Three colleagues review a document together
-- **Placement:** §4 card 5 photo; object-position 50% 25%.
+- **Placement:** not on the page (user, 2026-12-15: SVG icon card headers; was §4 card 5); object-position 50% 25%.
 
 ## IMG-07 · Featured: Change Management and Leadership
 - **File name:** leadership-training-qatar-featured-leading-change-1kehcd.webp
 - **Dimensions:** 506×506 px · **Ratio:** 1:1 · **Format:** .webp
 - **Alt text:** A senior manager explains a decision to a colleague
-- **Placement:** §4 card 6 photo; object-position 50% 10%.
+- **Placement:** not on the page (user, 2026-12-15: SVG icon card headers; was §4 card 6); object-position 50% 10%.
 
 ## IMG-08 · Pathways
 - **File name:** leadership-training-qatar-selection-guide-1kehcd.webp

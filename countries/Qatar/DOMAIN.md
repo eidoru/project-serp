@@ -101,7 +101,7 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | section map approved 2026-12-15 |
 | Page title (= H1) | Leadership Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/leadership-training-courses-in-qatar/ |
 | Live post ID | **81405** (publish, title "Leadership Training Courses in Qatar", slug `leadership-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-12, 8 revisions, rawSha `7a3e7a51d5205f6b`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-15); never edited until the user says "push to live" |

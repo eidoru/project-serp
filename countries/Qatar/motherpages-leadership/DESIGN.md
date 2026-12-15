@@ -22,18 +22,22 @@ content area … Plus Jakarta Sans sets the headings and Inter sets the body and
   strip across the content width, overlapping the photo's foot (icons in tinted squares).
 - **Cards:** white, 12–14px corners, 1px `#E6E6EC` border, soft shadow; icon in a 44px tinted rounded square; tag pills
   white with a coloured dot (on photos) or pale-tinted (counts).
+- **Card headers: SVG icons, never photos** (user, 2026-12-15: *"some cards on the mock-ups use images to overlay their
+  header texts. We will use SVG icons for this."*): where a mock-up card has a photo header with text over it (the
+  featured course cards), the header is a tinted panel with a Style D icon and the tag.
 - **Buttons:** maroon solid (white text, 8px corners, arrow), maroon outline; on dark bands white solid + white outline.
 - **Icons:** Lucide-style line icons (1.75 stroke) as the mock-ups draw them, in the shared Style D icon library's
   manner (`shared/icons/`), coloured by the rotation below.
 - **Dropped:** the trust line and all statistics, the brochure band, section numbers, the mock-up's legal footer (Avada:
-  the in-page global footer), the insight cards' arrows.
+  the site-wide KTI global footer, user 2026-12-15), the insight cards' arrows, every Lunch & Learn part (user,
+  2026-12-15).
 
 ## Section looks (from the mock-ups)
 | § | Look |
 |---|---|
 | 1 hero | eyebrow with a small maroon flag mark; H1 in two lines, "Qatar" maroon; bold navy subtitle; buttons; arch photo right; fact strip across its foot |
 | 2 what | copy left (3 paragraphs), 2×2 capability cards right; a grey rounded facts panel (3×2, icons in rotation colours, a hairline between the rows); centred maroon link |
-| 3 featured | grey band; head with the link right; 3×2 photo cards (photo top ~2:1, pill on it, title, line, hairline, audience · level, maroon "View Course →") |
+| 3 featured | grey band; head with the link right; 3×2 cards: a tinted SVG icon header (not the drawn photo, user 2026-12-15) with the area pill, title, line, hairline, audience · level, maroon "View Course →" |
 | 4 catalogue | head with "74 courses across 6 areas" right; accordion rows (tinted icon, area name, count pill in the area's tint, +/−); the open one pale maroon with 3-across white course cards |
 | 5 talks | navy band, pattern right; 3×2 translucent cards (icon in a tinted square, white title, pale line) |
 | 6 needs | white; 2×2 wide cards: tinted icon left, title, maroon talk link with arrow |
