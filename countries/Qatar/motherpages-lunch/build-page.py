@@ -200,14 +200,24 @@ sec("facts", f"""<div class="{x}-wrap {x}-gfd__grid"><div>{eyebrow("At a glance"
 # ================================================================ Get in Touch (form 92480)
 BADGES = [("bolt", V["amberText"], "Fast Response"), ("shield", "#2E8050", "No Obligation"), ("sliders", V["blue"], "Tailored Solutions")]
 NEXT = ["Tell us your goals", "We suggest topics", "Book your lunch session"]   # Tweaks 1 (user, 2026-12-15)
-SIDE = f"""<aside class="{x}-help" aria-label="Contact details"><div class="{x}-help__h"><span class="{x}-help__ic">{art("chat", V["wine"], 30)}</span><h3>We’re Here to Help</h3></div>
-<p>Tell us who’s attending and how much time you have. We’ll suggest topics that fit your team’s goals and schedule.</p>
-<ul class="{x}-det"><li>{ic("phone", 22, sw=1.8)}<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li><li>{ic("mail", 22, sw=1.8)}<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li>
-<li>{ic("globe", 22, sw=1.8)}<a href="{SITE}/" target="_blank" rel="noopener">{S.field("footer domain link text")}</a></li></ul>
-<div class="{x}-proof"><p class="{x}-reply">{ic("clock", 16, sw=2)}We reply within 1 business day</p>
-<p class="{x}-trust">{ic("award", 16, sw=2)}<span><b>1,000+</b> satisfied clients · <b>{NPLUS}</b> lunch talks</span></p></div>
-<div class="{x}-next"><p class="{x}-next__h">What happens next</p><ol>{"".join(f'<li><span>{i}</span>{t}</li>' for i, t in enumerate(NEXT, 1))}</ol></div>
-<p class="{x}-motto">Empowering Potential. Elevating Performance.</p></aside>"""
+# the side card (user, 2026-12-15: "Redesign the side card … Give me 3 options"; picked: "Option B"): a wine head with the
+# reply line, the contact details as tiles, the three steps as a timeline across, the trust line, the motto strip
+HELP_P = "Tell us who’s attending and how much time you have. We’ll suggest topics that fit your team’s goals and schedule."
+PH_A = f'<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a>'
+MAIL_A = '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'
+WEB_T = S.field("footer domain link text")
+WEB_A = f'<a href="{SITE}/" target="_blank" rel="noopener">{WEB_T}</a>'
+STEPS = "".join(f'<li><span>{i}</span>{t}</li>' for i, t in enumerate(NEXT, 1))
+REPLY = f'<p class="{x}-reply">{ic("clock", 16, sw=2)}We reply within 1 business day</p>'
+TRUST = f'<p class="{x}-trust">{ic("award", 16, sw=2)}<span><b>1,000+</b> satisfied clients · <b>{NPLUS}</b> lunch talks</span></p>'
+MOTTO = f'<p class="{x}-motto">Empowering Potential. Elevating Performance.</p>'
+TILES_B = "".join(f'<li><span class="{x}-hb__ic">{ic(i, 20, sw=1.9)}</span><span><small>{lab}</small>{a}</span></li>'
+                  for i, lab, a in (("phone", "Call us", PH_A), ("mail", "Email us", MAIL_A), ("globe", "Visit our website", WEB_A)))
+SIDE_B = f"""<aside class="{x}-help {x}-help--b" aria-label="Contact details"><div class="{x}-hb__top"><span class="{x}-help__ic">{art("chat", V["wine"], 30)}</span><h3>We’re Here to Help</h3>
+<p>{HELP_P}</p>{REPLY}</div>
+<div class="{x}-hb__body"><ul class="{x}-hb__tiles">{TILES_B}</ul>
+<div class="{x}-hb__steps"><p class="{x}-next__h">What happens next</p><ol>{STEPS}</ol></div>{TRUST}</div>{MOTTO}</aside>"""
+SIDE = SIDE_B
 sec("enquire", f"""<div class="{x}-wrap {x}-contact"><div class="{x}-contact__main">{eyebrow("Plan your lunch talk")}<h2 class="{x}-h2">Get in Touch</h2>
 <ul class="{x}-benefits">{"".join(f'<li style="--tone:{c}">{ic(i, 20, sw=1.8)}{t}</li>' for i, c, t in BADGES)}</ul>
 <div class="{x}-form">[forminator_form id="{FORM_ID}"]</div><p class="{x}-note">We use your details only to respond to this enquiry.</p></div>{SIDE}</div>""")
@@ -403,30 +413,42 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-benefits svg{{color:var(--tone)}}
 .mlt-page .mlt-note{{margin:12px 0 0;font-size:14px}}
 .mlt-page .mlt-help{{display:flex;flex-direction:column;padding:36px 38px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}}
-.mlt-page .mlt-help__h{{display:flex;align-items:center;gap:16px}}
 .mlt-page .mlt-help__ic{{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:15px;background:#FBEAF0}}
 .mlt-page .mlt-help h3{{font-size:clamp(24px,2.6cqi,30px)!important;letter-spacing:-.035em}}
 .mlt-page .mlt-help>p{{margin:18px 0 20px;font-size:17px}}
-.mlt-page ul.mlt-det{{margin:0;padding:0;list-style:none}}
-.mlt-page .mlt-det li{{display:flex;align-items:center;gap:16px;margin:0;padding:9px 0;color:var(--wine)}}
-.mlt-page .mlt-det a{{font:600 18px/1.3 var(--bf);color:var(--navy);overflow-wrap:anywhere}}
-.mlt-page .mlt-det a:hover{{color:var(--wine)}}
 /* follow-up (user, 2026-12-15): the reply badge and a trust line under the details (published figures, no stars: Honesty) */
 /* second follow-up (user, 2026-12-15): one proof block (the badge, the stat line under it with the same wine 16px icon,
    aligned with the badge's icon); the card's free height split in three equal gaps: details · proof · next · motto */
-.mlt-page .mlt-proof{{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:auto}}
-.mlt-page .mlt-proof p.mlt-reply{{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border:1px solid #F1DCC0;border-radius:999px;background:linear-gradient(90deg,#FBEAF0,#FDF3E2);font:600 14px/1.3 var(--bf);color:var(--wine)}}
-.mlt-page .mlt-proof p.mlt-trust{{display:flex;align-items:center;gap:8px;margin:0;padding-left:15px;font-size:14px;line-height:1.4;color:var(--muted)}}
 .mlt-page .mlt-trust svg{{flex:none;color:var(--wine)}}
 .mlt-page .mlt-trust b{{font-weight:700;color:var(--navy)}}
 /* What happens next (Tweaks 1, user 2026-12-15): three numbered wine circles, centred in the space between the details and the motto */
-.mlt-page .mlt-next{{margin:auto 0 0;padding:0}}
 .mlt-page .mlt-next__h{{margin:0 0 16px;font:800 13px/1.2 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)!important}}
-.mlt-page .mlt-next ol{{position:relative;display:flex;flex-direction:column;gap:20px;margin:0;padding:0;list-style:none}}
-.mlt-page .mlt-next ol::before{{content:"";position:absolute;left:16px;top:18px;bottom:18px;border-left:2px dashed #EBCFD9}}
-.mlt-page .mlt-next li{{position:relative;display:flex;align-items:center;gap:14px;margin:0;font:600 17px/1.35 var(--bf);color:var(--navy)}}
-.mlt-page .mlt-next li span{{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;font:800 15px/1 var(--hf);box-shadow:0 0 0 4px #fff}}
-.mlt-page .mlt-help>.mlt-motto{{margin:auto 0 0;padding-top:22px;border-top:1px solid var(--line);text-align:center;font:700 16px/1.3 var(--hf);color:var(--wine)}}
+/* the side card (Option B, picked 2026-12-15): a wine head, contact tiles, the steps across, the motto strip */
+.mlt-page aside.mlt-help--b{{padding:0;overflow:hidden}}
+.mlt-page .mlt-hb__top{{padding:26px 30px 24px;background:linear-gradient(135deg,var(--wine),#6E0A29);color:#fff}}
+.mlt-page .mlt-hb__top .mlt-help__ic{{width:48px;height:48px;background:#fff;margin-bottom:12px}}
+.mlt-page .mlt-hb__top h3{{color:#fff!important}}
+.mlt-page .mlt-hb__top>p{{margin:10px 0 16px;font-size:16px;color:#F6DCE5}}
+.mlt-page .mlt-hb__top p.mlt-reply{{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font:600 14px/1.3 var(--bf);color:#fff}}
+.mlt-page .mlt-hb__body{{flex:1;display:flex;flex-direction:column;padding:20px 30px 0}}
+.mlt-page ul.mlt-hb__tiles{{display:grid;gap:8px;margin:0;padding:0;list-style:none}}
+.mlt-page .mlt-hb__tiles li{{display:flex;align-items:center;gap:12px;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s var(--ease),background-color .2s var(--ease)}}
+.mlt-page .mlt-hb__tiles li:hover{{border-color:#EBCFD9;background:#FDF6F8}}
+.mlt-page .mlt-hb__ic{{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:#FBEAF0;color:var(--wine)}}
+.mlt-page .mlt-hb__tiles small{{display:block;font:700 12px/1.2 var(--bf);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+.mlt-page .mlt-hb__tiles a{{font:600 16px/1.3 var(--bf);color:var(--navy);overflow-wrap:anywhere}}
+.mlt-page .mlt-hb__steps{{margin-top:auto;padding-top:20px}}
+.mlt-page .mlt-hb__steps ol{{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}}
+.mlt-page .mlt-hb__steps ol::before{{content:"";position:absolute;left:16.6%;right:16.6%;top:17px;border-top:2px dashed #EBCFD9}}
+.mlt-page .mlt-hb__steps li{{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;text-align:center;font:600 14px/1.3 var(--bf);color:var(--navy)}}
+.mlt-page .mlt-hb__steps li span{{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;font:800 15px/1 var(--hf);box-shadow:0 0 0 5px #fff}}
+.mlt-page .mlt-hb__body p.mlt-trust{{display:flex;align-items:center;justify-content:center;gap:8px;margin:auto 0 0;padding:16px 0;font-size:14px;color:var(--muted)}}
+.mlt-page .mlt-help--b .mlt-trust svg{{color:var(--wine)}}
+.mlt-page .mlt-help--b>.mlt-motto{{margin:0;padding:14px 20px;background:#FBEFF3;text-align:center;font:700 16px/1.3 var(--hf);color:var(--wine)}}
+@container (max-width:960px){{.mlt-page .mlt-hb__steps{{margin-top:0}}}}
+@container (max-width:480px){{.mlt-page .mlt-hb__top{{padding:24px 20px}}.mlt-page .mlt-hb__body{{padding:20px 20px 0}}
+.mlt-page .mlt-hb__steps ol{{grid-template-columns:minmax(0,1fr);gap:14px}}.mlt-page .mlt-hb__steps ol::before{{display:none}}
+.mlt-page .mlt-hb__steps li{{flex-direction:row;text-align:left}}}}
 /* footer */
 {ks.footer_css(x, accent="var(--wine)", accent_dark="var(--wine2)")}
 .mlt-page .mlt-footer{{border-top:1px solid var(--line)}}
@@ -451,7 +473,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-photo{{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:clamp(300px,44cqi,420px);margin:44px -32px 0 18px}}
 }}
 @container (max-width:960px){{
-.mlt-page .mlt-proof,.mlt-page .mlt-next,.mlt-page .mlt-help>.mlt-motto{{margin-top:28px}}
 .mlt-page .mlt-gfd__grid{{grid-template-columns:minmax(0,1fr);gap:32px}}
 .mlt-page ul.mlt-gglass{{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mlt-page .mlt-contact{{grid-template-columns:minmax(0,1fr)}}
@@ -480,7 +501,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-gl__grid>div,.mlt-page .mlt-gl__grid>div:nth-child(even){{padding:12px 0;border-left:0}}
 .mlt-page .mlt-hc{{padding:20px}}
 .mlt-page .mlt-help{{padding:24px 20px}}
-.mlt-page .mlt-det a{{font-size:16px}}
 }}
 @media (prefers-reduced-motion:reduce){{.mlt-page *{{transition:none!important}}}}
 /* fixes after the first save (2026-12-15): [hidden] beats the display rules; the phone strip */
