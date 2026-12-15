@@ -152,7 +152,7 @@ otherwise; note any other answer here with its date.
 | Published figures | the hub (2026-12-15): 232 talks, "60-90 minutes", "Over 100 … topics", +65 6714 6663 (site header); the home page: "500+ Courses", "1,000+ Satisfied clients", "Qatar‑wide", "Onsite, virtual or blended", "Expert-led training", trainers "experts in their own fields". The kit's "30–120 mins", "500+ Organizations Trained" and "50,000+ Professionals Trained" are published nowhere for Qatar |
 | Stand-ins (this page) | hero **90601** `2026/12/lunch-talk-qatar-hero.webp` (1600×1600, a lunch scene); not on the leadership draft 92358 (88721, 87889, 89195, 90156 since Tweaks 7, 2026-12-15) |
 | Final images | the user's hero photo `motherpages-lunch/images/lunch-talks-qatar-hero-5ew91v.webp` (code 5ew91v): since 2026-12-15 (user, after Push 1) the user's new photo, 1200×1200 (`~/Downloads/lunch-talk-qatar-hero.webp`: a lunch meeting by the window, a presenter standing, West Bay behind), in place of the kit's (`~/Downloads/Qatar-Lunch-Kit/Qatar-Lunch-Hero.webp`, 1254×1254, kept there); uploaded by the user 2026-12-15 as media **92860** (alt set); on the page since Stage 4 (2026-12-15), `object-position: 50% 28%` |
-| Featured image · Yoast | live 79516 and draft 92558: featured image **92860** (the hero, Stage 4 2026-12-15; og:image = the hero after the editor save). Before: Draft 92558 (2026-12-15): Yoast title "Lunch & Learn Talks in Qatar", description and keyphrase from the section map, breadcrumb = H1; no featured image (Stage 4) |
+| Featured image · Yoast | live 79516 and draft 92558: featured image **92860** (the hero, Stage 4 2026-12-15; og:image = the hero after the editor save). **Live Yoast title and breadcrumb title "Lunch & Learn Talks in Qatar"** (= the H1; user, 2026-12-15, after Stage 4; until then blank, the site default from the page title). Before: Draft 92558 (2026-12-15): Yoast title "Lunch & Learn Talks in Qatar", description and keyphrase from the section map, breadcrumb = H1; no featured image (Stage 4) |
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
@@ -166,5 +166,8 @@ otherwise; note any other answer here with its date.
   second library option on the draft; H1 "Lunch & Learn Talks in Qatar"; the live page's talk names; the other lunch
   hubs' facts band with Qatar's figures; "Request a Proposal"; form 92480; stand-in 90601 (the user's photo needs
   adjusting); no FAQ, map, testimonials or prices; Plus Jakarta Sans + Inter.
+- 2026-12-15 (user, after Stage 4: *"Yes, match the H1"*): the live page's Yoast title and breadcrumb title = the H1
+  "Lunch & Learn Talks in Qatar" (the product default keeps the live page's own title); the WordPress title stays. A later
+  push copies no Yoast field, so this holds.
 
 ---
