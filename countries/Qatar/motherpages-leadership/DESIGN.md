@@ -97,7 +97,8 @@ mock-ups' rotation accents (by eye; checked ≥ 4.5:1 on white at the build). Go
 
 ## Changed by the user (Tweaks 5, 2026-12-15)
 - **The Qatar panel (§11):** no "Doha, Qatar" pill: the panel opens with its heading, and its bottom is level with the
-  2×2 cards at 1440+.
+  2×2 cards at 1440+ (follow-up: to the pixel; the cards' row gap is the grid's `row-gap`, not a card margin; stats
+  at the top, map + city chips centred in the space left, "Live online" at the foot; map up to 200px).
 - **Pathway cards (§6):** no coloured level foot bar; each course keeps its level chip, and every course in a pathway is
   at that pathway's level. The list rows spread to the shared row height (`align-content: space-between`), so no card
   ends in empty space.

@@ -946,13 +946,13 @@ body:has(.ml-page) #main{padding:0!important}
 /* §11 in Qatar */
 .ml-page .ml-local{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:stretch}
 .ml-page .ml-kways{margin-top:28px}
-.ml-page .ml-kways{row-gap:0}
-.ml-page .ml-kway{display:grid;grid-template-columns:auto minmax(0,1fr);grid-row:span 2;grid-template-rows:subgrid;column-gap:16px;row-gap:0;margin-bottom:20px;padding:20px}
+.ml-page .ml-kways{row-gap:20px}
+.ml-page .ml-kway{display:grid;grid-template-columns:auto minmax(0,1fr);grid-row:span 2;grid-template-rows:subgrid;column-gap:16px;row-gap:0;margin-bottom:0;padding:20px}
 .ml-page .ml-kway>.ml-ic{grid-row:1/span 2;align-self:start}
 .ml-page .ml-kway>span:last-child{display:contents}
 .ml-page .ml-kway h3{margin:0;font-size:17px;font-weight:800}
 .ml-page .ml-kway p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
-.ml-page .ml-place{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:22px 30px;border-radius:20px;background:linear-gradient(150deg,#141B3F 0,#1E295B 100%);color:#D5D8E6}
+.ml-page .ml-place{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;padding:22px 30px;border-radius:20px;background:linear-gradient(150deg,#141B3F 0,#1E295B 100%);color:#D5D8E6}
 .ml-page .ml-place::before{content:"";position:absolute;inset:0;z-index:-1;background-image:@@PATW@@;background-size:88px 88px;opacity:.08;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
 .ml-page .ml-place__h{margin:0;font-family:var(--hf);font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff}
 .ml-page .ml-place__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
@@ -965,12 +965,12 @@ body:has(.ml-page) #main{padding:0!important}
 .ml-page .ml-place__c li{transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
 .ml-page .ml-place__c li.is-hot{background:#E6C27A;border-color:#E6C27A;color:#141B3F}
 .ml-page .ml-place__c li.is-hot svg{color:var(--maroon)}
-.ml-page .ml-place__note{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:#C9CDE0}
+.ml-page .ml-place__note{display:flex;align-items:center;gap:8px;margin:auto 0 0;padding-top:14px;font-size:14px;color:#C9CDE0}
 .ml-page .ml-place__note svg{flex:none;color:#E6C27A}
 /* the map of Qatar (Tweaks 1): gold outline on navy, maroon pins ringed in gold, Doha largest; a pin ↔ its city chip */
-.ml-page .ml-place__geo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:14px}
+.ml-page .ml-place__geo{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:14px 18px;margin-top:14px}
 .ml-page .ml-place__geo .ml-place__c{flex:0 1 auto;flex-direction:column;align-items:flex-start;margin:0}
-.ml-page .ml-qmap{display:block;flex:1 1 190px;min-width:0;max-height:220px;overflow:visible}
+.ml-page .ml-qmap{display:block;flex:1 1 190px;min-width:0;max-height:200px;overflow:visible}
 .ml-page .ml-qmap__land{fill:rgba(255,255,255,.07);stroke:#E6C27A;stroke-width:2.4;stroke-linejoin:round}
 .ml-page .ml-mk{cursor:pointer;outline:0}
 .ml-page .ml-mk__dot{fill:var(--maroon);stroke:#E6C27A;stroke-width:3.5;transition:fill .2s var(--ease),stroke .2s var(--ease)}

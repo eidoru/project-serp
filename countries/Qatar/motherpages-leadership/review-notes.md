@@ -1,5 +1,18 @@
 # Qatar · Leadership mother page · review notes
 
+## Tweaks 5 follow-up 2 · 2026-12-15 · §11 navy card level with the 2×2 cards (sha b150673a37d96c55 → 449b67084b3baeff)
+User: the navy card still ended below the second row of cards. Cause: each `.ml-kway` card had `margin-bottom:20px` (the
+row spacing of the subgrid cards), so the grid's box, and the stretched navy card, ended 20px below the visible cards (the
+round's own check measured the grid's box, not the cards: my mistake). Fix: the gap moves to the grid
+(`.ml-kways{row-gap:20px}`, `.ml-kway{margin-bottom:0}`; card sizes unchanged: 133px at 1440+). The navy card is laid out
+top to bottom: stats at the top (`justify-content:flex-start`), the map + city chips centred in the space left
+(`.ml-place__geo{flex:1 1 auto;align-content:center}`), "Live online" on the bottom padding (`margin:auto 0 0;
+padding-top:14px`); map max-height 220 → 200px, so the card's own content (≈441px) stays below the cards' column
+(465–485px) and never sets the row height. `.ml-local` was already one grid, `align-items:stretch`. Measured (saved page):
+navy bottom − last card bottom = **0px** at 1440/1600/1920/2560; stacked below 1440 (container ≤1060px) at natural
+heights (no overflow). `kti.report` at 7 widths: the known flags only. Found in passing, not changed: the in-page footer's
+"Leadership Training" link (`/leadership-skills-training-courses-workshops-in-Qatar/`) is 404 (lower case too).
+
 ## Tweaks 5 · 2026-12-15 · draft 92358 (sha bb46ba0bcd207f03 → 95f775d3019e189a → b150673a37d96c55)
 Session named Tweaks 5 because the audit log already had a Tweaks 4 (the sessions list had only up to Tweaks 3).
 1. §11 navy map card: the white "Doha, Qatar" pill is gone; the heading moves up to the card's top padding (its 14px top
