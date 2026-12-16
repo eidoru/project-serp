@@ -196,12 +196,12 @@ sec("what", f'''<div class="cr-what"><div class="cr-what__txt">{head("Why corpor
 <p class="cr-more"><a href="{CAT}">Available courses: {N} courses across {NC} categories {I("chev", 18)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS: 6 cards (bare icon · solid tag · problem · line · one real course) + the card band
-probs = [("pen", "leaf", "Write", "Emails and reports are long, and nobody acts on them.", "Write clear, concise messages that get read and acted on.", "Writing Effective Emails"),
-         ("headset", "sky", "Serve", "Complaints are rising and staff don’t know how to respond.", "Give front-line teams the words and calm to turn complaints around.", "Handling Difficult Customers"),
-         ("people", "orange", "Collaborate", "Teams work in silos and pass problems between them.", "Improve how teams share information, plan and solve problems.", "Teamwork Communication"),
-         ("clock", "purple", "Organise", "Everyone is busy, yet deadlines still slip.", "Build habits for planning, prioritising and finishing what matters.", "Personal Productivity"),
-         ("scales", "magenta", "Resolve", "Tension between colleagues is draining the team.", "Handle disagreement early, fairly and constructively.", "Dealing with Workplace Conflict"),
-         ("crown", "leaf", "Lead", "Strong performers were promoted but have never managed.", "Build the confidence to delegate, give feedback and lead a team.", "Learning to Lead")]
+probs = [("pen", "leaf", "Write", "Emails are long and nobody acts on them.", "Write clear, concise messages that get read and acted on.", "Writing Effective Emails"),
+         ("headset", "sky", "Serve", "Staff struggle to handle complaints well.", "Give front-line teams the words and calm to turn complaints around.", "Handling Difficult Customers"),
+         ("people", "orange", "Collaborate", "Teams work in silos and pass problems on.", "Improve how teams share information, plan and solve problems.", "Teamwork Communication"),
+         ("clock", "purple", "Organise", "Busy people still miss their deadlines.", "Build habits for planning, prioritising and finishing what matters.", "Personal Productivity"),
+         ("scales", "magenta", "Resolve", "Colleague tension is draining the team.", "Handle disagreement early, fairly and constructively.", "Dealing with Workplace Conflict"),
+         ("crown", "leaf", "Lead", "New managers have never led a team.", "Build the confidence to delegate, give feedback and lead a team.", "Learning to Lead")]
 def prob(i, t, g, p, l, c):
     return (f'<li class="klw-card cr-prob"{cv(t)}>{bic(i, t, 44)}{tag(g, t, up=True)}<h3>{p}</h3><p>{l}</p>'
             + ext(C(c)["url"], f'<span>View relevant course</span> {I("arrow", 16)}', "cr-go cr-prob__go").replace("<a ", f'<a title="{c} Training Course in {COUNTRY}" ', 1) + "</li>")
@@ -219,7 +219,7 @@ feat = [("pen", "leaf", "Business Writing", "Clear, concise writing that gets re
 def fcard(i, t, c, l, a):
     k = cat_of(c)
     inner = (f'{bic(i, t, 52)}{tag(k["short"], t, up=True)}<b class="cr-fc__t">{c}</b><small class="cr-fc__l">{l}</small>'
-             f'<span class="cr-fc__m"><span>{SD("id-badge", t, 18)}{a}</span><span>{SD(k["icon"], k["tone"], 18)}{k["short"]}</span></span>'
+             f'<span class="cr-fc__m"><span>{SD("id-badge", t, 18)}{a}</span><span>{SD("monitor", t, 18)}Onsite or online</span></span>'
              f'<span class="cr-go cr-fc__go">View Course {I("arrow", 16)}</span>')
     return "<li>" + link(C(c)["url"], inner, "klw-card cr-fc", t).replace("<a ", f'<a title="{c} Training Course in {COUNTRY}" ', 1) + "</li>"
 sec("featured", head("Start here", "Popular Corporate Training Courses", f"Six of our most requested corporate training courses in {COUNTRY}, for every team.")
@@ -318,7 +318,7 @@ apps = [("gears", "sky", "Operations", ["Run meetings and processes that work", 
 sec("applications", head("On the job", "Where These Skills Get Used at Work", f"How corporate training shows up across the functions of a typical organisation in {COUNTRY}.")
     + '<ul class="cr-g3 cr-apps">' + "".join(f"<li class='klw-card cr-app'{cv(t)}><div class='cr-app__h'>{bic(i, t, 40)}<h3>{nm}</h3></div><ul>"
                                     + "".join(f"<li>{LI('tick', 20, TONE['leaf'], None, '#fff')}<span>{x}</span></li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps) + "</ul>"
-    + crow("Training for every team.", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
+    + gband("briefcase", "Training for every team.", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
 
 # ================================================================ §11 COSTA RICA CONTEXT: the photo left, as tall as the right; 4 point cards 2 × 2 + 2 fact cards
 local = [("chart", "orange", "Industry-relevant examples", "Scenarios matched to your sector and your teams’ daily work."),
@@ -328,7 +328,7 @@ local = [("chart", "orange", "Industry-relevant examples", "Scenarios matched to
 assert all(x in CITIES for x in ("San José", "Alajuela", "Cartago", "Heredia", "Liberia"))
 lfacts = [("book", str(N), f"courses in {NC} categories"), ("map-pin", str(len(CITIES)), f"places across {COUNTRY}, onsite or online")]
 sec("local", head(f"In {COUNTRY}", f"Corporate Training in the {COUNTRY} Context", f"Corporate training courses for organisations across {COUNTRY}, delivered onsite at your premises or live online.")
-    + f'''<div class="cr-local"><div class="cr-local__ph" data-img="IMG-02">{pic("IMG-02", "50% 50%")}</div>
+    + f'''<div class="cr-local"><div class="cr-local__ph" data-img="IMG-02">{pic("IMG-02", "90% 56%")}</div>
 <div class="cr-local__r"><ul class="cr-lpts">{"".join(f'<li class="klw-card"{cv(t)}>{chip(i, t, "cr-tile")}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local)}</ul>
 <ul class="cr-lfacts">{"".join(f'<li class="klw-card"{cv(t_)}>{chip(i, t_, "cr-fi")}<span><b>{a}</b>{b}</span></li>' for (i, a, b), t_ in zip(lfacts, ("leaf", "sky")))}</ul></div></div>''')
 
@@ -338,9 +338,9 @@ dsteps = [("book", "magenta", "Understand", "Learn your goals, your people and t
           ("lectern", "purple", "Learn", "Practical tools and frameworks from an experienced facilitator."),
           ("gears", "orange", "Practise", "Role plays, discussion and exercises to try the skills safely."),
           ("signpost", "sky", "Apply", "Each participant leaves with an action plan for their work.")]
-expect = ["Facilitators with real-world experience", "Interactive exercises and discussion", "Practical tools, templates and frameworks",
-          "Course materials to keep", "Examples drawn from your own workplace", f"Onsite in {COUNTRY} or live online",
-          "A personal action plan for the workplace", "A reply within 1 working day"]
+expect = ["Facilitators with real-world workplace experience", "Interactive exercises, discussion and practice", "Practical tools, templates and frameworks",
+          "Course materials to keep and use afterwards", "Examples and cases drawn from your own workplace", f"Delivered onsite in {COUNTRY} or live online",
+          "A personal action plan for your own work", "A reply to your enquiry within 1 working day"]   # Tweaks 1 (user): every item on two lines
 def stepcards(items, cls):
     return (f'<ol class="cr-dsteps {cls}">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 44)}<h3>{nm}</h3><p>{d}</p>'
             + (f'<span class="cr-dsteps__arr" aria-hidden="true">{I("arrow", 20)}</span>' if k < len(items) - 1 else "") + "</li>" for k, (i, t, nm, d) in enumerate(items)) + "</ol>")
@@ -380,7 +380,7 @@ def stdbox(title, icon, t, k, items, tick, d):
 sec("custom", head("Standard vs customised", "Standard Framework. Customised Delivery.", "Every course keeps a proven core; the examples, depth and focus are shaped around your organisation.")
     + f'<div class="cr-std">{stdbox("What Stays Standard", "clipboard", "leaf", "s", std, TONE["leaf"], "#EAF5EC")}{stdbox("What We Customise", "pen", "magenta", "c", cus, "#9AAE2E", "#FBEFF6")}</div>'
     + stepcards(ways, "cr-ways")
-    + crow("Need a programme built around your organisation?", f"See how we customise corporate training for teams in {COUNTRY}.", "Discuss Customised Training", CUSTOM))
+    + gband("gears", "Need a programme built around your organisation?", f"See how we customise corporate training for teams in {COUNTRY}.", "Discuss Customised Training", CUSTOM))
 
 # ================================================================ §15 FACILITATORS: 6 cards in a row (icon · 2-line title · line) + the band with the hills
 crit = [("cap", "leaf", "Subject|Expertise", "Deep knowledge of the course topic and good practice."),
@@ -463,7 +463,7 @@ def faq(k, q, a):
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("FAQ", "Questions Companies Ask About Corporate Training", f"Quick answers to common questions about our corporate training in {COUNTRY}, from course options to delivery.")
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
-    + crow("Still have a question?", "Our team will help you choose the right course and format.", "Ask a Question", CONTACT),
+    + gband("chat", "Still have a question?", "Our team will help you choose the right course and format.", "Ask a Question", CONTACT),
     "klw-sec mc-faqsec")
 
 # ================================================================ §21 CTA: deep green, the copy left, BG-01 on the right fading into the green (U27), white + outline buttons (no arrows, U32), the 4 service points
@@ -572,9 +572,38 @@ OWN = r"""
  .mc-page .mc-list{grid-auto-columns:100%}
  .mc-page .mc-dpager{flex-direction:column;gap:6px}
  .mc-page .mc-status{text-align:center}}
+/* ---------------------------------------------------------------- Tweaks 1 (user, 2026-12-16; review-notes.md) */
+/* 1 · the hero photo never crops anyone: over 1100px the box is never taller than the photo's own shape (height =
+   min(the hero, width / 2.33)), so its whole width always shows; the left fade 45% long (U27) so the first person stays
+   clear, a soft foot when the box ends above the hero's foot; the box starts 20px right of the H1 (the wrap's left edge
+   + the H1's width, ≈ 10.1 × its clamp(34px,3.5cqw,50px) size: kti.layoutAt headingOverPhoto); 768–1100px a banner over
+   the copy, the whole photo, no fade */
+@container klw (min-width:1101px){
+ .mc-page .cr-hero__ph{--phw:min(60cqw,calc(100cqw - max(24px,50cqw - 596px) - min(35.5cqw,506px) - 20px));width:var(--phw);bottom:auto;height:min(100%,calc(var(--phw) / 2.33));-webkit-mask-image:linear-gradient(90deg,@FADE@),linear-gradient(180deg,#000 calc(100% - 110px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,@FADE@),linear-gradient(180deg,#000 calc(100% - 110px),transparent);mask-composite:intersect}
+ .mc-page .cr-hero__ph img{object-position:100% 40%!important}}
+@container klw (min-width:768px) and (max-width:1100px){
+ .mc-page .cr-hero__ph{position:relative;inset:auto;width:auto;height:auto;margin:0 24px 28px;aspect-ratio:7/3;border-radius:16px;overflow:hidden;-webkit-mask-image:none;mask-image:none}
+ .mc-page .cr-hero__ph img{object-position:100% 40%!important}
+ .mc-page .cr-hero__copy{max-width:680px}}
+/* 2 · problem headings: two lines (the copy is shorter) */
+/* 3–4 · popular courses: every card the same size; the line sits right under the title (no shared title row), the
+   audience | delivery row and View Course at the foot */
+.mc-page .cr-fcs{grid-auto-rows:1fr;row-gap:16px}
+.mc-page .cr-fcs>li{display:flex;grid-row:auto;grid-template-rows:none;margin:0}
+.mc-page .cr-fc{grid-row:auto;grid-template-rows:auto auto auto 1fr auto;width:100%;box-sizing:border-box}
+.mc-page .cr-fc__m{align-self:end;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mc-page .cr-fc__m>span{white-space:nowrap}
+@container klw (max-width:420px){.mc-page .cr-fc{grid-template-rows:none}}
+/* 6 · the §11 photo framed on the three people: they stand at 59–80% of its width, so the crop sits at 90% and the
+   photo is drawn 1.4× from the box centre (still sharper than 1:1 at every width) */
+.mc-page .cr-local__ph img{transform:scale(1.4);transform-origin:50% 56%}
+/* 7 · what you can expect: every item on two lines (one measure, balanced) */
+.mc-page .cr-expect li span{max-width:25ch;text-wrap:balance}
 """
 for k_, v_ in DIR.items():
     OWN = OWN.replace(f"@{k_}@", v_)
+FADE = ",".join(f"rgba(0,0,0,{(x := k / 13) ** 3 * (6 * x * x - 15 * x + 10):.3f}) {45 * x:.1f}%" for k in range(14))   # smootherstep, solid at 45% (U27)
+OWN = OWN.replace("@FADE@", FADE)
 assert "@" not in re.sub(r"@container", "", OWN), "a DIR value left"
 
 JS = r"""<script>

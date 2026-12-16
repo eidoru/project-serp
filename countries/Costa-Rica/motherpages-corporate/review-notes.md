@@ -38,3 +38,16 @@ Still open (defaults stand until the user says otherwise):
 2. Stand-ins 8200 / 8201 / 8224 until Stage 4 (Q4).
 3. Card bands: five (§3 · §6 · §9 · §13 · §15); §10, §14, §20 plain rows (Q7). Alternative: bands everywhere, as the leadership page.
 4. At the push: the live hub keeps its title, slug and Yoast title; takes the draft's description, keyphrase and breadcrumb title (Q10).
+
+## Tweaks 1, 2026-12-16 (in session *MP Corporate Training · 2 Build + review*; 9 marked elements, reference given: the Columbia lunch hub's hero)
+| # | User | Done |
+|---|---|---|
+| 1 | "Fix the hero image placement in different resolutions. It looks cropped" | the photo's whole width always shows (no new image needed): over 1100px the box is at most width / 2.33 tall (the photo's shape) and starts 20px right of the H1; left fade 45% (U27) so the woman stays clear, a 110px soft foot; 768–1100px a 7:3 banner over the copy; checked at 1024 / 1180 / 1440 / 1920: all four people in full |
+| 2 | "Header titles should be 2 lines only" (§3) | the six problems shortened (≤ 41 characters): 2 lines at 375 / 768 / 1024 / 1180 / 1440 / 1920 |
+| 3–4 | "Fix the card size" · "Allow description to sit below the header" (§4) | every card the same height (255px from 1180 up); the line 6px under the title (no shared title row, so U14 gives way here on the user's word); the meta row audience · "Onsite or online" on one line (the category stays in the tag) |
+| 5, 8, 9 | "Card band" (§10, §14, §20) | the plain rows are card bands, as on the leadership page (Q7 settled: bands everywhere, like 7330) |
+| 6 | "Fix the placement of the image to focus on the people" (§11) | crop at 90% 56%, drawn 1.4× from the centre: the three people centred and larger at every width |
+| 7 | "2 lines always for all items" (§12) | 8 items of similar length on a 25ch balanced measure: 2 lines each at every width |
+
+Checks: `check-page.py --no-form` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 clean but the phone category row that
+scrolls on purpose (a first pass flagged `headingOverPhoto` at 1440 and 1920: fixed by the box's start).

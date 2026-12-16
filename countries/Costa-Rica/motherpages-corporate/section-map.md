@@ -96,7 +96,7 @@ plain centred rows (Q7).
 5. **Photos:** **3**, the leadership page's slots (hero, §11, CTA); the checklist's 2 predate that page.
 6. **Formats (§13):** **the checklist's rows**, lunch & learn **60–90 minutes** (the lunch hub's own figure) instead of the
    leadership page's 5-day row.
-7. **Card bands:** **five, by the product's rule U39** (§3 · §6 · §9 · §13 · §15), or all eight as the leadership page
+7. **Card bands:** settled at Tweaks 1 (user, 2026-12-16: "Card band" on §10, §14 and §20): **all eight, as the leadership page**. Was: **five, by the product's rule U39** (§3 · §6 · §9 · §13 · §15), or all eight as the leadership page
    (its own exception, user 2026-12-16: *every centred row a band*, on that page).
 8. **Enquiry form:** **none**, as the leadership page (no form imported); every enquiry button opens `/contact/` in a new
    tab. Alternative: a "Corporate Enquiry (Costa Rica)" Forminator form and an enquiry section before the CTA.

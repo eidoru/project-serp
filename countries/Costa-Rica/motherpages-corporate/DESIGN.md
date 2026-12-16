@@ -19,6 +19,10 @@ Written at Stage 1 (2026-12-16). The current look only. No mock-ups: the look is
   the card numbers and arrows; the category icons in deep green), category chips, the related row of three (§19), scroll offsets. Before
   naming an own `mc-` class, grep the leadership builder for the same name with `ml-` (Mauritius' coral-line lesson).
 - **No form, no map.** Every enquiry button → `/contact/` (194), new tab. The site's own footer.
+- **Tweaks 1 (user, 2026-12-16), own layer:** card bands in all eight places, as the leadership page (§10, §14, §20 too); the
+  hero photo always shows its whole width (over 1100px the box is at most width / 2.33 tall and starts right of the H1,
+  left fade 45%; 768–1100px a 7:3 banner over the copy); §4 cards one size, the line right under the title, meta audience ·
+  "Onsite or online"; §11 photo at 90% 56% drawn 1.4×; §3 headings and §12 items two lines each.
 
 ## Build values (read by `build-page.py`)
 Written at Stage 2 from the leadership page's `VARS` / `ROT` (its `DESIGN.md` → Build values), plus this page's own
