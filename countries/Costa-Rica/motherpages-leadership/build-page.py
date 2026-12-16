@@ -357,9 +357,11 @@ CC_ICON = {'Foundations of Leadership': 'book',
 assert set(CC_ICON) == set(COURSES) and all(v in ca.ICONS for v in CC_ICON.values())
 CC_N = [0]
 def ccourse(c, t, ai):
-    CC_N[0] += 1
-    pal = ca.palette(_mix(TONE[t], "#FFFFFF", .16), _mix(TONE[t], "#FFFFFF", .42), glyph=TONE[t], glyph2=_mix(TONE[t], "#FFFFFF", .55))
-    art = f'<div class="kca">{ca.svg(CC_ICON[c["name"]], pal, "waves", uid=f"kcc{CC_N[0]}")}</div>'
+    # Tweaks 7 (user, 2026-12-16: "increase the height of the SVG banner. Please use a simple banner"): a plain tint of the
+    # area's colour with the course's icon (no scene), 120px high
+    lo, hi = _mix(TONE[t], "#FFFFFF", .10), _mix(TONE[t], "#FFFFFF", .22)
+    art = (f'<span class="cr-ban" style="background:linear-gradient(160deg,{hi} 0,{lo} 100%)">'
+           f'{LI(CC_ICON[c["name"]], 64, TONE[t], _mix(TONE[t], "#FFFFFF", .55), _mix(TONE[t], "#FFFFFF", .16))}</span>')
     return ("<li>" + ext(c["url"], f'{art}<span class="cr-cc__b"><b>{c["name"]}</b><small>{c["line"]}</small><em>View Course {I("arrow", 16)}</em></span>', "klw-card cr-cc")
             .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}"{cv(t)} ', 1) + "</li>")
 acc = "".join(f'''<div class="cr-acc__it{" is-open" if k == 0 else ""}"{cv(t)}><h3 class="cr-acc__hh"><button type="button" class="cr-acc__h" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="ml-area{k + 1}"><span class="cr-acc__ic"><span class="cr-acc__off">{SD(i, t, 30)}</span><span class="cr-acc__on">{LI(i, 30, "#FFFFFF", "#9FD8B4", "#00543E")}</span></span><span class="cr-acc__t">{a["name"]}</span><span class="cr-acc__n">{len(a["courses"])} Courses</span><span class="cr-acc__chev">{I("chev", 22)}</span></button></h3>
@@ -1594,6 +1596,15 @@ body:has(.ml-page){overflow-x:clip}
 /* 5 · the CTA's service bar: lower, and closer to the buttons */
 .ml-page .cr-servbar{margin-top:32px}
 .ml-page .cr-serv li{padding-top:14px;padding-bottom:14px}
+/* ---------------------------------------------------------------- Tweaks 7 (user, 2026-12-16: course cards: 2-line lines, a taller simple banner, every card) */
+.ml-page .cr-ban{flex:none;display:grid;place-items:center;height:120px;border-bottom:1px solid color-mix(in srgb,var(--c) 14%,#fff)}
+.ml-page .cr-ban .cr-li{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--c) 22%,transparent))}
+.ml-page .cr-cc{height:268px}
+.ml-page .cr-cc__b small{min-height:3em}
+/* the cards stay about 280px wide or more, so every line keeps to 2 lines: 3 across below 1300px, 2 below 1000px, 1 below 700px */
+@container klw (max-width:1300px){.ml-page .cr-acc__g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container klw (max-width:1000px){.ml-page .cr-acc__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:700px){.ml-page .cr-acc__g{grid-template-columns:minmax(0,1fr)}.ml-page .cr-cc{height:auto}.ml-page .cr-cc__b small{min-height:0}}
 """
 
 JS = r"""<script>

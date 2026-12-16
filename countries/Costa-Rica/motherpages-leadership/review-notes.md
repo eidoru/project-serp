@@ -1,5 +1,17 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 7 · the course cards (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+User: *"Each card's description must only wrap to 2 lines only. And increase the height of the SVG banner. Please use a simple
+banner. Apply this to all instances."* Draft 11209 106dac62c4a1928a → 8f7c5d27b1bd21fb → **2013e6e3774ac2ee** (the builder
+re-pasted); live 7330 untouched. `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1100 / 1440 / 1920: clean but for the
+known §11 findings (Tweaks 4).
+- **Lines:** all 42 course lines shortened in `course-catalogue.md` (the build's source), about 50 characters each: 2 lines on
+  every card at 1920, 1440, 1120 and 768 (measured).
+- **Banner:** 92 → 120px, simple: a plain tint of the area's colour with the course's own icon (no scene, no pattern).
+- **Columns:** 4 across only above 1300px, 3 below, 2 below 1000px, 1 below 700px, so a card is never narrower than about
+  280px and the lines stay 2 lines; on phones the card height follows its text. Cards 268px.
+- The related-topic banners (§19) keep their Tweaks 5 design (not named in the request).
+
 ## Tweaks 6 · five points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 Draft 11209 d75238f53bafa194 → cd307d1c9f6c08ec → **106dac62c4a1928a** (the builder re-pasted); live 7330 untouched.
 `kti.layoutAt` (preview, signed in) at 5 widths: clean but for Tweaks 4's intended `textStarts .cr-lpts 21px`.
