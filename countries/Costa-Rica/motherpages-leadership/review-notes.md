@@ -12,6 +12,15 @@ banners → their Tweaks 5 pastel design (the simple Tweaks 7 banner is on the c
 Signed off again after Tweaks 8: 2026-12-16 (user: "Signed off. Proceed to the new session.", answering "Start a new session for
 the push?") · draft 11209 sha **f686ac88ade42357**; the push runs in the next session.
 
+## Tweaks 9 · §16 logos whole (2026-12-16, session *MP Leadership Training · Tweaks 9*)
+User: *"§16: the review logos are clipped (img 100×100 in a 92×64 box): show each logo whole, at every width"*. Saved on
+**live 7330** (the draft is in the trash): f686ac88ade42357 → **da26224fec70f9b6**, `kti.elFlush`. The three logo files are
+200 × 200 with the artwork across the full width (SIM, Global PSA: columns 0–199) and white above and below (rows 49–142 at
+most), so the 100px image lost its sides in the 92px box. Now the image is 86 × 60 inside the 92 × 64 box, `object-fit:
+cover`: the whole artwork shows (only white margin is cut), as large as the box allows. The box is fixed size, so the same at
+every width; measured inside the box on the live page. `kti.report` at 320 / 375 / 768 / 1440 / 1905 (signed in): clean but
+the known §11 `textStarts .cr-lpts 21px`. Builder line changed too. Sorted as one-off (a fix of the build's own sizing).
+
 ## Tweaks 8 · after the sign-off (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 User: *"Add a 1 line description"* (the CTA's service points). Draft 11209 2013e6e3774ac2ee → **f686ac88ade42357**; live 7330
 untouched, still not pushed. Each point now has its title and a one-line description under it: Fast Response "A reply within 1

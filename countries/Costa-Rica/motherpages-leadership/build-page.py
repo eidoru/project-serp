@@ -1457,7 +1457,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .cr-rv__q{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 .ml-page .cr-rv blockquote{color:#0b1b2b}
 .ml-page .cr-rv__logo{width:92px;height:64px}
-.ml-page .cr-rv__logo img{width:100px;height:100px;max-width:none;max-height:none;object-fit:contain}
+.ml-page .cr-rv__logo img{width:86px;height:60px;max-width:none;max-height:none;object-fit:cover}   /* whole logo: the files are 200 × 200 with the artwork full width, white above and below */
 .ml-page .cr-rv__by b{display:block;font-size:15px;line-height:1.35;color:#0b1b2b}
 
 /* §17 training in practice: a deep-green head with a big Style D icon, the pill and the title (the mock-ups' photo heads, Q4) */
