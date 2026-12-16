@@ -433,12 +433,27 @@ cus = ["Case studies and examples from your industry", "Role plays based on your
 ways = [("funnel", "maroon", "Contextualise", "Your business context and challenges"), ("id-badge", "blue", "Personalise", "Your people, roles and experience"),
         ("map-pin", "green", "Localise", f"{COUNTRY}’s workplaces and culture"), ("target", "amber", "Align", "Your strategy and current initiatives"),
         ("column-chart", "purple", "Measure", "The outcomes and measures you choose")]
+# Tweaks 7–8 (user, 2026-12-16: "Find me a diff design (Give me 3 options)", then "I can't see the options in the draft"): the three
+# options stacked on the draft, each with a temporary label, until the user picks one (then only that one stays, unlabelled)
+TICK = I("tick", 20)
+def _opt(k, name, body):
+    return f'<div class="mc-sxopt"><p class="mc-sxlbl">Option {k} · {name}</p>{body}</div>'
+STD_OPTIONS = (
+    _opt("A", "Split panel", f'<div class="mc-sxa"><div><h3>{tile("book", "blue", 24)}<span><small>The frame</small>What stays standard</span></h3><ul>'
+         + "".join(f"<li>{TICK}<span>{x}</span></li>" for x in std) + '</ul></div><span class="mc-sxa__plus" aria-hidden="true">+</span>'
+         f'<div><h3>{tile("toggle", "maroon", 24)}<span><small>Your version</small>What we customise</span></h3><ul>'
+         + "".join(f"<li>{TICK}<span>{x}</span></li>" for x in cus) + "</ul></div></div>")
+    + _opt("B", "Paired rows", '<div class="mc-sxb"><p class="mc-sxb__h"><span>Stays standard</span><span></span><span>Customised for you</span></p><ul>'
+           + "".join(f'<li><span>{TICK}{a}</span><i aria-hidden="true">→</i><span>{TICK}{b}</span></li>' for a, b in zip(std, cus)) + "</ul></div>")
+    + _opt("C", "Foundation + layer", '<div class="mc-sxc"><div><small>The foundation</small><h3>What stays standard</h3><ul>'
+           + "".join(f"<li>{TICK}<span>{x}</span></li>" for x in std) + '</ul></div><div><small>Your layer on top</small><h3>What we customise</h3><ol>'
+           + "".join(f"<li>{x}</li>" for x in cus) + "</ol></div></div>"))
 def stdbox(title, icon, t, items):
     return (f'<div class="mc-card mc-std{tc(t)}"><p class="mc-std__h">{tile(icon, t, 24)}<b>{title}</b></p><ul>'
             + "".join(f'<li>{I("tick", 20)}<span>{x}</span></li>' for x in items) + "</ul></div>")
 sec("custom", head("Programme design", "Standard or customised training?",
         "Proven frameworks stay the same; the examples, activities and focus change to fit your organisation.", center=True)
-    + f'<div class="mc-g2 mc-stds">{stdbox("What stays standard", "book", "blue", std)}{stdbox("What we customise", "toggle", "maroon", cus)}</div>'
+    + STD_OPTIONS
     + '<ul class="mc-ways">' + "".join(f'<li class="t-{t}">{I(i, 26)}<b>{a}</b><span>{b}</span></li>' for i, t, a, b in ways) + "</ul>"
     + band("toggle", "Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss Customised Training", CUSTOM))
 
@@ -560,13 +575,15 @@ sec("faq", head("Frequently asked questions", f"Common questions about corporate
     "mc-section mc-band-grey")
 
 # ================================================================ §21 CTA (maroon band, BG-01 faint under it + the pattern; centred)
-pts = [("book", f"{N} courses in {NC} categories"), ("target", "Practical and relevant"), ("medal", "Experienced facilitators")]
+pts = [("book", f"{N} courses in {NC} categories"), ("target", "Practical and relevant"), ("medal", "Experienced facilitators"),
+       ("map-pin", f"Onsite or online in {COUNTRY}")]   # the 4th: Tweaks 8 (user: "Add one more")
 H.append(f'''<section id="mc-cta" class="mc-cta"><div class="mc-cta__bg" data-img="BG-01">{pic("BG-01", "mc-cta__img")}</div>
 <div class="mc-wrap mc-cta__in"><p class="mc-eye">Corporate training in {COUNTRY}</p>
 <h2 class="mc-h2">Build a more capable team across {COUNTRY}</h2>
 <p class="mc-cta__p">Tell us what your people need to do better, and we’ll recommend the courses, format and duration that fit your team.</p>
 <div class="mc-btns"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div>
-<ul class="mc-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul></div></section>''')   # the service strip removed (Tweaks 5, user 2026-12-16: "Remove this")  # Tweaks 7: the points moved under the buttons, a strip on the band's bottom edge
+</div>
+<div class="mc-cta__bar"><ul class="mc-wrap mc-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul></div></section>''')   # Tweaks 8: the bar spans the page width, its cells the content width   # the service strip removed (Tweaks 5, user 2026-12-16: "Remove this")  # Tweaks 7: the points moved under the buttons, a strip on the band's bottom edge
 
 # ================================================================ §22 FOOTER: the KTI global footer in the page (Avada), the home page's details (DOMAIN.md → Footer details)
 FCATS = [(c, f"{SITE}/{s}-training-courses-in-qatar/") for c, s in [
@@ -734,6 +751,65 @@ OWN = r"""
 .mc-page .mc-cta .mc-cta__pts li{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 16px;font-size:16px;font-weight:600;color:#fff;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .mc-page .mc-cta .mc-cta__pts li+li{border-left:1px solid rgba(255,255,255,.18)}
 @container (max-width:767px){.mc-page .mc-cta .mc-cta__in>.mc-cta__pts{grid-template-columns:minmax(0,1fr)}.mc-page .mc-cta .mc-cta__pts li{justify-content:flex-start;padding:14px 18px}.mc-page .mc-cta .mc-cta__pts li+li{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
+/* Tweaks 8 (user, 2026-12-16) */
+/* §21 four points; the bar spans the page width on the band's bottom edge, the cells keep to the content width */
+.mc-page .mc-cta__bar{position:relative;margin-top:48px;border-top:1px solid rgba(255,255,255,.18);background:rgba(74,14,36,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 auto;padding-top:0;padding-bottom:0;list-style:none;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mc-page .mc-cta .mc-cta__bar li{flex-direction:column;gap:8px;padding:18px 8px;font-size:15.5px;white-space:nowrap}
+.mc-page .mc-cta .mc-cta__bar li+li{border-left:1px solid rgba(255,255,255,.18)}
+@container (max-width:1060px){.mc-page .mc-cta .mc-cta__bar li{flex-direction:row;gap:12px;padding:18px 12px}.mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-page .mc-cta .mc-cta__bar li:nth-child(3){border-left:0}.mc-page .mc-cta .mc-cta__bar li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}}
+@container (max-width:600px){.mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{grid-template-columns:minmax(0,1fr)}.mc-page .mc-cta .mc-cta__bar li{justify-content:flex-start;padding:14px 0}.mc-page .mc-cta .mc-cta__bar li+li{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
+/* §20 FAQ, a new look ("Change the look"): each question its own white card, the number in a tinted tile, the plus in a round
+   button; the open one in maroon */
+.mc-page .mc-fg--plain{display:grid;gap:12px}
+.mc-page .mc-fg--plain>.mc-faq,.mc-page .mc-fg--plain>.mc-faq:last-child{margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.mc-page .mc-fg--plain>.mc-faq:hover{border-color:color-mix(in srgb,var(--maroon) 25%,#fff)}
+.mc-page .mc-fg--plain>.mc-faq summary{min-height:0;padding:12px 14px 12px 12px}
+.mc-page .mc-fg--plain .mc-faq__n{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--tMaroon);color:var(--maroon);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.mc-page .mc-fg--plain .mc-pm{width:32px;height:32px;border-radius:50%;background:var(--band);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.mc-page .mc-fg--plain .mc-pm::before,.mc-page .mc-fg--plain .mc-pm::after{left:9px;right:9px;top:15px}
+.mc-page .mc-fg--plain>.mc-faq[open]{border-color:color-mix(in srgb,var(--maroon) 40%,#fff);box-shadow:0 16px 30px -20px rgba(122,23,55,.5)}
+.mc-page .mc-fg--plain>.mc-faq[open] .mc-faq__n,.mc-page .mc-fg--plain>.mc-faq[open] .mc-pm{background:var(--maroon);color:#fff}
+.mc-page .mc-fg--plain .mc-faq__a{padding:0 20px 18px 62px}
+@container (max-width:600px){.mc-page .mc-fg--plain .mc-faq__a{padding:0 16px 16px}}
+/* §14 the three options (temporary, until the user picks one) */
+.mc-page .mc-sxopt{margin-top:40px}
+.mc-page .mc-sxlbl{display:inline-block;margin:0 0 -16px;padding:4px 12px;border:1px dashed var(--maroon);border-radius:99px;background:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon)}
+.mc-page .mc-sxa{display:grid;grid-template-columns:1fr 1fr;position:relative;margin-top:32px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh);overflow:hidden}
+.mc-page .mc-sxa>div{padding:30px 36px}
+.mc-page .mc-sxa>div:last-of-type{background:var(--tMaroon)}
+.mc-page .mc-sxa h3{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:20px;font-weight:800;color:var(--n)}
+.mc-page .mc-sxa small,.mc-page .mc-sxc small{display:block;margin-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.mc-page .mc-sxa ul,.mc-page .mc-sxb ul,.mc-page .mc-sxc ul,.mc-page .mc-sxc ol{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.mc-page .mc-sxa li,.mc-page .mc-sxc ul li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--n)}
+.mc-page .mc-sxa li svg{flex:none;margin-top:2px;color:var(--blue)}
+.mc-page .mc-sxa>div:last-of-type li svg{color:var(--maroon)}
+.mc-page .mc-sxa__plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#fff;font:800 28px/1 var(--hf);box-shadow:0 0 0 6px #fff}
+.mc-page .mc-sxb{margin-top:32px}
+.mc-page .mc-sxb__h,.mc-page .mc-sxb li{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center}
+.mc-page .mc-sxb__h{margin:0 0 12px;padding:0 22px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.mc-page .mc-sxb__h span:first-child{color:var(--blue)}
+.mc-page .mc-sxb__h span:last-child{color:var(--maroon)}
+.mc-page .mc-sxb ul{gap:10px}
+.mc-page .mc-sxb li{padding:13px 22px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--sh);font-size:15.5px;color:var(--n)}
+.mc-page .mc-sxb li>span{display:flex;gap:10px;align-items:center}
+.mc-page .mc-sxb li>span svg{flex:none;color:var(--blue)}
+.mc-page .mc-sxb li>span:last-child svg{color:var(--maroon)}
+.mc-page .mc-sxb li>i{justify-self:center;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tMaroon);color:var(--maroon);font-style:normal;font-weight:800}
+.mc-page .mc-sxc{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;margin-top:40px}
+.mc-page .mc-sxc>div:first-child{padding:34px 64px 34px 36px;border-radius:16px;background:linear-gradient(160deg,#141B3F,#1E295B)}
+.mc-page .mc-sxc>div:first-child small{color:var(--gold)}
+.mc-page .mc-sxc>div:first-child h3{color:#fff}
+.mc-page .mc-sxc>div:first-child li{color:#E6E8F2}
+.mc-page .mc-sxc>div:first-child li svg{flex:none;margin-top:2px;color:var(--gold)}
+.mc-page .mc-sxc>div:last-child{position:relative;z-index:1;margin-left:-40px;padding:30px 34px;border:1px solid var(--line);border-top:4px solid var(--maroon);border-radius:16px;background:#fff;box-shadow:0 24px 48px -24px rgba(20,27,63,.4)}
+.mc-page .mc-sxc>div:last-child small{color:var(--maroon)}
+.mc-page .mc-sxc h3{margin:0 0 18px;font-size:20px;font-weight:800;color:var(--n)}
+.mc-page .mc-sxc ol{counter-reset:sx}
+.mc-page .mc-sxc ol li{counter-increment:sx;display:flex;gap:12px;align-items:center;font-size:15.5px;color:var(--n)}
+.mc-page .mc-sxc ol li::before{content:counter(sx,decimal-leading-zero);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--tMaroon);color:var(--maroon);font:800 13px/1 var(--hf)}
+@container (max-width:900px){.mc-page .mc-sxa,.mc-page .mc-sxc{grid-template-columns:minmax(0,1fr)}.mc-page .mc-sxa__plus{display:none}.mc-page .mc-sxc>div:first-child{padding:30px 28px 56px}.mc-page .mc-sxc>div:last-child{margin:-32px 16px 0}
+ .mc-page .mc-sxb__h{display:none}.mc-page .mc-sxb li{grid-template-columns:minmax(0,1fr);gap:8px}.mc-page .mc-sxb li>i{justify-self:start;transform:rotate(90deg);width:28px;height:28px}}
 .mc-page .mc-dcount{font-weight:700;color:var(--n)}
 @container (max-width:480px){.mc-page .mc-ways{grid-template-columns:minmax(0,1fr)}.mc-page .mc-ways li,.mc-page .mc-ways li:nth-child(n){border-left:0}.mc-page .mc-ways li+li{padding-top:16px;border-top:1px solid var(--line)}}
 /* §21 the 8-point star pattern fades out before the photo (Tweaks 5, user: "should fade out to the image") */

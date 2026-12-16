@@ -123,3 +123,13 @@ User marked 8 elements (their tab had loaded before Tweaks 2–3, so items 2, 5 
 4. §21 points (*"Put to bottom edge in one row and span to content width with each have equal width"*): under the buttons,
    a frosted maroon strip on the band's bottom edge (no bottom padding), the content width, three equal cells (1440: 343px
    each), stacked on phones; unlike the hero's white fact card (U33). **Done.**
+
+## Tweaks 8 · 2026-12-16 · sha 4a3e3cf41ac57067
+0. *"I can't see the options in the draft."*: Tweaks 7's three §14 options had been sent as pictures, not saved. They are on the
+   draft now, stacked in §14 with a temporary dashed label each (Option A · Split panel / B · Paired rows / C · Foundation +
+   layer); the old two cards are out. **Open:** the user's pick; then only that one stays, unlabelled.
+1. §21 points (*"Add one more, and then span the card width to page width but keep the contents to content width"*): a 4th
+   point "Onsite or online in Qatar"; the frosted bar runs edge to edge on the band's bottom edge, its 4 equal cells inside
+   the content width (1440: 258px each, icon over the label, one line; 2 × 2 under a 1060px column; stacked on phones). **Done.**
+2. §20 FAQ (*"Change the look"*): each question its own white card (14px corners, hairline, soft shadow), the number in a
+   tinted tile, the plus in a round button; the open question's border, tile and button turn maroon. **Done.**
