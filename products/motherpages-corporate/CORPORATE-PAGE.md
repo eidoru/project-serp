@@ -111,6 +111,9 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
 - `python3 -I products/motherpages-corporate/tools/hub-catalogue.py <Country> <hub.html> --write`: the catalogue from the
   hub as served (`curl` of the public page is enough). Look over the names it prints, then fix what it could not (a
   name split by the hub's markup, an acronym): in the catalogue, never in the builder.
+- **An Avada hub** (Qatar, 2026-12-16: vertical `fusion_tabs`, an accordion of course toggles per tab): the tool reads it
+  too (its Avada branch). The tab ids are hashes, so the catalogue's `Tab` is `tab-<hash>` and the old links to keep are
+  `#tab-<hash>` / `#fusion-tab-<hash>` (the leadership page's related cards use them), not `#elementor-tab-title-<n>`.
 
 ### Stage 1
 - **Back up the live page** first (Elementor: `P/live-page.json`, as the leadership page did; Avada: `P/live-page.html`).

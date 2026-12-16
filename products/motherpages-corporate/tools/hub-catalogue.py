@@ -4,7 +4,8 @@
   python3 -I products/motherpages-corporate/tools/hub-catalogue.py <Country> <hub.html> [--write]
 
 <hub.html> is the hub page as served (saved with curl, or the backup's rendered HTML). The hub lists every course of
-the domain in category tabs (Nigeria: Elementor toggle/tabs widget, 14 tabs, ids elementor-tab-title-<n>). Prints a
+the domain in category tabs (Nigeria: Elementor toggle/tabs widget, 14 tabs, ids elementor-tab-title-<n>; Qatar, 2026-12-16:
+Avada fusion_tabs with an accordion per tab, ids tab-<hash>: parse_avada). Prints a
 summary; --write writes countries/<Country>/motherpages-corporate/course-catalogue.md (never over an existing one).
 Each course: its name (the link text without "Training Course in <Country>"), its URL and the first sentence of the
 hub's own description. Categories keep the hub's order and its tab number (the old #elementor-tab-title-<n> links of
@@ -51,8 +52,34 @@ def tidy(name):
     return re.sub(r"\b(OKR|KPI|SOP)S\b", r"\1s", name)                       # "OKRS" → "OKRs"
 
 
+def parse_avada(text, country, tail):
+    """Avada hubs (Qatar, 2026-12-16): `fusion-tabs` (vertical), one `tab-pane id="tab-<hash>"` per category, inside it
+    an accordion with one `fusion-panel` per course: the heading is the course name ("… Training Course in Doha, Qatar"),
+    the body is the description ending in "Click here … <a href=course>". The tab id is a hash, not a number: old links
+    are `#tab-<hash>` / `#fusion-tab-<hash>`."""
+    titles = {k: v for k, v in re.findall(r'id="fusion-tab-([0-9a-f]+)"[^>]*>(.*?)</a>', text, re.S)}
+    cats = []
+    for tab, body in re.findall(r'<div class="tab-pane[^"]*"[^>]*id="tab-([0-9a-f]+)"[^>]*>(.*?)(?=<div class="tab-pane|</div></div></div><div class="fusion-(?:text|title|builder-row|separator)|\Z)', text, re.S):
+        name = re.sub(r"\s*(Skills?\s+)?(Training\s+)?Courses\s*$", "", clean(titles.get(tab, "")), flags=re.I)
+        courses, seen = [], set()
+        for head, pbody in re.findall(r'class="fusion-toggle-heading">(.*?)</span>.*?class="panel-body[^"]*">(.*?)</div>', body, re.S):
+            a = re.search(r'<a\b[^>]*href="([^"#]+)"[^>]*>', pbody)
+            if not a or "training-course" not in a.group(1):
+                continue
+            url = re.sub(r"^https?://[^/]+", "", a.group(1).strip())
+            if url in seen:
+                continue
+            seen.add(url)
+            cname = tidy(tail.sub("", clean(head).rstrip(". ")))
+            courses.append({"name": cname, "url": url, "line": first_sentence(clean(pbody[:pbody.find("<a")]))})
+        cats.append({"tab": tab, "name": name, "courses": courses})
+    return cats
+
+
 def parse(text, country):
-    tail = re.compile(rf"\s*(Training\s*C\s*ourse|Course)(\s+in\s+{re.escape(country)})?\.?\s*$", re.I)
+    tail = re.compile(rf"\s*(Training\s*C\s*ourse|Course)(\s+in\s+(?:[A-Z][\w ]*,\s*)?{re.escape(country)})?\.?\s*$", re.I)
+    if 'class="fusion-tabs' in text and 'elementor-tab-title-' not in text:
+        return parse_avada(text, country, tail)
     titles = dict(re.findall(r'id="elementor-tab-title-(\d+)"[^>]*>(.*?)</div>', text, re.S))
     cats = []
     for tab, body in re.findall(r'id="elementor-tab-content-(\d+)"[^>]*>(.*?)(?=<div[^>]*id="elementor-tab-(?:title|content)-|</section>|\Z)', text, re.S):
