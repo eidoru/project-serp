@@ -289,7 +289,7 @@ steps = [("magnifier", "green", "Assess", "Find the skills your teams need most 
 outs = [("Clearer communication", "Messages that get read and acted on"), ("Consistent service", "The same standard for every customer"),
         ("On-time delivery", "Better planning and follow-through"), ("Stronger teamwork", "Fewer problems passed between teams"),
         ("Sounder decisions", "Choices based on evidence"), ("Growing skills", "Practice that carries on after the course")]
-sec("journey", head("From everyday skills to capability", "Capability Development Journey", "People grow step by step, from strong everyday skills to lasting improvement across the organisation.")
+sec("journey", head("From skills to capability", "Capability Development Journey", "People grow step by step, from strong everyday skills to lasting improvement across the organisation.")
     + '<ol class="mc-jsteps">' + "".join(f'<li class="t-{t}"><div class="mc-js__top"><span class="mc-js__n">{n:02d}</span><span class="mc-sq">{I(i, t, 30, tint(t))}</span></div><h3>{h}</h3><p>{p}</p></li>'
                                         for n, (i, t, h, p) in enumerate(steps, 1)) + "</ol>"
     + f'<div class="mc-outs2"><p class="mc-outs2__h"><span class="mc-sq t-yellow">{I("trophy", "yellow", 30, tint("yellow"))}</span><span><b>Your people become better able to</b>What each course is designed around; results depend on each organisation.</span></p><ul class="mc-ticks">'
@@ -305,7 +305,7 @@ skills = [("chat", "blue", "Communication", "Speak, write and present with clari
           ("heart", "red", "Customer Focus", "Understand customer needs, handle complaints and serve with consistency.", "Team Skills"),
           ("bulb", "purple", "Problem Solving", "Analyse problems, weigh options and make sound decisions with confidence.", "Leadership"),
           ("crown", "yellow", "Leading People", "Lead and motivate teams, give feedback and steer change at every level.", "Leadership")]
-sec("skills", head("The capabilities behind strong teams", "Skills &amp; Capabilities",
+sec("skills", head("What strong teams share", "Skills &amp; Capabilities",
                    f"Six capabilities run through our courses: the everyday skills {COUNTRY}n organisations rely on to serve customers, work well together and deliver results.")
     + '<ul class="mc-g3">' + "".join(f'<li class="mc-skill t-{t}">{I(i, t, 48, tint(t))}<div><h3>{h}</h3><p>{p}</p><span class="mc-chip t-{GT[g]}">{g}</span></div></li>'
                                      for i, t, h, p, g in skills) + "</ul>", "o")
@@ -365,7 +365,7 @@ trs = "".join(f'<tr><th scope="row">{f}</th><td>{du}</td><td>{bf}</td><td><span 
               for f, du, bf, d, kb_, t in fmts)
 glance = [("target", "green", "Options for different goals and teams"), ("hourglass", "orange", "From a lunchtime talk to a programme over weeks"),
           ("map-pin", "blue", f"Onsite in {COUNTRY}, live online or blended"), ("pen", "purple", "A tailored proposal for your group")]
-sec("formats", head("Match the format to the outcome", "Programme Formats &amp; Duration", "Six ways to run corporate training, from a lunchtime talk to a custom programme.")
+sec("formats", head("Choose the format", "Programme Formats &amp; Duration", "Six ways to run corporate training, from a lunchtime talk to a custom programme.")
     + f'<div class="mc-fmt"><table><thead><tr><th scope="col">Format</th><th scope="col">Typical Duration</th><th scope="col">Best For</th><th scope="col">Delivery</th><th scope="col">Key Benefit</th></tr></thead><tbody>{trs}</tbody></table></div>'
     + f'<div class="mc-glance"><p class="mc-glance__h"><span class="mc-sq t-green">{I("calendar", "green", 30, tint("green"))}</span><b>Programme Formats at a Glance</b></p><ul>'
     + "".join(f'<li><span class="mc-sq mc-sq--s t-{t}">{I(i, t, 24, tint(t))}</span><span>{x}</span></li>' for i, t, x in glance) + "</ul></div>"
@@ -406,13 +406,13 @@ sec("testimonials", head("What clients say", "Real Feedback. Real Impact.", "Wri
 # ================================================================ §17 PRACTICE (3 cards: tinted Style D icon header + "Example programme" pill, title, a 3-row table, a tinted facts foot; no results)
 cases = [("factory", "green", "Teams That Solve Problems Together",
           "Production, quality and logistics teams work in silos, so problems pass between them.", "Supervisors and team members from each function, trained together.",
-          "Teamwork Communication, then Creative Problem Solving Skills, on a real cross-functional problem.", [("calendar", "Manufacturing"), ("people", "Multi-session")]),
+          "Teamwork Communication, then Creative Problem Solving Skills, on a real cross-functional problem.", [("factory", "Manufacturing"), ("calendar", "Multi-session")]),
          ("bank", "orange", "Clearer Writing and Faster Decisions at Work",   # Tweaks 2 (user: 2 lines, as the other two)
           "Long reports and unclear emails slow approvals and create rework.", "Analysts, team leaders and managers who write for decision-makers.",
-          "Business Writing with Writing Effective Emails, on live documents and shared templates.", [("monitor", "Financial services"), ("calendar", "Onsite and online")]),
+          "Business Writing with Writing Effective Emails, on live documents and shared templates.", [("bank", "Financial services"), ("monitor", "Onsite and online")]),
          ("house", "purple", "One Service Standard for Every Guest",
           "Guest experience differs from shift to shift, and complaints take too long to close.", "Front-office, guest-relations and service staff with their supervisors.",
-          "Delivering Service Excellence, then Handling Difficult Customers, on real complaint cases.", [("star", "Tourism &amp; hospitality"), ("calendar", "2-day")])]
+          "Delivering Service Excellence, then Handling Difficult Customers, on real complaint cases.", [("house", "Tourism &amp; hospitality"), ("calendar", "2-day")])]
 for c in ["Teamwork Communication", "Creative Problem Solving Skills", "Business Writing", "Writing Effective Emails", "Delivering Service Excellence", "Handling Difficult Customers"]:
     assert c in BY_NAME, c
 def case(i, t, h, ch, au, ap, facts_):
@@ -595,6 +595,14 @@ OWN = r"""
 .mc-page .mc-more .mc-link{display:inline;line-height:1.5}
 .mc-page .mc-more .mc-link svg{display:inline-block;vertical-align:-3px;margin-left:8px}
 @container (max-width:767px){.mc-page .mc-cta__copy{max-width:none}.mc-page .mc-cta .mc-btn{white-space:normal;text-align:center}}
+/* mobile sweep (2026-12-16): §10 tick lists full width at the card's left edge (they shrank and sat right-aligned; the
+   leadership Tweaks 7 rule); an eyebrow that wraps keeps its bar on the first line, tighter tracking on small phones;
+   §18 no empty line under a one-line title on phones */
+.mc-page .mc-app .mc-ticks{align-self:stretch}
+.mc-page .mc-eye,.mc-page .mc-hero__eye{align-items:flex-start}
+.mc-page .mc-eye::before,.mc-page .mc-hero__eye::before{margin-top:.45em}
+@container (max-width:420px){.mc-page .mc-eye,.mc-page .mc-hero__eye{letter-spacing:.1em}}
+@container (max-width:767px){.mc-page .mc-ins h3{min-height:0}}
 """
 for k, v in {"@KCA@": ca.css(".mc-page"), "@PICK2@": DIR["pick2"], "@PICK@": DIR["pick"], "@NUM@": DIR["num"], "@PILL@": DIR["pill"], "@LINE@": DIR["line"], "@ROWS@": str(ROWS)}.items():
     OWN = OWN.replace(k, v)
@@ -602,7 +610,7 @@ assert "@" not in re.sub(r"@container|@media", "", OWN), "a mark left in OWN"
 # Mauritius' lesson: no own class may reuse a leadership class name (the leadership layer arrives as mc-)
 _own = set(re.findall(r"\.mc-([\w-]+)", OWN)) - {"page"}
 _lead = set(re.findall(r"\.mc-([\w-]+)", REFCSS))
-OVERRIDES = {"chip", "ico", "cmp", "skill", "head", "ins", "rel", "rel__go", "more", "link", "cta__copy", "cta", "btn",   # leadership parts this layer restyles on purpose
+OVERRIDES = {"chip", "ico", "cmp", "skill", "head", "ins", "rel", "rel__go", "more", "link", "cta__copy", "cta", "btn", "app", "ticks", "eye", "hero__eye",   # leadership parts this layer restyles on purpose
              "hero", "hero__band", "hero__clip", "hero__copy", "hero__fw", "hero__in", "hero__layer", "hero__line", "hero__panel", "hero__ph"}
 _reused = sorted(c for c in _own - OVERRIDES if c in _lead)
 assert not _reused, f"own classes that the leadership stylesheet already has: {_reused}"

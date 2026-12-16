@@ -15,3 +15,9 @@ Sign-off (user, 2026-12-16: *"skip the photo session and do the rest. Afterwards
 Settled at sign-off: every open question of the section map → its default (no form, no map, the 3 stand-ins, Columbia in the
 H1 / Colombia in the text, the push keeps the live title "Corporate Courses", slug and Yoast title and adds the draft's
 description, keyphrase and breadcrumb).
+
+## Mobile sweep (2026-12-16, on live 58)
+Asked: "Sweep the page in mobile and check for any issues or misaligned elements." Fixed: §10 tick lists right-aligned →
+full width; three eyebrows shortened and every wrapped eyebrow's bar on its first line; §18 empty line under one-line
+titles; §17 facts icons matched to their labels. Left as is: the hero eyebrow and a few others wrap at 320px (bar on the
+first line now); the category chip row scrolls sideways by design.
