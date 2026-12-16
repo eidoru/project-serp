@@ -48,6 +48,10 @@ lists what to read. This file holds only what is special to the lunch mother pag
   Czech Republic (4 UK renames, none dropped); its own **no-gradient rule** kept by a `flat()` pass over the converted CSS
   (photo fades excepted), asserted; check every area colour against the **library tint** too, not only white (Seychelles'
   amber and palm passed on white and failed on the tint: darkened).
+  **Removing the layout A hero search** (Seychelles, the same day): its script block also defines `esc()`, which the
+  library's cards call: keep that function, or the library draws no chips or cards (the first save did; `kti.layoutAt`
+  showed it as `filterSizes: no buttons`). Qatar's Get in Touch on a layout A page: rename its `.mlt-help` side card,
+  which is the help-cards section there.
 
 ## About the lunch mother page
 - **What it is:** the domain's **lunch talks hub**, *Lunch Talks in <Country>* (usual slug `lunch-talks-in-<country>`):
