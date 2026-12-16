@@ -1,5 +1,15 @@
 # Nigeria · Lunch mother page · review notes
 
+Signed off: 2026-12-16 (user: "/motherpages-lunch Nigeria — signed off"; live 60, sha 4e907ebad3048168, already live: no push)
+Settled at sign-off: 1 layout A as rebuilt in review (Tweaks 5–6: the lunch checklist's parts, Qatar's 17 areas in a section
+of their own, Columbia's At a Glance with the 4 steps, Get in Touch with side card A) · 2 featured six: gone with layout A
+(no featured section since Tweaks 5) · 3 form 11887, name kept · 4 download band dropped · 5 no starter copy:
+`build-page.py` is the old leadership-based builder, kept for the record (the lunch starter stays layout A) · 6 drafts
+11888 and 12243 stay in the trash (a permanent delete only on the user's word) · 7 every "say 'rule'" item of Tweaks 5–6
+stays one-off (hero search, one-bar area control, 17 areas + 4 steps, vertical step cards) · 8 photos: hero IMG-01 =
+final 11912; the facts band BG-02 = stand-in 8500 (skyline) until Stage 4 (optional) · 9 no prices · 10 Yoast description
+"… 17 areas …", title and breadcrumb as the H1.
+
 ## Push 1 (2026-12-03) · draft 11888 → live 60, sha 17a657c97999b5f7
 
 User: *"push the draft to the live page"* (`/motherpages-lunch Nigeria push`). Before: draft 17a657c97999b5f7 (= the last

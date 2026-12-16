@@ -147,7 +147,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (live, pushed) |
+| Status | signed off 2026-12-16 |
 | Page title (= H1) | **Lunch & Learn Talks in Nigeria** (user, 2026-12-03: "Page title should be Lunch & Learn Talks in Nigeria"); the live hub's WordPress title is "Lunch Talks in Nigeria" |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
@@ -182,3 +182,5 @@ otherwise; note any other answer here with its date.
   back on live 60 (sha 8dcfaed1726f6a6c), the 2026-12-04 removal no longer holds for this page.
 - 2026-12-16 (user, Tweaks 6): "Follow Qatar's categories … in the At a Glance, follow how Columbia implements it": the
   page shows Qatar's 17 areas; At a Glance as Columbia's (4 steps, no area list); live Yoast description "… 17 areas …".
+- 2026-12-16 (user): "/motherpages-lunch Nigeria — signed off": live 60 sha 4e907ebad3048168 signed off (already live, no push);
+  defaults settled in `motherpages-lunch/review-notes.md`; Stage 4 (the facts band photo BG-02) optional.
