@@ -37,12 +37,12 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 | 2 what | 1-s02 → Qatar | copy left (3 short paragraphs whose last line ends level with the foot of the cards, Tweaks 5), 2 × 2 white capability cards right, the facts panel (3 × 2 one-line mini-cards), centred link |
 | 3 problems | 1-s03/04 → T2 | 6 white cards 3-up: icon square + tag pill on top, question, a 2-line description, a slim footer (RECOMMENDED COURSE + the course name on one line + a round arrow); rows aligned (subgrid); pale-yellow band (Tweaks 2 (user, 2026-12-16)) |
 | 4 featured | 2-s01 → T2 | Qatar's card: a tinted header with a large Style D icon and the area pill, the title (2-line slot), a 2-line description, a hairline, level · audience, "View Course →" (Tweaks 2 (user, 2026-12-16): "Redesign the look of the card") |
-| 5 catalogue | 2-s02 | accordion (taller bars, Tweaks 6): open area on mint; course cards 4-up: a simple banner (area tint, two soft circles, the area icon, the level chip), title, a ≤2-line line (course-catalogue.md, Tweaks 6), "View course →" footer row |
+| 5 catalogue | 2-s02 | accordion (taller bars, Tweaks 6): open area on mint; course cards 4-up: a simple banner (area tint, two soft circles, the area icon, the level chip), title, a ≤2-line line (course-catalogue.md, Tweaks 6), "View course →" footer row; **phones (≤480 px)**: the bar is a grid, icon · name with the count pill under it · chevron (Tweaks 7) |
 | 6 pathways | 2-s03 → T2 | 3 tinted cards, parts on shared rows (subgrid), 3 numbered courses **of the card's own level**, no level chips (Tweaks 2 (user, 2026-12-16)); the level ladder under them (title left, 3 level steps with arrows) |
 | 7 compare | 3-s01 | table: tinted column heads with icons, row labels left, chip row, stacked cards on phones |
 | 8 journey | 3-s02 → T3/T4 | 5 white step cards (coloured top edge, big number + icon square, title, line), chevrons centred in the gaps; Outcomes as a cream panel (heading on top, 6 two-line items: the aim + a line, Tweaks 4 (user, 2026-12-16)); the green card band with no photo, button right |
 | 9 skills | 3-s03 | 6 tinted cards 3-up, icon left |
-| 10 applications | 4-s01 → T4 | department cards with a tinted head (white icon square + function), a 2-line line, 3 one-line ticks on a shared row; "Discuss your use case" is a card band (Tweaks 4 (user, 2026-12-16)) |
+| 10 applications | 4-s01 → T4 | department cards with a tinted head (white icon square + function), a 2-line line, 3 one-line ticks on a shared row, left-aligned (Tweaks 7); "Discuss your use case" is a card band (Tweaks 4 (user, 2026-12-16)) |
 | 11 local | 4-s02 → T4 | the 4 points as a 2 × 2 list of white cards left, the city photo right (rounded, full height) with the 2 fact tiles over its foot (Tweaks 4 (user, 2026-12-16)) |
 | 12 delivery | 4-s03 → T2/T4 | a timeline across the width, then "What You Can Expect" as a full-width mint panel with **8 one-line ticks, 4 + 4** (Tweaks 4 (user, 2026-12-16)) |
 | 13 formats | 5-s01 → T2 | the table across the width (Format · Duration · Best For · Delivery · Key Benefit), the "at a glance" points as a full-width strip of 4 under it (Tweaks 2 (user, 2026-12-16)); pale-yellow band |
@@ -53,7 +53,7 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 | 18 insights | 6-s03 | 5 small cards 5-up, coloured icon, title, line (no links) |
 | 19 related | 7-s01 → T2 | 6 white cards 3-up, **one fixed size** (Tweaks 2 (user, 2026-12-16)): icon square and round arrow on top, title on one line, a 2-line description |
 | 20 FAQ | 7-s02 → T2 | two columns of five numbered questions, **no group heads** (Tweaks 2 (user, 2026-12-16)), then the "Still have a question?" card band |
-| 21 CTA | 7-s03 → T2–T4 | a full-width green band, not a card: copy left, photo full-bleed right fading into the green, 2 buttons side by side ("Explore Corporate Training" · "Get a Recommendation"), **no facts row** (Tweaks 4 (user, 2026-12-16)); a slim foot strip with the 4 service points, each line one line |
+| 21 CTA | 7-s03 → T2–T4 | a full-width green band, not a card: copy left, photo full-bleed right fading into the green, 2 buttons side by side ("Explore Corporate Training" · "Get a Recommendation"), **no facts row** (Tweaks 4 (user, 2026-12-16)); a slim foot strip with the 4 service points, each line one line; **phones**: the copy full width, buttons stacked and wrapping (Tweaks 7) |
 
 ## Build values (read by `build-page.py`)
 From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-12-16): background `#F9F9F8` (72 %), mint

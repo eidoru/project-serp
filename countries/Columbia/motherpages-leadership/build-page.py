@@ -242,7 +242,7 @@ sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Leadershi
 <p>Programmes run at your offices across {COUNTRY}, live online or as a blend of both, from a half-day workshop to a five-day intensive or a pathway over several weeks, so each group of leaders learns at the depth it needs.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap t-{t}"><span class="ml-sq">{I(i, t, 30, tint(t))}</span><h3>{h}</h3><p>{q}</p></li>' for i, t, h, q in caps)}</ul></div>
 <ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 24, tint(t))}</span><span><b>{h}</b>{q}</span></li>' for i, t, h, q in facts)}</ul>
-<p class="ml-more"><a class="ml-link" href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas{L("arrow", 18)}</a></p>''', "w")
+<p class="ml-more"><a class="ml-link" href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability <span class="ml-nw">areas{L("arrow", 18)}</span></a></p>''', "w")
 
 # ================================================================ §3 PROBLEMS (1-s03/04; Tweaks 2, user 2026-12-16: "The buttons are too big because of the titles,
 # and the description should only be 2 lines"): icon square + tag on top, question, a 2-line description, and a slim footer
@@ -1212,7 +1212,7 @@ NG = r"""
 .ml-page .ml-hero__band::after{background:radial-gradient(circle at 100% 0,transparent calc(var(--rad) - .5px),#14694F var(--rad))}
 /* §21: the service strip closer to the buttons */
 .ml-page .ml-cta__top{padding:64px 0 36px}
-@media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-card:hover,.ml-page .ml-tile:hover,.ml-page .ml-skill:hover,.ml-page .ml-case:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-card:hover,.ml-page .ml-tile:hover,.ml-page .ml-skill:hover,.ml-page .ml-case:hover{transform:none}}/* Tweaks 7 (2026-12-16): phones */.elementor-widget-html:has(.ml-page){width:100%}.ml-page .ml-app .ml-ticks{align-self:start}.ml-page .ml-more .ml-link{display:inline;line-height:1.5}.ml-page .ml-more .ml-nw{white-space:nowrap}.ml-page .ml-more .ml-link svg{display:inline-block;vertical-align:-3px;margin-left:8px}@container (max-width:767px){.ml-page .ml-cta__copy{max-width:none}.ml-page .ml-cta .ml-btn{white-space:normal;text-align:center}}@container (max-width:480px){.ml-page .ml-area__bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:6px;padding:16px}.ml-page .ml-area__bar>.ml-ico{grid-row:1/3;align-self:center}.ml-page .ml-area__n{grid-column:2;font-size:18px}.ml-page .ml-count{grid-column:2;grid-row:2;justify-self:start;padding:3px 10px;font-size:13px}.ml-page .ml-chev{grid-column:3;grid-row:1/3;align-self:center}}
 """
 
 JS = r"""<script>

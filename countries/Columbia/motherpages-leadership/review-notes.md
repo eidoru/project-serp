@@ -44,9 +44,21 @@ Details per round: `audit-log.md` rows 5–10.
 - **Tweaks 6** (sha 604cea1f33cceb01): course card banners and 2-line lines (44 catalogue lines shortened), taller area
   bars, hero bottom corner curving outwards, CTA strip closer.
 
+## After the push (live 8495)
+- **Tweaks 7** (2026-12-16, session *MP Leadership Training · Tweaks 7*; sha 604cea1f33cceb01 → **1ec8d696f3db5b53**, live),
+  phones, the user's 5 points: 1. the ~38,000 px blank space under the CTA: the HTML widget was twice the page's height
+  (`container-type` on `.ml-page` + Elementor's content-sized widget) → `.elementor-widget-html:has(.ml-page){width:100%}`
+  (page 78,530 → 40,289 px at 375) · 2. CTA copy full width below 767 px (the 1100 px rule's `max-width:57%` → none),
+  buttons wrap instead of clipping · 3. area bars at ≤480 px: a grid (icon · name + count pill under it · chevron), all
+  5 bars hold their parts at 320 and 375 · 4. Workplace Applications ticks `align-self:start` · 5. "Available courses"
+  link: inline, the last word and the arrow in one no-wrap span. One `kti.edit` (CSS appended to the style block + the
+  link span), flushed; mirrored in `build-page.py`. Report logged out at 320–1920: no side-scroll or spill at 320/375;
+  the 1024 flags are the known ones.
+
 ## Written down for later (AGENTS.md rule 13)
 - Every leadership page: `products/motherpages-leadership/LEADERSHIP-PAGE.md` → *Card rules from the user* (Tweaks 2–3)
   and the checklist's §6, §20, §21 rows.
-- This site's look: `DESIGN.md` (hero edge, Poppins H2s, every section's look).
+- This site's look: `DESIGN.md` (hero edge, Poppins H2s, every section's look; Tweaks 7: phone bars, ticks, CTA).
+- Every Elementor page (Tweaks 7): the HTML widget's `width:100%` → `LEADERSHIP-PAGE.md` → Saving on an Elementor site, and `shared/tools/kti_starter.py`.
 - Not done: refreshing the product starter from this builder (`LEADERSHIP-PAGE.md` → Stage 2: "after a later country's
   sign-off, refresh the starter from its builder if its tweaks should reach every country"); waits for the user's word.

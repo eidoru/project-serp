@@ -32,6 +32,7 @@ body:has(.{x}-page) #sidebar,body:has(.{x}-page) .fusion-footer,body:has(.{x}-pa
 body:has(.{x}-page) #content{{width:100%!important;max-width:none!important;float:none!important;margin:0!important}}
 body:has(.{x}-page) #main>.fusion-row,.fusion-fullwidth:has(.{x}-page),.fusion-fullwidth:has(.{x}-page) .fusion-builder-row{{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}}
 .fusion-layout-column:has(.{x}-page),.fusion-layout-column:has(.{x}-page)>.fusion-column-wrapper{{margin:0!important;padding:0!important;width:100%!important}}
+.elementor-widget:has(>.elementor-widget-container>.{x}-page),.elementor-widget:has(>.{x}-page){{width:100%}}
 .{x}-page{{{kb.css_vars(vars_)}--bf:'{body}',system-ui,sans-serif;--hf:'{head}',system-ui,sans-serif;font-family:var(--bf);color:var(--ink,#3d4a4f);font-size:16px;line-height:1.6;container-type:inline-size;scroll-behavior:smooth}}
 .{x}-page *,.{x}-page *::before,.{x}-page *::after{{box-sizing:border-box}}
 .{x}-page h1,.{x}-page h2,.{x}-page h3,.{x}-page h4{{font-family:var(--hf)!important;color:var(--n,#111);margin:0;padding:0;line-height:1.2;text-transform:none;font-weight:700}}

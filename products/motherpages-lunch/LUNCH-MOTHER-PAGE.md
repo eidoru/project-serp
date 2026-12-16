@@ -157,6 +157,12 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
    a finder; the pick was the family's own catalogue, "Option M"): search band, area filters, four-column cards, numbered
    pages; every card one fixed size, the name clamped, no brand line ("make them as a fixed size making sure that no long
    title would change a card's size"). Start there next time, before inventing a layout.
+3c. **The hero has no search when the library has one; the category tiles are a band of their own** (user, 2026-12-16,
+   Columbia Tweaks 1 and Portugal Tweaks 5: *"remove the search bar in the hero since the adjacent section has a search
+   bar … the category icons should be in its separate section. Beautify them as well."*): the hero keeps pill, H1,
+   tagline, intro and buttons; the tiles sit in a page-width white band under it (not cards over the photo), Columbia's
+   polished squircle tiles (`countries/Columbia/motherpages-lunch/DESIGN.md` → *Changed in review*). Portugal took
+   them onto its saved page with `countries/Portugal/motherpages-lunch/columbia-library.py` (with Columbia's library).
 4. **Ways in:** the hero button and the problem cards (§ *What does your team need?*) lead into the directory or to one
    talk; every talk named on the page is a real talk page of the domain, linked.
 

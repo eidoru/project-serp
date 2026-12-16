@@ -130,6 +130,12 @@ shortcode widget for the Forminator form**, Astra meta `site-content-layout: pag
     work on Elementor pages exactly as on Avada pages (the sha is the joined text's).
   - `kti.elCreate({title, slug, html, layoutFrom, formId})` makes the draft (Astra meta copied from `layoutFrom`, the
     live page) · `kti.elPut(id, 'kti:<key>', {expectSha, formId})` a whole new build · `kti.edit` the tweaks.
+  - **The HTML widget needs `width:100%`** (2026-12-16, Columbia Tweaks 7): Elementor's flex container sizes the widget
+    by its content, and `container-type:inline-size` on the page wrapper makes that measure come out wrong, so on phones
+    the widget was twice the page's height (~38,000 px of blank space under the CTA). The rule
+    `.elementor-widget-html:has(.ml-page){width:100%}` fixes it; `shared/tools/kti_starter.py` adds it for every
+    product. Check a new Elementor page's height on a phone (`document.documentElement.scrollHeight` against the foot of
+    the last section).
   - **Element caching:** Elementor keeps a rendered copy of the page (Elementor → Settings → Performance; Nigeria 24 h)
     that a REST save does not clear. Every Elementor save therefore ends with `kti.elFlush(id)`: the same widgets through
     Elementor's own save (`admin-ajax` `elementor_ajax` → `save_builder`, no editor opened), which clears the copy and
