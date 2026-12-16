@@ -536,3 +536,13 @@ User: *"Follow Qatar's categories and adjust accordingly. And in the At a Glance
   12 / 11px on smaller pages). One `kti.edit` (`t6-areas-section.py`), 3e809bce319f46c7 → **4c9277685c7d533f**, flushed.
   `kti.layoutAt` (signed in, 5 widths): clean. Hand checks: rows 9 + 8 at 1440 (66px either side of the 8), 3 × 5 + 2 at
   375 (58px either side); tile Feedback → the menu "Feedback 8", card icons shown; no tile left in the hero.
+- **Fifth follow-up (user: "Redesign the side card in the enquiry section. I don't like that there's a lot of whitespace
+  on it."):** at 1440 the card is stretched to the form's 888px while its content needs ~620px, leaving two 124px gaps
+  (above "What happens next" and above the trust line). A redesign item with no replacement named and no draft, so three
+  options in the browser pane's page tab (DOM only, a "Side card" switch above the section; `t6-es-options.js`), measured
+  at 1440: **A · Timeline** (the light card; "What happens next" down the card, each step a cream card with a line on what
+  happens; gaps 22 / 24 / 24px) · **B · Midnight** (the whole card midnight: glass contact rows, the steps down the card
+  with sunflower numbers, four real talks as chips "Talks to start with", trust line, sunflower motto; gaps 20px, as tall
+  as the form) · **C · Compact** (today's content at its own height, 647px, even 20px gaps, sticking beside the form as
+  it scrolls; the space left goes under it). Step lines use only published facts (reply within 1 working day, examples
+  from your workplace). Waiting for the pick; nothing saved (live 60 still 4c9277685c7d533f).
