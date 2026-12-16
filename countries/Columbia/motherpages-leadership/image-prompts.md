@@ -98,5 +98,7 @@ yourself**: choose the people, the setting, the moment, the camera and the light
 - The image-prompt rule "start from the mock-up's own photo" yields here to the user's instruction above (one-off for this
   page). **Alt texts:** ChatGPT composes the scenes, so the agent writes each Alt text line from the finished photo
   (look at each `.webp`) **before** `check-photos.py --map` (a line starting with "(" is copied as an empty alt).
+- **Since 2026-12-16 the draft 12713 is in the trash:** the photo swap goes on the live page 8495 (`kti.finalPhotos(8495, …)`,
+  `expectSha` = the last audit row), then `kti.elFlush`.
 - After the swap, check the people against each width's window and set the positions in one `kti.edit` if needed
   (`shared/PIPELINE.md` → Stage 4, step 3).

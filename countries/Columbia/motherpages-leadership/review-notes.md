@@ -24,6 +24,12 @@ round, which needs the user's word. Pre-push check of draft 12713 (sha 604cea1f3
 placeholders, no bad words, meta 126 characters; all 47 links 200 (28 answered 522 to the parallel check, 200 one at a
 time); layout flags as known (H1-over-photo box test, the purple span and dead space at 1024). Live 8495 rawSha
 `e19f7bcd22074c56`, unchanged since the job began.
+Pushed to live: 2026-12-16 (user: "Push to live") · draft 12713 sha 604cea1f33cceb01 → live 8495 (rawSha
+e19f7bcd22074c56 → 604cea1f33cceb01), Elementor flushed, Yoast description + keyphrase set (title, slug, Yoast title
+kept). Logged-out report at 375/768/1024/1440/1920: 47 links none bad, one H1, 10 FAQs closed, meta 126, `ogIsHero`; the
+known layout flags only. Status done.
+Draft trashed: 2026-12-16 (user: "When you're done, move the draft to trash."): 12713 matched live 8495
+(604cea1f33cceb01) first; in the trash, not deleted permanently. Later rounds edit the live page 8495.
 
 ## Rounds (all in the session *MP Leadership Training · 2 Build + review*, 2026-12-16)
 Details per round: `audit-log.md` rows 5–10.

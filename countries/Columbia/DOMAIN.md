@@ -77,21 +77,21 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-16 (draft 12713, sha 604cea1f33cceb01; Stage 4 skipped 2026-12-16, user: stand-ins kept; not pushed; push next) |
+| Status | done 2026-12-16 (live, pushed; Stage 4 skipped, user: stand-ins 9913 hero, 9909 §11, 9906 CTA kept) |
 | Page title (= H1) | Leadership Training Courses in Columbia |
 | Live page URL | https://columbia.knowlesti.com/leadership-training-courses-in-columbia/ |
 | Live post ID | **8495** (publish, title "Leadership Training Courses in Columbia", template default, parent 0, no featured image, modified 2025-09-01, 142 revisions, rawSha `e19f7bcd22074c56`, `_elementor_data` sha `fb1cb6c6c856eb9d` (29,859 chars); read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-16): intro, a 38-city line, 44 linked courses with a paragraph each, a **WPForms 8496** form; Astra meta set. Backup: `motherpages-leadership/live-page.json` (content, meta with `_elementor_data`, template, slug, status; file sha `384171f18407af28`) |
 | Draft slug | leadership-training-courses-in-columbia-draft (free: no page in any status, 2026-12-16) |
-| Draft post ID | **12713** (draft, created 2026-12-16 by `kti.elCreate`, Astra meta from 8495; template `elementor_header_footer`; ONE HTML widget, no form; Yoast title, description, keyphrase and breadcrumb set by `kti.seoMeta`) |
+| Draft post ID | 12713, **in the trash since 2026-12-16** (user: *"When you're done, move the draft to trash."*; it matched live 8495, 604cea1f33cceb01; not deleted permanently: restorable from Pages → Trash, slug now `…-draft__trashed`). Later rounds (tweaks, the photos): `kti.edit` / `kti.elPut` on the live page 8495, ending with `kti.elFlush` |
 | Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=12713&action=edit |
 | Draft preview URL | https://columbia.knowlesti.com/?page_id=12713&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | 2026-12-16 (user: "Push to live"): draft 12713 sha `604cea1f33cceb01` → live 8495 (rawSha `e19f7bcd22074c56` → `604cea1f33cceb01`), Elementor flushed; live keeps its title, slug and Yoast title; Yoast description + keyphrase from the draft. The draft was trashed the same day (Draft post ID) |
 | Enquiry form ID | **none** (product rule, user 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://columbia.knowlesti.com/contact/). No form imported |
 | Map | none (the leadership page has none; LEADERSHIP-PAGE.md → Stage 0) |
 | Leadership courses | **44** on the live page 8495, every link 200 with content (`kti.siteCheck`, 2026-12-16); the same 44 titles as Greece → `motherpages-leadership/course-catalogue.md` (Greece's 6 areas) |
-| Final images | |
-| Featured image · Yoast | |
+| Final images | **Stage 4 skipped** (user, 2026-12-16: out of ChatGPT tokens): stand-ins 9913 / 9909 / 9906 stay; `motherpages-leadership/image-prompts.md` (code `c4kj7e`, specs only) kept for a later round on the user's word |
+| Featured image · Yoast | none set (draft and live `featured_media` 0); Yoast og:image = the hero stand-in 9913 (`ogIsHero` true, 2026-12-16) |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
