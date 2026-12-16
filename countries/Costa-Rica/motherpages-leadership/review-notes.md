@@ -1,5 +1,16 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 1 · §2 after Qatar's (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+User: *"I don't like the look and layout of Why Leadership Training. Just refer to how Qatar does it"*. Draft 11209
+37df081ac4b699e4 → **6739e9529fc8923a** (the builder re-pasted: no tweaks on the page before this one); live 7330 untouched.
+- **§2 `ml-what`:** Qatar's layout (`countries/Qatar/motherpages-leadership/build-page.py` §2) in the Costa Rica look: copy
+  left (eyebrow pill, H2, 3 paragraphs) · 2 × 2 capability cards right (pastel icon chip, title, one line: Qatar's lines) ·
+  under both the facts panel (mint-tinted, a green-to-orange top line, 6 one-line mini-cards 3 × 2 with icon chips, as Qatar
+  after its Tweaks 2) · the centred "Available courses: 42 courses across 6 capability areas" link. Was: 4 capability tiles +
+  6 fact cards on the right, a pale-blue strip.
+- `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: clean.
+- The corporate mother page (none built here yet) reads this builder's look: the new §2 reaches it at its build.
+
 ## Stage 2 · first build (2026-12-16, session *MP Leadership Training · 2 Build*)
 Draft **11209** sha **37df081ac4b699e4** (preview https://costarica.knowlesti.com/?page_id=11209&preview=true); live 7330
 untouched (rawSha 3485c05c2354718c = the backup). Builder `build-page.py`: Portugal's Stage 2 builder (git 35e3015, the same

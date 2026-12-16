@@ -40,7 +40,7 @@ slices in `templates/sections/`). The current look only.
 | § | Mock-up | Look |
 |---|---|---|
 | 1 hero | 1-s01–s02 | light, copy left, photo right, 4 fact tiles along the foot, green hills edge |
-| 2 what is | 1-s03 | copy left (H2, 3 paragraphs); right: 4 capability tiles across, then 6 fact cards 3 × 2 (icon, bold label, line); centred link strip underneath (pale blue bar) |
+| 2 what is | Qatar's (Tweaks 1, user 2026-12-16) | copy left (pill, H2, 3 paragraphs); right: 2 × 2 capability cards (pastel icon chip, title, line); under both a mint facts panel with a green-to-orange top line, 6 one-line mini-cards 3 × 2 with icon chips; a centred course-count link |
 | 3 problems | 1-s04 | 6 cards 3 × 2: coloured icon left, tag pill (START · MANAGE · DEVELOP · INFLUENCE · PERFORM · TRANSFORM), bold 2-line problem, line, "View relevant course →"; card band |
 | 4 featured | 2-s01 | 6 cards 3 × 2: big coloured icon left, area tag pill, title, line, audience + level line, "View Course →" |
 | 5 catalogue | 2-s02 | accordion: open area = deep-green head (icon, name, count pill, chevron), intro line, course cards 4 across; closed areas as slim rows with icon, name, count pill |

@@ -248,21 +248,30 @@ sec("hero", f'''<div class="cr-hero__ph" data-img="IMG-01">{pic("IMG-01", "50% 4
 <ul class="cr-htiles">{"".join(f'<li{cv(t)}>{SD(i, t, 40)}<span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div>''',
     "klw-sec cr-hero", wrap=False)
 
-# ================================================================ §2 WHAT IS (1-s03): copy left · right: 4 capability tiles, then the 6 facts 3 × 2 · the course-count strip
-caps = [("id-badge", "leaf", "Lead", "Yourself"), ("people", "purple", "Lead a", "Team"), ("chart", "leaf", "Develop", "Others"), ("signpost", "orange", "Lead", "Change")]
-facts = [("people", "magenta", "Best for", "Managers, team leaders and emerging leaders"),
-         ("target", "orange", "Common goals", "Build capability, engagement and performance"),
-         ("layers", "sky", "Learning levels", "Foundation, Intermediate and Advanced"),
-         ("calendar", "purple", "Typical duration", "Half a day to 5 days, flexible"),
-         ("monitor", "sky", "Delivery options", "Onsite, virtual or blended"),
-         ("gears", "orange", "Customisation", "Tailored to your goals, industry and team")]
+# ================================================================ §2 WHAT IS (Tweaks 1, user 2026-12-16: "I don't like the look and layout of Why Leadership Training. Just refer
+# to how Qatar does it"): Qatar's layout (countries/Qatar/motherpages-leadership/build-page.py §2) in the Costa Rica look: copy left, 2 × 2
+# capability cards right (icon chip, title, line); under both the facts panel (a tinted panel with a green-to-orange top line, 6 one-line mini-cards
+# 3 × 2, each icon in a pastel chip, as Qatar's after its Tweaks 2); the centred course-count link. Was (Stage 2): 4 capability tiles + 6 fact cards right, a pale-blue strip.
+CTINT = {"leaf": "#EAF6EB", "sky": "#E6F1FB", "orange": "#FDEFE4", "purple": "#F3ECFA", "magenta": "#FBEFF6"}
+def chip(icon, t, cls):
+    return f'<span class="{cls}" style="background:{CTINT[t]}">{SD(icon, t, 28, CTINT[t])}</span>'
+caps = [("compass", "leaf", "Lead Yourself", "Set priorities, manage pressure and build confidence."),
+        ("people", "sky", "Lead a Team", "Delegate work, agree goals and keep performance on track."),
+        ("plant", "orange", "Develop Others", "Coach through better questions and useful feedback."),
+        ("cycle", "purple", "Lead Change", "Guide people through uncertainty and new ways of working.")]
+facts = [("people", "leaf", "Best for", "Managers and team leaders"),
+         ("target", "sky", "Common goals", "Capability and performance"),
+         ("layers", "orange", "Learning levels", "Foundation to Advanced"),
+         ("calendar", "purple", "Typical duration", "Half a day to five days"),
+         ("monitor", "magenta", "Delivery options", "Onsite, virtual or blended"),
+         ("gears", "leaf", "Customisation", "Your goals and industry")]
 sec("what", f'''<div class="cr-what"><div class="cr-what__txt">{head("Why leadership training", "What Leadership Training Actually Helps Organisations Do")}
 <p>Leadership training builds the judgement, communication and people skills needed to lead with confidence and deliver results.</p>
 <p>It supports first-time supervisors, experienced managers and senior leaders, with practical skills that can be applied immediately at work.</p>
 <p>The goal is simple: to develop leaders who can engage teams, drive performance and lead positive change in organisations across {COUNTRY}.</p></div>
-<div class="cr-what__r"><ul class="cr-caps">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 40)}<h3><span>{a}</span> <span>{b}</span></h3></li>' for i, t, a, b in caps)}</ul>
-<ul class="cr-facts">{"".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 30)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul></div></div>
-<p class="cr-avail"><a href="#ml-catalogue">{SD("cap", "leaf", 30, "#E8F1F4")}<span>Available courses: <b>{N} courses</b> across <b>{len(AREAS)} capability areas</b></span>{I("arrow", 18)}</a></p>''')
+<ul class="cr-caps">{"".join(f'<li class="klw-card cr-cap"{cv(t)}>{chip(i, t, "cr-tile")}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in caps)}</ul></div>
+<ul class="cr-facts">{"".join(f'<li{cv(t)}>{chip(i, t, "cr-fi")}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in facts)}</ul>
+<p class="cr-more"><a href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas {I("chev", 18)}</a></p>''')
 
 # ================================================================ §3 PROBLEMS (1-s04): 6 cards (bare icon left · solid tag · problem · line · one real course) + the card band
 probs = [("people", "leaf", "Start", "New managers are struggling to step up.", "Build the confidence and core skills to lead effectively.", "Leadership Skills for New Managers"),
@@ -1224,28 +1233,29 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:767px){.ml-page .cr-hero{padding:32px 0 64px}.ml-page .cr-hero__ph{display:none}.ml-page .cr-hero__copy,.ml-page .cr-htiles{max-width:none}.ml-page .cr-btns .cr-btn{width:100%}.ml-page .cr-hero h1{width:auto}}
 @container klw (max-width:420px){.ml-page .cr-htiles{grid-template-columns:minmax(0,1fr)}}
 
-/* §2 what is: copy left; right: the 4 capability tiles, then the 6 facts 3 × 2; the course-count strip under both */
-.ml-page .cr-what{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
-.ml-page .cr-what__txt .cr-head{margin-bottom:16px}
-.ml-page .cr-what__txt p{margin:0 0 14px;max-width:62ch;font-size:16.5px;line-height:1.65;color:#2b3442}
-.ml-page .cr-what__r{display:grid;gap:16px}
-.ml-page .cr-caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .cr-caps li{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;padding:18px 10px 16px;text-align:center}
-.ml-page .cr-caps li::before{display:none}
-.ml-page .cr-caps h3{margin:0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;font-weight:800;line-height:1.2}
-.ml-page .cr-caps h3 span{display:block}
-.ml-page .cr-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .cr-facts li{display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px}
+/* §2 what is (Tweaks 1, after Qatar's): copy left, 2 × 2 capability cards right; the facts panel (green-to-orange top line, 3 × 2 mini-cards, icon chips); the centred link */
+.ml-page .cr-what{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px;align-items:start}
+.ml-page .cr-what__txt .cr-head{margin-bottom:18px}
+.ml-page .cr-what__txt>p{margin:0 0 12px;max-width:62ch;font-size:17px;line-height:1.65;color:#2b3442}
+.ml-page .cr-caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ml-page .cr-cap{margin:0;padding:22px}
+.ml-page .cr-cap::before{display:none}
+.ml-page .cr-cap:hover{transform:translateY(-3px)}
+.ml-page .cr-tile,.ml-page .cr-fi{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px}
+.ml-page .cr-cap h3{margin:16px 0 0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px;font-weight:800;line-height:1.25}
+.ml-page .cr-cap p{margin:6px 0 0;font-size:15px;line-height:1.5;color:#5b6470}
+.ml-page .cr-facts{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:32px 0 0;padding:24px;list-style:none;border:1px solid #d3e8d7;border-radius:18px;background:linear-gradient(160deg,#fff 0,#f5faf6 50%,#eaf5ec 100%);box-shadow:0 1px 2px rgba(11,27,43,.04),0 20px 44px -28px rgba(11,27,43,.28)}
+.ml-page .cr-facts::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00543e 0,#2d9035 55%,#ee7223 100%)}
+.ml-page .cr-facts li{display:flex;gap:12px;align-items:center;margin:0;padding:18px;border:1px solid rgba(225,233,230,.9);border-radius:14px;background:rgba(255,255,255,.85);transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s,box-shadow .22s}
 .ml-page .cr-facts li::before{display:none}
-.ml-page .cr-facts b{display:block;margin-bottom:3px;font-size:15.5px;font-weight:800;line-height:1.3;color:#0b1b2b}
-.ml-page .cr-facts span{font-size:14.5px;line-height:1.45;color:#5b6470}
-.ml-page .cr-avail{margin:24px 0 0}
-.ml-page .cr-avail a{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 20px;border:1px solid #d6e6ec;border-radius:14px;background:#e8f1f4;font-size:16.5px;font-weight:700;line-height:1.4;color:#1660a8!important;text-decoration:none}
-.ml-page .cr-avail a b{font-weight:800}
-.ml-page .cr-avail a:hover span{text-decoration:underline}
-@container klw (max-width:1100px){.ml-page .cr-what{grid-template-columns:minmax(0,1fr)}}
-@container klw (max-width:767px){.ml-page .cr-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container klw (max-width:560px){.ml-page .cr-caps{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .cr-facts{grid-template-columns:minmax(0,1fr)}.ml-page .cr-avail a{justify-content:flex-start;font-size:15.5px}}
+.ml-page .cr-facts li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 28%,#fff);box-shadow:0 14px 26px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.ml-page .cr-facts b{display:block;font-size:16px;line-height:1.3;color:#0b1b2b}
+.ml-page .cr-facts li>span:last-child{font-size:15px;line-height:1.5;color:#2b3442}
+.ml-page .cr-more{margin:28px 0 0;text-align:center}
+.ml-page .cr-more a{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#00543e!important;text-decoration:none}
+.ml-page .cr-more a:hover{text-decoration:underline;text-underline-offset:4px}
+@container klw (max-width:1100px){.ml-page .cr-what{grid-template-columns:minmax(0,1fr)}.ml-page .cr-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (max-width:640px){.ml-page .cr-caps,.ml-page .cr-facts{grid-template-columns:minmax(0,1fr)}.ml-page .cr-facts{padding:16px;gap:10px}.ml-page .cr-facts li{padding:14px}}
 
 /* §3 problems, §4 featured: the tag pill on the mock-ups' scale */
 .ml-page .cr-prob h3{font-size:18px}
@@ -1427,7 +1437,7 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:767px){.ml-page .cr-ctas .cr-btn{width:100%}.ml-page .cr-serv li{padding:0 12px;border-left:0!important}}
 
 /* craft (C2, C5, C8): card text 15px at least, one resting shadow, focus rings */
-.ml-page .cr-facts span,.ml-page .cr-pc small,.ml-page .cr-ltiles span{font-size:15px}
+.ml-page .cr-pc small,.ml-page .cr-ltiles span{font-size:15px}
 .ml-page a:focus-visible,.ml-page button:focus-visible,.ml-page summary:focus-visible{outline:2px solid #147cbe;outline-offset:2px}
 .ml-page .cr-cta a:focus-visible,.ml-page .cr-acc__it.is-open .cr-acc__h:focus-visible{outline-color:#fff}
 @container klw (max-width:420px){.ml-page .cr-btn,.ml-page .klw-gband__btn{padding:0 14px;font-size:15px}.ml-page .klw-gband__btn svg{display:none}}
