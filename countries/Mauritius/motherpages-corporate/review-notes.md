@@ -214,3 +214,26 @@ columns).
 Greece, Portugal and Seychelles keep the pager inside the list: say "rule" to change them and the corporate checklist).
 
 **Still open:** nothing.
+
+## Tweaks 8 (2026-12-16) · session *Pager page-count fix · starters* · live 44, a7d269d8c97b6034 → 261c6f250cde5828
+
+**List** (user, "Fix both": this page and Nigeria's leadership page): the course directory pager's page count, as fixed on
+Qatar's corporate draft 93301 and Nigeria's corporate hub 120 the same day.
+
+**Done:** `pages()` counts pages by `Math.ceil((scrollWidth-6)/(w+GAP))` instead of `Math.round((scrollWidth+6)/(w+GAP))`,
+and the scroll end is always the last page (`cur=tot` when `scrollLeft ≥ max-2`); `GAP` (12) kept.
+
+**Cause:** `Math.round` dropped a last page under half a page wide, so the category showed one page fewer and "next" was
+disabled before its last courses. Measured on live 44 before the save (logged out): **1440 / 1920** Organisational Skills
+1 page of 2; **1024** Career Skills, Communication Skills and Leadership 1 of 2, Personal Development 2 of 3. All, the
+other categories and 375 were right.
+
+**Saved** by one `kti.edit` (1 match) + `kti.elFlush`; the served page (logged out, no cache) has the new script. The same
+in the builder. **Checked** on the served page at 375 / 1024 / 1440 / 1920, every category and All: the dots (or "Page n
+of N") equal the pages the courses fill; at the scroll end the last dot is on, "next" off, "previous" on. No layout change,
+so no `kti.report`.
+
+**Written down:** the starters and both job guides (commit e7d9ecd: the pager counts pages by ceiling); this page and its
+builder.
+
+**Still open:** nothing.

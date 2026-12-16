@@ -577,7 +577,9 @@ var ROWS=+list.getAttribute('data-rows')||8,GAP=12;
 var items=[].slice.call(list.children),btns=[].slice.call(sec.querySelectorAll('.mc-fb')),q=sec.querySelector('.mc-q'),
  cnt=sec.querySelector('.mc-count'),empty=sec.querySelector('.mc-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
  lp=sec.querySelector('.mc-pgprev'),ln=sec.querySelector('.mc-pgnext'),cat='all',shown=0;
-function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+GAP))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
+/* pages by ceiling and the last page at the scroll end: Math.round dropped a last page under half a page wide
+   (Organisational Skills 1 of 2 at 1440/1920; four categories at 1024), Tweaks 8, 2026-12-16 */
+function pages(){var w=list.clientWidth;if(!w)return;var max=list.scrollWidth-w,tot=Math.max(1,Math.ceil((list.scrollWidth-6)/(w+GAP))),cur=max>2&&list.scrollLeft>=max-2?tot:Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
  if(tot>9){var s=dots.querySelector('.mc-pgtxt');if(!s){dots.innerHTML='<span class="mc-pgtxt"></span>';s=dots.firstChild;}s.textContent='Page '+cur+' of '+tot;}
  else{if(dots.children.length!==tot||dots.querySelector('.mc-pgtxt')){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
   b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+GAP),behavior:'smooth'});});dots.appendChild(b);}}
