@@ -1,11 +1,24 @@
 # Qatar design system (qatar.knowlesti.com) · Corporate Mother Page
 
-*Stub: written at Stage 1 from this site's own mock-ups (fonts, motifs, one row per section). The current look only.*
+No mock-ups (product default 1). **The look is the Qatar leadership mother page, live 81405**, section by section in its
+own parts and finish (`section-map.md` → Sections). The current look only.
+
+## Where the look comes from (section map Q8)
+- **Stylesheet, fonts link and page script:** read **at build time** from
+  `countries/Qatar/motherpages-leadership/reference-81405.html` (the live page as served, sha 1cc0939b4fe51081), `ml-` →
+  `mc-`. Never copied into `build-page.py`. Refresh the reference after a leadership look change, then rebuild (a tweak
+  round, on the user's word).
+- **Markup:** the leadership builder `countries/Qatar/motherpages-leadership/build-page.py` is the markup reference:
+  this page writes the same parts (`mc-hero`, `mc-card`, `mc-band`, `mc-row`, `mc-fc`, `mc-path`, `mc-cmp`, `mc-journey`,
+  `mc-skill`, `mc-app`, `mc-place`, `mc-dsteps`, `mc-fmt`, `mc-std`, `mc-fac`, `mc-rev`, `mc-case`, `mc-ins__r`,
+  `mc-rel`, `mc-faq`, `mc-cta`, the in-page footer) with the corporate words.
+- **Own layer** (`OWN` in the builder; only what the leadership page has no part for): the 276-course directory (§5:
+  category list left, numbered course cards in pages, search, pager; phones: the categories as one scrolling chip row),
+  category chips where the leadership page shows level chips, the insights list without its photo, the pathways
+  without the photo and legend.
 
 ## Build values (read by `build-page.py`)
-Fill from `python3 -I shared/tools/pick-colours.py templates/*.png --md`, then rebuild.
-
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"n": "#1F2933", "ink": "#3E4C59", "a": "#52606D", "b": "#7B8794"}` | the page wrapper's colour variables (placeholder greys) |
-| `ROT` | `["a", "b"]` | icon / card colour rotation |
+| `VARS` | `{"deep": "#141B3F", "navy": "#141B3F", "navy2": "#1E295B", "maroon": "#7A1737", "maroon2": "#62203B", "ink": "#2B3044", "mut": "#5A6072", "bg": "#FFFFFF", "band": "#F6F5F8", "line": "#E6E6EC", "gold": "#C9962B", "blue": "#1D3F9A", "green": "#0F7A5C", "amber": "#B45F06", "purple": "#6B3FB8", "cyan": "#0E6E87", "tMaroon": "#F8E8EE", "tBlue": "#E8EEFC", "tGreen": "#E2F4EE", "tAmber": "#FDF0DA", "tPurple": "#EFE9FB", "tCyan": "#E0F2F7"}` | the leadership page's colours (its `DESIGN.md`): icon cut-outs and the own layer |
+| `ROT` | `["maroon", "blue", "green", "amber", "purple", "cyan"]` | tone rotation (the 14 categories cycle through it) |

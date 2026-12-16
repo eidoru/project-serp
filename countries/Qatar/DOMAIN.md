@@ -26,7 +26,7 @@ Only Lunch Talks has been built here so far (2026-11-18/19). Moved here 2026-11-
 | Contact email | **contact@knowlesti.sg** (the mock-up shows `contact@knowlestii.sg`, which is wrong) |
 | Form "From" | Knowles Training Institute Qatar · **clyde@ssgc.group** (WP Mail SMTP From, checked 2026-11-18; force-from off) |
 | Phone default | Qatar `qa` +974 |
-| Server stable? | **No**: intermittent HTTP 500s on about half of requests (2026-11-18 afternoon, still on 2026-11-19). Report it if it persists |
+| Server stable? | **No**: intermittent HTTP 500s on about half of requests (2026-11-18 afternoon, still on 2026-11-19). Report it if it persists. 2026-12-16: `kti.report`'s link check (276 course links at once) got Cloudflare **522** on 218 of them, while curl 3 at a time had found 276/276 200 the same day: on this site check links with curl, a few at a time, and use `kti.layoutAt` for the layout |
 | Access confirmed on | **2026-12-15**, built-in browser, signed in already; kti-browser 2026-12-14a installed (was 2026-11-27a). First: 2026-11-18 |
 
 ## URLs
@@ -177,15 +177,15 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | section map approved 2026-12-16 |
+| Status | built 2026-12-16 (draft) |
 | Page title (= H1) | Corporate Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/corporate-training-courses-in-qatar/ |
 | Live post ID | **70103** (publish, title "Corporate Training Courses In Doha, Qatar", slug `corporate-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-07, **36 revisions**, rawSha `803ce813d4c3a696`; Yoast title "Corporate Training Courses in Qatar", a Yoast description; read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | **Avada Builder** (2026-12-16): one vertical `fusion_tabs` (14 tabs, ids `tab-<hash>` / `fusion-tab-<hash>`), a `fusion_accordion` per tab with one toggle per course (277 toggles, 276 course links), `fusion_text` prose (a 31-place city line, generic text, "less than 1 working day", the Singapore office), the KTI logo, **WPForms** (`fusion_widget type="WPForms_Widget"`); 214,293 bytes. Backup: `motherpages-corporate/live-page.html` (sha 803ce813d4c3a696) |
 | Draft slug | corporate-training-courses-in-qatar-draft (free: no page of any status has it, 2026-12-16) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://qatar.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **93301** (draft, created 2026-12-16 by `kti.create` like 70103; template 100% Width; title bar, first featured image and footer widgets/copyright off (`_fusion[footer_widgets]` / `_fusion[footer_copyright]` = no); Yoast title, description, keyphrase and breadcrumb = section map → SEO) |
+| Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=93301&action=edit |
+| Draft preview URL | https://qatar.knowlesti.com/?page_id=93301&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (2026-12-16, product default 1: the look is the leadership page 81405, which has no form, user 2026-12-14): no form, no enquiry section; every enquiry button opens the Contact page https://qatar.knowlesti.com/contact-us/ in a new tab, as on the leadership page. No form imported (section map Q6) |
 | Courses and categories | **276 courses in 14 categories** (277 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): category names = the hub's tab titles without "Courses", a new line each; checked against the backup (the same 276 links); 276/276 links 200 with content (curl, 2026-12-16; Nurturing Your Self-Esteem redirects to the Self-Esteem page: section map Q9) |

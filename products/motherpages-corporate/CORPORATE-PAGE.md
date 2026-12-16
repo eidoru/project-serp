@@ -49,7 +49,10 @@ lists what to read. This file holds only what is special to the corporate mother
   builder reads its stylesheets, icon sprite and scripts from that file at build time and writes every section in that
   page's own markup and classes (its hero, cards, tables, directory, CTA), with an own layer only for what it has no part
   for (the 280-course directory's extras, the enquiry block's insides). Never recolour the starter for such a domain.
-  Worked example: `countries/Seychelles/motherpages-corporate/build-page.py` and its `DESIGN.md`. `job.py` points to the
+  Worked example: `countries/Seychelles/motherpages-corporate/build-page.py` and its `DESIGN.md`. **An Avada domain whose
+  leadership page has its own builder** (Qatar, 2026-12-16): the same reading of the served reference file (stylesheet,
+  fonts link and page script, `ml-` → `mc-`), the leadership builder as the markup reference, one Code Block, the in-page
+  footer: `countries/Qatar/motherpages-corporate/build-page.py`. `job.py` points to the
   reference file when one exists.
 - So the order on a new domain is: **the leadership page first** (its look settled and signed off), then this page. If a
   domain has no leadership page, the leadership starter's look (Nigeria's, recoloured by its starter's palette mapping)
