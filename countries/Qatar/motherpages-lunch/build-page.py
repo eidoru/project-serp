@@ -3,13 +3,13 @@
 
 The first lunch page drawn from the user's own **Qatar lunch kit** (special run; section-map.md, approved 2026-12-15):
 layout **B**, the kit as drawn (light hero with search, the area strip, the library, the help cards, the facts band,
-Get in Touch with its side panel), with the house rules on top (8 areas, every talk real and linked, published figures
+Get in Touch with its side panel), with the house rules on top (17 areas since Tweaks 3, every talk real and linked, published figures
 only). The library is the family catalogue of the other lunch hubs (area buttons, fixed-size talk cards, numbered pages):
 *Option B*, picked in Tweaks 1 (user, 2026-12-15), which also gave the full-bleed hero photo with the arcs, the white
 search and pills, the site-palette card banners and the side panel's "What happens next". §5 is the other lunch hubs' facts band (question 4: navy, a label · value grid
 with icons, the 8 areas as rows), with Qatar's published figures.
 
-  * words: section-map.md · talks: talk-catalogue.md (the build's only source; 16 areas shown as 8, DESIGN.md → Areas)
+  * words: section-map.md · talks: talk-catalogue.md (the build's only source; 17 areas, all shown, DESIGN.md → Areas)
   * look: DESIGN.md → Build values (the kit's CSS values), Plus Jakarta Sans + Inter (loaded by the page, question 9)
   * Avada (Qatar): one Code Block, the in-page global KTI footer (kti_starter.site_footer, the theme's footer hidden),
     form 92480 in Get in Touch; the form CSS and the dial-code script are the signed-off family's
@@ -61,8 +61,8 @@ for k, v in re.findall(r"^\| `(\w+)` \| `(.+?)` \|", _dm, flags=re.M):
 V, AREA_TONE, RAD = D["VARS"], D["AREA"], D["RADIUS"]
 assert len(AREA_TONE) == 8
 
-# ---------------------------------------------------------------- the talks (talk-catalogue.md: 16 areas, shown as 8)
-AREAS = {}
+# ---------------------------------------------------------------- the talks (talk-catalogue.md: 17 areas, all shown since Tweaks 3)
+AREAS, ANAME = {}, {}
 for blk in re.split(r"^## ", open(os.path.join(HERE, "talk-catalogue.md"), encoding="utf-8").read(), flags=re.M)[1:]:
     head_, *lines = blk.splitlines()
     m = re.match(r"\d+ · (.+?) \((\d+)\)", head_)
@@ -70,26 +70,29 @@ for blk in re.split(r"^## ", open(os.path.join(HERE, "talk-catalogue.md"), encod
         continue
     k = re.search(r"Key (\w+) · Chip", blk).group(1)
     rows = [[c.strip() for c in l.split("|")[1:-1]] for l in lines if l.startswith("| ") and "`" in l]
+    ANAME[k] = m.group(1)
     AREAS[k] = [dict(name=r[0], url=SITE + r[1].strip("`").rstrip("/") + "/") for r in rows]
     assert len(AREAS[k]) == int(m.group(2)), head_
 N = sum(len(v) for v in AREAS.values())
 NPLUS = f"{N // 10 * 10}+"
-assert (N, len(AREAS)) == (232, 16), (N, len(AREAS))
+assert (N, len(AREAS)) == (232, 17), (N, len(AREAS))
 assert len({t["url"] for v in AREAS.values() for t in v}) == N, "a talk twice"
-# DESIGN.md → Areas: page name, strip label, Style D icon, catalogue keys
-GROUPS = [("Leadership & Management", "Leadership", "compass", ["leadership"]),
-          ("Communication & Relationships", "Communication", "chat", ["communication", "feedback", "networking"]),
-          ("Productivity & Time", "Productivity", "hourglass", ["productivity"]),
-          ("Business, Projects & Technology", "Business & Tech", "clipboard", ["project", "technology", "finance"]),
-          ("Learning, Thinking & Creativity", "Learning", "bulb", ["learning", "creativity"]),
-          ("Mindset & Well-being", "Well-being", "heart", ["mindset", "wellbeing"]),
-          ("Workplace, HR & Compliance", "Workplace & HR", "shield-check", ["hr", "compliance"]),
-          ("Sales & Customer Service", "Sales & Service", "headset", ["sales", "customer"])]
-assert sorted(k for g in GROUPS for k in g[3]) == sorted(AREAS)
-AR = [dict(key=f"a{i + 1}", name=n, chip=c, icon=icn, tone=AREA_TONE[i][0], tint=AREA_TONE[i][1], text=AREA_TONE[i][2],
-           talks=sorted((t for k in keys for t in AREAS[k]), key=lambda t: t["name"].lower()))
-      for i, (n, c, icn, keys) in enumerate(GROUPS)]
-assert [len(a["talks"]) for a in AR] == [16, 46, 18, 28, 33, 38, 33, 20], [len(a["talks"]) for a in AR]   # DESIGN.md → Areas
+# DESIGN.md → Areas (user, Tweaks 3, 2026-12-16: the category icons = the kit's 17, in the user's order and words; before, 8
+# merged areas): page name = strip label, Style D icon, catalogue key, AREA tone (the old group's colour, for the pill dots)
+GROUPS = [("Leadership", "compass", "leadership", 0), ("Communication", "chat", "communication", 1),
+          ("Feedback", "dialogue", "feedback", 1), ("Networking", "network", "networking", 1),
+          ("Productivity", "hourglass", "productivity", 2), ("Learning", "book", "learning", 4),
+          ("Mindset", "mindset", "mindset", 5), ("Well-being", "heart", "wellbeing", 5),
+          ("HR & Workplace", "people", "hr", 6), ("Project Management", "kanban", "project", 3),
+          ("Sales", "chart", "sales", 7), ("Compliance", "shield-check", "compliance", 6),
+          ("Creativity", "bulb", "creativity", 4), ("Technology", "monitor", "technology", 3),
+          ("AI & Digital", "robot", "ai", 3), ("Customer Service", "headset", "customer", 7),
+          ("Finance", "coins", "finance", 3)]
+assert sorted(g[2] for g in GROUPS) == sorted(AREAS)
+AR = [dict(key=f"a{i + 1}", name=n, chip=n, full=ANAME[k], icon=icn, tone=AREA_TONE[t][0], tint=AREA_TONE[t][1], text=AREA_TONE[t][2],
+           talks=sorted(AREAS[k], key=lambda t: t["name"].lower()))
+      for i, (n, icn, k, t) in enumerate(GROUPS)]
+assert sum(len(a["talks"]) for a in AR) == N
 
 # ---------------------------------------------------------------- icons: Style D for meaning, one line family for UI
 def art(name, tone, size=28, glyph="#FFFFFF"):
@@ -156,7 +159,7 @@ SEC.append(f'<div id="{x}-areas" class="{x}-areas"><div class="{x}-wrap"><ul cla
 
 # ================================================================ §3 library: the family catalogue (Option B, picked in Tweaks 1, 2026-12-15)
 def talk_li(i, t, a):
-    s = ea(f'{t["name"]} {a["chip"]} {a["name"]}'.lower())
+    s = ea(f'{t["name"]} {a["chip"]} {a["full"]}'.lower())
     return (f'<li data-area="{a["key"]}" data-s="{s}"><a href="{t["url"]}" target="_blank" rel="noopener">'
             f'<span class="{x}-tn">{i}</span><span class="{x}-tt">{e(t["name"])}</span></a></li>')
 
@@ -183,16 +186,17 @@ sec("help", f"""<div class="{x}-wrap">{eyebrow("Personalised support", True)}<h2
 <p class="{x}-c"><a class="{x}-btn {x}-btn--wine" href="{CUSTOM}" target="_blank" rel="noopener">Explore Customised Corporate Training{ic("out", 18)}</a></p></div>""")
 
 # ================================================================ §5 facts band (the other lunch hubs' "E", Qatar's published figures)
-FACTS = [("book", AR[0]["tone"], "Topics", f"{NPLUS} lunch &amp; learn talks"),
-         ("clock", AR[1]["tone"], "Session length", f"60 to 90{NB}minutes"),
-         ("monitor", AR[2]["tone"], "Delivery", "Onsite, virtual or blended"),
-         ("medal", AR[4]["tone"], "Presented by", "Industry experts"),
-         ("target", AR[3]["tone"], "Approach", "Practical and relevant"),
-         ("handshake", AR[5]["tone"], "Clients", "1,000+ satisfied clients"),
-         ("map-pin", AR[6]["tone"], "Coverage", "Qatar-wide delivery")]
+TN = [t[0] for t in AREA_TONE]
+FACTS = [("book", TN[0], "Topics", f"{NPLUS} lunch &amp; learn talks"),
+         ("clock", TN[1], "Session length", f"60 to 90{NB}minutes"),
+         ("monitor", TN[2], "Delivery", "Onsite, virtual or blended"),
+         ("medal", TN[4], "Presented by", "Industry experts"),
+         ("target", TN[3], "Approach", "Practical and relevant"),
+         ("handshake", TN[5], "Clients", "1,000+ satisfied clients"),
+         ("map-pin", TN[6], "Coverage", "Qatar-wide delivery")]
 FDL = "".join(f'<div style="--tone:{t}"><span class="{x}-gl__ic">{art(i, t, 26)}</span><dt>{lab}</dt><dd>{val}</dd></div>' for i, t, lab, val in FACTS)
 GLASS = "".join(f'<li><button type="button" class="{x}-gtile" data-area="{a["key"]}" style="--tone:{a["tone"]}" aria-label="{ea(a["name"])}: {len(a["talks"])} topics">'
-                f'<span class="{x}-gtile__ic">{art(a["icon"], a["tone"], 22)}</span><b>{e(a["name"])}</b><small>{len(a["talks"])}</small></button></li>' for a in AR)
+                f'<span class="{x}-gtile__ic">{art(a["icon"], a["tone"], 22)}</span><b>{e(a["chip"])}</b><small>{len(a["talks"])}</small></button></li>' for a in AR)
 sec("facts", f"""<div class="{x}-wrap {x}-gfd__grid"><div>{eyebrow("At a glance")}<h2 class="{x}-h2">Lunch &amp; learn in Qatar, at a glance</h2>
 <span class="{x}-gl__rule"></span><dl class="{x}-gl__grid">{FDL}</dl></div>
 <div><p class="{x}-gl__sub">Topic areas</p><ul class="{x}-gglass">{GLASS}</ul></div></div>""")
@@ -311,7 +315,8 @@ body:has(.mlt-page) #main{{padding:0!important}}
 /* §2 area strip */
 .mlt-page .mlt-areas{{position:relative;border-bottom:1px solid var(--line);background:#FDF9F7}}
 .mlt-page .mlt-areas::before{{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--wine) 0 62%,var(--amber) 62% 100%)}}
-.mlt-page .mlt-cats{{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:28px 0}}
+.mlt-page .mlt-cats{{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 0;margin:0;padding:28px 0;list-style:none}}
+.mlt-page .mlt-cats>li{{flex:none;width:calc(100% / 9);margin:0}}
 .mlt-page .mlt-cat{{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:6px 4px;border:0;border-radius:14px;background:none;color:var(--navy);font:600 14px/1.25 var(--bf);text-align:center;transition:color .2s var(--ease)}}
 .mlt-page .mlt-cat{{cursor:pointer}}
 .mlt-page .mlt-cat small{{margin-top:-6px;font:500 12px/1.2 var(--bf);color:var(--muted)}}
@@ -398,12 +403,12 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-facts dt{{font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;color:#C9D4EA}}
 .mlt-page .mlt-facts dd{{margin:0;font:700 16px/1.35 var(--hf);color:#fff}}
 .mlt-page .mlt-gl__sub{{margin:4px 0 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C9D4EA}}
-.mlt-page ul.mlt-gglass{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}}
+.mlt-page ul.mlt-gglass{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}}
 .mlt-page .mlt-gglass li{{margin:0}}
 .mlt-page .mlt-gtile{{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;min-height:52px;padding:7px 14px 7px 8px;border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--tone);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;text-align:left;transition:background-color .2s var(--ease),border-color .2s var(--ease)}}
 .mlt-page .mlt-gtile:hover{{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);border-left-color:var(--tone)}}
 .mlt-page .mlt-gtile__ic{{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#fff}}
-.mlt-page .mlt-gtile b{{font:600 15px/1.3 var(--bf)}}
+.mlt-page .mlt-gtile b{{font:600 14px/1.3 var(--bf)}}
 .mlt-page .mlt-gtile small{{font-size:13px;font-weight:700;color:#DCE4F0}}
 .mlt-page .mlt-facts :focus-visible{{outline-color:#FFD58A}}
 /* Get in Touch */
@@ -462,7 +467,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 @container (max-width:1150px){{
 .mlt-page .mlt-wrap{{padding:0 32px}}
 .mlt-page .mlt-hero{{--phw:40cqi;--lft:32px}}
-.mlt-page .mlt-cats{{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}}
 .mlt-page ul.mlt-lvM__grid{{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mlt-page .mlt-contact{{gap:40px}}
 .mlt-page .mlt-help{{padding:30px 28px}}
@@ -472,6 +476,7 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-hero{{min-height:0;display:block;padding-bottom:0}}
 .mlt-page .mlt-hero__copy{{max-width:640px}}
 .mlt-page .mlt-photo{{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:clamp(300px,44cqi,420px);margin:44px -32px 0 18px}}
+.mlt-page .mlt-cats>li{{width:calc(100% / 6)}}
 }}
 @container (max-width:960px){{
 .mlt-page .mlt-gfd__grid{{grid-template-columns:minmax(0,1fr);gap:32px}}
@@ -491,14 +496,19 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-hsearch{{height:56px;padding:5px 5px 5px 12px;gap:8px}}
 .mlt-page .mlt-hsearch button{{padding:0 16px;font-size:15px}}
 .mlt-page .mlt-btns .mlt-btn{{flex:1 1 200px;padding:0 16px}}
-.mlt-page .mlt-cats{{padding:22px 0;gap:16px 8px}}
+.mlt-page .mlt-cats{{padding:22px 0;gap:16px 0}}
+.mlt-page .mlt-cats>li{{width:25%}}
 .mlt-page .mlt-cat{{font-size:13px}}
 .mlt-page .mlt-disc{{width:50px;height:50px}}
 .mlt-page .mlt-disc svg{{width:36px;height:36px}}
 .mlt-page .mlt-lvM__chips{{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
 .mlt-page .mlt-lvM__chips button{{flex:none}}
 .mlt-page ul.mlt-lvM__grid{{grid-template-columns:minmax(0,1fr)}}
-.mlt-page ul.mlt-gglass,.mlt-page dl.mlt-gl__grid{{grid-template-columns:minmax(0,1fr)}}
+.mlt-page dl.mlt-gl__grid{{grid-template-columns:minmax(0,1fr)}}
+.mlt-page .mlt-gtile{{grid-template-columns:28px minmax(0,1fr);column-gap:8px;min-height:46px;padding:6px 8px 6px 6px}}
+.mlt-page .mlt-gtile__ic{{width:28px;height:28px}}
+.mlt-page .mlt-gtile b{{font-size:13px}}
+.mlt-page .mlt-gtile small{{display:none}}
 .mlt-page .mlt-gl__grid>div,.mlt-page .mlt-gl__grid>div:nth-child(even){{padding:12px 0;border-left:0}}
 .mlt-page .mlt-hc{{padding:20px}}
 .mlt-page .mlt-help{{padding:24px 20px}}
@@ -507,7 +517,8 @@ body:has(.mlt-page) #main{{padding:0!important}}
 /* fixes after the first save (2026-12-15): [hidden] beats the display rules; the phone strip */
 .mlt-page [hidden]{{display:none!important}}
 @container (max-width:767px){{.mlt-page .mlt-btn--wine{{white-space:normal;height:auto;min-height:52px;padding:12px 20px;line-height:1.3;text-align:center}}}}
-@container (max-width:480px){{.mlt-page .mlt-cats{{column-gap:2px}}.mlt-page .mlt-cat{{padding:6px 0;font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}}}}
+@container (max-width:360px){{.mlt-page ul.mlt-gglass{{grid-template-columns:minmax(0,1fr)}}}}
+@container (max-width:480px){{.mlt-page .mlt-cats>li{{width:calc(100% / 3)}}.mlt-page .mlt-cat{{padding:6px 0;font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}}}}
 /* the form: the signed-off family's (the reference page), Name and Email in one row from 420px (forms.md) */
 {FORM_CSS}
 @container mltf (min-width:420px){{.mlt-page .mlt-form .forminator-ui .forminator-row:has(>.forminator-field-name),.mlt-page .mlt-form .forminator-ui .forminator-row:has(>.forminator-col>.forminator-field-name){{display:flex!important;gap:16px;margin-left:0!important;margin-right:0!important}}
@@ -524,9 +535,10 @@ SHAPES = [ca.ICONS[n] for n in ("target", "star", "chart", "cube", "puzzle", "bu
 BAN = [(V["wine"], "#FBEFF3", V["wine"]), (V["navy"], "#EDF1F8", V["navy"]), ("#D18A0F", "#FBEFF3", V["wine"]),
        (V["wine"], "#EDF1F8", V["wine"]), (V["navy"], "#FBEFF3", V["navy"]), ("#D18A0F", "#EDF1F8", V["navy"]),
        (V["wine2"], "#FBEFF3", V["wine2"]), (V["navy"], "#EDF1F8", V["navy"])]
-SHAPES_JS = json.dumps({a["key"]: [f'<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">{s(BAN[i][0], ca.mix(BAN[i][0], "#FFFFFF", .42), "#FFFFFF")}</svg>'
-                                     for s in SHAPES] for i, a in enumerate(AR)})
-AREAS_JS = json.dumps([dict(k=a["key"], n=a["name"], sh=a["chip"], t=a["tone"], bt=BAN[i][0], bb=BAN[i][1], bl=BAN[i][2]) for i, a in enumerate(AR)])
+# one set of 6 shapes per banner colour (8), not per area: 17 areas share them (Tweaks 3, 2026-12-16; ~36 KB less)
+SHAPES_JS = json.dumps([[f'<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">{s(b[0], ca.mix(b[0], "#FFFFFF", .42), "#FFFFFF")}</svg>'
+                         for s in SHAPES] for b in BAN])
+AREAS_JS = json.dumps([dict(k=a["key"], n=a["name"], sh=a["chip"], t=a["tone"], b=i % 8, bt=BAN[i % 8][0], bb=BAN[i % 8][1], bl=BAN[i % 8][2]) for i, a in enumerate(AR)])
 JS = """<script>
 (function(){var root=document.querySelector('.mlt-page');if(!root)return;root.classList.add('mlt-js');
 var AREAS=@@AREAS@@,AK={};AREAS.forEach(function(a){AK[a.k]=a;});
@@ -544,7 +556,7 @@ function renderM(keep){var t=norm(mq.value),sh=TALKS.filter(function(x){return (
  if(!keep)mPage=0;mPage=Math.min(mPage,P-1);
  [].forEach.call(mChips.children,function(b){var on=b.getAttribute('data-area')===mArea;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
  mShow.innerHTML=sh.length?'Showing <b>'+(mPage*pp+1)+'–'+Math.min(sh.length,mPage*pp+pp)+'</b> of '+sh.length+' talks':'No talk matches';
- mGrid.innerHTML=sh.length?sh.slice(mPage*pp,mPage*pp+pp).map(function(x){var a=AK[x.k],s=SHAPES[x.k][hash(x.n)%6];
+ mGrid.innerHTML=sh.length?sh.slice(mPage*pp,mPage*pp+pp).map(function(x){var a=AK[x.k],s=SHAPES[a.b][hash(x.n)%6];
   return '<li><a class="mlt-mc" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="--tone:'+a.bt+';--bbg:'+a.bb+';--blab:'+a.bl+'"><span class="mlt-mc__hd"><span class="mlt-mc__t">'+esc(x.n)+'</span><span class="mlt-mc__sh">'+s+'</span></span>'+
   '<span class="mlt-mc__bd"><span class="mlt-mc__a">'+esc(a.n)+'</span><span class="mlt-mc__btn">View Talk '+ARW+'</span></span></a></li>';}).join('')
   :'<li class="mlt-lvM__none">No talk matches your search. <button type="button" class="mlt-reset">Show all '+N+' talks</button></li>';

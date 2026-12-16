@@ -132,7 +132,8 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 3a. **Areas are a guide, not a quota** (user, 2026-12-08, Mauritius Tweaks 1: *"You don't have to follow all 18 categories.
    They're just a guide. Please reduce. It's too many."*): show **about 8** areas on the page (merge the catalogue's or
    the mock-up's smaller ones; the catalogue keeps its own as the source, the builder maps them), not every area the
-   mock-up's strip shows.
+   mock-up's strip shows. **The user's own list wins** (Qatar Tweaks 3, 2026-12-16: *"revise the category icons to
+   include"* the kit's 17, so the page shows all 17 in rows of 9): about 8 is the default, not a cap.
 3b. **On a domain whose leadership and corporate mother pages share a course browser, the library uses that pattern**
    (user, 2026-12-14, Czech Republic Tweaks 3: five rounds and sixteen designs of the library were turned down: numbered
    tiles, an index, cards, a table, banner cards and rows, area tabs, shelves, an A–Z index, a menu, a mosaic, a bookshelf,
