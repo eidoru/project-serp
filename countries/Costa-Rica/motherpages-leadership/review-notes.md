@@ -1,5 +1,21 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 5 · six points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+Draft 11209 96b86b7e64a395d1 → 9edbd35642d25132 → **d75238f53bafa194** (the builder re-pasted); live 7330 untouched.
+`kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1100 / 1440 / 1920: clean but for Tweaks 4's intended §11 finding
+(`textStarts .cr-lpts 21px`), and at 1100 `deadSpace .cr-lpts 44px` (the same one-height cards, two across there).
+1. **Hero** "Shorten the height": 669 → 573px at 1440 (less padding, H1 50px at most, tighter gaps, smaller tiles).
+2. **§5 course cards** "Let description sit below the title": each line right under the course name (no shared rows).
+3. **§5 course cards** "Each card must have fixed size": all 42 cards 212px (226px below 1300px), sized to the tallest
+   (206px at 1440); "View Course" at the foot, on the left.
+4. **§19 banners** "Different design for the SVG banner. Apply to others": a light pastel banner in each card's colour, the
+   waves scene, the icon in the card's colour (was: dark banner, hills, white icon), on all six.
+5. **§20 FAQ** "Both columns must have the same width": the grid locked to two equal columns (587px each at 1440, also with
+   an answer open); one column below 900px.
+6. **CTA** "bottom edge with the parent span the entire page width …": the 4 service points in a bar along the band's bottom
+   edge, the full page width, the 4 equal on the content width (298px each at 1440) with hairlines between; the CTA hills
+   removed (the bar sits there).
+
 ## Tweaks 4 · nine points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 Draft 11209 8fb59a2bf589c83b → a589968ab6709c33 → f3d49f44c226a2b0 → **96b86b7e64a395d1** (the builder re-pasted); live 7330
 untouched. `kti.layoutAt` (preview, signed in) at 5 widths: clean but for one finding, on purpose (item 5); text lines measured

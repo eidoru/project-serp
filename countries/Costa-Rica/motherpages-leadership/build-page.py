@@ -516,10 +516,11 @@ rel = [("people", "leaf", "Team Development", "Build collaborative teams that de
        ("handshake", "purple", "Conflict Resolution", "Turn differences into productive conversations.", "Conflict Resolution in the Workplace"),
        ("bulb", "sky", "Strategic Thinking", "See the bigger picture and make better long-term decisions.", "Strategic Thinking Skills"),
        ("flower", "magenta", "Wellbeing and Resilience", "Build resilience and sustainable leadership habits.", "Handling Pressure")]
-def rpal(t):   # Tweaks 3 (user: "Each card must have a SVG banner"): a Style D banner in the card's tone (kti_cardart, hills)
-    return ca.palette(_mix(TONE[t], "#0B1B2B", .55), _mix(TONE[t], "#FFFFFF", .72))
+def rpal(t):   # Tweaks 3 (user: "Each card must have a SVG banner"); Tweaks 5 ("Different design for the SVG banner"): a light
+    # pastel banner, the waves scene, the icon in the card's own colour (was: a dark banner with hills and a white icon)
+    return ca.palette(_mix(TONE[t], "#FFFFFF", .16), _mix(TONE[t], "#FFFFFF", .42), glyph=TONE[t], glyph2=_mix(TONE[t], "#FFFFFF", .55))
 sec("related", head("Related topics", "Related Topics Your Team May Also Need", f"Complementary training topics that build a complete leadership capability for your organisation in {COUNTRY}.")
-    + '<ul class="cr-g3 cr-rels">' + "".join("<li>" + link(SITE + REL[c], f'{ca.banner(i, rpal(t), "hills")}<span class="cr-rel__b"><span class="cr-rel__t"><h3>{a}</h3><p>{b}</p></span><span class="cr-rel__go">{I("arrow", 20)}</span></span>', "klw-card cr-rel", t)
+    + '<ul class="cr-g3 cr-rels">' + "".join("<li>" + link(SITE + REL[c], f'{ca.banner(i, rpal(t), "waves")}<span class="cr-rel__b"><span class="cr-rel__t"><h3>{a}</h3><p>{b}</p></span><span class="cr-rel__go">{I("arrow", 20)}</span></span>', "klw-card cr-rel", t)
                                            .replace("<a ", f'<a title="{c} Training Course in {COUNTRY}" ', 1) + "</li>" for i, t, a, b, c in rel) + "</ul>")
 
 # ================================================================ §20 FAQ (7-s02): exactly 10, the starter's two columns of five; the mock-up's 4 groups set the order + the card band
@@ -551,11 +552,12 @@ sec("faq", head("FAQ", "Questions Companies Ask About Leadership Training", f"Qu
 # ================================================================ §21 CTA (7-s03; Tweaks 2, user 2026-12-16: "left align the CTA, and a fade and show the image on the right"): deep green,
 # the copy left, BG-01 on the right fading into the green (U27), white + white-outline buttons (no arrows, U32), the 4 service points 2 × 2 in yellow
 serv = [("clock", "Fast Response"), ("layers", "Tailored Recommendations"), ("calendar", "Flexible Delivery"), ("headset", "End-to-End Support")]
-sec("cta", f'''<div class="cr-cta__ph" data-img="BG-01">{pic("BG-01", "60% 55%")}</div>{hills("cr-hills cr-hills--cta")}
+sec("cta", f'''<div class="cr-cta__ph" data-img="BG-01">{pic("BG-01", "60% 55%")}</div>
 <div class="klw-wrap cr-cta__in"><div class="cr-cta__copy"><p class="cr-eye cr-eye--dark">Start the conversation</p><h2>Build Better Leaders. Drive Real Results.</h2>
 <p class="cr-cta__p">Develop your people, strengthen your teams and create a lasting impact for your organisation in {COUNTRY}.</p>
 <div class="cr-btns cr-ctas">{ext(HUB, "Explore Our Corporate Training Courses", "cr-btn cr-btn--white")}{ext(CONTACT, "Get a Recommendation", "cr-btn cr-btn--ghost")}</div>
-</div><ul class="cr-serv">{"".join(f"<li>{LI(i, 30, '#F6C343', '#FBE29A', '#00543E')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
+</div></div>
+<div class="cr-servbar"><div class="klw-wrap"><ul class="cr-serv">{"".join(f"<li>{LI(i, 30, '#F6C343', '#FBE29A', '#003D2E')}<span>{x}</span></li>" for i, x in serv)}</ul></div></div>''',
     "klw-sec cr-cta", wrap=False)
 
 # ---------------------------------------------------------------- order: the checklist's 21 (section-map.md); no enquiry section (user, 2026-12-14)
@@ -1496,6 +1498,35 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:1150px){.ml-page .cr-serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (min-width:1151px){.ml-page .cr-serv li{white-space:nowrap}}
 @container klw (max-width:560px){.ml-page .cr-serv{grid-template-columns:minmax(0,1fr)}.ml-page .cr-serv li{justify-content:flex-start}}
+/* ---------------------------------------------------------------- Tweaks 5 (user, 2026-12-16: a 6-point list on marked elements; review-notes.md) */
+/* 1 · the hero shorter */
+.ml-page .cr-hero{padding:32px 0 56px}
+.ml-page .cr-hills--hero{height:84px}
+.ml-page .cr-eye--hero{margin-bottom:12px}
+.ml-page .cr-hero h1{font-size:clamp(34px,3.5cqw,50px)}
+.ml-page .cr-hero__sub{margin-top:10px;font-size:clamp(19px,1.6cqw,23px)}
+.ml-page .cr-hero__p{margin-top:10px;font-size:16.5px;line-height:1.55}
+.ml-page .cr-hero .cr-btns{margin-top:20px}
+.ml-page .cr-htiles{margin-top:22px}
+.ml-page .cr-htiles li{padding:12px 16px}
+/* 2, 3 · the catalogue's course cards: one fixed size, the line right under the name, "View Course" at the foot */
+.ml-page .cr-acc__g{align-items:start}
+.ml-page .cr-acc__g>li{display:block;grid-row:auto;margin-bottom:12px}
+.ml-page .cr-cc{display:flex;flex-direction:column;height:212px;box-sizing:border-box}
+.ml-page .cr-cc small{margin-top:6px}
+.ml-page .cr-cc em{align-self:flex-start;margin-top:auto;padding-top:10px}
+@container klw (max-width:1300px){.ml-page .cr-cc{height:226px}}
+/* 5 · the FAQ's two columns one width, whatever is open */
+.ml-page .kaf-faq2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container klw (max-width:900px){.ml-page .kaf-faq2{grid-template-columns:minmax(0,1fr)}}
+/* 6 · the CTA's service points: a bar along the band's bottom edge, the full page width; the 4 points equal on the content width */
+.ml-page .cr-cta{padding-bottom:0}
+.ml-page .cr-servbar{position:relative;z-index:2;margin-top:56px;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,45,35,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ml-page .cr-serv{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0}
+.ml-page .cr-serv li{justify-content:center;padding:22px 16px;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ml-page .cr-serv li+li{border-left:1px solid rgba(255,255,255,.16)}
+@container klw (max-width:1150px){.ml-page .cr-serv{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .cr-serv li:nth-child(3){border-left:0}.ml-page .cr-serv li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
+@container klw (max-width:560px){.ml-page .cr-serv{grid-template-columns:minmax(0,1fr)}.ml-page .cr-serv li{justify-content:flex-start;padding:14px 4px;border-left:0!important}.ml-page .cr-serv li+li{border-top:1px solid rgba(255,255,255,.16)}}
 """
 
 JS = r"""<script>
