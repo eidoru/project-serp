@@ -23,9 +23,11 @@ Written at Stage 1 (2026-12-16). The current look only. No mock-ups: the look is
 - **No form, no map.** Every enquiry button → `/contact/` (220), new tab. The site's own footer.
 
 ## Build values (read by `build-page.py`)
-The leadership page's (its `DESIGN.md` → Build values); this page's own layer is added at Stage 2.
+The leadership page's (its `DESIGN.md` → Build values; its `TONES` are read from that file by the builder); this page's own
+layer (`DIR`) added at Stage 2 (2026-12-16).
 
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"n": "#0A4535", "ink": "#16191F", "a": "#FCD253", "b": "#E3EEE3"}` | the page wrapper's colour variables: deep green, text, yellow, mint |
 | `ROT` | `["green", "orange", "red", "blue", "purple", "yellow"]` | icon / card colour rotation (the leadership page's) |
+| `DIR` | `{"pick": "#0A4535", "pick2": "#0E5A45", "num": "#8A6100", "pill": "#EEF6EE", "line": "#E1E6DF"}` | §5 directory (own layer, Stage 2): chosen category, Search button, dots and pager arrows · card numbers and arrows (dark gold, 5:1 on white) · count pills and hovers (mint) · card lines |

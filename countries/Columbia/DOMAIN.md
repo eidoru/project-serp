@@ -137,15 +137,15 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 0 done 2026-12-16 · Stage 1 (intake) 2026-12-16 |
+| Status | Stage 0 done 2026-12-16 · Stage 1 (intake) 2026-12-16 · section map approved 2026-12-16 · Stage 2 (build) 2026-12-16: draft 12974 saved, awaiting review |
 | Page title (= H1) | Corporate Training Courses in Columbia |
 | Live page URL | https://columbia.knowlesti.com/corporate-training-courses-in-columbia/ |
 | Live post ID | **58** (publish, title "Corporate Courses", slug `corporate-training-courses-in-columbia`, template default, parent 0, no featured image, modified 2026-12-01, **238 revisions**, rawSha `52bbfeeffe020834`; Yoast title "Corporate Training Courses in Columbia", description *"Unlock your team's potential with our Corporate Training Courses in Columbia—focused, impactful, and tailored for success."*, no keyphrase, no breadcrumb title; read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | **classic content, not Elementor** (2026-12-16), as Costa Rica's: `_elementor_edit_mode` is empty, so WordPress shows `post_content` (206,672 chars): the H1, then 14 `<h4>` category headings with 281 course listings (a bold name, a description, a "Click here" link; no tabs), the Singapore office; no form shortcode in it. Its `_elementor_data` (222,789 chars) still holds an unused Elementor build: 2 containers, 3 text-editor widgets, 1 toggle (`5608754`, the same 14 categories, old ids `#elementor-tab-title-9021` … `90214`) and 1 WPForms widget. Astra meta set; `_elementor_page_settings`. Backup: `motherpages-corporate/live-page.json` (id, slug, status, title, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `c01c3cf642bc769b`) |
 | Draft slug | corporate-training-courses-in-columbia-draft (free: no page of any status has it, trash included, 2026-12-16) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://columbia.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **12974** (created 2026-12-16 by `kti.elCreate`, layout from 58: template `elementor_header_footer`, one HTML widget, `data-site-footer`; Yoast by `kti.seoMeta`) |
+| Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=12974&action=edit |
+| Draft preview URL | https://columbia.knowlesti.com/?page_id=12974&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (2026-12-16, product default 1: the look is the leadership page 8495, which has no form, user 2026-12-14; as Costa Rica, Greece, Qatar, Mauritius and Portugal): no form, no enquiry section; every enquiry button opens the Contact page https://columbia.knowlesti.com/contact/ (220), as on the leadership page. No form imported (section map open question) |
 | Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): read from the hub's H4 headings (`hub-catalogue.py` → `parse_headings`), 2 listings fixed by hand; the same course set as Greece, so Greece's category names and lines are used; `Tab` = the old toggle's 9021…90214; checked against the backup (the same 280 links); 280/280 links 200 with content (curl; 13 redirecting links listed at their final URL) |
@@ -156,5 +156,7 @@ otherwise; note any other answer here with its date.
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
 - 2026-12-16: job started with `/motherpages-corporate Columbia` (no answers: the defaults hold).
+- 2026-12-16: section map approved (user: *"Follow everything from Costa Rica's. But the library/catalogue should use
+  Qatar's Corporate Mother Pages."*): the defaults hold; §5 = Qatar's corporate directory in Columbia's colours.
 
 ---
