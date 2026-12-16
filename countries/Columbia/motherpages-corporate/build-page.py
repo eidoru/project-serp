@@ -107,7 +107,7 @@ CITIES = [c.strip() for c in re.sub(r"\s*\([^)]*\)", "", S.field("cities").split
 assert len(CITIES) == 38, len(CITIES)
 
 # ---------------------------------------------------------------- photos (stand-ins: section-map.md → Photos; Stage 4 on the user's word)
-PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-colombia-after-the-workshop-bogota.webp", 9870, 1672, 941, "50% 40%"),   # §1 hero
+PHOTOS = {"IMG-01": ("2026/11/21st-century-skills-colombia-after-the-workshop-bogota.webp", 9870, 1672, 941, "100% 75%"),  # §1 hero: anchored right (Tweaks 1)
           "IMG-02": ("2026/11/21st-century-skills-colombia-bogota-eastern-hills.webp", 9868, 1983, 793, "50% 55%"),       # §11 city photo
           "IMG-03": ("2026/11/21st-century-skills-colombia-team-session-medellin.webp", 9869, 1672, 941, "50% 40%")}      # §21 CTA
 def pic(slot, cls="mc-img", hero=False):
@@ -423,11 +423,12 @@ sec("practice", head("Example programmes", "Training in Practice", f"How corpora
     + '<ul class="mc-g3">' + "".join(case(*c) for c in cases) + "</ul>", "o")
 
 # ================================================================ §18 INSIGHTS (5 small cards 5-up, coloured icon, title, line; no links)
-ins = [("hourglass", "orange", "Skills Fade Without Practice", "Learning sticks when people use it at work within days of the course."),
-       ("target", "red", "Focused Beats General", "A practical course on one clear skill does more than a broad overview."),
-       ("people", "purple", "Teams Learn Faster Together", "Training a whole team builds a shared language and shared habits."),
+# Tweaks 1 (user, 2026-12-16: "3 lines only"): every line on three lines at most (clamped above 1180px; shorter words)
+ins = [("hourglass", "orange", "Skills Fade Without Practice", "Learning sticks when people use it at work within days."),
+       ("target", "red", "Focused Beats General", "One clear skill, practised well, does more than an overview."),
+       ("people", "purple", "Teams Learn Faster Together", "Training a whole team builds shared language and habits."),
        ("crown", "blue", "Managers Make It Stick", "When managers follow up, new skills become everyday practice."),
-       ("map-pin", "green", f"Good Practice in {COUNTRY}", f"Good practice holds everywhere; how it is applied depends on {COUNTRY}’s workplaces and teams.")]
+       ("map-pin", "green", f"Good Practice in {COUNTRY}", f"The same good practice, applied the way {COUNTRY}n teams work.")]
 sec("insights", head("Ideas behind our courses", "Insights", "Five ideas we design every course around, whatever the topic, the team or the format.")
     + '<ul class="mc-g5">' + "".join(f'<li class="mc-card mc-ins t-{t}">{I(i, t, 44)}<h3>{h}</h3><p>{p}</p></li>' for i, t, h, p in ins) + "</ul>", "w")
 
@@ -435,11 +436,16 @@ sec("insights", head("Ideas behind our courses", "Insights", "Five ideas we desi
 rel = [("crown", "green", f"Leadership Training Courses in {FOLDER}", "Every leadership course in one place, from new managers to senior leaders.", LEAD),
        ("gears", "orange", f"Customized Corporate Training in {COUNTRY}", "Programmes built around your organisation’s goals and challenges.", CUSTOM),
        ("lectern", "blue", f"Lunch &amp; Learn Talks in {FOLDER}", "Short, focused talks for busy teams, at lunchtime or online.", LUNCH)]
+# Tweaks 1 (user, 2026-12-16: "Add SVG banner to each card"): a Style D banner (shared/rules/svg-style-guide.md, "waves") in the
+# card's tone on top, the title free to take two lines (it was cut off on one), the line and the round arrow under it
+def rpal(t):
+    g = TONES[t][0]
+    return ca.palette(_mix(g, "#FFFFFF", .16), _mix(g, "#FFFFFF", .42), glyph=g, glyph2=_mix(g, "#FFFFFF", .55))
 sec("related", head("More ways to train", f"More Ways to Train with Us in {COUNTRY}", "Leadership courses in one place, programmes built around your organisation, and short talks for busy teams.")
-    + '<ul class="mc-g3">' + "".join("<li>" + ext(u, f'<span class="mc-rel__top"><span class="mc-sq t-{t}">{I(i, t, 30, tint(t))}</span><span class="mc-rel__go">{L("arrow", 16)}</span></span><b>{h}</b><small>{p}</small>', f"mc-card mc-rel t-{t}") + "</li>"
+    + '<ul class="mc-g3 mc-rels">' + "".join("<li>" + ext(u, f'{ca.banner(i, rpal(t), "waves")}<span class="mc-relb"><span class="mc-relb__t"><b>{h}</b><small>{p}</small></span><span class="mc-rel__go">{L("arrow", 16)}</span></span>', f"mc-card mc-rel t-{t}") + "</li>"
                                      for i, t, h, p, u in rel) + "</ul>", "o")
 
-# ================================================================ §20 FAQ: exactly 10, two columns of five, numbered; a plain centred row (no card band in the FAQ, U39; Q7)
+# ================================================================ §20 FAQ: exactly 10, two columns of five, numbered; the card band (Tweaks 1, user 2026-12-16: "Card band", over U39 and Q7)
 FAQS = [("What is corporate training?", "Practical learning for employees, delivered for an organisation, that builds the skills people use at work: communication, customer service, teamwork, problem solving, leadership and more."),
         ("Which courses do you offer?", f"{N} courses in {NC} categories, from career and communication skills to sales, strategy tools and leadership. Use the course list above to browse a category or search for a topic."),
         ("Who is corporate training for?", "Anyone in your organisation: new starters, front-line and support staff, specialists, team leaders and senior managers. Courses can run for one team or for groups from several departments."),
@@ -456,7 +462,7 @@ def faq(n, q, a):
             f'<div class="mc-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("Questions and answers", "FAQ", f"Answers to common questions about our corporate training courses in {COUNTRY}.")
     + '<div class="mc-faqs">' + "".join('<div class="mc-faqcol">' + "".join(faq(n, q, a) for n, (q, a) in enumerate(FAQS[k:k + 5], k + 1)) + "</div>" for k in (0, 5)) + "</div>"
-    + f'<div class="mc-centre mc-centre--row"><p>Still have a question?</p>{ext(CONTACT, "Ask Us Anything" + L("arrow", 18), "mc-btn")}</div>', "w")
+    + band("chat", "green", "Still have a question?", "Our team will help you choose the right course and format for your people.", "Ask Us Anything", CONTACT), "w")   # Tweaks 1 (user: "Card band"; wins over U39 here)
 
 # ================================================================ §21 CTA (the full-width green band: copy left, IMG-03 right fading into the green, 2 buttons, the 4 service points on its foot)
 svc = [("headset", "Fast Response", "A reply within 1 working day"), ("target", "Tailored Recommendations", "The right courses for your team"),
@@ -558,14 +564,40 @@ OWN = r"""
  .mc-page .mc-dlist{grid-auto-columns:100%}
  .mc-page .mc-dpager{flex-direction:column;gap:6px}
  .mc-page .mc-dstatus{text-align:center}}
+/* Tweaks 1 (user, 2026-12-16) */
+/* §1 hero ("looks weird or cropped in different resolutions"): the photo's group stands in its right third, so it is anchored
+   right (above 1180px the whole group shows beside the green panel); at 1180px and below the hero grows taller and the group
+   slid under the panel, so the photo stacks under the copy as a 2:1 banner, as the leadership hero does under 900px */
+@container (max-width:1180px){
+ .mc-page .mc-hero{display:flex;flex-direction:column}
+ .mc-page .mc-hero__in{order:1}
+ .mc-page .mc-hero__ph{order:2;position:relative;top:auto;right:auto;bottom:auto;left:auto;height:auto;aspect-ratio:2/1;margin-top:36px}
+ .mc-page .mc-hero__clip{position:absolute;inset:0;clip-path:none}
+ .mc-page .mc-hero__fw{order:3;margin-top:28px}
+ .mc-page .mc-hero__panel,.mc-page .mc-hero__band,.mc-page .mc-hero__layer,.mc-page .mc-hero__line{display:none}
+ .mc-page .mc-hero__copy{max-width:680px}}
+/* §18 insights: three lines at most above 1180px (the lines give way below, as the leadership page's do) */
+@container (min-width:1181px){.mc-page .mc-ins p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+/* §19 the related cards: a Style D banner on top, the title on up to two lines, the line and the round arrow under it */
+@KCA@
+.mc-page a.mc-rel{height:auto;min-height:0;padding:0;gap:0;overflow:hidden}
+.mc-page .mc-rel .kca{border-bottom:1px solid var(--line)}
+.mc-page .mc-relb{flex:1;display:flex;align-items:flex-start;gap:14px;padding:18px 22px 22px}
+.mc-page .mc-relb__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.mc-page .mc-relb b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:17.5px;line-height:1.3;color:#05060A;min-height:2.6em;white-space:normal;overflow:visible;text-overflow:clip}
+.mc-page .mc-relb small{font-size:14.5px;line-height:1.5;color:var(--mut)}
+.mc-page .mc-relb .mc-rel__go{flex:none;margin-top:2px}
+@container (max-width:1000px){.mc-page .mc-relb b{min-height:0}}
 """
-for k, v in {"@PICK2@": DIR["pick2"], "@PICK@": DIR["pick"], "@NUM@": DIR["num"], "@PILL@": DIR["pill"], "@LINE@": DIR["line"], "@ROWS@": str(ROWS)}.items():
+for k, v in {"@KCA@": ca.css(".mc-page"), "@PICK2@": DIR["pick2"], "@PICK@": DIR["pick"], "@NUM@": DIR["num"], "@PILL@": DIR["pill"], "@LINE@": DIR["line"], "@ROWS@": str(ROWS)}.items():
     OWN = OWN.replace(k, v)
-assert "@" not in re.sub(r"@container", "", OWN), "a mark left in OWN"
+assert "@" not in re.sub(r"@container|@media", "", OWN), "a mark left in OWN"
 # Mauritius' lesson: no own class may reuse a leadership class name (the leadership layer arrives as mc-)
 _own = set(re.findall(r"\.mc-([\w-]+)", OWN)) - {"page"}
 _lead = set(re.findall(r"\.mc-([\w-]+)", REFCSS))
-_reused = sorted(c for c in _own - {"chip", "ico", "cmp", "skill", "head"} if c in _lead)
+OVERRIDES = {"chip", "ico", "cmp", "skill", "head", "ins", "rel", "rel__go",   # leadership parts this layer restyles on purpose
+             "hero", "hero__band", "hero__clip", "hero__copy", "hero__fw", "hero__in", "hero__layer", "hero__line", "hero__panel", "hero__ph"}
+_reused = sorted(c for c in _own - OVERRIDES if c in _lead)
 assert not _reused, f"own classes that the leadership stylesheet already has: {_reused}"
 
 JS = r"""<script>

@@ -1,0 +1,8 @@
+# Columbia · Corporate mother page · review notes
+
+## Tweaks 1 (2026-12-16, session *MP Corporate Training · 2 Build + review*; draft 12974)
+User's list (on four marked elements):
+1. §18 insights, the 5th card's line: "3 lines only." → every insight line shortened to 3 lines at most; clamped at 3 above 1180px (they wrap freely below, as the leadership page's lines).
+2. §19 related cards: "Add SVG banner to each card." → a Style D banner ("waves", `kti_cardart.banner`) in each card's tone; the title (cut off on one line) now takes up to 2 lines.
+3. §20 the "Still have a question?" row: "Card band" → the pale-yellow card band (the user's word wins over U39 "none in the FAQ" on this page).
+4. §1 hero photo: "Fix the placement … looks weird or cropped in different resolutions. If it's not solvable, find an alternative." → measured: the group stands in the photo's right third, and centred it lost the man on the right at every width under 1920. Now anchored right (100% 75%): the whole group shows beside the green panel above 1180px; at 1180px and below (where the hero grows taller and the group slid under the panel) the photo stacks under the copy as a 2:1 banner, as the leadership hero does under 900px. Same stand-in 9870; no alternative needed.

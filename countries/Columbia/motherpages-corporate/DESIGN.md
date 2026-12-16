@@ -20,6 +20,8 @@ Written at Stage 1 (2026-12-16). The current look only. No mock-ups: the look is
   green for the chosen category, the Search button, dots and arrows; yellow accents), category chips, the related row of
   three (§19), scroll offsets. Before naming an own `mc-` class, grep the leadership builder for the same name with
   `ml-` (Mauritius' coral-line lesson).
+- **Tweaks 1 (2026-12-16):** the hero photo anchored right, a 2:1 banner under the copy at 1180px and below; §19 related cards
+  with a Style D "waves" banner (`kti_cardart`, the card's tone); §18 lines 3 at most; §20 ends with a card band.
 - **No form, no map.** Every enquiry button → `/contact/` (220), new tab. The site's own footer.
 
 ## Build values (read by `build-page.py`)
