@@ -17,6 +17,13 @@ the specs"): `image-prompts.md` gives ChatGPT the **specs only** for each slot (
 sits on the page and what the section is about, the photo rules: medium shots, faces large, no writing on boards or
 screens, a Colombian workplace, no logos), and asks ChatGPT to compose and describe the scene itself; the agent writes
 no scene descriptions. One-off for this page unless the user says "rule". Push after the photos.
+Stage 4 skipped: 2026-12-16 (user: "Let's skip the photo session for now as I ran out of tokens for ChatGPT. Let's
+proceed with the next stages", session *MP Leadership Training · 3 Photos*): the stand-ins stay (9913 hero, 9909 §11,
+9906 CTA; hero 9913 is the featured image, `ogIsHero` true). `image-prompts.md` (code `c4kj7e`) is kept for a later photo
+round, which needs the user's word. Pre-push check of draft 12713 (sha 604cea1f33cceb01): one H1, 10 FAQs closed, no
+placeholders, no bad words, meta 126 characters; all 47 links 200 (28 answered 522 to the parallel check, 200 one at a
+time); layout flags as known (H1-over-photo box test, the purple span and dead space at 1024). Live 8495 rawSha
+`e19f7bcd22074c56`, unchanged since the job began.
 
 ## Rounds (all in the session *MP Leadership Training · 2 Build + review*, 2026-12-16)
 Details per round: `audit-log.md` rows 5–10.
