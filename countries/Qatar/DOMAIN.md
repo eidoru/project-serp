@@ -188,7 +188,7 @@ otherwise; note any other answer here with its date.
 | Draft preview URL | https://qatar.knowlesti.com/?page_id=<ID>&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (2026-12-16, product default 1: the look is the leadership page 81405, which has no form, user 2026-12-14): no form, no enquiry section; every enquiry button opens the Contact page https://qatar.knowlesti.com/contact-us/ in a new tab, as on the leadership page. No form imported (section map Q6) |
-| Courses and categories | **276 courses in 14 categories** (277 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): the same 14 tabs as Greece's hub less 4 courses, so Greece's category names and lines are used; checked against the backup (the same 276 links); 276/276 links 200 with content (curl, 2026-12-16; Nurturing Your Self-Esteem redirects to the Self-Esteem page: section map Q10) |
+| Courses and categories | **276 courses in 14 categories** (277 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): category names = the hub's tab titles without "Courses", a new line each; checked against the backup (the same 276 links); 276/276 links 200 with content (curl, 2026-12-16; Nurturing Your Self-Esteem redirects to the Self-Esteem page: section map Q9) |
 | Look | **the Qatar leadership page, live 81405** (product default 1), read at build time from `motherpages-leadership/reference-81405.html` (its fonts link, stylesheet and page script as served, 2026-12-16, sha 1cc0939b4fe51081), the leadership builder as the markup reference (section map Q8) |
 | Map | the Qatar outline of the leadership page's §11 (its builder's `qmap()`, from `map/qatar-map.json`), as the leadership page |
 | Final images | |
@@ -196,5 +196,7 @@ otherwise; note any other answer here with its date.
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-16 (user, after the Intake report): *"What do you mean Greece's. Just refer to Qatar."*: the page's files refer to
+  Qatar only: category names from Qatar's hub tabs, course picks from Qatar's catalogue, no other country named.
 
 ---

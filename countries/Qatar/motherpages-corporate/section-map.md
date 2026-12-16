@@ -25,9 +25,9 @@ organisations (as the leadership page: "Leadership development for Qatar organis
 3. **The leadership page 81405:** the wording of every section that is the same (re-written for corporate training as a
    whole), its facts (online or face to face, half a day to five days, onsite / virtual / blended), its 3 real reviews,
    its Qatar outline and 4 places in §11.
-4. **Greece's corporate page** (= Portugal's; the same course set less 4 courses Qatar's hub lacks): the problem, popular,
-   pathway and compare picks (every one exists here), the applications, the practice examples, the insights, the 10
-   FAQs. New copy only to fill a gap.
+4. **Qatar's course catalogue** (`course-catalogue.md`): the course picks of §3, §4, §6, §7 and §17, one per category
+   where the section asks for it, chosen from Qatar's 276 courses. New copy only to fill a gap (the applications, the
+   practice examples, the insights, the 10 FAQs).
 
 ## SEO
 - H1: Corporate Training Courses in Qatar
@@ -80,11 +80,12 @@ leadership page's (92843–92848) or the lunch hub's (92860, 90601) (Q3).
 Card bands: §3 · §6 · §9 · §13 · §17 (2–3 sections apart, none in the FAQ: U39); the other buttons sit in plain centred rows.
 
 ## Open questions (each with its default; the build uses the default unless the user says otherwise)
-1. **Category names and lines**: Greece's (= Portugal's, Mauritius', Seychelles', Nigeria's) 14 names and one-line
-   descriptions, already in `course-catalogue.md` (the hub's tab titles: "Career Skills Courses" → Career Skills,
-   "Leadership & Management Skills Courses" → Leadership, "Organisation Level Training Courses" → Organisational Skills,
-   …). Default: **as written**.
-2. **Problems, popular six, pathways, compare**: Greece's picks (every course exists here). Default: **as above**.
+1. **Category names and lines**: the hub's 14 tab titles without "Courses" (Career Skills · Communication Skills ·
+   Conflict Resolution & Mediation Skills · Customer Service Skills · Facilitation, Teaching, Training & Learning Skills ·
+   Leadership & Management Skills · Mentoring & Coaching Skills · Marketing Skills · Organisation Level Training ·
+   Personal Development Skills · Problem Solving & Decision Making · Sales Skills · Strategy Tools · Teamwork &
+   Collaboration Skills) and a new one-line description each (`course-catalogue.md`). Default: **as written**.
+2. **Problems, popular six, pathways, compare**: the courses named above, all from Qatar's catalogue. Default: **as above**.
 3. **Stand-in photos**: hero **93278**, CTA **93282** (uploaded today by the user's account; if they belong to another
    page, the default falls back to **81647** `Management-Training-Courses-in-Qatar.jpg` and **87771**
    `Soft-Skills-Training-Courses-in-Doha-Qatar.jpg`). Stage 4 only on the user's word.
@@ -102,11 +103,9 @@ Card bands: §3 · §6 · §9 · §13 · §17 (2–3 sections apart, none in the
    takes the draft's meta description, keyphrase and breadcrumb title. (The lunch hub's Yoast title and breadcrumb were
    later set to its H1 on the user's word, 2026-12-15.)
 8. **Look source**: the live leadership page's stylesheet and page script as served
-   (`motherpages-leadership/reference-81405.html`, sha 1cc0939b4fe51081), the Greece way, with the leadership builder
+   (`motherpages-leadership/reference-81405.html`, sha 1cc0939b4fe51081), with the leadership builder
    (`motherpages-leadership/build-page.py`) as the markup reference; refreshed on the user's word after a leadership
    look change.
-9. **The four courses Qatar's hub lacks** (Bookkeeping, Logical Thinking Skills, Metaphorical Thinking, Reverse
-   Brainstorming, all on Greece's hub): not shown (the page lists only the hub's courses). Default: **as the hub**.
-10. **Nurturing Your Self-Esteem**: its hub link redirects to the Self-Esteem course page (no page of its own), so two
+9. **Nurturing Your Self-Esteem**: its hub link redirects to the Self-Esteem course page (no page of its own), so two
     rows open the same page. Default: **keep both, as the hub** (276 courses). Alternative: leave it out (275 courses, the
     counts on the page change with it).

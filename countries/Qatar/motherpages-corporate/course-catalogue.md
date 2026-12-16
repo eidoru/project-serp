@@ -2,7 +2,7 @@
 
 Every course of the live corporate training courses hub, in its own categories and order (read by `products/motherpages-corporate/tools/hub-catalogue.py`). Names without "Training Course in Qatar"; the line is the first sentence of the hub's own description. **The build reads this file**: change it here, never in the builder. `Tab` = the hub's Avada tab id (`#tab-<id>` and `#fusion-tab-<id>` links still open the category). A course listed in two categories appears in both; the page counts it once.
 
-Written 2026-12-16 at Stage 0 from the public hub page (https://qatar.knowlesti.com/corporate-training-courses-in-qatar/, post 70103, **Avada Builder**: vertical `fusion_tabs`, one `fusion_accordion` per tab, one toggle per course; read by the tool's Avada branch, added the same day). The same 14 tabs as Greece's hub (Elementor there), so Greece's hand-checked category names and lines are used ("Career Skills Courses" → Career Skills, "Conflict Resolution and Mediation Skills Courses" → Conflict Resolution & Mediation, "Facilitation, Teaching, Training, and Learning Skills Courses" → Facilitation, Teaching & Learning, "Leadership & Management Skills Courses" → Leadership, "Mentoring And Coaching Skills Courses" → Mentoring & Coaching, "Organisation Level Training Courses" → Organisational Skills, "Teamwork and Collaboration Skill Courses" → Teamwork & Collaboration; the category lines are an *Open question* at Stage 1). Four names tidied: Measuring Results from Corporate (cut by the parse's "Training Course" tail) → … Corporate Training, Cultural Sensitive in Business → Cultural Sensitivity in Business, Search Engine Optimization → Optimisation, Lunch and Learn Talk Program → Programme (UK spelling); every other name as the hub writes it (Memory, Rolestorming, Traits of Great Sales People). Qatar's hub lacks four courses of Greece's (Bookkeeping, Logical Thinking Skills, Metaphorical Thinking, Reverse Brainstorming). Project Management Skills is in Leadership and Organisational Skills (277 listings, 276 courses). Checked at Stage 1 (2026-12-16) against the backup `live-page.html` (sha 803ce813d4c3a696: 14 tabs, 276 course links): the same links. Every link checked for content the same day (276 of 276: 200, full pages; curl, 3 at a time, up to 3 tries); one hub link redirects: Nurturing Your Self-Esteem (`/boosting-your-self-esteem-training-course-in-Qatar-2/`) lands on the Self-Esteem course page (`/self-esteem-training-course-in-qatar/`), so the two rows open the same page; kept at the hub's link, as the hub lists both (section map Q10). Course lines are the hub's own first sentences; the page does not show them.
+Written 2026-12-16 at Stage 0 from Qatar's public hub page (https://qatar.knowlesti.com/corporate-training-courses-in-qatar/, post 70103, **Avada Builder**: vertical `fusion_tabs`, one `fusion_accordion` per tab, one toggle per course; read by the tool's Avada branch, added the same day). **Category names** = the hub's 14 tab titles without "Courses", "and" written "&" ("Teamwork and Collaboration Skill Courses" → Teamwork & Collaboration Skills); the one-line description under each is new (an *Open question* at Stage 1). Four course names tidied: Measuring Results from Corporate (cut by the parse's "Training Course" tail) → … Corporate Training, Cultural Sensitive in Business → Cultural Sensitivity in Business, Search Engine Optimization → Optimisation, Lunch and Learn Talk Program → Programme (UK spelling); every other name as the hub writes it (Memory, Rolestorming, Traits of Great Sales People). Project Management Skills is in Leadership & Management Skills and Organisation Level Training (277 listings, 276 courses). Checked at Stage 1 (2026-12-16) against the backup `live-page.html` (sha 803ce813d4c3a696: 14 tabs, 276 course links): the same links. Every link checked for content the same day (276 of 276: 200, full pages; curl, 3 at a time, up to 3 tries); one hub link redirects: Nurturing Your Self-Esteem (`/boosting-your-self-esteem-training-course-in-Qatar-2/`) lands on the Self-Esteem course page (`/self-esteem-training-course-in-qatar/`), so the two rows open the same page; kept at the hub's link, as the hub lists both (section map Q9). Course lines are the hub's own first sentences; the page does not show them.
 
 **276 courses in 14 categories** (277 listings).
 
@@ -79,7 +79,7 @@ Tab 8cc442b847d03d94cc4. Speak, write, present and listen with clarity and confi
 | Communication Skills for Business Executives | `/communication-skills-for-business-executives-training-course-in-qatar/` | Effective communication is paramount for business executives navigating Qatar’s dynamic corporate landscape. |
 | Communicating in a Crisis | `/communicating-in-a-crisis-training-course-in-qatar/` | Effective communication during crises is vital for businesses and organisations in Qatar to navigate turbulent situations with resilience and clarity. |
 
-## 3 · Conflict Resolution & Mediation (12)
+## 3 · Conflict Resolution & Mediation Skills (12)
 Tab 973aa04b98330fb13e3. Handle disagreement and difficult people constructively.
 
 | Course | URL | Line |
@@ -97,7 +97,7 @@ Tab 973aa04b98330fb13e3. Handle disagreement and difficult people constructively
 | Mediation Skills in the Workplace | `/mediation-skills-in-the-workplace-training-course-in-qatar/` | In Doha, Qatar, mastering mediation skills is essential for resolving conflicts and maintaining a harmonious work environment. |
 | Resolving Team Conflict | `/resolving-team-conflict-training-course-in-qatar/` | In Doha, Qatar, addressing team conflict is vital for maintaining a cohesive and productive work environment. |
 
-## 4 · Customer Service (15)
+## 4 · Customer Service Skills (15)
 Tab 71c77aff1ee6eda6508. Serve customers well, handle complaints and build loyalty.
 
 | Course | URL | Line |
@@ -118,7 +118,7 @@ Tab 71c77aff1ee6eda6508. Serve customers well, handle complaints and build loyal
 | Listening to Customers | `/listening-to-customers-training-course-in-qatar/` | In Doha, Qatar, understanding and responding to customer needs is paramount for businesses striving for success. |
 | Writing Customer Service Emails | `/writing-customer-service-emails-training-course-in-qatar/` | In Doha, Qatar, mastering the art of writing customer service emails is crucial for businesses to effectively communicate with their clients. |
 
-## 5 · Facilitation, Teaching & Learning (11)
+## 5 · Facilitation, Teaching, Training & Learning Skills (11)
 Tab 8bf79661611f007e6f2. Design, deliver and measure training that sticks.
 
 | Course | URL | Line |
@@ -135,8 +135,8 @@ Tab 8bf79661611f007e6f2. Design, deliver and measure training that sticks.
 | The ADDIE Model | `/the-addie-model-training-course-in-qatar/` | The Addie Model Training Course in Doha, Qatar, offers a comprehensive framework for instructional design and development. |
 | The Ultimate Corporate Training Blueprint | `/the-ultimate-corporate-training-blueprint-training-course-in-qatar/` | Elevate your workforce’s capabilities with The Ultimate Corporate Training Blueprint Course in Doha, Qatar. |
 
-## 6 · Leadership (33)
-Tab 95a384e9f9d52061182. Lead people, teams and change at every level.
+## 6 · Leadership & Management Skills (33)
+Tab 95a384e9f9d52061182. Lead and manage people, teams and change at every level.
 
 | Course | URL | Line |
 |---|---|---|
@@ -174,7 +174,7 @@ Tab 95a384e9f9d52061182. Lead people, teams and change at every level.
 | Transforming a Manager to Leader | `/transforming-a-manager-to-leader-training-course-in-qatar/` | In Doha, Qatar, transitioning from a manager to a leader requires a strategic approach and a refined skill set. |
 | Women in Leadership Skills | `/women-in-leadership-skills-training-course-in-qatar/` | In Doha, Qatar, empowering women in leadership roles is crucial for fostering diversity and driving organizational success. |
 
-## 7 · Mentoring & Coaching (6)
+## 7 · Mentoring & Coaching Skills (6)
 Tab e55f517720f36856911. Coach and mentor others to grow their performance.
 
 | Course | URL | Line |
@@ -186,7 +186,7 @@ Tab e55f517720f36856911. Coach and mentor others to grow their performance.
 | Mentoring | `/mentoring-training-course-in-qatar/` | In Doha, Qatar, mastering the art of mentoring is crucial for guiding and developing individuals to reach their full potential. |
 | One on One Coaching | `/one-on-one-coaching-training-course-in-qatar/` | In Doha, Qatar, mastering the art of one-on-one coaching is paramount for unlocking individual potential and achieving personal and professional growth. |
 
-## 8 · Marketing (15)
+## 8 · Marketing Skills (15)
 Tab 99d188f4a21f270c10f. Plan campaigns, build brands and market online.
 
 | Course | URL | Line |
@@ -207,7 +207,7 @@ Tab 99d188f4a21f270c10f. Plan campaigns, build brands and market online.
 | Search Engine Optimisation (SEO) | `/search-engine-optimization-seo-training-course-in-qatar/` | Master the art and science of Search Engine Optimization (SEO) with our comprehensive training course in Doha, Qatar. |
 | Visual Storytelling | `/visual-storytelling-training-course-in-qatar/` | Unleash the power of visual storytelling with our dynamic training course in Doha, Qatar. |
 
-## 9 · Organisational Skills (39)
+## 9 · Organisation Level Training (39)
 Tab e49a714cf8abcef4bf2. Projects, processes, HR and the systems that run a business.
 
 | Course | URL | Line |
@@ -252,7 +252,7 @@ Tab e49a714cf8abcef4bf2. Projects, processes, HR and the systems that run a busi
 | Workplace Diversity | `/workplace-diversity-training-course-in-qatar/` | Explore the richness of diversity and foster an inclusive workplace environment with our Workplace Diversity Course in Doha, Qatar. |
 | Writing a Standard Operating Procedure | `/writing-a-standard-operating-procedure-training-course-in-qatar/` | Master the art of creating effective Standard Operating Procedures (SOPs) with our Writing A Standard Operating Procedure Course in Doha, Qatar. |
 
-## 10 · Personal Development (53)
+## 10 · Personal Development Skills (53)
 Tab f932085f08a537d2624. Productivity, resilience, wellbeing and personal effectiveness.
 
 | Course | URL | Line |
@@ -323,7 +323,7 @@ Tab 00648c0cedb1c9c94d5. Think critically, solve problems and make sound decisio
 | The Charette Procedure | `/the-charette-procedure-training-course-in-qatar/` | Developed to enhance project management proficiency, The Charette Procedure Training Course in Doha, Qatar, provides comprehensive insights into efficient collaboration… |
 | The Ladder of Inference | `/the-ladder-of-inference-training-course-in-qatar/` | Enhance your decision-making prowess with our Ladder of Inference Training Course in the vibrant city of Doha, Qatar. |
 
-## 12 · Sales (10)
+## 12 · Sales Skills (10)
 Tab 2e8a1b482ba5be537cb. Prospect, sell, negotiate and close with confidence.
 
 | Course | URL | Line |
@@ -353,7 +353,7 @@ Tab ef21ec17302d65ff89a. Proven tools for analysis, planning and better business
 | The Business Model Canvas | `/the-business-model-canvas-training-course-in-qatar/` | Unlock the potential of your business with our comprehensive Business Model Canvas Training Course in Doha, Qatar. |
 | Understanding Game Theory | `/understanding-game-theory-training-course-in-qatar/` | Understanding Game Theory is a crucial skill for professionals in Doha, Qatar, especially in fields such as economics, business, and strategic decision-making. |
 
-## 14 · Teamwork & Collaboration (8)
+## 14 · Teamwork & Collaboration Skills (8)
 Tab 2a50de5ad2da7f3d9cf. Build trust and work better together across teams.
 
 | Course | URL | Line |
