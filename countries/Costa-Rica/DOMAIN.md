@@ -67,7 +67,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 
 ## Notes for this site
 - 2026-12-16: the theme footer already is the global KTI footer (Follow Us · Quick Links · Popular Courses · Contact Us; footer link "Leadership Training" → the leadership page) → Elementor pages use it (`data-site-footer`).
-- 2026-12-16: the user's mock-ups came in `~/Downloads/`: *Mother Pages (Home)* = the leadership mother page (Template 1–7 → `motherpages-leadership/templates/`); *Costa Rica* = the lunch mother page's 2 templates (Costa Rica hero; *Mother Pages (Lunch Talks)* holds the same files as *Columbia*, not these), for `/motherpages-lunch`.
+- 2026-12-16: the user's mock-ups came in `~/Downloads/`: *Costa Rica Leadership* (first named *Mother Pages (Home)*, the same files) = the leadership mother page (Template 1–7 → `motherpages-leadership/templates/`); *Costa Rica* = the lunch mother page's 2 templates (Costa Rica hero; *Mother Pages (Lunch Talks)* holds the same files as *Columbia*, not these), for `/motherpages-lunch`.
 
 ---
 
@@ -76,7 +76,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 0 done 2026-12-16 (intake next) |
+| Status | intake 2026-12-16: section map written, waiting for approval |
 | Page title (= H1) | Leadership Training Courses in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/leadership-training-courses-in-costa-rica/ |
 | Live post ID | **7330** (publish, title "Leadership Training Courses in Costa Rica", slug `leadership-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-11-30, 14 revisions, rawSha `3485c05c2354718c`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-16); never edited until the user says "push to live" |
