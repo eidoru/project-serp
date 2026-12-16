@@ -85,3 +85,21 @@ Written down: `DESIGN.md` → Changed in review · `build-page.py`. All three on
 steps kept under the profile grid ("How a lunch talk works"), options B and C, the three labels and their CSS removed ·
 *"Remove this"* (the "Tailored to your team" pill on the middle help card) → removed. Check (signed in): 5 widths clean
 with the pill filter; live 595 untouched. One-off.
+
+## Tweaks 2 · 2026-12-16 (same session; draft 12875 d08f0edf4934e70a → f0d8d21982d860df)
+User (the navy side card beside the form marked): *"1. Redesign the layout. Make sure that there is no whitespace."*
+The card's parts are now groups (head · contacts · what happens next · topic chips · hills) that **share the card's
+height evenly**, so no empty patch is left above the chips (before: the chips pushed to the foot, ~80px of blank navy
+above them). Three options on **one card**, switched by the buttons **"Side card: Option A · Even / B · Two-tone /
+C · Grid"** above the form (so each is seen beside the real form; the switch goes with the pick):
+- **A · Even:** the card as it was, its groups spread evenly; steps 16px.
+- **B · Two-tone:** navy head and contact tiles; a white lower panel takes the rest: the steps as green numbered circles
+  on a dashed line, mint topic chips, the green hills at its foot.
+- **C · Grid:** compact contact tiles (phone and **office hours** side by side: "Mon–Fri, 8:30am–5:30pm (Singapore)",
+  the Contact page's; email and website full width), the steps as boxed rows.
+At 1440 every option keeps the form card at its own 864px (none stretches it); the hills tuck 54px under the chips.
+Check (signed in): `check-page.py` OK; `kti.layoutAt` (option A, the default) clean at 320 / 375 / 768 / 1440 / 1905
+but one `brokenImages` on BG-02: the tab was a background tab, where lazy images never load (forced eager it loads, 200;
+earlier runs in the front tab were clean). B and C checked by hand at 1440 and 375: no overflow, no side scroll. Live 595
+untouched. Builder = the saved page (options and switch included until the pick).
+**Still open:** the side card, A, B or C (the next round keeps it, removes the others, the switch and its script).

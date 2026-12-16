@@ -92,3 +92,5 @@ Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) 
   line under it; no card, no overlap with the photo); the **hero has no search** (the buttons under the intro); the
   facts band's topic list is replaced by **four numbered glass steps** ("How a lunch talk works", option A, user
   2026-12-16); the middle help card has **no "Tailored to your team" pill**.
+- **Tweaks 2 (2026-12-16, user: "no whitespace"):** the navy side card's groups share its height evenly; options A even /
+  B two-tone (white lower panel) / C grid (with office hours) on the draft behind a switch, pick pending.

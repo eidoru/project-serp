@@ -201,14 +201,22 @@ STEPS = [("Tell us about your team", "Your goals, the group and the dates you ha
          ("Get suitable topics", "We reply within 1 working day with talks that fit."),
          ("Plan the session", "We agree the format, length and venue with you.")]
 CHIPS = ["Leadership and Influence", "Time Management", "Stress Management", "Presentation Skills"]
-HP = (f'<div class="{x}-hpA"><p class="{x}-eyebrow">Talk to us</p><h3>We’re here to help</h3>'
-      f'<p>Have a question or need advice on the right Lunch &amp; Learn topics for your team? Reach out and we’ll be happy to help.</p>'
+HOURS = ("clock", "Office hours", "Mon–Fri, 8:30am–5:30pm (Singapore)")      # DOMAIN.md → Contact details
+# the side card (Tweaks 2, user 2026-12-16: "Redesign the layout. Make sure that there is no whitespace."): its parts in
+# groups that share the card's height evenly; three options on one card (A even · B two-tone · C grid), switched by the
+# buttons above the form while the user picks (PIPELINE.md → Stage 3: options, the pick by looking)
+HP = (f'<div class="{x}-hpA {x}-hpA--a"><div class="{x}-hpA__head"><p class="{x}-eyebrow">Talk to us</p><h3>We’re here to help</h3>'
+      f'<p class="{x}-hpA__p">Have a question or need advice on the right Lunch &amp; Learn topics for your team? Reach out and we’ll be happy to help.</p></div>'
       f'<ul class="{x}-hpA__ct">' + "".join(f'<li><span class="{x}-ci">{art(i, V["sky"], 24)}</span><span><small>{lb}</small>{a}</span></li>' for i, lb, a in CONTACT)
-      + f'</ul><p class="{x}-hpA__h">What happens next</p><ol class="{x}-steps">' + "".join(f'<li><span><b>{h}.</b> {p}</span></li>' for h, p in STEPS)
-      + f'</ol><div class="{x}-hpA__pick"><p class="{x}-hpA__h">Or start with a topic</p><ul class="{x}-hpA__chips">'
+      + f'<li class="{x}-hpA__hours"><span class="{x}-ci">{art(HOURS[0], V["sky"], 24)}</span><span><small>{HOURS[1]}</small><b>{HOURS[2]}</b></span></li>'
+      + f'</ul><div class="{x}-hpA__low"><div class="{x}-hpA__next"><p class="{x}-hpA__h">What happens next</p><ol class="{x}-steps">' + "".join(f'<li><span><b>{h}.</b> {p}</span></li>' for h, p in STEPS)
+      + f'</ol></div><div class="{x}-hpA__pick"><p class="{x}-hpA__h">Or start with a topic</p><ul class="{x}-hpA__chips">'
       + "".join(f'<li>{kb.ext(ALL[c], e(c) + " " + ic("arrow", 16))}</li>' for c in CHIPS) + '</ul></div>'
-      + hills(x + "-wave--card", V["hill"], ca.mix(V["hill"], "#FFFFFF", .3)) + '</div>')
-ENQ = f"""<section id="{x}-enquire" class="{x}-section {x}-enquire {x}-panel {x}-panel--aqua"><div class="{x}-wrap {x}-enq__grid">
+      + hills(x + "-wave--card", V["hill"], ca.mix(V["hill"], "#FFFFFF", .3)) + '</div></div>')
+OPTSW = (f'<div class="{x}-optsw" role="group" aria-label="Side card options"><span>Side card:</span>'
+         + "".join(f'<button type="button" data-o="{o}" aria-pressed="{"true" if o == "a" else "false"}">Option {o.upper()} · {n}</button>'
+                   for o, n in (("a", "Even"), ("b", "Two-tone"), ("c", "Grid"))) + '</div>')
+ENQ = f"""<section id="{x}-enquire" class="{x}-section {x}-enquire {x}-panel {x}-panel--aqua"><div class="{x}-wrap">{OPTSW}</div><div class="{x}-wrap {x}-enq__grid">
 <div class="{x}-box {x}-ecard"><h2 class="{x}-h2 {x}-h2--xl">Get in Touch</h2>{RULE}
 <p class="{x}-ecard__p">Let’s talk about Lunch &amp; Learn sessions for your team in {PLACE} and how we can support its growth.</p>
 <div class="{x}-form">[forminator_form id="{FORM_ID}"]</div>
@@ -275,7 +283,50 @@ COL = f"""
 .mlt-page .mlt-ecard .mlt-h2--xl{{margin-bottom:8px}}
 .mlt-page .mlt-ecard__p{{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:60ch}}
 .mlt-page .mlt-hpA{{padding-bottom:0}}
-.mlt-page .mlt-hpA .mlt-wave--card{{position:relative;flex:none;display:block;width:auto;height:64px;margin:-28px -64px 0;opacity:1}}
+.mlt-page .mlt-hpA .mlt-wave--card{{position:relative;flex:none;display:block;width:auto;height:64px;margin:-54px -64px 0;opacity:1}}
+/* the side card in groups (Tweaks 2, user 2026-12-16: "no whitespace"): the head, the contacts, what happens next, the
+   topic chips and the hills share the card's height evenly; three options while the user picks */
+.mlt-page .mlt-hpA{{justify-content:space-between;gap:16px}}
+.mlt-page .mlt-hpA__head .mlt-hpA__p{{margin:0;font-size:16px;line-height:1.55}}
+.mlt-page .mlt-hpA__ct{{margin:0}}
+.mlt-page .mlt-hpA__pick{{margin-top:0;padding-top:0}}
+.mlt-page .mlt-hpA__low{{display:contents}}
+.mlt-page .mlt-hpA__hours{{display:none!important}}
+.mlt-page .mlt-hpA__ct b{{display:block;font-weight:700;font-size:15px;line-height:1.35;color:#fff}}
+/* A · even: the card as it was, its groups spread over the height; larger steps */
+.mlt-page .mlt-hpA--a .mlt-steps{{gap:16px}}
+.mlt-page .mlt-hpA--a .mlt-steps li{{font-size:16px}}
+/* B · two-tone: navy head and contacts, a white lower panel (steps on a line, light chips) that takes the rest */
+.mlt-page .mlt-hpA--b{{justify-content:flex-start;padding:32px 32px 0}}
+.mlt-page .mlt-hpA--b .mlt-hpA__low{{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;margin:4px -32px 0;padding:18px 32px 0;background:#fff;color:var(--ink)}}
+.mlt-page .mlt-hpA--b .mlt-hpA__h{{color:var(--deep)}}
+.mlt-page .mlt-hpA--b .mlt-steps{{position:relative;gap:10px}}
+.mlt-page .mlt-hpA--b .mlt-steps::before{{content:"";position:absolute;left:15px;top:16px;bottom:16px;border-left:2px dashed #C6E0D2}}
+.mlt-page .mlt-hpA--b .mlt-steps li{{position:relative;font-size:15px;color:var(--muted)}}
+.mlt-page .mlt-hpA--b .mlt-steps li::before{{background:var(--green);color:#fff;box-shadow:0 0 0 5px #fff}}
+.mlt-page .mlt-hpA--b .mlt-steps b{{color:var(--deep)}}
+.mlt-page .mlt-hpA--b .mlt-hpA__chips a{{background:var(--mint);border-color:transparent;color:var(--deep)!important}}
+.mlt-page .mlt-hpA--b .mlt-hpA__chips a:hover{{background:#D3EADD;border-color:var(--green)}}
+.mlt-page .mlt-hpA--b .mlt-hpA__chips svg{{color:var(--green)}}
+/* C · grid: compact contact tiles, phone and office hours side by side (the hours: the Contact page's), email and
+   website full width; compact boxed steps */
+.mlt-page .mlt-hpA--c .mlt-hpA__hours{{display:flex!important}}
+.mlt-page .mlt-hpA--c .mlt-hpA__ct{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.mlt-page .mlt-hpA--c .mlt-hpA__ct li{{gap:10px;padding:10px}}
+.mlt-page .mlt-hpA--c .mlt-hpA__ct{{grid-auto-flow:row dense}}
+.mlt-page .mlt-hpA--c .mlt-hpA__ct li:nth-child(2),.mlt-page .mlt-hpA--c .mlt-hpA__ct li:nth-child(3){{grid-column:1 / -1}}   /* email and website need the full width */
+.mlt-page .mlt-hpA--c .mlt-hpA__ct a,.mlt-page .mlt-hpA--c .mlt-hpA__ct b{{font-size:14px}}
+.mlt-page .mlt-hpA--c .mlt-ci{{width:34px;height:34px;border-radius:10px}}
+.mlt-page .mlt-hpA--c .mlt-ci svg{{width:20px;height:20px}}
+.mlt-page .mlt-hpA--c .mlt-steps{{gap:10px}}
+.mlt-page .mlt-hpA--c .mlt-steps li{{padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px}}
+@container (max-width:767px){{.mlt-page .mlt-hpA--b{{padding:24px 16px 0}}.mlt-page .mlt-hpA--b .mlt-hpA__low{{margin:4px -16px 0;padding:24px 16px 0}}}}
+@container (max-width:560px){{.mlt-page .mlt-hpA--c .mlt-hpA__ct{{grid-template-columns:minmax(0,1fr)}}}}
+/* the option switch above the form (removed with the pick) */
+.mlt-page .mlt-optsw{{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}}
+.mlt-page .mlt-optsw span{{font:800 13px/1.3 var(--hf);letter-spacing:.12em;text-transform:uppercase;color:var(--amber2)}}
+.mlt-page .mlt-optsw button{{min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font:700 14px/1.2 var(--bf);color:var(--navy);cursor:pointer}}
+.mlt-page .mlt-optsw button[aria-pressed=true]{{background:var(--navy);border-color:var(--navy);color:#fff}}
 @container (max-width:480px){{.mlt-page .mlt-wide{{display:none}}}}
 /* the hero's area strip: the mock-up's 17 tiles (an icon on a tint square, the label), centred rows of 9 (6 under 1100px
    of page, 4 under 768, 3 under 480), as Qatar's strip; the chosen area keeps a tint and a foot line. A page-width white
@@ -442,6 +493,10 @@ function setArea(k,scroll){mArea=k;LIBS.forEach(function(l){l.clear();});
 root.addEventListener('click',function(e){var t=e.target.closest('.mlt-atile');if(!t)return;setArea(t.getAttribute('aria-pressed')==='true'?'all':t.getAttribute('data-area'),true);});
 [].forEach.call(root.querySelectorAll('.mlt-lvM'),function(M){LIBS.push(Lib(M));});
 LIBS.forEach(function(l){l.render();});
+/* the side card's option switch (Tweaks 2, while the user picks) */
+var sw=document.querySelector('.mlt-optsw'),hp=document.querySelector('.mlt-hpA');
+if(sw&&hp)sw.addEventListener('click',function(e){var b=e.target.closest('button[data-o]');if(!b)return;hp.className=hp.className.replace(/mlt-hpA--\\w/,'mlt-hpA--'+b.getAttribute('data-o'));
+ [].forEach.call(sw.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});
 })();
 @@DIAL@@
 </script>""".replace("@@AREAS@@", AREAS_JS).replace("@@SHAPES@@", SHAPES_JS).replace("@@NAVY@@", V["navy"]).replace("@@DIAL@@", DIAL)
