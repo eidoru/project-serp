@@ -10,7 +10,7 @@ no text). The saving block stays: it keeps the project clean (`AGENTS.md` rule 1
 product (asked at the Stage 4 checkpoint, 2026-12-16).
 
 Written 2026-12-16 (Stage 4, session *MP Leadership Training · 3 Photos*). Slots measured with `kti.slotsAt` on live page
-7330 (`/leadership-training-courses-in-costa-rica/`, sha f686ac88ade42357, the same content as draft 11209) at 820, 880,
+7330 (`/leadership-training-courses-in-costa-rica/`, sha f686ac88ade42357; draft 11209 matched it and went to the trash the same day, so the photos go on live 7330 itself) at 820, 880,
 920, 1024, 1280, 1440 and 1905 px; the 2560 px sizes are worked out from the page's CSS (the browser pane stops at 1905).
 Image code **7ha410** (`image-code.py`). All three photos are hidden on phones (≤767 px).
 
