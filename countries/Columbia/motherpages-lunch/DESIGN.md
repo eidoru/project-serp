@@ -29,11 +29,12 @@ Measured with `pick-colours.py` on the whole mock-ups (`#FCFAF9` 71 %, `#F2EFE5`
 
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"deep": "#061E3C", "navy": "#0B2A48", "navy2": "#12304E", "green": "#0C6642", "green2": "#127254", "hill": "#4E9C72", "amber": "#E49000", "amber2": "#9A5F0A", "tag": "#C07818", "cream": "#FCFAF9", "band": "#F2EFE5", "band2": "#E4EBFB", "mint": "#E3F2EA", "line": "#E2DED4", "ink": "#061E3C", "muted": "#46536A", "white": "#FFFFFF"}` | the page wrapper's colour variables |
+| `VARS` | `{"deep": "#061E3C", "navy": "#0B2A48", "navy2": "#12304E", "green": "#0C6642", "green2": "#127254", "hill": "#4E9C72", "amber": "#E49000", "amber2": "#9A5F0A", "tag": "#C07818", "cream": "#FCFAF9", "band": "#F2EFE5", "band2": "#E4EBFB", "mint": "#E3F2EA", "line": "#E2DED4", "ink": "#061E3C", "muted": "#46536A", "white": "#FFFFFF", "bg": "#FCFAF9", "aqua": "#F2EFE5", "sky": "#E49000", "blue": "#0C6642", "orange": "#C07818"}` | the page wrapper's colour variables; the last five are the roles the signed-off layout A stylesheet reads (Stage 2, 2026-12-16): `bg` page = cream, `aqua` hover wash = warm band, `sky` the light accent on navy (eyebrows, step numbers, chip icons, hover) = amber, `blue` focus rings and small links = green, `orange` the tagline = the tagline amber |
 | `AREA` | `{"leadership": "#007242", "communication": "#EA9600", "productivity": "#005AB4", "project": "#127E00", "learning": "#06907E", "wellbeing": "#F03C8A", "hr": "#7818C0", "sales": "#D23036"}` | the 8 shown areas' icon colours (the mock-ups' strip: leadership green, communication orange, productivity blue, project green, learning teal, well-being pink, compliance purple, sales red); icon fills only, never text |
 | `PILL` | `["#0C6642", "#9A5F0A", "#B4232A", "#7818C0", "#005AB4", "#047A6A", "#C2185B"]` | chips / number chips with white 12px bold text (all ≥ 4.5:1 with white: 7.0, 5.2, 6.5, 7.8, 6.7, 5.3, 5.9) |
 | `FONTS` | `{"head": "Plus Jakarta Sans, Inter, system-ui, sans-serif", "body": "Inter, system-ui, sans-serif"}` | heading and body stacks |
-| `SHADOW` · `RADIUS` | `0 6px 22px rgba(6,30,60,.08)` · `16px` | cards |
+| `SHADOW` | `"0 6px 22px rgba(6,30,60,.08)"` | cards (the mock-ups'; the build keeps the signed-off layout's own shadow tokens) |
+| `RADIUS` | `"16px"` | cards |
 
 Contrast (`shared/rules/design-rules.md`), checked 2026-12-16: navy `#0B2A48` on the cream page 14.0:1, on the warm band
 12.7:1, white on navy 14.6:1; deep `#061E3C` on cream 16.0:1; white on the green pill 7.0:1; green text `#0C6642` 6.7:1 on
@@ -57,6 +58,15 @@ map.
 | Facts | navy band with the Cocora Valley photo BG-02 fading in from the right (the Mauritius "E" layout): green pill, white heavy H2, amber rule, the profile grid (each icon in a solid colour circle as the mock-up: green stack, amber clock, blue laptop, purple cap, red target, teal building, pink people) and the 8 areas as frosted rows |
 | Get in Touch | the warm band: left the white form card ("Get in Touch" heavy navy with the amber rule, form 12858, full-width navy submit, privacy line without a link: the site has no privacy page); right the navy card (contact tiles: phone, email, website; next steps; four real talks as chips), level with the form; a green hill swoosh along its foot |
 | Footer | the site's own footer (Astra / Elementor `#colophon`, the global KTI footer), as the leadership page |
+
+## As built (Stage 2, 2026-12-16)
+Layout A on the signed-off Mauritius stylesheet (its 16px box radius, its resting / hover shadows, 50px controls) with
+this page's colours: the dark bands (facts, the contact card) are `--deep` `#061E3C`; eyebrows green; the light accent on
+navy (eyebrow, step numbers, contact icons, chip arrows) amber; the warm band gradient `#F2EFE5` → `#F6F4ED` → `#FAF8F4`
+with a `#E2DED4` line. Colombian touches: the green pill and square green search button, the short amber rule under the
+library and Get in Touch headings, the green hill swoosh (the reference's wave in `#127254` / `#4E9C72`) across the hero
+photo's foot and (`#4E9C72` / `#83BA9C`) along the navy card's foot. The hero photo fades into the page on its left
+(U27), no curve line. Report filter selectors: `{buttons: '.mlt-dir__fb', items: '.mlt-dir__list>li'}`.
 
 ## Section backgrounds (U37, U38: edge to edge, square)
 Hero cream · library warm band · help cream · facts navy (photo) · Get in Touch warm band. Cards inside keep 16px corners.

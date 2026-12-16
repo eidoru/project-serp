@@ -1,6 +1,6 @@
 # Columbia · Lunch mother page · section map
 
-Approved: (open: the user's answer comes with the next session's command)
+Approved: 2026-12-16 (user: "Start the next session" after the Intake checkpoint; the 12 open questions take their defaults)
 
 Stage 1, 2026-12-16 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`,
 `template-2.png`, slices in `templates/sections/`): the checklist's six parts, as Portugal, Mauritius, Czech Republic and
