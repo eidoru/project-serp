@@ -328,7 +328,7 @@ paths = [("id-badge", "leaf", "f", "New and Aspiring Leaders", "For those steppi
           ["Strategic Leadership", "Transformational Leadership", "Adaptive Leadership"])]
 PATH_TINT = {"f": "#EAF6EB", "i": "#E6F1FB", "a": "#F6EAF8"}
 def path(i, t, k_, nm, d, foot, cs):
-    ol = "".join("<li>" + ext(C(c)["url"], f'<span class="cr-num">{n + 1}</span><span class="cr-pc"><b>{c}</b><small>({C(c)["level"]})</small></span>') + "</li>" for n, c in enumerate(cs))
+    ol = "".join("<li>" + ext(C(c)["url"], f'<span class="cr-num">{n + 1}</span><span class="cr-pc"><b>{c}</b></span>') + "</li>" for n, c in enumerate(cs))
     return (f'<li class="klw-card cr-path cr-path--{k_}"{cv(t)}><div class="cr-path__top">{bic(i, t, 48, PATH_TINT[k_])}<h3>{nm}</h3></div><p class="cr-path__d">{d}</p>'
             f'<ol>{ol}</ol><p class="cr-path__foot">{foot}</p></li>')
 legend = [("f", "Foundation", "Build the essentials"), ("i", "Intermediate", "Deepen and apply"), ("a", "Advanced", "Broaden and lead at scale")]
@@ -369,12 +369,12 @@ sec("journey", head("Development journey", "The Leadership Development Journey",
     + "".join(f'<li>{LI("tick", 22, TONE["leaf"], None, "#fff")}<span>{o}</span></li>' for o in outcomes) + "</ul></div></div>")
 
 # ================================================================ §9 SKILLS (3-s03): 6 cards in a row (icon · level as a solid tag · title · line) + the knowledge-to-capability band with the hills
-skills = [("compass", "leaf", "Foundation", "Setting|Direction", "Set clear goals and priorities so the team knows where it is going."),
-          ("chat", "sky", "Foundation", "Clear|Communication", "Speak and listen with clarity, credibility and respect."),
-          ("handshake", "orange", "Intermediate", "Effective|Delegation", "Hand over the right work and build ownership in the team."),
-          ("plant", "purple", "Intermediate", "Coaching|for Growth", "Grow people through questions, feedback and support."),
+skills = [("compass", "leaf", "Foundation", "Setting|Direction", "Set clear goals and priorities for the team."),
+          ("chat", "sky", "Foundation", "Clear|Communication", "Speak and listen with clarity, care and respect at work."),
+          ("handshake", "orange", "Intermediate", "Effective|Delegation", "Hand over the right work and build ownership."),
+          ("plant", "purple", "Intermediate", "Coaching|for Growth", "Grow people through questions and feedback."),
           ("megaphone", "magenta", "Intermediate", "Influence|and Buy-in", "Win buy-in across teams without relying on rank."),
-          ("bulb", "leaf", "Advanced", "Strategic|Judgement", "Weigh options, think longer-term and make sound decisions.")]
+          ("bulb", "leaf", "Advanced", "Strategic|Judgement", "Weigh options and make sound long-term decisions.")]
 sec("skills", head("Capabilities", "Skills and Capabilities Developed", "Six capabilities the courses build, each tagged with the level where it is taught in most depth.")
     + '<ul class="cr-skills">' + "".join(f'<li class="klw-card cr-skill"{cv(t)}>{bic(i, t, 48)}{tag(lv, LVT[lv], up=True)}<h3>{tl(nm)}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>"
     + gband("plant", "From Knowledge to Capability.", "Practical learning that builds real leadership capability in the workplace.", "Browse All Courses", "#ml-catalogue", hill=True))
@@ -404,7 +404,7 @@ lfacts = [("people", str(N), "leadership courses in 6 areas"), ("globe", "Onsite
 sec("local", head(f"In {COUNTRY}", f"Leadership Training in the {COUNTRY} Context", f"Practical leadership training shaped for organisations and teams working in {COUNTRY}.")
     + f'''<div class="cr-local"><div class="cr-local__ph" data-img="IMG-02">{pic("IMG-02", "50% 62%")}</div>
 <div class="cr-local__r"><ul class="cr-lpts">{"".join(f'<li class="klw-card"{cv(t)}>{chip(i, t, "cr-tile")}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local)}</ul>
-<ul class="cr-lfacts">{"".join(f'<li>{LI(i, 40, "#FFFFFF", "#9FD8B4", "#00543E")}<span><b>{a}</b>{b}</span></li>' for i, a, b in lfacts)}</ul></div></div>''')
+<ul class="cr-lfacts">{"".join(f'<li class="klw-card"{cv(t_)}>{chip(i, t_, "cr-fi")}<span><b>{a}</b>{b}</span></li>' for (i, a, b), t_ in zip(lfacts, ("leaf", "sky")))}</ul></div></div>''')
 
 # ================================================================ §12 DELIVERY (4-s03): 5 step cards with orange arrows in the gaps (U26) + "What you can expect" (mint)
 dsteps = [("book", "magenta", "Understand", "Clarify your goals, your team and the challenges to work on."),
@@ -501,11 +501,11 @@ sec("practice", head("Example programmes", "Leadership Training in Practice", "H
     + '<ul class="cr-g3 cr-cases">' + "".join(case(*p) for p in prac) + "</ul>")
 
 # ================================================================ §18 INSIGHTS (6-s03): 5 tinted cards in a row (icon · title · line), no links (no real articles)
-ins = [("plant", "leaf", "#EAF6EB", "Promotion Is Not Preparation", "Strong individual contributors still need new skills to lead others well."),
-       ("people", "sky", "#E6F1FB", "Pathways Beat One-Off Courses", "A sequence of courses builds habits that a single session cannot."),
-       ("magic-wand", "orange", "#FDF3E4", "Managers Learn Through Practice", "Hands-on tools and real cases lead to lasting behaviour change."),
+ins = [("plant", "leaf", "#EAF6EB", "Promotion Is Not Preparation", "Great specialists still need new skills to lead other people well."),
+       ("people", "sky", "#E6F1FB", "Pathways Beat One-Off Courses", "A sequence of courses builds habits one session cannot."),
+       ("magic-wand", "orange", "#FDF3E4", "Managers Learn Through Practice", "Hands-on tools and real cases change how people lead."),
        ("summit", "purple", "#F3ECFA", "Each Level Needs Its Own Depth", "New leaders, managers and executives face different problems."),
-       ("chart", "magenta", "#FBEFF6", "Context Changes Application", f"Training that reflects {COUNTRY}’s workplaces is easier to apply.")]
+       ("chart", "magenta", "#FBEFF6", "Context Changes Application", "Training that reflects local workplaces is easier to apply.")]
 sec("insights", head("Insights", "Insights from Our Leadership Work", f"Five lessons that shape how we design leadership training in {COUNTRY}.")
     + '<ul class="cr-ins5">' + "".join(f"<li class='klw-card cr-ins' style='--c:var(--{TV[t]});--tint:{bg}'>{bic(i, t, 48, bg)}<h3>{a}</h3><p>{b}</p></li>" for i, t, bg, a, b in ins) + "</ul>")
 
@@ -525,7 +525,7 @@ sec("related", head("Related topics", "Related Topics Your Team May Also Need", 
 # ================================================================ §20 FAQ (7-s02): exactly 10, the starter's two columns of five; the mock-up's 4 groups set the order + the card band
 QA = [
  # courses and formats
- (f"What leadership training courses do you offer in {COUNTRY}?", f"{N} leadership courses in {len(AREAS)} capability areas, from Foundations of Leadership for new leaders to Strategic Leadership and Leadership in Digital Transformation for senior teams. The full list is in the catalogue above."),
+ (f"Which leadership courses do you offer in {COUNTRY}?", f"{N} leadership courses in {len(AREAS)} capability areas, from Foundations of Leadership for new leaders to Strategic Leadership and Leadership in Digital Transformation for senior teams. The full list is in the catalogue above."),
  ("How are the courses delivered?", f"Our courses are available both online and face to face: onsite at your premises across {COUNTRY}, virtually (live online) or as a blended programme."),
  ("How long are the courses?", "From half-day sessions to intensive five-day programmes. Multi-session formats spread the learning over several weeks."),
  # planning and delivery
@@ -539,8 +539,9 @@ QA = [
  ("Can you deliver training at our premises?", f"Yes. We run onsite training in San José, Alajuela, Cartago, Heredia, Liberia and other places across {COUNTRY}, or live online for teams in several locations."),
  ("What are the booking steps?", "Tell us your goals, team size, preferred format and dates through our Contact page. We reply within 1 working day with recommendations, then agree the programme, the dates and the delivery details with you.")]
 assert len(QA) == 10
+FAQT = ["leaf"] * 3 + ["sky"] * 2 + ["purple"] * 2 + ["orange"] * 3   # Tweaks 4 (user: "Beautify them"): the mock-up's group colours
 def faq(k, q, a):
-    return (f'<details class="klw-faq ml-faq" name="ml-faq"><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
+    return (f'<details class="klw-faq ml-faq" name="ml-faq"{cv(FAQT[k - 1])}><summary><span class="ml-qn">{k:02d}</span><span>{q}</span><span class="ml-qc">{I("chev", 18)}</span></summary>'
             f'<div class="klw-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("FAQ", "Questions Companies Ask About Leadership Training", f"Quick answers to common questions about our leadership training in {COUNTRY}, from course options to delivery.")
     + '<div class="kaf-faq2"><div>' + "".join(faq(k + 1, *x) for k, x in enumerate(QA[:5])) + "</div><div>" + "".join(faq(k + 6, *x) for k, x in enumerate(QA[5:])) + "</div></div>"
@@ -554,7 +555,7 @@ sec("cta", f'''<div class="cr-cta__ph" data-img="BG-01">{pic("BG-01", "60% 55%")
 <div class="klw-wrap cr-cta__in"><div class="cr-cta__copy"><p class="cr-eye cr-eye--dark">Start the conversation</p><h2>Build Better Leaders. Drive Real Results.</h2>
 <p class="cr-cta__p">Develop your people, strengthen your teams and create a lasting impact for your organisation in {COUNTRY}.</p>
 <div class="cr-btns cr-ctas">{ext(HUB, "Explore Our Corporate Training Courses", "cr-btn cr-btn--white")}{ext(CONTACT, "Get a Recommendation", "cr-btn cr-btn--ghost")}</div>
-<ul class="cr-serv">{"".join(f"<li>{LI(i, 28, '#F6C343', '#FBE29A', '#005841')}<span>{x}</span></li>" for i, x in serv)}</ul></div></div>''',
+</div><ul class="cr-serv">{"".join(f"<li>{LI(i, 30, '#F6C343', '#FBE29A', '#00543E')}<span>{x}</span></li>" for i, x in serv)}</ul></div>''',
     "klw-sec cr-cta", wrap=False)
 
 # ---------------------------------------------------------------- order: the checklist's 21 (section-map.md); no enquiry section (user, 2026-12-14)
@@ -1456,6 +1457,45 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page a:focus-visible,.ml-page button:focus-visible,.ml-page summary:focus-visible{outline:2px solid #147cbe;outline-offset:2px}
 .ml-page .cr-cta a:focus-visible,.ml-page .cr-acc__it.is-open .cr-acc__h:focus-visible{outline-color:#fff}
 @container klw (max-width:420px){.ml-page .cr-btn,.ml-page .klw-gband__btn{padding:0 14px;font-size:15px}.ml-page .klw-gband__btn svg{display:none}}
+/* ---------------------------------------------------------------- Tweaks 4 (user, 2026-12-16: a 9-point list on marked elements; review-notes.md) */
+/* 1 · the accordion bars taller */
+.ml-page .cr-acc__h{padding-top:20px;padding-bottom:20px}
+@container klw (max-width:560px){.ml-page .cr-acc__h{padding-top:16px;padding-bottom:16px}}
+/* 3, 6 · the skill and insight lines: 3 lines, one box height */
+.ml-page .cr-skill p,.ml-page .cr-ins p{min-height:4.5em}
+/* 4 · the §11 facts: two light stat cards (an icon chip, the figure in deep green, the label), a coloured top edge */
+.ml-page .cr-lfacts{gap:16px;padding:0;border-radius:0;background:none;box-shadow:none}
+.ml-page .cr-lfacts li{position:relative;overflow:hidden;gap:14px;padding:18px 20px;border:1px solid #e1e9e6;border-radius:16px;background:#fff;color:#5b6470}
+.ml-page .cr-lfacts li::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
+.ml-page .cr-lfacts li+li{border-left:1px solid #e1e9e6}
+.ml-page .cr-lfacts b{font-size:26px;color:#00543e}
+.ml-page .cr-lfacts li:nth-child(2) b{font-size:20px}
+@container klw (max-width:560px){.ml-page .cr-lfacts li+li{padding-top:18px;border-top:1px solid #e1e9e6}}
+/* 5 · the §11 point cards: one fixed height for all four, the line right under its title (user; differs from U14 on purpose) */
+.ml-page .cr-lpts{grid-auto-rows:1fr;row-gap:16px}
+.ml-page .cr-lpts li{display:flex;flex-direction:column;grid-row:auto;margin:0}
+.ml-page .cr-lpts li:nth-last-child(-n+2){margin:0}
+/* 7 · the related banners fill the card's width */
+.ml-page .cr-rel{align-items:stretch}
+.ml-page .cr-rel .kca{width:100%}
+/* 8 · the FAQ: each question in its group's colour: a coloured edge, the number in a tinted disc, a tinted chevron; open = tinted */
+.ml-page .ml-faqsec .klw-faq{position:relative;overflow:hidden;border:1px solid #e1e9e6;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(11,27,43,.05),0 8px 20px -12px rgba(11,27,43,.12)}
+.ml-page .ml-faqsec .klw-faq::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--c)}
+.ml-page .ml-faqsec .klw-faq:hover{border-color:color-mix(in srgb,var(--c) 35%,#fff);box-shadow:0 2px 4px rgba(11,27,43,.05),0 14px 26px -14px color-mix(in srgb,var(--c) 40%,transparent)}
+.ml-page .ml-faqsec .klw-faq summary{padding:12px 16px 12px 20px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:15.5px;font-weight:700;line-height:1.35}
+.ml-page .ml-faqsec .klw-faq summary .ml-qn{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 85%,#0b1b2b)}
+.ml-page .ml-faqsec .klw-faq summary .ml-qc{background:color-mix(in srgb,var(--c) 10%,#fff);color:color-mix(in srgb,var(--c) 85%,#0b1b2b)}
+.ml-page .ml-faqsec .klw-faq[open]{border-color:color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 5%,#fff)}
+.ml-page .ml-faqsec .klw-faq[open] summary .ml-qn{background:var(--c);color:#fff}
+.ml-page .ml-faqsec .klw-faq[open] summary .ml-qc{background:var(--c);color:#fff}
+.ml-page .ml-faqsec .klw-faq__a{padding:0 20px 18px 74px}
+@container klw (max-width:640px){.ml-page .ml-faqsec .klw-faq__a{padding-left:20px}}
+/* 9 · the CTA's 4 service points: one row of equal glass tiles on the content width, at the foot of the band */
+.ml-page .cr-serv{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:44px 0 0;padding:0;border-top:0}
+.ml-page .cr-serv li{justify-content:center;gap:10px;padding:16px 14px;font-size:15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(0,61,46,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:normal}
+@container klw (max-width:1150px){.ml-page .cr-serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container klw (min-width:1151px){.ml-page .cr-serv li{white-space:nowrap}}
+@container klw (max-width:560px){.ml-page .cr-serv{grid-template-columns:minmax(0,1fr)}.ml-page .cr-serv li{justify-content:flex-start}}
 """
 
 JS = r"""<script>

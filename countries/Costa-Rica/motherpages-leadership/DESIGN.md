@@ -50,7 +50,7 @@ slices in `templates/sections/`). The current look only.
 | 8 journey | 3-s02 | 5 numbered circles joined by arrows over 5 step cards; Outcomes panel (mint, green ticks) right |
 | 9 skills | 3-s03 | 6 cards in a row: icon, tag pill, title, line; band "From knowledge to capability" with the hills edge |
 | 10 applications | 4-s01 | 6 cards 3 × 2: icon + title, 4 green-ticked lines; centred deep-green button |
-| 11 local | Tweaks 3 (user) | two equal columns: photo left as tall as the right; right: 4 point cards 2 × 2 + a deep-green band with 2 facts |
+| 11 local | Tweaks 3–4 (user) | two equal columns: photo left as tall as the right; right: 4 point cards 2 × 2 (one height, line under the title) + 2 white stat cards with a coloured top edge |
 | 12 delivery | 4-s03 | 5 step cards with orange arrows; "What you can expect" mint panel right |
 | 13 formats | 5-s01–s02 | table (format with icon · duration · best for · delivery pills · key benefit); band "Help me choose the right format" |
 | 14 custom | 5-s03 | 2 panels: What stays standard (mint) · What we customise (blush); 5 step cards with arrows; button → Customized page |
@@ -59,8 +59,8 @@ slices in `templates/sections/`). The current look only.
 | 17 practice | 6-s02 | 3 cards: a header with the title on it, then 4 labelled rows (Challenge · Audience · Solution · Application) with icons |
 | 18 insights | 6-s03 | 5 tinted cards in a row (mint · blue · cream · lilac · blush): icon, title, line |
 | 19 related | Tweaks 3 (user) | 6 link cards 3 × 2: a Style D banner on top (hills, the card's colour), title, 2-line line, the arrow centred |
-| 20 FAQ | 7-s02 | the starter's two columns of five, the mock-up's 4 coloured group heads setting the order; band "Still have a question?" |
-| 21 CTA | Tweaks 2 (user) | deep green, the copy left (small yellow eyebrow, H2, line, white + outline buttons, 4 service points 2 × 2), BG-01 on the right half fading into the green |
+| 20 FAQ | 7-s02, Tweaks 4 (user) | the starter's two columns of five; each question in its group's colour (green · blue · purple · orange: a left edge, tinted number disc and chevron); band "Still have a question?" |
+| 21 CTA | Tweaks 2–4 (user) | deep green, the copy left (small yellow eyebrow, H2, line, white + outline buttons), BG-01 on the right half fading into the green; the 4 service points one row of equal glass tiles on the content width at the foot |
 | footer | — | the site's own footer (the global KTI footer, `DOMAIN.md` → Notes) |
 
 ## Palette (sampled 2026-12-16)

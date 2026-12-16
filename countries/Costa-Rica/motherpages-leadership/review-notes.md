@@ -1,5 +1,28 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 4 · nine points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+Draft 11209 8fb59a2bf589c83b → a589968ab6709c33 → f3d49f44c226a2b0 → **96b86b7e64a395d1** (the builder re-pasted); live 7330
+untouched. `kti.layoutAt` (preview, signed in) at 5 widths: clean but for one finding, on purpose (item 5); text lines measured
+at 1440 and 1920.
+1. **§5 accordion** "Increase the top and bottom padding": the bars 20px top and bottom (74px tall; 16px on phones).
+2. **§6 pathways** "No need to display this … Apply this to others": the "(Foundation)" / "(Intermediate)" / "(Advanced)"
+   label under each course removed from all three cards (the card's level says it).
+3. **§9 skills** "only wrap to 3 lines, not 4. Apply this to others": six lines rewritten, 3 lines each, one box height.
+4. **§11 facts** "I don't like the look. Redo this": the green band → two white stat cards (icon chip, the figure in deep
+   green, the label, a coloured top edge), side by side under the point cards.
+5. **§11 point cards** "All cards must have the same fixed height. Also, allow the description to sit below the header": all
+   four one height (196px), each line right under its title. **Differs on purpose** (user's word): `kti.layoutAt` reports
+   `textStarts .cr-lpts 21px` (U14: "Facilitators who know the region" has a two-line title).
+6. **§18 insights** "Wrap to 3 lines only, not 4": five lines rewritten, 3 lines each.
+7. **§19 related** "Fix the SVG banner. There's empty whitespace. Apply to others": the banners now fill the card's width (the
+   card's `align-items:start` had shrunk them), on all six.
+8. **§20 FAQ** "Beautify them": each question in its group's colour (the mock-up's 4 groups: courses and formats green ·
+   planning blue · participants purple · pricing and logistics orange): a coloured left edge, the number in a tinted disc, a
+   tinted chevron, a soft shadow; open = tinted with the number and chevron filled. Q1 shortened to one line ("Which leadership
+   courses do you offer in Costa Rica?").
+9. **CTA service points** "Put them in the bottom edge in one row each equal in size and span it to content width": one row
+   of 4 equal glass tiles (286px each, 1192px together) at the foot of the band, labels on one line; 2 × 2 below 1150px.
+
 ## Tweaks 3 · seven more points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 Draft 11209 bd2938f4b21108a0 → 3e8c5666f33ac06c → 2deb44ba668b9244 → **8fb59a2bf589c83b** (the builder re-pasted); live 7330
 untouched. `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: clean; text lines measured at 1440 and 1920.
