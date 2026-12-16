@@ -16,12 +16,14 @@ The draft leaves that structure (user: *"Restructure the sections to our latest 
 lunch checklist's parts (`rules/lunch-mother-checklist.md`) in the signed-off **layout A**, made by `from-czech.py` from
 Czech Republic live 86 (the same 232 talks). Live 277 keeps the look below until "push to live"; after the push, the
 sections *Look* and *Build values* describe nothing on the site and `build-page.py` is history (never re-paste it).
-- **Parts:** hero (flat plum `#2D1B3D`, mango pill, H1 with "in Seychelles" and the tagline in mango, intro, search with
-  suggestions, **Browse All Talks** solid hibiscus · **Help Me Choose a Talk** outline → `/contact/` in a new tab, 3 fact
+- **Parts:** hero (flat plum `#2D1B3D`, mango pill, H1 with "in Seychelles" and the tagline in mango, intro, no search (the
+  library has it; removed 2026-12-16), **Browse All Talks** solid hibiscus · **Help Me Choose a Talk** outline → `#mlt-enquire`, 3 fact
   chips, photo 12317 on the right at `62% 40%`, the 8 area cards under it) · the library (light search card, area chips with
-  counts, four-column cards of one fixed size, numbered pages) · 3 help cards (the outer two → `/contact/`, new tab; the
-  middle → the Customized page) · facts band "At a Glance" over photo 12318 (6 facts + the 8 areas) · the site footer.
-  No enquiry section, no form, no FAQ, no map.
+  counts, four-column cards of one fixed size, numbered pages) · 3 help cards (the outer two → `#mlt-enquire`; the
+  middle → the Customized page) · facts band "At a Glance" over photo 12318 (6 facts + the 8 areas) · **Get in Touch**
+  (Qatar's section, 2026-12-16: badges, form 15051 in its own Elementor shortcode widget, side card `.mlt-gt__side` with a
+  flat plum head, email and website tiles, three hibiscus steps, the trust line, the motto on `#F8E9EF`; section `#FCF7F2`)
+  · the site footer. No FAQ, no map.
 - **Colours** (the Czech slot names kept in `.mlt-page`): `--deep #1F1230` · `--navy #2D1B3D` · `--navy2 #3D2652` ·
   `--orange`/`--red #B12F67` · `--orange2`/`--red2 #A12A5D` · `--gold`/`--sky #FFB547` · `--gold2 #A15C00` · `--blue`/`--czblue
   #4A4FC7` · `--teal #2E7D4F` · `--cream`/`--band #FCF7F2` · `--aqua`/`--band2 #F8E9EF` · `--line #EBD7E0` · `--ink #2D1B3D` ·
