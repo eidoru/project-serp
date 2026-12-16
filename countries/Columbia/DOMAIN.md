@@ -77,15 +77,15 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-16: section map written, waiting for approval |
+| Status | built 2026-12-16 (draft 12713, in review) |
 | Page title (= H1) | Leadership Training Courses in Columbia |
 | Live page URL | https://columbia.knowlesti.com/leadership-training-courses-in-columbia/ |
 | Live post ID | **8495** (publish, title "Leadership Training Courses in Columbia", template default, parent 0, no featured image, modified 2025-09-01, 142 revisions, rawSha `e19f7bcd22074c56`, `_elementor_data` sha `fb1cb6c6c856eb9d` (29,859 chars); read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-16): intro, a 38-city line, 44 linked courses with a paragraph each, a **WPForms 8496** form; Astra meta set. Backup: `motherpages-leadership/live-page.json` (content, meta with `_elementor_data`, template, slug, status; file sha `384171f18407af28`) |
 | Draft slug | leadership-training-courses-in-columbia-draft (free: no page in any status, 2026-12-16) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://columbia.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **12713** (draft, created 2026-12-16 by `kti.elCreate`, Astra meta from 8495; template `elementor_header_footer`; ONE HTML widget, no form; Yoast title, description, keyphrase and breadcrumb set by `kti.seoMeta`) |
+| Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=12713&action=edit |
+| Draft preview URL | https://columbia.knowlesti.com/?page_id=12713&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (product rule, user 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://columbia.knowlesti.com/contact/). No form imported |
 | Map | none (the leadership page has none; LEADERSHIP-PAGE.md → Stage 0) |

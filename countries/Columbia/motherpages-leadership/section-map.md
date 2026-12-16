@@ -1,5 +1,7 @@
 # Columbia · Leadership mother page · section map
 
+Approved: 2026-12-16 (user: "section map approved"; every open question at its default)
+
 Stage 1, 2026-12-16. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), the user's
 `Template 1–7.png` (`~/Downloads/Columbia Leadership/`), already in page order: each file's last section leads into the
 next file's first. The sections are the checklist's 01–21 in its order (the mock-ups draw the same 21 in the same order),

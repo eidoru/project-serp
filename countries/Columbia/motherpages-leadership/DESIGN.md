@@ -65,3 +65,4 @@ From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-12-16)
 |---|---|---|
 | `VARS` | `{"n": "#0A4535", "ink": "#16191F", "a": "#FCD253", "b": "#E3EEE3"}` | the page wrapper's colour variables: deep green, text, yellow, mint |
 | `ROT` | `["green", "orange", "red", "blue", "purple", "yellow"]` | icon / card colour rotation (the mock-ups' order) |
+| `TONES` | `{"green": ["#1E9E57", "#E5F3E8"], "orange": ["#F08A24", "#FDEEDD"], "red": ["#E5484D", "#FCE8E6"], "blue": ["#2F7DE1", "#DBEBFC"], "purple": ["#8B5CF6", "#EEE6FA"], "yellow": ["#D99A00", "#FDF2DB"], "teal": ["#14A3A1", "#DFF3F2"], "sun": ["#FCD253", "#FDF2DB"]}` | each tone: the icon colour, the card tint (Stage 2: the mock-ups' icon and pastel colours; "sun" = the yellow icons on green) |
