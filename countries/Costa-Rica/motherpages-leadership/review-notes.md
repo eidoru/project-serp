@@ -1,5 +1,14 @@
 # Costa Rica · Leadership mother page · review notes
 
+Signed off: 2026-12-16 (user: "Costa Rica — signed off") · draft 11209 sha **2013e6e3774ac2ee** (Tweaks 7) · live 7330 untouched
+(rawSha 3485c05c2354718c = the backup), not pushed: the push waits for the user's "push to live".
+Settled at sign-off: stand-in photos (8222, 8227, 8228, also on the 21st Century Skills course page) → kept until Stage 4 ·
+Yoast title at the push → the live page keeps its own (empty) title, the description and keyphrase are set (`section-map.md` →
+SEO) · §17 example-programme heads → SVG icon panels, no photos (`section-map.md` → Photos) · §11 point cards one height with the
+line under the title → kept, the `textStarts .cr-lpts 21px` (and `deadSpace 44px` at 1100) findings differ on purpose ·
+card bands in neighbouring sections (§9/§10, §13–§15) → kept, an exception to U39 on this page (`DESIGN.md`) · §19 related
+banners → their Tweaks 5 pastel design (the simple Tweaks 7 banner is on the course cards only).
+
 ## Tweaks 7 · the course cards (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 User: *"Each card's description must only wrap to 2 lines only. And increase the height of the SVG banner. Please use a simple
 banner. Apply this to all instances."* Draft 11209 106dac62c4a1928a → 8f7c5d27b1bd21fb → **2013e6e3774ac2ee** (the builder

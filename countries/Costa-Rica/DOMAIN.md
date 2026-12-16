@@ -79,7 +79,7 @@ None: no category pages, and the corporate hub 176 has no tabs or anchors (2026-
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft) |
+| Status | signed off 2026-12-16 |
 | Page title (= H1) | Leadership Training Courses in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/leadership-training-courses-in-costa-rica/ |
 | Live post ID | **7330** (publish, title "Leadership Training Courses in Costa Rica", slug `leadership-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-11-30, 14 revisions, rawSha `3485c05c2354718c`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-16); never edited until the user says "push to live" |
