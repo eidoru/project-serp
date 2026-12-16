@@ -447,3 +447,14 @@ User (`/motherpages-lunch Nigeria`): *"The webpage still follows the outdated se
 - **Figures:** only Nigeria's published ones: 231 talks · 60 minutes, longer on request · onsite or live online · 34 cities across Nigeria (the hub's list) · "Tailoring: examples from your workplace" in place of Czech's "500+ organisations" (Nigeria publishes no such figure).
 - **Photos:** hero = the page's final hero 11912 (crop 50% 35%) · facts band = skyline stand-in 8500. Area colours: indigo, tangerine, gold, ocean, plum, teal, cocoa, berry (white text ≥ 4.7:1).
 - **Saved** on a **new draft 12243** (`kti.elCreate` like live 60; slug `lunch-talks-in-nigeria-draft`, title "Lunch & Learn Talks in Nigeria (Draft)"): a whole new structure goes on a draft first, live 60 changes only on "push to live". Yoast on the draft by `kti.seoMeta` (meta description now "… in 8 areas …").
+
+## Push 4 (2026-12-16) · draft 12243 → live 60, sha 82f625869e9d4a39 · draft trashed
+
+User: *"Push to live and trash the draft"*. Live 60 was still 821d83168c2eac07 (= the last live row).
+- `kti.push(12243, 60, …)`: live reads 82f625869e9d4a39; template `elementor_header_footer`, nothing missing in the layout;
+  title "Lunch Talks in Nigeria", slug, status and featured image 11912 kept; flushed.
+- Live Yoast: meta description now "… 231 practical topics in 8 areas …" (134 characters); title, breadcrumb and keyphrase
+  as before (`kti.seoMeta`).
+- **Report** (logged out, 320 / 375 / 768 / 1440 / 1920): layout clean, one H1, no form, no reCAPTCHA, no duplicate ids,
+  `ogIsHero`; 233 links: 95 answered 522 in the burst (idea 58), all 200 when rechecked 3 at a time.
+- Draft 12243 moved to the trash (restorable; slug now `lunch-talks-in-nigeria-draft__trashed-2`). Later tweaks go on live 60.

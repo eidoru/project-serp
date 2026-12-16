@@ -147,13 +147,13 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft) |
+| Status | built 2026-12-16 (live, pushed) |
 | Page title (= H1) | **Lunch & Learn Talks in Nigeria** (user, 2026-12-03: "Page title should be Lunch & Learn Talks in Nigeria"); the live hub's WordPress title is "Lunch Talks in Nigeria" |
 | Live page URL | https://nigeria.knowlesti.com/lunch-talks-in-nigeria/ |
 | Live post ID | **60** (publish, published 2024-04-12, modified 2026-11-13; read from the public page 2026-12-03); never edited until the user says "push to live" |
 | Live page builder | Elementor (public page, 2026-12-03): 9 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (76: the "Top 33 Corporate Lunch & Learn Talks" download, Name + Email; 80: a contact form). Text: a banner, the intro ("Over 100 … topics", the 34 cities), *What are lunch time talks*, 12 *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (231 talks, each with a struck list price and a USD price)**, a summary, a booking line (+65 phone, an old email), the office address and a keyword list. Backed up 2026-12-03 → `motherpages-lunch/live-page.json` (file sha 0fab6999f7679bbd; `_elementor_data` 103,520 chars, sha 7a832fbb04f47a6a; content sha ffad01703aa4b5e7; modified 2026-11-13T06:59:02; template default; **Yoast title, description, keyphrase and breadcrumb all empty**). Revisions on (77) |
 | Draft slug | lunch-talks-in-nigeria-draft |
-| Draft post ID | **12243** (draft, created 2026-12-16 by `kti.elCreate` like live 60, Tweaks 5: the new sectioning; one HTML widget, no form; Yoast by `kti.seoMeta`). Before: 11888, trashed 2026-12-03 (user: "delete the draft page", after Push 3; in the trash, restorable) |
+| Draft post ID | **12243**, **trashed 2026-12-16** (user: "Push to live and trash the draft", after Push 4; in the trash, restorable): later tweaks go on live 60. Was: (draft, created 2026-12-16 by `kti.elCreate` like live 60, Tweaks 5: the new sectioning; one HTML widget, no form; Yoast by `kti.seoMeta`). Before: 11888, trashed 2026-12-03 |
 | Draft edit URL | https://nigeria.knowlesti.com/wp-admin/post.php?post=12243&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
 | Draft preview URL | https://nigeria.knowlesti.com/?page_id=12243&preview=true (signed in) |
 | Pushed to live | **2026-12-03** (user: "push the draft to the live page"): draft 11888 sha 17a657c97999b5f7 → live **60** by `kti.push` (`_elementor_data`, content, template `elementor_header_footer`, Astra meta; Elementor flushed); title "Lunch Talks in Nigeria", slug, status and parent kept. **Push 2, 2026-12-03** (user: "push to live", after Tweaks 2): draft 11888 sha 46e53475e46a0f73 → live 60 (`expectLive` 17a657c97999b5f7). **Push 3, 2026-12-03** (user: "Push to live", after Stage 4): draft 11888 sha 1277122e2b4aa45c (final photos) → live 60 (`expectLive` 46e53475e46a0f73), featured image 11912 carried. The draft stays the working copy: later tweaks and photos go on it, then push again with `expectLive` = the last pushed sha |
@@ -176,3 +176,5 @@ otherwise; note any other answer here with its date.
 - 2026-12-16 (user, Tweaks 5): "The webpage still follows the outdated sectionings. Apply the new one.": the page moves to
   the lunch checklist's parts in the signed-off layout A (from Czech Republic live 86), in this page's theme A, on new draft
   12243; no enquiry section (2026-12-04 kept); 8 areas on the page (the layout's), the catalogue keeps the 10.
+- 2026-12-16 (user): "Push to live and trash the draft": Push 4, draft 12243 82f625869e9d4a39 → live 60 (`expectLive`
+  821d83168c2eac07), live Yoast description "… 8 areas …"; draft 12243 trashed.
