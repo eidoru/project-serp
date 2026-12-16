@@ -630,6 +630,11 @@ OWN = r"""
  .mlt-page .mlt-ben h3{min-height:0}
  .mlt-page .mlt-pline{border-radius:16px;padding:12px 16px;font-size:14.5px}
 }
+/* Elementor sites: every widget the page's full width (2026-12-16, Columbia Tweaks 4): below 768px Elementor 4.4.3's
+   .e-con.e-flex{--flex-wrap:var(--flex-wrap-mobile)} makes the container a wrapping flex column, and a widget with no
+   width around the inline-size .mlt-page is measured at the wrong width (3,900px of blank page at 375px).
+   shared/rules/wordpress-rules.md -> Elementor widget width */
+.elementor .e-con:has(.mlt-page)>.elementor-widget{width:100%}
 """
 OWN = OWN.replace("@SKY@", SKY)
 for k, v in V.items():

@@ -31,6 +31,18 @@ Qatar. Each site's own facts (versions, template names, header, fonts) are in it
   `@media` / `vw`. Container queries are used on every domain.
   A container query never styles the container itself: `@container (max-width:767px){.ctc-page{--pad:40px}}` does
   nothing, so set such variables on its children (`.ctc-page .ctc-section{--pad:40px}`) (Taiwan course, 2026-12-01).
+- **Elementor widget width** (2026-12-16, Columbia lunch mother page Tweaks 4): on an Elementor page, give every widget
+  of the page's container the full width: `.elementor .e-con:has(.<x>-page)>.elementor-widget{width:100%}` (in the
+  page's `<style>`; the lunch starter has it). Below 768px Elementor 4.4.3's `frontend.min.css` sets
+  `.e-con.e-flex{--flex-wrap:var(--flex-wrap-mobile)}`, so the container becomes a wrapping flex column; a widget with
+  no set width around an inline-size container (`.<x>-page{container-type:inline-size}`) is then measured at the wrong
+  width, and Chrome makes the widget far taller than its content. Columbia at 375px: the page widget 9,443px around
+  5,539px of content, the form widget 2,957px around 1,597px (blank page after "How it works" and after the form);
+  with the rule the page fell from 14,102 to 8,837px. **`kti.layoutAt`'s `deadSpace` does not see it** (the blank is
+  inside the widget, outside `.<x>-page`), so after every Elementor build or push check at 320 / 375 / 430 that each
+  widget's height equals its `.elementor-widget-container`'s (e.g. in a same-origin iframe of that width:
+  `[...d.querySelectorAll('.e-con:has(.<x>-page)>.elementor-widget')].map(w => [w.offsetHeight,
+  w.querySelector(':scope>.elementor-widget-container').offsetHeight])`, each pair equal).
 
 ## The page on the site
 - **One full-width container → one column → one Avada Code Block** holding the whole block. The Code Block is stored

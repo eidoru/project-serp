@@ -267,6 +267,11 @@ COL = f"""
 /* the hero photo square at every corner (user, 2026-12-16, Tweaks 3: the starter's .mlt-img 14px radius showed at the
    top right; the fades hide the other three; as Costa Rica) */
 .mlt-page .mlt-hero__img{{border-radius:0}}
+/* phones: every widget the page's full width (Tweaks 4, user 2026-12-16): below 768px Elementor 4.4.3 sets
+   .e-con.e-flex{{--flex-wrap:var(--flex-wrap-mobile)}}, the container wraps, and a widget with no width around an
+   inline-size container (.mlt-page) is measured at the wrong width: ~3,900px of blank page after "How it works" and
+   ~1,360px after the form at 375px (shared/rules/wordpress-rules.md → Elementor widget width) */
+.elementor .e-con:has(.mlt-page)>.elementor-widget{{width:100%}}
 .mlt-page .mlt-wave--hero{{left:auto;right:0;bottom:96px;width:50%;height:120px;opacity:.55;pointer-events:none}}
 @container (max-width:767px){{.mlt-page .mlt-wave--hero{{display:none}}}}
 /* the mock-ups' short amber rule under the library and Get in Touch headings (decoration: 2.4:1 is fine) */

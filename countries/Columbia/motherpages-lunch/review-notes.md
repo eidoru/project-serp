@@ -165,3 +165,15 @@ the photos go on live 595.
    after the hero mask rule (builder COL and the saved page, one `kti.edit`). Saved on **live 595** (no draft since
    Push 1; user: *"Yes, save to live"*). Check: radius 0 at 1440 after reload; `kti.layoutAt` 320 / 375 / 768 / 1440 /
    1905 clean. One-off (say "rule" to make the hero photo square in the starter for every lunch mother page).
+
+## Tweaks 4 · 2026-12-16 (live 595 4375c3321b421618 → a000f424067e5b82)
+1. **Blank gaps on phones removed.** At 375px the page widget was 9,443px around 5,539px of content and the form widget
+   2,957px around 1,597px (~3,900px blank after "How it works", ~1,360px after the form). Cause: Elementor 4.4.3's
+   `.e-con.e-flex{--flex-wrap:var(--flex-wrap-mobile)}` below 768px makes the container a wrapping flex column, and the
+   widgets (no width) around the inline-size `.mlt-page` were measured at the wrong width. Fix (the user's, tested in the
+   DOM): `.elementor .e-con:has(.mlt-page)>.elementor-widget{width:100%}` in builder COL and the saved page, one
+   `kti.edit` on **live 595** (user: save to live) + `kti.elFlush`. Check, fresh load: each widget's height = its
+   `.elementor-widget-container` (320: 5,927 / 1,650; 375: 5,626 / 1,582, page 8,932px; 430: 5,431 / 1,544);
+   `kti.layoutAt` 320 / 375 / 768 / 1440 / 1905 logged out clean. **Rule** (user): `shared/rules/wordpress-rules.md` →
+   *Elementor widget width* (the fix and the widget-height check, since `deadSpace` misses it) and the lunch starter's
+   `OWN` (`products/motherpages-lunch/tools/starter-build.py`).
