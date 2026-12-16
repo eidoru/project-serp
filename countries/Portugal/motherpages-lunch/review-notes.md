@@ -283,6 +283,11 @@ promo tile "230+ Topics. Countless Learning Possibilities." (Columbia's library 
 Checks: `check-page.py` OK · `kti.layoutAt` clean at 320 / 375 / 768 / 1440 / 1920 (768 footer known) · screenshot at
 1440. Written down: `DESIGN.md` (facts).
 
+### Tweaks 5 follow-up 2 (2026-12-16) · sha 3edce677c5a7214d → **61cf920cec1de23c**
+1. *"Remove "Tailored to your team" in Need a customised topic?"* → the tag (`.mlt-hx__tag`) over the middle help
+   card's heading is gone (`kti.edit`, 1 match), as Columbia Tweaks 1. Checks: logged-out page has no tag;
+   `kti.layoutAt` clean at 375 and 1440. One-off (this page's words).
+
 ### Still open (each with its default)
 1. **Heading font:** Plus Jakarta Sans as Mauritius (default) · or Portugal's slab serif (Roboto Slab) back.
 2. **Facts backdrop BG-02:** stand-in 6644 Porto riverside (default) until the photos.
