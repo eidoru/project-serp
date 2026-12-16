@@ -343,3 +343,13 @@ User (`/motherpages-leadership Nigeria tweaks`, twice): in "All 44 Leadership Co
 - **Report** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): clean but 768 = the known insights flag (`.klw-g3` 23px, card 4, Tweaks 6). One H1, no form, no WPForms, no duplicate ids, 47 links, 0 bad. Areas checked by hand at 1440 (the report's filter option was passed wrongly).
 - **Browser helper** updated on this site 2026-12-04a → 2026-12-14a.
 - **Where the lesson went:** this page → here and the builder (`CSS +=` after the map, as saved). Not a rule: the leadership starter and the corporate / lunch hubs still have the reference's `%` sizing (they read `NG`, not this line); say "rule" to put it in `NG` / the starter and `shared/rules/design-rules.md` (no `%` min-height to size a column to its neighbour).
+
+### Tweaks 8 · follow-up (2026-12-16, same session) · live 5739, sha 5ac3bc564679f0e5
+User, after the save above looked the same in their browser (it did in Chrome too: the column was already level), with an annotated screenshot: *"I want the course item cards to span the height of the side category card"*; asked whether the count + pager row should then move below, *"Yes, move the pager"*.
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | catalogue | the course cards themselves as tall as the area card | the count + pager row (`.ml-pager`) moved out of the list box: it is now the `.kaf-all` grid's second row, in the course column (`grid-column:2`, 12px under it via `margin-top:-10px` against the 22px grid gap; `grid-column:auto` when stacked ≤900px). The list fills the whole box, so the 8 rows grow 58 → 65px at 1440 / 1120 and the last card ends 4px (the list's padding) above the card's foot, in all 10 areas. The section is 54px taller. Stacked widths unchanged (pager 12px under the list at 768 / 375). Paging, dots and arrows tested; the script finds the pager by class, so it needed no change |
+
+- **Saved** by `kti.edit` on live 5739 (43db8e45150e59f6 → d3130ed47143fcef: the markup moved by one regex and the Tweaks 8 pager rule swapped; the call timed out in the pane after the save, read back fine) and a second `kti.edit` for the stacked rule left out of the first (→ 5ac3bc564679f0e5), then `kti.elFlush` (content, template, `site-post-title` put back); publish, `elementor_header_footer`.
+- **Report** (`kti.report`, logged out, 5 widths): clean but 768 = the known insights flag (`.klw-g3` 23px). One H1, no duplicate ids, 47 links, 0 bad, no WPForms.
+- **Where the lesson went:** the builder (markup and the `CSS +=` line). One-off; the corporate and lunch hubs keep their pager inside the list (say "rule" to change them too).

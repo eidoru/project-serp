@@ -221,8 +221,8 @@ sec("catalogue", f'''<div class="kaf-headrow kaf-headrow--search">{head("Our com
 <div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="ml-q">Search the {N} leadership courses</label><span class="kaf-sform__ic">{I("search", 18)}</span><input id="ml-q" class="kaf-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div></div>
 <div class="kaf-all"><ul class="kaf-side" aria-label="Capability areas">{side}</ul>
 <div class="kaf-listwrap"><ol class="kaf-list" tabindex="0" aria-label="Leadership courses">{"".join(rows)}</ol>
-<div class="ml-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows ml-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
-<p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div></div>''', "klw-sec klw-sec--tint")
+<p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div>
+<div class="ml-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows ml-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="ml-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div></div>''', "klw-sec klw-sec--tint")
 
 # ================================================================ §2 WHAT IS (intro + category cards + glass strip)
 caps = [("user", "green", "Lead yourself", "Build self-awareness, discipline and personal effectiveness."),
@@ -780,11 +780,13 @@ for k, v in {"green": "#065C40", "amber": "#C27C0E", "indigo": "#3D3FB8", "coral
 # Tweaks 8 (user, 2026-12-16): the course column as tall as the area card in every browser. The reference sized the list
 # box with height:0;min-height:100%, a % some browsers drop (then the column collapses and the pager floats under the
 # last card). Now the box adds no height of its own (contain:size), stretches to the row the area card sets, the 8 rows
-# share it (1fr, set by the script) and the count + pager row sits at its foot (margin-top:auto). Stacked (≤900px): as before.
+# share it (1fr, set by the script). Follow-up (user, same day: the cards themselves span the card's height): the count +
+# pager row left the list box: it is the grid's second row, under the course column (12px below). Stacked (≤900px): as before.
 # Last in the stylesheet (after the map), as saved on the page.
 CSS += ('.ml-page .kaf-all{align-items:stretch}.ml-page .kaf-listwrap{display:flex;flex-direction:column;height:auto;'
         'min-height:0;contain:size}.ml-page .kaf-list{flex:1 1 0%;min-height:0;align-content:stretch}'
-        '.ml-page .ml-pager{margin-top:auto;padding-top:12px}'
+        '.ml-page .kaf-all>.ml-pager{grid-column:2;margin-top:-10px}'
+        '@container klw (max-width:900px){.ml-page .kaf-all>.ml-pager{grid-column:auto}}'
         '@container klw (max-width:900px){.ml-page .kaf-listwrap{contain:none}}')
 
 # ---------------------------------------------------------------- write: one HTML widget, no markers (no form since 2026-12-04, user, All mother pages · Tweaks 4)
