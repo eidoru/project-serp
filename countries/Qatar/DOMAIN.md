@@ -177,7 +177,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-16 |
+| Status | built 2026-12-16 (live, pushed) |
 | Page title (= H1) | Corporate Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/corporate-training-courses-in-qatar/ |
 | Live post ID | **70103** (publish, title "Corporate Training Courses In Doha, Qatar", slug `corporate-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-07, **36 revisions**, rawSha `803ce813d4c3a696`; Yoast title "Corporate Training Courses in Qatar", a Yoast description; read 2026-12-16); never edited until the user says "push to live" |
@@ -186,7 +186,7 @@ otherwise; note any other answer here with its date.
 | Draft post ID | **93301** (draft, created 2026-12-16 by `kti.create` like 70103; template 100% Width; title bar, first featured image and footer widgets/copyright off (`_fusion[footer_widgets]` / `_fusion[footer_copyright]` = no); Yoast title, description, keyphrase and breadcrumb = section map → SEO) |
 | Draft edit URL | https://qatar.knowlesti.com/wp-admin/post.php?post=93301&action=edit |
 | Draft preview URL | https://qatar.knowlesti.com/?page_id=93301&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **Push 1: 2026-12-16** (user: "Can you push this to live?", photos later): draft 93301 sha `37053810d2cd9e3d` → live 70103 (rawSha `803ce813d4c3a696` = the backup → `26ffd21ed3a90afb`; after the editor save `6a604eebfc8aa3a4` = the next `expectLive`); live keeps title "Corporate Training Courses In Doha, Qatar", slug and Yoast title; template 100% Width, title bar, first featured image, footer widgets and copyright `no`; Yoast description, keyphrase, breadcrumb = section map → SEO; Yoast SEO 85 / readability 60; stand-ins 93278 / 93282 live, no featured image yet (og:image empty until the Stage 4 push + editor save) |
 | Enquiry form ID | **none** (2026-12-16, product default 1: the look is the leadership page 81405, which has no form, user 2026-12-14): no form, no enquiry section; every enquiry button opens the Contact page https://qatar.knowlesti.com/contact-us/ in a new tab, as on the leadership page. No form imported (section map Q6) |
 | Courses and categories | **276 courses in 14 categories** (277 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): category names = the hub's tab titles without "Courses", a new line each; checked against the backup (the same 276 links); 276/276 links 200 with content (curl, 2026-12-16; Nurturing Your Self-Esteem redirects to the Self-Esteem page: section map Q9) |
 | Look | **the Qatar leadership page, live 81405** (product default 1), read at build time from `motherpages-leadership/reference-81405.html` (its fonts link, stylesheet and page script as served, 2026-12-16, sha 1cc0939b4fe51081), the leadership builder as the markup reference (section map Q8) |
