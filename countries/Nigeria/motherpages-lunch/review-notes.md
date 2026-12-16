@@ -458,3 +458,17 @@ User: *"Push to live and trash the draft"*. Live 60 was still 821d83168c2eac07 (
 - **Report** (logged out, 320 / 375 / 768 / 1440 / 1920): layout clean, one H1, no form, no reCAPTCHA, no duplicate ids,
   `ogIsHero`; 233 links: 95 answered 522 in the burst (idea 58), all 200 when rechecked 3 at a time.
 - Draft 12243 moved to the trash (restorable; slug now `lunch-talks-in-nigeria-draft__trashed-2`). Later tweaks go on live 60.
+
+## Tweaks 5 follow-up (2026-12-16) · live 60, 82f625869e9d4a39 → 8dcfaed1726f6a6c
+
+User: *"Remove the search bar on the hero, since the adjacent section already has a search bar. Include the enquiry
+section. You may steal from Qatar for inspiration."*
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | hero | the search bar out (the library has one) | Search field and suggestions removed (the script's hero-search block returns when the field is absent). The buttons move up; Qatar's Option A (Qatar Tweaks 2) fills the space: a thin rule, then **4 facts in 2 × 2** with sunflower line icons and figures: 231 talks in 8 areas · 60-minute talks, longer on request · Onsite or live online · 34 cities across Nigeria (one column ≤ 560px) |
+| 2 | Get in Touch | include the enquiry section | Back after the facts band, as Qatar's: eyebrow "Plan your lunch talk", H2 "Get in Touch", 3 badges (Fast Response · No Obligation · Tailored Solutions), lead, **form 11887** ("Lunch Talk Enquiry (Nigeria)", reCAPTCHA, "Submit enquiry"), note · side card as tall as the form: midnight head (chat tile, "We’re Here to Help", text, "We reply within 1 working day"), tiles Email us · Visit our website (no phone: Nigeria publishes none), "What happens next" as 3 tangerine circles on a dashed line, trust line "231 lunch talks · 8 topic areas" (no clients figure: Honesty), the motto on a tangerine tint strip. Hero "Help Me Choose a Talk", help cards 1 and 3 and the search's "Ask us" go to `#mlt-enquire` again (were `/contact/`) |
+
+- **Saved** by `kti.elPut` (formId 11887) on live 60, three Elementor widgets again (HTML · shortcode · HTML with the script); flushed, layout meta in step. Script: `t5-enquiry.py` (a record of this paste).
+- **Check** (`kti.layoutAt`, signed in, 320 / 375 / 768 / 1440 / 1920): clean, one H1. Seen at 1440: hero (buttons, facts row), the form with reCAPTCHA, card 888px = side card 888px.
+- **Decision recorded:** the 2026-12-04 "Remove all enquiry sections" no longer holds for this page (`DOMAIN.md` → Enquiry form ID 11887); the Nigeria leadership and corporate hubs still have none.
+- **Where the lessons went:** this page's look → `DESIGN.md`. One-off otherwise. Qatar and now Nigeria both dropped the hero search for the library's: say "rule" to drop it from the checklist (§1) for every lunch hub.

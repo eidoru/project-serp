@@ -41,11 +41,14 @@ User, 2026-12-16: *"The webpage still follows the outdated sectionings. Apply th
 signed-off lunch page (live 86, b9fb3f31: the Mauritius layout after review) converted by `from-czech.py` (a record of
 that paste, never re-run over tweaks); `build-page.py` is the old leadership-based builder, kept for the record only.
 - **Sections:** hero (midnight, photo right edge, sunflower pill, H1 with "in Nigeria" in sunflower, tagline, intro,
-  search with suggestions, **Browse All Talks** · **Help Me Choose a Talk** → `/contact/`, three fact chips) with the 8
+  **Browse All Talks** · **Help Me Choose a Talk** → `#mlt-enquire`, a rule and 4 facts in 2 × 2 with sunflower icons
+  and figures, no search since the Tweaks 5 follow-up: Qatar's Option A) with the 8
   area cards as glass tiles under it · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
   full-width field and no count, area filter chips, four-column talk cards of one fixed size with a tinted head, numbered
-  pages) · **help cards** (3; the middle one → the Customized page; the others → `/contact/`) · **facts band** (midnight
-  over the skyline stand-in, "At a Glance", 6 facts, the 8 areas) · the site footer. **No enquiry section** (2026-12-04).
+  pages) · **help cards** (3; the middle one → the Customized page; the others → `#mlt-enquire`) · **facts band** (midnight
+  over the skyline stand-in, "At a Glance", 6 facts, the 8 areas) · **Get in Touch** (Tweaks 5 follow-up: Qatar's section
+  in theme A: warm sand panel, form card with 3 badges and form 11887; side card `aside.mlt-es` with a midnight head,
+  email + website tiles, 3 tangerine steps on a dashed line, trust line, motto on a tangerine tint) · the site footer.
 - **Fonts:** Plus Jakarta Sans 700/800 heads (`--hf`), Inter text.
 - **Colours** (wrapper variables keep the Czech slot names): `--deep #111833` · `--navy #1B2440` · `--navy2 #26315A` ·
   `--red`/`--orange` tangerine `#C8461B` (primary; dark `#A63A15`) · `--gold`/`--sky` sunflower `#FFC043` (on midnight) ·
