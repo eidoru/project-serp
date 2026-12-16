@@ -19,7 +19,7 @@ leadership page reaches this page at its next build; a tweak only for this page 
     height), search across every course, a pager with dots up to 9 pages and "Page n of N" beyond. On phones the
     category list is one scrolling row of chips. Old hub links (`#elementor-tab-title-<tab>`) open their category. Course names
     take at most 2 lines (clamped; the full name in the link text and title); on phones every view keeps the full list's
-    row height; search covers every course (typing goes back to All) (Stage 2, 2026-12-03). The list column is always as tall as the category card, with "Showing … + pager" on its bottom edge and the spare height above it; the course cards keep their own height (user, 2026-12-16, Tweaks 1).
+    row height; search covers every course (typing goes back to All) (Stage 2, 2026-12-03). As the leadership page (its Tweaks 8): the course cards span the category card's height (the rows share it) and the "Showing … + pager" row sits under the course column, 12px below the card (user, 2026-12-16, Tweaks 1).
   - **More ways to train** (`#mc-related`): the leadership related-topic cards pointing at the domain's other KTI pages
     (leadership mother page, Customized page, Lunch Talks hub).
 

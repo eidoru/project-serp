@@ -146,6 +146,7 @@ sec("hero", f'''<div class="klw-hero__bg" data-img="IMG-01">{pic("IMG-01", "60% 
 # category list still opens each category
 
 # ================================================================ CATALOGUE (the leadership area list + paged list, scaled up)
+# the count + pager row is the .kaf-all grid's second row, under the course column, as on the leadership page (user, 2026-12-16, Tweaks 1)
 ROWS = max(8, round((NC + 1) * 0.75))       # the area list sets the list's height (leadership: 10 buttons = 8 rows)
 side = (f'<li><button type="button" class="kaf-fb is-on" data-cat="all" aria-pressed="true">{I("list", 18)}<span>All courses</span><b>{N}</b></button></li>'
         + "".join(f'<li><button type="button" class="kaf-fb" data-cat="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false"{cv(k["tone"])}>'
@@ -159,8 +160,8 @@ sec("catalogue", f'''<div class="kaf-headrow kaf-headrow--search">{head("Our com
 <div class="kaf-search kaf-search--sm"><form class="kaf-sform" role="search"><label class="kaf-sr" for="mc-q">Search the {N} courses</label><span class="kaf-sform__ic">{I("search", 18)}</span><input id="mc-q" class="kaf-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div></div>
 <div class="kaf-all"><ul class="kaf-side" aria-label="Course categories">{side}</ul>
 <div class="kaf-listwrap"><ol class="kaf-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{"".join(rows)}</ol>
-<div class="mc-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows mc-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
-<p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div></div>''', "klw-sec klw-sec--tint")
+<p class="kaf-empty" hidden>No course matches your search. <button type="button" class="kaf-reset">Show all {N} courses</button></p></div>
+<div class="mc-pager"><p class="kaf-status" aria-live="polite">Showing <b class="kaf-count">{N}</b> of {N} courses</p><div class="kaf-arrows mc-arr"><button type="button" class="kaf-lprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="kaf-lnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div></div>''', "klw-sec klw-sec--tint")
 
 # ================================================================ POPULAR (the leadership featured cards, real courses)
 pop = [("pen", "indigo", "Communication Skills", "Business Writing", "Clear, concise writing that gets read and acted on.", "All staff"),
@@ -481,13 +482,15 @@ OWN = r"""
 .mc-page .kaf-list a>i{width:16px;height:16px;background:@amber2@;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
 .mc-page .mc-pgtxt{min-width:110px;font-size:14px;font-weight:700;text-align:center;color:@navy@}
 .mc-page .kaf-fb[data-cat]{scroll-margin-left:12px}
-/* the list column ends with the category card and "Showing … + pager" sits on its bottom edge: the list keeps its own
-   height (the leadership flex:1 + 1fr rows stretched every course card when the category card was taller) and the spare
-   height goes above the pager (user, 2026-12-16, MP Corporate Training · Tweaks 1) */
-#mc-catalogue .kaf-all{align-items:stretch}
-#mc-catalogue .kaf-listwrap{display:flex;flex-direction:column}
-#mc-catalogue .kaf-listwrap>.kaf-list{flex:none}
-#mc-catalogue .kaf-listwrap>.mc-pager{margin-top:auto;order:2}
+/* the catalogue as the leadership page (Nigeria leadership Tweaks 8 + follow-up, 2026-12-16): the course cards span the
+   category card's height and the count + pager row sits under the course column (user, 2026-12-16, MP Corporate Training
+   · Tweaks 1). The list box adds no height of its own (contain:size), stretches to the row the category card sets and the
+   rows share it (1fr, set by the script); the pager is the grid's second row, 12px under the list. Stacked (≤900px): as before */
+.mc-page .kaf-all{align-items:stretch}
+.mc-page .kaf-listwrap{display:flex;flex-direction:column;height:auto;min-height:0;contain:size}
+.mc-page .kaf-list{flex:1 1 0%;min-height:0;align-content:stretch}
+.mc-page .kaf-all>.mc-pager{grid-column:2;margin-top:-10px}
+@container klw (max-width:900px){.mc-page .kaf-all>.mc-pager{grid-column:auto}.mc-page .kaf-listwrap{contain:none}}
 @container klw (max-width:767px){
  .mc-page .kaf-side{display:flex!important;flex-wrap:nowrap;gap:8px!important;overflow-x:auto;padding:8px!important;scroll-snap-type:x proximity;scrollbar-width:thin}
  .mc-page .kaf-side>li{flex:none;scroll-snap-align:start}
