@@ -1,0 +1,9 @@
+{
+  "iso3": "COL",
+  "iso2": "co",
+  "out": "columbia-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {},
+  "places": {}
+}
