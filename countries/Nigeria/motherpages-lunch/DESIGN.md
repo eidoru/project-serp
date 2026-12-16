@@ -42,8 +42,11 @@ signed-off lunch page (live 86, b9fb3f31: the Mauritius layout after review) con
 that paste, never re-run over tweaks); `build-page.py` is the old leadership-based builder, kept for the record only.
 - **Sections:** hero (midnight, photo right edge, sunflower pill, H1 with "in Nigeria" in sunflower, tagline, intro,
   **Browse All Talks** · **Help Me Choose a Talk** → `#mlt-enquire`; no search and no facts row under the buttons:
-  both removed in the Tweaks 5 follow-ups, user 2026-12-16) with the **17 area tiles** under it (Tweaks 6: compact glass
-  tiles, the area's line icon on a solid tone tile and the label, no count, rows of 9 · 6 · 4 · 3) · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
+  both removed in the Tweaks 5 follow-ups, user 2026-12-16), ending under its buttons · **the area tiles**
+  (`section#mlt-areas.mlt-areasS`, a section of its own since the Tweaks 6 follow-up, user: *"its own section, not the
+  hero, and center align them"*): a page-width white band, a 3px tangerine-and-sunflower rule on top, a line under it;
+  17 white tiles (the area's line icon on a solid tone tile, the navy label kept whole, no count, a 3px tone foot) in
+  **centred** rows of 9 · 6 · 4 · 3 (a short last row in the middle) · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
   area control in one rounded white bar (Tweaks 5 follow-up: the search left, a cream capsule
   with a grid icon, the area and its count that opens a white list with a colour bar per area, the chosen one midnight;
   the 9 pills hidden as the script's state; 28px under it), four-column talk cards of one fixed size with a tinted head; the pager

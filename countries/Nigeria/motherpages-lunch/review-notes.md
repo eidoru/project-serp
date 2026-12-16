@@ -526,3 +526,13 @@ User: *"Follow Qatar's categories and adjust accordingly. And in the At a Glance
 - **Where the lessons went:** this page's look → `DESIGN.md`; site facts → `DOMAIN.md`; the catalogue note →
   `talk-catalogue.md`. Qatar, Columbia and now Nigeria show the kit's 17 areas, and Columbia and Nigeria the 4 steps in
   At a Glance: say "rule" to make both the lunch hub default (`LUNCH-MOTHER-PAGE.md` 3a and the checklist).
+- **Follow-up (user: "Put the category cards in its own section, not the hero, and center align them"):** the 17 tiles
+  leave the midnight hero for `section#mlt-areas` (aria-label "Browse by area") under it, as Qatar's and Columbia's
+  strips: a page-width white band with a 3px tangerine-and-sunflower rule on top and a line under it; white tiles (solid
+  tone icon tile, navy label, 3px tone foot; the chosen one tinted with a tone border); **centred** rows (flex-wrap,
+  9 · 6 · 4 · 3 a row), so the short last row sits in the middle. The hero now ends 64px under its buttons (40px on
+  phones). The library script took the icons from `.mlt-hero .mlt-atile`: now `.mlt-areas .mlt-atile`. Tried in the
+  page tab first: "Communication" broke mid-word at 1440, so the labels are kept whole (13.5px, 4px side padding; 13 /
+  12 / 11px on smaller pages). One `kti.edit` (`t6-areas-section.py`), 3e809bce319f46c7 → **4c9277685c7d533f**, flushed.
+  `kti.layoutAt` (signed in, 5 widths): clean. Hand checks: rows 9 + 8 at 1440 (66px either side of the 8), 3 × 5 + 2 at
+  375 (58px either side); tile Feedback → the menu "Feedback 8", card icons shown; no tile left in the hero.
