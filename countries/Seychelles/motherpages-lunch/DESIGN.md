@@ -20,12 +20,12 @@ sections *Look* and *Build values* describe nothing on the site and `build-page.
   library has it; removed 2026-12-16), **Browse All Talks** solid hibiscus · **Help Me Choose a Talk** outline → `#mlt-enquire`, 3 fact
   chips, photo 12317 on the right at `62% 40%`) · the **17 area tiles** in their own page-width white band
   `#mlt-areas` (Tweaks 6 follow-up: a 3px hibiscus-and-mango rule on top, light tiles; no longer inside the hero) · the library (light search card, area pills
-  with counts in one sideways-scrolling row with arrow discs, four-column cards of one fixed size, numbered pages; no promo
-  card since Tweaks 6) · 3 help cards (the outer two → `#mlt-enquire`; the middle → the Customized page) · facts band
+  with counts in one sideways-scrolling row with arrow discs, four-column cards of one fixed size, Qatar's **Pager B** (hibiscus-ringed arrow
+  discs, plum numbers, the current page a hibiscus disc, 7 fixed slots); no promo card since Tweaks 6) · 3 help cards (the outer two → `#mlt-enquire`; the middle → the Customized page) · facts band
   "At a Glance" over photo 12318 (**Columbia's**, Tweaks 6: H2 "230+ Topics. Countless Learning Possibilities." + a line,
   6 facts, "How a lunch talk works" in 4 numbered glass steps) · **Get in Touch**
   (Qatar's section, 2026-12-16: badges, form 15051 in its own Elementor shortcode widget, side card `.mlt-gt__side` with a
-  flat plum head, tiles email · website · "Where we run talks", three hibiscus steps each with a muted line, the trust line, the motto on `#F8E9EF`; section `#FCF7F2`)
+  flat plum head, tiles email · website · "Where we run talks", three hibiscus steps each with a muted line, the step titles on one line ("Book your talk"), the trust line, the motto on `#F8E9EF`; section `#FCF7F2`)
   · the site footer. No FAQ, no map.
 - **Colours** (the Czech slot names kept in `.mlt-page`): `--deep #1F1230` · `--navy #2D1B3D` · `--navy2 #3D2652` ·
   `--orange`/`--red #B12F67` · `--orange2`/`--red2 #A12A5D` · `--gold`/`--sky #FFB547` · `--gold2 #A15C00` · `--blue`/`--czblue
