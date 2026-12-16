@@ -301,9 +301,10 @@ steps = [("magnifier", "maroon", "Assess", "Find the skills your teams need most
          ("people", "green", "Collaborate", "Work better together across teams, functions and with customers."),
          ("gears", "amber", "Apply", "Use the new tools on real work, with practice, feedback and follow-up."),
          ("rocket", "purple", "Sustain", "Turn new skills into habits that keep improving after the course.")]
-aims = ["Clearer, more confident communication across teams", "More consistent service for customers and colleagues",
-        "Better planning, prioritising and on-time delivery", "Stronger teamwork and fewer problems passed between teams",
-        "Sounder decisions, based on evidence rather than habit", "Skills that keep growing through practice and feedback"]
+# Tweaks 4 (user, 2026-12-16: "Each check item must only have 2 lines"): shortened to two lines at the 1440 column
+aims = ["Clearer, more confident communication", "More consistent customer service",
+        "Better planning and on-time delivery", "Stronger teamwork across departments",
+        "Sounder decisions based on evidence", "Skills that grow with practice"]
 sec("journey", head("From everyday skills to organisational capability", "Capability development journey",
         "People grow step by step, from strong everyday skills to lasting improvement across the organisation.", center=True)
     + '<ol class="mc-journey">' + "".join(f'<li class="t-{t}"><span class="mc-jc">{I(i, 30, t=t)}<span class="mc-jn">{k + 1}</span></span><h3>{a}</h3><p>{b}</p></li>'
@@ -390,8 +391,9 @@ dsteps = [("magnifier", "maroon", "Understand", "We learn about your goals, your
           ("lectern", "green", "Learn", "Participants gain practical tools and frameworks from an experienced facilitator."),
           ("dialogue", "amber", "Practise", "Role plays, discussions and exercises let everyone try the skills safely."),
           ("clipboard", "purple", "Apply", "Each participant leaves with an action plan for their own work.")]
-expect = ["Expert-led, facilitated discussion", "Practical exercises and tools", "Peer learning across functions", "Materials and tools to keep",
-          "Realistic workplace scenarios", "Reflection on personal and team growth", "An action plan for the workplace", "A reply within 1 working day"]
+# Tweaks 4 (user, 2026-12-16: "Each check item must only 1 lines"): shorter items, two columns of four, one line each from a 768px column
+expect = ["Expert-led discussion", "Practical exercises and tools", "Peer learning across functions", "Materials and tools to keep",
+          "Realistic workplace scenarios", "Reflection on team growth", "A workplace action plan", "A reply within 1 working day"]
 sec("delivery", head("A practical learning experience", "How training is delivered",
         "Every course follows the same five steps, so learning turns into action back at work.")
     + '<ol class="mc-dsteps">' + "".join(f'<li class="t-{t}"><span class="mc-ds__top">{tile(i, t)}<small>Step {k + 1}</small></span><h3>{a}</h3><p>{b}</p>'
@@ -510,8 +512,10 @@ REL_ART = [
     '<path class="k1" d="M0 84V68H70V56H140V44H210V32H280V20H400V84z"/><path class="k2" d="M0 84V76H90V66H180V56H270V46H400V84z"/>'
     '<circle class="k0 kring" cx="346" cy="22" r="13"/><path class="kg" d="M20 60C110 58 220 40 330 24"/><circle class="km" cx="330" cy="24" r="4.5"/>']
 def rel_art(k):
-    return (f'<span class="mc-rel__art" aria-hidden="true"><svg viewBox="0 0 400 84" preserveAspectRatio="xMidYMid slice" focusable="false">'
-            f'<rect class="k0" width="400" height="84"/><g class="mv">{REL_ART[k]}</g></svg></span>')
+    # Tweaks 4 (user, 2026-12-16: "Enlarge the banner for each card"): 76 → 120px; the art drawn 1.25× in a 400 × 120 box
+    # (inner group: the hover's CSS transform on .mv would replace a transform attribute on the same element)
+    return (f'<span class="mc-rel__art" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" focusable="false">'
+            f'<rect class="k0" width="400" height="120"/><g class="mv"><g transform="translate(-50 15) scale(1.25)">{REL_ART[k]}</g></g></svg></span>')
 rel = [("crown", "maroon", f"Leadership Training Courses in {COUNTRY}", LEAD),
        ("toggle", "blue", f"Customized Corporate Training in {COUNTRY}", CUSTOM),
        ("lectern", "green", f"Lunch &amp; Learn Talks in {COUNTRY}", LUNCH)]
@@ -537,17 +541,19 @@ GROUPS = [("book", "maroon", "Definition", [
     ("How long are the courses, and how do we get a quotation?", "Courses run from half a day to five days, and programmes can run over several weeks. Send us your requirements through our Contact page and we will get back to you in less than 1 working day with a tailored proposal.")])]
 assert sum(len(g[3]) for g in GROUPS) == 10
 n_ = 0
-def fgroup(i, t, name, qs):
+# Tweaks 4 (user, 2026-12-16: "Ungroup and go back to 5 row per each columns of 2"): no group heads; two cards of five questions
+def fgroup(t, qs):
     global n_
-    out = f'<div class="mc-fg t-{t}"><p class="mc-fg__h">{I(i, 22, t=t)}<b>{name}</b></p>'
+    out = f'<div class="mc-fg mc-fg--plain t-{t}">'
     for q, a in qs:
         n_ += 1
         out += (f'<details class="mc-faq" name="mc-faq"><summary><span class="mc-faq__n">{n_:02d}</span><span class="mc-faq__q">{q}</span>'
                 f'<span class="mc-pm" aria-hidden="true"></span></summary><div class="mc-faq__a"><p>{a}</p></div></details>')
     return out + "</div>"
-cols = [GROUPS[0], GROUPS[1]], [GROUPS[2], GROUPS[3]]
+cols = [q for g in GROUPS[:2] for q in g[3]], [q for g in GROUPS[2:] for q in g[3]]
+assert [len(c) for c in cols] == [5, 5]
 sec("faq", head("Frequently asked questions", f"Common questions about corporate training in {COUNTRY}")
-    + '<div class="mc-faqs">' + "".join('<div class="mc-faqcol">' + "".join(fgroup(*g) for g in col) + "</div>" for col in cols) + "</div>"
+    + '<div class="mc-faqs">' + "".join('<div class="mc-faqcol">' + fgroup("maroon", col) + "</div>" for col in cols) + "</div>"
     + band("chat", "Still have a question?", "Our team will help you choose the right course and format, and reply within 1 working day.", "Ask Us Anything", CONTACT),
     "mc-section mc-band-grey")
 
@@ -588,6 +594,8 @@ ORDER = ["hero", "what", "problems", "popular", "catalogue", "pathways", "compar
          "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"]
 assert re.findall(r'<section id="mc-([a-z]+)"', "".join(H)) == ORDER, "the checklist's order (section-map.md)"
 
+# the CTA photo's fade (Tweaks 4, U27): smootherstep t³(6t²−15t+10), 14 stops, solid at 55% of the photo's width
+MASK_CTA = "linear-gradient(90deg," + ",".join(f"rgba(0,0,0,{(x := k / 13) ** 3 * (6 * x * x - 15 * x + 10):.3f}) {55 * x:.1f}%" for k in range(14)) + ")"
 # ================================================================ this page's own layer (what the leadership page has no part for)
 OWN = r"""
 /* ---------------------------------------------------------------- Qatar corporate mother page (2026-12-16): only what the leadership page has no part for */
@@ -694,8 +702,25 @@ OWN = r"""
  .mc-page .mc-idea h3{align-self:start;margin:0}
  .mc-page .mc-idea:last-child{grid-column:1/-1}}
 @container (max-width:600px){.mc-page .mc-ideas{grid-template-columns:minmax(0,1fr)}}
-"""
+/* Tweaks 4 (user, 2026-12-16) */
+/* §12 what you can expect: two columns of four, every item on one line (from a 768px column) */
+@container (min-width:768px){.mc-page .mc-expect ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto)}.mc-page .mc-expect li{white-space:nowrap}}
+/* §13 the delivery bar spans the card: the footer's copyright-bar rule (.mc-fbar: 32px side padding, a top line, centred)
+   also matched the formats bar, which has the same class name (footer.md: x-fbar is a reserved footer name) */
+.mc-page .mc-fmt .mc-fbar{margin-top:18px;padding:0;border-top:0;text-align:left}
+/* §19 the related cards' banners: 76 → 120px */
+.mc-page .mc-rel__art{height:120px}
+/* §20 ungrouped: two plain cards of five questions */
+.mc-page .mc-fg--plain>.mc-faq:first-child{border-top:0}
+/* §21 the photo on the right, visible, fading into the maroon from its left edge (U27: a smootherstep over 55% of its width,
+   a whole-pixel box); the copy keeps to the left half */
+.mc-page .mc-cta .mc-cta__bg{left:auto;right:0;width:round(down,58%,1px)}
+.mc-page .mc-cta .mc-cta__img{opacity:1;mix-blend-mode:normal;-webkit-mask-image:@MASK@;mask-image:@MASK@}
+.mc-page .mc-cta .mc-cta__in>*{max-width:min(600px,54%)}
+@container (max-width:767px){.mc-page .mc-cta .mc-cta__in>*{max-width:none}}
+""".replace("@MASK@", "@@MASK@@")
 
+OWN = OWN.replace("@@MASK@@", MASK_CTA)
 JS = r"""<script>
 (function(){
 if(window.mcDirInit)return;window.mcDirInit=1;

@@ -32,3 +32,6 @@ own parts and finish (`section-map.md` → Sections). The current look only.
 - **Card bands everywhere** (Tweaks 3, user 2026-12-16: *"All instances of this in other sections should be a card band"*):
   every button outside the hero and CTA sits in a card band, also in adjacent sections and the FAQ (wins over U39 here).
 - **CTA left-aligned** (Tweaks 2, user 2026-12-16, a trial: *"let's try to left align instead of centered"*).
+  Tweaks 4: the photo visible on the right 58%, fading in from its left edge (U27 smootherstep), the copy on the left.
+- **FAQ ungrouped** (Tweaks 4): two cards of five questions, no group heads (the leadership page groups them).
+- **Related banners 120px** (Tweaks 4; the leadership page's are 76px).

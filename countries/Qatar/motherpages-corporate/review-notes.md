@@ -69,3 +69,23 @@ this in other sections should be a card band."*
    purpose from U39** (bands 2–3 sections apart, none in the FAQ): the user's word for this page, so §9–§10 and §13–§14–§15
    carry bands in a row. **Done.**
 `kti.layoutAt` signed in at 7 widths: the known flags only.
+
+## Tweaks 4 · 2026-12-16 · sha 7cbf7f3dbfbabe2b
+User marked 8 elements (their tab had loaded before Tweaks 2–3, so items 2, 5 and the CTA alignment were already saved).
+1. §8 outcomes: *"Each check item must only have 2 lines"*: the six lines shortened (e.g. "Stronger teamwork across
+   departments"); measured: 2 lines at most at 375/768/1280/1440/1920. **Done.**
+2. *"Turn all instances of this in other sections into card bands"*: already done in Tweaks 3 (no plain row left). **Done.**
+3. §12 what you can expect: *"Each check item must only 1 lines"*: shorter items, two columns of four from a 768px column
+   (`nowrap` there), one column on phones; measured 1 line at 375/768/1280/1440/1920. **Done.**
+4. §13 delivery bar: *"Span the card width, do this for all cards"*: the bar was inset 32px with a line above it because the
+   footer's copyright-bar rule `.mc-fbar` (footer.md: `x-fbar` is a reserved footer name) also matched the formats bar of the
+   same class; the formats cards now reset it: the bar spans the card's text width, no line. The Qatar **leadership page**
+   (live 81405) has the same clash (its `.ml-fbar` formats bars). **Done** here.
+5. §18: *"Fix the layout. I don't like that the header below is whitespace."*: already done in Tweaks 3 (head across the
+   top, one row of five cards). **Done.**
+6. §19: *"Enlarge the banner for each card"*: 76 → 120px, the art drawn 1.25× in a 400 × 120 box. **Done.**
+7. §20: *"Ungroup and go back to 5 row per each columns of 2"*: no group heads; two cards of five questions (01–05, 06–10). **Done.**
+8. §21: *"Left align the CTA with the image on the right visible separating with a fade."*: copy left (Tweaks 2), the photo
+   (stand-in 93282) now fully visible in the right 58% of the band, fading in from its left edge over 55% of its width
+   (smootherstep, 14 stops, U27), no colour overlay (U16); the copy kept to min(600px, 54%); phones: no photo (D11). **Done.**
+`kti.layoutAt` signed in at 7 widths: the known flags only.
