@@ -130,3 +130,15 @@ User: *"I want you to follow how leadership page implemented it and put it in co
 - **Saved** by one `kti.edit` on live 120 (31c1793b2b326a2c → d8afbf8a4463826d: the CSS block swapped, the pager markup moved after the "no match" line and the list box), + `kti.elFlush`; `layoutMissing` none. The same in the builder (markup + `OWN`).
 - **Report** (`kti.layoutAt`, logged out, 5 widths): clean at 768 / 1440 / 1920; 320 / 375 = the known chip row. By hand at 1440: a 6-course and the 54-course category (2 dots) fine; paging to page 2 moves the dots and enables "previous" (the arrows' smooth scroll does not run in the hidden pane).
 - **Where the lesson went:** `DESIGN.md` (catalogue line) and the builder. Not a rule: Greece, Portugal and Seychelles keep the pager inside the list (say "rule" to change them and the leadership starter too).
+
+## Tweaks 2 (2026-12-16) · live 120, sha 30a4673010d12e80
+
+Started from the Qatar corporate mother page's Tweaks 1 (2026-12-16), which found the bug while redrawing Qatar's directory in Nigeria's design.
+| # | Section | The task | Done |
+|---|---|---|---|
+| 1 | catalogue | course directory pager: fix the page count | `pages()` counts pages by `Math.ceil((scrollWidth-6)/(w+10))` instead of `Math.round((scrollWidth+6)/(w+10))`, and the scroll end is always the last page (`cur=tot` when `scrollLeft ≥ max-2`): as the Qatar draft 93301 |
+
+- **Cause:** `Math.round` dropped a last page under half a page wide, so the category showed one page fewer and "next" was disabled before its last courses. Measured on live 120 before the save: **1440 / 1920** Organisational Skills (39 = 33 + 6) showed 1 page of 2; **1024** Career Skills (29), Communication Skills (33) and Leadership (33) 1 of 2, Personal Development (54) 2 of 3. The other categories and All (9 dots at 1440, "Page n of 13" at 1024) were right.
+- **Saved** by one `kti.edit` on live 120 (d8afbf8a4463826d → 30a4673010d12e80, 1 match) + `kti.elFlush`; the served page (logged out, no cache) has the new script. The same in the builder.
+- **Checked** on the reloaded page: 1440 Organisational Skills 2 dots, "next" → page 2 (dot 2 on, "next" off, "previous" on); Personal Development 2 dots, same; a 6-course category 1 page, both arrows off. 1024 Personal Development 3 dots, page 2 then the scroll end = dot 3, "next" off; Communication Skills 2 of 2; All "Page 1 of 13" → "Page 13 of 13" at the end. 375: all 15 views' page counts equal the pages the courses fill. No layout change, so no `kti.report`.
+- **Where the lesson went:** one-off fix in this page and its builder. The same `Math.round` is still in `products/motherpages-corporate/tools/starter-build.py`, `products/motherpages-leadership/tools/starter-build.py`, `countries/Nigeria/motherpages-leadership/build-page.py` and the Seychelles and Mauritius corporate builders (say "rule" to fix the starters and those pages).
