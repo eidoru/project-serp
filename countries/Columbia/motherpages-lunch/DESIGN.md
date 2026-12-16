@@ -96,3 +96,5 @@ Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) 
   B two-tone / C grid turned down, then three more layouts; now **new contents**: A quick answers (white) / B what to
   include / C photo; **C kept** (user): the side card is a photo (IMG-03) that takes the rest of the form's height,
   over a navy foot with the eyebrow, "Talks that fit into your team's day", one line, the phone and email.
+- **After the sign-off (2026-12-16, user: "beautify the category icons"):** the strip's tiles are 64px squircles with a
+  soft area-colour gradient, a thin ring and a coloured glow; chosen = solid area colour with a white icon.

@@ -134,3 +134,10 @@ the switch bar, its script and their CSS removed. The photo (stand-in 9908, slot
 form's height; the navy foot below it holds "Lunch & Learn in Colombia", "Talks that fit into your team's day", the line
 and the phone and email. Check (signed in): 5 widths clean; IMG-03 measures 512 × 625 at 1440 / 1920, 704 × 240 at 768,
 339 × 240 at 375, 284 × 240 at 320 (Stage 4: a subject that survives a tall crop and a wide strip). Live 595 untouched.
+
+## After the sign-off · 2026-12-16 (draft 12875 71951f892b18ca14 → 4791173690b001ae)
+User: *"Can you beautify the category icons real quick?"* → the 17 strip tiles: a 64px squircle (20px corners) with a
+soft gradient of the area colour, a thin ring, a light top edge and a coloured glow; the icon 40px; hover lifts the tile
+and tints the label; the chosen area turns the tile solid with the icon in white (a second drawing, swapped by opacity).
+Phones: 54px tiles, 34px icons. Check (signed in): 5 widths clean with the pill filter; live 595 untouched. One-off
+(this page's look).

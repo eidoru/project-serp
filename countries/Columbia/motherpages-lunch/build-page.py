@@ -124,8 +124,14 @@ def sec(sid, body, cls=""):
     SEC.append(f'<section id="{x}-{sid}" class="{x}-section {x}-{sid}{" " + cls if cls else ""}">{body}</section>')
 
 # ================================================================ 1 HERO + 2 AREA CARDS (one section, as Mauritius Tweaks 3)
+# the strip's icons (user, 2026-12-16: "beautify the category icons"): the area colour on a soft gradient squircle; the
+# chosen tile turns solid with the icon in white (two drawings, one shown at a time)
+def art_on(name, tone, on, size=40):
+    g, g2, d = ("#FFFFFF", ca.mix(tone, "#FFFFFF", .55), tone) if on else (tone, ca.mix(tone, "#FFFFFF", .45), "#FFFFFF")
+    return (f'<svg class="{x}-aic__{"on" if on else "off"}" viewBox="0 0 100 100" width="{size}" height="{size}" aria-hidden="true" focusable="false">'
+            f'{ca.ICONS[name](g, g2, d)}</svg>')
 acards = "".join(f'<li><button type="button" class="{x}-atile" data-area="{a["key"]}" style="--tone:{a["tone"]}" aria-pressed="false" '
-                 f'aria-label="{ea(a["name"])}: {len(a["talks"])} topics"><span class="{x}-aic">{art(a["icon"], a["tone"], 36)}</span>'
+                 f'aria-label="{ea(a["name"])}: {len(a["talks"])} topics"><span class="{x}-aic">{art_on(a["icon"], a["tone"], False)}{art_on(a["icon"], a["tone"], True)}</span>'
                  f'<span class="{x}-atl">{e(a["name"])}</span></button></li>' for a in AR)
 sec("hero", f'''<div class="{x}-hero__top"><div class="{x}-wrap {x}-hero__grid">
 <div class="{x}-hero__copy">
@@ -311,11 +317,22 @@ COL = f"""
 .mlt-page .mlt-gsteps span{{font-size:14px;line-height:1.45;color:#DCE6F5}}
 @container (max-width:560px){{.mlt-page ol.mlt-gsteps{{grid-template-columns:minmax(0,1fr)}}}}
 .mlt-page .mlt-cats>li{{flex:none;width:calc(100% / 9);margin:0}}
-.mlt-page .mlt-cats .mlt-atile{{min-height:112px;gap:10px;padding:10px 4px;font:600 14px/1.25 var(--bf);color:var(--deep);text-align:center}}
-.mlt-page .mlt-cats .mlt-aic{{width:60px;height:60px;border-radius:14px}}
-.mlt-page .mlt-cats .mlt-atile[aria-pressed=true]{{background:color-mix(in srgb,var(--tone) 10%,#fff);box-shadow:inset 0 -3px 0 var(--tone)}}
+.mlt-page .mlt-cats .mlt-atile{{min-height:116px;gap:12px;padding:10px 4px;background:none!important;font:600 14px/1.25 var(--bf);color:var(--deep);text-align:center}}
+/* the icon tiles (user, 2026-12-16: "beautify the category icons"): a 64px squircle with a soft gradient of the area
+   colour, a thin ring, a light top edge and a coloured glow; hover lifts it; chosen = solid colour, white icon */
+.mlt-page .mlt-cats .mlt-aic{{position:relative;width:64px;height:64px;border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 22%,#fff) 0%,color-mix(in srgb,var(--tone) 7%,#fff) 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 22%,transparent),inset 0 1px 0 #fff,0 8px 16px -10px color-mix(in srgb,var(--tone) 70%,transparent);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}}
+.mlt-page .mlt-cats .mlt-aic svg{{position:absolute;inset:0;margin:auto;transition:opacity .2s var(--ease),transform .25s var(--ease)}}
+.mlt-page .mlt-cats .mlt-aic__on{{opacity:0}}
+.mlt-page .mlt-cats .mlt-atile:hover{{transform:none;color:color-mix(in srgb,var(--tone) 70%,var(--deep))}}
+.mlt-page .mlt-cats .mlt-atile:hover .mlt-aic{{transform:translateY(-4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 35%,transparent),inset 0 1px 0 #fff,0 14px 22px -10px color-mix(in srgb,var(--tone) 80%,transparent)}}
+.mlt-page .mlt-cats .mlt-atile:hover svg{{transform:scale(1.08)}}
+.mlt-page .mlt-cats .mlt-atile[aria-pressed=true]{{color:color-mix(in srgb,var(--tone) 70%,var(--deep))}}
+.mlt-page .mlt-cats .mlt-atile[aria-pressed=true] .mlt-aic{{transform:translateY(-4px);background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 80%,#fff),var(--tone));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 22px -10px color-mix(in srgb,var(--tone) 90%,transparent)}}
+.mlt-page .mlt-cats .mlt-atile[aria-pressed=true] .mlt-aic__on{{opacity:1}}
+.mlt-page .mlt-cats .mlt-atile[aria-pressed=true] .mlt-aic__off{{opacity:0}}
+.mlt-page .mlt-cats .mlt-atile:focus-visible{{outline:2px solid var(--green);outline-offset:2px}}
 @container (max-width:1100px){{.mlt-page .mlt-cats>li{{width:calc(100% / 6)}}}}
-@container (max-width:767px){{.mlt-page .mlt-cats>li{{width:25%}}.mlt-page .mlt-cats .mlt-atile{{min-height:96px;font-size:13px}}.mlt-page .mlt-cats .mlt-aic{{width:48px;height:48px}}}}
+@container (max-width:767px){{.mlt-page .mlt-cats>li{{width:25%}}.mlt-page .mlt-cats .mlt-atile{{min-height:96px;font-size:13px}}.mlt-page .mlt-cats .mlt-aic{{width:54px;height:54px;border-radius:17px}}.mlt-page .mlt-cats .mlt-aic svg{{width:34px;height:34px}}}}
 @container (max-width:480px){{.mlt-page .mlt-cats>li{{width:calc(100% / 3)}}.mlt-page .mlt-cats .mlt-atile{{font-size:12px;overflow-wrap:anywhere}}}}
 /* the library: Qatar's family catalogue (countries/Qatar/motherpages-lunch/build-page.py §3, user 2026-12-16) in this
    page's colours: green magnifier and focus ring, mint badges and hovers, navy for the chosen pill and page */
