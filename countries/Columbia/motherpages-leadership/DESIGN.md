@@ -17,9 +17,11 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 - **Sections (U37, U38):** full width, square corners, alternating light tones from the mock-ups' panels: off-white
   `#F9F9F8` · mint `#EEF6EE` · cream `#FDF8EC` · white; the green hero and CTA. The mock-ups' rounded section panels
   become square sections; card bands keep 16px corners on the content width.
-- **Hero:** deep-green panel (`#0A4535`) left with a curved right edge over the photo (as drawn), white H1, yellow
-  subtitle, white intro, yellow solid button + white outline button, the 4 fact tiles in one outlined strip, white
-  icons.
+- **Hero** (Tweaks 1, user 2026-12-16, drawn in red on a screenshot): deep-green panel (`#0A4535`) left; its edge over
+  the photo is a big rounded top-right corner, a straight edge down, then flaring out under the photo's rounded foot
+  (an SVG clip path in the photo box, a thin yellow line along it); white H1, yellow subtitle, white intro, yellow solid
+  button + white outline button; the 4 facts in **Qatar's strip**: one white rounded strip across the content width,
+  straddling the hero's foot, each fact an icon in a tinted square + a bold value + a line.
 - **Cards:** white or pastel-tinted (green `#E3EEE3`, pink `#FCE8E6`, blue `#DBEBFC`, purple `#EEE6FA`, yellow `#FDF2DB`),
   14px corners, soft shadow; tag pills in the card's tint with coloured text; colourful line icons (green, orange, red,
   blue, purple, yellow), one colour each, as the mock-ups' rotation.
@@ -35,8 +37,8 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 ## Section looks (from the mock-ups)
 | § | Slice | Look |
 |---|---|---|
-| 1 hero | 1-s01 | green panel left (curved edge), photo right, 4 fact tiles in an outlined strip |
-| 2 what | 1-s02 | H2 + 3 paragraphs left, 3 × 3 pastel tiles right (icon left, title, line) |
+| 1 hero | 1-s01 | green panel left (the user's drawn edge, Tweaks 1), photo right, Qatar's white fact strip straddling the foot |
+| 2 what | 1-s02 → Qatar | Tweaks 1 (user: "follow the style of Qatar's but adapt to Columbia"): copy left, 2 × 2 white capability cards right (tinted icon square), the facts panel (3 × 2 mini-cards, white-to-mint gradient, green-to-yellow top line), centred link |
 | 3 problems | 1-s03/04 | 6 white cards 3-up: big coloured icon, tag pill, bold question, line, pale-blue course link pill; pale-yellow band |
 | 4 featured | 2-s01 | 6 white cards 3-up: icon left, tag pill, title, line, meta row, centred "View Course" pill |
 | 5 catalogue | 2-s02 | accordion: open area on mint with 4 course cards; closed rows white with icon, name, green count pill, chevron |
