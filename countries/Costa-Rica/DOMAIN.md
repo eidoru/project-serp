@@ -143,26 +143,29 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft) |
+| Status | built 2026-12-16 (live, pushed) |
 | Page title (= H1) | Corporate Training Courses in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/corporate-training-courses-in-costa-rica/ |
 | Live post ID | **176** (publish, title "Corporate Courses", slug `corporate-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-12-01, **232 revisions**, rawSha `360605c73a17832b`; Yoast title "Corporate Training Courses in Costa Rica", description *"Elevate your team's skills in Costa Rica with our immersive Corporate Training Courses for effective, long-lasting results."*, no keyphrase, no breadcrumb title; read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | **classic content, not Elementor** (2026-12-16): `_elementor_edit_mode` is empty, so WordPress shows `post_content` (208,656 chars): the H1, a 35-place city line, long generic prose (rainforests, beaches, eco-tourism), then 14 `<h4>` category headings with 281 course listings (a bold name, a description, a "Click here" link; no tabs, no accordion), "less than 1 working day", "give us a call", the Singapore office, and a pasted **WPForms 2371** form (Name · Email · Contact Number · Message). Its `_elementor_data` (225,689 chars) still holds an unused Elementor build: 2 containers, 3 text-editor widgets, 1 toggle (`8b1d0e3`, the same 14 categories, old ids `#elementor-tab-title-1451` … `14514`) and 1 WPForms widget. Astra meta: page-builder off, full-width container, no sidebar, title and featured image disabled; `_elementor_page_settings` hide_title. Backup: `motherpages-corporate/live-page.json` (file sha 1635e674f0d8e7de) |
 | Draft slug | corporate-training-courses-in-costa-rica-draft (free: no page of any status has it, 2026-12-16) |
-| Draft post ID | **11326** (draft, created 2026-12-16 by `kti.elCreate`, Astra layout from the leadership page 7330: the live hub 176 is classic content; template `elementor_header_footer`, ONE HTML widget, Yoast set by `kti.seoMeta`) |
+| Draft post ID | 11326, **in the trash since 2026-12-16** (user: *"Do the rest and then push to live, afterwards remove the draft"*; it matched live 176, 2414ec9df82d7ba7; not deleted permanently: restorable from Pages → Trash, slug now `…-draft__trashed`). Later rounds (the photos): `kti.edit` on **live 176** (+ `kti.elFlush`). Was: draft, created 2026-12-16 by `kti.elCreate`, Astra layout from the leadership page 7330: the live hub 176 is classic content; template `elementor_header_footer`, ONE HTML widget, Yoast set by `kti.seoMeta`) |
 | Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=11326&action=edit |
 | Draft preview URL | https://costarica.knowlesti.com/?page_id=11326&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-16**, Push 1: draft 11326 sha `2414ec9df82d7ba7` → live 176 (rawSha `360605c73a17832b` → `2414ec9df82d7ba7`; the classic content, its 281 listings and WPForms 2371 are gone from the page, kept in `live-page.json` and the revisions; the page is now Elementor, template `elementor_header_footer`); Yoast description, keyphrase and breadcrumb title set by `kti.seoMeta` (Q10), the live page keeps its title "Corporate Courses" and Yoast title; draft 11326 then moved to the trash (user) |
 | Enquiry form ID | **none** (2026-12-16, product default 1: the look is the leadership page 7330, which has no form, user 2026-12-14; as Greece, Qatar, Mauritius and Portugal): no form, no enquiry section; every enquiry button opens the Contact page https://costarica.knowlesti.com/contact/ (194), as on the leadership page. No form imported (section map open question) |
 | Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): read from the hub's H4 headings (`hub-catalogue.py` → `parse_headings`, new); the same course set as Greece, Portugal, Mauritius, Seychelles and Nigeria, so Greece's category names and lines are used; `Tab` = the old toggle's 1451…14514; 280/280 links 200 with content (curl with a browser user agent; 2 URLs fixed: a missing slash, a 301) |
 | Map | none (the leadership page 7330 has none, 2026-12-16) |
 | Final images | |
-| Featured image · Yoast | draft 11326: Yoast title, description, keyphrase and breadcrumb title as `section-map.md` → SEO (2026-12-16); no featured image (Stage 4) |
+| Featured image · Yoast | live 176: description, keyphrase and breadcrumb title as `section-map.md` → SEO (pushed 2026-12-16), its own Yoast title kept; no featured image (Stage 4 skipped by the user) |
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
 - 2026-12-16 (user, at the Intake checkpoint: *"Follow everything from Costa Rica's. But the library/catalogue should use
   Qatar's Corporate Mother Pages."*): section map approved with every default (the Costa Rica leadership page's look);
   §5 = Qatar's corporate course directory in Costa Rica's colours.
+- 2026-12-16 (user: *"Skip the photo session. Do the rest and then push to live, afterwards remove the draft and send me
+  the link."*): signed off on draft 11326 sha 2414ec9df82d7ba7, pushed to live 176, draft trashed. **Stage 4 (photos)
+  skipped by the user:** the stand-ins 8200 / 8201 / 8224 stay on the live page until the user asks for photos.
 
 ---

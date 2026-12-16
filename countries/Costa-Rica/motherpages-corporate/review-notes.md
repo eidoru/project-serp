@@ -1,5 +1,10 @@
 # Costa Rica · Corporate mother page · review notes
 
+Signed off: 2026-12-16 (user: *"Skip the photo session. Do the rest and then push to live, afterwards remove the draft and
+send me the link."*) · draft 11326 sha **2414ec9df82d7ba7** (Tweaks 1) · pushed the same day (Push 1, below)
+Settled at sign-off: look source `reference-7330.html` → kept · stand-ins 8200 / 8201 / 8224 → kept, **Stage 4 skipped by
+the user** · card bands → everywhere (Tweaks 1) · at the push: Q10 as written.
+
 ## Stage 2 build, 2026-12-16 (session *MP Corporate Training · 2 Build*), draft 11326
 No mock-ups: each section is compared with the leadership page 7330 (`reference-7330.html`), whose parts it reuses.
 
@@ -51,3 +56,15 @@ Still open (defaults stand until the user says otherwise):
 
 Checks: `check-page.py --no-form` OK; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 clean but the phone category row that
 scrolls on purpose (a first pass flagged `headingOverPhoto` at 1440 and 1920: fixed by the box's start).
+
+## Push 1 · 2026-12-16 (session *MP Corporate Training · Push*)
+Read first: draft 11326 sha 2414ec9df82d7ba7 (= audit row 6; the idle *2 Build + review* session had saved nothing), live
+176 rawSha 360605c73a17832b (= the backup). `kti.push(11326, 176, …)` → live 176 sha **2414ec9df82d7ba7**, flushed,
+template `elementor_header_footer`, no layout key missing (the classic page is now an Elementor page). `kti.seoMeta(176)`:
+the draft's description (140 characters), keyphrase "corporate training courses in Costa Rica" and breadcrumb title; the
+live page keeps its title "Corporate Courses" and its Yoast title (prints "Corporate Training Courses in Costa Rica").
+Check logged out (https://costarica.knowlesti.com/corporate-training-courses-in-costa-rica/): 1 H1, 10 FAQs closed, no
+form, no WPForms, no stray email, og image = the hero, 3 stand-ins; `kti.layoutAt` at 320 / 375 / 768 / 1440 / 1920 clean
+but the phone category row that scrolls on purpose (no photos on phones, as the leadership page 7330); 284 links: 158
+Cloudflare 520/522 in the burst, all 200 with curl (4 at a time, then the last 3 one by one). Then both pages read again
+(equal) and the draft moved to the trash (not deleted permanently). Stage 4 skipped by the user: the stand-ins stay live.
