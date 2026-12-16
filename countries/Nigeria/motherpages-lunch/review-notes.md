@@ -475,3 +475,21 @@ section. You may steal from Qatar for inspiration."*
 - **Second follow-up (user: "Can you remove mlt-hfacts?"):** the hero's 2 × 2 facts row and its CSS are gone; the hero
   copy now ends with the two buttons. One `kti.edit` (find strings read from the saved page), 8dcfaed1726f6a6c →
   **3091fa7350e9693a**, flushed.
+- **Third follow-up (user, screenshot of the pill row: "there are too many pills. find an alternative"):** a redesign
+  item with no replacement named, and no draft, so options in the browser pane's tab (DOM only, `PIPELINE.md` → A redesign
+  item), three rounds: A one bar with an area menu · B a "Filter by area" button · C no filter (the hero cards) → *"I'm
+  leaning to Option A but I don't like the look of the area menu"* → A1 quiet list · A2 tinted chip + icon panel · A3 text
+  tabs → *"I like A1 but I still don't like the look"* → Look 1 editorial underline · Look 2 midnight bar · Look 3 soft
+  pill → **picked: *"Go for Look 3 but the drop down menu should look like Look 2"*.** Now the search card and the 9 pills
+  are **one rounded white bar**: the search on the left (tangerine magnifier, tangerine edge on focus), on the right a
+  cream capsule with a grid icon, the area's name and a count badge; it opens a **white list** (a colour bar per area, the
+  count on the right, the chosen area filled midnight with its count in sunflower). Phones (≤ 700px): the bar becomes a
+  rounded card, search above the capsule, the list full width. The script's chips stay hidden as the filter state; the
+  hero cards and the facts rows still filter, and the capsule follows them; a search goes back to All areas. Keyboard:
+  ↓ opens, ↑/↓ move, Escape closes.
+  Saved by one `kti.edit` (bar markup, CSS, script; `t5-area-menu.py`), 3091fa7350e9693a → **0ab0d58539182d98**,
+  flushed. `kti.layoutAt` (signed in, 320 / 375 / 768 / 1440 / 1920): clean. Hand checks: list pick (Workplace, HR &
+  Compliance → its cards), hero card (Productivity → the capsule follows), search "time management" → 1 card; seen at
+  1440 and 375 with the list open, no sideways scroll.
+- **Where the lessons went:** this page's look → `DESIGN.md`. One-off: say "rule" to make the one-bar area control the
+  library default for the lunch hubs (checklist §3 and the layout A pages).
