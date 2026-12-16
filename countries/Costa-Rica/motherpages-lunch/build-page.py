@@ -95,8 +95,11 @@ def ic(name, size=20, cls=""):
 RULE = f'<span class="{x}-arule" aria-hidden="true"></span>'
 
 # ---------------------------------------------------------------- photos (section-map.md → Photo slots; stand-ins)
-PH = {"IMG-01": (8211, "2026/11/fear-of-networking-lunch-talk-costa-rica-hero-escazu-terrace", ".webp", 1254, 1254,
-                 [(768, 768), (1024, 1024)]),
+# IMG-01 (Tweaks 1 follow-up, user 2026-12-16: "Fix the hero image. Replace it with another one if possible."): 8269, a
+# team round a table with the volcano and green hills through the window (the mock-up's own scene), 3:2, so the 1440
+# slot shows it nearly whole; was 8211 (square: the people at its foot, under the hero's foot fade, the rest sky)
+PH = {"IMG-01": (8269, "2026/12/about-us-costa-rica-hero", ".webp", 1344, 896,
+                 [(768, 512), (1024, 683)]),
       "BG-02": (8202, "2026/11/customized-corporate-training-costa-rica-arenal-volcano", ".webp", 1914, 822,
                 [(768, 330), (1024, 440), (1536, 660)])}
 def srcset(slot):
@@ -106,7 +109,7 @@ def hero_pic():
     mid, base, ext, w, h, _ = PH["IMG-01"]
     return (f'<figure class="{x}-img {x}-hero__img" data-img="IMG-01"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
             f'<img src="{UP}{base}{ext}" srcset="{srcset("IMG-01")}" sizes="(max-width:767px) 1px, 50vw" alt="" data-standin="{mid}" '
-            f'width="{w}" height="{h}" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:62% 40%"></picture></figure>')
+            f'width="{w}" height="{h}" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:60% 55%"></picture></figure>')
 def bg_pic():
     mid, base, ext, w, h, _ = PH["BG-02"]
     return (f'<figure class="{x}-gfd__bg" data-img="BG-02" aria-hidden="true"><img src="{UP}{base}{ext}" srcset="{srcset("BG-02")}" '

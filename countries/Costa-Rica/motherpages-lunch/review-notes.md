@@ -87,4 +87,12 @@ out-of-box or dead space; form level with the card); IMG-03 512 × 625 at 1440 /
 375, 284 × 240 at 320 (as Columbia); the hidden pane flagged the two lazy photos as broken, an eager load shows all
 three photos loaded. Live 340 untouched. One-off. The stand-in crops the presenter at the card's left edge: Stage 4's
 photo needs its subject near the centre (section map → Photo slots).
-**Still open:** 1 stand-ins 8211 / 8202 / 8271 · 2 no topic list download · 3 the 3px foot line.
+**Follow-up (user, 2026-12-16: *"Fix the hero image. Replace it with another one if possible."*; 6d0b8bcb1f3de4ef →
+e21f3d84aedbddcf):** the stand-in 8211 was square: in the hero's wide slot (720 × 474 at 1440, 960 × 474 at 1920) it
+showed mostly sky and hills, and its three people sat at its foot under the hero's foot fade, cut at the chest. Now
+**8269** (`about-us-costa-rica-hero.webp`, 1344×896, the About page's hero): a team round a table with the volcano and
+green hills through the window, the mock-up's own scene, 3:2, so the 1440 slot shows it nearly whole; position 60% 55%.
+Compared side by side with 8200, 8201, 8213, 8224, 8270, 8278 and 8280 (the other wide photos of the site). Check
+(signed in): `check-page.py` OK; `kti.layoutAt` 5 widths clean (the hidden pane's lazy photos counted as broken, as
+before); the hero by eye at 1440 and 1920 (faces and the volcano clear); og:image = 8269. One-off.
+**Still open:** 1 stand-ins 8269 (hero) / 8202 / 8271 · 2 no topic list download · 3 the 3px foot line.

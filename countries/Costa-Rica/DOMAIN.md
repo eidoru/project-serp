@@ -120,7 +120,7 @@ otherwise; note any other answer here with its date.
 | Theme | **the mock-ups' own look** (product default 2): Plus Jakarta Sans 800 + Inter, navy `#003060`, royal blue `#0058B0`, orange `#D87020` tagline and rules, sky bands `#E1F2FB`, a tropical icon set (blue, cyan, orange, green-teal, pink, gold) → `motherpages-lunch/DESIGN.md`. Differs from the leadership draft 11209 (deep green `#036149`, the green hills edge) |
 | Map | none (the lunch mock-ups show none, 2026-12-16) |
 | Published figures | the hub (2026-12-16): 232 talks, "typically lasting 60 to 90 minutes", "60 minutes long", longer 2 / 3 / 4 hours, "Over 100 … topics", 35 places, +65 6714 6663; the home page: "onsite or online", "expert speakers", "We reply in less than 1 working day", "Excellent 5 of 5 stars rating, based on 2,000+ real users reviews". The mock-ups' "30–120 minute", "500+ Organisations Trained" and "50,000+ Professionals Trained" are published nowhere for Costa Rica |
-| Stand-ins (this page) | hero **8211** (the Lunch Talk page's Escazú terrace, 1254×1254) · facts backdrop **8202** (the Customized page's Arenal volcano, 1914×822); not on the leadership draft 11209 (8222, 8227, 8228) |
+| Stand-ins (this page) | hero **8269** (the About page's hero, team + volcano, 1344×896; since 2026-12-16, Tweaks 1: was 8211, the Lunch Talk page's Escazú terrace, square) · Get in Touch photo **8271** (the About page's "who we are", 1344×896; Tweaks 1) · facts backdrop **8202** (the Customized page's Arenal volcano, 1914×822); not on the leadership draft 11209 (8222, 8227, 8228) |
 | Final images | |
 | Featured image · Yoast | |
 
