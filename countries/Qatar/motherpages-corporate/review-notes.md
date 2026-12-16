@@ -133,3 +133,14 @@ User marked 8 elements (their tab had loaded before Tweaks 2–3, so items 2, 5 
    the content width (1440: 258px each, icon over the label, one line; 2 × 2 under a 1060px column; stacked on phones). **Done.**
 2. §20 FAQ (*"Change the look"*): each question its own white card (14px corners, hairline, soft shadow), the number in a
    tinted tile, the plus in a round button; the open question's border, tile and button turn maroon. **Done.**
+
+## Tweaks 9 · 2026-12-16 · sha 050f3c572b2d0a4b
+User: *"I don't like all 3"* (A split panel · B paired rows · C foundation + layer: all three were two lists of ticks). Three
+new directions on the draft in §14, each with a dashed label:
+- **D · Icon tiles in two rows:** a blue-tinted row "What stays standard" and a maroon-tinted row "What we customise", each a
+  label column + five white tiles, one library icon per item.
+- **E · Comparison table:** ten rows (the five standard + the five customised items), columns "Standard course" and
+  "Customised programme" (maroon head, tinted column); ticks where included, dashes where not.
+- **F · Two statement cards:** navy "5 things that stay the same" and maroon "5 things we tailor to you", a big gold 5, the
+  items as chips.
+**Open:** the user's pick (or none: then ask what they want the section to do).
