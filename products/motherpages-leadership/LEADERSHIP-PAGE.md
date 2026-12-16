@@ -94,11 +94,19 @@ holds) and the FAQ's two columns of five stay the same on every domain.
 | Courses | every course on the page is a real course page from `P/course-catalogue.md`; the catalogue groups **all** of them into areas (Nigeria: 9 since 2026-12-02, user: *"increase the number of categories"*). On the reference layout the area list sets the course list's height: pick the number of areas so All + the areas is as tall as 8 rows of courses (Nigeria: 10 buttons = 8 rows at 1440), and the section keeps that height whatever is filtered (user, 2026-12-02). The catalogue pager counts pages by ceiling (`Math.ceil`, not `Math.round`, which drops a last page under half a page wide; 2026-12-16) |
 | Levels | Foundation · Intermediate · Advanced tags are this page's guidance, set in the catalogue (an *Open question* at Stage 1) |
 | Form | **none on the page** (user, 2026-12-14): every enquiry / "recommendation" button → the site's **Contact page** (`DOMAIN.md` → Contact); one HTML widget on Elementor sites (below: a page with no form); Stage 0 imports no leadership form. Was (to 2026-12-14): the Customized form in an enquiry section after the CTA, buttons → `#ml-enquire` |
-| FAQ | exactly 10 (D7), in the starter's **two columns of five** whatever the mock-up's FAQ layout (user, Mauritius Tweaks 1, 2026-12-04: *"use the design from the previous mother pages in other domains. It should be 2 columns with 5 each FAQ rows"*); a mock-up's groups only set the order |
+| FAQ | exactly 10 (D7), in the starter's **two columns of five** whatever the mock-up's FAQ layout (user, Mauritius Tweaks 1, 2026-12-04: *"use the design from the previous mother pages in other domains. It should be 2 columns with 5 each FAQ rows"*); a mock-up's groups only set the order. **No group heads** (user, 2026-12-16, Columbia Tweaks 2: *"Remove the grouping and just show 2 columns with each column having 5 rows"*): the groups only set the order |
 | Testimonials | 3 real reviews, word for word: logo + quote + name (no photo, course or date: content-rules) |
 | Stats | only published figures; else the strip shows real facts (course count, formats, delivery across [Country]) |
 | Footer | the **site's own footer** where it already is the global KTI footer (Nigeria, Elementor sites); Avada sites: the in-page global footer (`shared/rules/footer.md`) |
 | Wrapper · ids | `.ml-page` · `ml-…` |
+
+## Card rules from the user (Columbia Tweaks 2, 2026-12-16)
+For every domain's build, from the user's 15-point review of Columbia: card descriptions **at most 2 lines** and fact
+lines **one line** (shorten the words, clamp as a safety); the cards of one set **the same size, their parts lined up**
+(CSS subgrid: title, line, footer on shared rows); a card's link to a course is a **slim footer** (label + the course name
+on one line + an arrow), never a wide pill holding the title; **"Who it's for" lists only courses of the card's level**,
+with no level chips; the **closing CTA is a full-width band, never a card**; a centred "Still have a question?" row is a
+**card band**; a mock-up's photo-headed cards take **Style D icon headers** instead.
 
 ## Saving on an Elementor site (Nigeria and the other new domains)
 User, 2026-12-02: this product starts on Nigeria, an **Elementor + Astra** domain, so it is the first job that saves to an

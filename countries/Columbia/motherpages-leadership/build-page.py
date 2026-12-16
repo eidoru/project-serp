@@ -72,9 +72,7 @@ assert len(CITIES) == 38, len(CITIES)
 PHOTOS = {"IMG-01": ("2026/12/case-study-technology-colombia.webp", 9913, 1344, 896, "50% 35%"),    # §1 hero: facilitator with a team
           "BG-01": ("2026/12/medellin-skyline-mountains.webp", 9920, 1344, 896, "50% 55%"),        # §8 band: Medellín towers and hills
           "IMG-02": ("2026/12/bogota-skyline-andes.webp", 9909, 1344, 896, "50% 55%"),             # §11 strip: a skyline and the Andes
-          "IMG-03": ("2026/12/medellin-skyline-mountains.webp", 9920, 1344, 896, "50% 40%"),       # §17 card 1
-          "IMG-04": ("2026/12/cartagena-walled-city.webp", 9910, 1344, 896, "50% 45%"),            # §17 card 2
-          "IMG-05": ("2026/12/bogota-skyline-andes.webp", 9909, 1344, 896, "50% 40%"),             # §17 card 3
+          # IMG-03…05 (§17 card heads) dropped in Tweaks 2 (user, 2026-12-16: "Use SVG icons instead for all cards")
           "IMG-06": ("2026/12/about-us-colombia-hero.webp", 9906, 1344, 896, "50% 35%")}           # §21 CTA
 
 
@@ -234,9 +232,10 @@ caps = [("mindset", "green", "Lead Yourself", "Build self-awareness, focus and r
         ("people", "red", "Lead a Team", "Bring out the best in your team and deliver results together."),
         ("plant", "purple", "Develop Others", "Coach, give useful feedback and build leadership capability in your team."),
         ("cycle", "blue", "Lead Change", "Guide people through change with clarity, confidence and care.")]
+# Tweaks 2 (user, 2026-12-16): "All instances of this card should only have 1 line only": short lines, one line each
 facts = [("trophy", "green", "Best For", "Organisations of every size"), ("target", "orange", "Common Goals", "Alignment, focus and execution"),
-         ("layers", "blue", "Learning Levels", "New managers to senior executives"), ("hourglass", "red", "Typical Duration", "Half a day to 5 days"),
-         ("calendar", "purple", "Delivery Options", f"Onsite in {COUNTRY}, live online or blended"), ("gears", "teal", "Customisation", "Your industry, goals and challenges")]
+         ("layers", "blue", "Learning Levels", "New managers to executives"), ("hourglass", "red", "Typical Duration", "Half a day to 5 days"),
+         ("calendar", "purple", "Delivery Options", "Onsite, online or blended"), ("gears", "teal", "Customisation", "Your industry and goals")]
 sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Leadership training explained", "What Is Leadership Training for Organisations?")}
 <p>Leadership training builds the judgement, communication and people skills your leaders need to perform, drive results and create positive, high-trust work environments.</p>
 <p>We use practical frameworks, real workplace scenarios and business priorities in {COUNTRY} to develop the leadership capabilities that help teams execute, collaborate and grow.</p>
@@ -245,35 +244,39 @@ sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Leadershi
 <ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 24, tint(t))}</span><span><b>{h}</b>{q}</span></li>' for i, t, h, q in facts)}</ul>
 <p class="ml-more"><a class="ml-link" href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas{L("arrow", 18)}</a></p>''', "w")
 
-# ================================================================ §3 PROBLEMS (1-s03/04: 6 white cards, tag pill, question, line, course pill) + the band
+# ================================================================ §3 PROBLEMS (1-s03/04; Tweaks 2, user 2026-12-16: "The buttons are too big because of the titles,
+# and the description should only be 2 lines"): icon square + tag on top, question, a 2-line description, and a slim footer
+# link (label + the course name on one line + an arrow) in place of the wide pill; the cards' rows line up (subgrid)
 probs = [("people", "orange", "New Team", "red", "Stepping into management for the first time?", "Build the core leadership and people skills to lead with confidence.", "Leadership Skills for New Managers"),
-         ("target", "red", "Execution", "yellow", "Struggling to get things done through others?", "Give your team clear direction, stronger focus and better follow-through.", "Delegation and Empowerment"),
+         ("target", "red", "Execution", "yellow", "Struggling to get things done through others?", "Give your team clear direction, sharper focus and better follow-through.", "Delegation and Empowerment"),
          ("plant", "green", "Team Growth", "purple", "Want to develop your people further?", "Use coaching, feedback and real opportunities to build capability.", "Coaching and Mentoring Skills"),
          ("network", "red", "Influence", "red", "Need to lead and get buy-in without formal authority?", "Build influence, collaboration and alignment across the business.", "Leadership and Influence"),
-         ("column-chart", "orange", "Performance", "purple", "Dealing with inconsistency or lower performance?", "Have effective performance conversations and drive higher standards.", "Performance Management"),
-         ("cycle", "blue", "Change", "blue", "Leading a change or new business initiative?", "Build alignment, manage resistance and keep your team focused on what matters.", "Change Management and Leadership")]
+         ("column-chart", "orange", "Performance", "purple", "Dealing with inconsistency or lower performance?", "Hold effective performance conversations and raise the standard.", "Performance Management"),
+         ("cycle", "blue", "Change", "blue", "Leading a change or new business initiative?", "Build alignment, manage resistance and keep the team focused.", "Change Management and Leadership")]
 def prob(i, t, tag, tt, q, line, c):
-    return (f'<li class="ml-card ml-prob">{I(i, t, 52)}<div><span class="ml-pill t-{tt}">{tag}</span><h3>{q}</h3><p>{line}</p>'
-            + ext(C(c)["url"], f'Take the {c} Course{L("arrow", 16)}', "ml-cpill") + "</div></li>")
+    return (f'<li class="ml-card ml-prob t-{t}"><div class="ml-prob__top"><span class="ml-sq">{I(i, t, 30, tint(t))}</span><span class="ml-pill t-{tt}">{tag}</span></div>'
+            f'<h3>{q}</h3><p>{line}</p>'
+            + ext(C(c)["url"], f'<span class="ml-prob__l"><small>Recommended course</small><b>{c}</b></span><span class="ml-prob__go">{L("arrow", 16)}</span>', "ml-prob__c") + "</li>")
 sec("problems", head("Start with the problem", "What Are You Trying to Fix in Your Team?",
                      "Pick the challenge that sounds most like your team today; each one points to a course that tackles it.")
-    + f'<ul class="ml-g3">{"".join(prob(*p) for p in probs)}</ul>'
+    + f'<ul class="ml-g3 ml-probs">{"".join(prob(*p) for p in probs)}</ul>'
     + band("star", "yellow", "Not sure which course is right?", "Tell us your goals and we’ll recommend the best fit for your team.", "Get a Recommendation", CONTACT), "o")
 
-# ================================================================ §4 FEATURED (2-s01: 6 white cards, icon left, tag, title, line, meta row, centred pill)
-feat = [("plant", "green", "Core Skills", "Foundations of Leadership", "Build essential leadership mindsets, behaviours and skills to lead yourself, others and for lasting impact.", "New and aspiring leaders"),
-        ("chat", "blue", "Leadership", "Leadership Communication", "Strengthen your ability to inspire, align and influence with clarity, empathy and business impact.", "Managers and team leaders"),
-        ("target", "red", "Strategy", "Strategic Leadership", "Develop a strategic mindset, see the bigger picture and turn ideas into aligned action for greater results.", "Senior leaders"),
-        ("ladder", "purple", "Change", "Change Management and Leadership", "Lead through change with confidence, engage your team and create momentum for successful change.", "Managers leading change"),
-        ("people", "orange", "Inclusion", "Inclusive Leadership", "Build more inclusive, engaged and high-performing teams by valuing diverse perspectives and fostering belonging.", "Managers and team leaders"),
-        ("monitor", "blue", "Digital", "Leadership in Digital Transformation", "Lead people, purpose and change in a digital world, and build the mindset and capabilities to drive innovation.", "Senior leaders")]
-TAGT = {"Core Skills": "green", "Leadership": "blue", "Strategy": "purple", "Change": "purple", "Inclusion": "yellow", "Digital": "blue"}
+# ================================================================ §4 FEATURED (2-s01; Tweaks 2, user: "Redesign the look of the card"): Qatar's featured card in
+# Columbia's colours: a tinted header with a large Style D icon and the area pill, the title (2-line slot), a 2-line
+# description, a hairline, level · audience, "View Course →"
+feat = [("plant", "green", "Core Skills", "Foundations of Leadership", "Build the mindset, behaviours and skills to lead yourself and others with confidence.", "New and aspiring leaders"),
+        ("chat", "blue", "Communication", "Leadership Communication", "Inspire, align and influence with clarity, empathy and business impact.", "Managers and team leaders"),
+        ("target", "red", "Strategy", "Strategic Leadership", "See the bigger picture and turn ideas into aligned action and results.", "Senior leaders"),
+        ("ladder", "purple", "Change", "Change Management and Leadership", "Lead through change with confidence and build momentum in your team.", "Managers leading change"),
+        ("people", "orange", "Inclusion", "Inclusive Leadership", "Build inclusive, engaged teams that value diverse perspectives.", "Managers and team leaders"),
+        ("monitor", "teal", "Digital", "Leadership in Digital Transformation", "Lead people, purpose and change in a digital world, and drive innovation.", "Senior leaders")]
 def fcard(i, t, tag, c, line, aud):
-    inner = (f'<span class="ml-feat__top">{I(i, t, 56)}<span><span class="ml-pill t-{TAGT[tag]}">{tag}</span><b>{c}</b></span></span>'
-             f'<span class="ml-feat__p">{line}</span>'
-             f'<span class="ml-meta"><span>{I("column-chart", "orange", 16)}{C(c)["level"]}</span><span>{I("people", "blue", 16)}{aud}</span><span>{I("monitor", "green", 16)}Onsite or online</span></span>'
-             f'<span class="ml-vpill">View Course{L("arrow", 16)}</span>')
-    return "<li>" + ext(C(c)["url"], inner, "ml-card ml-feat") + "</li>"
+    inner = (f'<span class="ml-fc__h">{I(i, t, 84, tint(t))}<span class="ml-pill t-{t}">{tag}</span></span>'
+             f'<span class="ml-fc__b"><b>{c}</b><small>{line}</small>'
+             f'<span class="ml-fc__f"><span class="ml-meta"><span>{I("column-chart", t, 16)}{C(c)["level"]}</span><span>{I("people", t, 16)}{aud}</span></span>'
+             f'<span class="ml-go">View Course{L("arrow", 16)}</span></span></span>')
+    return "<li>" + ext(C(c)["url"], inner, f"ml-card ml-fc t-{t}") + "</li>"
 sec("featured", head("Most requested", "Featured Courses", f"Six leadership courses organisations in {COUNTRY} ask for most, from first leadership steps to strategy and digital change.")
     + f'<ul class="ml-g3">{"".join(fcard(*f) for f in feat)}</ul>', "w")
 
@@ -296,23 +299,29 @@ sec("catalogue", head("Course directory", "Browse All Leadership Courses",
                       f"{N} leadership courses across {len(AREAS)} capability areas. Open an area, then any course for its objectives, outline and delivery options.")
     + f'<ul class="ml-acc">{"".join(acc)}</ul>', "o")
 
-# ================================================================ §6 PATHWAYS (2-s03: 3 tinted cards, focus pill, 3 numbered courses; the legend bar)
-paths = [("people", "green", "New &amp; Aspiring Leaders", "Build a strong leadership foundation, get practical skills and gain confidence to lead your next step.", "plant", "Foundation Focus",
-          ["Foundations of Leadership", "Leadership Communication", "Inclusive Leadership"]),
-         ("briefcase", "blue", "Established Managers", "Strengthen your impact, grow your people and drive performance across your team and organisation.", "column-chart", "Intermediate Focus",
-          ["Change Management and Leadership", "Coaching and Mentoring Skills", "Leading High-Performance Teams"]),
-         ("trophy", "red", "Senior Leaders", "Lead at a broader level, create lasting business value and shape the future of your organisation.", "rocket", "Advanced Focus",
-          ["Strategic Leadership", "Leadership in Digital Transformation", "Intensive 5 Full Days Leadership Mastery"])]
-def path(i, t, h, p, fi, focus, cs):
-    rows = "".join(f'<li><span class="ml-num">{n}</span>' + ext(C(c)["url"], c, "ml-path__c") + lv(C(c)["level"]) + "</li>" for n, c in enumerate(cs, 1))
-    return (f'<li class="ml-path t-{t}"><div class="ml-path__top">{I(i, t, 48, tint(t))}<h3>{h}</h3></div><p>{p}</p>'
-            f'<span class="ml-focus t-{t}">{I(fi, t, 22, _mix(TONES[t][0], tint(t), .22))}{focus}</span><ol>{rows}</ol></li>')
+# ================================================================ §6 PATHWAYS (2-s03; Tweaks 2, user 2026-12-16: "Each card should align. Remove the 'Foundation',
+# 'Intermediate' pills beside the title. If the card is Foundation Focus, all its courses must be Foundation."): every card's
+# 3 courses are of its own level (checked below), no level chips, the card parts on shared rows (subgrid); the legend is
+# a level ladder (title left, the 3 levels as steps with arrows)
+paths = [("people", "green", "New &amp; Aspiring Leaders", "Build a strong leadership foundation, get practical skills and gain confidence to lead your next step.", "plant", "Foundation",
+          ["Foundations of Leadership", "Transitioning to Leadership", "Leadership Skills for New Managers"]),
+         ("briefcase", "blue", "Established Managers", "Strengthen your impact, grow your people and drive performance across your team and organisation.", "column-chart", "Intermediate",
+          ["Coaching and Mentoring Skills", "Leading High-Performance Teams", "Change Management and Leadership"]),
+         ("trophy", "red", "Senior Leaders", "Lead at a broader level, create lasting business value and shape the future of your organisation.", "rocket", "Advanced",
+          ["Strategic Leadership", "Transformational Leadership", "Leadership in Digital Transformation"])]
+for *_, level, cs in paths:
+    assert all(C(c)["level"] == level for c in cs), (level, cs)
+def path(i, t, h, p, fi, level, cs):
+    rows = "".join(f'<li><span class="ml-num">{n}</span>' + ext(C(c)["url"], f'<span>{c}</span>{L("arrow", 16)}', "ml-path__c") + "</li>" for n, c in enumerate(cs, 1))
+    return (f'<li class="ml-path t-{t}"><div class="ml-path__top"><span class="ml-sq">{I(i, t, 30, "#fff")}</span><h3>{h}</h3></div><p>{p}</p>'
+            f'<span class="ml-focus">{I(fi, t, 20, _mix(TONES[t][0], tint(t), .22))}{level} Focus</span><ol>{rows}</ol></li>')
 legend = [("plant", "green", "Foundation", "Build core leadership skills"), ("column-chart", "blue", "Intermediate", "Deepen and apply your leadership"),
           ("rocket", "red", "Advanced", "Lead strategic change and transformation")]
 sec("pathways", head("Find your starting point", "Who It’s For and Where to Start",
-                     "Three starting points, matched to where your leaders are today. Each lists three courses to begin with.")
+                     "Three starting points, matched to where your leaders are today. Each lists three courses of its level to begin with.")
     + f'<ul class="ml-g3 ml-paths">{"".join(path(*p) for p in paths)}</ul>'
-    + '<div class="ml-legend"><b>Learning Pathways</b><ul>' + "".join(f'<li>{I(i, t, 22, "#FDF8EC")}<span><b>{n}</b> = {d}</span></li>' for i, t, n, d in legend) + "</ul></div>", "w")
+    + '<div class="ml-ladder"><p class="ml-ladder__h"><b>Learning Pathways</b><span>How the three levels build on each other</span></p><ol>'
+    + "".join(f'<li class="t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 24, tint(t))}</span><span><b>{n}</b>{d}</span></li>' for i, t, n, d in legend) + "</ol></div>", "w")
 
 # ================================================================ §7 COMPARE (3-s01: tinted column heads with icons, row labels left; phones: 4 stacked cards)
 cmp = [("Foundations of Leadership", "people", "green", "New and emerging leaders building core leadership capabilities.", "Core leadership skills, mindset and team influence.", "Build confidence, lead with purpose and create team alignment."),
@@ -356,21 +365,23 @@ skills = [("chat", "blue", "Communication", "Lead with clarity and impact, build
 sec("skills", head("What leaders learn", "Skills &amp; Capabilities", "Build the essential leadership skills your organisation needs to drive performance, people growth and business results.")
     + '<ul class="ml-g3">' + "".join(f'<li class="ml-skill t-{t}">{I(i, t, 48, tint(t))}<div><h3>{h}</h3><p>{p}</p>{lv(l)}</div></li>' for i, t, h, p, l in skills) + "</ul>", "o")
 
-# ================================================================ §10 APPLICATIONS (4-s01: 6 white cards, icon + title + line + 3 ticks; centred button)
+# ================================================================ §10 APPLICATIONS (4-s01; Tweaks 2, user 2026-12-16: "Align the footer to all cards. Must be 1
+# fixed line."): the tick lists start on the same line in every card of a row (subgrid), each tick one line (shortened)
 apps = [("gears", "orange", "Operations", "Improve execution, coordination and service delivery across teams and processes.",
-         ["Streamline workflows and handoffs", "Build cross-team collaboration", "Raise service quality and responsiveness"]),
+         ["Streamline workflows and handoffs", "Build cross-team collaboration", "Raise service quality and speed"]),
         ("people", "red", "Human Resources", "Develop leaders, strengthen team performance and build a high-engagement culture.",
          ["Speed up leadership development", "Strengthen feedback and coaching", "Improve engagement and retention"]),
-        ("column-chart", "orange", "Sales &amp; Business Development", "Build commercial leadership, improve client relationships and drive sustainable revenue growth.",
-         ["Develop consultative leadership skills", "Strengthen client and stakeholder relationships", "Find and pursue growth opportunities"]),
+        ("column-chart", "orange", "Sales &amp; Business Development", "Build commercial leadership, improve client relationships and grow revenue.",
+         ["Build consultative leadership", "Strengthen client relationships", "Find and pursue growth"]),
         ("coins", "purple", "Finance", "Build leadership, discipline and cross-functional influence to drive business performance.",
-         ["Strengthen business and financial judgement", "Improve prioritisation and resource allocation", "Build influence with operational and commercial teams"]),
+         ["Sharpen financial judgement", "Prioritise and allocate resources", "Influence operations and sales"]),
         ("monitor", "blue", "Technology &amp; Digital", "Lead digital initiatives, drive adoption and build agile, people-centred teams.",
-         ["Lead change and digital transformation", "Strengthen agile and collaborative ways of working", "Build a culture of continuous learning"]),
-        ("kanban", "red", "Project Management", "Lead projects more effectively, manage stakeholders and deliver results with greater consistency.",
-         ["Strengthen planning, execution and follow-through", "Improve stakeholder communication and alignment", "Lead and solve problems under pressure"])]
+         ["Lead digital change and adoption", "Build agile ways of working", "Build a learning culture"]),
+        ("kanban", "red", "Project Management", "Lead projects more effectively, manage stakeholders and deliver results consistently.",
+         ["Plan, execute and follow through", "Keep stakeholders aligned", "Solve problems under pressure"])]
+assert max(len(x) for *_, b in apps for x in b) <= 34
 sec("applications", head("Where it applies", "Workplace Applications", "How leadership training shows up in the day-to-day work of each function.")
-    + '<ul class="ml-g3">' + "".join(f'<li class="ml-card ml-app"><div class="ml-app__top">{I(i, t, 48)}<div><h3>{h}</h3><p>{p}</p></div></div>{ticks(b)}</li>' for i, t, h, p, b in apps) + "</ul>"
+    + '<ul class="ml-g3 ml-apps">' + "".join(f'<li class="ml-card ml-app"><div class="ml-app__top"><span class="ml-sq t-{t}">{I(i, t, 30, tint(t))}</span><div><h3>{h}</h3><p>{p}</p></div></div>{ticks(b)}</li>' for i, t, h, p, b in apps) + "</ul>"
     + f'<div class="ml-centre">{ext(CONTACT, "Discuss Your Use Case" + L("arrow", 18), "ml-btn")}<p>Tell us where your leaders work and what they need to do better.</p></div>', "w")
 
 # ================================================================ §11 IN COLOMBIA (4-s02: 4 white cards; a wide photo strip + 2 fact tiles)
@@ -384,19 +395,24 @@ sec("local", head(f"Training in {COUNTRY}", f"Leadership Training in {COUNTRY}",
       f'<p class="ml-fact ml-fact--g">{I("book", "sun", 52, GREEN)}<span><b>{N}</b>Leadership Courses</span></p>'
       f'<p class="ml-fact ml-fact--y">{I("map-pin", "green", 52, YELLOW)}<span><b>{len(CITIES)}</b>Cities across {COUNTRY}</span></p></div>', "m")
 
-# ================================================================ §12 DELIVERY (4-s03: 5 step cards with chevrons + "What You Can Expect")
-dsteps = [("people", "green", "Understand Your Needs", "A focused conversation to align on your goals, context and leadership priorities."),
-          ("target", "orange", "Design the Solution", "We tailor the right programme, format and approach for your teams."),
-          ("calendar", "blue", "Deliver the Training", "Engaging, practical and business-relevant learning, onsite or live online."),
-          ("column-chart", "purple", "Apply &amp; Embed", "Turn learning into action with tools, team activities and on-the-job application."),
-          ("cycle", "green", "Evaluate &amp; Grow", "Review progress and agree the next steps for lasting results.")]
+# ================================================================ §12 DELIVERY (4-s03; Tweaks 2, user 2026-12-16: "Redesign the layout"): the 5 steps as a timeline
+# across the content width (numbered dots on one line, icon, title, line), then "What You Can Expect" as a full-width
+# panel (title left, the 7 ticks in two columns)
+dsteps = [("people", "green", "Understand Your Needs", "A focused conversation about your goals, context and leadership priorities."),
+          ("target", "orange", "Design the Solution", "We shape the programme, format and approach for your teams."),
+          ("calendar", "blue", "Deliver the Training", "Engaging, practical, business-relevant learning, onsite or live online."),
+          ("column-chart", "purple", "Apply &amp; Embed", "Tools, team activities and on-the-job application turn learning into action."),
+          ("cycle", "teal", "Evaluate &amp; Grow", "Review progress and agree the next steps for lasting results.")]
 expect = ["A clear, tailored training plan for your team", "Practical, relevant learning for real business needs", "Flexible delivery: onsite, live online or blended",
           "Tools and resources for on-the-job application", "Clear goals and ways to track progress", "A reply within one working day", f"Onsite across {COUNTRY} or live online"]
 sec("delivery", head("From first call to follow-up", "How Training Is Delivered", "Five steps from understanding your needs to measuring progress.")
-    + '<div class="ml-journey"><ol class="ml-steps ml-steps--w">' + "".join(step(n, *s, cls="ml-step ml-step--w") for n, s in enumerate(dsteps, 1)) + "</ol>"
-    + f'<div class="ml-expect"><p class="ml-expect__h">{I("clipboard", "green", 32, "#E3EEE3")}<b>What You Can Expect</b></p>{ticks(expect)}</div></div>', "w")
+    + '<ol class="ml-tl">' + "".join(f'<li class="t-{t}"><span class="ml-tl__n">{n}</span><span class="ml-sq">{I(i, t, 30, tint(t))}</span><h3>{h}</h3><p>{p}</p></li>'
+                                     for n, (i, t, h, p) in enumerate(dsteps, 1)) + "</ol>"
+    + f'<div class="ml-exp"><p class="ml-exp__h"><span class="ml-sq t-green">{I("clipboard", "green", 30, tint("green"))}</span><span><b>What You Can Expect</b>In every programme, from the first call</span></p>{ticks(expect)}</div>', "w")
 
-# ================================================================ §13 FORMATS (5-s01: table with benefit pills + "at a glance" panel) + the band
+# ================================================================ §13 FORMATS (5-s01; Tweaks 2, user 2026-12-16: "The side card is too small. Remake the layout"):
+# the table across the content width (delivery as its own column), the "at a glance" points as a full-width strip under
+# it (title left, 4 points with icons), then the band
 fmts = [("Lunch &amp; Learn", "45–90 minutes", "A short, focused session on one leadership topic", "ov", "Quick Start", "green"),
         ("Half-Day", "3–4 hours", "Introducing or refreshing one skill, with practice", "ovb", "Focused", "blue"),
         ("1-Day", "1 day", "Building one capability in depth, with exercises", "ovb", "Practical", "purple"),
@@ -404,13 +420,14 @@ fmts = [("Lunch &amp; Learn", "45–90 minutes", "A short, focused session on on
         ("Multi-Session", "3–8 sessions", "Practice between sessions, applied at work", "ovb", "Reinforced", "blue"),
         ("Custom Pathway", "Flexible", "A programme across levels or a whole leadership group", "ovb", "Comprehensive", "yellow")]
 DL = {"o": "Onsite", "v": "Virtual", "b": "Blended"}
-trs = "".join(f'<tr><th scope="row">{f}<span class="ml-dl">{"".join(f"<span>{DL[k]}</span>" for k in d)}</span></th><td>{du}</td><td>{bf}</td><td>{pill(kb_, t)}</td></tr>'
+trs = "".join(f'<tr><th scope="row">{f}</th><td>{du}</td><td>{bf}</td><td><span class="ml-dl">{"".join(f"<span>{DL[k]}</span>" for k in d)}</span></td><td>{pill(kb_, t)}</td></tr>'
               for f, du, bf, d, kb_, t in fmts)
-glance = ["Flexible options for different goals, teams and schedules", "From short, focused sessions to multi-week programmes",
-          f"Available onsite in {COUNTRY}, live online or blended", "A tailored proposal for your goals and group size"]
+glance = [("target", "green", "Flexible options for different goals, teams and schedules"), ("hourglass", "orange", "From short, focused sessions to multi-week programmes"),
+          ("map-pin", "blue", f"Onsite in {COUNTRY}, live online or blended"), ("pen", "purple", "A tailored proposal for your goals and group size")]
 sec("formats", head("Choose the format", "Programme Formats &amp; Duration", "Six ways to run leadership training, from a lunchtime session to a custom pathway.")
-    + f'<div class="ml-fmts"><div class="ml-fmt"><table><thead><tr><th scope="col">Format</th><th scope="col">Typical Duration</th><th scope="col">Best For</th><th scope="col">Key Benefit</th></tr></thead><tbody>{trs}</tbody></table></div>'
-      f'<div class="ml-glance"><p class="ml-glance__h">{I("calendar", "green", 44, "#EEF6EE")}<b>Programme Formats at a Glance</b></p>{ticks(glance)}</div></div>'
+    + f'<div class="ml-fmt"><table><thead><tr><th scope="col">Format</th><th scope="col">Typical Duration</th><th scope="col">Best For</th><th scope="col">Delivery</th><th scope="col">Key Benefit</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    + f'<div class="ml-glance"><p class="ml-glance__h"><span class="ml-sq t-green">{I("calendar", "green", 30, tint("green"))}</span><b>Programme Formats at a Glance</b></p><ul>'
+    + "".join(f'<li><span class="ml-sq ml-sq--s t-{t}">{I(i, t, 24, tint(t))}</span><span>{x}</span></li>' for i, t, x in glance) + "</ul></div>"
     + band("calendar", "orange", "Not sure which format is right for you?", "We’ll help you choose the best option based on your goals, team size and timeline.", "Get a Recommendation", CONTACT), "o")
 
 # ================================================================ §14 STANDARD VS CUSTOMISED (5-s02: 2 lists, the 5-point strip; centred button)
@@ -419,7 +436,7 @@ std = ["Established leadership courses with clear outlines", "A structured, high
 cus = [f"Tailor the content to your industry, business goals and leadership context in {COUNTRY}", "Adjust the format, duration and learning approach",
        "Include your real challenges, priorities and use cases", "Align with your leadership framework and culture", "Design for team, function or organisation-wide impact"]
 five = [("people", "red", "Contextualised", f"Relevant to your business in {COUNTRY}"), ("gauge", "green", "Practical", "Tools and frameworks you can apply quickly"),
-        ("target", "purple", "Flexible", "Adapted to your goals, team and timeline"), ("column-chart", "blue", "Scalable", "From team sessions to organisation-wide programmes"),
+        ("target", "purple", "Flexible", "Adapted to your goals, team and timeline"), ("column-chart", "blue", "Scalable", "From one team to the whole organisation"),
         ("star", "yellow", "Measurable", "Designed for real leadership impact")]
 sec("custom", head("Off the shelf or made to fit", "Standard vs Customised", "Run a course as it is, or let us shape it around your organisation.")
     + f'<div class="ml-std"><div class="ml-list ml-list--g"><p class="ml-list__h">{I("layers", "green", 36, "#E3EEE3")}<b>What You Get with Standard</b></p>{ticks(std)}</div>'
@@ -427,15 +444,16 @@ sec("custom", head("Off the shelf or made to fit", "Standard vs Customised", "Ru
     + '<ul class="ml-five">' + "".join(f'<li>{I(i, t, 40, "#F7F7F4")}<b>{h}</b><span>{p}</span></li>' for i, t, h, p in five) + "</ul>"
     + f'<div class="ml-centre">{ext(CUSTOM, "Explore Customised Corporate Training" + L("arrow", 18), "ml-btn")}</div>', "w")
 
-# ================================================================ §15 FACILITATORS (5-s03/04: 6 white cards 3-up, icon left; the line strip)
-facs = [("trophy", "yellow", "Leadership Expertise", "Seasoned leadership trainers with real-world experience across industries."),
-        ("chart", "orange", "Industry Knowledge", f"Examples matched to the {COUNTRY}n business context, market dynamics and leadership challenges."),
-        ("cap", "orange", "Adult Learning Design", "Practical, engaging methods that drive application and lasting behaviour change."),
-        ("people", "purple", "Facilitation Excellence", "Inclusive, high-impact learning experiences for diverse teams."),
-        ("target", "green", "Contextual Customisation", f"Content and examples adapted to your organisation, goals and culture in {COUNTRY}."),
-        ("shield-check", "red", "Outcome Focus", "Learning kept practical, relevant and tied to your business and leadership goals.")]
+# ================================================================ §15 FACILITATORS (5-s03/04; Tweaks 2, user 2026-12-16: "Fix the description 2 lines only"):
+# shorter lines, clamped to 2
+facs = [("trophy", "yellow", "Leadership Expertise", "Seasoned trainers with real-world experience across industries."),
+        ("chart", "orange", "Industry Knowledge", f"Examples matched to {COUNTRY}n business challenges."),
+        ("cap", "orange", "Adult Learning Design", "Engaging methods that build lasting habits."),
+        ("people", "purple", "Facilitation Excellence", "Inclusive, high-impact learning for diverse teams."),
+        ("target", "green", "Contextual Customisation", "Content adapted to your goals and culture."),
+        ("shield-check", "red", "Outcome Focus", "Learning tied to your business goals.")]
 sec("facilitators", head("Who runs the training", "Expert Facilitators", "Every programme is led by a facilitator chosen for your leaders, your sector and your goals.")
-    + '<ul class="ml-g3">' + "".join(f'<li class="ml-card ml-fac">{I(i, t, 48)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, t, h, p in facs) + "</ul>"
+    + '<ul class="ml-g3">' + "".join(f'<li class="ml-card ml-fac"><span class="ml-sq t-{t}">{I(i, t, 30, tint(t))}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, t, h, p in facs) + "</ul>"
     + f'<p class="ml-strip">{I("people", "orange", 32, "#FDF2DB")}<span>We match facilitators to your goals, context and the specific needs of your leaders.</span></p>', "c")
 
 # ================================================================ §16 TESTIMONIALS (6-s01: 3 quote cards, coloured quote marks, tinted borders; logo + organisation)
@@ -448,20 +466,20 @@ sec("testimonials", head("What clients say", "Testimonials", "Written feedback f
                                      f'<p class="ml-quote__by"><img src="{UP}{logo}" alt="{who} logo" width="200" height="200" loading="lazy" decoding="async"><b>{who}</b></p></li>' for q, who, logo, t in revs) + "</ul>"
     + f'<div class="ml-centre">{ext(REVIEWS, "View All Reviews" + L("arrow", 18), "ml-btn")}</div>', "w")
 
-# ================================================================ §17 PRACTICE (6-s02: 3 cards, photo head, tinted pill, title, text, a tinted facts foot; no results)
-cases = [("IMG-03", "storefront", "green", "Building Stronger Leaders at a National Retailer",
+# ================================================================ §17 PRACTICE (6-s02; Tweaks 2, user 2026-12-16: "Use SVG icons instead for all cards"): the photo
+# heads (IMG-03…05) are now tinted headers with a large Style D icon and the "Example programme" pill; no results claimed
+cases = [("storefront", "green", "Building Stronger Leaders at a National Retailer",
           "Store and area managers promoted for their sales results now lead large shift teams.", "Store and area managers across several cities.",
           "Clear expectations, short coaching conversations and fair follow-up, practised in store situations.", [("calendar", "Blended, multi-session"), ("column-chart", "Foundation")]),
-         ("IMG-04", "briefcase", "orange", "Driving Managerial Effectiveness in a Services Organisation",
+         ("briefcase", "orange", "Driving Managerial Effectiveness in a Services Organisation",
           "Managers in several regional offices handle feedback and performance in different ways.", "Middle managers across regions.",
           "A shared coaching and feedback toolkit, practised in live online sessions and one onsite workshop.", [("monitor", "Onsite and live online"), ("column-chart", "Intermediate")]),
-         ("IMG-05", "plant", "purple", "Strengthening a Leadership Pipeline for Future Growth",
+         ("plant", "purple", "Strengthening a Leadership Pipeline for Future Growth",
           "Too few people are ready to step into senior roles as the business grows.", "High-potential employees and new managers.",
           "A Foundation-to-Intermediate pathway over several months, with projects at work between sessions.", [("rocket", "Custom pathway"), ("column-chart", "Foundation to Intermediate")])]
-def case(slot, i, t, h, ch, au, ap, facts):
-    return (f'<li class="ml-case t-{t}"><div class="ml-case__ph" data-img="{slot}">{pic(slot, "ml-case__img")}</div><div class="ml-case__b">'
-            f'<span class="ml-case__tag">{I(i, t, 22, tint(t))}Example programme</span><h3>{h}</h3>'
-            f'<dl><div><dt>Challenge</dt><dd>{ch}</dd></div><div><dt>Audience</dt><dd>{au}</dd></div><div><dt>Designed to</dt><dd>{ap}</dd></div></dl></div>'
+def case(i, t, h, ch, au, ap, facts):
+    return (f'<li class="ml-case t-{t}"><div class="ml-case__h">{I(i, t, 80, tint(t))}<span class="ml-pill t-{t}">Example programme</span></div><div class="ml-case__b">'
+            f'<h3>{h}</h3><dl><div><dt>Challenge</dt><dd>{ch}</dd></div><div><dt>Audience</dt><dd>{au}</dd></div><div><dt>Designed to</dt><dd>{ap}</dd></div></dl></div>'
             f'<ul class="ml-case__f">' + "".join(f'<li>{I(fi, t, 26, tint(t))}{fx}</li>' for fi, fx in facts) + "</ul></li>")
 sec("practice", head("Example programmes", "Training in Practice", f"How our leadership training can be shaped for organisations in {COUNTRY}. Illustrations of typical programmes, not client results.")
     + '<ul class="ml-g3">' + "".join(case(*c) for c in cases) + "</ul>", "o")
@@ -475,7 +493,8 @@ ins = [("column-chart", "orange", f"Leadership Trends in {COUNTRY}", "Key trends
 sec("insights", head("Ideas for leaders", "Insights", f"Practical ideas, trends and expertise on leadership development for {COUNTRY}n organisations.")
     + '<ul class="ml-g5">' + "".join(f'<li class="ml-card ml-ins t-{t}">{I(i, t, 44)}<h3>{h}</h3><p>{p}</p></li>' for i, t, h, p in ins) + "</ul>", "w")
 
-# ================================================================ §19 RELATED (7-s01: 6 white cards, tinted icon square, title, line, chevron) → the corporate hub 58
+# ================================================================ §19 RELATED (7-s01; Tweaks 2, user 2026-12-16: "Each card must be fixed size"): every card the
+# same size: icon square and arrow on top, the title on one line, the line clamped to 2 → the corporate hub 58
 rel = [("people", "green", "Mentoring &amp; Coaching Skills", "Courses that help managers coach, mentor and develop the people they lead."),
        ("target", "orange", "Strategy Tools Skills", "Frameworks for analysing options, setting direction and planning ahead."),
        ("org-chart", "blue", "Teamwork &amp; Collaboration Skills", "Build trust, cooperation and shared goals across teams."),
@@ -483,50 +502,43 @@ rel = [("people", "green", "Mentoring &amp; Coaching Skills", "Courses that help
        ("plant", "teal", "Problem Solving Skills", "Structured ways to analyse problems and make better decisions."),
        ("handshake", "red", "Career Skills", "Courses that prepare emerging talent for their next role.")]
 sec("related", head("Keep exploring", "Related Topics", f"Explore more workforce development topics to build a stronger, more agile organisation in {COUNTRY}.")
-    + '<ul class="ml-g3">' + "".join("<li>" + ext(HUB, f'<span class="ml-rel__ic t-{t}">{I(i, t, 38, tint(t))}</span><span><b>{h}</b><small>{p}</small></span><span class="ml-rel__go">{L("chevr", 18, 2.6)}</span>', "ml-card ml-rel") + "</li>"
+    + '<ul class="ml-g3">' + "".join("<li>" + ext(HUB, f'<span class="ml-rel__top"><span class="ml-sq t-{t}">{I(i, t, 30, tint(t))}</span><span class="ml-rel__go">{L("arrow", 16)}</span></span><b>{h}</b><small>{p}</small>', f"ml-card ml-rel t-{t}") + "</li>"
                                      for i, t, h, p in rel) + "</ul>", "o")
 
-# ================================================================ §20 FAQ: exactly 10, two columns of five, the mock-up's 4 groups (7-s02) in a 2 × 2 grid
-GROUPS = [("chat", "green", "Course &amp; Programme Information", [
-    (f"What leadership training courses do you offer in {COUNTRY}?", f"We offer {N} leadership training courses in {COUNTRY}, in {len(AREAS)} areas: leadership foundations, core leadership skills, strategy and transformation, people and culture, and enterprise leadership. Each is available onsite, live online or blended to suit your organisation’s needs."),
-    ("Who are the courses for?", "Anyone who leads people or work: new and aspiring leaders, established managers and team leaders, and senior leaders. Each course is marked Foundation, Intermediate or Advanced, so every group gets the right depth."),
-    ("What topics do the courses cover?", "Communication, influence, delegation, coaching, performance, team leadership, strategy, change, inclusion, and leadership in functions and sectors such as sales, finance, IT, operations, healthcare and education.")]),
-    ("calendar", "blue", "Delivery, Format &amp; Scheduling", [
-    ("Do you deliver onsite, online or blended?", "All three. Onsite training runs at your offices or a venue of your choice; live online sessions suit teams in different cities; blended programmes combine the two."),
-    ("How long are the programmes?", "From half a day to five days. Longer programmes can run as several sessions over a few weeks, so people can practise at work between them."),
-    (f"Where in {COUNTRY} do you deliver?", f"Onsite in {len(CITIES)} cities across {COUNTRY}, including {', '.join(CITIES[:5])}, {', '.join(CITIES[5:9])} and {CITIES[11]}, or live online wherever your teams work.")]),
-    ("people", "orange", "Enrolment &amp; Organisational Setup", [
-    ("How do we choose the right course?", "Tell us about your team, your goals and the challenges you see. We’ll recommend the course, level and format that fit, so you don’t need a training brief to start."),
-    ("Can several teams or locations train at once?", "Yes. We can run several groups of the same course, combine onsite and live online participants, or plan a pathway for a whole leadership group.")]),
-    ("gears", "purple", "Customisation &amp; Ongoing Support", [
-    ("Can a course be tailored to our organisation?", "Yes. Every course can be customised: the examples, case studies, role plays and focus areas can reflect your industry, your goals and the challenges your leaders face."),
-    ("What does a programme cost?", "It depends on the format, the number of participants and how much customisation you need. After a short conversation about your goals, we send a tailored proposal.")])]
-assert sum(len(g[3]) for g in GROUPS) == 10 and len(GROUPS[0][3]) + len(GROUPS[2][3]) == 5
-n_ = 0
-def fgroup(i, t, name, qs):
-    global n_
-    out = f'<div class="ml-fg t-{t}"><p class="ml-fg__h">{I(i, t, 32, tint(t))}<b>{name}</b><small>{len(qs)} questions</small></p>'
-    for q, a in qs:
-        n_ += 1
-        out += (f'<details class="ml-faq" name="ml-faq"><summary><span class="ml-faq__q">{q}</span><span class="ml-chev" aria-hidden="true">{L("chev", 20, 2.4)}</span></summary>'
-                f'<div class="ml-faq__a"><p>{a}</p></div></details>')
-    return out + "</div>"
+# ================================================================ §20 FAQ: exactly 10 (Tweaks 2, user 2026-12-16: "Remove the grouping and just show 2 columns with each
+# column having 5 rows"): numbered questions, the mock-up's group order kept, then the "Still have a question?" card band
+# (user: "Turn this into a card band")
+FAQS = [(f"What leadership training courses do you offer in {COUNTRY}?", f"We offer {N} leadership training courses in {COUNTRY}, in {len(AREAS)} areas: leadership foundations, core leadership skills, strategy and transformation, people and culture, and enterprise leadership. Each is available onsite, live online or blended to suit your organisation’s needs."),
+        ("Who are the courses for?", "Anyone who leads people or work: new and aspiring leaders, established managers and team leaders, and senior leaders. Each course is marked Foundation, Intermediate or Advanced, so every group gets the right depth."),
+        ("What topics do the courses cover?", "Communication, influence, delegation, coaching, performance, team leadership, strategy, change, inclusion, and leadership in functions and sectors such as sales, finance, IT, operations, healthcare and education."),
+        ("Do you deliver onsite, online or blended?", "All three. Onsite training runs at your offices or a venue of your choice; live online sessions suit teams in different cities; blended programmes combine the two."),
+        ("How long are the programmes?", "From half a day to five days. Longer programmes can run as several sessions over a few weeks, so people can practise at work between them."),
+        (f"Where in {COUNTRY} do you deliver?", f"Onsite in {len(CITIES)} cities across {COUNTRY}, including {', '.join(CITIES[:5])}, {', '.join(CITIES[5:9])} and {CITIES[11]}, or live online wherever your teams work."),
+        ("How do we choose the right course?", "Tell us about your team, your goals and the challenges you see. We’ll recommend the course, level and format that fit, so you don’t need a training brief to start."),
+        ("Can several teams or locations train at once?", "Yes. We can run several groups of the same course, combine onsite and live online participants, or plan a pathway for a whole leadership group."),
+        ("Can a course be tailored to our organisation?", "Yes. Every course can be customised: the examples, case studies, role plays and focus areas can reflect your industry, your goals and the challenges your leaders face."),
+        ("What does a programme cost?", "It depends on the format, the number of participants and how much customisation you need. After a short conversation about your goals, we send a tailored proposal.")]
+assert len(FAQS) == 10
+def faq(n, q, a):
+    return (f'<details class="ml-faq" name="ml-faq"><summary><span class="ml-faq__n">{n:02d}</span><span class="ml-faq__q">{q}</span><span class="ml-chev" aria-hidden="true">{L("chev", 20, 2.4)}</span></summary>'
+            f'<div class="ml-faq__a"><p>{a}</p></div></details>')
 sec("faq", head("Questions and answers", "FAQ", f"Find answers to common questions about our leadership training courses in {COUNTRY}.")
-    + '<div class="ml-faqs">' + "".join(fgroup(*g) for g in GROUPS) + "</div>"
-    + f'<div class="ml-centre ml-centre--row"><p><b>Still have a question?</b> Our team will help you choose the right course and format for your leaders.</p>{ext(CONTACT, "Ask Us Anything" + L("arrow", 18), "ml-btn")}</div>', "w")
+    + '<div class="ml-faqs">' + "".join('<div class="ml-faqcol">' + "".join(faq(n, q, a) for n, (q, a) in enumerate(FAQS[k:k + 5], k + 1)) + "</div>" for k in (0, 5)) + "</div>"
+    + band("chat", "green", "Still have a question?", "Our team will help you choose the right course and format for your leaders.", "Ask Us Anything", CONTACT), "w")
 
-# ================================================================ §21 CTA (7-s03: green band, copy left, photo right, facts row, 2 buttons; the service strip)
+# ================================================================ §21 CTA (7-s03; Tweaks 2, user 2026-12-16: "Do not turn the CTA to a card. It must be full page width."):
+# a full-width green band, copy left, the photo full-bleed on the right fading into the green, the facts row, 2 buttons;
+# the 4 service points on the band's foot
 cfacts = [("book", f"<b>{N}</b> Leadership Courses"), ("column-chart", "<b>All</b> Levels"), ("monitor", "<b>Onsite</b> or Online"), ("map-pin", f"<b>Delivered</b> across {COUNTRY}")]
-svc = [("headset", "green", "Talk to an Expert", "Get personalised course recommendations."), ("calendar", "blue", "Schedule a Call", "Discuss your training goals and requirements."),
-       ("pen", "purple", "Request a Quote", "Receive a tailored proposal for your organisation."), ("people", "orange", "Train Your Team", "Get your leaders started with a course that fits your needs.")]
-H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-wrap"><div class="ml-cta__box"><div class="ml-cta__copy">
-<p class="ml-eye ml-eye--w">Leadership development in {COUNTRY}</p>
+svc = [("headset", "Talk to an Expert", "Get personalised course recommendations."), ("calendar", "Schedule a Call", "Discuss your training goals and requirements."),
+       ("pen", "Request a Quote", "Receive a tailored proposal for your organisation."), ("people", "Train Your Team", "Get your leaders started with a course that fits.")]
+H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-cta__top"><div class="ml-cta__ph" data-img="IMG-06">{pic("IMG-06", "ml-cta__img")}</div>
+<div class="ml-wrap"><div class="ml-cta__copy"><p class="ml-eye ml-eye--w">Leadership development in {COUNTRY}</p>
 <h2 class="ml-h2">Build Better Leaders in {COUNTRY} with Our Leadership Training Courses</h2>
 <p class="ml-cta__p">Equip your people with the leadership skills, mindset and practical tools to drive business results, strengthen teams and create long-term impact.</p>
 <ul class="ml-cfacts">{"".join(f'<li>{I(i, "sun", 30, GREEN)}<span>{t}</span></li>' for i, t in cfacts)}</ul>
-<div class="ml-btns">{ext(HUB, "Explore Corporate Training Courses" + L("arrow", 18), "ml-btn")}{ext(CONTACT, "Talk to Our Training Advisor", "ml-btn ml-btn--wline")}</div></div>
-<div class="ml-cta__ph" data-img="IMG-06">{pic("IMG-06", "ml-cta__img")}</div></div>
-<ul class="ml-svc">{"".join(f'<li>{I(i, t, 40, "#FDF8EC")}<span><b>{h}</b>{p}</span></li>' for i, t, h, p in svc)}</ul></div></section>''')
+<div class="ml-btns">{ext(HUB, "Explore Corporate Training Courses" + L("arrow", 18), "ml-btn")}{ext(CONTACT, "Talk to Our Training Advisor", "ml-btn ml-btn--wline")}</div></div></div></div>
+<div class="ml-cta__foot"><div class="ml-wrap"><ul class="ml-svc">{"".join(f'<li>{I(i, "sun", 34, "#0D4D3C")}<span><b>{h}</b>{p}</span></li>' for i, h, p in svc)}</ul></div></div></section>''')
 ORDER = [re.search(r'id="ml-(\w+)"', h).group(1) for h in H]
 assert ORDER == ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
                  "delivery", "formats", "custom", "facilitators", "testimonials", "practice", "insights", "related", "faq", "cta"], ORDER
@@ -616,25 +628,36 @@ NG = r"""
 .ml-page .ml-facts b{display:block;font-size:16px;color:#05060A}
 .ml-page .ml-facts li>span:last-child{font-size:15px;line-height:1.5;color:#374151}
 .ml-page .ml-more{margin:26px 0 0;text-align:center}
-/* §3 problems */
-.ml-page .ml-prob{display:flex;gap:16px;align-items:flex-start}
-.ml-page .ml-prob>div{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
-.ml-page .ml-prob p{flex:1}
-.ml-page .ml-prob h3{margin-top:10px!important}
-.ml-page .ml-prob p{margin-bottom:14px!important}
+/* §3 problems (Tweaks 2: slim course footer, 2-line descriptions, rows aligned) */
+.ml-page .ml-probs>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.ml-page .ml-prob{padding:0;overflow:hidden}
+.ml-page .ml-prob__top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 0}
+.ml-page .ml-prob h3{margin:16px 0 0!important;padding:0 24px;font-size:19px!important}
+.ml-page .ml-prob>p{margin:8px 0 18px;padding:0 24px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ml-page .ml-prob__c{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:#FAFBF9;color:inherit;transition:background-color .2s ease}
+.ml-page .ml-prob__c:hover{background:var(--t)}
+.ml-page .ml-prob__l{flex:1;min-width:0;display:flex;flex-direction:column}
+.ml-page .ml-prob__l small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+.ml-page .ml-prob__l b{font-size:15px;color:var(--pbt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-page .ml-prob__go{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pb);color:var(--pbt);transition:background-color .2s ease,color .2s ease}
+.ml-page .ml-prob__c:hover .ml-prob__go{background:var(--pbt);color:#fff}
 /* card band */
 .ml-page .ml-band{display:flex;align-items:center;gap:20px;margin-top:34px;padding:20px 26px;border-radius:16px;background:linear-gradient(90deg,#FDF2DB,#FEF7E6);border:1px solid #F6E2B0}
 .ml-page .ml-band__t{flex:1;display:flex;flex-direction:column;gap:2px}
 .ml-page .ml-band__t b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:21px;color:#05060A}
 .ml-page .ml-band__t span{color:#374151;font-size:16px}
-/* §4 featured */
-.ml-page .ml-feat{display:flex;flex-direction:column;gap:14px;color:inherit}
-.ml-page .ml-feat__top{display:flex;gap:16px;align-items:flex-start}
-.ml-page .ml-feat__top b{display:block;margin-top:8px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px;line-height:1.2;color:#05060A}
-.ml-page .ml-feat__p{font-size:15.5px;line-height:1.55;color:var(--mut);flex:1}
-.ml-page .ml-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#374151}
-.ml-page .ml-meta span{display:inline-flex;align-items:center;gap:6px}
-.ml-page .ml-vpill{align-self:center}
+/* §4 featured (Tweaks 2: Qatar's card in Columbia's colours) */
+.ml-page a.ml-fc{display:flex;flex-direction:column;padding:0;overflow:hidden;color:inherit}
+.ml-page .ml-fc__h{position:relative;display:grid;place-items:center;height:150px;background:radial-gradient(60% 90% at 50% 100%,#fff 0,transparent 70%),var(--t)}
+.ml-page .ml-fc__h svg{width:84px;height:84px;transition:transform .3s ease}
+.ml-page .ml-fc:hover .ml-fc__h svg{transform:translateY(-3px) scale(1.04)}
+.ml-page .ml-fc__h .ml-pill{position:absolute;top:16px;left:18px;background:#fff;box-shadow:0 2px 6px rgba(16,24,40,.08)}
+.ml-page .ml-fc__b{flex:1;display:flex;flex-direction:column;padding:20px 24px 22px}
+.ml-page .ml-fc__b>b{min-height:2.5em;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.25;color:#05060A}
+.ml-page .ml-fc__b>small{margin-top:8px;font-size:15px;line-height:1.5;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.ml-page .ml-fc__f{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.ml-page .ml-fc .ml-go{color:var(--gr);font-size:15px;font-weight:800}
+.ml-page .ml-fc:hover .ml-go{color:#05060A}
 /* §5 catalogue */
 .ml-page .ml-acc{display:flex;flex-direction:column;gap:12px}
 .ml-page .ml-area{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px rgba(16,24,40,.05);overflow:hidden}
@@ -656,22 +679,30 @@ NG = r"""
 .ml-page .ml-cc small{flex:1;font-size:14px;line-height:1.45;color:var(--mut)}
 .ml-page .ml-cc__f{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
 .ml-page .ml-go{display:inline-flex;align-items:center;gap:6px;color:var(--pbt);font-weight:700;font-size:14px}
-/* §6 pathways */
-.ml-page .ml-path{display:flex;flex-direction:column;width:100%;padding:24px;border-radius:16px;background:linear-gradient(180deg,var(--t),#fff 70%);border:1px solid color-mix(in srgb,var(--c) 18%,#fff);box-shadow:0 2px 6px rgba(16,24,40,.05)}
-.ml-page .ml-path__top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.ml-page .ml-path__top h3{font-size:22px!important;margin:0!important}
-.ml-page .ml-path>p{font-size:15.5px;margin:0 0 16px}
-.ml-page .ml-focus{align-self:center;max-width:100%;display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,var(--t));color:#05060A;font-weight:800;font-size:15.5px;margin-bottom:12px}
+/* §6 pathways (Tweaks 2: one level per card, no chips, parts on shared rows; the level ladder) */
+.ml-page .ml-paths>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.ml-page .ml-path{width:100%;padding:24px;border-radius:16px;background:linear-gradient(180deg,var(--t),#fff 72%);border:1px solid color-mix(in srgb,var(--c) 18%,#fff);box-shadow:0 2px 6px rgba(16,24,40,.05)}
+.ml-page .ml-path__top{display:flex;align-items:center;gap:14px}
+.ml-page .ml-path .ml-sq{background:#fff;box-shadow:0 2px 6px rgba(16,24,40,.06)}
+.ml-page .ml-path__top h3{font-size:21px!important;margin:0!important}
+.ml-page .ml-path>p{font-size:15.5px;margin:14px 0 16px}
+.ml-page .ml-focus{justify-self:center;align-self:start;display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,var(--t));color:#05060A;font-weight:800;font-size:15px;margin-bottom:12px}
 .ml-page .ml-path ol{display:flex;flex-direction:column}
-.ml-page .ml-path ol li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--c) 15%,#fff)}
+.ml-page .ml-path ol li{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid color-mix(in srgb,var(--c) 15%,#fff)}
 .ml-page .ml-num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--t);color:color-mix(in srgb,var(--c) 70%,#000);font-weight:800;font-size:14px}
-.ml-page .ml-path__c{flex:1;color:#05060A;font-weight:600;font-size:15.5px;line-height:1.35}
-.ml-page .ml-path__c:hover{color:var(--gr);text-decoration:underline}
-.ml-page .ml-legend{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:26px;padding:16px 24px;border-radius:14px;background:var(--cream);border:1px solid #F3E6C2}
-.ml-page .ml-legend>b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;color:#05060A;padding-right:22px;border-right:1px solid #E5D6AE}
-.ml-page .ml-legend ul{display:flex;flex-wrap:wrap;gap:10px 28px}
-.ml-page .ml-legend li{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#374151}
-.ml-page .ml-legend li b{color:#05060A}
+.ml-page .ml-path__c{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#05060A;font-weight:600;font-size:15.5px;line-height:1.35}
+.ml-page .ml-path__c svg{flex:none;color:var(--c);transition:transform .2s ease}
+.ml-page .ml-path__c:hover{color:var(--gr)}
+.ml-page .ml-path__c:hover svg{transform:translateX(3px)}
+.ml-page .ml-ladder{display:grid;grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:26px;padding:20px 24px;border-radius:16px;background:var(--cream);border:1px solid #F3E6C2}
+.ml-page .ml-ladder__h{display:flex;flex-direction:column;justify-content:center;margin:0}
+.ml-page .ml-ladder__h b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:19px;color:#05060A}
+.ml-page .ml-ladder__h span{font-size:14px;color:#4B5563}
+.ml-page .ml-ladder ol{display:contents}
+.ml-page .ml-ladder li{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #F0E4C4;border-left:4px solid var(--c)}
+.ml-page .ml-ladder li+li::before{content:"";position:absolute;left:-16px;top:50%;width:9px;height:9px;border-top:2.5px solid #C9B98F;border-right:2.5px solid #C9B98F;transform:translateY(-50%) rotate(45deg)}
+.ml-page .ml-ladder li b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16px;color:#05060A}
+.ml-page .ml-ladder li span:last-child{font-size:14px;line-height:1.4;color:#4B5563}
 /* §7 compare */
 .ml-page .ml-cmp{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px rgba(16,24,40,.05);overflow:hidden}
 .ml-page .ml-cmp table{width:100%;border-collapse:separate;border-spacing:0;margin:0;table-layout:fixed}
@@ -715,11 +746,15 @@ NG = r"""
 .ml-page .ml-skill:hover{transform:translateY(-3px);box-shadow:0 14px 26px -14px color-mix(in srgb,var(--c) 55%,transparent)}
 .ml-page .ml-skill p{margin:0 0 10px;font-size:15px;color:#374151}
 .ml-page .ml-skill .ml-chip{background:#fff}
-/* §10 applications */
-.ml-page .ml-app,.ml-page .ml-loc{flex-direction:column}
+/* §10 applications (Tweaks 2: tick lists on one line, aligned across a row) */
+.ml-page .ml-loc{flex-direction:column}
+.ml-page .ml-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#374151}
+.ml-page .ml-meta span{display:inline-flex;align-items:center;gap:6px}
+.ml-page .ml-apps>li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
 .ml-page .ml-app__top{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
-.ml-page .ml-app .ml-ticks{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.ml-page .ml-app .ml-ticks{align-self:end;padding-top:14px;border-top:1px solid var(--line)}
 .ml-page .ml-app .ml-ticks li{font-size:14.5px}
+.ml-page .ml-app .ml-ticks span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* §11 local */
 .ml-page .ml-loc h3{margin-top:14px!important}
 .ml-page .ml-locrow{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
@@ -730,18 +765,37 @@ NG = r"""
 .ml-page .ml-fact b{font-size:44px;line-height:1}
 .ml-page .ml-fact--g{background:var(--gr)}.ml-page .ml-fact--g span{color:#fff}
 .ml-page .ml-fact--y{background:var(--yl)}.ml-page .ml-fact--y span{color:#05060A}
-/* §13 formats */
-.ml-page .ml-fmts{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:22px;align-items:start}
+/* §12 delivery (Tweaks 2: a timeline across the width, the expect panel full width) */
+.ml-page .ml-tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.ml-page .ml-tl li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ml-page .ml-tl li+li::before{content:"";position:absolute;top:19px;right:calc(50% + 26px);width:calc(100% - 30px);height:2px;background:repeating-linear-gradient(90deg,#C8D3C9 0 6px,transparent 6px 12px)}
+.ml-page .ml-tl__n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;box-shadow:0 0 0 6px #fff,0 0 0 7px color-mix(in srgb,var(--c) 30%,#fff)}
+.ml-page .ml-tl .ml-sq{margin-top:6px}
+.ml-page .ml-tl h3{font-size:18px!important;margin:4px 0 0!important}
+.ml-page .ml-tl p{margin:0;font-size:15px;line-height:1.5;max-width:30ch}
+.ml-page .ml-exp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:28px;align-items:center;margin-top:40px;padding:26px 30px;border-radius:16px;background:var(--mint);border:1px solid #CFE3D2}
+.ml-page .ml-exp__h{display:flex;align-items:center;gap:14px;margin:0}
+.ml-page .ml-exp__h b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:21px;color:#05060A}
+.ml-page .ml-exp__h span:last-child{font-size:14.5px;color:#4B5563}
+.ml-page .ml-exp .ml-ticks{display:block;columns:2;column-gap:32px}
+.ml-page .ml-exp .ml-ticks li{break-inside:avoid;margin:0 0 10px}
+/* §13 formats (Tweaks 2: the table across the width, the glance strip under it) */
 .ml-page .ml-fmt{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px rgba(16,24,40,.05);overflow:hidden}
 .ml-page .ml-fmt table{width:100%;border-collapse:collapse;margin:0}
-.ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:13px 16px;text-align:left;vertical-align:middle;border:0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4;color:#374151;background:transparent}
+.ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:15px 18px;text-align:left;vertical-align:middle;border:0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4;color:#374151;background:transparent}
 .ml-page .ml-fmt thead th{background:#E3EEE3;color:#05060A;font-weight:800;font-size:15px}
-.ml-page .ml-fmt tbody th{color:#05060A;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16.5px;width:24%}
+.ml-page .ml-fmt tbody th{color:#05060A;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16.5px;white-space:nowrap}
 .ml-page .ml-fmt tbody tr:last-child th,.ml-page .ml-fmt tbody tr:last-child td{border-bottom:0}
+.ml-page .ml-fmt tbody tr:hover th,.ml-page .ml-fmt tbody tr:hover td{background:#FAFBF8}
 .ml-page .ml-fmt td:nth-child(2){white-space:nowrap;color:#05060A;font-weight:600}
-.ml-page .ml-dl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.ml-page .ml-dl span{padding:1px 7px;border-radius:6px;background:#F1F3EF;color:#4B5563;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:12.5px}
-.ml-page .ml-glance{padding:24px;border-radius:16px;background:var(--mint);border:1px solid #CFE3D2}
+.ml-page .ml-dl{display:flex;flex-wrap:wrap;gap:4px}
+.ml-page .ml-dl span{padding:2px 8px;border-radius:6px;background:#F1F3EF;color:#4B5563;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:12.5px}
+.ml-page .ml-glance{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px;padding:22px 26px;border-radius:16px;background:var(--mint);border:1px solid #CFE3D2}
+.ml-page .ml-glance__h{display:flex;align-items:center;gap:14px;margin:0}
+.ml-page .ml-glance__h b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.25;color:#05060A}
+.ml-page .ml-glance ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ml-page .ml-glance li{display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.45;color:#1F2937}
+.ml-page .ml-glance li+li{padding-left:18px;border-left:1px solid #CFE3D2}
 /* §14 custom */
 .ml-page .ml-std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .ml-page .ml-list{border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(16,24,40,.05);overflow:hidden}
@@ -754,8 +808,9 @@ NG = r"""
 .ml-page .ml-five li+li{border-left:1px solid #D8DAD4}
 .ml-page .ml-five b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:17px;color:#05060A}
 .ml-page .ml-five span{font-size:14.5px;line-height:1.45;color:#374151}
-/* §15 facilitators */
+/* §15 facilitators (Tweaks 2: 2-line descriptions) */
 .ml-page .ml-fac{display:flex;gap:16px;align-items:flex-start}
+.ml-page .ml-fac p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ml-page .ml-strip{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 0 0;padding:16px 24px;border-radius:16px;background:#FDF2DB;border:1px solid #F6E2B0;color:#05060A;font-size:17.5px;font-weight:600;text-align:left}
 .ml-page .ml-strip svg{padding-right:14px;border-right:2px solid #F0C75A;box-sizing:content-box}
 /* §16 testimonials */
@@ -766,67 +821,65 @@ NG = r"""
 .ml-page .ml-quote__by{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .ml-page .ml-quote__by img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px}
 .ml-page .ml-quote__by b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;color:#05060A;font-size:16.5px;line-height:1.3}
-/* §17 practice */
+/* §17 practice (Tweaks 2: Style D icon headers instead of photos) */
 .ml-page .ml-case{display:flex;flex-direction:column;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 6px rgba(16,24,40,.05);transition:transform .25s ease,box-shadow .25s ease}
 .ml-page .ml-case:hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px rgba(16,24,40,.28)}
-.ml-page .ml-case__ph{position:relative;aspect-ratio:5/2}
-.ml-page .ml-case__ph picture,.ml-page .ml-case__img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.ml-page .ml-case__b{flex:1;padding:18px 22px 6px}
-.ml-page .ml-case__tag{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:8px;background:var(--t);color:#05060A;font-weight:700;font-size:13.5px}
-.ml-page .ml-case h3{font-size:20px!important}
+.ml-page .ml-case__h{position:relative;display:grid;place-items:center;height:140px;background:radial-gradient(60% 90% at 50% 100%,#fff 0,transparent 70%),var(--t)}
+.ml-page .ml-case__h .ml-pill{position:absolute;top:16px;left:18px;background:#fff;box-shadow:0 2px 6px rgba(16,24,40,.08)}
+.ml-page .ml-case__b{flex:1;padding:20px 22px 6px}
+.ml-page .ml-case h3{font-size:20px!important;min-height:2.5em}
 .ml-page .ml-case dl{margin:12px 0 0;display:flex;flex-direction:column;gap:8px}
 .ml-page .ml-case dl div{display:grid;grid-template-columns:96px 1fr;gap:8px}
 .ml-page .ml-case dt{font-weight:700;color:#05060A;font-size:14px}
 .ml-page .ml-case dd{margin:0;font-size:14.5px;line-height:1.45;color:#374151}
-.ml-page .ml-case__f{display:grid;grid-template-columns:1fr 1fr;margin:14px 14px 14px;border-radius:12px;background:var(--t)}
+.ml-page .ml-case__f{display:grid;grid-template-columns:1fr 1fr;margin:14px;border-radius:12px;background:var(--t)}
 .ml-page .ml-case__f li{display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#05060A;line-height:1.3}
 .ml-page .ml-case__f li+li{border-left:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
 /* §18 insights */
 .ml-page .ml-ins{display:flex;flex-direction:column;gap:8px;padding:20px;border-top:4px solid var(--c)}
 .ml-page .ml-ins h3{font-size:17.5px!important;margin-top:6px!important}
 .ml-page .ml-ins p{font-size:14.5px}
-/* §19 related */
-.ml-page .ml-rel{display:flex;align-items:center;gap:16px;color:inherit;padding:20px 22px}
-.ml-page .ml-rel__ic{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:14px;background:var(--t)}
-.ml-page .ml-rel>span:nth-child(2){flex:1}
-.ml-page .ml-rel b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:17.5px;color:#05060A;line-height:1.25;margin-bottom:4px}
-.ml-page .ml-rel small{display:block;font-size:14.5px;line-height:1.45;color:var(--mut)}
-.ml-page .ml-rel__go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E3EEE3;color:#05060A;transition:background .2s ease}
-.ml-page .ml-rel:hover .ml-rel__go{background:var(--yl)}
-/* §20 FAQ: a 2 × 2 grid of the 4 groups = two columns of five */
-.ml-page .ml-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.ml-page .ml-fg{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px rgba(16,24,40,.05);overflow:hidden}
-.ml-page .ml-fg__h{display:flex;align-items:center;gap:12px;margin:0;padding:14px 20px;background:var(--t)}
-.ml-page .ml-fg__h b{flex:1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;color:#05060A;line-height:1.25}
-.ml-page .ml-fg__h small{font-size:13.5px;color:#4B5563;white-space:nowrap}
-.ml-page .ml-faq{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:#fff}
-.ml-page .ml-faq summary{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 20px;cursor:pointer;list-style:none}
+/* §19 related (Tweaks 2: one fixed card size) */
+.ml-page a.ml-rel{display:flex;flex-direction:column;gap:6px;height:196px;padding:22px;color:inherit}
+.ml-page .ml-rel__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ml-page .ml-rel__go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--t);color:color-mix(in srgb,var(--c) 70%,#000);transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.ml-page .ml-rel:hover .ml-rel__go{background:var(--c);color:#fff;transform:translateX(2px)}
+.ml-page .ml-rel b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:17.5px;color:#05060A;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-page .ml-rel small{font-size:14.5px;line-height:1.5;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* §20 FAQ (Tweaks 2: two columns of five, no groups) */
+.ml-page .ml-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;align-items:start}
+.ml-page .ml-faqcol{display:flex;flex-direction:column;gap:14px}
+.ml-page .ml-faq{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px rgba(16,24,40,.04);overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
+.ml-page .ml-faq[open]{border-color:#BFDCC4;box-shadow:0 14px 28px -18px rgba(10,69,53,.4)}
+.ml-page .ml-faq summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 20px;cursor:pointer;list-style:none}
 .ml-page .ml-faq summary::-webkit-details-marker{display:none}
 .ml-page .ml-faq summary:focus-visible{outline:3px solid var(--yl);outline-offset:-3px}
+.ml-page .ml-faq__n{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#E3EEE3;color:var(--gr);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:14px}
+.ml-page .ml-faq[open] .ml-faq__n{background:var(--gr);color:#fff}
 .ml-page .ml-faq__q{flex:1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16.5px;color:#05060A;line-height:1.35}
 .ml-page .ml-faq[open] .ml-chev{transform:rotate(180deg)}
-.ml-page .ml-faq[open] summary{background:#FAFBF8}
-.ml-page .ml-faq__a{padding:2px 20px 18px}
+.ml-page .ml-faq__a{padding:0 20px 18px 68px}
 .ml-page .ml-faq__a p{margin:0;font-size:15.5px;line-height:1.6;color:#374151}
-/* §21 CTA */
-.ml-page .ml-cta{padding:56px 0 76px;background:#fff;scroll-margin-top:80px}
-.ml-page .ml-cta__box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--gr);background-image:radial-gradient(ellipse at 0 0,#0E5A45,transparent 60%)}
-.ml-page .ml-cta__copy{padding:46px 44px}
-.ml-page .ml-cta h2.ml-h2{color:#fff!important;text-transform:none!important;font-size:clamp(28px,2.6cqi,38px)!important}
+/* §21 CTA (Tweaks 2: a full-width band, not a card) */
+.ml-page .ml-cta{background:var(--gr);background-image:radial-gradient(ellipse at 0 0,#0E5A45,transparent 55%);scroll-margin-top:80px}
+.ml-page .ml-cta__top{position:relative;overflow:hidden;padding:72px 0}
+.ml-page .ml-cta__ph{position:absolute;top:0;right:0;bottom:0;width:46%}
+.ml-page .ml-cta__ph picture,.ml-page .ml-cta__img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.ml-page .ml-cta__copy{position:relative;z-index:1;max-width:min(640px,calc(56cqi - max(32px,(100cqi - 1240px)/2 + 32px)))}
+.ml-page .ml-cta h2.ml-h2{color:#fff!important;text-transform:none!important;font-size:clamp(28px,2.8cqi,40px)!important}
 .ml-page .ml-cta__p{margin:0;color:rgba(255,255,255,.9);font-size:17.5px}
 .ml-page .ml-cfacts{display:flex;flex-wrap:wrap;gap:12px 0;margin-top:24px}
-.ml-page .ml-cfacts li{display:flex;align-items:center;gap:9px;padding:0 13px;color:#fff;font-size:14px;line-height:1.3}
+.ml-page .ml-cfacts li{display:flex;align-items:center;gap:9px;padding:0 16px;color:#fff;font-size:14px;line-height:1.3}
 .ml-page .ml-cfacts li:first-child{padding-left:0}
 .ml-page .ml-cfacts li+li{border-left:1px solid rgba(255,255,255,.3)}
 .ml-page .ml-cfacts b{display:block;font-size:16px}
-.ml-page .ml-cta__ph{position:relative;min-height:380px}
-.ml-page .ml-cta__ph::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:-1px;width:14%;background:var(--gr);border-bottom-right-radius:100% 100%}
-.ml-page .ml-cta__ph picture,.ml-page .ml-cta__img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.ml-page .ml-svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;padding:20px 8px;border-radius:16px;background:var(--cream);border:1px solid #F3E6C2}
-.ml-page .ml-svc li{display:flex;align-items:center;gap:14px;padding:4px 18px}
-.ml-page .ml-svc li+li{border-left:1px solid #E5D6AE}
-.ml-page .ml-svc b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16.5px;color:#05060A}
-.ml-page .ml-svc span{font-size:14px;line-height:1.4;color:#4B5563}
+.ml-page .ml-cta__foot{position:relative;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.14)}
+.ml-page .ml-svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0}
+.ml-page .ml-svc li{display:flex;align-items:center;gap:14px;padding:4px 20px}
+.ml-page .ml-svc li:first-child{padding-left:0}
+.ml-page .ml-svc li+li{border-left:1px solid rgba(255,255,255,.18)}
+.ml-page .ml-svc b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16.5px;color:#fff}
+.ml-page .ml-svc span{font-size:14px;line-height:1.4;color:rgba(255,255,255,.8)}
 /* widths */
 @container (max-width:1180px){
  .ml-page .ml-ccs,.ml-page .ml-g5{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -920,6 +973,55 @@ NG = r"""
  .ml-page .ml-facts li{padding:14px}
 }
 @container (max-width:420px){.ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}.ml-page .ml-sq{width:44px;height:44px}}
+/* Tweaks 2: one-line facts (§2), 2-line five-point strip (§14) */
+.ml-page .ml-facts b,.ml-page .ml-facts li>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-page .ml-facts li>span:last-child{min-width:0;display:flex;flex-direction:column}
+.ml-page .ml-five span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Tweaks 2: narrower widths */
+@container (max-width:1180px){
+ .ml-page .ml-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ml-page .ml-ladder__h{grid-column:1/-1}
+ .ml-page .ml-glance{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-exp{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-svc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ .ml-page .ml-svc li:nth-child(3){border-left:0;padding-left:0}
+}
+@container (max-width:1000px){
+ .ml-page .ml-tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+ .ml-page .ml-tl li:nth-child(4)::before{display:none}
+ .ml-page .ml-glance ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-page .ml-glance li:nth-child(3){border-left:0;padding-left:0}
+ .ml-page .ml-fmt{overflow-x:auto}
+ .ml-page .ml-fmt table{min-width:760px}
+ .ml-page .ml-cta__ph{width:40%;min-height:0}
+ .ml-page .ml-cta__copy{max-width:62%}
+}
+@container (max-width:767px){
+ .ml-page .ml-probs>li,.ml-page .ml-paths>li,.ml-page .ml-apps>li{grid-row:auto;display:flex;flex-direction:column}
+ .ml-page .ml-app .ml-ticks{margin-top:auto}
+ .ml-page .ml-ladder{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ml-page .ml-ladder li+li::before{display:none}
+ .ml-page .ml-tl{grid-template-columns:minmax(0,1fr);row-gap:22px}
+ .ml-page .ml-tl li{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;column-gap:14px}
+ .ml-page .ml-tl li::before{display:none}
+ .ml-page .ml-tl .ml-sq{display:none}
+ .ml-page .ml-tl h3{margin:0!important}
+ .ml-page .ml-tl p{flex-basis:100%;max-width:none;padding-left:54px}
+ .ml-page .ml-exp{padding:20px}
+ .ml-page .ml-exp .ml-ticks{columns:1}
+ .ml-page .ml-glance ul{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ml-page .ml-glance li+li{border-left:0;padding-left:0}
+ .ml-page .ml-glance{padding:20px}
+ .ml-page .ml-faqs{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-faq__a{padding-left:20px}
+ .ml-page a.ml-rel{height:auto}
+ .ml-page .ml-cta__top{padding:48px 0}
+ .ml-page .ml-cta__copy{max-width:none;padding:0}
+ .ml-page .ml-svc{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-svc li:nth-child(n){border-left:0;padding-left:0}
+ .ml-page .ml-facts b,.ml-page .ml-facts li>span:last-child{white-space:normal}
+ .ml-page .ml-prob__l b,.ml-page .ml-rel b{white-space:normal}
+}
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-card:hover,.ml-page .ml-tile:hover,.ml-page .ml-skill:hover,.ml-page .ml-case:hover{transform:none}}
 """
 

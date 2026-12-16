@@ -29,8 +29,7 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
   "View Course →" as a pale-blue pill (`#DBEBFC`, blue text) on the featured cards, as drawn.
 - **Card bands (§3, §8, §13; U39):** §3 and §13: pale yellow `#FDF2DB` strips with a yellow icon, bold title, line and a
   yellow button right (as drawn); §8: the deep-green band with a yellow diagonal into the photo (BG-01).
-- **CTA (§21):** deep-green band, copy left, photo right (IMG-06), facts row with icons, yellow + white outline buttons,
-  the 4 service points in a pale strip under it.
+- **CTA (§21):** a full-width deep-green band (not a card: Tweaks 2 (user, 2026-12-16)), copy left, photo right fading into the green, facts row with icons, yellow + white outline buttons, the 4 service points on the band's foot.
 - **Dropped:** all statistics, the stars and ratings, portraits, the brochure band, the case-study result tiles, the
   "Read the Article" links, the logo / top bar and the mock-up footer, section numbers.
 
@@ -39,25 +38,25 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 |---|---|---|
 | 1 hero | 1-s01 | green panel left (the user's drawn edge, Tweaks 1), photo right, Qatar's white fact strip straddling the foot |
 | 2 what | 1-s02 → Qatar | Tweaks 1 (user: "follow the style of Qatar's but adapt to Columbia"): copy left, 2 × 2 white capability cards right (tinted icon square), the facts panel (3 × 2 mini-cards, white-to-mint gradient, green-to-yellow top line), centred link |
-| 3 problems | 1-s03/04 | 6 white cards 3-up: big coloured icon, tag pill, bold question, line, pale-blue course link pill; pale-yellow band |
-| 4 featured | 2-s01 | 6 white cards 3-up: icon left, tag pill, title, line, meta row, centred "View Course" pill |
+| 3 problems | 1-s03/04 → T2 | 6 white cards 3-up: icon square + tag pill on top, question, a 2-line description, a slim footer (RECOMMENDED COURSE + the course name on one line + a round arrow); rows aligned (subgrid); pale-yellow band (Tweaks 2 (user, 2026-12-16)) |
+| 4 featured | 2-s01 → T2 | Qatar's card: a tinted header with a large Style D icon and the area pill, the title (2-line slot), a 2-line description, a hairline, level · audience, "View Course →" (Tweaks 2 (user, 2026-12-16): "Redesign the look of the card") |
 | 5 catalogue | 2-s02 | accordion: open area on mint with 4 course cards; closed rows white with icon, name, green count pill, chevron |
-| 6 pathways | 2-s03 | 3 tinted cards (green / blue / pink), level pill, 3 numbered rows; the legend bar under them |
+| 6 pathways | 2-s03 → T2 | 3 tinted cards, parts on shared rows (subgrid), 3 numbered courses **of the card's own level**, no level chips (Tweaks 2 (user, 2026-12-16)); the level ladder under them (title left, 3 level steps with arrows) |
 | 7 compare | 3-s01 | table: tinted column heads with icons, row labels left, chip row, stacked cards on phones |
 | 8 journey | 3-s02 | 5 tinted step cards with numbered circles and chevrons + Outcomes panel; green band with photo |
 | 9 skills | 3-s03 | 6 tinted cards 3-up, icon left |
-| 10 applications | 4-s01 | 6 white cards 3-up, icon + title + line + 3 green ticks; centred yellow button |
+| 10 applications | 4-s01 → T2 | 6 white cards 3-up, icon square + title + line; the 3 ticks start on one line across a row and each tick is one line (Tweaks 2 (user, 2026-12-16)); centred yellow button |
 | 11 local | 4-s02 | 4 white cards; a wide photo strip + 2 fact tiles (green, yellow) |
-| 12 delivery | 4-s03 | 5 step cards with numbered circles and chevrons + "What You Can Expect" panel |
-| 13 formats | 5-s01 | table with pastel benefit pills + "at a glance" panel; pale-yellow band |
+| 12 delivery | 4-s03 → T2 | a timeline across the width (numbered dots on a dashed line, icon square, title, line), then "What You Can Expect" as a full-width mint panel, the 7 ticks in two columns (Tweaks 2 (user, 2026-12-16)) |
+| 13 formats | 5-s01 → T2 | the table across the width (Format · Duration · Best For · Delivery · Key Benefit), the "at a glance" points as a full-width strip of 4 under it (Tweaks 2 (user, 2026-12-16)); pale-yellow band |
 | 14 custom | 5-s02 | 2 lists (green head / orange head) + a 5-point strip with dividers; centred button |
-| 15 facilitators | 5-s03/04 | 6 white cards 3-up, icon left; pale-yellow line strip |
+| 15 facilitators | 5-s03/04 | 6 white cards 3-up, icon square left, 2-line descriptions (Tweaks 2 (user, 2026-12-16)); pale-yellow line strip |
 | 16 testimonials | 6-s01 | 3 quote cards with coloured quote marks and tinted borders; logo + organisation; centred yellow button |
-| 17 practice | 6-s02 | 3 cards, photo head, tinted pill, title, text, a tinted facts foot |
+| 17 practice | 6-s02 → T2 | 3 cards with a tinted Style D icon header (no photos: Tweaks 2 (user, 2026-12-16), "Use SVG icons instead for all cards") + the "Example programme" pill, title, a 3-row table, a tinted facts foot |
 | 18 insights | 6-s03 | 5 small cards 5-up, coloured icon, title, line (no links) |
-| 19 related | 7-s01 | 6 white cards 3-up, tinted icon square, title, line, chevron circle |
-| 20 FAQ | 7-s02 | two columns of five (the product's FAQ), group order from the mock-up |
-| 21 CTA | 7-s03 | green band + photo, facts row, 2 buttons, service strip |
+| 19 related | 7-s01 → T2 | 6 white cards 3-up, **one fixed size** (Tweaks 2 (user, 2026-12-16)): icon square and round arrow on top, title on one line, a 2-line description |
+| 20 FAQ | 7-s02 → T2 | two columns of five numbered questions, **no group heads** (Tweaks 2 (user, 2026-12-16)), then the "Still have a question?" card band |
+| 21 CTA | 7-s03 → T2 | a **full-width** green band, not a card (Tweaks 2 (user, 2026-12-16)): copy left, the photo full-bleed right fading into the green, facts row, 2 buttons; the 4 service points on the band's darker foot |
 
 ## Build values (read by `build-page.py`)
 From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-12-16): background `#F9F9F8` (72 %), mint

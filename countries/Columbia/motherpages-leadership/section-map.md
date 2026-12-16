@@ -39,9 +39,7 @@ description and keyphrase (open question 10).
 | IMG-01 | §1 hero, right (the green panel's curve cuts into it) | ~4:3 | a woman facilitator presenting at a flip chart to colleagues round a table, Medellín towers and green hills through the window (no writing on the chart in the final) | 9913 |
 | BG-01 | §8 band "From knowledge to capability", right part behind a yellow diagonal | ~4:1 | Medellín towers among trees, green mountains, a church tower | 9920 |
 | IMG-02 | §11, wide strip left of the 2 fact tiles | ~3:1 | Medellín skyline across the valley, green mountains | 9909 |
-| IMG-03 | §17 card 1 head | ~5:2 | Medellín towers and hills | 9920 |
-| IMG-04 | §17 card 2 head | ~5:2 | Cartagena's old town: yellow cathedral dome, colourful colonial houses, the sea and towers beyond | 9910 |
-| IMG-05 | §17 card 3 head | ~5:2 | Bogotá towers below green mountains | 9909 |
+| ~~IMG-03…05~~ | §17 card heads | – | dropped in Tweaks 2 (user, 2026-12-16: "Use SVG icons instead for all cards"): Style D icon headers | – |
 | IMG-06 | §21 CTA, right part of the green band | ~4:3 | the hero's scene again in the mock-up: a new photo, a facilitator with a small group, a city view (no writing) | 9906 |
 
 The mock-up's brochure band photo goes with the band (Q8).
@@ -80,7 +78,7 @@ mock-up's **accordion** with its 5 areas, real counts: Leadership Foundations 9 
 Transformation 10 · People & Culture 6 · Enterprise Leadership 11 (`course-catalogue.md`, Q11). First open, one at a
 time; course cards 4-up (name, line, level chip, "View course →"; no module or hour counts).
 
-**§6 Who it's for and where to start** (`ml-pathways`, 2-s03) · the mock-up's 3 tinted cards and copy, 3 numbered real
+**§6 Who it's for and where to start** (Tweaks 2, 2026-12-16: each card lists 3 courses of its own level, no level chips: Foundation: Foundations of Leadership · Transitioning to Leadership · Leadership Skills for New Managers; Intermediate: Coaching and Mentoring Skills · Leading High-Performance Teams · Change Management and Leadership; Advanced: Strategic Leadership · Transformational Leadership · Leadership in Digital Transformation; the text below is the Stage 1 plan) (`ml-pathways`, 2-s03) · the mock-up's 3 tinted cards and copy, 3 numbered real
 courses each, level chips from the catalogue: **New & Aspiring Leaders** (Foundation Focus): Foundations of Leadership ·
 Leadership Communication · Inclusive Leadership · **Established Managers** (Intermediate Focus): Change Management and
 Leadership · Coaching and Mentoring Skills · Leading High-Performance Teams · **Senior Leaders** (Advanced Focus):
@@ -158,7 +156,7 @@ Coaching Skills** · Executive Leadership → **Strategy Tools Skills** · Team 
 Transformation → **Problem Solving Skills** (no change category) · High-Potential Talent → **Career Skills** (Q7) ·
 **brochure band dropped** (no PDF, Q8).
 
-**§20 FAQ** (`ml-faq`, 7-s02) · 10, closed on load, one open at a time, **two columns of five**; the mock-up's 4 groups set
+**§20 FAQ** (Tweaks 2, 2026-12-16: no group heads; two columns of five, the order below; "Still have a question?" is a card band) (`ml-faq`, 7-s02) · 10, closed on load, one open at a time, **two columns of five**; the mock-up's 4 groups set
 the order (16 → 10): **Course & programme information** What leadership training courses do you offer in Colombia? (the
 mock-up's answer, with "44 courses in 5 areas") · Who are the courses for? · What topics do they cover? **Delivery,
 format & scheduling** Do you deliver onsite, online or blended? · How long are the programmes? (half a day to 5 days) ·
@@ -167,7 +165,7 @@ choose the right course? · Can several teams or locations train at once? **Cust
 be tailored to our organisation? · What does a programme cost? (depends on format, numbers and customisation; no prices;
 a proposal after a short conversation) · centred row "Still have a question?" + **Ask Us Anything** → Contact page.
 
-**§21 Build better leaders across your organisation** (`ml-cta`, 7-s03) · green band, copy left, IMG-06 right · H2 "Build
+**§21 Build better leaders across your organisation** (Tweaks 2, 2026-12-16: a full-width band, not a card) (`ml-cta`, 7-s03) · green band, copy left, IMG-06 right · H2 "Build
 Better Leaders in Colombia with Our Leadership Training Courses" + line (mock-up) · facts row: 1,000+ organisations, 30+
 courses (wrong: 44), 4.8/5 rating **replaced** by **44 Leadership Courses** · **All Levels** · **Onsite or Online** ·
 Trusted in Colombia → **Delivered across Colombia** (Q3) · **Explore Corporate Training Courses** (yellow) → hub 58 (the
