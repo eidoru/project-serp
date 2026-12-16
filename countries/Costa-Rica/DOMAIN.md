@@ -79,7 +79,7 @@ None: no category pages, and the corporate hub 176 has no tabs or anchors (2026-
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | signed off 2026-12-16 |
+| Status | built 2026-12-16 (live, pushed) |
 | Page title (= H1) | Leadership Training Courses in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/leadership-training-courses-in-costa-rica/ |
 | Live post ID | **7330** (publish, title "Leadership Training Courses in Costa Rica", slug `leadership-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-11-30, 14 revisions, rawSha `3485c05c2354718c`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-16); never edited until the user says "push to live" |
@@ -88,7 +88,7 @@ None: no category pages, and the corporate hub 176 has no tabs or anchors (2026-
 | Draft post ID | **11209** (Draft, slug `leadership-training-courses-in-costa-rica-draft`, template `elementor_header_footer`, Astra meta from 7330; one HTML widget, no form; Yoast title / description / keyphrase / breadcrumb set by `kti.seoMeta`) (2026-12-16) |
 | Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=11209&action=edit |
 | Draft preview URL | https://costarica.knowlesti.com/?page_id=11209&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-16**, Push 1: draft 11209 sha `f686ac88ade42357` → live 7330 (rawSha `3485c05c2354718c` → `f686ac88ade42357`); Yoast description + keyphrase set by `kti.seoMeta`, the live page keeps its own (empty) Yoast title; draft 11209 kept as the working copy |
 | Enquiry form ID | none: the page has no form (LEADERSHIP-PAGE.md → Form, user 2026-12-14); its enquiry buttons go to the Contact page https://costarica.knowlesti.com/contact/ |
 | Leadership courses | **42** linked on the live page 7330 (its text says 44), every link 200 with content (`kti.siteCheck`, 2026-12-16) → `motherpages-leadership/course-catalogue.md` at Stage 1 |
 | Map | none (the page has none: LEADERSHIP-PAGE.md → Stage 0; check the mock-ups at Stage 1) |
