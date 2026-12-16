@@ -139,7 +139,7 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
 3. **Topic directory** (`#mlt-topics`): search over every talk · area chips (All + every area, with counts; one
    scrolling row on phones) · a grid of **talk tiles** (area colour mark and label, the name in at most 2 lines, "View
    talk", the whole tile one link opening in a new tab), A–Z, 3 columns × 4 rows a page at 1440 (2 columns on tablets,
-   one column of 8 on phones), a pager (arrows + dots on **every** view, All included: at most 9 dots at a time, sliding with the page, smaller end dots when more lie beyond, 6px apart; never "Page n of N": user, 2026-12-04; **one fixed width on every page**, the arrows never moving: fixed slots, far dots shrunk by scale, not width: user, 2026-12-16, Qatar), "Showing n of N", an
+   one column of 8 on phones), a pager (arrows + dots on **every** view, All included: at most 9 dots at a time, sliding with the page, smaller end dots when more lie beyond, 6px apart; never "Page n of N": user, 2026-12-04; **one fixed width on every page**, the arrows never moving: fixed slots, far dots shrunk by scale, not width: user, 2026-12-16, Qatar; Qatar uses arrows + 7 number slots instead of the dots, the user's pick of three on 2026-12-16), "Showing n of N", an
    empty-search message with a reset. Typing a search goes back to All. Every view keeps one tile size and one start
    position (the leadership filter rule).
 3a. **Areas are a guide, not a quota** (user, 2026-12-08, Mauritius Tweaks 1: *"You don't have to follow all 18 categories.

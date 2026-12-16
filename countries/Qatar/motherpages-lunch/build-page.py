@@ -166,7 +166,7 @@ def talk_li(i, t, a):
 SRC = "".join(talk_li(i, t, a) for a in AR for i, t in enumerate(a["talks"], 1))
 LIB = f"""<div class="{x}-lvM">
 <div class="{x}-lvM__bar"><label class="{x}-field" role="search">{ic("search", 20, sw=2)}<span class="{x}-sr">Search the {N} topics</span><input class="{x}-mq" type="search" placeholder="Search talks…" autocomplete="off"></label><p class="{x}-lvM__show" aria-live="polite"></p></div>
-<div class="{x}-lvM__chips" role="group" aria-label="Talk areas"></div><ul class="{x}-lvM__grid" aria-label="Lunch talks"></ul><div class="{x}-lvM__pager"></div>
+<div class="{x}-lvM__row"><button type="button" class="{x}-lvM__arr" data-dir="-1" aria-label="Scroll the categories left"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button><div class="{x}-lvM__chips" role="group" aria-label="Talk areas"></div><button type="button" class="{x}-lvM__arr" data-dir="1" aria-label="Scroll the categories right"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div><ul class="{x}-lvM__grid" aria-label="Lunch talks"></ul><div class="{x}-lvM__pager"></div>
 <ol class="{x}-src" aria-label="All {N} lunch talks">{SRC}</ol></div>"""
 sec("topics", f"""<div class="{x}-wrap"><div class="{x}-libhead">{eyebrow("Browse the directory")}
 <h2 class="{x}-h2">All Lunch &amp; Learn Topics <em>({N})</em></h2><p class="{x}-lead">Browse topics by capability, business challenge or workplace need.</p></div>
@@ -355,6 +355,19 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-lvM__show{{margin:0;font-size:13px;color:var(--navy);text-align:right}}
 .mlt-page .mlt-lvM__show b{{font-weight:700;color:var(--navy)}}
 .mlt-page .mlt-lvM__chips{{margin:14px 0 22px}}
+/* the area pills (Option A, picked 2026-12-16): one row that scrolls sideways, arrows at the ends, a fade where more lies beyond */
+.mlt-page .mlt-lvM__row{{display:flex;align-items:center;gap:8px;margin:14px 0 22px}}
+.mlt-page .mlt-lvM__row .mlt-lvM__chips{{flex:1;min-width:0;margin:0;padding:2px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent)}}
+.mlt-page .mlt-lvM__row.is-start .mlt-lvM__chips{{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}}
+.mlt-page .mlt-lvM__row.is-end .mlt-lvM__chips{{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px);mask-image:linear-gradient(90deg,transparent 0,#000 36px)}}
+.mlt-page .mlt-lvM__row.is-start.is-end .mlt-lvM__chips{{-webkit-mask-image:none;mask-image:none}}
+.mlt-page .mlt-lvM__row .mlt-lvM__chips::-webkit-scrollbar{{display:none}}
+.mlt-page .mlt-lvM__row .mlt-lvM__chips button{{flex:none}}
+.mlt-page .mlt-lvM__arr{{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #E7DEE2;border-radius:50%;background:#fff;color:var(--wine);box-shadow:0 4px 12px rgba(11,31,77,.06);cursor:pointer;transition:background-color .2s var(--ease),opacity .2s var(--ease)}}
+.mlt-page .mlt-lvM__arr:hover{{background:#FBEFF3}}
+.mlt-page .mlt-lvM__arr:disabled{{opacity:.35;cursor:default;background:#fff}}
+.mlt-page .mlt-lvM__arr:focus-visible{{outline:2px solid var(--wine);outline-offset:2px}}
+@container (max-width:767px){{.mlt-page .mlt-lvM__row .mlt-lvM__chips{{padding-bottom:2px}}}}
 /* every talk as a plain list: the links for search engines, and the list itself where script does not run */
 .mlt-page ol.mlt-src{{columns:3 260px;column-gap:32px;margin:0;padding:0 0 0 1.4em}}
 .mlt-page.mlt-js ol.mlt-src{{display:none}}
@@ -371,14 +384,20 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-mc__btn{{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:auto;padding:9px 12px;border:1px solid #D5DDE8;border-radius:10px;font-size:14px;font-weight:700;color:var(--navy);transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}}
 .mlt-page .mlt-mc:hover .mlt-mc__btn{{background:var(--navy);border-color:var(--navy);color:#fff}}
 .mlt-page .mlt-lvM__none{{grid-column:1 / -1;padding:24px;background:#fff;border:1px dashed var(--line);border-radius:var(--r);font-weight:600;color:var(--navy)}}
-.mlt-page .mlt-lvM__pager{{margin-top:24px;text-align:center}}
-.mlt-page .mlt-lvM__pager div{{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}}
-.mlt-page .mlt-lvM__pager button{{min-width:40px;height:40px;padding:0 12px;border:1px solid #D5DDE8;border-radius:999px;background:#fff;font:700 14px/1 var(--hf);color:var(--navy)}}
-.mlt-page .mlt-lvM__pager button:hover{{border-color:var(--navy)}}
-.mlt-page .mlt-lvM__pager button.is-on{{background:var(--navy);border-color:var(--navy);color:#fff}}
-.mlt-page .mlt-lvM__pager button:disabled{{opacity:.4;cursor:default}}
-.mlt-page .mlt-lvM__pager span{{color:var(--muted)}}
-.mlt-page .mlt-lvM__pager p{{margin:8px 0 0;font-size:13px}}
+/* the pager (Pager B, picked 2026-12-16): arrows and minimal numbers, the current page a wine disc; never "Page n of N" (LUNCH-MOTHER-PAGE.md §3).
+   One width on every page ("make it fixed size"): always 7 number slots (first, last, the current page and its neighbours, gaps as slots) */
+.mlt-page .mlt-lvM__pager{{--slot:40px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;margin-top:30px}}
+.mlt-page .mlt-lvM__pager button{{display:inline-grid;place-items:center;margin:0;padding:0;border:0;background:none;cursor:pointer;font:700 14px/1 var(--hf);color:var(--navy);transition:background-color .2s var(--ease),color .2s var(--ease)}}
+.mlt-page .mlt-lvM__pager button:disabled{{opacity:.35;cursor:default}}
+.mlt-page .mlt-lvM__pager button:focus-visible{{outline:2px solid var(--wine);outline-offset:2px}}
+.mlt-page .mlt-lvM__pager .mlt-pg__arr{{width:44px;height:44px;border:1px solid #E7DEE2;border-radius:50%;background:#fff;color:var(--wine);box-shadow:0 4px 12px rgba(11,31,77,.06)}}
+.mlt-page .mlt-lvM__pager .mlt-pg__arr:not(:disabled):hover{{background:#FBEFF3}}
+.mlt-page .mlt-lvM__pager .mlt-pg__row{{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:calc(7 * var(--slot) + 24px)}}
+.mlt-page .mlt-lvM__pager .mlt-pg__row button,.mlt-page .mlt-lvM__pager .mlt-pg__gap{{flex:none;width:var(--slot);height:40px;border-radius:50%}}
+.mlt-page .mlt-lvM__pager .mlt-pg__gap{{display:inline-grid;place-items:center;color:var(--muted);font-weight:700}}
+.mlt-page .mlt-lvM__pager .mlt-pg__row button:hover{{background:#FBEFF3;color:var(--wine)}}
+.mlt-page .mlt-lvM__pager .mlt-pg__row button.is-on{{background:var(--wine);color:#fff}}
+@container (max-width:480px){{.mlt-page .mlt-lvM__pager{{--slot:26px;gap:6px}}.mlt-page .mlt-lvM__pager button{{font-size:13px}}.mlt-page .mlt-lvM__pager .mlt-pg__arr{{width:36px;height:36px}}.mlt-page .mlt-lvM__pager .mlt-pg__row{{gap:2px;width:calc(7 * var(--slot) + 12px)}}.mlt-page .mlt-lvM__pager .mlt-pg__row button,.mlt-page .mlt-lvM__pager .mlt-pg__gap{{height:34px}}}}
 /* §4 help */
 .mlt-page .mlt-help-sec{{background:#fff}}
 .mlt-page ul.mlt-hgrid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:32px 0 30px;padding:0;list-style:none}}
@@ -548,39 +567,49 @@ function go(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
 var ARW='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var TALKS=[].map.call(root.querySelectorAll('.mlt-src li'),function(li){var a=li.querySelector('a');return {n:li.querySelector('.mlt-tt').textContent,u:a.href,k:li.getAttribute('data-area'),s:norm(li.getAttribute('data-s'))};});
 var N=TALKS.length,lib=document.getElementById('mlt-topics');
-/* the library: the family catalogue ("Option M"): area buttons, fixed-size cards, numbered pages */
-var M=root.querySelector('.mlt-lvM'),mq=M.querySelector('.mlt-mq'),mChips=M.querySelector('.mlt-lvM__chips'),mGrid=M.querySelector('.mlt-lvM__grid'),mPager=M.querySelector('.mlt-lvM__pager'),mShow=M.querySelector('.mlt-lvM__show'),mPage=0,mArea='all',SHAPES=@@SHAPES@@;
+/* the library: the family catalogue ("Option M") */
+var SHAPES=@@SHAPES@@,mArea='all',LIBS=[];
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
-mChips.innerHTML=[{k:'all',sh:'All talks',t:'#0B1F4D'}].concat(AREAS).map(function(a){var c=a.k==='all'?N:TALKS.filter(function(x){return x.k===a.k;}).length;return '<button type="button" data-area="'+a.k+'" style="--tone:'+a.t+'" aria-pressed="false"><i></i>'+esc(a.sh)+' <b>'+c+'</b></button>';}).join('');
-function renderM(keep){var t=norm(mq.value),sh=TALKS.filter(function(x){return (mArea==='all'||x.k===mArea)&&(!t||x.s.indexOf(t)!==-1);}),pp=M.clientWidth<700?6:12,P=Math.max(1,Math.ceil(sh.length/pp));
- if(!keep)mPage=0;mPage=Math.min(mPage,P-1);
- [].forEach.call(mChips.children,function(b){var on=b.getAttribute('data-area')===mArea;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
- mShow.innerHTML=sh.length?'Showing <b>'+(mPage*pp+1)+'–'+Math.min(sh.length,mPage*pp+pp)+'</b> of '+sh.length+' talks':'No talk matches';
- mGrid.innerHTML=sh.length?sh.slice(mPage*pp,mPage*pp+pp).map(function(x){var a=AK[x.k],s=SHAPES[a.b][hash(x.n)%6];
-  return '<li><a class="mlt-mc" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="--tone:'+a.bt+';--bbg:'+a.bb+';--blab:'+a.bl+'"><span class="mlt-mc__hd"><span class="mlt-mc__t">'+esc(x.n)+'</span><span class="mlt-mc__sh">'+s+'</span></span>'+
-  '<span class="mlt-mc__bd"><span class="mlt-mc__a">'+esc(a.n)+'</span><span class="mlt-mc__btn">View Talk '+ARW+'</span></span></a></li>';}).join('')
-  :'<li class="mlt-lvM__none">No talk matches your search. <button type="button" class="mlt-reset">Show all '+N+' talks</button></li>';
- var h='',L=[],i;for(i=0;i<P;i++)if(i===0||i===P-1||Math.abs(i-mPage)<=1)L.push(i);
- h+='<button type="button" data-p="'+(mPage-1)+'"'+(mPage===0?' disabled':'')+'>‹ Prev</button>';
- L.forEach(function(p,j){if(j&&p-L[j-1]>1)h+='<span>…</span>';h+='<button type="button" data-p="'+p+'"'+(p===mPage?' class="is-on" aria-current="true"':'')+' aria-label="Page '+(p+1)+' of '+P+'">'+(p+1)+'</button>';});
- h+='<button type="button" data-p="'+(mPage+1)+'"'+(mPage>=P-1?' disabled':'')+'>Next ›</button>';
- mPager.innerHTML=P>1?'<div>'+h+'</div><p>Page '+(mPage+1)+' of '+P+'</p>':'';}
-mChips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setArea(b.getAttribute('data-area'),false);});
-mq.addEventListener('input',function(){mArea='all';strip.forEach(function(b){b.setAttribute('aria-pressed','false');});renderM();});
-mPager.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;mPage=+b.getAttribute('data-p');renderM(true);if(M.getBoundingClientRect().top<0)go(M);});
-mGrid.addEventListener('click',function(e){if(e.target.closest('.mlt-reset'))setArea('all',false);});
-var rw=M.clientWidth;window.addEventListener('resize',function(){if(M.clientWidth!==rw){rw=M.clientWidth;renderM(true);}});
-/* one area for the whole page: the strip, the facts band rows and the library's buttons */
+function cnt(k){return k==='all'?N:TALKS.filter(function(x){return x.k===k;}).length;}
+var LIST=[{k:'all',sh:'All talks',t:'#0B1F4D'}].concat(AREAS);
+/* the library: the family catalogue ("Option M"): fixed-size cards, numbered pages; its area pills in one scrolling row (Option A, picked 2026-12-16) */
+function Lib(M){var mq=M.querySelector('.mlt-mq'),mChips=M.querySelector('.mlt-lvM__chips'),mRow=M.querySelector('.mlt-lvM__row'),mGrid=M.querySelector('.mlt-lvM__grid'),mPager=M.querySelector('.mlt-lvM__pager'),mShow=M.querySelector('.mlt-lvM__show'),mPage=0;
+ if(mChips)mChips.innerHTML=LIST.map(function(a){return '<button type="button" data-area="'+a.k+'" style="--tone:'+a.t+'" aria-pressed="false"><i></i>'+esc(a.sh)+' <b>'+cnt(a.k)+'</b></button>';}).join('');
+ function arrows(){if(!mRow)return;var m=mChips.scrollWidth-mChips.clientWidth,x=mChips.scrollLeft,st=x<=2,en=x>=m-2;mRow.classList.toggle('is-start',st);mRow.classList.toggle('is-end',en);
+  [].forEach.call(mRow.querySelectorAll('.mlt-lvM__arr'),function(b){b.disabled=b.getAttribute('data-dir')==='-1'?st:en;});}
+ function glide(x){x=Math.max(0,Math.min(x,mChips.scrollWidth-mChips.clientWidth));var s0=mChips.scrollLeft;if(Math.abs(x-s0)<2)return;mChips.scrollTo({left:x,behavior:'smooth'});
+  setTimeout(function(){if(Math.abs(mChips.scrollLeft-s0)<2)mChips.scrollTo({left:x,behavior:'instant'});arrows();},450);}
+ function render(keep){var t=norm(mq.value),sh=TALKS.filter(function(x){return (mArea==='all'||x.k===mArea)&&(!t||x.s.indexOf(t)!==-1);}),pp=M.clientWidth<700?6:12,P=Math.max(1,Math.ceil(sh.length/pp));
+  if(!keep)mPage=0;mPage=Math.min(mPage,P-1);
+  if(mChips)[].forEach.call(mChips.children,function(b){var on=b.getAttribute('data-area')===mArea;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  if(mRow&&!keep){var on=mChips.querySelector('.is-on');if(on){var l=on.offsetLeft-mChips.offsetLeft,r=l+on.offsetWidth;if(l<mChips.scrollLeft||r>mChips.scrollLeft+mChips.clientWidth)glide(l-(mChips.clientWidth-on.offsetWidth)/2);}}
+  mShow.innerHTML=sh.length?'Showing <b>'+(mPage*pp+1)+'–'+Math.min(sh.length,mPage*pp+pp)+'</b> of '+sh.length+' talks':'No talk matches';
+  mGrid.innerHTML=sh.length?sh.slice(mPage*pp,mPage*pp+pp).map(function(x){var a=AK[x.k],s=SHAPES[a.b][hash(x.n)%6];
+   return '<li><a class="mlt-mc" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="--tone:'+a.bt+';--bbg:'+a.bb+';--blab:'+a.bl+'"><span class="mlt-mc__hd"><span class="mlt-mc__t">'+esc(x.n)+'</span><span class="mlt-mc__sh">'+s+'</span></span>'+
+   '<span class="mlt-mc__bd"><span class="mlt-mc__a">'+esc(a.n)+'</span><span class="mlt-mc__btn">View Talk '+ARW+'</span></span></a></li>';}).join('')
+   :'<li class="mlt-lvM__none">No talk matches your search. <button type="button" class="mlt-reset">Show all '+N+' talks</button></li>';
+  var SL=P<=7?Array.apply(null,Array(P)).map(function(_,k){return k;}):mPage<4?[0,1,2,3,4,-1,P-1]:mPage>P-5?[0,-1,P-5,P-4,P-3,P-2,P-1]:[0,-1,mPage-1,mPage,mPage+1,-1,P-1];
+  function arr(dd){var p=mPage+dd,dis=dd<0?mPage===0:mPage>=P-1;return '<button type="button" class="mlt-pg__arr" data-p="'+p+'"'+(dis?' disabled':'')+' aria-label="'+(dd<0?'Previous':'Next')+' page">'+(dd<0?"<svg viewBox=\\"0 0 24 24\\" width=\\"18\\" height=\\"18\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"m15 18-6-6 6-6\\"/></svg>":"<svg viewBox=\\"0 0 24 24\\" width=\\"18\\" height=\\"18\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"m9 18 6-6-6-6\\"/></svg>")+'</button>';}
+  function nums(){return SL.map(function(p){return p<0?'<span class="mlt-pg__gap">…</span>':'<button type="button" data-p="'+p+'"'+(p===mPage?' class="is-on" aria-current="page"':'')+' aria-label="Page '+(p+1)+' of '+P+'">'+(p+1)+'</button>';}).join('');}
+  mPager.innerHTML=P>1?arr(-1)+'<span class="mlt-pg__row">'+nums()+'</span>'+arr(1):'';arrows();}
+ if(mChips){mChips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setArea(b.getAttribute('data-area'),false);});mChips.addEventListener('scroll',arrows,{passive:true});}
+ if(mRow)mRow.addEventListener('click',function(e){var b=e.target.closest('.mlt-lvM__arr');if(!b||b.disabled)return;glide(mChips.scrollLeft+(+b.getAttribute('data-dir'))*Math.max(160,mChips.clientWidth*.7));});
+ mq.addEventListener('input',function(){mArea='all';strip.forEach(function(b){b.setAttribute('aria-pressed','false');});LIBS.forEach(function(l){l.render(l.M!==M);});});
+ M.addEventListener('click',function(e){var b=e.target.closest('.mlt-lvM__pager button');if(!b||b.disabled)return;mPage=+b.getAttribute('data-p');render(true);if(M.getBoundingClientRect().top<0)go(M);});
+ mGrid.addEventListener('click',function(e){if(e.target.closest('.mlt-reset'))setArea('all',false);});
+ var rw=M.clientWidth;window.addEventListener('resize',function(){if(M.clientWidth!==rw){rw=M.clientWidth;render(true);}else arrows();});
+ return {M:M,render:render,clear:function(){mq.value='';}};}
+/* one area for the whole page: the strip, the facts band rows and every library copy */
 var strip=[].slice.call(root.querySelectorAll('.mlt-cat'));
-function setArea(k,scroll){mArea=k;mq.value='';
+function setArea(k,scroll){mArea=k;LIBS.forEach(function(l){l.clear();});
  strip.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===k?'true':'false');});
- renderM();if(scroll)go(lib);}
+ LIBS.forEach(function(l){l.render();});if(scroll)go(lib);}
 root.addEventListener('click',function(e){var t=e.target.closest('.mlt-cat,.mlt-gtile');if(t){var k=t.getAttribute('data-area');setArea(t.classList.contains('mlt-cat')&&t.getAttribute('aria-pressed')==='true'?'all':k,true);return;}
  var a=e.target.closest('a[href^="#mlt-"]');if(!a)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();go(el);});
+[].forEach.call(root.querySelectorAll('.mlt-lvM'),function(M){LIBS.push(Lib(M));});
 /* the hero search: its words go to the library's search */
-var hs=root.querySelector('.mlt-hsearch');hs.addEventListener('submit',function(e){e.preventDefault();mArea='all';mq.value=hs.querySelector('input').value;
- strip.forEach(function(b){b.setAttribute('aria-pressed','false');});renderM();go(lib);});
-renderM();
+var hs=root.querySelector('.mlt-hsearch');hs.addEventListener('submit',function(e){e.preventDefault();var q=lib.querySelector('.mlt-mq');q.value=hs.querySelector('input').value;q.dispatchEvent(new Event('input'));go(lib);});
+LIBS.forEach(function(l){l.render();});
 })();
 @@DIAL@@
 </script>""".replace("@@AREAS@@", AREAS_JS).replace("@@SHAPES@@", SHAPES_JS).replace("@@DIAL@@", DIAL_JS.strip())
