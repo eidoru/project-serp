@@ -13,8 +13,10 @@ Written at Stage 1 (2026-12-16). The current look only. No mock-ups: the look is
   looks): the light hero with the green-hills edge and 4 white fact tiles, Plus Jakarta Sans 800 + Inter, pale-green
   eyebrow pills, a light tone per section, the five-accent icon set (green · blue · orange · purple · magenta), the
   deep-green tables, bands and CTA. Leadership level chips become **category** chips (the hub has no levels).
-- **This page's own layer** holds only what the leadership page has no part for: the 280-course directory (§5, drawn in
-  the leadership catalogue's parts and colours), category chips, the related row of three (§19), scroll offsets. Before
+- **This page's own layer** holds only what the leadership page has no part for: the 280-course directory (§5: **Qatar's
+  corporate directory**, user 2026-12-16, `countries/Qatar/motherpages-corporate/build-page.py` → `mc-dir`, in Costa
+  Rica's colours: deep green `#00543E` for the chosen category, the Search button, dots and arrows; orange `#E2661A` for
+  the card numbers and arrows; the category icons in deep green), category chips, the related row of three (§19), scroll offsets. Before
   naming an own `mc-` class, grep the leadership builder for the same name with `ml-` (Mauritius' coral-line lesson).
 - **No form, no map.** Every enquiry button → `/contact/` (194), new tab. The site's own footer.
 

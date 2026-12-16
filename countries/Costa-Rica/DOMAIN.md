@@ -140,7 +140,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 0 done 2026-12-16 · Stage 1 (intake) 2026-12-16 |
+| Status | Stage 0 done 2026-12-16 · section map approved 2026-12-16 · Stage 2 (build) next |
 | Page title (= H1) | Corporate Training Courses in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/corporate-training-courses-in-costa-rica/ |
 | Live post ID | **176** (publish, title "Corporate Courses", slug `corporate-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-12-01, **232 revisions**, rawSha `360605c73a17832b`; Yoast title "Corporate Training Courses in Costa Rica", description *"Elevate your team's skills in Costa Rica with our immersive Corporate Training Courses for effective, long-lasting results."*, no keyphrase, no breadcrumb title; read 2026-12-16); never edited until the user says "push to live" |
@@ -158,5 +158,8 @@ otherwise; note any other answer here with its date.
 
 Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-16 (user, at the Intake checkpoint: *"Follow everything from Costa Rica's. But the library/catalogue should use
+  Qatar's Corporate Mother Pages."*): section map approved with every default (the Costa Rica leadership page's look);
+  §5 = Qatar's corporate course directory in Costa Rica's colours.
 
 ---
