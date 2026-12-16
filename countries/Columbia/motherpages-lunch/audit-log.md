@@ -18,3 +18,4 @@ One row per action. `P` = `countries/Columbia/motherpages-lunch/`.
 | 12 | 2026-12-16 | 3 | After sign-off (user): category icon tiles polished (gradient squircles, glow, solid chosen state with white icons); **4791173690b001ae**; 5 widths clean; live 595 untouched | draft saved |
 | 13 | 2026-12-16 | 3 | Push 1 (user): draft 12875 4791173690b001ae → live 595 (rawSha 3dbcec4d91596b6b → **4791173690b001ae**); title, slug, Yoast title kept; description + keyphrase by `kti.seoMeta`; logged out 5 widths clean, 233 links fine | live |
 | 14 | 2026-12-16 | 3 | Draft 12875 moved to the trash (user; it matched live 595, 4791173690b001ae); photos later (user), on live 595 | draft trashed |
+| 15 | 2026-12-16 | 3 | Tweaks 3: hero photo's rounded top-right corner removed (`.mlt-hero__img{border-radius:0}`, as Costa Rica); `kti.edit` on live 595 (user: save to live) 4791173690b001ae → **4375c3321b421618** + `kti.elFlush`; 5 widths clean | live |

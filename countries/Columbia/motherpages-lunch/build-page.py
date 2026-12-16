@@ -264,6 +264,9 @@ COL = f"""
 /* hero photo: square, fading into the page on its left (the mock-up's soft curved edge, U27) and at its foot (the area
    cards); the green hill swoosh across its foot */
 .mlt-page .mlt-hero__img{{clip-path:none;-webkit-mask-image:linear-gradient(90deg,{smoother()}),linear-gradient(180deg,#000 calc(100% - 160px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,{smoother()}),linear-gradient(180deg,#000 calc(100% - 160px),transparent);mask-composite:intersect}}
+/* the hero photo square at every corner (user, 2026-12-16, Tweaks 3: the starter's .mlt-img 14px radius showed at the
+   top right; the fades hide the other three; as Costa Rica) */
+.mlt-page .mlt-hero__img{{border-radius:0}}
 .mlt-page .mlt-wave--hero{{left:auto;right:0;bottom:96px;width:50%;height:120px;opacity:.55;pointer-events:none}}
 @container (max-width:767px){{.mlt-page .mlt-wave--hero{{display:none}}}}
 /* the mock-ups' short amber rule under the library and Get in Touch headings (decoration: 2.4:1 is fine) */

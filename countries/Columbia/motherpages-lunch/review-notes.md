@@ -156,3 +156,12 @@ then push again).
 draft 12875 (sha 4791173690b001ae = live 595) moved to the **trash** by REST (not deleted permanently: Pages → Trash
 restores it; slug now `lunch-talks-in-columbia-draft__trashed`). Live 595 still published, unchanged. Later tweaks and
 the photos go on live 595.
+
+## Tweaks 3 · 2026-12-16 (live 595 4791173690b001ae → 4375c3321b421618)
+1. **Hero photo's rounded top-right corner removed** (the same fix Costa Rica got on 2026-12-16, its draft 11262
+   54e0a09ada11dcc0). The starter's `.mlt-page .mlt-img{border-radius:14px;overflow:hidden}` rounded every corner of the
+   hero photo; the left and foot fades hid three, the top-right showed (14px at 1440, confirmed). Columbia's hero has no
+   mid-width banner (side photo 42% at 768–1100, hidden on phones), so a plain `.mlt-page .mlt-hero__img{border-radius:0}`
+   after the hero mask rule (builder COL and the saved page, one `kti.edit`). Saved on **live 595** (no draft since
+   Push 1; user: *"Yes, save to live"*). Check: radius 0 at 1440 after reload; `kti.layoutAt` 320 / 375 / 768 / 1440 /
+   1905 clean. One-off (say "rule" to make the hero photo square in the starter for every lunch mother page).
