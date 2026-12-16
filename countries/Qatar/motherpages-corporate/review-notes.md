@@ -89,3 +89,16 @@ User marked 8 elements (their tab had loaded before Tweaks 2–3, so items 2, 5 
    (stand-in 93282) now fully visible in the right 58% of the band, fading in from its left edge over 55% of its width
    (smootherstep, 14 stops, U27), no colour overlay (U16); the copy kept to min(600px, 54%); phones: no photo (D11). **Done.**
 `kti.layoutAt` signed in at 7 widths: the known flags only.
+
+## Tweaks 5 · 2026-12-16 · sha 969627901240323f
+1. CTA service strip (*"Remove this"*): removed (Fast response · Tailored recommendations · Flexible delivery · End-to-end support). **Done.**
+2. CTA pattern (*"The decorative design … should fade out to the image"*; it is the leadership page's 8-point star line
+   pattern): solid to 30% of the band, gone by 54%, before the photo (from 42%); phones: unchanged (no photo there). **Done.**
+3. FAQ (*"Don't encase them in a card"*): two plain lists of five, a line above, between and below the questions. **Done.**
+4. §14 the five ways (*"2 line description only on each"*): a 20ch measure, balanced: 2 lines each at 320–1920 (one
+   column under a 480px column). **Done.**
+5. §12 what you can expect (*"Lengthen each but do not wrap each item"*): longer items (e.g. "Expert-led, facilitated group
+   discussion", "A reply to enquiries within 1 working day"), one line each from a 600px column; "What you can expect" sits
+   above the list up to a 1200px column so the two columns have room (1440: it was beside it and the longer items ran
+   out of the panel). On phones (320/375) they take 2 lines: there is no room for a 40-character line at 15.5px. **Done.**
+`kti.layoutAt` signed in: the known flags only.

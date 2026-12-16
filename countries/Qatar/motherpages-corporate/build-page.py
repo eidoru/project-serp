@@ -392,8 +392,10 @@ dsteps = [("magnifier", "maroon", "Understand", "We learn about your goals, your
           ("dialogue", "amber", "Practise", "Role plays, discussions and exercises let everyone try the skills safely."),
           ("clipboard", "purple", "Apply", "Each participant leaves with an action plan for their own work.")]
 # Tweaks 4 (user, 2026-12-16: "Each check item must only 1 lines"): shorter items, two columns of four, one line each from a 768px column
-expect = ["Expert-led discussion", "Practical exercises and tools", "Peer learning across functions", "Materials and tools to keep",
-          "Realistic workplace scenarios", "Reflection on team growth", "A workplace action plan", "A reply within 1 working day"]
+# Tweaks 5 (user: "Lengthen each but do not wrap each item"): longer again, still one line each (two columns from a 900px column)
+expect = ["Expert-led, facilitated group discussion", "Practical exercises, tools and templates", "Peer learning across teams and functions",
+          "Course materials and tools to keep", "Realistic scenarios from your workplace", "Reflection on personal and team growth",
+          "A personal action plan for the workplace", "A reply to enquiries within 1 working day"]
 sec("delivery", head("A practical learning experience", "How training is delivered",
         "Every course follows the same five steps, so learning turns into action back at work.")
     + '<ol class="mc-dsteps">' + "".join(f'<li class="t-{t}"><span class="mc-ds__top">{tile(i, t)}<small>Step {k + 1}</small></span><h3>{a}</h3><p>{b}</p>'
@@ -559,14 +561,12 @@ sec("faq", head("Frequently asked questions", f"Common questions about corporate
 
 # ================================================================ §21 CTA (maroon band, BG-01 faint under it + the pattern; centred)
 pts = [("book", f"{N} courses in {NC} categories"), ("target", "Practical and relevant"), ("medal", "Experienced facilitators")]
-svc = [("magic-wand", "Fast response"), ("toggle", "Tailored recommendations"), ("smartphone", "Flexible delivery"), ("headset", "End-to-end support")]
 H.append(f'''<section id="mc-cta" class="mc-cta"><div class="mc-cta__bg" data-img="BG-01">{pic("BG-01", "mc-cta__img")}</div>
 <div class="mc-wrap mc-cta__in"><p class="mc-eye">Corporate training in {COUNTRY}</p>
 <h2 class="mc-h2">Build a more capable team across {COUNTRY}</h2>
 <p class="mc-cta__p">Tell us what your people need to do better, and we’ll recommend the courses, format and duration that fit your team.</p>
 <ul class="mc-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul>
-<div class="mc-btns"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div>
-<ul class="mc-cta__svc">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#F2D49A')}{x}</li>" for i, x in svc)}</ul></div></section>''')
+<div class="mc-btns"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div></div></section>''')   # the service strip removed (Tweaks 5, user 2026-12-16: "Remove this")
 
 # ================================================================ §22 FOOTER: the KTI global footer in the page (Avada), the home page's details (DOMAIN.md → Footer details)
 FCATS = [(c, f"{SITE}/{s}-training-courses-in-qatar/") for c, s in [
@@ -686,8 +686,7 @@ OWN = r"""
 .mc-page .mc-cta{text-align:left}
 .mc-page .mc-cta .mc-h2{margin:0}
 .mc-page .mc-cta__p{margin:16px 0 0}
-.mc-page .mc-cta__pts,.mc-page .mc-cta__svc{justify-content:flex-start}
-.mc-page .mc-cta__svc{max-width:none;margin:36px 0 0}
+.mc-page .mc-cta__pts{justify-content:flex-start}
 /* §18 the ideas (Tweaks 3): one row of five cards under the head, the titles on shared rows so every line starts level (U14);
    below a 1000px column two columns (number tile left), the fifth across; phones one column */
 .mc-page .mc-ideas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 16px;margin:32px 0 0;padding:0;list-style:none}
@@ -704,14 +703,25 @@ OWN = r"""
 @container (max-width:600px){.mc-page .mc-ideas{grid-template-columns:minmax(0,1fr)}}
 /* Tweaks 4 (user, 2026-12-16) */
 /* §12 what you can expect: two columns of four, every item on one line (from a 768px column) */
-@container (min-width:768px){.mc-page .mc-expect ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto)}.mc-page .mc-expect li{white-space:nowrap}}
+@container (min-width:900px){.mc-page .mc-expect ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto)}}
+@container (min-width:600px){.mc-page .mc-expect li{white-space:nowrap}}
+@container (max-width:1200px){.mc-page .mc-expect{grid-template-columns:minmax(0,1fr)}}
 /* §13 the delivery bar spans the card: the footer's copyright-bar rule (.mc-fbar: 32px side padding, a top line, centred)
    also matched the formats bar, which has the same class name (footer.md: x-fbar is a reserved footer name) */
 .mc-page .mc-fmt .mc-fbar{margin-top:18px;padding:0;border-top:0;text-align:left}
 /* §19 the related cards' banners: 76 → 120px */
 .mc-page .mc-rel__art{height:120px}
-/* §20 ungrouped: two plain cards of five questions */
-.mc-page .mc-fg--plain>.mc-faq:first-child{border-top:0}
+/* §20 ungrouped: two plain lists of five questions, no card (Tweaks 5, user: "Don't encase them in a card"), a line above,
+   between and below the questions */
+.mc-page .mc-fg--plain{overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+.mc-page .mc-fg--plain>.mc-faq{margin:0;border-top:1px solid #DCDDE5}
+.mc-page .mc-fg--plain>.mc-faq:last-child{border-bottom:1px solid #DCDDE5}
+/* §14 the five ways: every description on two lines (Tweaks 5, user: "2 line description only on each"): a 20ch measure, balanced */
+.mc-page .mc-ways span{max-width:20ch;text-wrap:balance}
+@container (max-width:480px){.mc-page .mc-ways{grid-template-columns:minmax(0,1fr)}.mc-page .mc-ways li,.mc-page .mc-ways li:nth-child(n){border-left:0}.mc-page .mc-ways li+li{padding-top:16px;border-top:1px solid var(--line)}}
+/* §21 the 8-point star pattern fades out before the photo (Tweaks 5, user: "should fade out to the image") */
+.mc-page .mc-cta::before{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.2) 46%,transparent 54%);mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.2) 46%,transparent 54%)}
+@container (max-width:767px){.mc-page .mc-cta::before{-webkit-mask-image:none;mask-image:none}}
 /* §21 the photo on the right, visible, fading into the maroon from its left edge (U27: a smootherstep over 55% of its width,
    a whole-pixel box); the copy keeps to the left half */
 .mc-page .mc-cta .mc-cta__bg{left:auto;right:0;width:round(down,58%,1px)}
