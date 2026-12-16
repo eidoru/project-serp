@@ -170,7 +170,7 @@ def hside(i, tn, h, p, go):
             f'<span class="{x}-hx__t"><b>{h}</b><span class="{x}-hx__p">{p}</span><span class="{x}-hx__go">{go}{ic("arrow", 18)}</span></span></a></li>')
 i_, tn_, h_, p_, _ = HELP[1]
 hmain = (f'<li style="--tone:{tn_}"><div class="{x}-hx__main"><span class="{x}-hx__mtop"><span class="{x}-hx__mic">{art(i_, tn_, 56)}</span></span>'
-         f'<div class="{x}-hx__mt"><span class="{x}-hx__tag">Tailored to your team</span><b>{h_}</b><p>{p_}</p>'
+         f'<div class="{x}-hx__mt"><b>{h_}</b><p>{p_}</p>'
          + kb.ext(CUSTOM, f'<span>Explore Customised <span class="{x}-wide">Corporate </span>Training</span>' + ic("arrow", 20), f"{x}-btn {x}-btn--fill")
          + '</div></div></li>')
 sec("help", f'<div class="{x}-wrap"><h2 class="{x}-sr">How we can help</h2><ul class="{x}-hx {x}-hB2">{hside(*HELP[0])}{hmain}{hside(*HELP[2])}</ul></div>')
@@ -184,24 +184,14 @@ FACTS = [("book", V["green"], "Topics", f"{N} practical, relevant talks"), ("clo
          ("map-pin", AREA_TONE["learning"], "Locations", f"38 cities across {PLACE}"), ("chat", AREA_TONE["sales"], "Reply time", f"Within 1{NB}working day")]
 grid = "".join(f'<div style="--tone:{t}"><span class="{x}-gl__ic">{art(i, t, 26)}</span><dt>{dt}</dt><dd>{dd}</dd></div>' for i, t, dt, dd in FACTS)
 # the topic list under the profile grid (user, 2026-12-16: "Can you replace Topic Areas with something else? It's too
-# much."): three options, one under the other, each labelled; the user picks by looking (PIPELINE.md → Stage 3)
+# much."): three options were shown; the user kept A, how a lunch talk works ("In At a Glance, choose Option A")
 STEPS_A = [("Pick a topic", "Browse the library above or ask us for a shortlist."), ("Tell us about your team", "The group, the goals and the dates you have in mind."),
            ("We tailor the talk", "Examples and activities fitted to your industry and audience."), ("Your team meets", f"A 60-minute session, onsite or online, anywhere in {PLACE}.")]
-PICK_B = ["Change Management", "Conflict Resolution", "Emotional Intelligence", "Stress Management", "Teamwork and Team Building", "Customer Service"]
-AK_ = {t["name"]: a for a in AR for t in a["talks"]}
-for t_ in PICK_B:
-    assert t_ in ALL, t_
-OPT_A = (f'<p class="{x}-opt">Option A · How it works</p><p class="{x}-gl__sub">How a lunch talk works</p><ol class="{x}-gsteps">'
+OPT_A = (f'<p class="{x}-gl__sub {x}-gl__sub--steps">How a lunch talk works</p><ol class="{x}-gsteps">'
          + "".join(f'<li><b>{h}</b><span>{p}</span></li>' for h, p in STEPS_A) + '</ol>')
-OPT_B = (f'<p class="{x}-opt">Option B · Topics to start with</p><p class="{x}-gl__sub">Good places to start</p><ul class="{x}-gglass {x}-gpick">'
-         + "".join(f'<li>' + kb.ext(ALL[t_], f'<span class="{x}-gfd__ic">{art(AK_[t_]["icon"], AK_[t_]["tone"], 24)}</span><b>{e(t_)}</b>{ic("arrow", 16)}',
-                                   f'{x}-glink" style="--tone:{AK_[t_]["tone"]}') + '</li>' for t_ in PICK_B) + '</ul>')
-OPT_C = (f'<p class="{x}-opt">Option C · Next step</p><div class="{x}-gcta"><h3>Not sure which topic fits?</h3>'
-         f'<p>Tell us about your team and we’ll suggest talks that fit, within 1{NB}working day.</p><div class="{x}-btns">'
-         f'<a class="{x}-btn {x}-btn--white" href="#{x}-topics">Explore All Topics</a><a class="{x}-btn {x}-btn--ghost" href="#{x}-enquire">Request a Proposal</a></div></div>')
 sec("facts", f'''{bg_pic()}<div class="{x}-wrap"><div class="{x}-gfd__in"><p class="{x}-pill">At a Glance</p><h2 class="{x}-h2">{NPLUS}{NB}Topics. Countless Learning Possibilities.</h2>
 <p class="{x}-gfd__p">Short sessions. Practical ideas. Flexible delivery.</p><span class="{x}-gl__rule"></span><dl class="{x}-gl__grid">{grid}</dl>
-{OPT_A}{OPT_B}{OPT_C}</div></div>''', f"{x}-gfd")
+{OPT_A}</div></div>''', f"{x}-gfd")
 
 # ================================================================ GET IN TOUCH (the form: the shortcode widget)
 CONTACT = [("smartphone", "Call us", f'<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a>'),
@@ -299,24 +289,14 @@ COL = f"""
 .mlt-page ul.mlt-cats{{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:0;padding:28px 0 24px;list-style:none}}
 /* the hero without its search (user, 2026-12-16): the buttons under the intro */
 .mlt-page .mlt-hero__copy .mlt-btns{{margin-top:28px}}
-/* facts: three options for the topic list (user, 2026-12-16): A the four steps, B six talks to start with, C a next-step
-   card; glass on the navy band, as the profile grid */
-.mlt-page .mlt-gfd .mlt-opt{{margin:32px 0 12px}}
+/* facts: how a lunch talk works, four numbered glass steps under the profile grid (option A of three, user 2026-12-16;
+   it replaces the 17-area topic list) */
+.mlt-page .mlt-gl__sub--steps{{margin-top:32px}}
 .mlt-page ol.mlt-gsteps{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:g}}
 .mlt-page .mlt-gsteps li{{counter-increment:g;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:2px;margin:0;padding:12px 14px 12px 10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.07)}}
 .mlt-page .mlt-gsteps li::before{{content:counter(g);grid-row:1 / 3;width:32px;height:32px;border-radius:50%;background:var(--amber);color:var(--deep);font:800 15px/32px var(--hf);text-align:center}}
 .mlt-page .mlt-gsteps b{{font:700 15px/1.3 var(--hf);color:#fff}}
 .mlt-page .mlt-gsteps span{{font-size:14px;line-height:1.45;color:#DCE6F5}}
-.mlt-page .mlt-glink{{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;column-gap:12px;min-height:56px;padding:8px 12px 8px 8px;border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--tone);border-radius:10px;background:rgba(255,255,255,.07);color:#fff!important;transition:background-color .2s var(--ease),border-color .2s var(--ease)}}
-.mlt-page .mlt-glink:hover{{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);border-left-color:var(--tone)}}
-.mlt-page .mlt-glink b{{font:600 14px/1.3 var(--bf)}}
-.mlt-page .mlt-glink .mlt-gfd__ic{{width:36px;height:36px;border-radius:8px}}
-.mlt-page .mlt-glink>svg:last-child{{color:var(--sky)}}
-.mlt-page .mlt-gcta{{padding:24px;border:1px solid rgba(255,255,255,.18);border-radius:var(--r);background:rgba(255,255,255,.07)}}
-.mlt-page .mlt-gcta h3{{margin:0 0 8px;color:#fff;font-size:22px!important;line-height:1.25}}
-.mlt-page .mlt-gcta p{{margin:0 0 20px;color:#DCE6F5}}
-.mlt-page .mlt-btn--ghost{{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}}
-.mlt-page .mlt-btn--ghost:hover{{background:rgba(255,255,255,.1)}}
 @container (max-width:560px){{.mlt-page ol.mlt-gsteps{{grid-template-columns:minmax(0,1fr)}}}}
 .mlt-page .mlt-cats>li{{flex:none;width:calc(100% / 9);margin:0}}
 .mlt-page .mlt-cats .mlt-atile{{min-height:112px;gap:10px;padding:10px 4px;font:600 14px/1.25 var(--bf);color:var(--deep);text-align:center}}

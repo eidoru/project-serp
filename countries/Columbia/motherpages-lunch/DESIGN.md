@@ -90,4 +90,5 @@ Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) 
   as glass rows in 2 columns. Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
 - **Tweaks 1 (2026-12-16):** the strip is a **page-width white band** under the hero (3px green-and-amber rule on top, a
   line under it; no card, no overlap with the photo); the **hero has no search** (the buttons under the intro); the
-  facts band's topic list is replaced (options A steps / B six talks / C next-step card on the draft, pick pending).
+  facts band's topic list is replaced by **four numbered glass steps** ("How a lunch talk works", option A, user
+  2026-12-16); the middle help card has **no "Tailored to your team" pill**.

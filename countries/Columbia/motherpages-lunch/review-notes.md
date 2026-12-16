@@ -80,4 +80,8 @@ Check (signed in): `check-page.py` OK; `kti.layoutAt` clean at 320 / 375 / 768 /
 tile still sets the library (AI & Digital → 6); option B's links open in a new tab; no console errors; live 595
 untouched (rawSha 3dbcec4d91596b6b). Builder = the saved page.
 Written down: `DESIGN.md` → Changed in review · `build-page.py`. All three one-off (this page's look).
-**Still open:** the facts option, A, B or C.
+**Still open:** ~~the facts option, A, B or C~~ → A (below).
+**Follow-up (user, 2026-12-16; 7788bd3140ff08ac → d08f0edf4934e70a):** *"In At a Glance, choose Option A"* → the four
+steps kept under the profile grid ("How a lunch talk works"), options B and C, the three labels and their CSS removed ·
+*"Remove this"* (the "Tailored to your team" pill on the middle help card) → removed. Check (signed in): 5 widths clean
+with the pill filter; live 595 untouched. One-off.
