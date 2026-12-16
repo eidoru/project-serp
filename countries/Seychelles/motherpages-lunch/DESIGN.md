@@ -18,9 +18,11 @@ Czech Republic live 86 (the same 232 talks). Live 277 keeps the look below until
 sections *Look* and *Build values* describe nothing on the site and `build-page.py` is history (never re-paste it).
 - **Parts:** hero (flat plum `#2D1B3D`, mango pill, H1 with "in Seychelles" and the tagline in mango, intro, no search (the
   library has it; removed 2026-12-16), **Browse All Talks** solid hibiscus · **Help Me Choose a Talk** outline → `#mlt-enquire`, 3 fact
-  chips, photo 12317 on the right at `62% 40%`, the 8 area cards under it) · the library (light search card, area chips with
-  counts, four-column cards of one fixed size, numbered pages) · 3 help cards (the outer two → `#mlt-enquire`; the
-  middle → the Customized page) · facts band "At a Glance" over photo 12318 (6 facts + the 8 areas) · **Get in Touch**
+  chips, photo 12317 on the right at `62% 40%`, the **17 area tiles** under it) · the library (light search card, area pills
+  with counts in one sideways-scrolling row with arrow discs, four-column cards of one fixed size, numbered pages; no promo
+  card since Tweaks 6) · 3 help cards (the outer two → `#mlt-enquire`; the middle → the Customized page) · facts band
+  "At a Glance" over photo 12318 (**Columbia's**, Tweaks 6: H2 "230+ Topics. Countless Learning Possibilities." + a line,
+  6 facts, "How a lunch talk works" in 4 numbered glass steps) · **Get in Touch**
   (Qatar's section, 2026-12-16: badges, form 15051 in its own Elementor shortcode widget, side card `.mlt-gt__side` with a
   flat plum head, tiles email · website · "Where we run talks", three hibiscus steps each with a muted line, the trust line, the motto on `#F8E9EF`; section `#FCF7F2`)
   · the site footer. No FAQ, no map.
@@ -28,11 +30,18 @@ sections *Look* and *Build values* describe nothing on the site and `build-page.
   `--orange`/`--red #B12F67` · `--orange2`/`--red2 #A12A5D` · `--gold`/`--sky #FFB547` · `--gold2 #A15C00` · `--blue`/`--czblue
   #4A4FC7` · `--teal #2E7D4F` · `--cream`/`--band #FCF7F2` · `--aqua`/`--band2 #F8E9EF` · `--line #EBD7E0` · `--ink #2D1B3D` ·
   `--muted #6B6070`. **Flat:** no colour gradients (Tweaks 1 rule kept), only the photo fades.
-- **The 8 areas:** Leadership hibiscus `#B12F67` · Communication indigo `#4A4FC7` · Productivity amber `#965400` · Business &
-  Tech ocean `#1D68A0` · Learning & Thinking orchid `#7A3E8E` · Mindset & Well-being palm `#2A7348` · Workplace & HR granite
-  `#5A6470` · Sales & Service cinnamon `#8A4B2A` (amber and palm darker than the Theme table's: those fail 4.5:1 on the tint).
+- **The 17 areas (Tweaks 6, user 2026-12-16: *"Follow Qatar's categories and adjust accordingly"*):** Qatar's labels and
+  icons (`countries/Qatar/motherpages-lunch/DESIGN.md` → Areas), the talks assigned by name from the 17-area catalogue
+  (`countries/Columbia/motherpages-lunch/talk-catalogue.md`, Qatar's grouping of the same 232 talks): Leadership 16 ·
+  Communication 17 · Feedback 8 · Networking 21 · Productivity 18 · Learning 25 · Mindset 19 · Well-being 19 · HR & Workplace 24 ·
+  Project Management 18 · Sales 11 · Compliance 9 · Creativity 8 · Technology 4 · AI & Digital 6 · Customer Service 6 · Finance 3.
+  Tones in turn (no two neighbours alike in rows of 9): hibiscus `#B12F67` · indigo `#4A4FC7` · cinnamon `#8A4B2A` · granite
+  `#5A6470` · amber `#965400` · ocean `#1D68A0` · orchid `#7A3E8E` · palm `#2A7348` (each ≥ 4.5:1 as text on the library tint).
+  **Hero tiles** (`ul.mlt-ac17`): centred rows of 9 · 6 (≤ 1100px of page) · 4 (≤ 767) · 3 (≤ 480), no count; the tile look
+  stays this page's: dark glass, a solid area-colour icon tile with the Style D glyph in white, a colour foot line.
+  The card labels and pills use the short label. Before (Tweaks 5): Czech Republic's 8 merged areas.
 - **Type:** Plus Jakarta Sans 700/800 heads, Inter text.
-- **Report filters:** `{buttons: '.mlt-lvM__chips button', items: '.mlt-mc'}`.
+- **Report filters:** `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
 
 ## Theme: **A · Plum, hibiscus & mango, picked** (user, 2026-12-04: "Approve, theme A"; B and C kept for the record)
 The other Seychelles mother pages: **leadership 10624 = navy `#0F2B4F` + teal `#0F8B8D` + coral `#E8553F` on aqua

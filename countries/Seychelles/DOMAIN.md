@@ -95,7 +95,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft): Tweaks 5, the latest lunch spec on new draft 15384; live 277 still the 2026-12-04 page |
+| Status | built 2026-12-16 (draft): Tweaks 6 on draft 15384 (the latest lunch spec, Qatar's 17 areas, Columbia's At a Glance); live 277 still the 2026-12-04 page |
 | Page title (= H1) | Lunch & Learn Talks in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
 | Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28); pushed 2026-12-04, and later tweaks go on it (the draft is in the trash) |
