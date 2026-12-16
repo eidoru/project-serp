@@ -1,5 +1,11 @@
 # Costa Rica · Lunch mother page · review notes
 
+Signed off: 2026-12-16 (user: *"Proceed with the next steps but skip photo session. Push when you can and remove the
+draft after."*) · draft 11262 sha **54e0a09ada11dcc0** (Tweaks 1 + follow-ups) · pushed the same day (Push 1, below)
+Settled at sign-off: stand-ins 8269 (hero) / 8271 (Get in Touch) / 8202 (facts backdrop) → kept, **Stage 4 skipped by the
+user** · "Download Topic List" → dropped (returns if a PDF is supplied) · the side card foot → the 3px blue · teal ·
+orange line.
+
 ## Stage 2 · Build (2026-12-16) · draft 11262, sha 1b0b5f9e22c29b8e
 Layout **A** (section map question 1): Czech Republic live 86 (sha b9fb3f3140bb2f77, `shared/tools/.bridge/work/cz-lunch-86.html`)
 converted by `from-czech.py` (Greece's converter as the model): Costa Rica's 232 talk links matched by name
@@ -116,3 +122,15 @@ the hero photo; the left and foot fades hid three, the top-right showed. Over 11
 at 1440 and 1920, 16px on the banner at 1024. Live 340 untouched. One-off. Columbia's hero (same builder, no override)
 very likely has the same corner.
 **Still open:** 1 stand-ins 8269 (hero) / 8202 / 8271 · 2 no topic list download · 3 the 3px foot line.
+
+## Push 1 · 2026-12-16 (session *MP Lunch Talks · Push*)
+User: *"Proceed with the next steps but skip photo session. Push when you can and remove the draft after. Send me the
+link as well."* Read first: draft 11262 sha 54e0a09ada11dcc0 (= audit row 11; the idle *Tweaks 2* session had saved
+nothing), live 340 rawSha b4ea74b2866b4359 (= the backup). `kti.push(11262, 340, …)` → live 340 sha **54e0a09ada11dcc0**,
+flushed, template `elementor_header_footer`, no layout key missing. `kti.seoMeta(340)`: the draft's description (17 areas,
+133 characters) and keyphrase "lunch talks in Costa Rica"; the live page keeps its title "Lunch Talks" and its own (empty)
+Yoast title (prints "Lunch Talks - Knowles Training Institute Costa Rica"). Check logged out
+(https://costarica.knowlesti.com/lunch-talks-in-costa-rica/): 1 H1, form 11249 + reCAPTCHA, no WPForms, only
+contact@knowlesti.sg, og image = the hero, 3 stand-ins; `kti.layoutAt` clean at 320 / 375 / 768 / 1440 / 1920; 233 links:
+114 Cloudflare 520/522 in the burst, all 200 one at a time. Then both pages read again (equal) and the draft moved to the
+trash (not deleted permanently). Stage 4 skipped by the user: the stand-ins stay live.

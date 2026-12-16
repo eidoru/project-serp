@@ -106,16 +106,16 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft) |
+| Status | built 2026-12-16 (live, pushed) |
 | Page title (= H1) | Lunch & Learn Talks in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/lunch-talks-in-costa-rica/ |
-| Live post ID | **340** (publish, title "Lunch Talks", slug `lunch-talks-in-costa-rica`, template default, no featured image, modified 2026-12-11, 71 revisions, rawSha `b4ea74b2866b4359`; Yoast title / description / keyphrase / breadcrumb empty; Astra meta page-builder, full-width container, no sidebar, title and featured image disabled; read 2026-12-16); never edited until the user says "push to live" |
+| Live post ID | **340** (publish, title "Lunch Talks", slug `lunch-talks-in-costa-rica`, template default, no featured image, modified 2026-12-11, 71 revisions, rawSha `b4ea74b2866b4359`; Yoast title / description / keyphrase / breadcrumb empty; Astra meta page-builder, full-width container, no sidebar, title and featured image disabled; read 2026-12-16); **pushed 2026-12-16** (Push 1, below): later rounds `kti.edit` on live 340 (+ `kti.elFlush`) |
 | Live page builder | **Elementor** (edit mode builder; `_elementor_data` 101,603 chars) (2026-12-16): 8 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (the "Top 33 Corporate Lunch & Learn Talks" download, form 354, and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1,019.96 against a struck price), "typically lasting 60 to 90 minutes", "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", "Over 100 … topics", 35 places, benefits, +65 6714 6663. Backup: `motherpages-lunch/live-page.json` (file sha b36685112bf137d4) |
 | Draft slug | lunch-talks-in-costa-rica-draft (free: no page of any status has it, 2026-12-16) |
-| Draft post ID | **11262** (draft, created 2026-12-16 by `kti.elCreate`, Astra meta from 340, template `elementor_header_footer`) |
+| Draft post ID | 11262, **in the trash since 2026-12-16** (user: *"Push when you can and remove the draft after"*; it matched live 340, 54e0a09ada11dcc0; not deleted permanently: restorable from Pages → Trash). Was: draft, created 2026-12-16 by `kti.elCreate`, Astra meta from 340, template `elementor_header_footer` |
 | Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=11262&action=edit |
 | Draft preview URL | https://costarica.knowlesti.com/?page_id=11262&preview=true |
-| Pushed to live | ← date and sha, when the user says "push to live" |
+| Pushed to live | **2026-12-16**, Push 1: draft 11262 sha `54e0a09ada11dcc0` → live 340 (rawSha `b4ea74b2866b4359` → `54e0a09ada11dcc0`; the old text, its prices and its 2 WPForms are gone from the page, kept in the backup); Yoast description + keyphrase set by `kti.seoMeta`, the live page keeps its own title "Lunch Talks" and (empty) Yoast title; draft 11262 then moved to the trash (user) |
 | Enquiry form ID | **11249** "Lunch Talks Hub Enquiry (Costa Rica)" (2026-12-16, Stage 0 N6): Costa Rica's leadership page has no form (user, 2026-12-14), so the newest lunch hub form of another domain, Greece 9435 as re-exported (`shared/tools/.bridge/form-gr-lunch-reexport.json`), localised → `form-cr-lunch.json`: name, slug `lunch-talks-hub-enquiry-costa-rica`, subject *Lunch Talk Enquiry (Costa Rica)*, Contact Number `cr`, from Knowles Training Institute Costa Rica · clyde@ssgc.group (the WP Mail SMTP sender), to contact@knowlesti.sg, the email's navy `#0c3455` → `#073567` (the mock-ups'); fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file field for field (`form-cr-lunch-reexport.json`, sha 43715273b1aaf464). "Hub" because form 8154 "Lunch Talks Enquiry in Costa Rica" serves the talk pages. On no page yet. The other forms (8154, 8155, 8156, 8268) stay as they are |
 | Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-16): the same talk set as Greece, Czech Republic, Mauritius and Portugal, so their hand-checked areas are used row by row (1 name tidied by hand: Health); the same 232 links as the backup; all 232 answer 200 with content, no redirects (curl, 4 at a time) |
 | Theme | **the mock-ups' own look** (product default 2): Plus Jakarta Sans 800 + Inter, navy `#003060`, royal blue `#0058B0`, orange `#D87020` tagline and rules, sky bands `#E1F2FB`, a tropical icon set (blue, cyan, orange, green-teal, pink, gold) → `motherpages-lunch/DESIGN.md`. Differs from the leadership draft 11209 (deep green `#036149`, the green hills edge) |
@@ -133,6 +133,9 @@ otherwise; note any other answer here with its date.
   (Czech Republic live 86, as Greece), no Costa Rican layer beyond the photos, H1 "Lunch & Learn Talks in Costa Rica",
   form 11249, "Request a Proposal", facts "60–90 mins" / "35 Locations" / "< 1 Working Day to Reply", no FAQ, map,
   AI & Digital or prices; stand-ins 8211 (hero) and 8202 (facts backdrop).
+- 2026-12-16 (user: *"Proceed with the next steps but skip photo session. Push when you can and remove the draft
+  after."*): signed off on draft 11262 sha 54e0a09ada11dcc0, pushed to live 340, draft trashed. **Stage 4 (photos)
+  skipped by the user:** the stand-ins 8269 / 8271 / 8202 stay on the live page until the user asks for photos.
 ---
 
 ---
