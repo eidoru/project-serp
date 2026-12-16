@@ -141,3 +141,29 @@ page tried); a talk picked from the hero search's suggestions opens with `window
 as they are, as D5 says: the 5 same-page jumps (`#mlt-topics`, `#mlt-enquire`: hero buttons, the two help cards,
 "Browse all topics") and the `tel:` / `mailto:` links (they open the phone or mail app). The enquiry form 9435 shows its
 thank-you message in place (`behaviour-thankyou`, no redirect URL). Checked on the live URL as rendered. No change.
+
+## Tweaks 3 (2026-12-16) · live 36, d3e25433722dcb30 → **8a5576d3da68bc51**
+User: *"Follow Qatar's implementation of its Lunch Talk Topics. Specifically the Category icons and its library.
+Afterwards, follow Columbia's implementation of its At a Glance section. Make sure the Category icons are in its own
+section and beautify them. Make sure they are also center aligned. And remove mlt-hmC from the hero since it is not
+needed. Make sure as well that the icons are still Greek-inspired."*
+How: `qatar-library.py` (written on Portugal's `columbia-library.py`) read the saved page (bridge) and Columbia's builder
+output (Qatar's library and Columbia's At a Glance as signed) and changed only these parts; one `kti.elPut` + `kti.elFlush`.
+1. **Category icons:** Qatar's 17 categories (its user's list) in a **section of their own** under the hero
+   (`<section id="mlt-areas">`, was 8 glass cards inside the navy hero), Columbia's polished squircle tiles, **centred**
+   rows of 9 + 8; **Greek icons** from the shared set 5, one per category (`DESIGN.md` → Changed in review, Tweaks 3).
+   The catalogue moved to 17 areas as Qatar's: **AI & Digital** = Digital Citizenship, Social Media in the Workplace,
+   Social Media Marketing (from Technology, now 4) and Internet Marketing Fundamentals, Managing Your Online Reputation,
+   Prospecting and Lead Generation SEO Strategies (from Sales, now 11).
+2. **Library:** Qatar's family catalogue as Columbia built it (search with count, pills in one scrolling row with arrows,
+   fixed 216px cards, Pager B), each card with its category's Greek icon; the old directory and promo tile removed.
+3. **At a Glance:** Columbia's head and "How a lunch talk works" (4 numbered glass steps; Greece's facts: 30 to 120
+   minutes, onsite, virtual or blended, anywhere in Greece) in place of the 8 area rows; the six facts kept.
+4. **Hero:** `.mlt-hmC` (the meta line) removed; the hero search and its suggestions removed too, as
+   `LUNCH-MOTHER-PAGE.md` §3c says (the library next to it has the search; Columbia, Portugal). Say so to bring it back.
+Checks: lint OK (form 9435, 2 stand-ins) · DOM trial on the live tab first · `layoutAt` logged out clean at 320 / 375 /
+768 / 1440 / 1920 (no side scroll, 1 H1) · on the live page: AI & Digital tile → 6 cards, its pill on, every card a new
+tab; no `.mlt-hmC`, no hero search; 4 steps; the band `justify-content:center`. 276 KB → 214 KB.
+Written down: `DESIGN.md` (Areas, Changed in review) · `talk-catalogue.md` (17 areas) · `DOMAIN.md` → Talks and areas.
+All one-off (this page's look); the rule (§3c) already covered the band and the hero search.
+

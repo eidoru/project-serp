@@ -73,7 +73,7 @@ help card's icon.
 Hero page colour (white → page gradient) · library sky · help page colour · facts navy (photo) · Get in Touch sky.
 Cards inside keep 14px corners.
 
-## Areas (the page shows 8; `talk-catalogue.md` keeps the 16)
+## Areas (until 2026-12-16; since Tweaks 3 the page shows all 17: *Changed in review*, last entry)
 As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. It's too many."*) and Czech Republic:
 Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity &
 Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) ·
@@ -112,3 +112,22 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
 - **Tweaks 1 follow-up (user, 2026-12-14, on live 36):** the area icons are the shared **Greek icon set** (Style D set 5,
   `shared/tools/kti_greek.py`): helmet · dialogue · sundial · caduceus · oil lamp · olive tree · Parthenon · amphora (in
   the areas' order), flat three-tone, white on the hero tiles, the area colour elsewhere.
+- **Tweaks 3 (user, 2026-12-16: *"Follow Qatar's implementation of its Lunch Talk Topics. Specifically the Category
+  icons and its library. Afterwards, follow Columbia's implementation of its At a Glance section. Make sure the Category
+  icons are in its own section and beautify them … center aligned … remove mlt-hmC from the hero … the icons are still
+  Greek-inspired."*; `qatar-library.py`):** **Hero:** no meta line, no search (§3c), the buttons under the intro.
+  **Categories:** a section of their own under the navy hero (`#mlt-areas`, white, a 3px flag-blue-and-gold rule on
+  top, a faint navy meander along its foot), Qatar's **17** categories as Columbia's polished tiles (64px squircle,
+  soft area-colour gradient, ring, glow; chosen = solid colour, white icon), centred rows of 9 + 8 (6 / 4 / 3 on smaller
+  pages), labels in two lines at most. **Greek icons** (set 5): Leadership corinthian-helmet · Communication dialogue ·
+  Feedback ostrakon · Networking constellation · Productivity sundial · Learning oil-lamp · Mindset philosopher-bust ·
+  Well-being olive-tree · HR & Workplace parthenon · Project Management meander-tile · Sales amphora · Compliance aspis ·
+  Creativity lyre · Technology abacus · AI & Digital antikythera · Customer Service kylix · Finance drachma; tones in
+  that order: flag blue `#0D5EAF`, terracotta `#A84400`, bougainvillea `#A3246A`, teal `#007890`, ochre `#8F6400`, navy
+  `#00305A`, coral `#C63A20`, olive `#546C0A`, then again (no two neighbours alike). **Library:** Qatar's family
+  catalogue (as Columbia): white search field (flag-blue magnifier and focus ring) with the count under it, the pills in
+  one scrolling row with arrows (Aegean sky badges, the chosen pill navy), fixed 216px cards (the category's Greek icon on
+  a pale tint of its tone, the label in its tone), **Pager B**, "(232)" in flag blue, a terracotta rule under the H2.
+  **At a Glance:** Columbia's head ("230+ Topics. Countless Learning Possibilities." + "Short sessions. Practical ideas.
+  Flexible delivery.") and "How a lunch talk works", four numbered glass steps (gold discs) in place of the area rows;
+  the six facts unchanged. Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
