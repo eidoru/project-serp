@@ -37,7 +37,7 @@ description and keyphrase (open question 10).
 | Slot | Where | Ratio (first guess; measured at Stage 4) | Scene (from the mock-up) | Stand-in |
 |---|---|---|---|---|
 | IMG-01 | §1 hero, right (the green panel's curve cuts into it) | ~4:3 | a woman facilitator presenting at a flip chart to colleagues round a table, Medellín towers and green hills through the window (no writing on the chart in the final) | 9913 |
-| BG-01 | §8 band "From knowledge to capability", right part behind a yellow diagonal | ~4:1 | Medellín towers among trees, green mountains, a church tower | 9920 |
+| ~~BG-01~~ | §8 band | – | dropped in Tweaks 3 (user, 2026-12-16: "I don't like that the card band has an image") | – |
 | IMG-02 | §11, wide strip left of the 2 fact tiles | ~3:1 | Medellín skyline across the valley, green mountains | 9909 |
 | ~~IMG-03…05~~ | §17 card heads | – | dropped in Tweaks 2 (user, 2026-12-16: "Use SVG icons instead for all cards"): Style D icon headers | – |
 | IMG-06 | §21 CTA, right part of the green band | ~4:3 | the hero's scene again in the mock-up: a new photo, a facilitator with a small group, a city view (no writing) | 9906 |
@@ -165,7 +165,7 @@ choose the right course? · Can several teams or locations train at once? **Cust
 be tailored to our organisation? · What does a programme cost? (depends on format, numbers and customisation; no prices;
 a proposal after a short conversation) · centred row "Still have a question?" + **Ask Us Anything** → Contact page.
 
-**§21 Build better leaders across your organisation** (Tweaks 2, 2026-12-16: a full-width band, not a card) (`ml-cta`, 7-s03) · green band, copy left, IMG-06 right · H2 "Build
+**§21 Build better leaders across your organisation** (Tweaks 2, 2026-12-16: a full-width band, not a card; Tweaks 3: the buttons "Explore Corporate Training" · "Get a Recommendation", side by side) (`ml-cta`, 7-s03) · green band, copy left, IMG-06 right · H2 "Build
 Better Leaders in Colombia with Our Leadership Training Courses" + line (mock-up) · facts row: 1,000+ organisations, 30+
 courses (wrong: 44), 4.8/5 rating **replaced** by **44 Leadership Courses** · **All Levels** · **Onsite or Online** ·
 Trusted in Colombia → **Delivered across Colombia** (Q3) · **Explore Corporate Training Courses** (yellow) → hub 58 (the

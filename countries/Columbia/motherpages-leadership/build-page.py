@@ -70,7 +70,7 @@ assert len(CITIES) == 38, len(CITIES)
 
 # ---------------------------------------------------------------- photos (stand-ins: DOMAIN.md → Stand-in images; none shown on another public page, 2026-12-16)
 PHOTOS = {"IMG-01": ("2026/12/case-study-technology-colombia.webp", 9913, 1344, 896, "50% 35%"),    # §1 hero: facilitator with a team
-          "BG-01": ("2026/12/medellin-skyline-mountains.webp", 9920, 1344, 896, "50% 55%"),        # §8 band: Medellín towers and hills
+          # BG-01 (§8 band) dropped in Tweaks 3 (user, 2026-12-16: "I don't like that the card band has an image")
           "IMG-02": ("2026/12/bogota-skyline-andes.webp", 9909, 1344, 896, "50% 55%"),             # §11 strip: a skyline and the Andes
           # IMG-03…05 (§17 card heads) dropped in Tweaks 2 (user, 2026-12-16: "Use SVG icons instead for all cards")
           "IMG-06": ("2026/12/about-us-colombia-hero.webp", 9906, 1344, 896, "50% 35%")}           # §21 CTA
@@ -215,8 +215,7 @@ hfacts = [("book", "green", f"{N} Courses", f"{len(AREAS)} capability areas"), (
 EDGE = "M0,0 C.18,0 .28,.07 .28,.24 L.28,.74 C.28,.92 .32,1 .44,1"      # the panel's edge in the photo box (0–1 units)
 H.append(f'''<section id="ml-hero" class="ml-hero"><div class="ml-hero__ph" data-img="IMG-01">
 <svg class="ml-hero__defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="ml-heroclip" clipPathUnits="objectBoundingBox"><path d="{EDGE} L1,1 L1,0 Z"/></clipPath></svg>
-<div class="ml-hero__clip">{pic("IMG-01", "ml-hero__img", hero=True)}</div>
-<svg class="ml-hero__line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{EDGE}" fill="none" stroke="#FCD253" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="ml-hero__layer"></div><div class="ml-hero__clip">{pic("IMG-01", "ml-hero__img", hero=True)}</div></div>
 <div class="ml-wrap ml-hero__in"><div class="ml-hero__copy">
 <p class="ml-hero__eye">Leadership development for {COUNTRY}n organisations</p>
 <h1 class="ml-h1">Leadership Training Courses in {FOLDER}</h1>
@@ -237,9 +236,8 @@ facts = [("trophy", "green", "Best For", "Organisations of every size"), ("targe
          ("layers", "blue", "Learning Levels", "New managers to executives"), ("hourglass", "red", "Typical Duration", "Half a day to 5 days"),
          ("calendar", "purple", "Delivery Options", "Onsite, online or blended"), ("gears", "teal", "Customisation", "Your industry and goals")]
 sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Leadership training explained", "What Is Leadership Training for Organisations?")}
-<p>Leadership training builds the judgement, communication and people skills your leaders need to perform, drive results and create positive, high-trust work environments.</p>
-<p>We use practical frameworks, real workplace scenarios and business priorities in {COUNTRY} to develop the leadership capabilities that help teams execute, collaborate and grow.</p>
-<p>Our programmes support leaders at every stage, from first-time supervisors and team leaders to established managers and senior executives, and every course can be customised to your organisation.</p></div>
+<p>Leadership training builds the judgement, communication and people skills your leaders need to drive results and build high-trust teams.</p>
+<p>Our courses use practical frameworks and real workplace situations from {COUNTRY}, for first-time supervisors through to senior executives, and each can be customised to your organisation.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap t-{t}"><span class="ml-sq">{I(i, t, 30, tint(t))}</span><h3>{h}</h3><p>{q}</p></li>' for i, t, h, q in caps)}</ul></div>
 <ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 24, tint(t))}</span><span><b>{h}</b>{q}</span></li>' for i, t, h, q in facts)}</ul>
 <p class="ml-more"><a class="ml-link" href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas{L("arrow", 18)}</a></p>''', "w")
@@ -283,7 +281,8 @@ sec("featured", head("Most requested", "Featured Courses", f"Six leadership cour
 # ================================================================ §5 CATALOGUE (2-s02: the accordion, first open, one at a time; course cards 4-up)
 AREA = [("book", "green"), ("chat", "red"), ("compass", "orange"), ("people", "blue"), ("bank", "purple")]
 def ccard(c, t):
-    return ("<li>" + ext(c["url"], f'<b>{c["name"]}</b><small>{c["line"]}</small><span class="ml-cc__f">{lv(c["level"])}<span class="ml-go">View course{L("arrow", 15)}</span></span>', "ml-cc")
+    # Tweaks 3 (user, 2026-12-16: "Fix the wrapping of the pill and View Course … create a new layout"): chip on top, a footer row
+    return ("<li>" + ext(c["url"], f'<span class="ml-cc__top">{lv(c["level"])}</span><b>{c["name"]}</b><small>{c["line"]}</small><span class="ml-cc__go">View course{L("arrow", 16)}</span>', "ml-cc")
             .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
 acc = []
 for k, a in enumerate(AREAS):
@@ -339,21 +338,23 @@ cards = "".join(f'<li class="ml-card ml-cmpc t-{t}">' + ext(C(c)["url"], f'{I(i,
 sec("compare", head("Shortlist with confidence", "Comparison of Popular Courses", "Compare four of our most requested leadership courses to find the right fit for your team.")
     + f'<div class="ml-cmp"><table><thead>{thead}</thead><tbody>{tbody}</tbody></table></div><ul class="ml-cmpcs">{cards}</ul>', "o")
 
-# ================================================================ §8 JOURNEY (3-s02: 5 tinted step cards with chevrons + Outcomes; the green band with the photo)
+# ================================================================ §8 JOURNEY (3-s02; Tweaks 3, user 2026-12-16: "Redesign the layout … I don't like that the card band
+# has an image. Remove it, and put the button back to the right."): 5 white step cards with a coloured top edge (big
+# number + icon square, title, line) and roomy chevrons between them; the Outcomes as a full-width panel (6 ticks in
+# 3 columns); the green card band with no photo (BG-01 dropped), its button on the right
 steps = [("summit", "green", "Assess &amp; Align", "Understand needs, set goals and define success."),
          ("clipboard", "orange", "Plan &amp; Design", "Build the right learning path for your leaders."),
          ("people", "teal", "Learn &amp; Apply", "Develop skills through practical, real-world exercises."),
          ("column-chart", "blue", "Grow &amp; Reinforce", "Sustain progress with coaching, practice and team application."),
-         ("trophy", "purple", "Evaluate &amp; Scale", "Review progress, capture what was learned and expand across the business.")]
+         ("trophy", "purple", "Evaluate &amp; Scale", "Review progress and expand what works across the business.")]
 outs = ["Stronger leadership capability", "Higher team engagement and trust", "Visible performance and business impact",
-        "A culture of continuous learning and growth", "Greater readiness for change and strategic challenges", "More confident, consistent decisions"]
-def step(n, i, t, h, p, cls="ml-step"):
-    return (f'<li class="{cls} t-{t}"><span class="ml-sn">{n}</span>{I(i, t, 46, tint(t))}<h3>{h}</h3><p>{p}</p></li>')
-sec("journey", head("How leaders grow", "Development Journey", f"A practical 5-step path to build, apply and sustain leadership capability in your organisation.")
-    + '<div class="ml-journey"><ol class="ml-steps">' + "".join(step(n, *s) for n, s in enumerate(steps, 1)) + "</ol>"
-    + f'<div class="ml-outs"><p class="ml-outs__h">{I("trophy", "yellow", 34, "#FDF8EC")}<b>Outcomes</b></p>{ticks(outs)}<p class="ml-note">What the programmes aim for; results depend on each organisation.</p></div></div>'
-    + f'<div class="ml-gband"><div class="ml-gband__t"><b>From Knowledge to Capability.</b><span>Practical training that builds the real-world leadership skills your organisation needs.</span>'
-      f'{btn("#ml-catalogue", "Explore Leadership Courses")}</div><div class="ml-gband__ph" data-img="BG-01">{pic("BG-01", "ml-gband__img")}</div></div>', "w")
+        "A culture of continuous learning", "Readiness for change and strategic challenges", "More confident, consistent decisions"]
+sec("journey", head("How leaders grow", "Development Journey", "A practical 5-step path to build, apply and sustain leadership capability in your organisation.")
+    + '<ol class="ml-jsteps">' + "".join(f'<li class="t-{t}"><div class="ml-js__top"><span class="ml-js__n">{n:02d}</span><span class="ml-sq">{I(i, t, 30, tint(t))}</span></div><h3>{h}</h3><p>{p}</p></li>'
+                                        for n, (i, t, h, p) in enumerate(steps, 1)) + "</ol>"
+    + f'<div class="ml-outs2"><p class="ml-outs2__h"><span class="ml-sq t-yellow">{I("trophy", "yellow", 30, tint("yellow"))}</span><span><b>Outcomes</b>What the programmes aim for; results depend on each organisation.</span></p>{ticks(outs)}</div>'
+    + f'<div class="ml-gband"><span class="ml-gband__t"><b>From Knowledge to Capability.</b><span>Practical training that builds the real-world leadership skills your organisation needs.</span></span>'
+      f'{btn("#ml-catalogue", "Explore Leadership Courses")}</div>', "w")
 
 # ================================================================ §9 SKILLS (3-s03: 6 tinted cards 3-up, icon left, a level chip each)
 skills = [("chat", "blue", "Communication", "Lead with clarity and impact, build trust and foster open, productive conversations.", "Foundation"),
@@ -537,7 +538,7 @@ H.append(f'''<section id="ml-cta" class="ml-cta"><div class="ml-cta__top"><div c
 <h2 class="ml-h2">Build Better Leaders in {COUNTRY} with Our Leadership Training Courses</h2>
 <p class="ml-cta__p">Equip your people with the leadership skills, mindset and practical tools to drive business results, strengthen teams and create long-term impact.</p>
 <ul class="ml-cfacts">{"".join(f'<li>{I(i, "sun", 30, GREEN)}<span>{t}</span></li>' for i, t in cfacts)}</ul>
-<div class="ml-btns">{ext(HUB, "Explore Corporate Training Courses" + L("arrow", 18), "ml-btn")}{ext(CONTACT, "Talk to Our Training Advisor", "ml-btn ml-btn--wline")}</div></div></div></div>
+<div class="ml-btns">{ext(HUB, "Explore Corporate Training" + L("arrow", 18), "ml-btn")}{ext(CONTACT, "Get a Recommendation", "ml-btn ml-btn--wline")}</div></div></div></div>
 <div class="ml-cta__foot"><div class="ml-wrap"><ul class="ml-svc">{"".join(f'<li>{I(i, "sun", 34, "#0D4D3C")}<span><b>{h}</b>{p}</span></li>' for i, h, p in svc)}</ul></div></div></section>''')
 ORDER = [re.search(r'id="ml-(\w+)"', h).group(1) for h in H]
 assert ORDER == ["hero", "what", "problems", "featured", "catalogue", "pathways", "compare", "journey", "skills", "applications", "local",
@@ -1021,6 +1022,74 @@ NG = r"""
  .ml-page .ml-svc li:nth-child(n){border-left:0;padding-left:0}
  .ml-page .ml-facts b,.ml-page .ml-facts li>span:last-child{white-space:normal}
  .ml-page .ml-prob__l b,.ml-page .ml-rel b{white-space:normal}
+}
+/* Tweaks 3 (user, 2026-12-16) */
+/* §1 hero: no yellow line; a lighter green layer follows the edge (a layered curve); the fact strip inside the hero */
+.ml-page .ml-hero{padding:64px 0 44px}
+.ml-page .ml-hero__layer{position:absolute;top:0;bottom:0;left:-26px;right:0;clip-path:url(#ml-heroclip);background:linear-gradient(180deg,#14694F,#0F5843)}
+.ml-page .ml-hero__fw{position:relative;z-index:3;left:auto;right:auto;bottom:auto;transform:none;margin-top:44px}
+.ml-page #ml-what{padding-top:76px}
+/* §2: the copy no taller than the 4 cards */
+.ml-page .ml-what__copy>p:last-child{margin-bottom:0}
+/* §4 / §17: the description right under the title (no reserved height); the footer at the card's foot */
+.ml-page .ml-fc__b>b{min-height:0}
+.ml-page .ml-fc__b>small{min-height:0}
+.ml-page .ml-case h3{min-height:0}
+/* §5 course cards: the level chip on top, title, line, "View course" as a footer row */
+.ml-page .ml-cc{gap:8px;padding:16px 18px 0}
+.ml-page .ml-cc__top{display:flex}
+.ml-page .ml-cc .ml-chip{white-space:nowrap;font-size:12.5px;padding:3px 9px}
+.ml-page .ml-cc small{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ml-page .ml-cc__go{display:flex;align-items:center;justify-content:space-between;margin:6px -18px 0;padding:11px 18px;border-top:1px solid var(--line);color:var(--pbt);font-weight:700;font-size:14px;border-radius:0 0 12px 12px;transition:background-color .2s ease}
+.ml-page .ml-cc:hover .ml-cc__go{background:#F1F7FE}
+/* §6 ladder: room for the chevrons */
+.ml-page .ml-ladder{column-gap:42px}
+.ml-page .ml-ladder li+li::before{left:-27px}
+/* §8 journey */
+.ml-page .ml-jsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:42px}
+.ml-page .ml-jsteps li{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 20px 22px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;box-shadow:0 2px 6px rgba(16,24,40,.05);transition:transform .25s ease,box-shadow .25s ease}
+.ml-page .ml-jsteps li:hover{transform:translateY(-3px);box-shadow:0 16px 28px -16px color-mix(in srgb,var(--c) 55%,transparent)}
+.ml-page .ml-jsteps li+li::before{content:"";position:absolute;left:-28px;top:50%;width:10px;height:10px;border-top:2.5px solid #A8B3AA;border-right:2.5px solid #A8B3AA;transform:translateY(-50%) rotate(45deg)}
+.ml-page .ml-js__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ml-page .ml-js__n{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--c)}
+.ml-page .ml-jsteps h3{font-size:18px!important;margin:0!important}
+.ml-page .ml-jsteps p{margin:0;font-size:14.5px;line-height:1.5}
+.ml-page .ml-outs2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,3fr);gap:28px;align-items:center;margin-top:28px;padding:22px 26px;border-radius:16px;background:var(--cream);border:1px solid #F3E6C2}
+.ml-page .ml-outs2__h{display:flex;align-items:center;gap:14px;margin:0}
+.ml-page .ml-outs2__h b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:21px;color:#05060A}
+.ml-page .ml-outs2__h span:last-child{font-size:13.5px;line-height:1.4;color:#4B5563}
+.ml-page .ml-outs2 .ml-ticks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
+.ml-page .ml-gband{display:flex;align-items:center;gap:24px;min-height:0;margin-top:28px;padding:26px 32px;border-radius:16px;background:var(--gr);background-image:radial-gradient(ellipse at 100% 0,#14694F,transparent 60%)}
+.ml-page .ml-gband__t{flex:1;padding:0;gap:4px}
+.ml-page .ml-gband__t span{margin:0}
+/* §21 CTA: the two buttons side by side (they wrap only below 1100px, where the copy column is narrow) */
+.ml-page .ml-cta .ml-btns{flex-wrap:nowrap}
+.ml-page .ml-cta .ml-btn{white-space:nowrap}
+@container (max-width:1100px){.ml-page .ml-cta__ph{width:36%}.ml-page .ml-cta__copy{max-width:57%}.ml-page .ml-cta .ml-btns{flex-wrap:wrap}}
+@container (max-width:1180px){
+ .ml-page .ml-jsteps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+ .ml-page .ml-jsteps li:nth-child(4)::before{display:none}
+ .ml-page .ml-outs2{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-ladder{column-gap:22px}
+ .ml-page .ml-ladder li+li::before{left:-17px}
+}
+@container (max-width:900px){
+ .ml-page .ml-hero{display:flex;flex-direction:column}
+ .ml-page .ml-hero__in{order:1}
+ .ml-page .ml-hero__ph{order:2}
+ .ml-page .ml-hero__fw{order:3}
+ .ml-page .ml-hero__layer{display:none}
+ .ml-page .ml-hero__fw{margin-top:28px}
+}
+@container (max-width:767px){
+ .ml-page .ml-jsteps{grid-template-columns:minmax(0,1fr);row-gap:14px}
+ .ml-page .ml-jsteps li::before{display:none}
+ .ml-page .ml-outs2 .ml-ticks{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-outs2{padding:20px}
+ .ml-page .ml-gband{flex-direction:column;align-items:flex-start;padding:24px 20px}
+ .ml-page .ml-gband .ml-btn{width:100%}
+ .ml-page .ml-cta .ml-btns{flex-wrap:wrap}
+ .ml-page #ml-what{padding-top:52px}
 }
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-card:hover,.ml-page .ml-tile:hover,.ml-page .ml-skill:hover,.ml-page .ml-case:hover{transform:none}}
 """
