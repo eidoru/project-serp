@@ -102,4 +102,24 @@ Check (signed in): `check-page.py` OK; `kti.layoutAt` (option A, the default) cl
 but one `brokenImages` on BG-02: the tab was a background tab, where lazy images never load (forced eager it loads, 200;
 earlier runs in the front tab were clean). B and C checked by hand at 1440 and 375: no overflow, no side scroll. Live 595
 untouched. Builder = the saved page (options and switch included until the pick).
-**Still open:** the side card, A, B or C (the next round keeps it, removes the others, the switch and its script).
+**Still open:** ~~the side card, A, B or C~~ → all three turned down (below).
+
+**Tweaks 2, from scratch (user, 2026-12-16; f0d8d21982d860df → 8bfa773db8afc79d → a18f13c6a454d7a8 → 7142e9062addbc4f →
+547707711c21be38):** *"I cant see"* → the switch was there (signed-in preview, above "Get in Touch") but small: it is now
+a dashed amber bar, "Pick a side card:". *"I don't like the options. Start from scratch."* → three new layouts with the
+same contents (D white panel · E stacked cards · F navy over a green hill), saved, then *"When I said start from
+scratch, I meant the contents included."* → **new contents**, three options (the earlier six and their contents — talk
+to us, contact tiles, what happens next, topic chips — are gone from the builder):
+- **A · Quick answers** (white like the form card): five answers from published facts only — how long (60 minutes;
+  2, 3 or 4 hours on request) · onsite or online (anywhere in Colombia) · can you tailor a topic (yes) · how many topics
+  (232 in 17 areas) · how soon a reply (1 working day); icon discs, lines between, green hills at the foot.
+- **B · What to include in your message** (navy): a checklist for the form beside it — your team · dates · format and
+  place · topics · goals; the amber "We reply within 1 working day" badge at the foot.
+- **C · Photo**: stand-in **9908** (five colleagues at a round-table discussion, the About page's photo; slot IMG-03, a
+  new photo slot if picked) takes the rest of the height, then a navy foot: "Talks that fit into your team's day", "A
+  60-minute session over lunch, onsite or online.", the phone and email.
+Every option is as tall as the form (864 px at 1440) and fills it: rows spread over the height, or the photo takes it.
+Check (signed in): `check-page.py` OK; `kti.layoutAt` (option A) clean at 320 / 375 / 768 / 1440 / 1905; B and C at
+1440 level with the form and at 375 with no overflow or side scroll; live 595 untouched. Builder = the saved page.
+**Still open:** the side card, A, B or C (the next round keeps it, removes the others, the switch and its script; C adds
+IMG-03 to the section map's photo slots).
