@@ -8,10 +8,7 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
   table below); the **finish is Nigeria's** (the starter: card radius and shadow, buttons, spacing, table, accordion, FAQ
   mechanics) in the Columbia palette. Each section's shapes are redrawn from its mock-up, not the starter's components
   (`LEADERSHIP-PAGE.md` → Each domain its own sections).
-- **Type:** the mock-ups' H2s are heavy **uppercase** geometric sans (FEATURED COURSES, BROWSE ALL LEADERSHIP COURSES):
-  **Plus Jakarta Sans 800**, uppercase, slight letter-spacing, near-black; the H1 the same weight in sentence case
-  (white on the green hero); card titles Plus Jakarta Sans 700; every text **Inter**. Both fonts are already loaded by
-  the site.
+- **Type** (Tweaks 4 (user, 2026-12-16): the section headings were "too big" and the font disliked): section **H2s in Poppins 700, title case, 26–34px** (Google Fonts link in the page); the H1, card titles and buttons stay **Plus Jakarta Sans** 800/700; every text **Inter**.
 - **Section heads:** H2 + intro as drawn (the mock-ups have no eyebrows; the checklist's eyebrow is a small green
   uppercase line above the H2, with a short yellow bar).
 - **Sections (U37, U38):** full width, square corners, alternating light tones from the mock-ups' panels: off-white
@@ -36,18 +33,18 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 ## Section looks (from the mock-ups)
 | § | Slice | Look |
 |---|---|---|
-| 1 hero | 1-s01 | green panel left with the user's drawn edge and a lighter green layer following it (no yellow line, Tweaks 3 (user, 2026-12-16)), photo right; Qatar's white fact strip **inside** the hero, at its foot (Tweaks 3 (user, 2026-12-16)) |
+| 1 hero | 1-s01 | green panel left, its edge as the user drew it (Tweaks 4 (user, 2026-12-16): a tight rounded top corner, a long straight edge at ~59 %, the flare low at the foot) with a lighter green layer along it; photo right; Qatar's white fact strip inside the hero, at its foot |
 | 2 what | 1-s02 → Qatar | copy left (2 short paragraphs: never taller than the cards, Tweaks 3 (user, 2026-12-16)), 2 × 2 white capability cards right, the facts panel (3 × 2 one-line mini-cards), centred link |
 | 3 problems | 1-s03/04 → T2 | 6 white cards 3-up: icon square + tag pill on top, question, a 2-line description, a slim footer (RECOMMENDED COURSE + the course name on one line + a round arrow); rows aligned (subgrid); pale-yellow band (Tweaks 2 (user, 2026-12-16)) |
 | 4 featured | 2-s01 → T2 | Qatar's card: a tinted header with a large Style D icon and the area pill, the title (2-line slot), a 2-line description, a hairline, level · audience, "View Course →" (Tweaks 2 (user, 2026-12-16): "Redesign the look of the card") |
 | 5 catalogue | 2-s02 | accordion: open area on mint; course cards 4-up: level chip on top, title, 3-line clamp, "View course →" as a footer row (Tweaks 3 (user, 2026-12-16)) |
 | 6 pathways | 2-s03 → T2 | 3 tinted cards, parts on shared rows (subgrid), 3 numbered courses **of the card's own level**, no level chips (Tweaks 2 (user, 2026-12-16)); the level ladder under them (title left, 3 level steps with arrows) |
 | 7 compare | 3-s01 | table: tinted column heads with icons, row labels left, chip row, stacked cards on phones |
-| 8 journey | 3-s02 → T3 | 5 white step cards (coloured top edge, big number + icon square, title, line) with roomy chevrons; Outcomes as a full-width cream panel (6 ticks in 3 columns); the green card band with **no photo**, button right (Tweaks 3 (user, 2026-12-16)) |
+| 8 journey | 3-s02 → T3/T4 | 5 white step cards (coloured top edge, big number + icon square, title, line), chevrons centred in the gaps; Outcomes as a cream panel (heading on top, 6 two-line items: the aim + a line, Tweaks 4 (user, 2026-12-16)); the green card band with no photo, button right |
 | 9 skills | 3-s03 | 6 tinted cards 3-up, icon left |
-| 10 applications | 4-s01 → T2 | 6 white cards 3-up, icon square + title + line; the 3 ticks start on one line across a row and each tick is one line (Tweaks 2 (user, 2026-12-16)); centred yellow button |
-| 11 local | 4-s02 | 4 white cards; a wide photo strip + 2 fact tiles (green, yellow) |
-| 12 delivery | 4-s03 → T2 | a timeline across the width (numbered dots on a dashed line, icon square, title, line), then "What You Can Expect" as a full-width mint panel, the 7 ticks in two columns (Tweaks 2 (user, 2026-12-16)) |
+| 10 applications | 4-s01 → T4 | department cards with a tinted head (white icon square + function), a 2-line line, 3 one-line ticks on a shared row; "Discuss your use case" is a card band (Tweaks 4 (user, 2026-12-16)) |
+| 11 local | 4-s02 → T4 | the 4 points as a 2 × 2 list of white cards left, the city photo right (rounded, full height) with the 2 fact tiles over its foot (Tweaks 4 (user, 2026-12-16)) |
+| 12 delivery | 4-s03 → T2/T4 | a timeline across the width, then "What You Can Expect" as a full-width mint panel with **8 one-line ticks, 4 + 4** (Tweaks 4 (user, 2026-12-16)) |
 | 13 formats | 5-s01 → T2 | the table across the width (Format · Duration · Best For · Delivery · Key Benefit), the "at a glance" points as a full-width strip of 4 under it (Tweaks 2 (user, 2026-12-16)); pale-yellow band |
 | 14 custom | 5-s02 | 2 lists (green head / orange head) + a 5-point strip with dividers; centred button |
 | 15 facilitators | 5-s03/04 | 6 white cards 3-up, icon square left, 2-line descriptions (Tweaks 2 (user, 2026-12-16)); pale-yellow line strip |
@@ -56,7 +53,7 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 | 18 insights | 6-s03 | 5 small cards 5-up, coloured icon, title, line (no links) |
 | 19 related | 7-s01 → T2 | 6 white cards 3-up, **one fixed size** (Tweaks 2 (user, 2026-12-16)): icon square and round arrow on top, title on one line, a 2-line description |
 | 20 FAQ | 7-s02 → T2 | two columns of five numbered questions, **no group heads** (Tweaks 2 (user, 2026-12-16)), then the "Still have a question?" card band |
-| 21 CTA | 7-s03 → T2/T3 | a full-width green band, not a card: copy left, photo full-bleed right fading into the green, facts row, **2 buttons side by side: "Explore Corporate Training" · "Get a Recommendation"** (Tweaks 3 (user, 2026-12-16)); the 4 service points on the band's darker foot |
+| 21 CTA | 7-s03 → T2–T4 | a full-width green band, not a card: copy left, photo full-bleed right fading into the green, 2 buttons side by side ("Explore Corporate Training" · "Get a Recommendation"), **no facts row** (Tweaks 4 (user, 2026-12-16)); a slim foot strip with the 4 service points, each line one line |
 
 ## Build values (read by `build-page.py`)
 From `python3 -I shared/tools/pick-colours.py templates/*.png --md` (2026-12-16): background `#F9F9F8` (72 %), mint

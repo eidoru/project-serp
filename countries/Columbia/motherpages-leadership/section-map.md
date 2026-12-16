@@ -165,7 +165,7 @@ choose the right course? · Can several teams or locations train at once? **Cust
 be tailored to our organisation? · What does a programme cost? (depends on format, numbers and customisation; no prices;
 a proposal after a short conversation) · centred row "Still have a question?" + **Ask Us Anything** → Contact page.
 
-**§21 Build better leaders across your organisation** (Tweaks 2, 2026-12-16: a full-width band, not a card; Tweaks 3: the buttons "Explore Corporate Training" · "Get a Recommendation", side by side) (`ml-cta`, 7-s03) · green band, copy left, IMG-06 right · H2 "Build
+**§21 Build better leaders across your organisation** (Tweaks 2, 2026-12-16: a full-width band, not a card; Tweaks 3: the buttons "Explore Corporate Training" · "Get a Recommendation", side by side; Tweaks 4: no facts row) (`ml-cta`, 7-s03) · green band, copy left, IMG-06 right · H2 "Build
 Better Leaders in Colombia with Our Leadership Training Courses" + line (mock-up) · facts row: 1,000+ organisations, 30+
 courses (wrong: 44), 4.8/5 rating **replaced** by **44 Leadership Courses** · **All Levels** · **Onsite or Online** ·
 Trusted in Colombia → **Delivered across Colombia** (Q3) · **Explore Corporate Training Courses** (yellow) → hub 58 (the
