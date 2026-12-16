@@ -9,6 +9,14 @@ line under the title → kept, the `textStarts .cr-lpts 21px` (and `deadSpace 44
 card bands in neighbouring sections (§9/§10, §13–§15) → kept, an exception to U39 on this page (`DESIGN.md`) · §19 related
 banners → their Tweaks 5 pastel design (the simple Tweaks 7 banner is on the course cards only).
 
+## Tweaks 8 · after the sign-off (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+User: *"Add a 1 line description"* (the CTA's service points). Draft 11209 2013e6e3774ac2ee → **f686ac88ade42357**; live 7330
+untouched, still not pushed. Each point now has its title and a one-line description under it: Fast Response "A reply within 1
+working day" (the Contact page's published reply time) · Tailored Recommendations "Courses matched to your goals" · Flexible
+Delivery "Onsite, online or blended" · End-to-End Support "From planning to follow-up"; one line each at 1920 (measured).
+`kti.layoutAt` at 320 / 375 / 768 / 1100 / 1440 / 1920: clean but the known §11 findings. (The first save attempt failed on a
+stale sign-in nonce in the bridge tab; it went through from a wp-admin tab.)
+
 ## Tweaks 7 · the course cards (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 User: *"Each card's description must only wrap to 2 lines only. And increase the height of the SVG banner. Please use a simple
 banner. Apply this to all instances."* Draft 11209 106dac62c4a1928a → 8f7c5d27b1bd21fb → **2013e6e3774ac2ee** (the builder

@@ -602,13 +602,14 @@ sec("faq", head("FAQ", "Questions Companies Ask About Leadership Training", f"Qu
 
 # ================================================================ §21 CTA (7-s03; Tweaks 2, user 2026-12-16: "left align the CTA, and a fade and show the image on the right"): deep green,
 # the copy left, BG-01 on the right fading into the green (U27), white + white-outline buttons (no arrows, U32), the 4 service points 2 × 2 in yellow
-serv = [("clock", "Fast Response"), ("layers", "Tailored Recommendations"), ("calendar", "Flexible Delivery"), ("headset", "End-to-End Support")]
+serv = [("clock", "Fast Response", "A reply within 1 working day"), ("layers", "Tailored Recommendations", "Courses matched to your goals"),   # Tweaks 8 (user):
+        ("calendar", "Flexible Delivery", "Onsite, online or blended"), ("headset", "End-to-End Support", "From planning to follow-up")]     # a 1-line description each
 sec("cta", f'''<div class="cr-cta__ph" data-img="BG-01">{pic("BG-01", "60% 55%")}</div>
 <div class="klw-wrap cr-cta__in"><div class="cr-cta__copy"><p class="cr-eye cr-eye--dark">Start the conversation</p><h2>Build Better Leaders. Drive Real Results.</h2>
 <p class="cr-cta__p">Develop your people, strengthen your teams and create a lasting impact for your organisation in {COUNTRY}.</p>
 <div class="cr-btns cr-ctas">{ext(HUB, "Explore Our Corporate Training Courses", "cr-btn cr-btn--white")}{ext(CONTACT, "Get a Recommendation", "cr-btn cr-btn--ghost")}</div>
 </div></div>
-<div class="cr-servbar"><div class="klw-wrap"><ul class="cr-serv">{"".join(f"<li>{LI(i, 30, '#F6C343', '#FBE29A', '#003D2E')}<span>{x}</span></li>" for i, x in serv)}</ul></div></div>''',
+<div class="cr-servbar"><div class="klw-wrap"><ul class="cr-serv">{"".join(f"<li>{LI(i, 32, '#F6C343', '#FBE29A', '#003D2E')}<span><b>{x}</b><small>{d}</small></span></li>" for i, x, d in serv)}</ul></div></div>''',
     "klw-sec cr-cta", wrap=False)
 
 # ---------------------------------------------------------------- order: the checklist's 21 (section-map.md); no enquiry section (user, 2026-12-14)
@@ -1605,6 +1606,10 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:1300px){.ml-page .cr-acc__g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container klw (max-width:1000px){.ml-page .cr-acc__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:700px){.ml-page .cr-acc__g{grid-template-columns:minmax(0,1fr)}.ml-page .cr-cc{height:auto}.ml-page .cr-cc__b small{min-height:0}}
+/* ---------------------------------------------------------------- Tweaks 8 (user, 2026-12-16: "Add a 1 line description" to each CTA service point) */
+.ml-page .cr-serv li{justify-content:flex-start;gap:12px;padding-left:22px;padding-right:12px}
+.ml-page .cr-serv li b{display:block;font-size:15px;font-weight:700;line-height:1.3;color:#fff}
+.ml-page .cr-serv li small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;line-height:1.35;color:#cfe3da}
 """
 
 JS = r"""<script>
