@@ -553,11 +553,11 @@ sec("faq", head("Frequently asked questions", f"Common questions about corporate
 pts = [("book", f"{N} courses in {NC} categories"), ("target", "Practical and relevant"), ("medal", "Experienced facilitators")]
 svc = [("magic-wand", "Fast response"), ("toggle", "Tailored recommendations"), ("smartphone", "Flexible delivery"), ("headset", "End-to-end support")]
 H.append(f'''<section id="mc-cta" class="mc-cta"><div class="mc-cta__bg" data-img="BG-01">{pic("BG-01", "mc-cta__img")}</div>
-<div class="mc-wrap mc-cta__in"><p class="mc-eye mc-eye--c">Corporate training in {COUNTRY}</p>
+<div class="mc-wrap mc-cta__in"><p class="mc-eye">Corporate training in {COUNTRY}</p>
 <h2 class="mc-h2">Build a more capable team across {COUNTRY}</h2>
 <p class="mc-cta__p">Tell us what your people need to do better, and we’ll recommend the courses, format and duration that fit your team.</p>
 <ul class="mc-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul>
-<div class="mc-btns mc-btns--c"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div>
+<div class="mc-btns"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div>
 <ul class="mc-cta__svc">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#F2D49A')}{x}</li>" for i, x in svc)}</ul></div></section>''')
 
 # ================================================================ §22 FOOTER: the KTI global footer in the page (Avada), the home page's details (DOMAIN.md → Footer details)
@@ -671,6 +671,13 @@ OWN = r"""
  .mc-page .mc-status{text-align:center}}
 /* a category chip in the compare table wraps inside its cell (1280: "Personal Development" ran out of its column) */
 .mc-page .mc-cmp td .mc-lv{white-space:normal;max-width:100%}
+/* §21 CTA left-aligned (Tweaks 2, user 2026-12-16: "let's try to left align instead of centered"): copy, points, buttons and the
+   service strip start at the content edge; the strip's line runs the content width */
+.mc-page .mc-cta{text-align:left}
+.mc-page .mc-cta .mc-h2{margin:0}
+.mc-page .mc-cta__p{margin:16px 0 0}
+.mc-page .mc-cta__pts,.mc-page .mc-cta__svc{justify-content:flex-start}
+.mc-page .mc-cta__svc{max-width:none;margin:36px 0 0}
 """
 
 JS = r"""<script>

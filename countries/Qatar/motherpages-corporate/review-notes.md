@@ -49,3 +49,10 @@ User: *"In the course directory, use Nigeria's design."*
    Seychelles's live pages use the same script: not changed here).
 `kti.layoutAt` signed in at 320/375/768/1180/1280/1440/1920: the known flags only (footer columns, §14 at 768, `.mc-g3` 4px)
 and the phones' scrolling category row; hand check: `#fusion-tab-<id>` opens Communication, search, pager to page 13 of 13.
+
+## Tweaks 2 · 2026-12-16 · sha f28970eea4679635
+User: *"In the CTA section, let's try to left align instead of centered."* (a trial: "let's try")
+1. §21 CTA left-aligned: the eyebrow (gold line before it only), heading, paragraph, the 3 points, the two buttons and the
+   4-service strip all start at the content edge (measured at 1440: every part at the same left edge); the service strip's
+   line now runs the content width. The faint backdrop and pattern unchanged. **Differs on purpose** from the leadership
+   page's centred CTA. **Done.** `kti.layoutAt` 7 widths: the known flags only.

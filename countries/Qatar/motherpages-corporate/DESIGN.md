@@ -17,7 +17,7 @@ own parts and finish (`section-map.md` → Sections). The current look only.
   14 categories as a list left (library icon in maroon, count pill, the chosen one solid maroon); every course once as
   compact numbered cards (gold number | name | gold arrow), 11 rows × 3 columns (2 in a column under 1150px) paged
   sideways, as tall as the category list; count + arrows + dots / "Page n of N" under the course column; phones: the
-  categories as one scrolling row),
+  categories as one scrolling row), the left-aligned CTA (Tweaks 2: the leadership CTA is centred),
   category chips where the leadership page shows level chips, the insights list without its photo, the pathways
   without the photo and legend.
 
