@@ -6,3 +6,12 @@ User's list (on four marked elements):
 2. §19 related cards: "Add SVG banner to each card." → a Style D banner ("waves", `kti_cardart.banner`) in each card's tone; the title (cut off on one line) now takes up to 2 lines.
 3. §20 the "Still have a question?" row: "Card band" → the pale-yellow card band (the user's word wins over U39 "none in the FAQ" on this page).
 4. §1 hero photo: "Fix the placement … looks weird or cropped in different resolutions. If it's not solvable, find an alternative." → measured: the group stands in the photo's right third, and centred it lost the man on the right at every width under 1920. Now anchored right (100% 75%): the whole group shows beside the green panel above 1180px; at 1180px and below (where the hero grows taller and the group slid under the panel) the photo stacks under the copy as a 2:1 banner, as the leadership hero does under 900px. Same stand-in 9870; no alternative needed.
+
+## Tweaks 2 (2026-12-16, same session)
+1. §10 "Projects planned, delivered and kept on track.": "2 lines please." → "Projects planned well, delivered on time and kept on track." (2 lines, as the other five).
+2. §17 "Clearer Writing, Faster Decisions": "Wrap this to 2 lines so it is consistent with the other 2." → "Clearer Writing and Faster Decisions at Work".
+
+Sign-off (user, 2026-12-16: *"skip the photo session and do the rest. Afterwards, push to live and remove the draft"*).
+Settled at sign-off: every open question of the section map → its default (no form, no map, the 3 stand-ins, Columbia in the
+H1 / Colombia in the text, the push keeps the live title "Corporate Courses", slug and Yoast title and adds the draft's
+description, keyphrase and breadcrumb).

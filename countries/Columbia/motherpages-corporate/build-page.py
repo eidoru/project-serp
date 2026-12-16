@@ -319,7 +319,7 @@ apps = [("gears", "orange", "Operations", "Smoother processes, clearer procedure
          ["Set one service standard", "Handle difficult customers", "Build loyalty and repeat business"]),
         ("heart", "red", "HR &amp; People", "Onboarding, performance and a respectful workplace.",
          ["Onboard new staff well", "Manage performance and feedback", "Train the trainers in-house"]),
-        ("kanban", "purple", "Project Teams", "Projects planned, delivered and kept on track.",
+        ("kanban", "purple", "Project Teams", "Projects planned well, delivered on time and kept on track.",   # Tweaks 2 (user: "2 lines please")
          ["Plan and deliver on time", "Work across functions", "Keep stakeholders aligned"]),
         ("crown", "teal", "Management", "Managers who lead people, decisions and change.",
          ["Lead and motivate teams", "Coach and give feedback", "Lead change and strategy"])]
@@ -407,7 +407,7 @@ sec("testimonials", head("What clients say", "Real Feedback. Real Impact.", "Wri
 cases = [("factory", "green", "Teams That Solve Problems Together",
           "Production, quality and logistics teams work in silos, so problems pass between them.", "Supervisors and team members from each function, trained together.",
           "Teamwork Communication, then Creative Problem Solving Skills, on a real cross-functional problem.", [("calendar", "Manufacturing"), ("people", "Multi-session")]),
-         ("bank", "orange", "Clearer Writing, Faster Decisions",
+         ("bank", "orange", "Clearer Writing and Faster Decisions at Work",   # Tweaks 2 (user: 2 lines, as the other two)
           "Long reports and unclear emails slow approvals and create rework.", "Analysts, team leaders and managers who write for decision-makers.",
           "Business Writing with Writing Effective Emails, on live documents and shared templates.", [("monitor", "Financial services"), ("calendar", "Onsite and online")]),
          ("house", "purple", "One Service Standard for Every Guest",
