@@ -5,7 +5,7 @@ Stage 1, 2026-12-16. Mock-ups `templates/template-1…7.png` (slices in `templat
 next file's first. The sections are the checklist's 01–21 in its order (the mock-ups draw the same 21 in the same order),
 then the site's footer. **No enquiry section** (product rule, user 2026-12-14): every enquiry button → the Contact page
 `/contact/` (220), in a new tab. Courses: `course-catalogue.md` (44 real courses in the mock-ups' 5 areas). Live page
-8495 backed up as `live-page.json` (needs the sign-in: see Open questions); the work goes on a **new draft page**
+8495 backed up as `live-page.json` (sha 384171f18407af28); the work goes on a **new draft page**
 (Stage 2). Spelling: UK, as the live page and the mock-ups (organisation, programme, customised; the mock-ups' few US
 forms, "organization", "prioritize", "program", become UK). Every section: H2 + the mock-up's intro, no section numbers
 (D1). Look: `DESIGN.md` (open question 1).
@@ -183,7 +183,7 @@ Columbia Leadership Training, Privacy · Terms · Cookie Policy) is dropped.
    become square sections, the card bands keep 16px corners): `DESIGN.md` → Look.
 2. **Spelling:** default **Columbia** only in the H1, SEO title, keyphrase and breadcrumb (the live page's title and slug,
    the mock-up's H1), **Colombia** everywhere else (the country's name, as the site footer, the Customized and Contact
-   pages and most of the mock-ups). Alternative: Colombia in the H1 too (the live page's title then differs from the H1).
+   pages, the 44 course pages' own titles and most of the mock-ups). Alternative: Colombia in the H1 too (the live page's title then differs from the H1).
 3. **Statistics** (300+ / 1,000+ organisations, 30+ industries, 50,000+ professionals, 98%, 4.8/5): AI mock-up figures.
    Default **none shown**; real facts instead (44 courses, all levels, 38 cities, onsite or online). Send real figures and
    a source to use them.
@@ -203,6 +203,4 @@ Columbia Leadership Training, Privacy · Terms · Cookie Policy) is dropped.
 12. **Enquiry buttons:** every "help me choose", "recommendation", "use case", "advisor" and "ask us" button → the Contact
     page `/contact/` in a new tab (no form on the page: product rule).
 13. **Draft:** "Leadership Training Courses in Columbia (Draft)", slug `leadership-training-courses-in-columbia-draft`
-    (no published page has it; drafts checked at the backup).
-14. **Backup:** the live page 8495 is backed up (`live-page.json`) as soon as the browser pane is signed in; the build
-    waits for it.
+    (free, 2026-12-16).

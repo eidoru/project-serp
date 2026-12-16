@@ -14,25 +14,25 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Site URL | https://columbia.knowlesti.com/ |
 | wp-admin | https://columbia.knowlesti.com/wp-admin/ |
 | New page URL (create) | https://columbia.knowlesti.com/wp-admin/post-new.php?post_type=page |
-| Login | hidden custom login: `/wp-admin/` is a 404 signed out (2026-12-16); the user signs in |
-| Page builder (`shared/domains.md`) | Elementor (new domain; `shared/domains.md` → "Colombia": the domain is spelled columbia) |
-| Theme · editor | e.g. Avada + Avada Builder (classic) / block editor |
-| Code Block encoding | e.g. On (base64) |
-| Page option field names | (only if `kti.options()` reports NOT FOUND: the real `_fusion[…]` names) |
-| Revisions | (on / off: `kti.page(<ID>).revisions` > 0) |
+| Login | hidden custom login (WPS Hide Login 1.9.22): `/wp-admin/` is a 404 signed out; the user signs in (signed in as `knowlesticomco`, 2026-12-16) |
+| Page builder (`shared/domains.md`) | **Elementor 4.4.3** (new domain; `shared/domains.md` → "Colombia": the domain is spelled columbia); the live leadership page 8495 is Elementor (2026-12-16) |
+| Theme · editor | **Astra 4.14.4** + Elementor (2026-12-16) |
+| Code Block encoding | n/a (no Avada): Elementor stores the widgets as JSON in `_elementor_data` |
+| Page option field names | n/a (Astra meta, writable by REST, as the other Elementor domains) |
+| Revisions | on (leadership page 8495 has 142, 2026-12-16) |
 | WordPress | 7.2 (home page generator, 2026-12-16) |
-| Full-width template name | e.g. *100% Width* |
-| Page options to set | template 100% Width · title bar Hide · footer widgets/copyright No · **Show First Featured Image No** |
+| Full-width template name | `elementor_header_footer` (Elementor Full Width: theme header and footer kept), as the other Elementor domains (confirm at the first Stage 2) |
+| Page options to set | template `elementor_header_footer` · Astra: page-builder layout, title disabled, no sidebar, featured image disabled (copied from the live page by `kti.elCreate`) |
 | Header position | top header (2026-12-16) |
 | Theme fonts loaded | Inter · Plus Jakarta Sans (home page, 2026-12-16) |
-| Forms plugin | Forminator (confirm installed; the user installs it if not) |
-| reCAPTCHA | v2 Checkbox keys set by the user? |
-| Other plugins | |
+| Forms plugin | Forminator 1.59.0 (active) · WPForms Lite 2.0.5.3 also active (the old pages: leadership 8495 → WPForms 8496, corporate hub → WPForms 3151): never used by our pages. Forminator forms on pages: 9802 (Customized 9758), 9905 (Contact 220) (2026-12-16) |
+| reCAPTCHA | not checked (2026-12-16): the leadership page has no form |
+| Other plugins | Yoast SEO 29.1 · WP Mail SMTP 4.11.0 · WPS Hide Login 1.9.22 · Site Kit 1.194.0 · Joinchat 6.4.6 · Tawk.to 0.9.3 · WP Armour 2.5.1 · Wordfence 9.2.1 · Redirection 5.10.1 · Image Optimization 1.7.9 · Page scroll to id 1.7.9 · Starter Templates 4.7.14 · McGinnis Helper 1.3.0 · Import / Export Customizer Settings 1.1.1 (2026-12-16) |
 | Contact email | contact@knowlesti.sg |
-| Form "From" | Knowles Training Institute Columbia · it@ssgc.group or clyde@ssgc.group (= the WP Mail SMTP sender) |
+| Form "From" | Knowles Training Institute Columbia · **clyde@ssgc.group** (= the WP Mail SMTP sender, 2026-12-16) |
 | Phone default | co +57 |
 | Server stable? | yes: no 5xx on the 44 course pages and the site pages, signed out (2026-12-16) |
-| Access confirmed on | <date> — by <agent> in its browser |
+| Access confirmed on | 2026-12-16 — by Claude in the built-in browser (signed in as `knowlesticomco` after two tries: the first sign-ins went to another browser); kti-browser 2026-12-14a installed |
 
 ## URLs
 | Page | URL (post ID, status) |
@@ -47,7 +47,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Social | LinkedIn · Facebook · (others only if real) |
 | Footer domain link text | columbia.knowlesti.com |
 | Site footer | the theme footer (`#colophon`, `.kco-foot`) already is the global KTI footer: Follow Us · Quick Links · Popular Courses · Contact Us, "© 2026 Knowles Training Institute Colombia" (2026-12-16) → Elementor pages use it (`data-site-footer`) |
-| Spelling of the country | the old pages and slugs say **Columbia** (the leadership page 8495, the hubs' URLs); the newer pages, the footer and the Customized page say **Colombia** (2026-12-16) |
+| Spelling of the country | the slugs and the old pages say **Columbia** (the leadership page 8495, the hubs' URLs and titles); the newer pages, the footer, the Customized page and the leadership **course pages' titles** ("… Training Course in Colombia") say **Colombia** (2026-12-16) |
 
 ### Category pages and hub tabs
 (real category pages; hub `#tab-…` hashes where there is none)
@@ -77,12 +77,12 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake (Stage 0, 2026-12-16) |
+| Status | intake 2026-12-16: section map written, waiting for approval |
 | Page title (= H1) | Leadership Training Courses in Columbia |
 | Live page URL | https://columbia.knowlesti.com/leadership-training-courses-in-columbia/ |
-| Live post ID | **8495** (publish, title "Leadership Training Courses in Columbia", modified 2025-09-01; read signed out 2026-12-16: revisions and rawSha at the backup); never edited until the user says "push to live" |
-| Live page builder | Elementor (2026-12-16, signed out): intro, a 38-city line, 44 linked courses with a paragraph each, a **WPForms 8496** form. Backup: `motherpages-leadership/live-page.json` (Stage 1, needs the sign-in) |
-| Draft slug | leadership-training-courses-in-columbia-draft (no published page has it, 2026-12-16; drafts checked at sign-in) |
+| Live post ID | **8495** (publish, title "Leadership Training Courses in Columbia", template default, parent 0, no featured image, modified 2025-09-01, 142 revisions, rawSha `e19f7bcd22074c56`, `_elementor_data` sha `fb1cb6c6c856eb9d` (29,859 chars); read 2026-12-16); never edited until the user says "push to live" |
+| Live page builder | Elementor (2026-12-16): intro, a 38-city line, 44 linked courses with a paragraph each, a **WPForms 8496** form; Astra meta set. Backup: `motherpages-leadership/live-page.json` (content, meta with `_elementor_data`, template, slug, status; file sha `384171f18407af28`) |
+| Draft slug | leadership-training-courses-in-columbia-draft (free: no page in any status, 2026-12-16) |
 | Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
 | Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
 | Draft preview URL | https://columbia.knowlesti.com/?page_id=<ID>&preview=true |
