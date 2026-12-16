@@ -177,7 +177,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-16 (Stage 0 done, section map written; waiting for the user's approval) |
+| Status | section map approved 2026-12-16 |
 | Page title (= H1) | Corporate Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/corporate-training-courses-in-qatar/ |
 | Live post ID | **70103** (publish, title "Corporate Training Courses In Doha, Qatar", slug `corporate-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-07, **36 revisions**, rawSha `803ce813d4c3a696`; Yoast title "Corporate Training Courses in Qatar", a Yoast description; read 2026-12-16); never edited until the user says "push to live" |
