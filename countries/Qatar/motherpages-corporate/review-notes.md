@@ -110,3 +110,16 @@ User marked 8 elements (their tab had loaded before Tweaks 2–3, so items 2, 5 
    Lesson: an own-layer class must not reuse a leadership class name (`CORPORATE-PAGE.md` → About the look), counters included.
 3. §6 pathway promises (*"Wrap to 1 line only"*): "Strong everyday foundations." · "Better teamwork and service." · "Lead
    people and steer change."; one line each at 375/768/1280/1440/1920. **Done.**
+
+## Tweaks 7 · 2026-12-16 · sha 50edd329058269de
+1. §8 journey (*"Description must wrap to 3 lines"*): one 186px measure at every width, "Build" shortened ("Strengthen core
+   skills: communication, productivity and focus."); 3 lines each at 375/768/1280/1440/1920. **Done.**
+2. §8 outcomes (*"Wrap to 2 lines"*): a 200px measure, the last lengthened ("Skills that keep growing with practice");
+   2 lines each at 375–1920. **Done.**
+3. §14 standard vs customised (*"Find me a diff design (Give me 3 options)"*): three options drawn in the page, not saved:
+   **A** split panel (one card, white half + maroon-tinted half, a gold "+" on the seam) · **B** paired rows (five rows,
+   each standard item → its customised counterpart) · **C** foundation + layer (navy card with gold ticks, a white card with
+   numbered items laid over its right edge). **Open:** the user picks one.
+4. §21 points (*"Put to bottom edge in one row and span to content width with each have equal width"*): under the buttons,
+   a frosted maroon strip on the band's bottom edge (no bottom padding), the content width, three equal cells (1440: 343px
+   each), stacked on phones; unlike the hero's white fact card (U33). **Done.**

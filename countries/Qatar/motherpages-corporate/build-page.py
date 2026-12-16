@@ -297,14 +297,14 @@ sec("compare", head("Shortlist with confidence", "Compare popular courses", "Fou
 
 # ================================================================ §8 JOURNEY (tinted circles on a dashed line) + the outcomes panel
 steps = [("magnifier", "maroon", "Assess", "Find the skills your teams need most and where the gaps are."),
-         ("id-badge", "blue", "Build", "Strengthen core skills: communication, productivity and professional effectiveness."),
+         ("id-badge", "blue", "Build", "Strengthen core skills: communication, productivity and focus."),
          ("people", "green", "Collaborate", "Work better together across teams, functions and with customers."),
          ("gears", "amber", "Apply", "Use the new tools on real work, with practice, feedback and follow-up."),
          ("rocket", "purple", "Sustain", "Turn new skills into habits that keep improving after the course.")]
 # Tweaks 4 (user, 2026-12-16: "Each check item must only have 2 lines"): shortened to two lines at the 1440 column
 aims = ["Clearer, more confident communication", "More consistent customer service",
         "Better planning and on-time delivery", "Stronger teamwork across departments",
-        "Sounder decisions based on evidence", "Skills that grow with practice"]
+        "Sounder decisions based on evidence", "Skills that keep growing with practice"]
 sec("journey", head("From everyday skills to organisational capability", "Capability development journey",
         "People grow step by step, from strong everyday skills to lasting improvement across the organisation.", center=True)
     + '<ol class="mc-journey">' + "".join(f'<li class="t-{t}"><span class="mc-jc">{I(i, 30, t=t)}<span class="mc-jn">{k + 1}</span></span><h3>{a}</h3><p>{b}</p></li>'
@@ -565,8 +565,8 @@ H.append(f'''<section id="mc-cta" class="mc-cta"><div class="mc-cta__bg" data-im
 <div class="mc-wrap mc-cta__in"><p class="mc-eye">Corporate training in {COUNTRY}</p>
 <h2 class="mc-h2">Build a more capable team across {COUNTRY}</h2>
 <p class="mc-cta__p">Tell us what your people need to do better, and we’ll recommend the courses, format and duration that fit your team.</p>
-<ul class="mc-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul>
-<div class="mc-btns"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div></div></section>''')   # the service strip removed (Tweaks 5, user 2026-12-16: "Remove this")
+<div class="mc-btns"><a class="mc-btn mc-btn--white" href="{CAT}">Explore All {N} Courses</a>{ext(CONTACT, "Get a Recommendation", "mc-btn mc-btn--wline")}</div>
+<ul class="mc-cta__pts">{"".join(f"<li>{I(i, 20, d=VARS['maroon'], g2='#fff')}{x}</li>" for i, x in pts)}</ul></div></section>''')   # the service strip removed (Tweaks 5, user 2026-12-16: "Remove this")  # Tweaks 7: the points moved under the buttons, a strip on the band's bottom edge
 
 # ================================================================ §22 FOOTER: the KTI global footer in the page (Avada), the home page's details (DOMAIN.md → Footer details)
 FCATS = [(c, f"{SITE}/{s}-training-courses-in-qatar/") for c, s in [
@@ -722,6 +722,18 @@ OWN = r"""
    (it had the leadership area-count pill's class .mc-count: 13px, padded, hidden on phones → own name .mc-dcount); §6 the
    pathway promises on one line (shortened) */
 .mc-page .mc-fc .mc-fc__f .mc-go{align-self:flex-end}
+/* Tweaks 7 (user, 2026-12-16) */
+/* §8 the journey's descriptions on three lines ("Description must wrap to 3 lines"): one 186px measure at every width */
+.mc-page .mc-journey p{max-width:186px;margin-left:auto;margin-right:auto}
+/* §8 outcomes on two lines each ("Wrap to 2 lines"): one 200px measure */
+.mc-page .mc-outc li span{max-width:200px}
+/* §21 the three points as a strip on the band's bottom edge, the content width, three equal cells ("Put to bottom edge in one
+   row and span to content width with each have equal width"); frosted maroon so it reads over the photo; phones stacked */
+.mc-page .mc-cta{padding-bottom:0}
+.mc-page .mc-cta .mc-cta__in>.mc-cta__pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:none;margin:48px 0 0;padding:0;border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:14px 14px 0 0;background:rgba(74,14,36,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mc-page .mc-cta .mc-cta__pts li{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 16px;font-size:16px;font-weight:600;color:#fff;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.mc-page .mc-cta .mc-cta__pts li+li{border-left:1px solid rgba(255,255,255,.18)}
+@container (max-width:767px){.mc-page .mc-cta .mc-cta__in>.mc-cta__pts{grid-template-columns:minmax(0,1fr)}.mc-page .mc-cta .mc-cta__pts li{justify-content:flex-start;padding:14px 18px}.mc-page .mc-cta .mc-cta__pts li+li{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
 .mc-page .mc-dcount{font-weight:700;color:var(--n)}
 @container (max-width:480px){.mc-page .mc-ways{grid-template-columns:minmax(0,1fr)}.mc-page .mc-ways li,.mc-page .mc-ways li:nth-child(n){border-left:0}.mc-page .mc-ways li+li{padding-top:16px;border-top:1px solid var(--line)}}
 /* §21 the 8-point star pattern fades out before the photo (Tweaks 5, user: "should fade out to the image") */
