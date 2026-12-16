@@ -45,7 +45,8 @@ that paste, never re-run over tweaks); `build-page.py` is the old leadership-bas
   both removed in the Tweaks 5 follow-ups, user 2026-12-16), ending under its buttons · **the area tiles**
   (`section#mlt-areas.mlt-areasS`, a section of its own since the Tweaks 6 follow-up, user: *"its own section, not the
   hero, and center align them"*): a page-width white band, a 3px tangerine-and-sunflower rule on top, a line under it;
-  17 white tiles (the area's line icon on a solid tone tile, the navy label kept whole, no count, a 3px tone foot) in
+  17 white tiles (since 2026-12-16, user: "beautify the category icons": a **Style D** icon, two-tone in the area's
+  tone, 34px on a 56px soft tile of the tone, Qatar's icon set; the navy label kept whole, no count, a 3px tone foot) in
   **centred** rows of 9 · 6 · 4 · 3 (a short last row in the middle) · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
   area control in one rounded white bar (Tweaks 5 follow-up: the search left, a cream capsule
   with a grid icon, the area and its count that opens a white list with a colour bar per area, the chosen one midnight;
@@ -71,6 +72,8 @@ that paste, never re-run over tweaks); `build-page.py` is the old leadership-bas
   Communication, Customer Service · berry `#B4316B` Feedback, Sales · teal `#0B7A70` Networking, Well-being, AI & Digital ·
   gold `#8F6400` Productivity, Finance · plum `#7A3E8E` Learning, Creativity · ocean `#1F6FA8` Mindset, Project Management ·
   cocoa `#7A4E2D` HR & Workplace, Compliance (white text ≥ 4.7:1). Icons: the page's 24px line glyphs (`mlt-gl`), one per
-  area. Before (Tweaks 5): the layout's 8 merged areas.
+  area (the hidden area list); the tiles use Qatar's Style D set (compass, chat, dialogue, network, hourglass, book,
+  mindset, heart, people, kanban, chart, shield-check, bulb, monitor, robot, headset, coins). Before (Tweaks 5): the
+  layout's 8 merged areas.
 - **Photos:** IMG-01 hero = 11912 (`object-position:50% 35%`) · BG-02 facts band = stand-in 8500 (skyline).
 - **Report filters:** `{buttons: '.mlt-lvM__chips button', items: '.mlt-mc'}`.

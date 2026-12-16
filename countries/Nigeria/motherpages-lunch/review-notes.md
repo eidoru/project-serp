@@ -564,3 +564,12 @@ User: *"Follow Qatar's categories and adjust accordingly. And in the At a Glance
   888 = form 888 at 1440; each number 0px off its card's centre at 1440 and 375. Options B and C were never saved.
 - **Where the lessons went:** this page's look → `DESIGN.md`. One-off otherwise; say "rule" to make the vertical step
   cards the side-card default for the lunch hubs.
+
+## After the sign-off (2026-12-16) · live 60, 4e907ebad3048168 → 0407a83f2a094af9
+User: *"Can you beautify the category icons real quick? Thanks"* ("real quick": one design, no options round).
+- The 17 area tiles' thin line glyphs (white on a solid tone gradient) → **Style D** icons (`kti_cardart` ICONS, Qatar's
+  strip set and names), filled and two-tone in each area's tone with white details, 34px on a 56px soft tile (12% tint,
+  a 24% hairline, a soft tone glow; hover 18% and the icon lifts; chosen 20%); 46 / 28px on phones. Only the tiles: the
+  card heads draw their own marks. Tried in the page tab first (1440). One `kti.edit` (`t6-icons.py`), flushed.
+  `kti.layoutAt` (signed in, 5 widths): clean; 17 icons at 375 (28px). Sign-off stands.
+- **Where the lesson went:** `DESIGN.md`. One-off.
