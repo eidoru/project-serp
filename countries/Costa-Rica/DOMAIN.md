@@ -105,7 +105,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-16 (section map waiting for the user) |
+| Status | section map approved 2026-12-16 (Stage 2 next) |
 | Page title (= H1) | Lunch & Learn Talks in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/lunch-talks-in-costa-rica/ |
 | Live post ID | **340** (publish, title "Lunch Talks", slug `lunch-talks-in-costa-rica`, template default, no featured image, modified 2026-12-11, 71 revisions, rawSha `b4ea74b2866b4359`; Yoast title / description / keyphrase / breadcrumb empty; Astra meta page-builder, full-width container, no sidebar, title and featured image disabled; read 2026-12-16); never edited until the user says "push to live" |
@@ -128,4 +128,8 @@ Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hol
 otherwise; note any other answer here with its date.
 - 2026-12-16: job started with `/motherpages-lunch Costa Rica` (user: *"Templates are in /home/eidoru/Downloads/Costa
   Rica"*): `Template 1.png`, `Template 2.png` → `templates/template-1.png`, `template-2.png`.
+- 2026-12-16 (user, at the Intake checkpoint: "Approve the defaults"): section map approved with every default: layout A
+  (Czech Republic live 86, as Greece), no Costa Rican layer beyond the photos, H1 "Lunch & Learn Talks in Costa Rica",
+  form 11249, "Request a Proposal", facts "60–90 mins" / "35 Locations" / "< 1 Working Day to Reply", no FAQ, map,
+  AI & Digital or prices; stand-ins 8211 (hero) and 8202 (facts backdrop).
 ---

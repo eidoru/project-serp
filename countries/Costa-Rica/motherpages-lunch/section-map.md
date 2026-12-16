@@ -1,6 +1,6 @@
 # Costa Rica · Lunch mother page · section map
 
-Approved: (waiting for the user's answer)
+Approved: 2026-12-16 (user: "Approve the defaults": questions 1–11 take their defaults)
 
 Stage 1, 2026-12-16 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`,
 `template-2.png`, slices in `templates/sections/`): the checklist's six parts, the same design as Portugal, Mauritius,
@@ -44,6 +44,8 @@ and keyphrase.
 | — | Footer | — | the site's own footer (`#colophon`, the global KTI footer), as the leadership page | — | — |
 
 ## Open questions (each with the default the build uses)
+Settled 2026-12-16 (user: "Approve the defaults"): every question below takes its default.
+
 1. **Layout:** **A** · the newest signed-off lunch layout (Czech Republic live 86, as Greece, Nigeria and Seychelles took
    it: area tiles in a navy hero, the family catalogue, help cards, the facts band, the form with a side card), in the
    Costa Rica mock-ups' colours (default: the user's own choices on the earlier pages; the Costa Rica mock-ups are the
