@@ -29,3 +29,4 @@ draft page is created at Stage 2.
 | 22 | 2026-12-04 | 3 | All mother pages Tweaks 1 follow-up: header CSS removed (user: "use the site-wide navbar"); content = the pre-round sha again; header = /about/'s at 1920 and 375 | **live** 28, sha 9bc181bb72947a4b |
 | 23 | 2026-12-16 | 3 | Tweaks 6: catalogue course cards span the category card (list box contain:size), count + pager row under the course column; 5 widths + small category checked | **live** 28, sha 980a77aa31c19ac7 |
 | 24 | 2026-12-16 | 3 | Tweaks 7: directory pager counts pages by ceiling + last page at the scroll end (Qatar's fix); Organisational 1→2 pages at 1440/1920, 4 views at 768; 5 widths × every category checked | **live** 28, sha a1dd88654994180e |
+| 25 | 2026-12-16 | 3 | Tweaks 8: journey redesigned (Option A: step cards in a row + outcomes band), descriptions ≤3 lines (Build reworded); 7 widths checked | **live** 28, sha a3ccece5a1bf30e3 |

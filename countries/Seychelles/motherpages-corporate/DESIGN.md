@@ -78,5 +78,10 @@ So, from 2026-12-04:
   the family's `.ct-g` block with form 15052 and a one-panel side, Tweaks 1 Option A.)
 - **Own icon:** Popular Courses → Sales uses `mc-handshake` (this page's sprite): a clearer handshake with amber cuffs
   on the dark banner (user: the white `sl-hand` line icon was hard to read).
+- **Journey** (Tweaks 8, user 2026-12-16: Option A, *"constrain the description to only 3 lines"*): own layer, not the
+  leadership `sl-jour`: five white step cards in a row (`.mc-jcards`: tone top border, number dot on the top edge, a
+  tone gradient line linking them) and the outcomes as one band below (`.card.mc-jout`: heading left, 6 points in 3
+  columns). Each description is **3 lines at most** (clamped, with a 3-line min-height so the cards match): a new step
+  line must fit 3 lines in a 224px card (1280px and up, ~60 characters). ≤1279.98px 3 + 2 cards, ≤820px 2 + 2 + 1, ≤560px 1.
 - **Local section:** the leadership page's *in the Seychelles context* (`sl-ctx`: 4 cards, places line, `ctxpic`
   photo), no map (user: "map: none").

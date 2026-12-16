@@ -295,9 +295,9 @@ sec("compare", "sec", head("compare", "Compare", "Compare Popular Courses",
     + "</tr></thead>\n<tbody>" + "".join(f'<tr><th scope="row"><span class="sl-rh"><span class="it sm t-{t}">{I(i)}</span>{nm}</span></th>' + "".join(f"<td>{v}</td>" for v in vals) + "</tr>"
                                        for t, i, nm, vals in rowsdef) + "</tbody>\n</table></div>")
 
-# ================================================================ 8 JOURNEY (the leadership steps + outcomes card)
+# ================================================================ 8 JOURNEY (Tweaks 8, user 2026-12-16: Option A, step cards in a row + outcomes band; own layer)
 jsteps = [("teal", "Assess", "Find the skills your teams need most and where the gaps are."),
-          ("amber", "Build", "Strengthen core skills: communication, productivity and professional effectiveness."),
+          ("amber", "Build", "Strengthen core skills such as communication and productivity."),
           ("coral", "Collaborate", "Work better together across teams, functions and with customers."),
           ("violet", "Apply", "Use the new tools on real work, with practice, feedback and follow-up."),
           ("green", "Sustain", "Turn new skills into habits that keep improving after the course.")]
@@ -306,9 +306,9 @@ outcomes = ["Clearer, more confident communication across teams.", "More consist
             "Sounder decisions, based on evidence rather than habit.", "Skills that keep growing through practice and feedback."]
 sec("journey", "sec pale", head("journey", "Step by step", "The Capability Development Journey",
         "A structured, practical journey that builds capability step by step, from strong everyday skills to lasting improvement across the organisation.")
-    + '<div class="sl-jour">\n<ol class="sl-steps">' + "".join(f'<li{hc(t)}><span class="sl-dot t-{t}">{k + 1}</span><b class="t-{t}">{nm}</b><p>{d}</p></li>' for k, (t, nm, d) in enumerate(jsteps))
-    + f'</ol>\n<div class="card sl-out"><h3><span class="it sm t-teal">{I("sc2-target")}</span>What organisations work towards</h3><ul>'
-    + "".join(f"<li>{I('sc2-check')}{o}</li>" for o in outcomes) + "</ul></div>\n</div>")
+    + '<ol class="mc-jcards">' + "".join(f'<li{hc(t)}><span class="sl-dot t-{t}">{k + 1}</span><b class="t-{t}">{nm}</b><p>{d}</p></li>' for k, (t, nm, d) in enumerate(jsteps))
+    + f'</ol>\n<div class="card mc-jout"><h3><span class="it sm t-teal">{I("sc2-target")}</span>What organisations work towards</h3><ul>'
+    + "".join(f"<li>{I('sc2-check')}{o}</li>" for o in outcomes) + "</ul></div>")
 
 # ================================================================ 9 SKILLS (the leadership skill cards; tags = the pathways' three groups)
 skills = [("teal", "sc2-chat", "Core Skills", "Communication", "Speak, write and present with clarity, and listen so people feel heard."),
@@ -537,6 +537,32 @@ OWN = r"""<style id="mc-css">
  .mc-page .mc-pager .sl-status{text-align:center}}
 /* 320: the info strip in one column (two did not fit "Customisation" beside its icon) */
 @media (max-width:374.98px){.mc-page .sl-strip{grid-template-columns:minmax(0,1fr)}}
+/* journey (Tweaks 8, user 2026-12-16: "Option A but constrain the description to only 3 lines"): five step cards in a row,
+   number dot on the top edge, a tone line linking them; the outcomes as one band below (heading left, points in 3 columns).
+   Each description is 3 lines at most (clamped; the words are short enough that nothing is cut at any width).
+   <=1279.98px: 3 + 2 cards (6-column grid, the second row centred), band in 2 columns; <=820px: 2 + 2 + 1; <=560px: 1 column */
+.mc-page .mc-jcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;list-style:none;margin:46px 0 0;padding:0;position:relative}
+.mc-page .mc-jcards:before{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;background:linear-gradient(90deg,#0f8b8d,#d98b14,#e8553f,#6c5ce7,#2f9150);opacity:.5}
+.mc-page .mc-jcards>li{position:relative;background:#fff;border-radius:16px;padding:40px 20px 22px;text-align:center;box-shadow:0 10px 28px rgba(16,40,63,.07);border-top:4px solid rgb(var(--hc))}
+.mc-page .mc-jcards .sl-dot{position:absolute;top:-28px;left:50%;transform:translateX(-50%);margin:0;box-shadow:0 0 0 5px #ebf7f8}
+.mc-page .mc-jcards b{display:inline-block;margin-top:4px;padding:3px 14px;border-radius:999px;font-family:"Plus Jakarta Sans",sans-serif;font-size:17px}
+.mc-page .mc-jcards p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:4.35em;margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.mc-page .mc-jout{margin-top:22px;padding:22px 26px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:center}
+.mc-page .mc-jout h3{display:flex;align-items:center;gap:12px;font-size:19px;margin:0}
+.mc-page .mc-jout ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px;margin:0;padding:0;list-style:none}
+.mc-page .mc-jout li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.mc-page .mc-jout li svg.i{flex:0 0 auto;font-size:18px;margin-top:2px;color:var(--teal);stroke-width:2.6}
+@media (max-width:1279.98px){
+ .mc-page .mc-jcards{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:46px}.mc-page .mc-jcards:before{display:none}
+ .mc-page .mc-jcards>li{grid-column:span 2}.mc-page .mc-jcards>li:nth-child(4){grid-column:2/span 2}
+ .mc-page .mc-jout{grid-template-columns:minmax(0,1fr);gap:16px}.mc-page .mc-jout ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+ .mc-page .mc-jcards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mc-page .mc-jcards>li,.mc-page .mc-jcards>li:nth-child(4){grid-column:span 2}.mc-page .mc-jcards>li:nth-child(5){grid-column:2/span 2}}
+@media (max-width:560px){
+ .mc-page .mc-jcards{grid-template-columns:minmax(0,1fr)}
+ .mc-page .mc-jcards>li,.mc-page .mc-jcards>li:nth-child(4),.mc-page .mc-jcards>li:nth-child(5){grid-column:auto}
+ .mc-page .mc-jout{padding:20px 18px}.mc-page .mc-jout ul{grid-template-columns:minmax(0,1fr)}}
 </style>""".replace("@ARROW@", ARROW)
 
 # the directory script: Nigeria's (countries/Nigeria/motherpages-corporate/build-page.py) on this page's classes, with

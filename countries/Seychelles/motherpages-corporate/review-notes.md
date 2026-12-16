@@ -254,4 +254,12 @@ List (user, on the selected `#mc-journey` element): *"1. Redesign the layout for
 - **B · Vertical timeline:** the steps down the left (dot on a vertical line, a card with the name and its line beside it), the outcomes as a navy panel on the right at the same height. ≤900px: stacked.
 - **C · Rising steps:** five cards rising left to right like a staircase (big faded 01–05, name, line), ending in the navy outcomes panel as the top step. ≤1100px: equal cards in a grid, panel full width.
 Checked at the pane's desktop width (~1836px) and at 390px (nothing wider than the screen). Waiting for the user to pick; the next round builds the pick in `build-page.py` (8 JOURNEY, scoped to `#mc-journey`: `.sl-jour` / `.sl-steps` are shared with the flow section) and saves it on live 28 (sha a1dd88654994180e).
-**Still open:** which option (default: A).
+**Pick (user, same session):** *"Option A but constrain the description to only 3 lines."*
+
+| # | Item | Change |
+|---|---|---|
+| 1 | journey | Option A on live 28: `.sl-jour` / `.sl-steps` / `.sl-out` replaced by own-layer `.mc-jcards` (5 step cards, dot on the top edge, tone line) + `.card.mc-jout` (outcomes band, 3 columns); descriptions clamped to 3 lines with a 3-line min-height (equal cards). ≤1279.98px 3 + 2 (second row centred), band 2 columns; ≤820px 2 + 2 + 1; ≤560px 1 column. The *Build* line reworded to fit 3 lines at 1280+ (224px cards): "Strengthen core skills: communication, productivity and professional effectiveness." → "Strengthen core skills such as communication and productivity." |
+
+- Saved in two edits: section + CSS (sha 4e77c0b13ec5b9a8: *Build* ran 4 lines, cut, at 1280/1440/1920), then the *Build* wording. Checked (served page, iframes 320/375/768/1024/1280/1440/1920): every description ≤ 3 lines, none cut, nothing wider than the screen. `kti.layoutAt` (5 widths): only the known `headingOverPhoto` hero/CTA (by design) and `.mc-side ← .mc-fb` at 320/375 (the chip row). New sha **a3ccece5a1bf30e3**.
+- Builder: `build-page.py` 8 JOURNEY markup + `OWN` CSS + the *Build* words. `DESIGN.md` → Journey.
+**Still open:** nothing.
