@@ -144,3 +144,10 @@ new directions on the draft in §14, each with a dashed label:
 - **F · Two statement cards:** navy "5 things that stay the same" and maroon "5 things we tailor to you", a big gold 5, the
   items as chips.
 **Open:** the user's pick (or none: then ask what they want the section to do).
+
+## Tweaks 10 · 2026-12-16 · sha eebe9d492b655b14
+1. §14 (*"Let's do Option D. But each header must be 2 lines ONLY"*): option D stays (two tinted rows, a label column + five
+   white icon tiles), its label and options E/F gone; "What stays / standard" and "What we / customise" on exactly two
+   lines (a 150px measure) at 320–1920. **Settled** (the open question of Tweaks 7–9).
+2. §21 bar (*"Shorten the height, and put the icons beside the text"*): 89 → 52px, icon beside each label, one line each
+   (15px; 1440: 258px cells, no overflow). **Done.**

@@ -433,34 +433,15 @@ cus = ["Case studies and examples from your industry", "Role plays based on your
 ways = [("funnel", "maroon", "Contextualise", "Your business context and challenges"), ("id-badge", "blue", "Personalise", "Your people, roles and experience"),
         ("map-pin", "green", "Localise", f"{COUNTRY}’s workplaces and culture"), ("target", "amber", "Align", "Your strategy and current initiatives"),
         ("column-chart", "purple", "Measure", "The outcomes and measures you choose")]
-# Tweaks 7–8 (user, 2026-12-16: "Find me a diff design (Give me 3 options)", then "I can't see the options in the draft"): the three
-# options stacked on the draft, each with a temporary label, until the user picks one (then only that one stays, unlabelled)
-TICK = I("tick", 20)
-def _opt(k, name, body):
-    return f'<div class="mc-sxopt"><p class="mc-sxlbl">Option {k} · {name}</p>{body}</div>'
-# Tweaks 9 (user, 2026-12-16: "I don't like all 3"): three new directions D/E/F, none a pair of ticked lists
+# §14 standard vs customised, option D (Tweaks 7–10, user 2026-12-16: three options, then three more, then "Let's do Option D.
+# But each header must be 2 lines ONLY"): two tinted rows, a label column + five white icon tiles; A–C and E–F dropped
 STD_IC = ["book", "signpost", "people", "clipboard", "briefcase"]          # one library icon per standard item
 CUS_IC = ["bank", "dialogue", "pen", "target", "calendar"]                 # one per customised item
 def _tiles(items, icons, t):
     return "".join(f'<li>{tile(ic, t, 26)}<span>{x}</span></li>' for x, ic in zip(items, icons))
-MATRIX = [(std[0], 1, 1), (std[1], 1, 1), (std[2], 1, 1), (std[3], 1, 1), (std[4], 1, 1),
-          (cus[0], 0, 1), (cus[1], 0, 1), (cus[2], 0, 1), (cus[3], 0, 1), (cus[4], 0, 1)]
-YES = f'<span class="mc-sxe__y">{I("tick", 22)}<span class="mc-sr">Included</span></span>'
-NO = '<span class="mc-sxe__n" aria-label="Not included">–</span>'
-STD_OPTIONS = (
-    _opt("D", "Icon tiles in two rows",
-         '<div class="mc-sxd">'
-         f'<div class="mc-sxd__row t-blue"><p class="mc-sxd__lbl"><small>The frame</small><b>What stays standard</b><span>Every course, every time</span></p><ul>{_tiles(std, STD_IC, "blue")}</ul></div>'
-         f'<div class="mc-sxd__row t-maroon"><p class="mc-sxd__lbl"><small>Your version</small><b>What we customise</b><span>Shaped around your organisation</span></p><ul>{_tiles(cus, CUS_IC, "maroon")}</ul></div></div>')
-    + _opt("E", "Comparison table",
-           '<div class="mc-sxe"><table><thead><tr><th scope="col"><span class="mc-sr">What you get</span></th><th scope="col">Standard course</th>'
-           '<th scope="col" class="mc-sxe__hi">Customised programme<small>Built around your organisation</small></th></tr></thead><tbody>'
-           + "".join(f'<tr><th scope="row">{x}</th><td>{YES if s else NO}</td><td class="mc-sxe__hi">{YES if c else NO}</td></tr>' for x, s, c in MATRIX)
-           + "</tbody></table></div>")
-    + _opt("F", "Two statement cards with chips",
-           '<div class="mc-sxf">'
-           f'<div class="mc-sxf__c mc-sxf__c--std"><p class="mc-sxf__k"><b>5</b><span>things that stay<br>the same</span></p><ul>{"".join(f"<li>{x}</li>" for x in std)}</ul></div>'
-           f'<div class="mc-sxf__c mc-sxf__c--cus"><p class="mc-sxf__k"><b>5</b><span>things we tailor<br>to you</span></p><ul>{"".join(f"<li>{x}</li>" for x in cus)}</ul></div></div>'))
+STD_OPTIONS = ('<div class="mc-sxd">'
+    f'<div class="mc-sxd__row t-blue"><p class="mc-sxd__lbl"><small>The frame</small><b>What stays standard</b><span>Every course, every time</span></p><ul>{_tiles(std, STD_IC, "blue")}</ul></div>'
+    f'<div class="mc-sxd__row t-maroon"><p class="mc-sxd__lbl"><small>Your version</small><b>What we customise</b><span>Shaped around your organisation</span></p><ul>{_tiles(cus, CUS_IC, "maroon")}</ul></div></div>')
 def stdbox(title, icon, t, items):
     return (f'<div class="mc-card mc-std{tc(t)}"><p class="mc-std__h">{tile(icon, t, 24)}<b>{title}</b></p><ul>'
             + "".join(f'<li>{I("tick", 20)}<span>{x}</span></li>' for x in items) + "</ul></div>")
@@ -768,9 +749,9 @@ OWN = r"""
 /* §21 four points; the bar spans the page width on the band's bottom edge, the cells keep to the content width */
 .mc-page .mc-cta__bar{position:relative;margin-top:48px;border-top:1px solid rgba(255,255,255,.18);background:rgba(74,14,36,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 auto;padding-top:0;padding-bottom:0;list-style:none;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.mc-page .mc-cta .mc-cta__bar li{flex-direction:column;gap:8px;padding:18px 8px;font-size:15.5px;white-space:nowrap}
+.mc-page .mc-cta .mc-cta__bar li{flex-direction:row;gap:10px;padding:14px 8px;font-size:15px;white-space:nowrap}   /* Tweaks 10: shorter, the icon beside the label */
 .mc-page .mc-cta .mc-cta__bar li+li{border-left:1px solid rgba(255,255,255,.18)}
-@container (max-width:1060px){.mc-page .mc-cta .mc-cta__bar li{flex-direction:row;gap:12px;padding:18px 12px}.mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-page .mc-cta .mc-cta__bar li:nth-child(3){border-left:0}.mc-page .mc-cta .mc-cta__bar li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}}
+@container (max-width:1060px){.mc-page .mc-cta .mc-cta__bar li{padding:14px 12px}.mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-page .mc-cta .mc-cta__bar li:nth-child(3){border-left:0}.mc-page .mc-cta .mc-cta__bar li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}}
 @container (max-width:600px){.mc-page .mc-cta .mc-cta__bar>.mc-cta__pts{grid-template-columns:minmax(0,1fr)}.mc-page .mc-cta .mc-cta__bar li{justify-content:flex-start;padding:14px 0}.mc-page .mc-cta .mc-cta__bar li+li{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
 /* §20 FAQ, a new look ("Change the look"): each question its own white card, the number in a tinted tile, the plus in a round
    button; the open one in maroon */
@@ -785,49 +766,18 @@ OWN = r"""
 .mc-page .mc-fg--plain>.mc-faq[open] .mc-faq__n,.mc-page .mc-fg--plain>.mc-faq[open] .mc-pm{background:var(--maroon);color:#fff}
 .mc-page .mc-fg--plain .mc-faq__a{padding:0 20px 18px 62px}
 @container (max-width:600px){.mc-page .mc-fg--plain .mc-faq__a{padding:0 16px 16px}}
-/* §14 the three options D/E/F (Tweaks 9; temporary, until the user picks one) */
-.mc-page .mc-sxopt{margin-top:40px}
-.mc-page .mc-sxlbl{display:inline-block;margin:0 0 -16px;padding:4px 12px;border:1px dashed var(--maroon);border-radius:99px;background:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon)}
-.mc-page .mc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* D: two rows, a label column + five icon tiles */
+/* §14 standard vs customised: option D (Tweaks 10) */
 .mc-page .mc-sxd{display:grid;gap:16px;margin-top:32px}
 .mc-page .mc-sxd__row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:stretch;padding:16px;border-radius:18px;background:var(--ct)}
 .mc-page .mc-sxd__lbl{display:flex;flex-direction:column;justify-content:center;margin:0;padding:8px 10px}
 .mc-page .mc-sxd__lbl small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
-.mc-page .mc-sxd__lbl b{margin-top:4px;font-family:var(--hf);font-size:21px;font-weight:800;line-height:1.2;color:var(--n)}
+.mc-page .mc-sxd__lbl b{max-width:150px;margin-top:4px;font-family:var(--hf);font-size:21px;font-weight:800;line-height:1.2;color:var(--n)}
 .mc-page .mc-sxd__lbl span{margin-top:6px;font-size:14.5px;color:var(--mut)}
 .mc-page .mc-sxd ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .mc-page .mc-sxd li{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px;border-radius:14px;background:#fff;box-shadow:var(--sh);font-size:15px;font-weight:600;line-height:1.4;color:var(--n)}
 .mc-page .mc-sxd li .mc-ic{width:48px;height:48px;border-radius:12px}
 @container (max-width:1060px){.mc-page .mc-sxd__row{grid-template-columns:minmax(0,1fr)}.mc-page .mc-sxd ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:640px){.mc-page .mc-sxd ul{grid-template-columns:minmax(0,1fr)}.mc-page .mc-sxd li{flex-direction:row;align-items:center}}
-/* E: a comparison table, the customised column highlighted */
-.mc-page .mc-sxe{margin-top:32px;overflow-x:auto}
-.mc-page .mc-sxe table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px}
-.mc-page .mc-sxe th,.mc-page .mc-sxe td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:center;color:var(--n)}
-.mc-page .mc-sxe tbody th{font-weight:600;text-align:left}
-.mc-page .mc-sxe thead th{padding:18px 20px;border-bottom:2px solid var(--line);font-family:var(--hf);font-size:17px;font-weight:800;vertical-align:bottom}
-.mc-page .mc-sxe thead th:first-child{width:46%}
-.mc-page .mc-sxe .mc-sxe__hi{background:var(--tMaroon)}
-.mc-page .mc-sxe thead .mc-sxe__hi{border-radius:16px 16px 0 0;background:var(--maroon);color:#fff}
-.mc-page .mc-sxe thead .mc-sxe__hi small{display:block;margin-top:2px;font-family:var(--bf);font-size:13px;font-weight:500;color:#F3E3E9}
-.mc-page .mc-sxe tbody tr:last-child td.mc-sxe__hi{border-radius:0 0 16px 16px}
-.mc-page .mc-sxe__y{display:inline-grid;color:var(--green)}
-.mc-page .mc-sxe__hi .mc-sxe__y{color:var(--maroon)}
-.mc-page .mc-sxe__n{font-size:20px;font-weight:700;color:#B5B8C5}
-@container (max-width:640px){.mc-page .mc-sxe th,.mc-page .mc-sxe td{padding:12px 10px;font-size:14.5px}.mc-page .mc-sxe thead th{font-size:15px}}
-/* F: two statement cards, a big number and the items as chips */
-.mc-page .mc-sxf{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
-.mc-page .mc-sxf__c{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding:28px;border-radius:18px}
-.mc-page .mc-sxf__c--std{background:linear-gradient(160deg,#141B3F,#1E295B)}
-.mc-page .mc-sxf__c--cus{background:linear-gradient(160deg,#7A1737,#62203B)}
-.mc-page .mc-sxf__k{margin:0;color:#fff}
-.mc-page .mc-sxf__k b{display:block;font-family:var(--hf);font-size:64px;font-weight:800;line-height:1;color:var(--gold)}
-.mc-page .mc-sxf__k span{display:block;margin-top:6px;font-family:var(--hf);font-size:18px;font-weight:700;line-height:1.3}
-.mc-page .mc-sxf ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.mc-page .mc-sxf li{padding:8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.08);font-size:14.5px;font-weight:500;line-height:1.35;color:#fff}
-@container (max-width:1100px){.mc-page .mc-sxf{grid-template-columns:minmax(0,1fr)}}
-@container (max-width:600px){.mc-page .mc-sxf__c{grid-template-columns:minmax(0,1fr)}}
 .mc-page .mc-dcount{font-weight:700;color:var(--n)}
 @container (max-width:480px){.mc-page .mc-ways{grid-template-columns:minmax(0,1fr)}.mc-page .mc-ways li,.mc-page .mc-ways li:nth-child(n){border-left:0}.mc-page .mc-ways li+li{padding-top:16px;border-top:1px solid var(--line)}}
 /* §21 the 8-point star pattern fades out before the photo (Tweaks 5, user: "should fade out to the image") */

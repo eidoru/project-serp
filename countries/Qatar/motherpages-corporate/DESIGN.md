@@ -34,5 +34,7 @@ own parts and finish (`section-map.md` → Sections). The current look only.
 - **CTA left-aligned** (Tweaks 2, user 2026-12-16, a trial: *"let's try to left align instead of centered"*).
   Tweaks 4: the photo visible on the right 58%, fading in from its left edge (U27 smootherstep), the copy on the left.
 - **FAQ ungrouped** (Tweaks 4–5): two plain lists of five questions, no group heads, no card (the leadership page groups them in cards).
-- **CTA** (Tweaks 5): no service strip; the star pattern fades out before the photo.
+- **CTA** (Tweaks 5): no service strip; the star pattern fades out before the photo. Tweaks 7–10: the points (4) in a frosted bar on the band's bottom edge, page width, cells at the content width, icon beside label.
+- **Standard vs customised** (Tweaks 10, the user's pick after six options): two tinted rows (blue standard, maroon customised), a label column with a two-line heading + five white icon tiles.
+- **FAQ** (Tweaks 8): each question a white card, tinted number tile, round plus; the open one maroon.
 - **Related banners 120px** (Tweaks 4; the leadership page's are 76px).
