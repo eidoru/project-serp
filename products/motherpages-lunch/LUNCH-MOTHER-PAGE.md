@@ -125,6 +125,10 @@ need, it is 186 KB), never the live page again. What the comparison shows (2026-
   graphics a class and a rule at least as specific (`.mlt-fc__top svg.mlt-hills`), or narrow the old rule.
   Again 2026-12-14 (Czech Republic Tweaks 3): `.mlt-dir__list a svg{opacity:.4}` (for the arrow) dimmed the new banner
   art in every talk link to 40%; the banner's own rule sets `opacity:1;transform:none` at a higher specificity.
+- **A `figure` that needs a margin on an Elementor site: `!important`** (2026-12-16, Costa Rica Tweaks 1): Elementor's
+  `.elementor .elementor-widget:not(.elementor-widget-text-editor):not(.elementor-widget-theme-post-content) figure
+  {margin:0}` (4 classes) outranks `.mlt-page .mlt-hero__img`; the hero banner sat edge to edge until its margin was
+  `!important`. A DOM trial with `!important` everywhere hides this: check the saved page.
 - **Order on a new domain:** the leadership page first (its structure settled), then this page. A domain with no
   leadership page uses the leadership starter's structure, and the Intake report says so.
 

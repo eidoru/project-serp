@@ -95,4 +95,18 @@ green hills through the window, the mock-up's own scene, 3:2, so the 1440 slot s
 Compared side by side with 8200, 8201, 8213, 8224, 8270, 8278 and 8280 (the other wide photos of the site). Check
 (signed in): `check-page.py` OK; `kti.layoutAt` 5 widths clean (the hidden pane's lazy photos counted as broken, as
 before); the hero by eye at 1440 and 1920 (faces and the volcano clear); og:image = 8269. One-off.
+**Follow-up (user, 2026-12-16: *"Fix the placement of the hero image in lower resolutions. It cuts some of the people
+in the image when viewed in different resolutions."*; e21f3d84aedbddcf → 58131e826c8ba2a0 → 6a595372bd6400db):** the
+photo box was half the hero (42% under 1100px) at the hero's full height, so as the copy wrapped it turned square or
+tall (633 × 458 at 1280, 424 × 436 at 1024, 338 × 458 at 820) and cropped the people at its sides. Now: **over 1100px**
+the box keeps its width but is never taller than the photo's 3:2 (`height:min(100%,33.333cqi)`: 640 × 427 at 1280,
+580 × 387 at 1160, 720 × 474 at 1440, 960 × 474 at 1920); the long left fade stays (U27; a shorter fade was tried and
+dropped for that rule) · **768–1100px** the photo is a 5:2 banner under the copy inside the page column (704 × 282 at
+768, 960 × 384 at 1024), rounded, no side fade · phones still hide it (D11) · `sizes` gives the banner 100vw, position
+60% 50%. The first save (58131e82) left the banner edge to edge: Elementor's `.elementor .elementor-widget:not(…):not(…)
+figure{margin:0}` outranks `.mlt-page .mlt-hero__img`, so the banner margin is `!important` (6a595372; noted in
+LUNCH-MOTHER-PAGE.md). Check (signed in): `check-page.py` OK; `kti.layoutAt` clean at 320 / 375 / 768 / 820 / 1024 /
+1160 / 1280 / 1366 / 1440 / 1920; by eye at 820, 1024, 1160, 1280, 1440, 1920: all five people whole. Live 340
+untouched. One-off (this page's hero; say "rule" to make the 3:2 cap and the mid-width banner the default for layout A
+heroes).
 **Still open:** 1 stand-ins 8269 (hero) / 8202 / 8271 · 2 no topic list download · 3 the 3px foot line.

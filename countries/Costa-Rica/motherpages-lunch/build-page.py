@@ -108,8 +108,8 @@ def srcset(slot):
 def hero_pic():
     mid, base, ext, w, h, _ = PH["IMG-01"]
     return (f'<figure class="{x}-img {x}-hero__img" data-img="IMG-01"><picture><source media="(max-width:767px)" srcset="{kb.GIF}">'
-            f'<img src="{UP}{base}{ext}" srcset="{srcset("IMG-01")}" sizes="(max-width:767px) 1px, 50vw" alt="" data-standin="{mid}" '
-            f'width="{w}" height="{h}" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:60% 55%"></picture></figure>')
+            f'<img src="{UP}{base}{ext}" srcset="{srcset("IMG-01")}" sizes="(max-width:767px) 1px, (max-width:1100px) 100vw, 50vw" alt="" data-standin="{mid}" '
+            f'width="{w}" height="{h}" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:60% 50%"></picture></figure>')
 def bg_pic():
     mid, base, ext, w, h, _ = PH["BG-02"]
     return (f'<figure class="{x}-gfd__bg" data-img="BG-02" aria-hidden="true"><img src="{UP}{base}{ext}" srcset="{srcset("BG-02")}" '
@@ -255,6 +255,14 @@ COL = f"""
 .mlt-page .mlt-hero__top{{background:radial-gradient(55% 90% at 0 0,rgba(192,226,248,.45),transparent 70%)}}
 /* hero photo: square, fading into the page on its left (the mock-up's soft edge, U27) and at its foot */
 .mlt-page .mlt-hero__img{{clip-path:none;-webkit-mask-image:linear-gradient(90deg,{smoother()}),linear-gradient(180deg,#000 calc(100% - 160px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,{smoother()}),linear-gradient(180deg,#000 calc(100% - 160px),transparent);mask-composite:intersect}}
+/* the hero photo placed so nobody in it is cut (Tweaks 1 follow-up, user 2026-12-16: "It cuts some of the people in the
+   image when viewed in different resolutions"): over 1100px of page the box keeps its width but is never taller than
+   the photo's own 3:2 (height = min(the hero, width / 1.5)), so a narrower window no longer crops the photo's sides
+   (the fade stays long, U27); 768-1100px the photo is a 5:2 banner under the copy, the whole width, no side fade (no
+   copy beside it; the margin !important: Elementor's `.elementor .elementor-widget:not(…):not(…) figure` sets margin 0
+   outranks it); phones hide it (D11) */
+@container (min-width:1101px){{.mlt-page .mlt-hero__img{{bottom:auto;height:min(100%,33.333cqi)}}}}
+@container (min-width:768px) and (max-width:1100px){{.mlt-page .mlt-hero__grid{{grid-template-columns:minmax(0,1fr)}}.mlt-page .mlt-hero__copy{{padding-right:0;max-width:680px}}.mlt-page .mlt-hero__img{{position:relative;inset:auto;width:auto;margin:32px 32px 0!important;aspect-ratio:5/2;border-radius:var(--r);overflow:hidden;-webkit-mask-image:none;mask-image:none}}}}
 /* the mock-ups' short orange rule under the library and Get in Touch headings (decoration) */
 .mlt-page .mlt-arule{{display:block;width:64px;height:4px;border-radius:2px;background:var(--amber);margin:4px 0 16px}}
 .mlt-page .mlt-gl__rule{{background:var(--amber)}}

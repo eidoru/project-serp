@@ -50,7 +50,7 @@ white 7.0:1; muted `#3E4C64` on white 8.7:1, on the sky band 7.6:1; white on eve
 ## One row per section (since Tweaks 1, 2026-12-16: Columbia's layout, user: "Follow Columbia")
 | Section | Look |
 |---|---|
-| Hero | the light page with a faint sky wash on the left, as the mock-up: the pale sky pill "Lunch & Learn Topic Directory" (navy text), the H1 in heavy navy with "in Costa Rica" on its own line, the orange tagline, the intro, **Explore All Topics** (navy) and **Request a Proposal** (outlined); no search (Columbia Tweaks 1); the photo IMG-01 on the right, fading into the page on its left and at its foot (U27) |
+| Hero | the light page with a faint sky wash on the left, as the mock-up: the pale sky pill "Lunch & Learn Topic Directory" (navy text), the H1 in heavy navy with "in Costa Rica" on its own line, the orange tagline, the intro, **Explore All Topics** (navy) and **Request a Proposal** (outlined); no search (Columbia Tweaks 1); the photo IMG-01 on the right, fading into the page on its left and at its foot (U27); **placement (Tweaks 1 follow-up):** over 1100px of page the photo box is never taller than the photo's 3:2 (`height:min(100%,33.333cqi)`), so nobody is cropped at its sides; 768–1100px a 5:2 banner under the copy, inside the page column, rounded, no side fade; phones hide it (D11) |
 | Area strip | a page-width white band under the hero, a 3px royal-blue-and-orange rule on top: the mock-up's **17 tiles** (a Style D icon on a tint square in the area's colour, the label), centred rows of 9 · 6 · 4 · 3; a tile sets the library (pressed again: All) |
 | Library | the sky band: eyebrow, H2 "All Lunch & Learn Topics **(232)**" (count in royal blue) with the short orange rule, one line; Qatar's family catalogue as Columbia: one white search field (royal-blue magnifier) with "Showing n–m of N" under it, the area pills (All + 17) in one sideways-scrolling row with arrows, fixed 216px talk cards (4 / 3 / 2 / 1 columns, banners royal blue / navy / orange / teal on pale sky or pale navy), **Pager B** (7 fixed number slots, the current page a navy disc) |
 | Help cards | three white cards, the middle one wider with the centred navy button **Explore Customised Corporate Training →**; icons blue magnifier, orange gears, teal people; no "Tailored to your team" pill |
@@ -76,3 +76,6 @@ Columbia" brings Columbia's 17 (LUNCH-MOTHER-PAGE.md §3a: the user's own list w
 - **Tweaks 1 follow-up (2026-12-16, user: "Yes, after Columbia picks"):** the side card is Columbia's pick, option C:
   a photo (IMG-03, stand-in 8271) over a navy foot with one line, the phone and the email; the contact rows, the steps
   and the talk chips are gone.
+- **Tweaks 1 follow-up (2026-12-16, user: "It cuts some of the people in the image when viewed in different
+  resolutions"):** the hero photo box keeps the photo's 3:2 at most over 1100px, and is a 5:2 banner under the copy at
+  768–1100px (was a half-width box the full hero height: 424 × 436 at 1024, 338 × 458 at 820, cutting the outer people).
