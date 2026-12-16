@@ -23,3 +23,9 @@ Written at Stage 1 (2026-12-16). The current look only. No mock-ups: the look is
 ## Build values (read by `build-page.py`)
 Written at Stage 2 from the leadership page's `VARS` / `ROT` (its `DESIGN.md` → Build values), plus this page's own
 layer.
+
+| Name | Value (JSON) | What it is |
+|---|---|---|
+| `VARS` | `{"deep": "#00543E", "green": "#046B51", "green2": "#036149", "navy": "#0B1B2B", "ink": "#2B3442", "mut": "#5B6470", "bg": "#FAFBFB", "tint": "#E6F3E8", "blue": "#E3EEF2", "line": "#DDE6E3", "amber": "#E2661A", "leaf": "#2D9035", "sky": "#147CBE", "orange": "#EE7223", "purple": "#9F49AF", "magenta": "#B722A7", "chipF": "#DDF5DE", "chipI": "#DCEBFA", "chipA": "#F1E1F5", "blush": "#FAEEF6", "eyebrow": "#1E7A36"}` | the leadership page's colours (its `DESIGN.md` → Build values): icons and tints in the markup |
+| `ROT` | `["leaf", "sky", "orange", "purple", "magenta"]` | tone rotation (the 14 categories cycle through it) |
+| `DIR` | `{"pick": "#00543E", "pick2": "#004734", "num": "#E2661A", "pill": "#EEF4F1", "line": "#DDE6E3"}` | §5 directory (own layer): chosen category, Search button, dots and pager arrows · card numbers and arrows · count pills · card lines |

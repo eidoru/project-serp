@@ -1,0 +1,40 @@
+# Costa Rica · Corporate mother page · review notes
+
+## Stage 2 build, 2026-12-16 (session *MP Corporate Training · 2 Build*), draft 11326
+No mock-ups: each section is compared with the leadership page 7330 (`reference-7330.html`), whose parts it reuses.
+
+| § | Section | Verdict |
+|---|---|---|
+| 1 | hero | matches: the leadership hero (pill, two-line H1, orange subtitle, photo fading in on the right, 4 white tiles, hills edge); "in Costa Rica" in deep green (section map); stand-in 8200 |
+| 2 | what is | matches: copy left, 2 × 2 capability cards, the facts panel of 6, the course-count link → `#mc-catalogue` |
+| 3 | problems | matches: 6 cards with solid tags (WRITE · SERVE · COLLABORATE · ORGANISE · RESOLVE · LEAD), one real course each, the card band |
+| 4 | featured | matches: 6 cards; a category tag and the category in the meta line where the leadership page shows the level |
+| 5 | catalogue | differs on purpose (user, 2026-12-16): the corporate course directory (section-map.md row 5) in place of the leadership accordion: search + Search button, All + 14 categories left (chosen one deep green `#00543E`), 280 numbered cards (orange `#E2661A` numbers and arrows), 11 rows × 3, paged sideways (All: 9 pages; Leadership: 33 = 1 page), count + arrows + dots under the column. Checked: `#elementor-tab-title-1456` opens Leadership (33); searching "negotiation" from Sales goes back to All and finds 1 |
+| 5 | catalogue, phones | differs on purpose: at 320 / 375 the categories are one row that scrolls sideways, so `kti.layoutAt` reports `.mc-side ← .mc-fb (cut off)` for the chips past the edge (the approved directory's phone layout) |
+| 6 | pathways | matches: 3 tinted cards, 3 numbered courses each with its category under the name (own layer), foot bar; no level guide; the band; the intro links the leadership page |
+| 7 | compare | matches: the table with the deep-green Aspect column; first row Category (tags) for Level; stacked cards on phones |
+| 8 | journey | matches: 5 numbered steps + the Outcomes panel ("Your people become better able to") |
+| 9 | skills | matches: 6 cards, two-line titles, tags Core skills · Team skills · Leadership; the band with the hills → `#mc-catalogue` |
+| 10 | applications | matches the cards; differs on purpose: a plain centred row instead of the leadership page's band (section map Q7, U39) |
+| 11 | local | matches: photo left (stand-in 8201) as tall as the right, 4 point cards, 2 fact cards (280 courses · 35 places) |
+| 12 | delivery | matches: 5 step cards with arrows + "What You Can Expect" (8, with the 1-working-day reply) |
+| 13 | formats | matches: the table; Lunch & Learn 60–90 minutes replaces the 5-day row (Q6); the band |
+| 14 | custom | matches the panels and the 5 ways; differs on purpose: a plain row → the Customized page (Q7) |
+| 15 | facilitators | matches: 6 cards with two-line titles, the band with the hills |
+| 16 | testimonials | matches: the leadership page's 3 knowlesti.sg reviews, word for word, with their logos |
+| 17 | practice | matches: 3 example programmes (Manufacturing · Financial services · Tourism & hospitality), said to be illustrations |
+| 18 | insights | matches: 5 tinted cards in a row |
+| 19 | related | matches the leadership link cards (pastel banners), 3 in one row: the leadership page, the Customized page, the lunch hub |
+| 20 | FAQ | matches: 10 closed, two columns, group colours; differs on purpose: a plain "Still have a question?" row (Q7) |
+| 21 | CTA | matches: deep green, copy left, BG-01 (stand-in 8224) fading in on the right, 4 service points |
+
+Checks: `check-page.py --no-form` OK; `kti.report` at 320 / 375 / 768 / 1440 / 1920: no sideways scroll, nothing too wide
+(after one fix: the search field was 406px wide at 320, its input's intrinsic width; now it shrinks), no spill, dead space,
+uneven rows or uneven text starts, 1 H1, FAQs closed. The report's link check answered 522 for 218 of the 284 links: the
+site's proxy timing out under its parallel fetches, not broken links (re-checked with curl, 4 at a time: see the audit log).
+
+Still open (defaults stand until the user says otherwise):
+1. Look source: the live leadership widget (`reference-7330.html`), refreshed only on the user's word (section map Q1).
+2. Stand-ins 8200 / 8201 / 8224 until Stage 4 (Q4).
+3. Card bands: five (§3 · §6 · §9 · §13 · §15); §10, §14, §20 plain rows (Q7). Alternative: bands everywhere, as the leadership page.
+4. At the push: the live hub keeps its title, slug and Yoast title; takes the draft's description, keyphrase and breadcrumb title (Q10).
