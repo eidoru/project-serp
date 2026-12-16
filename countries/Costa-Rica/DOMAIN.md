@@ -49,6 +49,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 
 ### Category pages and hub tabs
 (real category pages; hub `#tab-…` hashes where there is none)
+None: no category pages, and the corporate hub 176 has no tabs or anchors (2026-12-16). The leadership page's §19 links real course pages instead (the hub's links, read 2026-12-16): Team Building · Communication Skills for Business Executives · Change Management Skills · Conflict Resolution in the Workplace · **Strategic Thinking Skills** (it exists: the section map had sent this card to the hub) · Handling Pressure, each `/<name>-training-course-in-costa-rica/`.
 
 ### Footer course links
 (look up on the site; `shared/rules/footer.md`)
@@ -67,6 +68,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 
 ## Notes for this site
 - 2026-12-16: the theme footer already is the global KTI footer (Follow Us · Quick Links · Popular Courses · Contact Us; footer link "Leadership Training" → the leadership page) → Elementor pages use it (`data-site-footer`).
+- 2026-12-16 (leadership Stage 2): the public REST API ignores query strings here (`per_page`, `page`, `_fields`: a cache in front of the site answers every `/wp-json/wp/v2/media?…` with the same first page): list media in the signed-in browser (`fetch` with the REST nonce), never with curl.
+- 2026-12-16 (leadership Stage 2): every real photo in the Media Library (444 items) is already on a public page (the child pages, the Customized, About and Contact pages); none is on the home page or a mother page, so the leadership stand-ins come from child pages until Stage 4.
 - 2026-12-16: the user's mock-ups came in `~/Downloads/`: *Costa Rica Leadership* (first named *Mother Pages (Home)*, the same files) = the leadership mother page (Template 1–7 → `motherpages-leadership/templates/`); *Costa Rica* = the lunch mother page's 2 templates (Costa Rica hero; *Mother Pages (Lunch Talks)* holds the same files as *Columbia*, not these), for `/motherpages-lunch`.
 
 ---
@@ -76,15 +79,15 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-16: section map written, waiting for approval |
+| Status | built 2026-12-16 (draft) |
 | Page title (= H1) | Leadership Training Courses in Costa Rica |
 | Live page URL | https://costarica.knowlesti.com/leadership-training-courses-in-costa-rica/ |
 | Live post ID | **7330** (publish, title "Leadership Training Courses in Costa Rica", slug `leadership-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-11-30, 14 revisions, rawSha `3485c05c2354718c`; Yoast title / description / keyphrase / breadcrumb empty; read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | Elementor (`_elementor_edit_mode` builder, `_elementor_data` 23,966 chars: one container of text widgets, the old SEO text with H3/H4 headings and a plain course list, no H1); Astra meta page-builder, full-width container, title disabled, no sidebar, featured image disabled (2026-12-16) |
 | Draft slug | leadership-training-courses-in-costa-rica-draft |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://costarica.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **11209** (Draft, slug `leadership-training-courses-in-costa-rica-draft`, template `elementor_header_footer`, Astra meta from 7330; one HTML widget, no form; Yoast title / description / keyphrase / breadcrumb set by `kti.seoMeta`) (2026-12-16) |
+| Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=11209&action=edit |
+| Draft preview URL | https://costarica.knowlesti.com/?page_id=11209&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | none: the page has no form (LEADERSHIP-PAGE.md → Form, user 2026-12-14); its enquiry buttons go to the Contact page https://costarica.knowlesti.com/contact/ |
 | Leadership courses | **42** linked on the live page 7330 (its text says 44), every link 200 with content (`kti.siteCheck`, 2026-12-16) → `motherpages-leadership/course-catalogue.md` at Stage 1 |

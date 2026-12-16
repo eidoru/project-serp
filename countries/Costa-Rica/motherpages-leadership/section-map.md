@@ -1,7 +1,9 @@
 # Costa Rica · Leadership mother page · section map
 
-Stage 1, 2026-12-16 (session *MP Leadership Training · 1 Intake*). Waiting for the user's approval (open questions at
-the end; the build uses their defaults unless the next command says otherwise).
+Approved: 2026-12-16 (user: "section map approved": every open question's default). Built on draft 11209 the same day.
+
+Stage 1, 2026-12-16 (session *MP Leadership Training · 1 Intake*). The open questions at the end are settled by their
+defaults (approval above).
 
 Mock-ups `templates/template-1…7.png` (from `~/Downloads/Costa Rica Leadership/`; slices in `templates/sections/`). They
 are **design only** (user, 2026-12-15: the live page is the content source): their figures, reviewers, case-study
@@ -34,9 +36,9 @@ title unless the user says otherwise).
 ## Photos (stand-ins at Stage 2 with `data-standin`; final photos at Stage 4; hidden on phones ≤767px except the hero)
 | Slot | Where | Ratio | Scene (from the mock-up) | Stand-in |
 |---|---|---|---|---|
-| IMG-01 | §1 hero, right, fading into the page | 16:9 | a facilitator with 4 colleagues round an office table, mountains and a city through the window | 8211 or 8206 (picked by width at the build) |
-| IMG-02 | §11, left | 16:7 | San José under the central mountains (city and green hills) | 8202 (Arenal) or 8227 (San José business district) |
-| BG-01 | §21 CTA backdrop under the green overlay | 3:1 | rainforest hills, a town in the valley | 8202 |
+| IMG-01 | §1 hero, right, fading into the page | 16:9 | a facilitator with 4 colleagues round an office table, mountains and a city through the window | 8222 (1672 × 941, the 21st Century Skills course page's workshop: every photo is on some page, DOMAIN.md → Notes) |
+| IMG-02 | §11, left | 16:8 | San José under the central mountains (city and green hills) | 8227 (San José business district, the course page's) |
+| BG-01 | §21 CTA backdrop under the green overlay | 3:1 | rainforest hills, a town in the valley | 8228 (2000 × 667, Manuel Antonio coast, the course page's) |
 
 The checklist's §6, §10, §14 photos: the mock-ups have none there → none (Q4). §17's card headers are landscape photos in
 the mock-ups (waterfall, volcano, beach) → SVG icon headers (Q4, as Qatar). A stand-in is not a picture another public
@@ -154,8 +156,9 @@ levels need different depth · context changes application); no links.
 **§19 Related topics your team may also need** (`ml-related`; look ← 7-s01) · 6 cards → real course pages (the site has
 no category pages and the corporate hub no anchors, checked 2026-12-16): Team Development → Team Building ·
 Communication Skills → Communication Skills for Business Executives · Change Management → Change Management Skills ·
-Conflict Resolution → Conflict Resolution in the Workplace · Strategic Thinking → the corporate hub (no such course here)
-· Wellbeing and Resilience → Handling Pressure (Q6) · no brochure band (no PDF).
+Conflict Resolution → Conflict Resolution in the Workplace · Strategic Thinking → **Strategic Thinking Skills** (it exists:
+found at the build, 2026-12-16; was "the corporate hub") · Wellbeing and Resilience → Handling Pressure (Q6) · no brochure
+band (no PDF).
 
 **§20 Questions companies ask about leadership training** (`ml-faq`; look ← 7-s02 group heads) · **10**, in the
 starter's two columns of five, closed on load, one open at a time; groups in the mock-up's order (Courses and formats ·

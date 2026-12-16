@@ -1,0 +1,43 @@
+# Costa Rica · Leadership mother page · review notes
+
+## Stage 2 · first build (2026-12-16, session *MP Leadership Training · 2 Build*)
+Draft **11209** sha **37df081ac4b699e4** (preview https://costarica.knowlesti.com/?page_id=11209&preview=true); live 7330
+untouched (rawSha 3485c05c2354718c = the backup). Builder `build-page.py`: Portugal's Stage 2 builder (git 35e3015, the same
+mock-up family) recoloured, its classes renamed `cr-`, the rules a Costa Rica layer redraws dropped (137 lines), then the
+Costa Rica layer. `kti.report` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: clean (no side scroll, spill,
+outOfBox, deadSpace, textStarts, uneven rows, heading over a photo); 51 links, none bad; 10 FAQs closed; one H1; meta 131.
+
+Each section against its mock-up slice:
+
+| § | Slice | Verdict |
+|---|---|---|
+| 1 hero | 1-s01–s02 | matches: pill, two-line H1, orange two-line subtitle, 2 buttons, 4 white tiles, photo fading in on the right, green hills along the foot. Differs on purpose: no trust line (no published figure), "42 Courses" (the mock-up's 20) |
+| 2 what is | 1-s03 | matches: copy left, 4 capability tiles + 6 fact cards right, the pale-blue course-count strip; eyebrow pill added (checklist) |
+| 3 problems | 1-s04 | matches (one real course per card, "View relevant course"); the card band |
+| 4 featured | 2-s01 | matches: the mock-up's 6 courses (all real here) |
+| 5 catalogue | 2-s02 | matches: the accordion, the open bar deep green, course cards 4 across; the real 42 in 6 areas |
+| 6 pathways | 2-s03 | matches (real courses, catalogue levels); the band → a centred row (U39), as the section map says |
+| 7 compare | 3-s01 | matches: the deep-green Aspect column, each course column in its accent; phones: 4 cards |
+| 8 journey | 3-s02 | differs on purpose: the 5 steps run down a numbered line (U26: five cards beside the outcomes would be under 170px); the checklist's step names (Q8); outcomes written as aims |
+| 9 skills | 3-s03 | matches: 6 cards in a row, the level as the solid tag; the band with the hills |
+| 10 applications | 4-s01 | matches; the checklist's 6 functions (Q5); the centred row with the button |
+| 11 Costa Rica | 4-s02 | matches: photo left with 2 fact cards (42 courses · onsite or online, not the invented 1,000+ / 30+), 4 icon points right |
+| 12 delivery | 4-s03 | differs on purpose: "What you can expect" under the steps, not beside them (U26: room for 5 cards with arrows) |
+| 13 formats | 5-s01–s02 | matches: the table (Lunch & Learn → 5-Day Intensive, Q2), outlined delivery pills; the band |
+| 14 custom | 5-s03 | matches: mint and blush panels, 5 step cards with arrows, the button to the Customized page |
+| 15 facilitators | 5-s04–s05 | matches the cards; the band → a centred line (U39) |
+| 16 testimonials | 6-s01 | differs on purpose: 3 real knowlesti.sg reviews (logo, quote, name); no stat tiles, photos or stars |
+| 17 practice | 6-s02 | differs on purpose: SVG icon heads (Q4) instead of landscape photos; "Example · sector" pill; no results claimed |
+| 18 insights | 6-s03 | matches: 5 tinted cards; no "500+" in the heading |
+| 19 related | 7-s01 | matches: 6 link cards to real course pages; no brochure band (no PDF) |
+| 20 FAQ | 7-s02 | differs on purpose: the house two columns of five (checklist); the mock-up's 4 groups set the order |
+| 21 CTA | 7-s03 | matches: deep green over BG-01, centred, white + outline buttons, 4 yellow service points; no legal line (the site footer has it) |
+
+Changed from the section map: §19 Strategic Thinking → the real *Strategic Thinking Skills* course (the map had the hub:
+the course exists). Stand-ins: 8222 · 8227 · 8228 (every Media Library photo is already on some page: none unused;
+these are on the 21st Century Skills course page only).
+
+**Still open** (defaults stand; a sign-off accepts them):
+1. Stand-in photos are on the 21st Century Skills course page too → kept until Stage 4 (no unused photo exists). `DOMAIN.md` → Notes.
+2. Yoast title on the live page at the push → the live page keeps its own (empty) title; description + keyphrase set. `section-map.md` → SEO.
+3. §17 heads as SVG icon panels, no photos → kept (Q4). `section-map.md` → Photos.
