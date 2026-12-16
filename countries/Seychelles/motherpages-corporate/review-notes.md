@@ -247,3 +247,11 @@ List (from the Qatar corporate hub session, 2026-12-16): *"1. Course directory p
 - After (served page, iframes at 1440 / 1920 / 768 / 375 / 320, every category: start "1 of N" with N = the pages the content needs, stepping a page at a time until "next" is disabled, ending at the scroll end on "N of N"): no failures. 1440/1920: All 9, Organisational 2, Personal Development 2. Logged-out page serves the new script. New sha **a1dd88654994180e**.
 - Builder: the same line in `build-page.py` (5 COURSE DIRECTORY, `JS`), with a comment.
 **Still open:** nothing.
+
+## Tweaks 8 (2026-12-16, session *MP Corporate Training · Tweaks 8*), live 28: options shown, nothing saved
+List (user, on the selected `#mc-journey` element): *"1. Redesign the layout for this section."* The complaint, read from the screenshot: the five steps sit small and cramped, vertically centred beside a taller outcomes card, with empty space above and below them. No draft, so three options went into the browser pane's page tab only (DOM, nothing saved; `PIPELINE.md` → A redesign item), each a copy of the section under the current one:
+- **A · Cards in a row:** five white step cards (tone top border, number dot on the top edge, a gradient line linking them), the outcomes underneath as one full-width band (heading left, the six points in 3 columns). ≤1100px: cards wrap, band 2 columns; ≤640px: 1 column.
+- **B · Vertical timeline:** the steps down the left (dot on a vertical line, a card with the name and its line beside it), the outcomes as a navy panel on the right at the same height. ≤900px: stacked.
+- **C · Rising steps:** five cards rising left to right like a staircase (big faded 01–05, name, line), ending in the navy outcomes panel as the top step. ≤1100px: equal cards in a grid, panel full width.
+Checked at the pane's desktop width (~1836px) and at 390px (nothing wider than the screen). Waiting for the user to pick; the next round builds the pick in `build-page.py` (8 JOURNEY, scoped to `#mc-journey`: `.sl-jour` / `.sl-steps` are shared with the flow section) and saves it on live 28 (sha a1dd88654994180e).
+**Still open:** which option (default: A).
