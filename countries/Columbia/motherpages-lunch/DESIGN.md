@@ -94,4 +94,5 @@ Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) 
   2026-12-16); the middle help card has **no "Tailored to your team" pill**.
 - **Tweaks 2 (2026-12-16, user: "no whitespace"):** the navy side card's groups share its height evenly; options A even /
   B two-tone / C grid turned down, then three more layouts; now **new contents**: A quick answers (white) / B what to
-  include (navy checklist) / C photo (stand-in 9908 over a navy foot) behind a switch on the draft, pick pending.
+  include / C photo; **C kept** (user): the side card is a photo (IMG-03) that takes the rest of the form's height,
+  over a navy foot with the eyebrow, "Talks that fit into your team's day", one line, the phone and email.

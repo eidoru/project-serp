@@ -121,5 +121,9 @@ to us, contact tiles, what happens next, topic chips — are gone from the build
 Every option is as tall as the form (864 px at 1440) and fills it: rows spread over the height, or the photo takes it.
 Check (signed in): `check-page.py` OK; `kti.layoutAt` (option A) clean at 320 / 375 / 768 / 1440 / 1905; B and C at
 1440 level with the form and at 375 with no overflow or side scroll; live 595 untouched. Builder = the saved page.
-**Still open:** the side card, A, B or C (the next round keeps it, removes the others, the switch and its script; C adds
-IMG-03 to the section map's photo slots).
+**Still open:** ~~the side card~~ → C (below).
+**Pick (user, 2026-12-16: "Option C"; 547707711c21be38 → 71951f892b18ca14):** the photo card kept; options A and B,
+the switch bar, its script and their CSS removed. The photo (stand-in 9908, slot **IMG-03**) takes the rest of the
+form's height; the navy foot below it holds "Lunch & Learn in Colombia", "Talks that fit into your team's day", the line
+and the phone and email. Check (signed in): 5 widths clean; IMG-03 measures 512 × 625 at 1440 / 1920, 704 × 240 at 768,
+339 × 240 at 375, 284 × 240 at 320 (Stage 4: a subject that survives a tall crop and a wide strip). Live 595 untouched.

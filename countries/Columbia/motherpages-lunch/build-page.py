@@ -195,28 +195,9 @@ sec("facts", f'''{bg_pic()}<div class="{x}-wrap"><div class="{x}-gfd__in"><p cla
 
 # ================================================================ GET IN TOUCH (the form: the shortcode widget)
 # the side card beside the form (Tweaks 2, user 2026-12-16: "Redesign the layout. Make sure that there is no
-# whitespace."; two sets of options turned down: "Start from scratch", "I meant the contents included"): new contents,
-# three options in the aside, one shown at a time by the switch above the form while the user picks (PIPELINE.md →
-# Stage 3); each fills the form's height (rows spread evenly, or a photo that takes the rest)
-# A · quick answers: the hub's and the home page's published facts only (Honesty)
-QA = [("clock", V["amber"], "How long is a talk?", "60 minutes. Longer sessions of 2, 3 or 4 hours on request."),
-      ("monitor", AREA_TONE["productivity"], "Onsite or online?", f"Either, for teams anywhere in {PLACE}."),
-      ("gears", V["green"], "Can you tailor a topic?", "Yes: examples and activities fitted to your industry and audience."),
-      ("book", AREA_TONE["hr"], "How many topics are there?", f"{N}, in {len(AR)} areas, from leadership to AI &amp; Digital."),
-      ("chat", AREA_TONE["sales"], "How soon will we hear back?", f"Within 1{NB}working day.")]
-SC_A = (f'<div class="{x}-sc {x}-sc--a"><div class="{x}-sc__head"><p class="{x}-eyebrow">Good to know</p><h3>Quick answers</h3></div><dl class="{x}-qa">'
-        + "".join(f'<div style="--tone:{t}"><span class="{x}-qa__ic">{art(i, t, 26)}</span><dt>{q}</dt><dd>{a}</dd></div>' for i, t, q, a in QA)
-        + '</dl>' + hills(x + "-wave--sc", V["hill"], ca.mix(V["hill"], "#FFFFFF", .3)) + '</div>')
-# B · what to put in the message: a checklist for the form beside it
-TELL = [("people", "Your team", "How many people, and their roles."), ("calendar", "Dates", "When you would like the session."),
-        ("map-pin", "Format and place", f"Onsite or online, and the city in {PLACE}."), ("bulb", "Topics", "Any talks or areas you have in mind."),
-        ("target", "Goals", "What you would like your team to take away.")]
-SC_B = (f'<div class="{x}-sc {x}-sc--b"><div class="{x}-sc__head"><p class="{x}-eyebrow">Plan your enquiry</p><h3>What to include in your message</h3>'
-        f'<p>A few details help us suggest the right talks.</p></div><ul class="{x}-tell">'
-        + "".join(f'<li><span class="{x}-tell__ic">{art(i, V["sky"], 24)}</span><span><b>{h}</b>{t}</span></li>' for i, h, t in TELL)
-        + f'</ul><p class="{x}-sc__badge">{ic("arrow", 16)}We reply within 1{NB}working day</p></div>')
-# C · a photo (stand-in 9908: five colleagues at a round-table discussion; slot IMG-03) that takes the rest of the height,
-# then a navy foot with one line and the contact details
+# whitespace."; two sets of options turned down: "Start from scratch", "I meant the contents included"; then "Option C"):
+# a photo that takes the rest of the form's height, then a navy foot with one line and the contact details
+# the photo: stand-in 9908 (five colleagues at a round-table discussion; slot IMG-03)
 PH3 = (9908, "2026/12/about-us-who-we-are-colombia", ".webp", 1344, 896, [(768, 512), (1024, 683)])
 SC_C = (f'<div class="{x}-sc {x}-sc--c"><figure class="{x}-sc__ph" data-img="IMG-03"><img src="{UP}{PH3[1]}{PH3[2]}" '
         f'srcset="{", ".join([f"{UP}{PH3[1]}-{a}x{b}{PH3[2]} {a}w" for a, b in PH3[5]] + [f"{UP}{PH3[1]}{PH3[2]} {PH3[3]}w"])}" sizes="(max-width:960px) 100vw, 40vw" '
@@ -224,15 +205,12 @@ SC_C = (f'<div class="{x}-sc {x}-sc--c"><figure class="{x}-sc__ph" data-img="IMG
         f'<div class="{x}-sc__foot"><p class="{x}-eyebrow">Lunch &amp; Learn in {PLACE}</p><h3>Talks that fit into your team’s day</h3>'
         f'<p>A 60-minute session over lunch, onsite or online.</p><ul class="{x}-sc__ct">'
         f'<li><a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li><li><a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li></ul></div></div>')
-OPTSW = (f'<div class="{x}-optsw" role="group" aria-label="Side card options"><span>Pick a side card:</span>'
-         + "".join(f'<button type="button" data-o="{o}" aria-pressed="{"true" if o == "a" else "false"}">Option {o.upper()} · {n}</button>'
-                   for o, n in (("a", "Quick answers"), ("b", "What to include"), ("c", "Photo"))) + '</div>')
-ENQ = f"""<section id="{x}-enquire" class="{x}-section {x}-enquire {x}-panel {x}-panel--aqua"><div class="{x}-wrap">{OPTSW}</div><div class="{x}-wrap {x}-enq__grid">
+ENQ = f"""<section id="{x}-enquire" class="{x}-section {x}-enquire {x}-panel {x}-panel--aqua"><div class="{x}-wrap {x}-enq__grid">
 <div class="{x}-box {x}-ecard"><h2 class="{x}-h2 {x}-h2--xl">Get in Touch</h2>{RULE}
 <p class="{x}-ecard__p">Let’s talk about Lunch &amp; Learn sessions for your team in {PLACE} and how we can support its growth.</p>
 <div class="{x}-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="{x}-note">We reply within 1{NB}working day and use your details only to answer this enquiry.</p></div>
-<aside class="{x}-hp" data-o="a">{SC_A}{SC_B}{SC_C}</aside>
+<aside class="{x}-hp">{SC_C}</aside>
 </div></section>"""
 
 # ---------------------------------------------------------------- CSS and script: the signed-off reference, recoloured
@@ -295,33 +273,10 @@ COL = f"""
 .mlt-page .mlt-ecard__p{{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:60ch}}
 .mlt-page .mlt-hpA{{padding-bottom:0}}
 .mlt-page .mlt-hpA .mlt-wave--card{{position:relative;flex:none;display:block;width:auto;height:64px;margin:-66px -64px 0;opacity:1}}
-/* the side card (Tweaks 2, user 2026-12-16: new contents, three options; one shown at a time) */
-.mlt-page .mlt-hp[data-o=a] .mlt-sc:not(.mlt-sc--a),.mlt-page .mlt-hp[data-o=b] .mlt-sc:not(.mlt-sc--b),.mlt-page .mlt-hp[data-o=c] .mlt-sc:not(.mlt-sc--c){{display:none}}
+/* the side card (Tweaks 2, user 2026-12-16: option C of the new contents): the photo takes the rest of the form's height
+   (cover), a navy foot below it (no heading over the photo) */
 .mlt-page .mlt-sc{{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r)}}
 .mlt-page .mlt-sc h3{{font-size:clamp(26px,2.4cqi,32px)!important;line-height:1.15;margin:0}}
-.mlt-page .mlt-sc__head h3::after{{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--amber);margin-top:14px}}
-/* A · quick answers: white like the form card, five answers spread over the height, green hills at the foot */
-.mlt-page .mlt-sc--a{{padding:32px 32px 0;background:#fff;border:1px solid var(--edge);box-shadow:var(--sh);color:var(--muted)}}
-.mlt-page .mlt-sc--a .mlt-eyebrow{{color:var(--green)}}
-.mlt-page .mlt-sc--a h3{{color:var(--deep)}}
-.mlt-page dl.mlt-qa{{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:20px 0 0}}
-.mlt-page .mlt-qa>div{{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:18px 0 14px;border-top:1px solid var(--line)}}
-.mlt-page .mlt-qa>div:first-child{{border-top:0;padding-top:0}}
-.mlt-page .mlt-qa__ic{{grid-row:1 / 3;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--tone) 12%,#fff)}}
-.mlt-page .mlt-qa dt{{font:800 18px/1.3 var(--hf);color:var(--deep)}}
-.mlt-page .mlt-qa dd{{margin:4px 0 0;font-size:16px;line-height:1.5}}
-.mlt-page .mlt-wave--sc{{position:relative;flex:none;display:block;width:auto;height:56px;margin:-32px -64px 0}}   /* tucked under the last answer, below the hill's crest */
-/* B · what to include: navy, five checklist rows spread over the height, the reply badge at the foot */
-.mlt-page .mlt-sc--b{{padding:32px;background:radial-gradient(70% 50% at 100% 0,rgba(18,114,84,.4),transparent 70%),var(--deep);color:#DCE6F5}}
-.mlt-page .mlt-sc--b .mlt-eyebrow{{color:var(--sky)}}
-.mlt-page .mlt-sc--b h3{{color:#fff}}
-.mlt-page .mlt-sc--b .mlt-sc__head p{{margin:16px 0 0;font-size:16px}}
-.mlt-page ul.mlt-tell{{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;margin:20px 0}}
-.mlt-page .mlt-tell li{{display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.45}}
-.mlt-page .mlt-tell__ic{{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(228,144,0,.16)}}
-.mlt-page .mlt-tell b{{display:block;font:700 16px/1.3 var(--hf);color:#fff}}
-.mlt-page .mlt-sc__badge{{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:0;padding:8px 16px;border-radius:999px;background:var(--amber);color:var(--deep);font:700 15px/1.3 var(--bf)}}
-/* C · photo: the photo takes the rest of the height (cover), a navy foot below it (no heading over the photo) */
 .mlt-page .mlt-sc--c{{background:var(--deep);box-shadow:var(--sh)}}
 .mlt-page .mlt-sc__ph{{flex:1;min-height:240px;margin:0;position:relative}}
 .mlt-page .mlt-sc__ph img{{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:cover;object-position:50% 40%}}
@@ -332,12 +287,7 @@ COL = f"""
 .mlt-page ul.mlt-sc__ct{{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}}
 .mlt-page .mlt-sc__ct a{{font:700 17px/1.3 var(--bf);color:#fff!important;border-bottom:2px solid var(--amber)}}
 .mlt-page .mlt-sc__ct a:hover{{color:var(--sky)!important}}
-@container (max-width:767px){{.mlt-page .mlt-sc--a{{padding:24px 18px 0}}.mlt-page .mlt-sc--b{{padding:24px 18px}}.mlt-page .mlt-sc__foot{{padding:24px 18px}}.mlt-page .mlt-qa>div{{grid-template-columns:40px minmax(0,1fr);column-gap:12px}}.mlt-page .mlt-qa__ic{{width:40px;height:40px}}}}
-/* the option switch above the form (temporary: removed with the pick) */
-.mlt-page .mlt-optsw{{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 24px;padding:14px 16px;border:2px dashed var(--amber);border-radius:14px;background:#fff}}
-.mlt-page .mlt-optsw span{{font:800 15px/1.3 var(--hf);color:var(--amber2)}}
-.mlt-page .mlt-optsw button{{min-height:44px;padding:8px 20px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;font:700 15px/1.2 var(--bf);color:var(--navy);cursor:pointer}}
-.mlt-page .mlt-optsw button[aria-pressed=true]{{background:var(--navy);color:#fff}}
+@container (max-width:767px){{.mlt-page .mlt-sc__foot{{padding:24px 18px}}}}
 @container (max-width:480px){{.mlt-page .mlt-wide{{display:none}}}}
 /* the hero's area strip: the mock-up's 17 tiles (an icon on a tint square, the label), centred rows of 9 (6 under 1100px
    of page, 4 under 768, 3 under 480), as Qatar's strip; the chosen area keeps a tint and a foot line. A page-width white
@@ -504,10 +454,6 @@ function setArea(k,scroll){mArea=k;LIBS.forEach(function(l){l.clear();});
 root.addEventListener('click',function(e){var t=e.target.closest('.mlt-atile');if(!t)return;setArea(t.getAttribute('aria-pressed')==='true'?'all':t.getAttribute('data-area'),true);});
 [].forEach.call(root.querySelectorAll('.mlt-lvM'),function(M){LIBS.push(Lib(M));});
 LIBS.forEach(function(l){l.render();});
-/* the side card's option switch (Tweaks 2, while the user picks) */
-var sw=document.querySelector('.mlt-optsw'),hp=document.querySelector('.mlt-hp');
-if(sw&&hp)sw.addEventListener('click',function(e){var b=e.target.closest('button[data-o]');if(!b)return;hp.setAttribute('data-o',b.getAttribute('data-o'));
- [].forEach.call(sw.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});
 })();
 @@DIAL@@
 </script>""".replace("@@AREAS@@", AREAS_JS).replace("@@SHAPES@@", SHAPES_JS).replace("@@NAVY@@", V["navy"]).replace("@@DIAL@@", DIAL)
