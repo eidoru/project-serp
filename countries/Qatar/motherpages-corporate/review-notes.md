@@ -151,3 +151,9 @@ new directions on the draft in §14, each with a dashed label:
    lines (a 150px measure) at 320–1920. **Settled** (the open question of Tweaks 7–9).
 2. §21 bar (*"Shorten the height, and put the icons beside the text"*): 89 → 52px, icon beside each label, one line each
    (15px; 1440: 258px cells, no overflow). **Done.**
+
+## Tweaks 11 · 2026-12-16 · sha 37053810d2cd9e3d
+1. §14 option D tiles (*"MUST ONLY BE 2 LINES FOR ALL"*): the ten lines shortened (e.g. "Proven, research-based
+   frameworks", "Case studies from your industry", "Focus on workplace use", "Format and location in Qatar") and set in a
+   150px measure; up to a 1300px column the row heading sits above the tiles (beside them at 1440 each tile had only 109px);
+   measured: every tile and both headings on exactly 2 lines at 320/375/768/1180/1280/1440/1600/1920. **Done.**

@@ -427,9 +427,10 @@ sec("formats", head("Match the format to the outcome", "Programme formats & dura
     "mc-section mc-band-grey")
 
 # ================================================================ §14 STANDARD VS CUSTOMISED (two lists + 5 ways) + the band
-std = ["Research-based content and proven frameworks", "A structured learning journey", "Interactive, practical activities", "Quality course materials and tools", "A focus on workplace application"]
-cus = ["Case studies and examples from your industry", "Role plays based on your real situations", "Your terminology, policies and values",
-       "Focus areas aligned to your strategic goals", f"Session length, format and location in {COUNTRY}"]
+# Tweaks 11 (user, 2026-12-16: "MUST ONLY BE 2 LINES FOR ALL"): the option D tiles' lines shortened to two lines each (a 150px measure)
+std = ["Proven, research-based frameworks", "A structured learning journey", "Interactive, practical activities", "Quality materials and tools", "Focus on workplace use"]
+cus = ["Case studies from your industry", "Role plays on your real situations", "Your terms, policies and values",
+       "Focus aligned to your goals", f"Format and location in {COUNTRY}"]
 ways = [("funnel", "maroon", "Contextualise", "Your business context and challenges"), ("id-badge", "blue", "Personalise", "Your people, roles and experience"),
         ("map-pin", "green", "Localise", f"{COUNTRY}’s workplaces and culture"), ("target", "amber", "Align", "Your strategy and current initiatives"),
         ("column-chart", "purple", "Measure", "The outcomes and measures you choose")]
@@ -776,7 +777,9 @@ OWN = r"""
 .mc-page .mc-sxd ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .mc-page .mc-sxd li{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px;border-radius:14px;background:#fff;box-shadow:var(--sh);font-size:15px;font-weight:600;line-height:1.4;color:var(--n)}
 .mc-page .mc-sxd li .mc-ic{width:48px;height:48px;border-radius:12px}
-@container (max-width:1060px){.mc-page .mc-sxd__row{grid-template-columns:minmax(0,1fr)}.mc-page .mc-sxd ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc-page .mc-sxd li>span:last-child{max-width:150px}   /* Tweaks 11: every tile's line on exactly two lines */
+@container (max-width:1300px){.mc-page .mc-sxd__row{grid-template-columns:minmax(0,1fr)}.mc-page .mc-sxd__lbl{padding:4px 6px 0}}   /* Tweaks 11: the heading above the tiles up to a 1300px column, so the tiles keep 150px of text */
+@container (max-width:1060px){.mc-page .mc-sxd ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:640px){.mc-page .mc-sxd ul{grid-template-columns:minmax(0,1fr)}.mc-page .mc-sxd li{flex-direction:row;align-items:center}}
 .mc-page .mc-dcount{font-weight:700;color:var(--n)}
 @container (max-width:480px){.mc-page .mc-ways{grid-template-columns:minmax(0,1fr)}.mc-page .mc-ways li,.mc-page .mc-ways li:nth-child(n){border-left:0}.mc-page .mc-ways li+li{padding-top:16px;border-top:1px solid var(--line)}}
