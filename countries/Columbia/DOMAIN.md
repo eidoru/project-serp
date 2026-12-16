@@ -103,7 +103,7 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft) |
+| Status | signed off 2026-12-16 |
 | Page title (= H1) | Lunch & Learn Talks in Columbia |
 | Live page URL | https://columbia.knowlesti.com/lunch-talks-in-columbia/ |
 | Live post ID | **595** (publish, title "Lunch Talks", slug `lunch-talks-in-columbia`, template default, no featured image, modified 2026-12-01, 35 revisions, rawSha `3dbcec4d91596b6b`; read 2026-12-16); never edited until the user says "push to live" |
@@ -127,5 +127,6 @@ otherwise; note any other answer here with its date.
 - 2026-12-16: job started with `/motherpages-lunch Columbia` (user: *"Templates are in /home/eidoru/Downloads/Columbia"*). The 2 mock-ups (`Template 1.png`, `Template 2.png`) → `motherpages-lunch/templates/template-1.png, template-2.png` (`new-country.py add-product lunch-mother --templates`), sliced (6 slices, `--cuts 1:485`).
 - 2026-12-16: section map approved with its 12 defaults (user: "Start the next session" after the Intake checkpoint). Draft 12875 built (Stage 2).
 - 2026-12-16 (user): *"Library must be based on Qatar Lunch Talks Topics"* → Qatar's catalogue library with Pager B and all 17 areas on the page (hero strip, library, facts), on draft 12875.
+- 2026-12-16 (user): signed off (draft 12875, sha 71951f892b18ca14); the section map's defaults settled (`motherpages-lunch/review-notes.md`). Not pushed: the live hub 595 changes on "push to live".
 
 ---

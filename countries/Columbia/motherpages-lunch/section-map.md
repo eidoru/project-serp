@@ -42,7 +42,7 @@ At the push the live page keeps its title ("Lunch Talks"), slug and Yoast title 
 | — | Get in Touch · `mlt-enquire` | T2 s03 | H2 "Get in Touch" · "Let's talk about Lunch & Learn sessions for your team in Colombia and how we can support its growth." · **form 12858** "Lunch Talks Hub Enquiry (Colombia)" (our fields: Name · Email · Contact Number `co` · Message · Consent · reCAPTCHA; question 8) · panel "We're Here to Help": "Have a question or need advice on the right Lunch & Learn topics for your team? Reach out and we'll be happy to help." · **+65 6714 6663** (the hub's and the Contact page's number) · contact@knowlesti.sg · columbia.knowlesti.com (the mock-up's "www.knowlesti.sg" → the domain's own) · four real talks as chips · privacy line without a link (the site has no privacy page) | Keep: form left, help panel right, phone / mail / web rows · Simplify: the badges, the bar chart and the KTI mark → the signed-off navy card (Mauritius Tweaks 1–2) · Add: "We reply within 1 working day" | 2 / 1 columns; a green hill swoosh along the card's foot |
 | — | Footer | T2 s03 (none drawn) | the site's own footer (`#colophon`, the global KTI footer), as the leadership page | — | — |
 
-## Open questions (each with the default the build uses)
+## Open questions (each with the default the build uses) · all settled at the sign-off, 2026-12-16 (`review-notes.md`)
 1. **Layout:** **A** · the signed-off lunch layout of Mauritius / Portugal, as Czech Republic and Greece took it (8 area
    cards in the hero, the directory list, help B2, facts band "E", navy contact card), in the Colombian mock-ups'
    colours (default: the user's own choices on the earlier pages; these mock-ups are the same design) · **B** · the

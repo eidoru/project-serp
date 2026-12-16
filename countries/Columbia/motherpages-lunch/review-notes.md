@@ -1,5 +1,12 @@
 # Columbia · Lunch mother page · review notes
 
+Signed off: 2026-12-16 (user: "/motherpages-lunch Columbia — signed off"; draft 12875, sha 71951f892b18ca14; not pushed)
+Settled at sign-off: 1 layout A (as rebuilt in review: Qatar's library, 17-tile strip) · 2 no country layer (the mock-ups'
+green hills only) · 3 H1 "Lunch & Learn Talks in Columbia", running text "Colombia" · 4 no download, "Request a
+Proposal" · 5 all 17 areas (answered 2026-12-16) · 6 published facts only (60 minutes, onsite or online, 38 cities,
+reply within 1 working day) · 7 navy-led with amber and green · 8 form 12858 · 9 no FAQ · 10 stand-ins 9865 (IMG-01),
+9915 (BG-02), 9908 (IMG-03) until Stage 4 · 11 no prices · 12 no map.
+
 ## Stage 2 · Build (2026-12-16, session *MP Lunch Talks · 2 Build*)
 Draft **12875** `lunch-talks-in-columbia-draft` (sha a2a6cfba584056e3), layout A (section map question 1): the signed-off
 Mauritius layout in the Colombian mock-ups' colours, written on Greece's builder. Live hub 595 untouched (rawSha
