@@ -240,14 +240,18 @@ def cmd_add(a):
     if a.product in split_parts(dom):
         o.info.append(f"skip  DOMAIN.md part '{prod['title']}' (exists)")
     else:
-        part = split_parts(fill(template(a.json), country, cfolder(country).lower(), None))[a.product]
+        # the subdomain from the country part's Site URL (Costa Rica, 2026-12-16: the folder name gave costa-rica, the site
+        # is costarica.knowlesti.com)
+        m = re.search(r"\| Site URL \| https?://([a-z0-9-]+)\.knowlesti\.com", dom)
+        part = split_parts(fill(template(a.json), country, m.group(1) if m else cfolder(country).lower(), None))[a.product]
         o.info.append(f"add   DOMAIN.md part '{prod['title']}'")
         if not a.dry_run:
             (folder / "DOMAIN.md").write_text(dom.rstrip() + "\n\n---\n\n" + part.rstrip() + "\n", encoding="utf-8")
     p = folder / prod["dir"]
     for sub in ("templates", "images"):
         o.mkdir(p / sub)
-    o.write(p / "DESIGN.md", f"# {country} design system ({cfolder(country).lower()}.knowlesti.com) · {prod['title']}\n\n"
+    m = re.search(r"\| Site URL \| https?://([a-z0-9-]+)\.knowlesti\.com", dom)
+    o.write(p / "DESIGN.md", f"# {country} design system ({m.group(1) if m else cfolder(country).lower()}.knowlesti.com) · {prod['title']}\n\n"
             "*Stub: written at Stage 1 from this site's own mock-ups (fonts, motifs, one row per section). The current look "
             "only.*\n\n## Build values (read by `build-page.py`)\nFill from `python3 -I shared/tools/pick-colours.py "
             "templates/*.png --md`, then rebuild.\n\n| Name | Value (JSON) | What it is |\n|---|---|---|\n"

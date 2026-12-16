@@ -76,10 +76,42 @@ def parse_avada(text, country, tail):
     return cats
 
 
+def parse_headings(text, country, tail):
+    """A hub with no tabs (Costa Rica, 2026-12-16: Elementor text widgets): one `<h4>… Training Courses in <Country></h4>`
+    per category, then per course `<p><strong>Name …</strong></p><ul><li>description … <a href=course>…</a></li></ul>`
+    between `<hr />` lines. No old tab links exist, so `Tab` is the heading's order (1…n)."""
+    end = text.find('id="colophon"')
+    text = text[:end] if end > 0 else text
+    heads = list(re.finditer(r"<h4[^>]*>(.*?)</h4>", text, re.S))
+    cats = []
+    for n, h in enumerate(heads, 1):
+        stop = heads[n].start() if n < len(heads) else len(text)
+        body = text[h.end():stop]
+        name = re.sub(rf"\s*(Skills?\s+)?(Corporate\s+)?Training\s+Courses\s+in\s+{re.escape(country)}\s*$", "", clean(h.group(1)), flags=re.I)
+        courses, seen = [], set()
+        for chunk in re.split(r"<hr\b[^>]*>", body):
+            a = re.search(r'<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', chunk, re.S)
+            if not a or "course" not in a.group(1):
+                continue
+            url = re.sub(r"^https?://[^/]+", "", a.group(1).strip())
+            if url in seen:
+                continue
+            seen.add(url)
+            st = re.search(r"<p[^>]*>\s*<strong>(.*?)</strong>\s*</p>", chunk, re.S)
+            cname = tidy(tail.sub("", clean(st.group(1) if st else a.group(2)).rstrip(". ")))
+            li = re.search(r"<li\b[^>]*>(.*?)</li>", chunk, re.S)
+            line = clean(li.group(1)[:li.group(1).find("<a")]) if li else ""
+            courses.append({"name": cname, "url": url, "line": first_sentence(line)})
+        cats.append({"tab": str(n), "name": name, "courses": courses})
+    return cats
+
+
 def parse(text, country):
     tail = re.compile(rf"\s*(Training\s*C\s*ourse|Course)(\s+in\s+(?:[A-Z][\w ]*,\s*)?{re.escape(country)})?\.?\s*$", re.I)
     if 'class="fusion-tabs' in text and 'elementor-tab-title-' not in text:
         return parse_avada(text, country, tail)
+    if 'elementor-tab-title-' not in text and re.search(r"<h4[^>]*>[^<]*Training Courses in", text):
+        return parse_headings(text, country, tail)
     titles = dict(re.findall(r'id="elementor-tab-title-(\d+)"[^>]*>(.*?)</div>', text, re.S))
     cats = []
     for tab, body in re.findall(r'id="elementor-tab-content-(\d+)"[^>]*>(.*?)(?=<div[^>]*id="elementor-tab-(?:title|content)-|</section>|\Z)', text, re.S):

@@ -37,7 +37,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 ## URLs
 | Page | URL (post ID, status) |
 |---|---|
-| Corporate training courses hub | https://costarica.knowlesti.com/corporate-training-courses-in-costa-rica/ (**176**, publish, title "Corporate Courses"; H1 "Corporate Training Courses in Costa Rica"; 14 category headings (H4), 264 course links, no tabs) (2026-12-16) |
+| Corporate training courses hub | https://costarica.knowlesti.com/corporate-training-courses-in-costa-rica/ (**176**, publish, title "Corporate Courses"; H1 "Corporate Training Courses in Costa Rica"; 14 category headings (H4), 281 course listings = 280 courses, no tabs; classic content, not Elementor: see Corporate Mother Page) (2026-12-16) |
 | Customized page | https://costarica.knowlesti.com/customized-corporate-training-in-costa-rica/ (**8098**, publish; Forminator 8156) (2026-12-16) |
 | Lunch talks hub | https://costarica.knowlesti.com/lunch-talks-in-costa-rica/ (**340**, publish, title "Lunch Talks") (2026-12-16) |
 | Contact · About | https://costarica.knowlesti.com/contact/ (**194**, the menu's Contact Us; Forminator 8268) · https://costarica.knowlesti.com/about/ (**199**, the menu's About Us). `/contact-us/` and `/about-us/` are 404 here. Drafts *BACKUP 7 Dec 2026: Contact* (8287) and *…About* (8285) exist (2026-12-16) |
@@ -68,6 +68,7 @@ None: no category pages, and the corporate hub 176 has no tabs or anchors (2026-
 
 ## Notes for this site
 - 2026-12-16: the theme footer already is the global KTI footer (Follow Us · Quick Links · Popular Courses · Contact Us; footer link "Leadership Training" → the leadership page) → Elementor pages use it (`data-site-footer`).
+- 2026-12-16 (corporate Stage 0): the site answers **406** to curl's default user agent (the page body still comes through): check links with `curl -A '<a browser user agent>'`.
 - 2026-12-16 (leadership Stage 2): the public REST API ignores query strings here (`per_page`, `page`, `_fields`: a cache in front of the site answers every `/wp-json/wp/v2/media?…` with the same first page): list media in the signed-in browser (`fetch` with the REST nonce), never with curl.
 - 2026-12-16 (leadership Stage 2): every real photo in the Media Library (444 items) is already on a public page (the child pages, the Customized, About and Contact pages); none is on the home page or a mother page, so the leadership stand-ins come from child pages until Stage 4.
 - 2026-12-16: the user's mock-ups came in `~/Downloads/`: *Costa Rica Leadership* (first named *Mother Pages (Home)*, the same files) = the leadership mother page (Template 1–7 → `motherpages-leadership/templates/`); *Costa Rica* = the lunch mother page's 2 templates (Costa Rica hero; *Mother Pages (Lunch Talks)* holds the same files as *Columbia*, not these), for `/motherpages-lunch`.
@@ -132,4 +133,30 @@ otherwise; note any other answer here with its date.
   (Czech Republic live 86, as Greece), no Costa Rican layer beyond the photos, H1 "Lunch & Learn Talks in Costa Rica",
   form 11249, "Request a Proposal", facts "60–90 mins" / "35 Locations" / "< 1 Working Day to Reply", no FAQ, map,
   AI & Digital or prices; stand-ins 8211 (hero) and 8202 (facts backdrop).
+---
+
+---
+
+# Corporate Mother Page
+| Field | Value |
+|---|---|
+| Status | Stage 0 done 2026-12-16 · Stage 1 (intake) 2026-12-16 |
+| Page title (= H1) | Corporate Training Courses in Costa Rica |
+| Live page URL | https://costarica.knowlesti.com/corporate-training-courses-in-costa-rica/ |
+| Live post ID | **176** (publish, title "Corporate Courses", slug `corporate-training-courses-in-costa-rica`, template default, parent 0, no featured image, modified 2026-12-01, **232 revisions**, rawSha `360605c73a17832b`; Yoast title "Corporate Training Courses in Costa Rica", description *"Elevate your team's skills in Costa Rica with our immersive Corporate Training Courses for effective, long-lasting results."*, no keyphrase, no breadcrumb title; read 2026-12-16); never edited until the user says "push to live" |
+| Live page builder | **classic content, not Elementor** (2026-12-16): `_elementor_edit_mode` is empty, so WordPress shows `post_content` (208,656 chars): the H1, a 35-place city line, long generic prose (rainforests, beaches, eco-tourism), then 14 `<h4>` category headings with 281 course listings (a bold name, a description, a "Click here" link; no tabs, no accordion), "less than 1 working day", "give us a call", the Singapore office, and a pasted **WPForms 2371** form (Name · Email · Contact Number · Message). Its `_elementor_data` (225,689 chars) still holds an unused Elementor build: 2 containers, 3 text-editor widgets, 1 toggle (`8b1d0e3`, the same 14 categories, old ids `#elementor-tab-title-1451` … `14514`) and 1 WPForms widget. Astra meta: page-builder off, full-width container, no sidebar, title and featured image disabled; `_elementor_page_settings` hide_title. Backup: `motherpages-corporate/live-page.json` (file sha 1635e674f0d8e7de) |
+| Draft slug | corporate-training-courses-in-costa-rica-draft (free: no page of any status has it, 2026-12-16) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://costarica.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **none** (2026-12-16, product default 1: the look is the leadership page 7330, which has no form, user 2026-12-14; as Greece, Qatar, Mauritius and Portugal): no form, no enquiry section; every enquiry button opens the Contact page https://costarica.knowlesti.com/contact/ (194), as on the leadership page. No form imported (section map open question) |
+| Courses and categories | **280 courses in 14 categories** (281 listings) → `motherpages-corporate/course-catalogue.md` (2026-12-16): read from the hub's H4 headings (`hub-catalogue.py` → `parse_headings`, new); the same course set as Greece, Portugal, Mauritius, Seychelles and Nigeria, so Greece's category names and lines are used; `Tab` = the old toggle's 1451…14514; 280/280 links 200 with content (curl with a browser user agent; 2 URLs fixed: a missing slash, a 301) |
+| Map | none (the leadership page 7330 has none, 2026-12-16) |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+
 ---
