@@ -230,6 +230,11 @@ LVT = {"Foundation": "leaf", "Intermediate": "sky", "Advanced": "purple"}
 def lvchip(lv, word=""):
     return f'<span class="cr-lv cr-lv--{LV[lv]}">{lv}{word}</span>'
 
+def tl(s):
+    """a title on two lines (Tweaks 3, user: every card header 2 lines): 'Setting|Direction' → one block per line"""
+    a, b = s.split("|")
+    return f'<span class="cr-l">{a}</span> <span class="cr-l">{b}</span>'
+
 H1 = []
 H = H1
 def sec(sid, body, cls="klw-sec", wrap=True):
@@ -364,14 +369,14 @@ sec("journey", head("Development journey", "The Leadership Development Journey",
     + "".join(f'<li>{LI("tick", 22, TONE["leaf"], None, "#fff")}<span>{o}</span></li>' for o in outcomes) + "</ul></div></div>")
 
 # ================================================================ §9 SKILLS (3-s03): 6 cards in a row (icon · level as a solid tag · title · line) + the knowledge-to-capability band with the hills
-skills = [("compass", "leaf", "Foundation", "Direction", "Set clear goals and priorities so the team knows where it is going."),
-          ("chat", "sky", "Foundation", "Communication", "Speak and listen with clarity, credibility and respect."),
-          ("handshake", "orange", "Intermediate", "Delegation", "Hand over the right work and build ownership in the team."),
-          ("plant", "purple", "Intermediate", "Coaching", "Grow people through questions, feedback and support."),
-          ("megaphone", "magenta", "Intermediate", "Influence", "Win buy-in across teams without relying on rank."),
-          ("bulb", "leaf", "Advanced", "Strategic Judgement", "Weigh options, think longer-term and make sound decisions.")]
+skills = [("compass", "leaf", "Foundation", "Setting|Direction", "Set clear goals and priorities so the team knows where it is going."),
+          ("chat", "sky", "Foundation", "Clear|Communication", "Speak and listen with clarity, credibility and respect."),
+          ("handshake", "orange", "Intermediate", "Effective|Delegation", "Hand over the right work and build ownership in the team."),
+          ("plant", "purple", "Intermediate", "Coaching|for Growth", "Grow people through questions, feedback and support."),
+          ("megaphone", "magenta", "Intermediate", "Influence|and Buy-in", "Win buy-in across teams without relying on rank."),
+          ("bulb", "leaf", "Advanced", "Strategic|Judgement", "Weigh options, think longer-term and make sound decisions.")]
 sec("skills", head("Capabilities", "Skills and Capabilities Developed", "Six capabilities the courses build, each tagged with the level where it is taught in most depth.")
-    + '<ul class="cr-skills">' + "".join(f'<li class="klw-card cr-skill"{cv(t)}>{bic(i, t, 48)}{tag(lv, LVT[lv], up=True)}<h3>{nm}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>"
+    + '<ul class="cr-skills">' + "".join(f'<li class="klw-card cr-skill"{cv(t)}>{bic(i, t, 48)}{tag(lv, LVT[lv], up=True)}<h3>{tl(nm)}</h3><p>{d}</p></li>' for i, t, lv, nm, d in skills) + "</ul>"
     + gband("plant", "From Knowledge to Capability.", "Practical learning that builds real leadership capability in the workplace.", "Browse All Courses", "#ml-catalogue", hill=True))
 
 # ================================================================ §10 APPLICATIONS (4-s01): 6 function cards (icon + title, 4 green ticks) + a centred row (U39: §9 has the band)
@@ -387,16 +392,19 @@ sec("applications", head("On the job", "Where These Skills Get Used at Work", f"
     + gband("briefcase", "Leadership training for every team.", "Tell us which teams you want to develop, and we’ll show where to start.", "Discuss Your Use Cases", CONTACT))
 
 # ================================================================ §11 COSTA RICA CONTEXT (4-s02): the San José photo left with 2 fact cards under it · 4 icon points right (content width)
-local = [("chart", "orange", "Industry-relevant examples", f"Workplace cases and scenarios that reflect {COUNTRY}’s business landscape."),
-         ("people", "leaf", "Leading across cultures", "Build inclusive leadership skills for diverse and multi-generational teams."),
-         ("map-pin", "sky", "Facilitators who know the region", "Matched to your context, your sector, your business practices and the culture of your teams."),
-         ("medal", "orange", "Regional reach", f"Onsite in San José, Alajuela, Cartago, Heredia, Liberia and more, or live online.")]
-assert all(x in CITIES for x in ("San José", "Alajuela", "Cartago", "Heredia", "Liberia"))
-ltiles = [("people", "leaf", str(N), "leadership courses"), ("globe", "sky", "Onsite or online", f"across {COUNTRY} or live online")]
+# Tweaks 3 (user, 2026-12-16: "Redesign the layout"): two equal columns: the San José photo left, as tall as the right column;
+# right: the 4 points as cards 2 × 2 (icon chip, title, line), then a deep-green band with the 2 facts. Was: the photo with 2 fact
+# cards under it, 4 bare points on the right.
+local = [("chart", "orange", "Industry-relevant examples", f"Workplace cases that reflect {COUNTRY}’s business landscape."),
+         ("people", "leaf", "Leading across cultures", "Inclusive skills for diverse and multi-generational teams."),
+         ("map-pin", "sky", "Facilitators who know the region", "Matched to your context, your sector and your culture."),
+         ("medal", "purple", "Regional reach", "Onsite in San José, Heredia, Liberia and more.")]
+assert all(x in CITIES for x in ("San José", "Heredia", "Liberia"))
+lfacts = [("people", str(N), "leadership courses in 6 areas"), ("globe", "Onsite or online", f"across {COUNTRY} or live online")]
 sec("local", head(f"In {COUNTRY}", f"Leadership Training in the {COUNTRY} Context", f"Practical leadership training shaped for organisations and teams working in {COUNTRY}.")
-    + f'''<div class="cr-local"><div class="cr-local__l"><div class="cr-local__ph" data-img="IMG-02">{pic("IMG-02", "50% 62%")}</div>
-<ul class="cr-ltiles">{"".join(f'<li class="klw-card"{cv(t)}>{SD(i, t, 44)}<span><b>{a}</b>{b}</span></li>' for i, t, a, b in ltiles)}</ul></div>
-<ul class="cr-lpts">{"".join(f'<li{cv(t)}>{bic(i, t, 44)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in local)}</ul></div>''')
+    + f'''<div class="cr-local"><div class="cr-local__ph" data-img="IMG-02">{pic("IMG-02", "50% 62%")}</div>
+<div class="cr-local__r"><ul class="cr-lpts">{"".join(f'<li class="klw-card"{cv(t)}>{chip(i, t, "cr-tile")}<h3>{a}</h3><p>{b}</p></li>' for i, t, a, b in local)}</ul>
+<ul class="cr-lfacts">{"".join(f'<li>{LI(i, 40, "#FFFFFF", "#9FD8B4", "#00543E")}<span><b>{a}</b>{b}</span></li>' for i, a, b in lfacts)}</ul></div></div>''')
 
 # ================================================================ §12 DELIVERY (4-s03): 5 step cards with orange arrows in the gaps (U26) + "What you can expect" (mint)
 dsteps = [("book", "magenta", "Understand", "Clarify your goals, your team and the challenges to work on."),
@@ -406,7 +414,7 @@ dsteps = [("book", "magenta", "Understand", "Clarify your goals, your team and t
           ("signpost", "sky", "Apply", "Plan how to use the learning in your own work, and the next steps.")]
 expect = ["Facilitators with real-world experience", "Interactive exercises and discussion", "Practical tools, templates and frameworks",
           "Actionable takeaways you can use straight away", "Examples drawn from your own workplace", f"Onsite in {COUNTRY} or live online",
-          "A clear plan to apply what you learn"]
+          "A clear plan to apply what you learn", "Content matched to your team’s level"]   # 8 (Tweaks 3, user)
 def stepcards(items, cls):
     return (f'<ol class="cr-dsteps {cls}">' + "".join(f'<li class="klw-card"{cv(t)}>{bic(i, t, 44)}<h3>{nm}</h3><p>{d}</p>'
             + (f'<span class="cr-dsteps__arr" aria-hidden="true">{I("arrow", 20)}</span>' if k < len(items) - 1 else "") + "</li>" for k, (i, t, nm, d) in enumerate(items)) + "</ol>")
@@ -449,14 +457,14 @@ sec("custom", head("Standard vs customised", "Standard Framework. Customised Del
     + gband("gears", "Want it shaped around your organisation?", "We tailor the examples, depth and focus to your teams and goals.", "Discuss Customised Training", CUSTOM))
 
 # ================================================================ §15 FACILITATORS (5-s04–s05): 6 cards in a row (icon · title · line) + a centred line (no band: U39)
-crit = [("cap", "leaf", "Subject Expertise", "Experienced facilitators in leadership and team development."),
-        ("briefcase", "purple", "Leadership Experience", "Matched for hands-on experience of leading people and teams."),
-        ("id-badge", "sky", "Audience Fit", "Matched to the level and roles of your participants."),
-        ("plant", "sky", f"Industry Relevance", f"Relevant to your industry, culture and organisational realities in {COUNTRY}."),
-        ("dialogue", "orange", "Delivery Capability", "Interactive, respectful and low-judgement sessions, onsite or online."),
-        ("target", "leaf", "Programme Requirements", "Matched to your objectives, challenges and desired outcomes.")]
+crit = [("cap", "leaf", "Subject|Expertise", "Experienced in leadership and team development."),        # Tweaks 3 (user): titles 2 lines,
+        ("briefcase", "purple", "Leadership|Experience", "Matched for hands-on experience of leading teams."),  # lines 3 lines
+        ("id-badge", "sky", "Audience|Fit", "Matched to the level and roles of your participants."),
+        ("plant", "sky", "Industry|Relevance", f"Relevant to your industry and culture in {COUNTRY}."),
+        ("dialogue", "orange", "Delivery|Capability", "Interactive, respectful sessions, onsite or online."),
+        ("target", "leaf", "Programme|Requirements", "Matched to your objectives and desired outcomes.")]
 sec("facilitators", head("Facilitators", "Expert Facilitators, Matched to Your Goals", "We match each programme to a facilitator on six criteria.")
-    + '<ul class="cr-facs">' + "".join(f"<li class='klw-card cr-fac'{cv(t)}>{bic(i, t, 48)}<h3>{a}</h3><p>{b}</p></li>" for i, t, a, b in crit) + "</ul>"
+    + '<ul class="cr-facs">' + "".join(f"<li class='klw-card cr-fac'{cv(t)}>{bic(i, t, 48)}<h3>{tl(a)}</h3><p>{b}</p></li>" for i, t, a, b in crit) + "</ul>"
     + gband("summit", "The Right Facilitator for Your Team.", f"We’ll match you with an expert facilitator who fits your goals, context and learning priorities in {COUNTRY}.", "Find the Right Facilitator", CONTACT, hill=True))
 
 # ================================================================ §16 TESTIMONIALS (6-s01, no stat tiles, photos or stars): 3 real knowlesti.sg reviews, word for word (Q3): logo · quote · name
@@ -480,7 +488,7 @@ prac = [("target", "leaf", "Professional services", "Strengthening Leadership Al
          "Improving team engagement and accountability across several sites.", "Managers and team leaders.",
          "A practical programme drawing on Leading High-Performance Teams and Coaching and Mentoring Skills.",
          "Designed to build clear ownership and regular feedback in every team."),
-        ("cycle", "orange", "Technology", "Leading Through Change",
+        ("cycle", "orange", "Technology", "Leading Teams Through Change",
          "Supporting leaders and teams through a major organisational change.", "Cross-functional leaders.",
          "A change programme combining Change Management and Leadership with Adaptive Leadership.",
          "Designed to help leaders plan the transition and keep their teams engaged.")]
@@ -504,13 +512,14 @@ sec("insights", head("Insights", "Insights from Our Leadership Work", f"Five les
 # ================================================================ §19 RELATED TOPICS (7-s01) → real course pages of the domain (no category pages; the hub has no anchors); no brochure band (no PDF)
 rel = [("people", "leaf", "Team Development", "Build collaborative teams that deliver results.", "Team Building"),
        ("target", "orange", "Communication Skills", "Strengthen clarity, influence and engagement.", "Communication Skills for Business Executives"),
-       ("chart", "sky", "Change Management", "Lead and support change with a clear plan.", "Change Management Skills"),
+       ("chart", "sky", "Change Management", "Lead and support change with confidence and a clear plan.", "Change Management Skills"),
        ("handshake", "purple", "Conflict Resolution", "Turn differences into productive conversations.", "Conflict Resolution in the Workplace"),
-       ("bulb", "sky", "Strategic Thinking", "See the bigger picture and decide better.", "Strategic Thinking Skills"),
+       ("bulb", "sky", "Strategic Thinking", "See the bigger picture and make better long-term decisions.", "Strategic Thinking Skills"),
        ("flower", "magenta", "Wellbeing and Resilience", "Build resilience and sustainable leadership habits.", "Handling Pressure")]
-RTINT = {"leaf": "#EAF6EB", "orange": "#FDEFE4", "sky": "#E6F1FB", "purple": "#F3ECFA", "magenta": "#FBEFF6"}
+def rpal(t):   # Tweaks 3 (user: "Each card must have a SVG banner"): a Style D banner in the card's tone (kti_cardart, hills)
+    return ca.palette(_mix(TONE[t], "#0B1B2B", .55), _mix(TONE[t], "#FFFFFF", .72))
 sec("related", head("Related topics", "Related Topics Your Team May Also Need", f"Complementary training topics that build a complete leadership capability for your organisation in {COUNTRY}.")
-    + '<ul class="cr-g3 cr-rels">' + "".join("<li>" + link(SITE + REL[c], f'<span class="cr-rel__ic" style="background:{RTINT[t]}">{SD(i, t, 48, RTINT[t])}</span><span class="cr-rel__t"><h3>{a}</h3><p>{b}</p></span><span class="cr-rel__go">{I("arrow", 20)}</span>', "klw-card cr-rel", t)
+    + '<ul class="cr-g3 cr-rels">' + "".join("<li>" + link(SITE + REL[c], f'{ca.banner(i, rpal(t), "hills")}<span class="cr-rel__b"><span class="cr-rel__t"><h3>{a}</h3><p>{b}</p></span><span class="cr-rel__go">{I("arrow", 20)}</span></span>', "klw-card cr-rel", t)
                                            .replace("<a ", f'<a title="{c} Training Course in {COUNTRY}" ', 1) + "</li>" for i, t, a, b, c in rel) + "</ul>")
 
 # ================================================================ §20 FAQ (7-s02): exactly 10, the starter's two columns of five; the mock-up's 4 groups set the order + the card band
@@ -1327,30 +1336,32 @@ body:has(.ml-page){overflow-x:clip}
 /* §9 skills: icon · level tag · title · line */
 .ml-page .cr-skill{grid-row:span 4}
 .ml-page .cr-skill .cr-tag{justify-self:center;margin-top:14px}
-.ml-page .cr-skill h3{margin-top:12px;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.ml-page .cr-skill h3{margin-top:12px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:18px}
+.ml-page .cr-l{display:block}   /* Tweaks 3: card titles on two lines */
 
 /* §10 applications: green ticks */
 .ml-page .cr-app__h h3{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 
 /* §11 the Costa Rica context: the photo and 2 fact cards left, 4 icon points right, all on the content width */
-.ml-page .cr-local{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-.ml-page .cr-local__l{display:grid;gap:16px}
-.ml-page .cr-local__ph{position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:16px;box-shadow:0 1px 2px rgba(11,27,43,.06),0 8px 24px rgba(11,27,43,.1)}
+.ml-page .cr-local{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}   /* Tweaks 3: redesigned */
+.ml-page .cr-local__ph{position:relative;min-height:320px;overflow:hidden;border-radius:16px;box-shadow:0 1px 2px rgba(11,27,43,.06),0 8px 24px rgba(11,27,43,.1)}
 .ml-page .cr-local__ph picture,.ml-page .cr-local__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
-.ml-page .cr-ltiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.ml-page .cr-ltiles li{display:flex;align-items:center;gap:14px;margin:0;padding:16px 18px}
-.ml-page .cr-ltiles li::before{display:none}
-.ml-page .cr-ltiles b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:28px;font-weight:800;line-height:1.1;color:#0b1b2b}
-.ml-page .cr-ltiles li:nth-child(2) b{font-size:20px}
-.ml-page .cr-ltiles span{font-size:14.5px;line-height:1.4;color:#5b6470}
-.ml-page .cr-lpts{display:grid;gap:22px;margin:0;padding:0;list-style:none}
-.ml-page .cr-lpts li{display:flex;gap:16px;align-items:flex-start;margin:0}
+.ml-page .cr-local__r{display:flex;flex-direction:column;gap:16px}
+.ml-page .cr-lpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ml-page .cr-lpts{row-gap:0}
+.ml-page .cr-lpts li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;margin:0 0 16px;padding:20px}   /* titles, lines: shared rows (U14) */
+.ml-page .cr-lpts li:nth-last-child(-n+2){margin-bottom:0}
 .ml-page .cr-lpts li::before{display:none}
-.ml-page .cr-lpts h3{margin:0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px;font-weight:800;line-height:1.25}
-.ml-page .cr-lpts p{max-width:50ch;margin:4px 0 0;font-size:15px;line-height:1.5;color:#2b3442}   /* Tweaks 2: two lines each */
-@container klw (max-width:1000px){.ml-page .cr-local{grid-template-columns:minmax(0,1fr)}}
+.ml-page .cr-lpts h3{margin:14px 0 0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;font-weight:800;line-height:1.25}
+.ml-page .cr-lpts p{margin:6px 0 0;font-size:15px;line-height:1.5;color:#5b6470}
+.ml-page .cr-lfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:18px 8px;list-style:none;border-radius:16px;background:radial-gradient(80% 140% at 0% 0%,#046b51 0,rgba(4,107,81,0) 70%),#00543e;box-shadow:0 14px 28px -18px rgba(0,84,62,.7)}
+.ml-page .cr-lfacts li{display:flex;align-items:center;gap:14px;margin:0;padding:0 18px;font-size:15px;line-height:1.4;color:#cfe3da}
+.ml-page .cr-lfacts li::before{display:none}
+.ml-page .cr-lfacts li+li{border-left:1px solid rgba(255,255,255,.18)}
+.ml-page .cr-lfacts b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;font-weight:800;line-height:1.15;color:#fff}
+@container klw (max-width:1000px){.ml-page .cr-local{grid-template-columns:minmax(0,1fr)}.ml-page .cr-local__ph{min-height:0;aspect-ratio:16/8}}
 @container klw (max-width:767px){.ml-page .cr-local__ph{display:none}}
-@container klw (max-width:480px){.ml-page .cr-ltiles{grid-template-columns:minmax(0,1fr)}}
+@container klw (max-width:560px){.ml-page .cr-lpts li{grid-row:auto;grid-template-rows:none;margin-bottom:16px}.ml-page .cr-lpts li:last-child{margin-bottom:0}.ml-page .cr-lpts,.ml-page .cr-lfacts{grid-template-columns:minmax(0,1fr)}.ml-page .cr-lfacts{gap:14px}.ml-page .cr-lfacts li+li{border-left:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}}
 
 /* §12 delivery, §14 the ways: step cards, orange arrows in the gaps (U26); what you can expect in mint */
 .ml-page .cr-dsteps__arr{color:#ee7223}
@@ -1382,7 +1393,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .cr-fac{display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:0;margin:0 0 16px;padding:22px 14px 18px;text-align:center}
 .ml-page .cr-fac::before{display:none}
 .ml-page .cr-fac h3{margin:14px 0 0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:18px;font-weight:800;line-height:1.2}
-.ml-page .cr-fac p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#5b6470}
+.ml-page .cr-fac p{min-height:4.5em;margin:8px 0 0;font-size:15px;line-height:1.5;color:#5b6470}   /* Tweaks 3: 3 lines */
 @container klw (max-width:1150px){.ml-page .cr-facs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container klw (max-width:640px){.ml-page .cr-facs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container klw (max-width:420px){.ml-page .cr-facs{grid-template-columns:minmax(0,1fr)}}
@@ -1399,7 +1410,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .cr-case__ic{position:absolute;top:14px;right:16px;z-index:1;opacity:.95}
 .ml-page .cr-hills--case{height:40px;opacity:.35}
 .ml-page .cr-case__tag{position:absolute;top:18px;left:20px;z-index:2;margin:0;padding:5px 11px;border-radius:7px;background:#2d9035;color:#fff;font-size:13px;font-weight:700;line-height:1.3}
-.ml-page .cr-case__h h3{position:relative;z-index:2;max-width:70%;margin:0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(20px,1.7cqw,24px);font-weight:800;line-height:1.15;color:#fff}
+.ml-page .cr-case__h h3{position:relative;z-index:2;max-width:none;min-height:2.3em;margin:0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(20px,1.7cqw,24px);font-weight:800;line-height:1.15;color:#fff}
 .ml-page .cr-case dt{color:#0b1b2b}
 .ml-page .cr-case dd{color:#2b3442}
 @container klw (max-width:1000px){.ml-page .cr-case__h{min-height:150px}}
@@ -1409,8 +1420,9 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .cr-ins h3{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 
 /* §19 related: a tinted icon tile left, title + line, the coloured arrow at the foot right */
-.ml-page .cr-rel{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:16px 18px}
-.ml-page .cr-rel__ic{display:grid;place-items:center;width:72px;height:72px;border-radius:14px}
+.ml-page .cr-rel{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}   /* Tweaks 3: the banner on top, the text and arrow under it */
+.ml-page .cr-rel .kca{flex:none}
+.ml-page .cr-rel__b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 20px 18px}
 .ml-page .cr-rel p{min-height:3em}
 .ml-page .cr-rel h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:18.5px}
 .ml-page .cr-rel__go{align-self:center;color:var(--c);transition:transform .2s}
@@ -1432,7 +1444,7 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .cr-cta h2{margin:0;font-size:clamp(30px,3.2cqw,46px);line-height:1.1;color:#fff}
 .ml-page .cr-cta__p{max-width:52ch;margin:14px 0 0;font-size:17.5px;line-height:1.6;color:#e3efe9}
 .ml-page .cr-ctas{justify-content:flex-start}
-.ml-page .cr-serv{display:grid;grid-template-columns:repeat(2,max-content);gap:14px 36px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none}
+.ml-page .cr-serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none}
 .ml-page .cr-serv li{display:flex;align-items:center;gap:12px;margin:0;padding:0;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
 .ml-page .cr-serv li::before{display:none}
 @container klw (max-width:1150px){.ml-page .cr-serv{grid-template-columns:minmax(0,1fr)}}
@@ -1440,7 +1452,7 @@ body:has(.ml-page){overflow-x:clip}
 @container klw (max-width:767px){.ml-page .cr-cta__ph{display:none}.ml-page .cr-cta__copy{max-width:none}.ml-page .cr-ctas .cr-btn{width:100%}.ml-page .cr-serv{grid-template-columns:minmax(0,1fr)}.ml-page .cr-serv li{white-space:normal}}
 
 /* craft (C2, C5, C8): card text 15px at least, one resting shadow, focus rings */
-.ml-page .cr-pc small,.ml-page .cr-ltiles span{font-size:15px}
+.ml-page .cr-pc small{font-size:15px}
 .ml-page a:focus-visible,.ml-page button:focus-visible,.ml-page summary:focus-visible{outline:2px solid #147cbe;outline-offset:2px}
 .ml-page .cr-cta a:focus-visible,.ml-page .cr-acc__it.is-open .cr-acc__h:focus-visible{outline-color:#fff}
 @container klw (max-width:420px){.ml-page .cr-btn,.ml-page .klw-gband__btn{padding:0 14px;font-size:15px}.ml-page .klw-gband__btn svg{display:none}}
@@ -1466,7 +1478,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 MASK = ("transparent 0,rgba(0,0,0,.004) 4.2%,rgba(0,0,0,.029) 8.5%,rgba(0,0,0,.084) 12.7%,rgba(0,0,0,.173) 16.9%,rgba(0,0,0,.291) 21.2%,"
         "rgba(0,0,0,.428) 25.4%,rgba(0,0,0,.572) 29.6%,rgba(0,0,0,.709) 33.8%,rgba(0,0,0,.827) 38.1%,rgba(0,0,0,.916) 42.3%,rgba(0,0,0,.972) 46.5%,"
         "rgba(0,0,0,.996) 50.8%,#000 55%")
-CSS = (REFCSS + NG).replace("__MASK__", MASK)
+CSS = (REFCSS + NG + ca.css(".ml-page")).replace("__MASK__", MASK)   # + the Style D banner CSS (§19, Tweaks 3)
 assert "__MASK__" not in CSS and "__TILE__" not in CSS, "a placeholder left in the CSS"
 
 # ---------------------------------------------------------------- write: ONE html widget (no form: kti.elEncode takes a page without markers as one HTML widget)

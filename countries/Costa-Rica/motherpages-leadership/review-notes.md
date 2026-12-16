@@ -1,5 +1,21 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 3 · seven more points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+Draft 11209 bd2938f4b21108a0 → 3e8c5666f33ac06c → 2deb44ba668b9244 → **8fb59a2bf589c83b** (the builder re-pasted); live 7330
+untouched. `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: clean; text lines measured at 1440 and 1920.
+1. **§9 skills** "All cards must have their header to 2 lines": two-word titles, one per line (Setting Direction · Clear
+   Communication · Effective Delegation · Coaching for Growth · Influence and Buy-in · Strategic Judgement).
+2. **§11** "Redesign the layout": two equal columns: the San José photo left, as tall as the right column; right: the 4 points
+   as cards 2 × 2 (icon chip, title, 2-line line; rows shared, U14), then a deep-green band with the 2 facts (42 leadership
+   courses in 6 areas · onsite or online). Was: photo + 2 fact cards left, 4 bare points right.
+3. **§12** "8 check items": + "Content matched to your team’s level" (4 × 2).
+4. **§15 facilitators** "header must wrap 2 lines and description wrap to 3 lines": two-line titles; six shorter lines, 3 each.
+5. **§17** "a header of 2 line only": the titles use the full header width (2 lines each); "Leading Through Change" →
+   "Leading Teams Through Change" so it is 2 lines too.
+6. **§19 related** "Each card must have a SVG banner": a Style D banner on top of each card (`kti_cardart.banner`, hills, the
+   card's own colour and icon), the title, 2-line line and centred arrow under it; two lines lengthened back to 2 lines.
+7. **CTA** "The 2 columns must be equal in width": the service points in two equal columns.
+
 ## Tweaks 2 · seven points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 Draft 11209 6739e9529fc8923a → 31ddacb824c47811 → **bd2938f4b21108a0** (the builder re-pasted: every change so far is in it);
 live 7330 untouched. `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: clean; line counts measured at 1440
