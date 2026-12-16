@@ -163,9 +163,8 @@ def band(icon, title, line, text, href, dark=False):
     ic = LI(icon, 28, "#141B3F", VARS["maroon"], VARS["gold"]) if dark else LI(icon, 28, "#fff", "#E6C27A", VARS["maroon"])
     return (f'<div class="mc-band{" mc-band--dark" if dark else ""}"><span class="mc-band__ic">{ic}</span>'
             f'<span class="mc-band__t"><b>{title}</b><span>{line}</span></span>{cta(href, text, "mc-btn mc-btn--light" if dark else "mc-btn")}</div>')
-def row(lead, line, text, href):
-    """The plain centred row where a band would sit too close to another (U39)."""
-    return f'<div class="mc-row"><p><b>{lead}</b> {line}</p>{cta(href, text)}</div>'
+# no plain centred rows: every button outside the hero and CTA sits in a card band (Tweaks 3, user 2026-12-16: "All instances of
+# this in other sections should be a card band"; on this page that wins over U39's spacing, so §9–§10 and §13–§15 have bands in a row)
 
 H = []
 def sec(sid, body, cls="mc-section"):
@@ -327,7 +326,7 @@ sec("skills", head("The capabilities behind high-performing teams", "Skills & ca
     + band("chart", "From knowledge to capability", "Every course is built around practice, so new skills carry into the working week.", f"Explore All {N} Courses", CAT, dark=True),
     "mc-section mc-navy")
 
-# ================================================================ §10 APPLICATIONS (department cards with tinted heads; no photo) + a plain row (U39)
+# ================================================================ §10 APPLICATIONS (department cards with tinted heads; no photo) + the band
 apps = [("gears", "maroon", "Operations", ["Run meetings and processes that work", "Solve problems with structured tools", "Improve productivity and quality", "Write clear procedures and reports"]),
         ("chart", "blue", "Sales & marketing", ["Build a repeatable sales process", "Negotiate and close with confidence", "Plan campaigns and market online", "Present and persuade clearly"]),
         ("headset", "green", "Customer service", ["Deliver consistent service standards", "Handle complaints and difficult customers", "Listen and respond with empathy", "Build loyalty and repeat business"]),
@@ -337,7 +336,7 @@ apps = [("gears", "maroon", "Operations", ["Run meetings and processes that work
 sec("applications", head("Training where work actually happens", "Workplace applications",
         "New skills show up in every function. Here is how they apply in the teams our clients most often train.")
     + f'''<ul class="mc-g3 mc-apps">{"".join(f'<li class="mc-card mc-app{tc(t)}"><span class="mc-app__h t-{t}">{I(i, 22, t=t)}<h3>{nm}</h3></span><ul>' + "".join(f"<li>{I('tick', 16)}{x}</li>" for x in bs) + "</ul></li>" for i, t, nm, bs in apps)}</ul>'''
-    + row("Discuss your use cases.", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
+    + band("briefcase", "Discuss your use cases", "Tell us which teams you want to develop, and we’ll suggest the courses that fit.", "Discuss Your Use Cases", CONTACT))
 
 # ================================================================ §11 IN QATAR (copy + 4 cards left; the place panel right: the Qatar outline, its 4 places, 2 fact cards)
 CITIES4 = ["Doha", "Al Rayyan", "Al Wakrah", "Al Khor"]
@@ -423,7 +422,7 @@ sec("formats", head("Match the format to the outcome", "Programme formats & dura
     + band("calendar", "Help me choose the right format", "Tell us about your goals, audience and timeline, and we’ll recommend the format that fits.", "Get a Recommendation", CONTACT),
     "mc-section mc-band-grey")
 
-# ================================================================ §14 STANDARD VS CUSTOMISED (two lists + 5 ways) + a plain row (U39)
+# ================================================================ §14 STANDARD VS CUSTOMISED (two lists + 5 ways) + the band
 std = ["Research-based content and proven frameworks", "A structured learning journey", "Interactive, practical activities", "Quality course materials and tools", "A focus on workplace application"]
 cus = ["Case studies and examples from your industry", "Role plays based on your real situations", "Your terminology, policies and values",
        "Focus areas aligned to your strategic goals", f"Session length, format and location in {COUNTRY}"]
@@ -437,9 +436,9 @@ sec("custom", head("Programme design", "Standard or customised training?",
         "Proven frameworks stay the same; the examples, activities and focus change to fit your organisation.", center=True)
     + f'<div class="mc-g2 mc-stds">{stdbox("What stays standard", "book", "blue", std)}{stdbox("What we customise", "toggle", "maroon", cus)}</div>'
     + '<ul class="mc-ways">' + "".join(f'<li class="t-{t}">{I(i, 26)}<b>{a}</b><span>{b}</span></li>' for i, t, a, b in ways) + "</ul>"
-    + row("Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss Customised Training", CUSTOM))
+    + band("toggle", "Need a programme built around your organisation?", f"See how we customise corporate training for teams across {COUNTRY}.", "Discuss Customised Training", CUSTOM))
 
-# ================================================================ §15 FACILITATORS (3 × 2 cards) + a plain row (U39)
+# ================================================================ §15 FACILITATORS (3 × 2 cards) + the band
 crit = [("cap", "maroon", "Subject expertise", "Deep knowledge of the course topic, its models and good practice."),
         ("briefcase", "blue", "Workplace experience", "Real experience of the work your people do."),
         ("people", "green", "Audience fit", "Matched to your participants’ level and function."),
@@ -449,7 +448,7 @@ crit = [("cap", "maroon", "Subject expertise", "Deep knowledge of the course top
 sec("facilitators", head("Expert facilitators", "The right expertise for the requirement",
         "We match each programme with an experienced facilitator who has the right subject knowledge, workplace experience and industry background.")
     + '<ul class="mc-g3 mc-facs">' + "".join(f'<li class="mc-card mc-fac{tc(t)}">{tile(i, t)}<span><h3>{a}</h3><p>{b}</p></span></li>' for i, t, a, b in crit) + "</ul>"
-    + row("Matched to your organisational goals.", "We match facilitators to your objectives, audience and context.", "Find the Right Facilitator", CONTACT),
+    + band("medal", "Matched to your organisational goals", "We match facilitators to your objectives, audience and context for a relevant, engaging programme.", "Find the Right Facilitator", CONTACT),
     "mc-section mc-band-grey")
 
 # ================================================================ §16 TESTIMONIALS (navy band, 3 white quote cards; the leadership page's 3 real reviews, word for word)
@@ -486,15 +485,18 @@ sec("practice", head("Illustrative examples", "Training in practice",
     + '<ul class="mc-g3 mc-cases">' + "".join(case(*p) for p in prac) + "</ul>"
     + band("briefcase", "Plan a programme like these", "Tell us about your challenge and your people, and we’ll suggest the courses and format to start with.", "Plan Your Programme", CONTACT))
 
-# ================================================================ §18 INSIGHTS (head left, 5 stacked cards right; no photo, no links)
+# ================================================================ §18 INSIGHTS: the head across the top, the 5 ideas as a row of cards (no photo, no links)
+# Tweaks 3 (user, 2026-12-16: "Restructure the section layout"): the head-left / stacked-cards-right layout left the left column
+# empty under the head; now the head spans the content width and the ideas sit in one row of five (tinted number tile, title,
+# line; the lines start level), two columns with the fifth across below a 1000px column, one on phones
 ins = [("Skills fade without practice", "Learning sticks when people use it at work within days of the course."),
        ("Focused beats general", "A practical course on one clear skill does more than a broad overview."),
        ("Teams learn faster together", "Training a whole team builds a shared language and shared habits."),
        ("Managers make it stick", "When managers follow up, new skills become everyday practice."),
        ("Context changes application", f"Good practice holds, but how it is applied depends on {COUNTRY}’s workplaces and teams.")]
-sec("insights", f'''<div class="mc-ins"><div class="mc-ins__l">{head("Corporate training insights", "Ideas that shape our programmes",
-        "Five ideas we design every course around, whatever the topic, the team or the format.")}</div>
-<ul class="mc-ins__r">{"".join(f'<li class="mc-card t-{ROT[k]}"><span class="mc-ins__n">{k + 1:02d}</span><span><h3>{a}</h3><p>{b}</p></span></li>' for k, (a, b) in enumerate(ins))}</ul></div>''',
+sec("insights", head("Corporate training insights", "Ideas that shape our programmes",
+        "Five ideas we design every course around, whatever the topic, the team or the format.")
+    + f'''<ol class="mc-ideas">{"".join(f'<li class="mc-card mc-idea t-{ROT[k]}"><span class="mc-idea__n">{k + 1:02d}</span><h3>{a}</h3><p>{b}</p></li>' for k, (a, b) in enumerate(ins))}</ol>''',
     "mc-section mc-band-grey")
 
 # ================================================================ §19 MORE WAYS TO TRAIN (the leadership related cards with their banners → the site's 3 other hubs)
@@ -518,7 +520,7 @@ sec("related", head("More ways to train", f"Explore more training in {COUNTRY}",
     + '<ul class="mc-g3 mc-rels">' + "".join("<li>" + ext(u, f'{rel_art(k)}<span class="mc-rel__row">{tile(i, t)}<b>{a}</b><span class="mc-rel__go">{LI("arrow", 18)}</span></span>', f"mc-card mc-rel t-{t}") + "</li>"
                                            for k, (i, t, a, u) in enumerate(rel)) + "</ul>")
 
-# ================================================================ §20 FAQ: exactly 10, two columns of five, the leadership page's 4 group heads + a plain row
+# ================================================================ §20 FAQ: exactly 10, two columns of five, the leadership page's 4 group heads + the band
 GROUPS = [("book", "maroon", "Definition", [
     ("What is corporate training?", "Corporate training is practical learning for employees, delivered for an organisation, that builds the skills people use at work: communication, customer service, teamwork, problem solving, leadership and more."),
     ("Which courses do you offer?", f"{N} courses in {NC} categories, from career and communication skills to sales, strategy tools and leadership. Use the course directory above to browse a category or search for a topic."),
@@ -546,7 +548,7 @@ def fgroup(i, t, name, qs):
 cols = [GROUPS[0], GROUPS[1]], [GROUPS[2], GROUPS[3]]
 sec("faq", head("Frequently asked questions", f"Common questions about corporate training in {COUNTRY}")
     + '<div class="mc-faqs">' + "".join('<div class="mc-faqcol">' + "".join(fgroup(*g) for g in col) + "</div>" for col in cols) + "</div>"
-    + row("Still have a question?", "Our team will help you choose the right course and format, and reply within 1 working day.", "Ask Us Anything", CONTACT),
+    + band("chat", "Still have a question?", "Our team will help you choose the right course and format, and reply within 1 working day.", "Ask Us Anything", CONTACT),
     "mc-section mc-band-grey")
 
 # ================================================================ §21 CTA (maroon band, BG-01 faint under it + the pattern; centred)
@@ -678,6 +680,20 @@ OWN = r"""
 .mc-page .mc-cta__p{margin:16px 0 0}
 .mc-page .mc-cta__pts,.mc-page .mc-cta__svc{justify-content:flex-start}
 .mc-page .mc-cta__svc{max-width:none;margin:36px 0 0}
+/* §18 the ideas (Tweaks 3): one row of five cards under the head, the titles on shared rows so every line starts level (U14);
+   below a 1000px column two columns (number tile left), the fifth across; phones one column */
+.mc-page .mc-ideas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 16px;margin:32px 0 0;padding:0;list-style:none}
+.mc-page .mc-idea{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;row-gap:12px;margin:0;padding:22px 20px 24px}
+.mc-page .mc-idea__n{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--ct);color:var(--c);font-family:var(--hf);font-size:18px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mc-page .mc-idea h3{align-self:end;margin:4px 0 0;font-size:18px;font-weight:800;line-height:1.25;color:var(--n);text-wrap:balance}
+.mc-page .mc-idea p{margin:0;font-size:15px;line-height:1.55;color:var(--mut)}
+@container (max-width:999px){
+ .mc-page .mc-ideas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mc-page .mc-idea{grid-row:auto;grid-template-rows:auto 1fr;grid-template-columns:46px minmax(0,1fr);column-gap:16px;row-gap:4px}
+ .mc-page .mc-idea__n{grid-row:span 2}
+ .mc-page .mc-idea h3{align-self:start;margin:0}
+ .mc-page .mc-idea:last-child{grid-column:1/-1}}
+@container (max-width:600px){.mc-page .mc-ideas{grid-template-columns:minmax(0,1fr)}}
 """
 
 JS = r"""<script>

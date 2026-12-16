@@ -56,3 +56,16 @@ User: *"In the CTA section, let's try to left align instead of centered."* (a tr
    4-service strip all start at the content edge (measured at 1440: every part at the same left edge); the service strip's
    line now runs the content width. The faint backdrop and pattern unchanged. **Differs on purpose** from the leadership
    page's centred CTA. **Done.** `kti.layoutAt` 7 widths: the known flags only.
+
+## Tweaks 3 · 2026-12-16 · sha 27ff80ec59d87817
+User marked two elements: (1) §18 `#mc-insights`: *"Restructure the section layout."* (2) §14's plain row: *"All instances of
+this in other sections should be a card band."*
+1. §18: the head-left / cards-right layout left the left column empty under a short head. Now the head spans the content
+   width and the five ideas sit in one row of cards (tinted number tile, title, line); the titles share rows so every
+   line starts level (measured: 1440 all at 142px, 1920 all at 142px); below a 1000px column (1280 window) two columns
+   with the fifth across; phones one column. **Done.**
+2. The four plain centred rows (§10 Applications, §14 Customised, §15 Facilitators, §20 FAQ) are card bands now, in the
+   bands' own words and library icons (briefcase, toggle, medal, chat); 9 bands on the page (§9's dark). **Differs on
+   purpose from U39** (bands 2–3 sections apart, none in the FAQ): the user's word for this page, so §9–§10 and §13–§14–§15
+   carry bands in a row. **Done.**
+`kti.layoutAt` signed in at 7 widths: the known flags only.
