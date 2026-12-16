@@ -11,6 +11,27 @@ same section family, in the same order as the Seychelles page (`section-map.md`)
 theme (below); the **card layouts** are this page's own layer (`products/motherpages-lunch/tools/starter-build.py` →
 `OWN`).
 
+## Since Tweaks 5 (2026-12-16): the latest lunch spec on draft 15384
+The draft leaves that structure (user: *"Restructure the sections to our latest spec for Lunch Talk Mother Pages"*): the
+lunch checklist's parts (`rules/lunch-mother-checklist.md`) in the signed-off **layout A**, made by `from-czech.py` from
+Czech Republic live 86 (the same 232 talks). Live 277 keeps the look below until "push to live"; after the push, the
+sections *Look* and *Build values* describe nothing on the site and `build-page.py` is history (never re-paste it).
+- **Parts:** hero (flat plum `#2D1B3D`, mango pill, H1 with "in Seychelles" and the tagline in mango, intro, search with
+  suggestions, **Browse All Talks** solid hibiscus · **Help Me Choose a Talk** outline → `/contact/` in a new tab, 3 fact
+  chips, photo 12317 on the right at `62% 40%`, the 8 area cards under it) · the library (light search card, area chips with
+  counts, four-column cards of one fixed size, numbered pages) · 3 help cards (the outer two → `/contact/`, new tab; the
+  middle → the Customized page) · facts band "At a Glance" over photo 12318 (6 facts + the 8 areas) · the site footer.
+  No enquiry section, no form, no FAQ, no map.
+- **Colours** (the Czech slot names kept in `.mlt-page`): `--deep #1F1230` · `--navy #2D1B3D` · `--navy2 #3D2652` ·
+  `--orange`/`--red #B12F67` · `--orange2`/`--red2 #A12A5D` · `--gold`/`--sky #FFB547` · `--gold2 #A15C00` · `--blue`/`--czblue
+  #4A4FC7` · `--teal #2E7D4F` · `--cream`/`--band #FCF7F2` · `--aqua`/`--band2 #F8E9EF` · `--line #EBD7E0` · `--ink #2D1B3D` ·
+  `--muted #6B6070`. **Flat:** no colour gradients (Tweaks 1 rule kept), only the photo fades.
+- **The 8 areas:** Leadership hibiscus `#B12F67` · Communication indigo `#4A4FC7` · Productivity amber `#965400` · Business &
+  Tech ocean `#1D68A0` · Learning & Thinking orchid `#7A3E8E` · Mindset & Well-being palm `#2A7348` · Workplace & HR granite
+  `#5A6470` · Sales & Service cinnamon `#8A4B2A` (amber and palm darker than the Theme table's: those fail 4.5:1 on the tint).
+- **Type:** Plus Jakarta Sans 700/800 heads, Inter text.
+- **Report filters:** `{buttons: '.mlt-lvM__chips button', items: '.mlt-mc'}`.
+
 ## Theme: **A · Plum, hibiscus & mango, picked** (user, 2026-12-04: "Approve, theme A"; B and C kept for the record)
 The other Seychelles mother pages: **leadership 10624 = navy `#0F2B4F` + teal `#0F8B8D` + coral `#E8553F` on aqua
 tints** (`#CFEAEB`, `#E4F4F4`); the corporate hub is being rebuilt in the leadership page's look (parallel session,

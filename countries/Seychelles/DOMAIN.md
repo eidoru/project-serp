@@ -95,19 +95,19 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | done 2026-12-04 (Stage 4 skipped: stand-in photos kept, user) |
+| Status | built 2026-12-16 (draft): Tweaks 5, the latest lunch spec on new draft 15384; live 277 still the 2026-12-04 page |
 | Page title (= H1) | Lunch & Learn Talks in Seychelles |
 | Live page URL | https://seychelles.knowlesti.com/lunch-talks-seychelles/ (slug `lunch-talks-seychelles`, no "in") |
 | Live post ID | **277** (publish, title "Lunch Talks", published 2024-02-28); pushed 2026-12-04, and later tweaks go on it (the draft is in the trash) |
 | Live page builder | Elementor (2026-12-04): 8 text-editor, 1 heading, 3 image, 5 spacer widgets + **2 WPForms** (287: the "Top 33 Corporate Lunch & Learn Talks" download; 285: a contact form). Text: the intro ("Over 100 … topics", the 25 places), *What are lunch time talks* ("60-90 minutes"), *Key Benefits*, *How Long* ("60 minutes long … 2 hours, 3 hours and even 4 hours"), **the A–Z list (233 links, 232 talks, each with a struck list price and a USD price)**, a summary, a +65 phone and the email, a keyword list. Backed up 2026-12-04 → `motherpages-lunch/live-page.json` (file sha 30e7ae8fc746b8c9; `_elementor_data` 90,731 chars, sha c4844a138fa6a810; content sha d0bfd623014775a2; modified 2026-11-10T06:45:12; template default; **Yoast title, description, keyphrase and breadcrumb all empty**) |
 | Draft slug | lunch-talks-in-seychelles-draft (2026-12-04) |
-| Draft post ID | 15053, **in the trash** since 2026-12-04 (user: "Put the draft page in the trash after you're done"; restorable; a permanent delete only on the user's word). Later tweaks: `kti.edit` on live 277 |
-| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=15053&action=edit |
-| Draft preview URL | https://seychelles.knowlesti.com/?page_id=15053&preview=true |
+| Draft post ID | **15384** (draft, created 2026-12-16 by `kti.elCreate` like live 277, Tweaks 5: the latest lunch spec, layout A; one HTML widget, no form; Yoast by `kti.seoMeta`). Before: 15053, **in the trash** since 2026-12-04 (user: "Put the draft page in the trash after you're done"; restorable; a permanent delete only on the user's word) |
+| Draft edit URL | https://seychelles.knowlesti.com/wp-admin/post.php?post=15384&action=edit (never open it in Elementor's editor: saves go by `kti.edit` / `kti.elPut`) |
+| Draft preview URL | https://seychelles.knowlesti.com/?page_id=15384&preview=true (signed in) |
 | Pushed to live | **2026-12-04** (Push 1, user: "Push to live now"): draft 15053 sha 4468af0d1508c9ee → live 277, rawSha 4468af0d1508c9ee (before: d0bfd623014775a2 = the backup); template `elementor_header_footer`; title "Lunch Talks", slug `lunch-talks-seychelles` and the empty Yoast title kept; Yoast description + keyphrase set by `kti.seoMeta(277)` |
 | Enquiry form ID | **15051** "Lunch Talk Enquiry (Seychelles)" (2026-12-04): the Seychelles leadership page has **no form**, so the mother pages' form was copied from Nigeria: the Nigeria lunch form 11887 exported (sha a4c7d20b1f4a1c4e) and localised (Seychelles, slug `lunch-talk-enquiry-seychelles`, subject *Lunch Talk Enquiry (Seychelles)*, phone `sc`, from Knowles Training Institute Seychelles · clyde@ssgc.group, to contact@knowlesti.sg, email heading in the theme's hibiscus `#B12F67`); same fields (Name · Email · Contact Number · Message · Consent · reCAPTCHA · "Submit enquiry"); `check-form.py` OK; the re-export equals the imported file (sha 42b4a9d70b88dad1). The older **12274** "Lunch Talks Enquiry in Seychelles" (the single Lunch Talk pages' form) is left alone |
 | Enquiry on the page | **None since 2026-12-04** (user, lunch Tweaks 2: *"The button labeled \"Help Me Choose a Talk\" in the hero now redirects to Seychelles's Contact Us webpage. Because of this, we will remove the enquiry section entirely"*): the draft has no form and no enquiry section; every enquiry button opens `/contact/` **in a new tab** since lunch Tweaks 3 (user, 2026-12-04: *"Instead of redirecting to the Contact Us webpage, just open a new tab"*; the corporate hub's still open it in the same tab). Form 15051 stays in Forminator, unused (deleting it needs the user's OK). The page is ONE Elementor HTML widget; `check-page.py --no-form`. |
-| Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04): checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
+| Talks and areas | **232 talks in 10 areas** → `motherpages-lunch/talk-catalogue.md` (2026-12-04); draft 15384 shows the layout's **8 areas** (Czech Republic's grouping of the same talks, Tweaks 5), the catalogue keeps the 10: checked against the backup (the same 232 links) and every link (232/232: 200 with content; 1 redirect updated); every talk Nigeria also has takes Nigeria's checked area. Prices USD 679.97 (most) or 1019.96, kept in the catalogue, not shown (default) |
 | Map | none (user, 2026-12-04: approved with the section map, as the Seychelles leadership page: §11 is 4 cards + a photo + the places line) |
 | Theme | **A · plum `#2D1B3D` + hibiscus `#B12F67` + mango `#FFB547` on warm sand** (user, 2026-12-04: "Approve, theme A"); `motherpages-lunch/DESIGN.md` → Theme (B, C kept for the record) |
 | Final images | **Stage 4 skipped** (user, 2026-12-04: "No need to write the photo session"): stand-ins 12317 (hero), 12318 (CTA), 12301 (local) stay; a later photo round needs the user's word |
@@ -122,6 +122,11 @@ otherwise; note any other answer here with its date.
 - 2026-12-04 (user, at the Intake checkpoint): "Approve, theme A": the section map and every open default (no map, enquiry
   block kept with form 15051, no prices, Nigeria's featured six, stand-ins 12317 / 12318 / 12301, the live title and slug kept
   at the push).
+- 2026-12-16 (user, Tweaks 5): "Restructure the sections to our latest spec for Lunch Talk Mother Pages since the current
+  live page uses the oudated version.": the page moves to the lunch checklist's parts in the signed-off layout A (from Czech
+  Republic live 86, `motherpages-lunch/from-czech.py`), in this page's theme A with flat colours, on new draft 15384; no
+  enquiry section (2026-12-04 kept); 8 areas on the page, the catalogue keeps the 10; stand-ins 12317 (hero) and 12318
+  (facts band).
 
 ---
 
