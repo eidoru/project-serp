@@ -27,3 +27,4 @@ draft page is created at Stage 2.
 | 20 | 2026-12-04 | 3 | Tweaks 5 follow-up 4: hero fade moved right instead (clear at 70%, leadership 62%; row 19 went the wrong way); layoutAt signed in clean at 5 widths (sha 9bc181bb72947a4b) | **live** |
 | 21 | 2026-12-04 | 3 | All mother pages Tweaks 1: site header (logo + menu) on the 1240px content width, page CSS at the end of `mc-css` (+ builder OWN); 5 widths: header edges = content edges | **live** 28, sha 4ba29f055aacb8b6 |
 | 22 | 2026-12-04 | 3 | All mother pages Tweaks 1 follow-up: header CSS removed (user: "use the site-wide navbar"); content = the pre-round sha again; header = /about/'s at 1920 and 375 | **live** 28, sha 9bc181bb72947a4b |
+| 23 | 2026-12-16 | 3 | Tweaks 6: catalogue course cards span the category card (list box contain:size), count + pager row under the course column; 5 widths + small category checked | **live** 28, sha 980a77aa31c19ac7 |

@@ -244,6 +244,7 @@ sec("popular", "sec pale", head("popular", "Popular courses", "Popular Corporate
     + '<div class="g3 sl-feats">' + "".join(fc(*p) for p in pop) + "</div>")
 
 # ================================================================ 5 COURSE DIRECTORY
+# Tweaks 6 (user, 2026-12-16): the count + pager row is the .mc-dir grid's third child, under the course column (as Nigeria's).
 # Tweaks 1 (user, 2026-12-04): "Replace the course directory with the one in Nigeria's motherpages-corporate. The current
 # pill implementation for the categories look cramped." → Nigeria's layout (countries/Nigeria/motherpages-corporate:
 # the categories as a list on the left with their counts, every course once in an A–Z numbered list paged sideways,
@@ -263,8 +264,8 @@ sec("catalogue", "sec", '<div class="mc-headrow"><div>' + head("catalogue", "Cou
 <form class="sl-search" role="search"><label class="sl-sr" for="mc-q">Search the {N} courses</label>{I("sc2-search")}<input id="mc-q" class="sl-q" type="search" placeholder="Search courses..." autocomplete="off"><button type="submit">Search</button></form></div>
 <div class="mc-dir"><ul class="mc-side" aria-label="Course categories">{side}</ul>
 <div class="mc-listwrap"><ol class="mc-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{crows}</ol>
-<div class="mc-pager"><p class="sl-status" aria-live="polite">Showing <b class="sl-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="sl-prev" aria-label="Previous courses" disabled>{I("sl-chevl")}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="sl-next" aria-label="Next courses">{I("sl-chevr")}</button></div></div>
-<p class="sl-empty" hidden>No course matches your search. <button type="button" class="sl-reset">Show all {N} courses</button></p></div></div>''')
+<p class="sl-empty" hidden>No course matches your search. <button type="button" class="sl-reset">Show all {N} courses</button></p></div>
+<div class="mc-pager"><p class="sl-status" aria-live="polite">Showing <b class="sl-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="sl-prev" aria-label="Previous courses" disabled>{I("sl-chevl")}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="sl-next" aria-label="Next courses">{I("sl-chevr")}</button></div></div></div>''')
 
 # ================================================================ 6 WHO IT'S FOR (three audiences, three real courses each)
 whos = [("teal", "sc2-users", "For Every Employee", "Strong foundations: the everyday skills that make work clearer, faster and more professional.",
@@ -505,6 +506,15 @@ OWN = r"""<style id="mc-css">
 .mc-page .mc-pager .sl-status{margin:0}
 .mc-page .mc-arr{display:flex;align-items:center;gap:14px}
 .mc-page .mc-pager.is-one .mc-arr{visibility:hidden}
+/* Tweaks 6 (user, 2026-12-16, as Nigeria's): the course cards span the category card's height and the count + pager row
+   sits under the course column. The list box adds no height of its own (contain:size), stretches to the row the category
+   card sets and the rows share it (1fr, set by the script); the pager is the grid's next row, 12px under the list
+   (margin-top:-10px against the 22px gap). Stacked (<=900px): the pager full width under the list, contain off */
+.mc-page .mc-dir{align-items:stretch}
+.mc-page .mc-listwrap{display:flex;flex-direction:column;height:auto;min-height:0;contain:size}
+.mc-page .mc-list{flex:1 1 0%;min-height:0;align-content:stretch}
+.mc-page .mc-dir>.mc-pager{grid-column:2;margin-top:-10px}
+@media (max-width:900px){.mc-page .mc-dir>.mc-pager{grid-column:auto}.mc-page .mc-listwrap{contain:none}}
 .mc-page .mc-dots{display:flex;align-items:center;gap:8px}
 .mc-page .mc-pg{min-width:110px;font:700 14px/1.2 Inter,sans-serif;text-align:center;color:var(--navy)}
 @media (max-width:1150px){.mc-page .mc-list{grid-auto-columns:calc((100% - 10px) / 2)}}

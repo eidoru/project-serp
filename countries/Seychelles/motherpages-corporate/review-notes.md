@@ -224,3 +224,14 @@ List (user): *"Move the contents of the Knowles navigation bar to the content wi
 **Still open:** nothing.
 **Follow-up (same session):** *"If the site-wide navbar already fits the contents to the content width, then there's no reason to do the change. Can you check?"* → it does not: the theme header is full width on every page (only the home page 9130 narrows it, by its own page CSS, `DOMAIN.md` → Notes). Then *"Then let's use the site-wide navbar"* → the header CSS removed again; the saved content is the pre-round one (sha **9bc181bb72947a4b**), and the header measures as /about/'s (1920: logo 20px, menu to 1870px; 375: logo 20px). Builder and `DESIGN.md` changes of this round undone too. Nothing kept from the round but the finding.
 **Still open:** nothing.
+
+## Tweaks 6 (2026-12-16, session *MP Corporate Training · Tweaks 6*), live 28
+List (user): *"1. Catalogue (category card on the left, numbered course cards on the right): make the course cards fill the category card's full height and move the "Showing N of N courses" + pager row out of the list box, below the course column."* The list named Nigeria's classes (`.kaf-all` / `.kaf-listwrap` / `.kaf-list`); here they are `.mc-dir` / `.mc-listwrap` / `.mc-list`, the pager `.mc-pager`, and the stacked break is `@media (max-width:900px)` (this page has no container query).
+
+| # | Item | Change |
+|---|---|---|
+| 1 | catalogue | `.mc-pager` moved out of `.mc-listwrap`: the third child of `.mc-dir` (side card · list box with the "no match" line · pager). CSS after `.mc-pager.is-one`: `.mc-dir` stretch · `.mc-listwrap` flex column, `height:auto;min-height:0;contain:size` (was `height:0;min-height:100%`) · `.mc-list` `flex:1 1 0%`, `align-content:stretch` · `.mc-dir>.mc-pager` `grid-column:2;margin-top:-10px`; ≤900px `grid-column:auto`, `contain:none`. Grid, cards, search, filters and paging unchanged. |
+
+- Checked (signed in, iframes): **1440 / 1920** list box = category card (3514–4262, 748px), rows 53 → 58px, last card 4px above the card's foot, pager 12px under the list at the list's left edge; section 56px taller. **768 / 375 / 320** (stacked): pager full width, 12px under the list; rows 57px as before. **Small category** (Mentoring & Coaching, 6): rows keep the full height, one page, arrows hidden, pager in the same place. Paging (smooth scroll turned off in the tab, the pane being hidden): next → 034, last dot → page 9 (254–280), arrows and dots follow. Search "zzzz": the "no match" line inside the list box, pager 12px below. `kti.layoutAt` (5 widths, logged out): `headingOverPhoto` hero/CTA at 1440/1920 (by design) and `.mc-side ← .mc-fb (cut off)` at 320/375 (the sideways-scrolling chip row, untouched by this round). New sha **980a77aa31c19ac7**.
+- Builder: the same markup and CSS in `build-page.py` (5 COURSE DIRECTORY, `OWN`).
+**Still open:** nothing.

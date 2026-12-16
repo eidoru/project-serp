@@ -62,6 +62,9 @@ So, from 2026-12-04:
   A–Z, numbered per view (coral numbers, teal arrow), 3 columns × 11 rows a page at 1440 (`ROWS`: the list sets the
   height), paged sideways with `sl-prev` / `sl-next` and `sl-pdot` dots, "Page n of N" past 9 pages. ≤1150: 2 columns;
   ≤900: the list card above, 2 columns of categories; ≤767: one scrolling row of categories; ≤640: 1 column.
+  The course cards span the category card's height (the list box adds no height of its own, `contain:size`; the rows
+  share it) and the "Showing … + pager" row sits under the course column, 12px below (user, 2026-12-16, Tweaks 6, as
+  Nigeria's); stacked (≤900px) it runs full width under the list.
 - **Photos** (stand-ins, Tweaks 1): hero **12290** (1915 × 821, `21st-century-skills-seychelles-who-bg`: a team round a
   table, Mahé hills behind; `srcset` 1536 / 1915; Tweaks 5, user 2026-12-04: *"It has the same image with leadership"*:
   never 12302, the leadership page's hero; 12290 is also a background on the 279 course pages, on no other hub);
