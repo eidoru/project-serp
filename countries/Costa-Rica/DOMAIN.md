@@ -99,3 +99,33 @@ Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` 
 otherwise; note any other answer here with its date.
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | intake 2026-12-16 (section map waiting for the user) |
+| Page title (= H1) | Lunch & Learn Talks in Costa Rica |
+| Live page URL | https://costarica.knowlesti.com/lunch-talks-in-costa-rica/ |
+| Live post ID | **340** (publish, title "Lunch Talks", slug `lunch-talks-in-costa-rica`, template default, no featured image, modified 2026-12-11, 71 revisions, rawSha `b4ea74b2866b4359`; Yoast title / description / keyphrase / breadcrumb empty; Astra meta page-builder, full-width container, no sidebar, title and featured image disabled; read 2026-12-16); never edited until the user says "push to live" |
+| Live page builder | **Elementor** (edit mode builder; `_elementor_data` 101,603 chars) (2026-12-16): 8 text-editor, 1 heading, 3 image, 6 spacer widgets + **2 WPForms** (the "Top 33 Corporate Lunch & Learn Talks" download, form 354, and a contact form). Text: one A–Z list of 232 talks with prices (USD 679.97 / 1,019.96 against a struck price), "typically lasting 60 to 90 minutes", "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", "Over 100 … topics", 35 places, benefits, +65 6714 6663. Backup: `motherpages-lunch/live-page.json` (file sha b36685112bf137d4) |
+| Draft slug | lunch-talks-in-costa-rica-draft (free: no page of any status has it, 2026-12-16) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://costarica.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://costarica.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **11249** "Lunch Talks Hub Enquiry (Costa Rica)" (2026-12-16, Stage 0 N6): Costa Rica's leadership page has no form (user, 2026-12-14), so the newest lunch hub form of another domain, Greece 9435 as re-exported (`shared/tools/.bridge/form-gr-lunch-reexport.json`), localised → `form-cr-lunch.json`: name, slug `lunch-talks-hub-enquiry-costa-rica`, subject *Lunch Talk Enquiry (Costa Rica)*, Contact Number `cr`, from Knowles Training Institute Costa Rica · clyde@ssgc.group (the WP Mail SMTP sender), to contact@knowlesti.sg, the email's navy `#0c3455` → `#073567` (the mock-ups'); fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup; the re-export equals the file field for field (`form-cr-lunch-reexport.json`, sha 43715273b1aaf464). "Hub" because form 8154 "Lunch Talks Enquiry in Costa Rica" serves the talk pages. On no page yet. The other forms (8154, 8155, 8156, 8268) stay as they are |
+| Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-16): the same talk set as Greece, Czech Republic, Mauritius and Portugal, so their hand-checked areas are used row by row (1 name tidied by hand: Health); the same 232 links as the backup; all 232 answer 200 with content, no redirects (curl, 4 at a time) |
+| Theme | **the mock-ups' own look** (product default 2): Plus Jakarta Sans 800 + Inter, navy `#003060`, royal blue `#0058B0`, orange `#D87020` tagline and rules, sky bands `#E1F2FB`, a tropical icon set (blue, cyan, orange, green-teal, pink, gold) → `motherpages-lunch/DESIGN.md`. Differs from the leadership draft 11209 (deep green `#036149`, the green hills edge) |
+| Map | none (the lunch mock-ups show none, 2026-12-16) |
+| Published figures | the hub (2026-12-16): 232 talks, "typically lasting 60 to 90 minutes", "60 minutes long", longer 2 / 3 / 4 hours, "Over 100 … topics", 35 places, +65 6714 6663; the home page: "onsite or online", "expert speakers", "We reply in less than 1 working day", "Excellent 5 of 5 stars rating, based on 2,000+ real users reviews". The mock-ups' "30–120 minute", "500+ Organisations Trained" and "50,000+ Professionals Trained" are published nowhere for Costa Rica |
+| Stand-ins (this page) | hero **8211** (the Lunch Talk page's Escazú terrace, 1254×1254) · facts backdrop **8202** (the Customized page's Arenal volcano, 1914×822); not on the leadership draft 11209 (8222, 8227, 8228) |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-16: job started with `/motherpages-lunch Costa Rica` (user: *"Templates are in /home/eidoru/Downloads/Costa
+  Rica"*): `Template 1.png`, `Template 2.png` → `templates/template-1.png`, `template-2.png`.
+---
