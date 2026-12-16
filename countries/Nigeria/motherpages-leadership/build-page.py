@@ -777,6 +777,15 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 CSS = REFCSS + NG + ks.map_css("ml", ZONE, land="#E3EFE8", edge="#8FBBA5", text="#0F2235")
 for k, v in {"green": "#065C40", "amber": "#C27C0E", "indigo": "#3D3FB8", "coral": "#D2413A", "teal": "#1C9D84"}.items():
     CSS = CSS.replace(f"var(--{k})", v)       # map_css's region colours: this page has no --green… palette variables of its own
+# Tweaks 8 (user, 2026-12-16): the course column as tall as the area card in every browser. The reference sized the list
+# box with height:0;min-height:100%, a % some browsers drop (then the column collapses and the pager floats under the
+# last card). Now the box adds no height of its own (contain:size), stretches to the row the area card sets, the 8 rows
+# share it (1fr, set by the script) and the count + pager row sits at its foot (margin-top:auto). Stacked (≤900px): as before.
+# Last in the stylesheet (after the map), as saved on the page.
+CSS += ('.ml-page .kaf-all{align-items:stretch}.ml-page .kaf-listwrap{display:flex;flex-direction:column;height:auto;'
+        'min-height:0;contain:size}.ml-page .kaf-list{flex:1 1 0%;min-height:0;align-content:stretch}'
+        '.ml-page .ml-pager{margin-top:auto;padding-top:12px}'
+        '@container klw (max-width:900px){.ml-page .kaf-listwrap{contain:none}}')
 
 # ---------------------------------------------------------------- write: one HTML widget, no markers (no form since 2026-12-04, user, All mother pages · Tweaks 4)
 part1 = FONTS + f"<style>{CSS.strip()}</style>\n" + '<div class="ml-page klw kaf" data-site-footer>\n' + "\n".join(H1) + "\n</div>"
