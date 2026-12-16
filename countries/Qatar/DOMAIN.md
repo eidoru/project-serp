@@ -120,7 +120,7 @@ Qatar build uses the staging post's topic, *10 Ways To Overcome A Fear Of Networ
 | Map | none (the Qatar mock-ups show no map; LEADERSHIP-PAGE.md → Stage 0) |
 | Leadership courses | **74** linked on the live page 81405 (its text still says 44: the 44 titles every domain has + 30 two-day titles), every link 200 with content (`kti.siteCheck`, 2026-12-15) → `motherpages-leadership/course-catalogue.md` (the mock-ups' 6 areas: 13 · 11 · 10 · 8 · 14 · 18) |
 | Final images | the user's final set of 6 (2026-12-15), in `motherpages-leadership/images/` (code 1kehcd), uploaded: **92844** hero · **92846** pathways · **92843** applications · **92847** insights · **92845** CTA backdrop (BG-01) · **92848** spare (no slot); Media Library alt texts set. The earlier 10 were never uploaded |
-| Featured image · Yoast | **92844** (the hero, set on draft 92358 by `kti.finalPhotos`, on live 81405 by Push 3, 2026-12-15; `ogIsHero` true logged out); Yoast as Push 2 |
+| Featured image · Yoast | **92844** (the hero, set on draft 92358 by `kti.finalPhotos`, on live 81405 by Push 3, 2026-12-15; `ogIsHero` true logged out); Yoast as Push 2; Yoast scores stored 2026-12-16 by an editor save (SEO 85, readability 60; idea 72), rawSha unchanged |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
