@@ -2,7 +2,7 @@
 
 Every talk of the live lunch talks hub (read by `products/motherpages-lunch/tools/hub-talks.py`). Names without "Lunch Talk in Costa Rica" / "Corporate Talk in Costa Rica"; `Hub name` = the hub's own link text where tidying changed more than that (small words, acronyms). The hub has **no categories**: the areas are this page's own, **suggested by the tool from words in the names and checked by hand at Stage 1** (move a row to change its area; rename or merge areas here). **The build reads this file**: change it here, never in the builder. `Price` is the hub's (not shown on the page unless the user says so).
 
-**232 talks in 16 areas** (2026-12-16, Stage 0: the 17 mock-up areas, no talk in AI & Digital; the same talk set as Greece, Czech Republic, Mauritius and Portugal, so their hand-checked areas are used, row by row; 1 name tidied by hand: Health). Areas in the mock-ups' order (the area strip and the library); `Chip` = the strip's short name. **Checked 2026-12-16 (Stage 1):** the same 232 links as the backup (`live-page.json`); all 232 answer 200 with content, no redirects. The page shows the 16 as **8** (`DESIGN.md` → Areas).
+**232 talks in 17 areas** (since 2026-12-16, Tweaks 1, user: *"Follow Columbia"*: AI & Digital filled with Columbia's and Qatar's 6, 3 from Technology and 3 from Sales; before, 16 areas. 2026-12-16, Stage 0: the 17 mock-up areas, no talk in AI & Digital; the same talk set as Greece, Czech Republic, Mauritius and Portugal, so their hand-checked areas are used, row by row; 1 name tidied by hand: Health). Areas in the mock-ups' order (the area strip and the library); `Chip` = the strip's short name. **Checked 2026-12-16 (Stage 1):** the same 232 links as the backup (`live-page.json`); all 232 answer 200 with content, no redirects. The page shows all 17 since Tweaks 1 (`DESIGN.md` → Areas; before, the 16 merged into 8).
 
 ## 1 · Leadership & Management (16)
 Key leadership · Chip "Leadership"
@@ -249,21 +249,18 @@ Key project · Chip "Project Mgmt"
 | Writing Meeting Agendas | `/writing-meeting-agendas-corporate-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
 | Writing Proposals | `/writing-proposals-corporate-talk-in-costa-rica/` | USD 1,019.96 (was 1299.97) |  |
 
-## 11 · Sales & Commercial Skills (14)
+## 11 · Sales & Commercial Skills (11)
 Key sales · Chip "Sales"
 
 | Talk | URL | Price | Hub name |
 |---|---|---|---|
 | Coaching Salespeople | `/coaching-salespeople-lunch-talk-in-costa-rica/` | USD 1019.96 (was 1299.97) |  |
 | In Person Sales | `/in-person-sales-lunch-and-learn-in-costa-rica/` | USD 1019.96 (was 1299.97) |  |
-| Internet Marketing Fundamentals | `/internet-marketing-fundamentals-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
-| Managing Your Online Reputation | `/managing-your-online-reputation-lunch-talk-in-costa-rica/` | USD 679.97 (was 1599.97) |  |
 | Marketing Basics | `/marketing-basics-lunch-and-learn-talk-in-costa-rica/` | USD 679.97 (was 1899.97) |  |
 | Motivating Your Sales Team | `/motivating-your-sales-team-lunchtime-talk-in-costa-rica/` | USD 679.97 (was 1599.97) |  |
 | Negotiation Skills | `/negotiation-skills-in-costa-rica/` | USD 1019.96 (was 1599.97) |  |
 | Overcoming Sales Objections | `/overcoming-sales-objections-in-costa-rica/` | USD 1019.96 (was 1299.97) |  |
 | Personal Branding | `/personal-branding-in-costa-rica/` | USD 679.97 (was 1599.97) |  |
-| Prospecting and Lead Generation SEO Strategies | `/prospecting-and-lead-generation-seo-strategies-lunch-and-learn-in-costa-rica/` | USD 1019.96 (was 2499.97) |  |
 | Sales Fundamentals | `/sales-fundamentals-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
 | Top 10 Sales Secrets for Non-Sales Professionals | `/top-10-sales-secrets-for-non-sales-professionals-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
 | Trade Show Staff Training | `/trade-show-staff-training-lunch-talk-in-costa-rica/` | USD 679.97 (was 1899.97) |  |
@@ -298,20 +295,29 @@ Key creativity · Chip "Creativity"
 | Mind Mapping | `/mind-mapping-lunch-learn-talk-in-costa-rica/` | USD 1,019.96 (was 1899.97) |  |
 | Reverse Brainstorming | `/reverse-brainstorming-lunch-talk-in-costa-rica/` | USD 1,019.96 (was 1899.97) |  |
 
-## 14 · Technology (7)
+## 14 · Technology (4)
 Key technology · Chip "Technology"
 
 | Talk | URL | Price | Hub name |
 |---|---|---|---|
 | Creating a Great Webinar | `/creating-a-great-webinar-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
-| Digital Citizenship | `/digital-citizenship-lunch-and-learn-in-costa-rica/` | USD 1,019.96 (was 1299.97) |  |
-| Social Media in the Workplace | `/social-media-in-the-workplace-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) | Social Media In The Workplace Lunch Talk in Costa Rica |
-| Social Media Marketing | `/social-media-marketing-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
 | Telework and Telecommuting | `/telework-and-telecommuting-lunch-talk-in-costa-rica/` | USD 679.97 (was 1899.97) | Telework And Telecommuting Lunch Talk in Costa Rica |
 | The Cloud and Business | `/the-cloud-and-business-lunch-talk-in-costa-rica/` | USD 1019.96 (was 1299.97) |  |
 | Virtual Team Building and Management | `/virtual-team-building-and-management-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) | Virtual Team Building And Management Lunch Talk in Costa Rica |
 
-## 15 · Customer Service (6)
+## 15 · AI & Digital (6)
+Key ai · Chip "AI & Digital"
+
+| Talk | URL | Price | Hub name |
+|---|---|---|---|
+| Digital Citizenship | `/digital-citizenship-lunch-and-learn-in-costa-rica/` | USD 1,019.96 (was 1299.97) |  |
+| Internet Marketing Fundamentals | `/internet-marketing-fundamentals-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
+| Managing Your Online Reputation | `/managing-your-online-reputation-lunch-talk-in-costa-rica/` | USD 679.97 (was 1599.97) |  |
+| Prospecting and Lead Generation SEO Strategies | `/prospecting-and-lead-generation-seo-strategies-lunch-and-learn-in-costa-rica/` | USD 1019.96 (was 2499.97) |  |
+| Social Media in the Workplace | `/social-media-in-the-workplace-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) | Social Media In The Workplace Lunch Talk in Costa Rica |
+| Social Media Marketing | `/social-media-marketing-lunch-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
+
+## 16 · Customer Service (6)
 Key customer · Chip "Customer Service"
 
 | Talk | URL | Price | Hub name |
@@ -323,7 +329,7 @@ Key customer · Chip "Customer Service"
 | Handling a Difficult Customer | `/handling-a-difficult-customer-lunch-and-learn-talk-in-costa-rica/` | USD 679.97 (was 1299.97) |  |
 | Telephone Etiquette | `/telephone-etiquette-lunch-talk-in-costa-rica/` | USD 679.97 (was 1899.97) |  |
 
-## 16 · Finance (3)
+## 17 · Finance (3)
 Key finance · Chip "Finance"
 
 | Talk | URL | Price | Hub name |

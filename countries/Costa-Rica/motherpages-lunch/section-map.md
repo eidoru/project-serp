@@ -67,6 +67,7 @@ Settled 2026-12-16 (user: "Approve the defaults"): every question below takes it
    figure.
 7. **No FAQ** (default: the mock-ups have none) · or 10 questions above Get in Touch.
 8. **AI & Digital:** left out (no Costa Rica talk is about AI; the 8 shown areas) (default).
+   **Changed 2026-12-16, Tweaks 1** (user: *"Follow Columbia."*): all 17 areas, AI & Digital as Columbia's (`review-notes.md`).
 9. **Stand-ins:** hero 8211, facts backdrop 8202 (default) · or others you name.
 10. **Prices:** none (default) · or the hub's prices.
 11. **Map:** none (the lunch mock-ups show none) (default).

@@ -34,3 +34,44 @@ broken, it answers 200) · talk links: see the audit row.
 1. Stand-ins until Stage 4: hero 8211, facts backdrop 8202 (section map → Photo slots).
 2. "Download Topic List": dropped; returns if a PDF is supplied (section map question 5).
 3. The side card's navy foot: a 3px blue · teal · orange line, not the mock-up's growth-bar chart (default: the line).
+
+## Tweaks 1 · 2026-12-16 (session *MP Lunch Talks · Tweaks 1*; draft 11262 1b0b5f9e22c29b8e → 09cbe89ef03ce553)
+User: *"Follow Columbia."* The page is rebuilt on Columbia's builder: `build-page.py` (new; Columbia's
+`build-page.py` as committed in 99aa941, its draft 12875 sha d08f0edf4934e70a) with Costa Rica's facts, words
+(section map), form 11249, stand-ins 8211 / 8202 and the Costa Rica mock-ups' colours (`DESIGN.md` → Build values in
+Columbia's roles). The draft had no tweaks yet, so a whole re-paste (`kti.elPut`) was allowed; `from-czech.py` stays as
+the record of the Stage 2 paste. What changed against the Stage 2 page:
+1. **Hero:** light, as the mock-up (was the navy hero of Czech live 86): pale sky pill, navy H1 with "in Costa Rica" on its
+   own line, the orange tagline, the intro, two buttons, the photo fading in on the right; **no hero search** and no meta
+   line (Columbia Tweaks 1).
+2. **Areas: all 17** (Columbia, from Qatar): `talk-catalogue.md` now 17 areas, AI & Digital = the same 6 talks as
+   Columbia (3 from Technology, 3 from Sales). Section map question 8 ("AI & Digital: left out", 8 shown areas) is
+   overridden by this instruction. The hero's 8 glass tiles → the mock-up's **17-tile strip** as a page-width white band
+   (3px royal-blue-and-orange rule), Style D icons in the mock-up's colours (summit flag, chat, thumbs-up, network, gears,
+   book, mindset, lotus, people, board, column chart, shield, bulb, monitor, robot, headset, coins).
+3. **Library:** Qatar's family catalogue as Columbia (one search field with "Showing n–m of N", area pills in one
+   scrolling row with arrows, fixed 216px cards, Pager B); the H2 count "(232)".
+4. **Help cards:** Columbia's (middle card wider, no "Tailored to your team" pill), Costa Rica's words.
+5. **Facts:** the six published facts (60 to 90 minutes, 35 across Costa Rica, reply within 1 working day), then **How a
+   lunch talk works** (four numbered steps) for the 8 area rows (Columbia Tweaks 1, option A).
+6. **Get in Touch:** Columbia's navy side card (contact rows, what happens next, four talk chips); its green hills are
+   not taken (a Colombian touch; Costa Rica has no country layer, question 2): a 3px blue · teal · orange foot line
+   instead. Name + Email in one row kept (forms.md; Columbia's page lacks it: the Mauritius reference predates the rule).
+7. **SEO:** meta description "… in **17** areas …" (`kti.seoMeta`, 133 characters).
+
+Check (signed in, the draft): `check-page.py` OK; `kti.report` 5 widths (320 / 375 / 768 / 1440 / 1920) clean with the
+pill filter, 1 H1, form 11249 + reCAPTCHA, only contact@knowlesti.sg, og image = the hero; the link pass drew 116
+Cloudflare 520/522s in the burst → all 116 rechecked one at a time: 200 (the 1 other: the admin bar's
+`/wp-admin/admin.php`); by hand: the AI & Digital tile → 6 talks, pressed; the All pill; facts steps; side card foot line;
+no hills, no hero search; no console errors. Live hub 340 untouched.
+**Not followed (in progress on Columbia):** Columbia's Tweaks 2, the side card redesign (options A / B / C, unpicked
+and uncommitted when this round ran).
+Written down: `DESIGN.md` (Build values, sections, Changed in review) · `talk-catalogue.md` (17 areas) · `build-page.py`.
+One-off (this page's look); unsure, kept one-off: that a "follow <country>" round on a draft without tweaks rebuilds
+from that country's builder (say "rule" to make it one).
+
+### Still open (each with its default)
+1. Stand-ins until Stage 4: hero 8211, facts backdrop 8202.
+2. "Download Topic List": dropped; returns if a PDF is supplied.
+3. The side card's foot: a 3px blue · teal · orange line (default), not Columbia's hills or the mock-up's growth chart.
+4. Columbia's side card redesign (its Tweaks 2): taken here once Columbia picks, if you say so (default: not taken).

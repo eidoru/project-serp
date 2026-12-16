@@ -4,8 +4,9 @@ The current look only. Written at Stage 1, 2026-12-16, from this page's **own mo
 `template-2.png`, the user's `~/Downloads/Costa Rica/Template 1.png, Template 2.png`; slices in `templates/sections/`):
 the checklist's six parts (`products/motherpages-lunch/rules/lunch-mother-checklist.md`), the same design as Portugal,
 Mauritius, Czech Republic and Greece in a Costa Rican dress. No leadership page is read (`kti_mother` is not used).
-**Layout:** by default the newest signed-off layout A page (Czech Republic live 86, as Greece, Nigeria and Seychelles
-took it: section map question 1). **Look:** the mock-ups' own palette and type (product default 2).
+**Layout:** since Tweaks 1 (2026-12-16, user: *"Follow Columbia."*) Columbia's lunch page (its builder, in this page's
+colours); at Stage 2 it was layout A from Czech Republic live 86. **Look:** the mock-ups' own palette and type
+(product default 2).
 
 ## Feel (the mock-ups)
 Bright, airy "topic directory": a near-white page (`#F8FBFD`), **pale sky bands** (`#E1F2FB`) behind the area strip,
@@ -31,8 +32,9 @@ signed-off lunch layout takes them), with `green` and `pink` in place of Greece'
 
 | Name | Value (JSON) | What it is |
 |---|---|---|
-| `VARS` | `{"deep": "#002048", "navy": "#003060", "navy2": "#0F477E", "blue": "#0058B0", "orange": "#D87020", "orange2": "#A84E00", "gold": "#F0B810", "cream": "#FDF3DF", "sky": "#C0E2F8", "teal": "#007A86", "aqua": "#E1F2FB", "green": "#00806A", "pink": "#B8385A", "bg": "#F8FBFD", "band": "#F0F7FC", "band2": "#E1F2FB", "line": "#D6E4F0", "ink": "#040B28", "muted": "#3E4C64", "white": "#FFFFFF"}` | the page wrapper's colour variables |
-| `AREA` | `{"leadership": "#0058B0", "communication": "#0B6E99", "productivity": "#00806A", "business": "#0F477E", "learning": "#A84E00", "wellbeing": "#B8385A", "hr": "#8A6500", "sales": "#1F7A3D"}` | the 8 shown areas' colours (the mock-ups' blue, cyan, green-teal, navy, orange, pink, gold, and a rainforest green), each darkened until white text on it is ≥ 4.8:1 |
+| `VARS` | `{"deep": "#002048", "navy": "#003060", "navy2": "#0F477E", "green": "#0058B0", "green2": "#007A86", "amber": "#D87020", "amber2": "#A84E00", "tag": "#D87020", "gold": "#F0B810", "cream": "#F8FBFD", "band": "#E1F2FB", "band2": "#F0F7FC", "mint": "#E6F2FB", "line": "#D6E4F0", "ink": "#040B28", "muted": "#3E4C64", "white": "#FFFFFF", "bg": "#F8FBFD", "aqua": "#E1F2FB", "sky": "#C0E2F8", "blue": "#0058B0", "orange": "#D87020"}` | the page wrapper's colour variables, in the roles of Columbia's builder (Tweaks 1, 2026-12-16, user: "Follow Columbia"): `green` the primary accent (eyebrows on light grounds, the library count, magnifier, focus rings, badges' text) = royal blue · `green2` a second accent = teal · `amber` rules, step discs and icons = the mock-ups' orange · `amber2` small orange text · `tag` the tagline · `sky` the pale sky pill and the light accent on navy (contact icons) · `mint` pale sky badges and hovers · `band` the sky band · `bg` / `cream` the page |
+| `AREA` | `{"leadership": "#0058B0", "communication": "#0B6E99", "productivity": "#00806A", "business": "#0F477E", "learning": "#A84E00", "wellbeing": "#B8385A", "hr": "#8A6500", "sales": "#1F7A3D"}` | the old 8 areas' colours (kept for the facts and help icons' tones) (the mock-ups' blue, cyan, green-teal, navy, orange, pink, gold, and a rainforest green), each darkened until white text on it is ≥ 4.8:1 |
+| `AREAS` | `[["leadership", "Leadership", "summit", "#0058A0"], ["communication", "Communication", "chat", "#10A0E8"], ["feedback", "Feedback", "thumbs-up", "#E08818"], ["networking", "Networking", "network", "#0058A0"], ["productivity", "Productivity", "gears", "#08A890"], ["learning", "Learning", "book", "#10A0E8"], ["mindset", "Mindset", "mindset", "#28B8A0"], ["wellbeing", "Well-being", "flower", "#E07088"], ["hr", "HR & Workplace", "people", "#0058A0"], ["project", "Project Management", "kanban", "#10A0E8"], ["sales", "Sales", "column-chart", "#E08818"], ["compliance", "Compliance", "shield-check", "#28B8A0"], ["creativity", "Creativity", "bulb", "#E0A000"], ["technology", "Technology", "monitor", "#0058A0"], ["ai", "AI & Digital", "robot", "#10B0D0"], ["customer", "Customer Service", "headset", "#10B0D0"], ["finance", "Finance", "coins", "#E0A000"]]` | the **17 areas** the page shows since Tweaks 1 (2026-12-16, user: "Follow Columbia"), in the mock-up strip's order: catalogue key, label (the strip's words; "Project Management" for its "Project Mgmt"), Style D icon (the strip's glyphs: the summit flag, the gear, the lotus, the board, the AI chip as a robot), icon colour (the mock-ups' `ICON` set; gold darkened to `#E0A000`; icon fills and pill dots only, never text) |
 | `ICON` | `{"blue": "#0058A0", "cyan": "#10B0D0", "orange": "#E08818", "greenteal": "#08A890", "sky": "#10A0E8", "pink": "#E07088", "gold": "#F0B810", "teal": "#28B8A0"}` | the mock-ups' icon fills as drawn (icons only, never text) |
 | `FONTS` | `{"head": "Plus Jakarta Sans, Inter, system-ui, sans-serif", "body": "Inter, system-ui, sans-serif"}` | heading and body stacks |
 | `SHADOW` | `"0 6px 22px rgba(0,48,96,.08)"` | cards (the mock-ups'; the build keeps the signed-off layout's own shadow tokens) |
@@ -45,21 +47,29 @@ gold `#F0B810` 7.3:1. Navy on white 13.2:1, on the sky band 11.5:1, on the pale 
 white 7.0:1; muted `#3E4C64` on white 8.7:1, on the sky band 7.6:1; white on every `AREA` colour ≥ 4.9:1 (productivity
 `#00806A` 4.9, teal `#007A86` 5.1, the rest 5.3–9.5).
 
-## One row per section (the default layout: question 1, A = Czech Republic live 86 / Greece live 36)
+## One row per section (since Tweaks 1, 2026-12-16: Columbia's layout, user: "Follow Columbia")
 | Section | Look |
 |---|---|
-| Hero (+ area tiles) | navy (`deep` → `navy` → `navy2`, a faint sky glow), the pale sky pill "Lunch & Learn Topic Directory", white Plus Jakarta Sans 800 H1 with "in Costa Rica" and the tagline in light orange `#FFA54D`, a 2-line intro, search with a navy button, **Explore All Topics** in royal blue and **Request a Proposal** outlined white, the meta line (232 topics · 60–90 minutes · onsite or online), the photo IMG-01 the full hero height on the right, the 8 area tiles inside the hero as glass tiles with white glyphs on area-colour squares (flat) |
-| Library | sky panel (`#E1F2FB` → `#F0F7FC`), H2 "All Lunch & Learn Topics" heavy navy, one line, the light search card (Greece's: one pale field, navy magnifier, no count), area chips, 4 columns of fixed-size cards (the area's colour on the card's left edge, as the mock-up's coloured card edges), numbered pages |
-| Help cards | white, three cards, each a large Style D icon in the mock-up's colours (blue magnifier with gold books, blue gear with orange pencil, people with a chart), H3 and 2 lines; the centred royal-blue button **Explore Customised Corporate Training →** with the mock-up's orange spark strokes beside it |
-| Facts | navy band with the Arenal backdrop BG-02 fading in from the right, the pale sky pill, white heavy H2, an orange rule, the 7 items (icon in a pale tinted circle: sky, cream, mint, as drawn) and the 8 areas as frosted rows |
-| Get in Touch | sky panel: left the white form card ("Get in Touch" heavy navy, the orange short rule under it, form 11249, full-width navy submit, the privacy line without a link); right the light side card ("We're Here to Help", phone / email / website rows with tinted round icons as drawn, next steps, four real talks as chips) ending in a navy foot with the mock-up's growth bars (blue · teal · orange) |
+| Hero | the light page with a faint sky wash on the left, as the mock-up: the pale sky pill "Lunch & Learn Topic Directory" (navy text), the H1 in heavy navy with "in Costa Rica" on its own line, the orange tagline, the intro, **Explore All Topics** (navy) and **Request a Proposal** (outlined); no search (Columbia Tweaks 1); the photo IMG-01 on the right, fading into the page on its left and at its foot (U27) |
+| Area strip | a page-width white band under the hero, a 3px royal-blue-and-orange rule on top: the mock-up's **17 tiles** (a Style D icon on a tint square in the area's colour, the label), centred rows of 9 · 6 · 4 · 3; a tile sets the library (pressed again: All) |
+| Library | the sky band: eyebrow, H2 "All Lunch & Learn Topics **(232)**" (count in royal blue) with the short orange rule, one line; Qatar's family catalogue as Columbia: one white search field (royal-blue magnifier) with "Showing n–m of N" under it, the area pills (All + 17) in one sideways-scrolling row with arrows, fixed 216px talk cards (4 / 3 / 2 / 1 columns, banners royal blue / navy / orange / teal on pale sky or pale navy), **Pager B** (7 fixed number slots, the current page a navy disc) |
+| Help cards | three white cards, the middle one wider with the centred navy button **Explore Customised Corporate Training →**; icons blue magnifier, orange gears, teal people; no "Tailored to your team" pill |
+| Facts | navy band with the Arenal backdrop BG-02 fading in from the right: the pale sky pill "At a Glance", "230+ Topics. Countless Learning Possibilities.", the promo line, an orange rule, the six published facts, then **How a lunch talk works** (four numbered glass steps, orange discs) |
+| Get in Touch | the sky band: left the white form card ("Get in Touch", the orange rule, the intro, form 11249 with Name + Email in one row, the reply line); right the navy card (contact rows with pale sky icons, what happens next, four real talks as chips) ending in a 3px blue · teal · orange line (the mock-up's growth-bar colours; Columbia's hills are not taken) |
 | Footer | the site's own footer (Astra / Elementor `#colophon`, the global KTI footer) |
 
-## Section backgrounds (U37, U38: edge to edge, square)
-Hero navy (photo) · library sky · help white · facts navy (photo) · Get in Touch sky. Cards inside keep their corners.
+Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
 
-## Areas (the page shows 8; `talk-catalogue.md` keeps the 16)
-As Greece, Czech Republic and Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. It's too
-many."*): Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) ·
-Productivity & Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking &
-Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). 232 in all.
+## Section backgrounds (U37, U38: edge to edge, square)
+Hero light (photo) · area strip white · library sky · help light · facts navy (photo) · Get in Touch sky. Cards inside keep their corners.
+
+## Areas (the page shows all 17 since Tweaks 1; `AREAS` above)
+`talk-catalogue.md` holds the 17 (AI & Digital filled as Columbia's: 3 talks from Technology, 3 from Sales). Until
+Tweaks 1 the page merged 16 areas into 8 (Mauritius Tweaks 1: *"Please reduce. It's too many."*); the user's "Follow
+Columbia" brings Columbia's 17 (LUNCH-MOTHER-PAGE.md §3a: the user's own list wins).
+
+## Changed in review
+- **Tweaks 1 (2026-12-16, user: *"Follow Columbia."*):** the page is rebuilt on Columbia's builder (`build-page.py`;
+  Columbia draft 12875 sha d08f0edf4934e70a) in this page's colours: the light hero of the mock-ups (was the navy hero
+  of Czech live 86), the 17-tile area band, Qatar's library with Pager B, the facts steps, the navy side card. The old
+  `VARS` (Czech slot names) are replaced by Columbia's roles above.
