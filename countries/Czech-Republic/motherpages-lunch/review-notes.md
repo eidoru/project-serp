@@ -1,5 +1,43 @@
 # Czech Republic · Lunch mother page · review notes
 
+## Tweaks 5 (2026-12-16), live 86: Qatar's topics, Columbia's At a Glance · **8d5c588c → 7887e2a22b1dea82**
+User: *"Follow Qatar's implementation of its Lunch Talk Topics. Specifically the Category icons and its library.
+Afterwards, follow Columbia's implementation of its At a Glance section. Make sure the Category icons are in its own
+section and beautify them. Make sure they are also center aligned. And remove mlt-hmC from the hero since it is not
+needed."*
+
+Before the round: page 86 read **8d5c588cc263bcba** (modified 2026-12-15 08:15), not the last logged a9f225d1b3ae9804:
+a save outside this page's logs (the 12-15 sessions that used Czech live 86 as their layout A only read it). Worked from
+what was saved.
+
+1. **Category icons (Qatar's), a section of their own:** the 8 glass area cards in the hero → `section#mlt-areas` under
+   the hero: Qatar's 17 categories, labels and icons, as Columbia's polished tiles (beautified: gradient squircle, ring,
+   glow, lift on hover; chosen = solid colour + white icon), **centred** rows of 9 · 6 · 4 · 3, labels centred. A tile
+   sets the library's area and scrolls to it (tested: AI & Digital → 6 talks).
+2. **Library (Qatar's):** the family catalogue as Qatar draws it (Columbia's code, the same markup and script): search
+   field + "Showing n–m of N topics", sideways pill row with arrows, fixed 216px cards (red / navy / gold on pale rose or
+   sky), Pager B. The Tweaks 3/4 catalogue, the hidden directory and the promo tile are gone.
+   `talk-catalogue.md`: 16 → **17 areas** (AI & Digital = Qatar's 6: 3 from Technology, 3 from Sales).
+3. **At a Glance (Columbia's):** H2 "230+ Topics. Countless Learning Possibilities." + "Short sessions. Practical
+   ideas. Flexible delivery." (the promo tile's words), the profile grid kept, "How a lunch talk works": 4 numbered glass
+   steps (gold discs; the last: "A 30 to 120 minute session, onsite, virtual or blended, anywhere in Czech Republic") in
+   place of the 8 area rows.
+4. **Hero:** `ul.mlt-hmC` (the meta line) and its rules removed.
+
+How: `qatar-library.py` (saved page + Columbia's builder output → the new page; a record of the round, as Portugal's
+`columbia-library.py`): -192 old rules, +99 Columbia rules recoloured (green → red, amber → gold, mint → pale rose
+`#FBEDEF`, the band rule czblue + red). DOM trial in the page tab first, then `kti.elPut` (expectSha 8d5c588c, form
+9301), flushed. Checks: `check-page.py` OK; `kti.report` signed in: 1 H1, form 9301 + reCAPTCHA, og = hero; `layoutAt`
+clean at 320 / 375 / 768 / 1440 / 1920 (filters `.mlt-lvM__chips button` / `.mlt-lvM__grid > li`: one card size and
+place); 234 links: 69 timed out (522) under the parallel check, all 69 answer 200 one by one.
+
+Written down: `DESIGN.md` → Areas (17) and *Changed in review* → Tweaks 5; `talk-catalogue.md` (17 areas);
+`products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` → 3c (Czech Republic too, the band as its own `<section>`). Say "rule"
+to make anything else a rule.
+
+### Still open
+- Stage 4 (photos): IMG-01 hero and BG-02 facts backdrop, on your word (skipped 2026-12-14: "No image session").
+
 ## Tweaks 4 (2026-12-14), live 86 at **b9fb3f3140bb2f77**: library search bar options (nothing saved yet)
 User: *"Can you redesign the search bar in mlt-topics?"* A redesign item with no replacement named, so three options.
 Page 86 is live and the draft is trashed, so the options are **in the browser pane's page tab only** (DOM, not saved;

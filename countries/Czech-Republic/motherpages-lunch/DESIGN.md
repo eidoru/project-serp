@@ -68,7 +68,15 @@ pills).
 ## Section backgrounds (U37, U38: edge to edge, square)
 Hero navy · library cream · help white · facts navy (photo) · Get in Touch sky. Cards inside keep 14px corners.
 
-## Areas (the page shows 8; `talk-catalogue.md` keeps the 16)
+## Areas (the page shows all 17 since 2026-12-16, Tweaks 5: Qatar's; before, 8)
+Qatar's 17 (`countries/Qatar/motherpages-lunch/DESIGN.md` → Areas), one per catalogue area (`talk-catalogue.md`), on
+the category band, the library pills and cards; tones cycle the 8 `AREA` colours in this order (no two neighbours alike):
+Leadership (16, compass) · Communication (17, chat) · Feedback (8, dialogue) · Networking (21, network) · Productivity
+(18, hourglass) · Learning (25, book) · Mindset (19, mindset) · Well-being (19, heart) · HR & Workplace (24, people) ·
+Project Management (18, kanban) · Sales (11, chart) · Compliance (9, shield-check) · Creativity (8, bulb) · Technology
+(4, monitor) · AI & Digital (6, robot) · Customer Service (6, headset) · Finance (3, coins). 232 in all.
+
+### Before Tweaks 5: 8 areas
 As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. It's too many."*): Leadership &
 Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity & Time (18) ·
 Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) · Mindset &
@@ -129,3 +137,22 @@ Inter.
   corners, navy magnifier, a round ✕ while there is text) that turns white with a navy border on focus; on the right,
   the field spans the card; the match count is not shown (follow-up, user, 2026-12-14: screen readers
   still hear it). Enquiry form: Name and Email side by side whenever the form container is ≥420px wide (stacked on phones).
+- **Tweaks 5 (user, 2026-12-16; live 86):** *"Follow Qatar's implementation of its Lunch Talk Topics. Specifically the
+  Category icons and its library. Afterwards, follow Columbia's implementation of its At a Glance section. Make sure the
+  Category icons are in its own section and beautify them. Make sure they are also center aligned. And remove mlt-hmC
+  from the hero."* Made by `qatar-library.py` (a record of the round). **Hero:** pill, H1, tagline, intro, the two
+  buttons; no meta line (`mlt-hmC` and its rules gone), no area cards. **Category icons:** a **section of its own**
+  under the hero (`section#mlt-areas`, white, a 3px blue-and-red rule on top, a line under it): **Qatar's 17
+  categories** (its labels and Style D icons, *Areas* below) as Columbia's polished tiles (64px squircle, a soft
+  gradient of the area colour, thin ring, coloured glow; hover lifts; chosen = solid colour, white icon), centred rows of
+  9 · 6 · 4 · 3, labels centred under the tile, no count (the count in the `aria-label`); a tile sets the library's area
+  and scrolls to it. **Library:** Qatar's family catalogue (as Columbia carries it): white search field (red magnifier
+  and focus ring) with "Showing n–m of N topics" under it, the area pills in one sideways-scrolling row with arrow discs
+  (dot in the area colour, pale rose `#FBEDEF` count badge, the chosen pill navy), fixed 216px talk cards (4 / 3 / 2 / 1
+  columns) whose banners use the site palette (icon red / navy / gold on pale rose or sky, label red or navy),
+  **Pager B** (7 fixed number slots, the current page a navy disc), the H2 count "(232)" in red; the plain list
+  `ol.mlt-src` behind it. The Tweaks 3/4 catalogue (search card B, chips, numbered pages), the hidden directory and the
+  promo tile are gone. **At a Glance:** Columbia's: H2 "230+ Topics. Countless Learning Possibilities." with the line
+  "Short sessions. Practical ideas. Flexible delivery.", the profile grid kept, then "How a lunch talk works": four
+  numbered glass steps (gold number discs) in place of the 8 area rows. Report filters:
+  `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
