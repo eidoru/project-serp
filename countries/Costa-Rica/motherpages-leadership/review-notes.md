@@ -1,5 +1,22 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 2 · seven points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+Draft 11209 6739e9529fc8923a → 31ddacb824c47811 → **bd2938f4b21108a0** (the builder re-pasted: every change so far is in it);
+live 7330 untouched. `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1440 / 1920: clean; line counts measured at 1440
+and 1920.
+1. **Hero tiles** "Align to content width": the 4 tiles span the content width (1192px at 1440 and 1920), 2 × 2 below 900px.
+2. **§2 capability cards** "Description should be 2 lines only": Lead a Team "Delegate well and keep performance on track.",
+   Lead Change "Guide people through uncertainty and change."; every line box 2 lines high.
+3. **Centred rows** "All instances of this should be card bands": §6, §10, §14 (button to the Customized page) and §15 (new
+   button "Find the Right Facilitator" → Contact; with the hills) are card bands now. **Differs from U39** on purpose (user's
+   word, this page): bands in §3 · 6 · 9 · 10 · 13 · 14 · 15 · 20, so §9/§10 and §13/§14/§15 are neighbours.
+4. **§11 points** "2 line description only": the regional-facilitators line lengthened, the text column 50ch: all four 2 lines.
+5. **§17 pill** "anchor it to the top left corner for all cards": absolute, 18px from the top, 20px from the left.
+6. **§19 related** "2 line descriptions. Move the arrow to vertical align": six shorter lines (2 lines each), the arrow centred.
+7. **CTA** "Too big. Let's try to left align the CTA, and a fade and show the image on the right": the eyebrow 12.5px (an
+   18px paragraph rule had reached it); the copy left; BG-01 on the right half fading into the deep green (U27), no overlay;
+   the service points 2 × 2 under a hairline (one column below 1150px: at 768 two columns overflowed).
+
 ## Tweaks 1 · §2 after Qatar's (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 User: *"I don't like the look and layout of Why Leadership Training. Just refer to how Qatar does it"*. Draft 11209
 37df081ac4b699e4 → **6739e9529fc8923a** (the builder re-pasted: no tweaks on the page before this one); live 7330 untouched.

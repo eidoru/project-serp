@@ -21,7 +21,7 @@ slices in `templates/sections/`). The current look only.
 - **Cards:** white, 12–14px corners, soft shadow, coloured tag pills in solid accent with white capitals (FOUNDATION,
   COMMUNICATION, START, MANAGE…), the multi-colour icon set (green · blue · orange · purple · magenta) of the mock-ups.
 - **Icons:** SVG Style D (`shared/icons/`, `kti_cardart.py`), each drawn for its own topic, in the five accents.
-- **Card bands (§3, §9, §13, §15, §20; U38, U39 spread them):** pale-mint strips on the content width, 16px corners,
+- **Card bands (§3, §6, §9, §10, §13, §14, §15, §20; user, Tweaks 2 2026-12-16: every centred row a band, an exception to U39 on this page):** pale-mint strips on the content width, 16px corners,
   a green line icon, a bold title, one line, a deep-green button on the right; §9's carries the green-hills edge.
 - **Tables (§7, §13):** deep-green head (`#036149`), §7's course columns each in its accent (green · blue · orange ·
   purple), pale row tints; stacked cards on phones.
@@ -59,7 +59,7 @@ slices in `templates/sections/`). The current look only.
 | 18 insights | 6-s03 | 5 tinted cards in a row (mint · blue · cream · lilac · blush): icon, title, line |
 | 19 related | 7-s01 | 6 link cards 3 × 2: tinted icon tile left, title, line, coloured arrow |
 | 20 FAQ | 7-s02 | the starter's two columns of five, the mock-up's 4 coloured group heads setting the order; band "Still have a question?" |
-| 21 CTA | 7-s03 | deep-green band over BG-01, centred H2, line, 2 buttons, 4 service points |
+| 21 CTA | Tweaks 2 (user) | deep green, the copy left (small yellow eyebrow, H2, line, white + outline buttons, 4 service points 2 × 2), BG-01 on the right half fading into the green |
 | footer | — | the site's own footer (the global KTI footer, `DOMAIN.md` → Notes) |
 
 ## Palette (sampled 2026-12-16)
