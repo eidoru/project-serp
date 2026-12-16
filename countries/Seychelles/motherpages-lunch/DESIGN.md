@@ -18,7 +18,8 @@ Czech Republic live 86 (the same 232 talks). Live 277 keeps the look below until
 sections *Look* and *Build values* describe nothing on the site and `build-page.py` is history (never re-paste it).
 - **Parts:** hero (flat plum `#2D1B3D`, mango pill, H1 with "in Seychelles" and the tagline in mango, intro, no search (the
   library has it; removed 2026-12-16), **Browse All Talks** solid hibiscus · **Help Me Choose a Talk** outline → `#mlt-enquire`, 3 fact
-  chips, photo 12317 on the right at `62% 40%`, the **17 area tiles** under it) · the library (light search card, area pills
+  chips, photo 12317 on the right at `62% 40%`) · the **17 area tiles** in their own page-width white band
+  `#mlt-areas` (Tweaks 6 follow-up: a 3px hibiscus-and-mango rule on top, light tiles; no longer inside the hero) · the library (light search card, area pills
   with counts in one sideways-scrolling row with arrow discs, four-column cards of one fixed size, numbered pages; no promo
   card since Tweaks 6) · 3 help cards (the outer two → `#mlt-enquire`; the middle → the Customized page) · facts band
   "At a Glance" over photo 12318 (**Columbia's**, Tweaks 6: H2 "230+ Topics. Countless Learning Possibilities." + a line,
@@ -37,8 +38,9 @@ sections *Look* and *Build values* describe nothing on the site and `build-page.
   Project Management 18 · Sales 11 · Compliance 9 · Creativity 8 · Technology 4 · AI & Digital 6 · Customer Service 6 · Finance 3.
   Tones in turn (no two neighbours alike in rows of 9): hibiscus `#B12F67` · indigo `#4A4FC7` · cinnamon `#8A4B2A` · granite
   `#5A6470` · amber `#965400` · ocean `#1D68A0` · orchid `#7A3E8E` · palm `#2A7348` (each ≥ 4.5:1 as text on the library tint).
-  **Hero tiles** (`ul.mlt-ac17`): centred rows of 9 · 6 (≤ 1100px of page) · 4 (≤ 767) · 3 (≤ 480), no count; the tile look
-  stays this page's: dark glass, a solid area-colour icon tile with the Style D glyph in white, a colour foot line.
+  **Hero tiles** (`ul.mlt-ac17`): centred rows of 9 · 6 (≤ 1100px of page) · 4 (≤ 767) · 3 (≤ 480), no count; the tiles white
+  cards (1px `#EBD7E0` line, soft shadow, a colour foot line, plum label) with a solid area-colour icon tile, the Style D
+  glyph in white.
   The card labels and pills use the short label. Before (Tweaks 5): Czech Republic's 8 merged areas.
 - **Type:** Plus Jakarta Sans 700/800 heads, Inter text.
 - **Report filters:** `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
