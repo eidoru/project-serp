@@ -28,5 +28,36 @@ hill's crest), brighter greens (hill `#4E9C72` / `#83BA9C`).
 | Get in Touch | T2 s03 | **matches:** form card left with "Get in Touch", the amber rule, a full-width navy submit; the help card right with phone, email, website and a green hill at its foot · **differs on purpose:** our form 12858 (Name · Email · Contact Number · Message · Consent · reCAPTCHA) for the mock-up's fields; the navy card (layout A) for the white panel with the bar chart and KTI mark; the 3 badges dropped (as Mauritius); the website row says columbia.knowlesti.com, not www.knowlesti.sg |
 
 **Still open** (each with its default, from the section map; a sign-off accepts them): 1 layout A · 2 no country layer ·
-3 H1 "… in Columbia" · 4 no download, Request a Proposal · 5 eight areas · 6 published facts · 7 navy-led with amber ·
+3 H1 "… in Columbia" · 4 no download, Request a Proposal · 5 answered 2026-12-16: all 17 · 6 published facts · 7 navy-led with amber ·
 8 form 12858 · 9 no FAQ · 10 stand-ins 9865 / 9915 · 11 no prices · 12 no map.
+
+## Follow-up · 2026-12-16 (same session; draft 12875 a2a6cfba584056e3 → 926c83295797ad08)
+User: *"Library must be based on Qatar Lunch Talks Topics"*; asked which areas and which pager (Qatar's pager pick was
+open on its draft when asked; Qatar has since kept B): *"17 areas, whole page"* · *"B · minimal numbers"*.
+- **Library** = Qatar's family catalogue (`countries/Qatar/motherpages-lunch/build-page.py` §3, as committed in d742050):
+  eyebrow, H2 "All Lunch & Learn Topics **(232)**" (the count in green) with the amber rule; one white search field
+  (green magnifier and focus ring) with "Showing n–m of N topics" under it; the area pills (All + 17, dot in the area
+  colour, count in a mint badge, the chosen one navy) in **one row that scrolls sideways** with arrows and edge fades;
+  fixed-size talk cards (216 px; 4 / 3 / 2 / 1 columns; 12 a page, 6 under 700 px) with banners in the site palette
+  (green / navy / amber icons on mint or pale navy, labels green or navy), not the area colours; **Pager B** (arrows and
+  7 fixed number slots, the current page a navy disc, no "Page n of N"); every talk also as a plain hidden list
+  (`ol.mlt-src`) for search engines and no-script. The reference's directory list, its 8 area buttons and their CSS
+  are gone (26 rules dropped).
+- **17 areas on the whole page** (as Qatar's Tweaks 3): `talk-catalogue.md` now 17 areas (AI & Digital = Qatar's 6:
+  Digital Citizenship, Social Media in the Workplace, Social Media Marketing from Technology; Internet Marketing
+  Fundamentals, Managing Your Online Reputation, Prospecting and Lead Generation SEO Strategies from Sales). The hero's 8
+  area cards → **the mock-up's own strip**: 17 tiles (icon on a tint square, the label, no count) on one white panel,
+  centred rows of 9 (6 · 4 · 3 on smaller pages), the chosen tile tinted with a foot line; the facts band's topic list
+  17 glass rows in 2 columns. One area for the whole page: a tile, a facts row or a pill sets the library (a pressed
+  tile clicked again goes back to All); a search goes back to All. Icons: the mock-up strip's glyphs (`DESIGN.md` → AREAS).
+- **Hero search** keeps its suggestions (areas, talks, "See all n results"); a pick or Enter now fills the library's
+  search; Try chips the same.
+- Meta description "… in **17** areas …" (Yoast, `kti.seoMeta`).
+- **Check** (signed in, the draft): `check-page.py` OK; `kti.layoutAt` clean at 320 / 375 / 768 / 1440 / 1905 with the
+  pill filter (`{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`); `tinyText` counts the cards' 11 px
+  area labels (Qatar's own size; not a flagged problem). By hand: AI & Digital pill → its 6 talks; hero tile HR &
+  Workplace → 24 and pressed, clicked again → All; facts row Finance → 3; hero search "negotiat" → 2 in the library;
+  no-match line and reset; last page 229–232; every card one height (216 px), new tab; no console errors. Live 595
+  untouched (rawSha 3dbcec4d91596b6b).
+- **Unsure, kept one-off** (say "rule" to make it one): that the next layout A domain starts its library from Qatar's
+  catalogue with all 17 areas.

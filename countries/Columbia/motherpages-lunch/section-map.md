@@ -18,7 +18,7 @@ Booking … email" line and its two WPForms forms (607 download, 609 contact) ar
 - H1: Lunch & Learn Talks in Columbia
 - SEO title: Lunch & Learn Talks in Columbia
 - Keyphrase: lunch talks in Columbia
-- Meta description: Lunch talks in Columbia: 232 practical lunch & learn topics in 8 areas, 60-minute sessions, onsite or online, tailored to your team. (132 characters)
+- Meta description: Lunch talks in Columbia: 232 practical lunch & learn topics in 17 areas, 60-minute sessions, onsite or online, tailored to your team. (133 characters; "8 areas" until 2026-12-16)
 - Breadcrumb title: Lunch & Learn Talks in Columbia
 
 At the push the live page keeps its title ("Lunch Talks"), slug and Yoast title (empty now: the site default "Lunch Talks
@@ -56,7 +56,7 @@ At the push the live page keeps its title ("Lunch Talks"), slug and Yoast title 
    breadcrumb follow it. Running text says "Colombia" (the country) either way, as the leadership draft does.
 4. **"Download Topic List":** dropped, the second button is **Request a Proposal** (default: no file) · or you supply a
    PDF.
-5. **Areas:** **8** merged areas (default, as Greece) · or all of the mock-ups' areas (16 with talks; AI & Digital has
+5. **Areas:** → **all 17** on the whole page and Qatar's library with Pager B (user, 2026-12-16: *"Library must be based on Qatar Lunch Talks Topics"*, then "17 areas, whole page", "B · minimal numbers"; rows 2–3 below are the first build). Was: **8** merged areas (default, as Greece) · or all of the mock-ups' areas (16 with talks; AI & Digital has
    none unless it takes Qatar's 6 talks from Technology and Sales, as Qatar Tweaks 3).
 6. **Facts:** "60 mins" (the hub) for "30–120 mins"; "38 Cities Across Colombia" and "1 working day reply" for the
    unpublished "500+ Organisations" and "50,000+ Professionals" (default) · or real figures you send.

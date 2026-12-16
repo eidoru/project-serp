@@ -31,6 +31,7 @@ Measured with `pick-colours.py` on the whole mock-ups (`#FCFAF9` 71 %, `#F2EFE5`
 |---|---|---|
 | `VARS` | `{"deep": "#061E3C", "navy": "#0B2A48", "navy2": "#12304E", "green": "#0C6642", "green2": "#127254", "hill": "#4E9C72", "amber": "#E49000", "amber2": "#9A5F0A", "tag": "#C07818", "cream": "#FCFAF9", "band": "#F2EFE5", "band2": "#E4EBFB", "mint": "#E3F2EA", "line": "#E2DED4", "ink": "#061E3C", "muted": "#46536A", "white": "#FFFFFF", "bg": "#FCFAF9", "aqua": "#F2EFE5", "sky": "#E49000", "blue": "#0C6642", "orange": "#C07818"}` | the page wrapper's colour variables; the last five are the roles the signed-off layout A stylesheet reads (Stage 2, 2026-12-16): `bg` page = cream, `aqua` hover wash = warm band, `sky` the light accent on navy (eyebrows, step numbers, chip icons, hover) = amber, `blue` focus rings and small links = green, `orange` the tagline = the tagline amber |
 | `AREA` | `{"leadership": "#007242", "communication": "#EA9600", "productivity": "#005AB4", "project": "#127E00", "learning": "#06907E", "wellbeing": "#F03C8A", "hr": "#7818C0", "sales": "#D23036"}` | the 8 shown areas' icon colours (the mock-ups' strip: leadership green, communication orange, productivity blue, project green, learning teal, well-being pink, compliance purple, sales red); icon fills only, never text |
+| `AREAS` | `[["leadership", "Leadership", "people", "#007242"], ["communication", "Communication", "chat", "#EA9600"], ["feedback", "Feedback", "thumbs-up", "#D23036"], ["networking", "Networking", "network", "#7818C0"], ["productivity", "Productivity", "column-chart", "#005AB4"], ["learning", "Learning", "book", "#06907E"], ["mindset", "Mindset", "mindset", "#EA9600"], ["wellbeing", "Well-being", "heart", "#F03C8A"], ["hr", "HR & Workplace", "briefcase", "#005AB4"], ["project", "Project Management", "org-chart", "#127E00"], ["sales", "Sales", "target", "#D23036"], ["compliance", "Compliance", "shield-check", "#7818C0"], ["creativity", "Creativity", "bulb", "#E49000"], ["technology", "Technology", "monitor", "#005AB4"], ["ai", "AI & Digital", "robot", "#06907E"], ["customer", "Customer Service", "headset", "#F03C8A"], ["finance", "Finance", "coins", "#007242"]]` | the **17 areas** the page shows since 2026-12-16 (user: *"Library must be based on Qatar Lunch Talks Topics"*, then "17 areas, whole page"), in the mock-up strip's order: catalogue key, label (the strip's words; "Project Management" for its "Project Mgmt"), Style D icon (the mock-up's glyphs), icon colour (the strip's, from the palette; icon fills and pill dots only, never text) |
 | `PILL` | `["#0C6642", "#9A5F0A", "#B4232A", "#7818C0", "#005AB4", "#047A6A", "#C2185B"]` | chips / number chips with white 12px bold text (all ≥ 4.5:1 with white: 7.0, 5.2, 6.5, 7.8, 6.7, 5.3, 5.9) |
 | `FONTS` | `{"head": "Plus Jakarta Sans, Inter, system-ui, sans-serif", "body": "Inter, system-ui, sans-serif"}` | heading and body stacks |
 | `SHADOW` | `"0 6px 22px rgba(6,30,60,.08)"` | cards (the mock-ups'; the build keeps the signed-off layout's own shadow tokens) |
@@ -73,7 +74,17 @@ Hero cream · library warm band · help cream · facts navy (photo) · Get in To
 
 ## Areas (the page shows 8; `talk-catalogue.md` keeps the 16)
 As Mauritius's `GROUPS` (user, Mauritius Tweaks 1, 2026-12-08: *"Please reduce. It's too many."*), Czech Republic and
-Greece: Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) ·
+Greece **(until 2026-12-16; since then all 17, `AREAS` above and *Changed in review*)**: Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) ·
 Productivity & Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking &
 Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer Service (20). 232 in all
 (section map question 5).
+
+## Changed in review
+- **2026-12-16 (user: *"Library must be based on Qatar Lunch Talks Topics"*; "17 areas, whole page"; "B · minimal numbers"):**
+  the **library** is Qatar's family catalogue in this page's colours: white search field (green magnifier and focus
+  ring) with the count under it, the area pills in one sideways-scrolling row with arrows (dot in the area colour, mint
+  count badge, the chosen pill navy), fixed 216 px talk cards (4 / 3 / 2 / 1 columns; banners green / navy / amber on
+  mint `#E3F2EA` or pale navy `#E8EEF6`, labels green or navy), **Pager B** (7 fixed slots, the current page a navy
+  disc), the H2 count "(232)" in green. The **hero's area cards** are the mock-up's strip: 17 tiles (icon on a tint
+  square in the area colour, label, no count) on a white panel, rows of 9 · 6 · 4 · 3. The **facts** list the 17 areas
+  as glass rows in 2 columns. Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
