@@ -54,6 +54,11 @@ lists what to read. This file holds only what is special to the corporate mother
   fonts link and page script, `ml-` → `mc-`), the leadership builder as the markup reference, one Code Block, the in-page
   footer: `countries/Qatar/motherpages-corporate/build-page.py`. `job.py` points to the
   reference file when one exists.
+  **A reference file goes stale** when the leadership page is tweaked after it was saved (Columbia, 2026-12-16: its
+  Tweaks 7 phone fix, `.elementor-widget-html:has(.ml-page){width:100%}`, came later, and the pushed corporate hub showed
+  ~37,000px of blank space under the CTA on phones until the post-push check): at Stage 2 compare the leadership page's
+  live sha with the one in the reference file's header; if they differ, carry the later leadership fixes into `OWN` (or
+  refresh the file on the user's word) and say so in the report.
 - So the order on a new domain is: **the leadership page first** (its look settled and signed off), then this page. If a
   domain has no leadership page, the leadership starter's look (Nigeria's, recoloured by its starter's palette mapping)
   is used and the Intake report says so.

@@ -588,6 +588,13 @@ OWN = r"""
 .mc-page .mc-relb small{font-size:14.5px;line-height:1.5;color:var(--mut)}
 .mc-page .mc-relb .mc-rel__go{flex:none;margin-top:2px}
 @container (max-width:1000px){.mc-page .mc-relb b{min-height:0}}
+/* phones (2026-12-16, after the push): the leadership page's Tweaks 7 fix, made after reference-8495.html was saved: Elementor's
+   HTML widget at full width (without it phones showed ~37,000px of blank space under the CTA), the CTA copy full width and its
+   buttons wrapping, the §2 link inline */
+.elementor-widget-html:has(.mc-page){width:100%}
+.mc-page .mc-more .mc-link{display:inline;line-height:1.5}
+.mc-page .mc-more .mc-link svg{display:inline-block;vertical-align:-3px;margin-left:8px}
+@container (max-width:767px){.mc-page .mc-cta__copy{max-width:none}.mc-page .mc-cta .mc-btn{white-space:normal;text-align:center}}
 """
 for k, v in {"@KCA@": ca.css(".mc-page"), "@PICK2@": DIR["pick2"], "@PICK@": DIR["pick"], "@NUM@": DIR["num"], "@PILL@": DIR["pill"], "@LINE@": DIR["line"], "@ROWS@": str(ROWS)}.items():
     OWN = OWN.replace(k, v)
@@ -595,7 +602,7 @@ assert "@" not in re.sub(r"@container|@media", "", OWN), "a mark left in OWN"
 # Mauritius' lesson: no own class may reuse a leadership class name (the leadership layer arrives as mc-)
 _own = set(re.findall(r"\.mc-([\w-]+)", OWN)) - {"page"}
 _lead = set(re.findall(r"\.mc-([\w-]+)", REFCSS))
-OVERRIDES = {"chip", "ico", "cmp", "skill", "head", "ins", "rel", "rel__go",   # leadership parts this layer restyles on purpose
+OVERRIDES = {"chip", "ico", "cmp", "skill", "head", "ins", "rel", "rel__go", "more", "link", "cta__copy", "cta", "btn",   # leadership parts this layer restyles on purpose
              "hero", "hero__band", "hero__clip", "hero__copy", "hero__fw", "hero__in", "hero__layer", "hero__line", "hero__panel", "hero__ph"}
 _reused = sorted(c for c in _own - OVERRIDES if c in _lead)
 assert not _reused, f"own classes that the leadership stylesheet already has: {_reused}"
