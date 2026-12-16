@@ -1,0 +1,6 @@
+# Columbia · Corporate mother page · audit log
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-12-16 | 0 | Product set up (session *MP Corporate Training · 1 Intake*; `/motherpages-corporate Columbia`): `add-product corporate`; kti-browser 2026-12-14a already on the site (bridge on 8767: 8765 held by another chat); live hub **58** (classic content, not Elementor: 14 H4 headings, 281 listings, 238 revisions, rawSha 52bbfeeffe020834); `hub-catalogue.py` → `course-catalogue.md` (280 courses, 14 categories; Greece's names and lines; Tab = the unused old toggle's 9021…90214; 2 listings the parse missed fixed by hand: Cloud Computing, Encouraging Learning in the Workplace); 280/280 links 200 with content (curl, 13 redirecting links listed at their final URL); no form (the leadership page has none), no map; `check` exits 0 | nothing |
+| 2 | 2026-12-16 | 1 | Intake: hub 58 backed up → `live-page.json` (file sha c01c3cf642bc769b; live rawSha **52bbfeeffe020834**, untouched); the leadership page's widget as served on live 8495 (= its builder's output) → `motherpages-leadership/reference-8495.html` (file sha db08c76d987400be); `DESIGN.md`, `section-map.md` (21 sections, SEO, 3 photo slots: stand-ins 9870 / 9868 / 9869, 11 open questions) | nothing |
