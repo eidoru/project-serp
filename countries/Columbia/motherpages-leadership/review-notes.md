@@ -12,6 +12,12 @@ draft's description and keyphrase · 11 catalogue → the 5 areas (9 · 8 · 10 
 12 enquiry buttons → the Contact page, new tab · 13 draft → 12713 as created. Stand-ins → kept until Stage 4 (3 slots:
 IMG-01 hero 9913, IMG-02 §11 9909, IMG-06 CTA 9906; IMG-03…05 and BG-01 were dropped in Tweaks 2 and 3).
 
+Stage 4 instruction: 2026-12-16 (user: "Photos first but make sure ChatGPT is the one to describe the photos, just give it
+the specs"): `image-prompts.md` gives ChatGPT the **specs only** for each slot (file name, slot, size and ratio, where it
+sits on the page and what the section is about, the photo rules: medium shots, faces large, no writing on boards or
+screens, a Colombian workplace, no logos), and asks ChatGPT to compose and describe the scene itself; the agent writes
+no scene descriptions. One-off for this page unless the user says "rule". Push after the photos.
+
 ## Rounds (all in the session *MP Leadership Training · 2 Build + review*, 2026-12-16)
 Details per round: `audit-log.md` rows 5–10.
 - **Tweaks 1** (sha 331f11cd3da44063): hero edge as drawn, Qatar's fact strip, §2 in Qatar's layout.
