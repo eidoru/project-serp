@@ -501,3 +501,10 @@ section. You may steal from Qatar for inspiration."*
   saved): **1** arrows + always 7 equal number slots · **2** arrows + 9 dot slots, the dots sliding under a fixed window ·
   **3** arrows + a fixed track with a tangerine position bar, "Talks 109–120 of 231" under it. Widths measured on pages
   1, 2, 5, 10, 16, 19, 20: 420 / 266 / 364px every time. Waiting for the pick.
+- **Picked: "Pager 2"** (2026-12-16): in the library's own script (`renderM`), the pager is now two midnight arrow circles
+  (tangerine on hover, pale when disabled) around a window of at most 9 dot slots (18px each): the dots slide under it with
+  the page (the current one tangerine with a soft ring), the end dots shrink when more pages lie beyond, dots out of the
+  window are skipped by Tab; no "Page n of N" line. The script's click handler (`data-p`) is unchanged. One `kti.edit`
+  (`t5-pager.py`: the script block + CSS), ba9c20886fcb718c → **25683dcea907a814**, flushed. `kti.layoutAt` (signed in,
+  320 / 375 / 768 / 1440 / 1920): clean. Hand checks: All = 20 pages, width 270px on pages 1, 7 and 20 (Prev disabled on
+  1, Next on 20, page 20 = 3 cards); Leadership = 2 pages, 144px; no page line.

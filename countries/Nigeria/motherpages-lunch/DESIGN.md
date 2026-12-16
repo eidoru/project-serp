@@ -46,8 +46,8 @@ that paste, never re-run over tweaks); `build-page.py` is the old leadership-bas
   area cards as glass tiles under it · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
   area control in one rounded white bar (Tweaks 5 follow-up: the search left, a cream capsule
   with a grid icon, the area and its count that opens a white list with a colour bar per area, the chosen one midnight;
-  the 9 pills hidden as the script's state), four-column talk cards of one fixed size with a tinted head, numbered
-  pages) · **help cards** (3; the middle one → the Customized page; the others → `#mlt-enquire`) · **facts band** (midnight
+  the 9 pills hidden as the script's state; 28px under it), four-column talk cards of one fixed size with a tinted head; the pager
+  = arrows around a fixed window of 9 sliding dots, no "Page n of N": Pager 2, 2026-12-16) · **help cards** (3; the middle one → the Customized page; the others → `#mlt-enquire`) · **facts band** (midnight
   over the skyline stand-in, "At a Glance", 6 facts, the 8 areas) · **Get in Touch** (Tweaks 5 follow-up: Qatar's section
   in theme A: warm sand panel, form card with 3 badges and form 11887; side card `aside.mlt-es` with a midnight head,
   email + website tiles, 3 tangerine steps on a dashed line, trust line, motto on a tangerine tint) · the site footer.
