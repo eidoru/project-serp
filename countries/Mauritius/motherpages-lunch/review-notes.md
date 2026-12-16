@@ -378,3 +378,9 @@ clicked again → All); the hero search and Try chips fill the library's search.
   block with `overflow-wrap:normal` (`kti.edit`, flushed).
 - **Check** (live): `kti.layoutAt` 5 widths clean with the pill filter (768 the footer as before); looked at 1440 and 375.
   Written down: `DESIGN.md` → Changed in review. One-off.
+
+**Follow-up 3 (user, 2026-12-16, the hero copy marked: *"Remove the search bar since the next section has it already"*;
+335f5ce8571d8d9a → 9643f8c85fb70c09):** the hero's search field, its suggestion list and the "Try:" row are gone (as
+Columbia's Tweaks 1), with their 22 CSS rules and the suggestion script; the two buttons sit 28px under the intro. The
+library's own search is the only one. Check (live): 5 widths clean with the pill filter (768 the footer as before); the
+Sales tile → 11, the library search → 2, no console errors; looked at 1440. One-off.

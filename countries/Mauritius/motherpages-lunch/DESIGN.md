@@ -130,3 +130,5 @@ green, orange, sky, pink, teal, gold (icons only, never text).
   a line and soft shadow under it, eyebrow "Browse by topic area", tiles in rows of 9 · 6 · 4 · 3 with the icons on one
   line, 60px gradient icon squares that lift on hover); the hero's foot 56px (32px on phones), no overlap with the
   photo. **At a Glance steps:** one height for all four, text at most 2 lines.
+- **Follow-up 3:** the **hero has no search** (field, suggestions and Try row removed: the library has its own); the
+  buttons 28px under the intro.
