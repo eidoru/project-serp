@@ -41,8 +41,8 @@ User, 2026-12-16: *"The webpage still follows the outdated sectionings. Apply th
 signed-off lunch page (live 86, b9fb3f31: the Mauritius layout after review) converted by `from-czech.py` (a record of
 that paste, never re-run over tweaks); `build-page.py` is the old leadership-based builder, kept for the record only.
 - **Sections:** hero (midnight, photo right edge, sunflower pill, H1 with "in Nigeria" in sunflower, tagline, intro,
-  **Browse All Talks** · **Help Me Choose a Talk** → `#mlt-enquire`, a rule and 4 facts in 2 × 2 with sunflower icons
-  and figures, no search since the Tweaks 5 follow-up: Qatar's Option A) with the 8
+  **Browse All Talks** · **Help Me Choose a Talk** → `#mlt-enquire`; no search and no facts row under the buttons:
+  both removed in the Tweaks 5 follow-ups, user 2026-12-16) with the 8
   area cards as glass tiles under it · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
   full-width field and no count, area filter chips, four-column talk cards of one fixed size with a tinted head, numbered
   pages) · **help cards** (3; the middle one → the Customized page; the others → `#mlt-enquire`) · **facts band** (midnight

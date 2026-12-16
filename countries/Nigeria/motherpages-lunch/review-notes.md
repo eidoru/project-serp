@@ -472,3 +472,6 @@ section. You may steal from Qatar for inspiration."*
 - **Check** (`kti.layoutAt`, signed in, 320 / 375 / 768 / 1440 / 1920): clean, one H1. Seen at 1440: hero (buttons, facts row), the form with reCAPTCHA, card 888px = side card 888px.
 - **Decision recorded:** the 2026-12-04 "Remove all enquiry sections" no longer holds for this page (`DOMAIN.md` → Enquiry form ID 11887); the Nigeria leadership and corporate hubs still have none.
 - **Where the lessons went:** this page's look → `DESIGN.md`. One-off otherwise. Qatar and now Nigeria both dropped the hero search for the library's: say "rule" to drop it from the checklist (§1) for every lunch hub.
+- **Second follow-up (user: "Can you remove mlt-hfacts?"):** the hero's 2 × 2 facts row and its CSS are gone; the hero
+  copy now ends with the two buttons. One `kti.edit` (find strings read from the saved page), 8dcfaed1726f6a6c →
+  **3091fa7350e9693a**, flushed.
