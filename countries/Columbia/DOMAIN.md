@@ -77,7 +77,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft 12713, in review) |
+| Status | signed off 2026-12-16 (draft 12713, sha 604cea1f33cceb01; not pushed; Stage 4 photos next) |
 | Page title (= H1) | Leadership Training Courses in Columbia |
 | Live page URL | https://columbia.knowlesti.com/leadership-training-courses-in-columbia/ |
 | Live post ID | **8495** (publish, title "Leadership Training Courses in Columbia", template default, parent 0, no featured image, modified 2025-09-01, 142 revisions, rawSha `e19f7bcd22074c56`, `_elementor_data` sha `fb1cb6c6c856eb9d` (29,859 chars); read 2026-12-16); never edited until the user says "push to live" |
