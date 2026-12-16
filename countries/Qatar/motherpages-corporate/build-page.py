@@ -259,13 +259,13 @@ sec("catalogue", head("Our complete course list", f"All {N} corporate training c
     + f'''<div class="mc-dir"><ul class="mc-side" aria-label="Course categories">{side}</ul>
 <div class="mc-listwrap"><ol class="mc-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{"".join(crows)}</ol>
 <p class="mc-empty" hidden>No course matches your search. <button type="button" class="mc-reset">Show all {N} courses</button></p></div>
-<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pgprev" aria-label="Previous courses" disabled>{LI("left", 22)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pgnext" aria-label="Next courses">{LI("arrow", 22)}</button></div></div></div>''',
+<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-dcount">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pgprev" aria-label="Previous courses" disabled>{LI("left", 22)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pgnext" aria-label="Next courses">{LI("arrow", 22)}</button></div></div></div>''',
     "mc-section mc-band-grey")
 
 # ================================================================ §6 PATHWAYS (the audience cards with three numbered courses; no photo, no level legend) + the band
-paths = [("id-badge", "maroon", "Core skills", "Every employee", "Strong foundations for everyday work.",
+paths = [("id-badge", "maroon", "Core skills", "Every employee", "Strong everyday foundations.",
           "For new starters, support staff and specialists in every function.", ["Active Listening", "Business Etiquette", "Goal Setting Skills"]),
-         ("people", "blue", "Team skills", "Teams & front-line staff", "Work better together and serve customers well.",
+         ("people", "blue", "Team skills", "Teams & front-line staff", "Better teamwork and service.",
           "For teams in the office, on the floor or online, and the people who serve customers.", ["Team Building", "Resolving Team Conflict", "Delivering Service Excellence"]),
          ("crown", "green", "Leadership", "Managers & leaders", "Lead people and steer change.",
           "For supervisors, managers and heads of department who lead people and performance.", ["Transforming a Manager to Leader", "Performance Management", "Leading Effective Change"])]
@@ -718,6 +718,11 @@ OWN = r"""
 .mc-page .mc-fg--plain>.mc-faq:last-child{border-bottom:1px solid #DCDDE5}
 /* §14 the five ways: every description on two lines (Tweaks 5, user: "2 line description only on each"): a 20ch measure, balanced */
 .mc-page .mc-ways span{max-width:20ch;text-wrap:balance}
+/* Tweaks 6 (user, 2026-12-16): §4 "View Course" on the right of the card foot; §5 the count in the status line as its text
+   (it had the leadership area-count pill's class .mc-count: 13px, padded, hidden on phones → own name .mc-dcount); §6 the
+   pathway promises on one line (shortened) */
+.mc-page .mc-fc .mc-fc__f .mc-go{align-self:flex-end}
+.mc-page .mc-dcount{font-weight:700;color:var(--n)}
 @container (max-width:480px){.mc-page .mc-ways{grid-template-columns:minmax(0,1fr)}.mc-page .mc-ways li,.mc-page .mc-ways li:nth-child(n){border-left:0}.mc-page .mc-ways li+li{padding-top:16px;border-top:1px solid var(--line)}}
 /* §21 the 8-point star pattern fades out before the photo (Tweaks 5, user: "should fade out to the image") */
 .mc-page .mc-cta::before{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.2) 46%,transparent 54%);mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.2) 46%,transparent 54%)}
@@ -740,7 +745,7 @@ if(window.mcDirInit)return;window.mcDirInit=1;
 var sec=document.getElementById('mc-catalogue'),list=sec&&sec.querySelector('.mc-list');if(!list)return;
 var ROWS=+list.getAttribute('data-rows')||8,GAP=10;
 var items=[].slice.call(list.children),btns=[].slice.call(sec.querySelectorAll('.mc-fb')),q=sec.querySelector('.mc-q'),
- cnt=sec.querySelector('.mc-count'),empty=sec.querySelector('.mc-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
+ cnt=sec.querySelector('.mc-dcount'),empty=sec.querySelector('.mc-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
  lp=sec.querySelector('.mc-pgprev'),ln=sec.querySelector('.mc-pgnext'),cat='all',shown=0;
 /* pages by ceiling and the last page at the scroll end: a last page of one column (Communication, 33 = 22 + 11) was
    rounded away by Nigeria's Math.round (Tweaks 1 check) */

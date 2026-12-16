@@ -102,3 +102,11 @@ User marked 8 elements (their tab had loaded before Tweaks 2–3, so items 2, 5 
    above the list up to a 1200px column so the two columns have room (1440: it was beside it and the longer items ran
    out of the panel). On phones (320/375) they take 2 lines: there is no room for a 40-character line at 15.5px. **Done.**
 `kti.layoutAt` signed in: the known flags only.
+
+## Tweaks 6 · 2026-12-16 · sha 4361debe4c46b61b
+1. §4 popular cards, "View Course" (*"Align to right"*): on the right of the card foot (24px from the edge, as the text). **Done.**
+2. §5 "Showing 276 of 276 courses" (*"Same font size"*): the number had the leadership page's area-count pill class
+   (`.mc-count`: 13px, padded, a tint, hidden on phones); renamed `.mc-dcount`: 14px bold, inline, on phones too. **Done.**
+   Lesson: an own-layer class must not reuse a leadership class name (`CORPORATE-PAGE.md` → About the look), counters included.
+3. §6 pathway promises (*"Wrap to 1 line only"*): "Strong everyday foundations." · "Better teamwork and service." · "Lead
+   people and steer change."; one line each at 375/768/1280/1440/1920. **Done.**
