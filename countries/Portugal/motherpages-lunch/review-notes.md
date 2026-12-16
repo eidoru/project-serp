@@ -235,3 +235,55 @@ Checks: `kti.layoutAt` at 5 widths as before (768 footer on purpose); all 5 imag
 1. **Heading font:** Plus Jakarta Sans as Mauritius (default) · or Portugal's slab serif (Roboto Slab) back.
 2. **Facts backdrop BG-02:** stand-in 6644 Porto riverside (default) until the photos.
 3. **The site footer's broken logo** (`#colophon`, hidden here) is the theme's (default: left as it is; a site change needs your OK).
+
+## Tweaks 5 (2026-12-16) · session *MP Lunch Talks · Tweaks 5* · live 53, sha 5658818160ce5b98 → **a2f884f76b1a0b70**
+User: *"Follow how Columbia implemented its Lunch Talk Topics. Also, remove the search bar in the hero since the adjacent
+section has a search bar. Also, replace the library to use Columbia's. This includes the category icons should be in its
+separate section. Beautify them as well."* No draft (trashed 2026-12-08), so the round is saved on **live 53**.
+1. **Hero search removed:** the search field, its suggestion list and the "Try:" chips are gone; the two buttons sit
+   under the intro (Columbia Tweaks 1).
+2. **Category icons in their own band:** the 8 area cards over the photo's foot → Columbia's page-width white band
+   under the hero (3px navy-and-orange rule on top, a line under it), **17 tiles** in rows of 9 · 6 · 4 · 3, the photo
+   no longer runs under them.
+3. **Beautified:** Columbia's polished tiles: 64px gradient squircle in the area colour, thin ring, light top edge,
+   coloured glow, hover lift; the chosen area turns solid with the icon in white (phones 54px). Tones: Portugal's 8
+   group tones plus the flag's red `#D52B1E` and green `#046A38` (`DESIGN.md` → AREAS).
+4. **Library = Columbia's** (Qatar's family catalogue): search band with the count, the 17 area pills plus All in one
+   scrolling row with arrows, fixed 216px talk cards (4 / 3 / 2 / 1 columns, 12 a page, 6 on phones), banners blue /
+   navy / orange on pale blue or sand, Pager B (7 fixed slots), H2 "All Lunch & Learn Topics (232)" with a short
+   orange rule. The old directory (areas down the left, numbered chips, dots) and the promo tile are gone.
+5. **Areas 8 → 17** (to match Columbia's library): `talk-catalogue.md` takes Columbia's 17 areas row by row (the same
+   232 talks); one area for the whole page, so the facts band's 8 group rows became the 17 areas as glass rows.
+
+How: `columbia-library.py` (a record of the round) changed only those parts of the saved page text (fetched through
+the bridge), took the strip and library CSS and script from Columbia's builder output with its green / amber / mint →
+Portugal's blue / orange / pale blue, dropped 93 old rules; `kti.elPut` (expectSha 5658818160ce5b98, form 9336) +
+`kti.elFlush`. Everything else (hero photo, help cards, facts grid, Get in Touch, the dial code) is as saved.
+
+Checks: `check-page.py` OK (form 9336, 2 stand-ins) · links: all 238 answer 200 (curl one at a time with browser headers, after the follow-up) · `kti.report` signed in: HTTP 200, one H1, form 9336 + reCAPTCHA,
+no WPForms, contact@knowlesti.sg only; layout clean at 320 / 375 / 768 / 1440 / 1920 (the shared footer's 2 × 2 at 768
+as before). The report's parallel link pass drew Cloudflare 520/522s; every link re-checked one at a time with curl
+(below). Tested: tile AI & Digital → 6 talks and the pill on; search "conflict" → 1 (Portugal link); no match → reset to
+232; facts row Well-being → its pill; screenshots at 1440 and 375.
+
+Written down: `DESIGN.md` (category band, library, 17 areas, tones) · `DOMAIN.md` (17 areas) · `talk-catalogue.md` ·
+`products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` §3c (the hero has no search beside the library's; the category tiles
+are their own band: twice now, Columbia and Portugal; say "one-off" to take it back). Dropped with the old library: the
+promo tile "230+ Topics. Countless Learning Possibilities." (Columbia's library has none; its words became the facts head in the follow-up).
+
+### Tweaks 5 follow-up (2026-12-16) · sha a2f884f76b1a0b70 → **3edce677c5a7214d**
+1. *"Use Columbia's implementation"* (At a Glance marked on the page) → `columbia-glance.py`: Columbia's facts inner
+   (its build § 5 after its Tweaks 1): the head is the promo line ("230+ Topics. Countless Learning Possibilities." +
+   "Short sessions. Practical ideas. Flexible delivery.": the promo tile's words return here), the profile grid with
+   full-colour icons on tint squares (book blue, clock orange, monitor purple, map pin flag green, cap pink, bank gold),
+   and **"How a lunch talk works"**: four numbered glass steps (light orange `#F5914B` circles, deep navy figures 7.3:1)
+   in place of the 17 area rows. Portugal's own figures stay (60 to 90 minutes, onsite / online / blended, 10+
+   locations, 500+ organisations); the 17 areas remain on the category band and the library pills.
+
+Checks: `check-page.py` OK · `kti.layoutAt` clean at 320 / 375 / 768 / 1440 / 1920 (768 footer known) · screenshot at
+1440. Written down: `DESIGN.md` (facts).
+
+### Still open (each with its default)
+1. **Heading font:** Plus Jakarta Sans as Mauritius (default) · or Portugal's slab serif (Roboto Slab) back.
+2. **Facts backdrop BG-02:** stand-in 6644 Porto riverside (default) until the photos.
+3. **The site footer's broken logo** (`#colophon`, hidden here) is the theme's (default: left as it is; a site change needs your OK).
