@@ -195,15 +195,15 @@ FACTS = [("book", TN[0], "Topics", f"{NPLUS} lunch &amp; learn talks"),
          ("handshake", TN[5], "Clients", "1,000+ satisfied clients"),
          ("map-pin", TN[6], "Coverage", "Qatar-wide delivery")]
 FDL = "".join(f'<div style="--tone:{t}"><span class="{x}-gl__ic">{art(i, t, 26)}</span><dt>{lab}</dt><dd>{val}</dd></div>' for i, t, lab, val in FACTS)
-GLASS = "".join(f'<li><button type="button" class="{x}-gtile" data-area="{a["key"]}" style="--tone:{a["tone"]}" aria-label="{ea(a["name"])}: {len(a["talks"])} topics">'
-                f'<span class="{x}-gtile__ic">{art(a["icon"], a["tone"], 22)}</span><b>{e(a["chip"])}</b><small>{len(a["talks"])}</small></button></li>' for a in AR)
+# the right column: how a lunch talk works (user, 2026-12-16: "Follow Columbia's implementation"; was the 17 topic rows)
+STEPS4 = [('Pick a topic', 'Browse the library above or ask us for a shortlist.'), ('Tell us about your team', 'The group, the goals and the dates you have in mind.'), ('We tailor the talk', 'Examples and activities fitted to your industry and audience.'), ('Your team meets', 'A 60 to 90&nbsp;minute session, onsite, virtual or blended, anywhere in Qatar.')]
 sec("facts", f"""<div class="{x}-wrap {x}-gfd__grid"><div>{eyebrow("At a glance")}<h2 class="{x}-h2">Lunch &amp; learn in Qatar, at a glance</h2>
 <span class="{x}-gl__rule"></span><dl class="{x}-gl__grid">{FDL}</dl></div>
-<div><p class="{x}-gl__sub">Topic areas</p><ul class="{x}-gglass">{GLASS}</ul></div></div>""")
+<div><p class="{x}-gl__sub">How a lunch talk works</p><ol class="{x}-gsteps">{"".join(f"<li><b>{h}</b><span>{t}</span></li>" for h, t in STEPS4)}</ol></div></div>""")
 
 # ================================================================ Get in Touch (form 92480)
 BADGES = [("bolt", V["amberText"], "Fast Response"), ("shield", "#2E8050", "No Obligation"), ("sliders", V["blue"], "Tailored Solutions")]
-NEXT = ["Tell us your goals", "We suggest topics", "Book your lunch session"]   # Tweaks 1 (user, 2026-12-15)
+NEXT = ["Tell us your goals", "We suggest topics", "Book your session"]   # Tweaks 1 (user, 2026-12-15); one line each (2026-12-16)
 # the side card (user, 2026-12-15: "Redesign the side card … Give me 3 options"; picked: "Option B"): a wine head with the
 # reply line, the contact details as tiles, the three steps as a timeline across, the trust line, the motto strip
 HELP_P = "Tell us who’s attending and how much time you have. We’ll suggest topics that fit your team’s goals and schedule."
@@ -422,13 +422,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-facts dt{{font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;color:#C9D4EA}}
 .mlt-page .mlt-facts dd{{margin:0;font:700 16px/1.35 var(--hf);color:#fff}}
 .mlt-page .mlt-gl__sub{{margin:4px 0 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C9D4EA}}
-.mlt-page ul.mlt-gglass{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}}
-.mlt-page .mlt-gglass li{{margin:0}}
-.mlt-page .mlt-gtile{{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;min-height:52px;padding:7px 14px 7px 8px;border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--tone);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;text-align:left;transition:background-color .2s var(--ease),border-color .2s var(--ease)}}
-.mlt-page .mlt-gtile:hover{{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);border-left-color:var(--tone)}}
-.mlt-page .mlt-gtile__ic{{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#fff}}
-.mlt-page .mlt-gtile b{{font:600 14px/1.3 var(--bf)}}
-.mlt-page .mlt-gtile small{{font-size:13px;font-weight:700;color:#DCE4F0}}
 .mlt-page .mlt-facts :focus-visible{{outline-color:#FFD58A}}
 /* Get in Touch */
 .mlt-page .mlt-enquire{{background:var(--soft)}}
@@ -474,6 +467,18 @@ body:has(.mlt-page) #main{{padding:0!important}}
 @container (max-width:480px){{.mlt-page .mlt-hb__top{{padding:24px 20px}}.mlt-page .mlt-hb__body{{padding:20px 20px 0}}
 .mlt-page .mlt-hb__steps ol{{grid-template-columns:minmax(0,1fr);gap:14px}}.mlt-page .mlt-hb__steps ol::before{{display:none}}
 .mlt-page .mlt-hb__steps li{{flex-direction:row;text-align:left}}}}
+/* the facts band's right column: how a lunch talk works (user, 2026-12-16: "Follow Columbia's implementation"; replaces the 17 topic rows) */
+.mlt-page ol.mlt-gsteps{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;counter-reset:g}}
+.mlt-page .mlt-gsteps li{{counter-increment:g;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:2px;margin:0;padding:14px 16px 14px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.07)}}
+.mlt-page .mlt-gsteps li::before{{content:counter(g);grid-row:1 / 3;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--deep);font:800 15px/34px var(--hf);text-align:center}}
+.mlt-page .mlt-gsteps b{{font:700 16px/1.3 var(--hf);color:#fff}}
+.mlt-page .mlt-gsteps span{{font-size:14px;line-height:1.45;color:#DCE6F5}}
+@container (max-width:960px){{.mlt-page ol.mlt-gsteps{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@container (max-width:560px){{.mlt-page ol.mlt-gsteps{{grid-template-columns:minmax(0,1fr)}}}}
+/* the help card's steps on one line each (user, 2026-12-16: "1 line only"): beside the form the row is 309-418px, so the labels step down from 14 to 12px with the page */
+@container (min-width:481px){{.mlt-page .mlt-hb__steps ol{{gap:16px}}}}
+.mlt-page .mlt-hb__steps li{{white-space:nowrap}}
+@container (min-width:961px){{.mlt-page .mlt-hb__steps li{{font-size:clamp(12px,1.25cqi,14px)}}}}
 /* footer */
 {ks.footer_css(x, accent="var(--wine)", accent_dark="var(--wine2)")}
 .mlt-page .mlt-footer{{border-top:1px solid var(--line)}}
@@ -499,7 +504,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 }}
 @container (max-width:960px){{
 .mlt-page .mlt-gfd__grid{{grid-template-columns:minmax(0,1fr);gap:32px}}
-.mlt-page ul.mlt-gglass{{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mlt-page .mlt-contact{{grid-template-columns:minmax(0,1fr)}}
 .mlt-page ul.mlt-hgrid{{grid-template-columns:minmax(0,1fr)}}
 .mlt-page .mlt-hc{{flex-direction:row;align-items:center}}
@@ -524,10 +528,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-lvM__chips button{{flex:none}}
 .mlt-page ul.mlt-lvM__grid{{grid-template-columns:minmax(0,1fr)}}
 .mlt-page dl.mlt-gl__grid{{grid-template-columns:minmax(0,1fr)}}
-.mlt-page .mlt-gtile{{grid-template-columns:28px minmax(0,1fr);column-gap:8px;min-height:46px;padding:6px 8px 6px 6px}}
-.mlt-page .mlt-gtile__ic{{width:28px;height:28px}}
-.mlt-page .mlt-gtile b{{font-size:13px}}
-.mlt-page .mlt-gtile small{{display:none}}
 .mlt-page .mlt-gl__grid>div,.mlt-page .mlt-gl__grid>div:nth-child(even){{padding:12px 0;border-left:0}}
 .mlt-page .mlt-hc{{padding:20px}}
 .mlt-page .mlt-help{{padding:24px 20px}}
@@ -536,7 +536,6 @@ body:has(.mlt-page) #main{{padding:0!important}}
 /* fixes after the first save (2026-12-15): [hidden] beats the display rules; the phone strip */
 .mlt-page [hidden]{{display:none!important}}
 @container (max-width:767px){{.mlt-page .mlt-btn--wine{{white-space:normal;height:auto;min-height:52px;padding:12px 20px;line-height:1.3;text-align:center}}}}
-@container (max-width:360px){{.mlt-page ul.mlt-gglass{{grid-template-columns:minmax(0,1fr)}}}}
 @container (max-width:480px){{.mlt-page .mlt-cats>li{{width:calc(100% / 3)}}.mlt-page .mlt-cat{{padding:6px 0;font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}}}}
 /* the form: the signed-off family's (the reference page), Name and Email in one row from 420px (forms.md) */
 {FORM_CSS}
@@ -604,7 +603,7 @@ var strip=[].slice.call(root.querySelectorAll('.mlt-cat'));
 function setArea(k,scroll){mArea=k;LIBS.forEach(function(l){l.clear();});
  strip.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===k?'true':'false');});
  LIBS.forEach(function(l){l.render();});if(scroll)go(lib);}
-root.addEventListener('click',function(e){var t=e.target.closest('.mlt-cat,.mlt-gtile');if(t){var k=t.getAttribute('data-area');setArea(t.classList.contains('mlt-cat')&&t.getAttribute('aria-pressed')==='true'?'all':k,true);return;}
+root.addEventListener('click',function(e){var t=e.target.closest('.mlt-cat');if(t){var k=t.getAttribute('data-area');setArea(t.classList.contains('mlt-cat')&&t.getAttribute('aria-pressed')==='true'?'all':k,true);return;}
  var a=e.target.closest('a[href^="#mlt-"]');if(!a)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();go(el);});
 [].forEach.call(root.querySelectorAll('.mlt-lvM'),function(M){LIBS.push(Lib(M));});
 /* the hero search: its words go to the library's search */
