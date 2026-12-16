@@ -187,3 +187,30 @@ headroom; `kti.page(44)` sha 1bcdb56282fac9fa, no layout meta missing. No layout
 photo of people should be aligned to the top (`50% 0%`) by default when `kti.finalPhotos` sets it, instead of `50% 50%`.
 
 **Still open:** nothing.
+
+## Tweaks 7 (2026-12-16) · session *MP Corporate Training · Tweaks 7* · live 44, 1bcdb56282fac9fa → a7d269d8c97b6034
+
+**List** (user): *"Catalogue … make the course cards fill the category card's full height and move the "Showing N of N courses" +
+pager row out of the list box, below the course column"*, with the CSS of Nigeria's Tweaks 1 follow-up (written in
+Nigeria's `.kaf-` names; this page's are `.mc-dir` / `.mc-listwrap` / `.mc-list` / `.mc-pager`).
+
+1. **Catalogue:** the pager row (`.mc-pager`) left `.mc-listwrap` and is now the third child of `.mc-dir`, after the list
+   box (which still holds the "no match" line). CSS: `.mc-listwrap` `height:0; min-height:100%` → `height:auto;
+   min-height:0; contain:size` (flex column kept); `.mc-list` `flex:1 1 0%`, `align-content:stretch`; `.mc-dir>.mc-pager
+   {grid-column:2; margin-top:-10px}`; ≤900px: `.mc-listwrap{contain:none}`, pager `grid-column:auto`. Grid stretch,
+   the 3 columns, the cards, search, filters and paging unchanged. Tried in the page tab at 1440 first.
+
+**Saved** by one `kti.edit` on live 44 (the pager markup moved, 4 CSS swaps) + `kti.elFlush`; `layoutMissing` none.
+The same in the builder (markup + `OWN`).
+
+**Check** (logged in, fresh load per width): 1440 / 1920: the category card and the list both end at the same px
+(4111), 11 rows of 61px cards, the last card 4px above the card's foot, the pager 12px under the list. 768 / 375 / 320
+(stacked): 8 rows of 57px, the pager 12px under the list. Small category (*Mentoring & Coaching*, 6): at every width the
+6 cards and "Showing 6 of 280", one dot; wide screens keep the 11-row grid (the 6 cards fill the first column). No page
+scrolls sideways. `kti.layoutAt` at 5 widths: only the known flags (320 / 375 the phone chip row, 768 the footer's
+columns).
+
+**Written down:** `DESIGN.md` → The course directory. One-off for this page (Nigeria has the same since 2026-12-16;
+Greece, Portugal and Seychelles keep the pager inside the list: say "rule" to change them and the corporate checklist).
+
+**Still open:** nothing.

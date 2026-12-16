@@ -37,6 +37,7 @@ with counts, every course once A–Z, numbered per view, paged sideways, search,
 scrolling row of chips), **drawn in the leadership draft's parts**: each category row the accordion's row look (tinted
 icon tile in its rotation colour, name, count badge), course items the accordion's course cards' finish, the chosen
 category in navy. 14 category icons: `CAT_ICON` in the builder.
+On wide screens the course cards span the category card's full height (the list box adds no height: `contain:size`, rows `1fr`) and the "Showing N of N courses" + pager row sits **under the course column**, 12px below the list, not inside the list box (user, Tweaks 7, 2026-12-16); stacked (≤900px) it sits 12px under the list.
 
 ## Build values (read by `build-page.py`)
 The colours are the leadership draft's (read through `kti_mother.py`); these rows are this page's own layer only.

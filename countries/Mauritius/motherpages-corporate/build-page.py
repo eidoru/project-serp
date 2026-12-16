@@ -195,6 +195,7 @@ sec("popular", head("Popular with organisations", "Popular corporate training co
 
 # ================================================================ §5 CATALOGUE: the product's directory (categories left with counts, every course once A–Z,
 # numbered per view, paged sideways, search) drawn in the leadership accordion's finish (DESIGN.md → The course directory)
+# the count + pager row is the .mc-dir grid's second row, under the course column (user, 2026-12-16, Tweaks 7)
 ROWS = max(8, round((NC + 1) * 0.75))       # the category list sets the list's height (15 buttons = 11 rows)
 side = (f'<li><button type="button" class="mc-fb is-on" data-cat="all" aria-pressed="true"{cv("teal")}>{mic("list", "teal", 18)}<span class="mc-fb__t">All courses</span><b>{N}</b></button></li>'
         + "".join(f'<li><button type="button" class="mc-fb" data-cat="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false"{cv(k["tone"])}>'
@@ -208,8 +209,8 @@ sec("catalogue", f'''<div class="mc-headrow"><div>{head("Our complete course lis
 <form class="mc-search" role="search"><label class="mc-sr" for="mc-q">Search the {N} courses</label><span class="mc-search__ic">{I("search", 18)}</span><input id="mc-q" class="mc-q" type="search" placeholder="Search courses…" autocomplete="off"><button type="submit">Search</button></form></div>
 <div class="mc-dir"><ul class="mc-side" aria-label="Course categories">{side}</ul>
 <div class="mc-listwrap"><ol class="mc-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{"".join(crows)}</ol>
-<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pv mc-pgprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pv mc-pgnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div>
-<p class="mc-empty" hidden>No course matches your search. <button type="button" class="mc-reset">Show all {N} courses</button></p></div></div>''',
+<p class="mc-empty" hidden>No course matches your search. <button type="button" class="mc-reset">Show all {N} courses</button></p></div>
+<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pv mc-pgprev" aria-label="Previous courses" disabled>{I("chevl", 18)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pv mc-pgnext" aria-label="Next courses">{I("chevr", 18)}</button></div></div></div>''',
     "klw-sec klw-sec--tint")
 
 # ================================================================ §6 PATHWAYS: 3 paths, 3 numbered real courses each, category chips (no levels on this hub)
@@ -509,8 +510,12 @@ OWN = r"""
 .mc-page .mc-fb.is-on .mu-ic{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
 .mc-page .mc-fb.is-on b{background:rgba(255,255,255,.18);color:#fff}
 .mc-page .mc-fb:focus-visible{outline:2px solid @teal@;outline-offset:2px}
-.mc-page .mc-listwrap{display:flex;flex-direction:column;min-width:0;height:0;min-height:100%}
-.mc-page .mc-list{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 3);grid-template-rows:repeat(8,minmax(0,1fr));gap:10px 12px;align-content:start;margin:0;padding:4px 2px;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:2px;scrollbar-width:none}
+/* the course cards span the category card's height (user, 2026-12-16, Tweaks 7): the list box adds no height of its own
+   (contain:size), stretches to the row the category card sets and the rows share it (1fr, set by the script); the count +
+   pager row is the grid's second row, 12px under the list (22px gap - 10px) */
+.mc-page .mc-listwrap{display:flex;flex-direction:column;min-width:0;height:auto;min-height:0;contain:size}
+.mc-page .mc-dir>.mc-pager{grid-column:2;margin-top:-10px}
+.mc-page .mc-list{flex:1 1 0%;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 3);grid-template-rows:repeat(8,minmax(0,1fr));gap:10px 12px;align-content:stretch;margin:0;padding:4px 2px;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:2px;scrollbar-width:none}
 .mc-page .mc-list::-webkit-scrollbar{display:none}
 .mc-page .mc-list>li{min-height:0;margin:0;padding:0;scroll-snap-align:start}
 .mc-page .mc-list>li[hidden]{display:none}
@@ -538,7 +543,8 @@ OWN = r"""
  .mc-page .mc-search{flex:1 1 100%}
  .mc-page .mc-dir{grid-template-columns:minmax(0,1fr)}
  .mc-page .mc-side{grid-template-columns:repeat(2,minmax(0,1fr))}
- .mc-page .mc-listwrap{height:auto;min-height:0}}
+ .mc-page .mc-listwrap{contain:none}
+ .mc-page .mc-dir>.mc-pager{grid-column:auto}}
 /* phones and small tablets: the categories are one row that scrolls sideways */
 @container klw (max-width:767px){
  .mc-page .mc-side{display:flex;flex-wrap:nowrap;gap:8px;padding:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}

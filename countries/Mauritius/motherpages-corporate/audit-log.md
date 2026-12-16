@@ -15,3 +15,4 @@
 | 11 | 2026-12-14 | 4 | Signed off (user: "Start photo session"); slots measured on live 44 (sha 26aee6d43ca8f8ec, draft trashed); `image-prompts.md` written: hero 4:3 · local 3:2 · CTA 16:9 | nothing |
 | 12 | 2026-12-14 | 4 | Final photos: `kti.finalPhotos(44)` hero 31546 · local 31545 · CTA 31544, alt text + featured image set, 0 stand-ins; 26aee6d43ca8f8ec → f5371d89d75bfc56, flushed; logged-out report clean at 5 widths (Cloudflare 520/522 burst, sample 200); Status done | live |
 | 13 | 2026-12-14 | 3 | Tweaks 6: hero photo 31546 `object-position` 50% 50% → 50% 0% (heads were cut at wide screens); `kti.edit` → 1bcdb56282fac9fa, flushed; checked at 1920, hero height unchanged | live |
+| 14 | 2026-12-16 | 3 | Tweaks 7: catalogue cards span the category card's height, count + pager row moved under the course column (`.mc-dir` 3rd child, `contain:size` list box); `kti.edit` → a7d269d8c97b6034, flushed; 5 widths + a 6-course category checked | live |
