@@ -65,7 +65,7 @@ lists what to read. This file holds only what is special to the corporate mother
    the catalogue's category list is the way into each category.
 2. **The catalogue** (`#mc-catalogue`): the leadership area list + paged list, scaled up. All + every category on the
    left (the list's height: `ROWS` = about 0.75 × the buttons, Nigeria 11), every course **once**, A–Z, numbered per view,
-   paged sideways, search over every course, a pager with dots up to 9 pages and "Page n of N" beyond. Phones: the
+   paged sideways, search over every course, a pager with dots up to 9 pages and "Page n of N" beyond. The pager counts pages by ceiling (`Math.ceil`, not `Math.round`, which drops a last page under half a page wide; Qatar and Nigeria, 2026-12-16). Phones: the
    categories become one scrolling row of chips, 8 rows a page.
 3. **Old links keep working:** `#elementor-tab-title-<tab>` (and `-content-`) opens that category (the tab number is
    in the catalogue). Check it at Stage 2 with the site footer's "View All Categories" link.

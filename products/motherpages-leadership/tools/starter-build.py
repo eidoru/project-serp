@@ -819,7 +819,9 @@ var list=document.querySelector('.ml-page .kaf-list');if(!list)return;
 var items=[].slice.call(list.children),btns=[].slice.call(document.querySelectorAll('.ml-page .kaf-fb')),q=document.querySelector('.ml-page .kaf-q'),
  cnt=document.querySelector('.ml-page .kaf-count'),empty=document.querySelector('.ml-page .kaf-empty'),dots=document.querySelector('.ml-page .ml-dots'),pager=document.querySelector('.ml-page .ml-pager'),
  lp=document.querySelector('.ml-page .kaf-lprev'),ln=document.querySelector('.ml-page .kaf-lnext'),cat='all';
-function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+10))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+10))+1);if(dots.children.length!==tot){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
+/* pages by ceiling and the last page at the scroll end: Math.round dropped a last page under half a page wide
+   (Qatar and Nigeria corporate, 2026-12-16) */
+function pages(){var w=list.clientWidth;if(!w)return;var max=list.scrollWidth-w,tot=Math.max(1,Math.ceil((list.scrollWidth-6)/(w+10))),cur=max>2&&list.scrollLeft>=max-2?tot:Math.min(tot,Math.round(list.scrollLeft/(w+10))+1);if(dots.children.length!==tot){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
  b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+10),behavior:'smooth'});});dots.appendChild(b);}}
  [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});
  lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
