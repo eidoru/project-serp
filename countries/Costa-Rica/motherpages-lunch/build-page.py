@@ -10,8 +10,10 @@ from-czech.py (layout A from Czech live 86), which had no tweaks yet. What Colum
   * the library = Qatar's family catalogue (search, area pills in one scrolling row, fixed-size cards, Pager B)
   * 17 areas on the whole page (talk-catalogue.md: AI & Digital filled as Columbia's), the hero's area strip as a
     page-width band, no hero search, the facts band's "How a lunch talk works" steps, no "Tailored to your team" pill
+  * the side card = Columbia's Tweaks 2 pick, option C (user, 2026-12-16: "Yes, after Columbia picks"): a photo
+    (IMG-03, stand-in 8271) over a navy foot with one line, the phone and the email
 Not taken from Columbia: its green hill swooshes (a Colombian touch; Costa Rica has no country layer, section map
-question 2) → the navy side card ends in a 3px line in the mock-up's growth-bar colours. Added: Name + Email in one row
+question 2) → the side card ends in a 3px line in the mock-up's growth-bar colours. Added: Name + Email in one row
 (shared/rules/forms.md, 2026-12-14), which the Mauritius reference predates.
   * Elementor: three widgets (HTML · shortcode with form 11249 · HTML with the script); the first wrapper carries
     data-faq="0" (the mock-ups have no FAQ) and data-site-footer
@@ -186,26 +188,23 @@ sec("facts", f'''{bg_pic()}<div class="{x}-wrap"><div class="{x}-gfd__in"><p cla
 {OPT_A}</div></div>''', f"{x}-gfd")
 
 # ================================================================ GET IN TOUCH (the form: the shortcode widget)
-CONTACT = [("smartphone", "Call us", f'<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a>'),
-           ("envelope", "Email us", '<a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a>'),
-           ("globe", "Website", kb.ext(SITE + "/", DOMAIN_TEXT))]
-STEPS = [("Tell us about your team", "Your goals, the group and the dates you have in mind."),
-         ("Get suitable topics", "We reply within 1 working day with talks that fit."),
-         ("Plan the session", "We agree the format, length and venue with you.")]
-CHIPS = ["Leadership and Influence", "Time Management", "Stress Management", "Presentation Skills"]
-HP = (f'<div class="{x}-hpA"><p class="{x}-eyebrow">Talk to us</p><h3>We’re here to help</h3>'
-      f'<p>Have a question, need a recommendation or want to discuss a customised lunch &amp; learn for your team in {PLACE}? Our team is ready to support you.</p>'
-      f'<ul class="{x}-hpA__ct">' + "".join(f'<li><span class="{x}-ci">{art(i, V["sky"], 24)}</span><span><small>{lb}</small>{a}</span></li>' for i, lb, a in CONTACT)
-      + f'</ul><p class="{x}-hpA__h">What happens next</p><ol class="{x}-steps">' + "".join(f'<li><span><b>{h}.</b> {p}</span></li>' for h, p in STEPS)
-      + f'</ol><div class="{x}-hpA__pick"><p class="{x}-hpA__h">Or start with a topic</p><ul class="{x}-hpA__chips">'
-      + "".join(f'<li>{kb.ext(ALL[c], e(c) + " " + ic("arrow", 16))}</li>' for c in CHIPS) + '</ul></div>'
-      + '</div>')
+# the side card beside the form (Columbia Tweaks 2, user 2026-12-16: Columbia's pick "Option C"; Costa Rica, user
+# 2026-12-16: "Yes, after Columbia picks"): a photo that takes the rest of the form's height, then a navy foot with one
+# line and the contact details. The photo: stand-in 8271 (a presenter and a team in a bright office, the About page's
+# "who we are" photo, as Columbia's 9908; slot IMG-03)
+PH3 = (8271, "2026/12/about-us-who-we-are-costa-rica", ".webp", 1344, 896, [(768, 512), (1024, 683)])
+SC_C = (f'<div class="{x}-sc {x}-sc--c"><figure class="{x}-sc__ph" data-img="IMG-03"><img src="{UP}{PH3[1]}{PH3[2]}" '
+        f'srcset="{", ".join([f"{UP}{PH3[1]}-{a}x{b}{PH3[2]} {a}w" for a, b in PH3[5]] + [f"{UP}{PH3[1]}{PH3[2]} {PH3[3]}w"])}" sizes="(max-width:960px) 100vw, 40vw" '
+        f'alt="" data-standin="{PH3[0]}" width="{PH3[3]}" height="{PH3[4]}" loading="lazy" decoding="async"></figure>'
+        f'<div class="{x}-sc__foot"><p class="{x}-eyebrow">Lunch &amp; Learn in {PLACE}</p><h3>Talks that fit into your team’s day</h3>'
+        f'<p>A 60 to 90{NB}minute session over lunch, onsite or online.</p><ul class="{x}-sc__ct">'
+        f'<li><a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a></li><li><a href="mailto:contact@knowlesti.sg">contact@knowlesti.sg</a></li></ul></div></div>')
 ENQ = f"""<section id="{x}-enquire" class="{x}-section {x}-enquire {x}-panel {x}-panel--aqua"><div class="{x}-wrap {x}-enq__grid">
 <div class="{x}-box {x}-ecard"><h2 class="{x}-h2 {x}-h2--xl">Get in Touch</h2>{RULE}
 <p class="{x}-ecard__p">Have a question or interested in bringing a lunch &amp; learn to your team? Send us an enquiry and we’ll be happy to help.</p>
 <div class="{x}-form">[forminator_form id="{FORM_ID}"]</div>
 <p class="{x}-note">We reply within 1{NB}working day and use your details only to answer this enquiry.</p></div>
-<aside class="{x}-hp">{HP}</aside>
+<aside class="{x}-hp">{SC_C}</aside>
 </div></section>"""
 
 # ---------------------------------------------------------------- CSS and script: the signed-off reference, recoloured
@@ -259,11 +258,26 @@ COL = f"""
 /* facts: the promo line as the head (section-map.md row 5) */
 .mlt-page .mlt-gfd__p{{margin:8px 0 0;font-size:17px;line-height:1.5;color:#DCE6F5}}
 .mlt-page .mlt-gfd .mlt-h2{{text-wrap:balance}}
-/* Get in Touch: the intro under the heading; the navy side card ends in a 3px line in the mock-up's growth-bar colours
-   (blue · teal · orange; no country layer, section map question 2) */
+/* Get in Touch: the intro under the heading */
 .mlt-page .mlt-ecard .mlt-h2--xl{{margin-bottom:8px}}
 .mlt-page .mlt-ecard__p{{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:60ch}}
-.mlt-page .mlt-hpA::after{{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#10A0E8 0 33%,#28B8A0 33% 66%,#E08818 66%)}}
+/* the side card (Columbia's Tweaks 2 pick, option C): the photo takes the rest of the form's height (cover), a navy
+   foot below it (no heading over the photo), ending in a 3px line in the mock-up's growth-bar colours (blue · teal ·
+   orange; no country layer, section map question 2) */
+.mlt-page .mlt-sc{{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r)}}
+.mlt-page .mlt-sc h3{{font-size:clamp(26px,2.4cqi,32px)!important;line-height:1.15;margin:0}}
+.mlt-page .mlt-sc--c{{background:var(--deep);box-shadow:var(--sh)}}
+.mlt-page .mlt-sc--c::after{{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#10A0E8 0 33%,#28B8A0 33% 66%,#E08818 66%)}}
+.mlt-page .mlt-sc__ph{{flex:1;min-height:240px;margin:0;position:relative}}
+.mlt-page .mlt-sc__ph img{{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:cover;object-position:40% 40%}}
+.mlt-page .mlt-sc__foot{{padding:28px 32px 32px;color:#DCE6F5}}
+.mlt-page .mlt-sc__foot .mlt-eyebrow{{color:var(--sky)}}
+.mlt-page .mlt-sc__foot h3{{color:#fff}}
+.mlt-page .mlt-sc__foot>p:not([class]){{margin:10px 0 18px;font-size:16px}}
+.mlt-page ul.mlt-sc__ct{{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}}
+.mlt-page .mlt-sc__ct a{{font:700 17px/1.3 var(--bf);color:#fff!important;border-bottom:2px solid var(--amber)}}
+.mlt-page .mlt-sc__ct a:hover{{color:var(--sky)!important}}
+@container (max-width:767px){{.mlt-page .mlt-sc__foot{{padding:24px 18px}}}}
 /* Name + Email side by side wherever the form is >= 420px (shared/rules/forms.md, user 2026-12-14); phones stack them */
 @container mltf (min-width:420px){{.mlt-page .mlt-ecard .forminator-ui .forminator-row:has(>.forminator-field-name){{display:flex!important;gap:16px;margin-left:0!important;margin-right:0!important}}.mlt-page .mlt-ecard .forminator-ui .forminator-row:has(>.forminator-field-name)>.forminator-col{{flex:1 1 0!important;min-width:0;width:auto!important;max-width:none!important;padding:0!important;margin-bottom:0!important}}}}
 @container (max-width:480px){{.mlt-page .mlt-wide{{display:none}}}}

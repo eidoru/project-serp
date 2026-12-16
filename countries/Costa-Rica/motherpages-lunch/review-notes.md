@@ -74,4 +74,17 @@ from that country's builder (say "rule" to make it one).
 1. Stand-ins until Stage 4: hero 8211, facts backdrop 8202.
 2. "Download Topic List": dropped; returns if a PDF is supplied.
 3. The side card's foot: a 3px blue · teal · orange line (default), not Columbia's hills or the mock-up's growth chart.
-4. Columbia's side card redesign (its Tweaks 2): taken here once Columbia picks, if you say so (default: not taken).
+4. ~~Columbia's side card redesign~~ → taken (below).
+
+**Follow-up (user, 2026-12-16: "Yes, after Columbia picks"; 09cbe89ef03ce553 → 6d0b8bcb1f3de4ef):** Columbia had
+already picked option C of its Tweaks 2 and been signed off (63065b9, eb24d3f), so it is taken now: the side card is
+a **photo** (new slot **IMG-03**, stand-in **8271**, the About page's "who we are" photo, as Columbia's 9908) that takes
+the rest of the form's height, then a **navy foot**: "Lunch & Learn in Costa Rica", "Talks that fit into your team's
+day", "A 60 to 90 minute session over lunch, onsite or online.", the phone and the email. The contact rows, what
+happens next and the talk chips are gone, as on Columbia. Costa Rica keeps its 3px blue · teal · orange foot line (no
+hills). Check (signed in): `check-page.py` OK (3 stand-ins); `kti.layoutAt` 5 widths clean (no side scroll, spill,
+out-of-box or dead space; form level with the card); IMG-03 512 × 625 at 1440 / 1920, 704 × 240 at 768, 339 × 240 at
+375, 284 × 240 at 320 (as Columbia); the hidden pane flagged the two lazy photos as broken, an eager load shows all
+three photos loaded. Live 340 untouched. One-off. The stand-in crops the presenter at the card's left edge: Stage 4's
+photo needs its subject near the centre (section map → Photo slots).
+**Still open:** 1 stand-ins 8211 / 8202 / 8271 · 2 no topic list download · 3 the 3px foot line.

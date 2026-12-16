@@ -55,7 +55,7 @@ white 7.0:1; muted `#3E4C64` on white 8.7:1, on the sky band 7.6:1; white on eve
 | Library | the sky band: eyebrow, H2 "All Lunch & Learn Topics **(232)**" (count in royal blue) with the short orange rule, one line; Qatar's family catalogue as Columbia: one white search field (royal-blue magnifier) with "Showing n–m of N" under it, the area pills (All + 17) in one sideways-scrolling row with arrows, fixed 216px talk cards (4 / 3 / 2 / 1 columns, banners royal blue / navy / orange / teal on pale sky or pale navy), **Pager B** (7 fixed number slots, the current page a navy disc) |
 | Help cards | three white cards, the middle one wider with the centred navy button **Explore Customised Corporate Training →**; icons blue magnifier, orange gears, teal people; no "Tailored to your team" pill |
 | Facts | navy band with the Arenal backdrop BG-02 fading in from the right: the pale sky pill "At a Glance", "230+ Topics. Countless Learning Possibilities.", the promo line, an orange rule, the six published facts, then **How a lunch talk works** (four numbered glass steps, orange discs) |
-| Get in Touch | the sky band: left the white form card ("Get in Touch", the orange rule, the intro, form 11249 with Name + Email in one row, the reply line); right the navy card (contact rows with pale sky icons, what happens next, four real talks as chips) ending in a 3px blue · teal · orange line (the mock-up's growth-bar colours; Columbia's hills are not taken) |
+| Get in Touch | the sky band: left the white form card ("Get in Touch", the orange rule, the intro, form 11249 with Name + Email in one row, the reply line); right **Columbia's photo card** (its Tweaks 2 pick, option C): the photo IMG-03 takes the rest of the form's height, then a navy foot ("Lunch & Learn in Costa Rica" in pale sky, "Talks that fit into your team's day", one line, the phone and email underlined in orange) ending in a 3px blue · teal · orange line (Columbia's hills are not taken) |
 | Footer | the site's own footer (Astra / Elementor `#colophon`, the global KTI footer) |
 
 Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
@@ -73,3 +73,6 @@ Columbia" brings Columbia's 17 (LUNCH-MOTHER-PAGE.md §3a: the user's own list w
   Columbia draft 12875 sha d08f0edf4934e70a) in this page's colours: the light hero of the mock-ups (was the navy hero
   of Czech live 86), the 17-tile area band, Qatar's library with Pager B, the facts steps, the navy side card. The old
   `VARS` (Czech slot names) are replaced by Columbia's roles above.
+- **Tweaks 1 follow-up (2026-12-16, user: "Yes, after Columbia picks"):** the side card is Columbia's pick, option C:
+  a photo (IMG-03, stand-in 8271) over a navy foot with one line, the phone and the email; the contact rows, the steps
+  and the talk chips are gone.
