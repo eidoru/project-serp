@@ -282,9 +282,10 @@ sec("featured", head("Most requested", "Featured Courses", f"Six leadership cour
 
 # ================================================================ §5 CATALOGUE (2-s02: the accordion, first open, one at a time; course cards 4-up)
 AREA = [("book", "green"), ("chat", "red"), ("compass", "orange"), ("people", "blue"), ("bank", "purple")]
-def ccard(c, t):
-    # Tweaks 3 (user, 2026-12-16: "Fix the wrapping of the pill and View Course … create a new layout"): chip on top, a footer row
-    return ("<li>" + ext(c["url"], f'<span class="ml-cc__top">{lv(c["level"])}</span><b>{c["name"]}</b><small>{c["line"]}</small><span class="ml-cc__go">View course{L("arrow", 16)}</span>', "ml-cc")
+def ccard(c, t, i):
+    # Tweaks 3 (user, 2026-12-16): a footer row. Tweaks 6 (user: "Reduce the description length to 2 lines only, and add an SVG banner …
+    # The banner must be simple"): a tinted banner with the area's icon and the level chip, the line ≤2 lines (course-catalogue.md)
+    return ("<li>" + ext(c["url"], f'<span class="ml-cc__ban">{I(i, t, 32, tint(t))}{lv(c["level"])}</span><b>{c["name"]}</b><small>{c["line"]}</small><span class="ml-cc__go">View course{L("arrow", 16)}</span>', "ml-cc")
             .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
 acc = []
 for k, a in enumerate(AREAS):
@@ -295,7 +296,7 @@ for k, a in enumerate(AREAS):
                f'<span class="ml-area__n">{a["name"]}<small>{a["line"]}</small></span>'
                f'<span class="ml-count">{len(a["courses"])} Courses</span><span class="ml-chev" aria-hidden="true">{L("chev", 20, 2.4)}</span></button></h3>'
                f'<div class="ml-area__p" id="ml-ap{k + 1}" role="region" aria-labelledby="ml-ab{k + 1}"{"" if op else " hidden"}>'
-               f'<ul class="ml-ccs">{"".join(ccard(c, t) for c in a["courses"])}</ul></div></li>')
+               f'<ul class="ml-ccs">{"".join(ccard(c, t, i) for c in a["courses"])}</ul></div></li>')
 sec("catalogue", head("Course directory", "Browse All Leadership Courses",
                       f"{N} leadership courses across {len(AREAS)} capability areas. Open an area, then any course for its objectives, outline and delivery options.")
     + f'<ul class="ml-acc">{"".join(acc)}</ul>', "o")
@@ -1196,6 +1197,21 @@ NG = r"""
 .ml-page .ml-hero__in{z-index:2}
 @container (max-width:1180px){.ml-page .ml-hero{--edge:60%;--rad:110px}}
 @container (max-width:900px){.ml-page .ml-hero__panel,.ml-page .ml-hero__band{display:none}.ml-page .ml-hero__ph{left:auto}}
+/* Tweaks 6 (user, 2026-12-16) */
+/* §5 area bars: more height; course cards: a simple banner (tint, two soft circles, the area icon, the level chip), 2-line lines */
+.ml-page .ml-area__bar{padding:22px 24px}
+.ml-page .ml-cc{padding:0 18px;overflow:hidden}
+.ml-page .ml-cc__ban{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -18px 6px;padding:16px 18px;min-height:68px;
+ background:radial-gradient(circle at 88% -20%,color-mix(in srgb,var(--c) 22%,transparent) 0 46px,transparent 47px),radial-gradient(circle at 70% 130%,color-mix(in srgb,var(--c) 14%,transparent) 0 34px,transparent 35px),var(--t)}
+.ml-page .ml-cc__ban .ml-chip{background:#fff;white-space:nowrap;font-size:12.5px;padding:3px 9px}
+.ml-page .ml-cc small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* §1 hero: the bottom corner curves outwards (the green flares to the right along the foot); the top corner stays rounded */
+.ml-page .ml-hero__panel,.ml-page .ml-hero__band{border-radius:0 var(--rad) 0 0}
+.ml-page .ml-hero__panel::after,.ml-page .ml-hero__band::after{content:"";position:absolute;left:100%;bottom:0;width:var(--rad);height:var(--rad)}
+.ml-page .ml-hero__panel::after{background:radial-gradient(circle at 100% 0,transparent calc(var(--rad) - .5px),#0A4535 var(--rad))}
+.ml-page .ml-hero__band::after{background:radial-gradient(circle at 100% 0,transparent calc(var(--rad) - .5px),#14694F var(--rad))}
+/* §21: the service strip closer to the buttons */
+.ml-page .ml-cta__top{padding:64px 0 36px}
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-card:hover,.ml-page .ml-tile:hover,.ml-page .ml-skill:hover,.ml-page .ml-case:hover{transform:none}}
 """
 

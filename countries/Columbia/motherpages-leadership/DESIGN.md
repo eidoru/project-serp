@@ -33,11 +33,11 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 ## Section looks (from the mock-ups)
 | § | Slice | Look |
 |---|---|---|
-| 1 hero | 1-s01 | green panel left with a **straight edge at 58 % and rounded top and bottom corners (140 px)**, the photo showing in the corners, a lighter green band 18 px wider behind it (Tweaks 5, user 2026-12-16; replaces the drawn curves of T1/T4); photo right; Qatar's white fact strip inside the hero, at its foot |
+| 1 hero | 1-s01 | green panel left with a **straight edge at 58 %, a rounded top corner (140 px, convex) and a bottom corner that curves outwards** (the green flares right along the foot), the lighter band 18 px wider behind it (Tweaks 5–6, user 2026-12-16); photo right; Qatar's white fact strip inside the hero, at its foot |
 | 2 what | 1-s02 → Qatar | copy left (3 short paragraphs whose last line ends level with the foot of the cards, Tweaks 5), 2 × 2 white capability cards right, the facts panel (3 × 2 one-line mini-cards), centred link |
 | 3 problems | 1-s03/04 → T2 | 6 white cards 3-up: icon square + tag pill on top, question, a 2-line description, a slim footer (RECOMMENDED COURSE + the course name on one line + a round arrow); rows aligned (subgrid); pale-yellow band (Tweaks 2 (user, 2026-12-16)) |
 | 4 featured | 2-s01 → T2 | Qatar's card: a tinted header with a large Style D icon and the area pill, the title (2-line slot), a 2-line description, a hairline, level · audience, "View Course →" (Tweaks 2 (user, 2026-12-16): "Redesign the look of the card") |
-| 5 catalogue | 2-s02 | accordion: open area on mint; course cards 4-up: level chip on top, title, 3-line clamp, "View course →" as a footer row (Tweaks 3 (user, 2026-12-16)) |
+| 5 catalogue | 2-s02 | accordion (taller bars, Tweaks 6): open area on mint; course cards 4-up: a simple banner (area tint, two soft circles, the area icon, the level chip), title, a ≤2-line line (course-catalogue.md, Tweaks 6), "View course →" footer row |
 | 6 pathways | 2-s03 → T2 | 3 tinted cards, parts on shared rows (subgrid), 3 numbered courses **of the card's own level**, no level chips (Tweaks 2 (user, 2026-12-16)); the level ladder under them (title left, 3 level steps with arrows) |
 | 7 compare | 3-s01 | table: tinted column heads with icons, row labels left, chip row, stacked cards on phones |
 | 8 journey | 3-s02 → T3/T4 | 5 white step cards (coloured top edge, big number + icon square, title, line), chevrons centred in the gaps; Outcomes as a cream panel (heading on top, 6 two-line items: the aim + a line, Tweaks 4 (user, 2026-12-16)); the green card band with no photo, button right |
