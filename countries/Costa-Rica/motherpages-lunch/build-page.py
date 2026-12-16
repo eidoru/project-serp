@@ -261,7 +261,9 @@ COL = f"""
    (the fade stays long, U27); 768-1100px the photo is a 5:2 banner under the copy, the whole width, no side fade (no
    copy beside it; the margin !important: Elementor's `.elementor .elementor-widget:not(…):not(…) figure` sets margin 0
    outranks it); phones hide it (D11) */
-@container (min-width:1101px){{.mlt-page .mlt-hero__img{{bottom:auto;height:min(100%,33.333cqi)}}}}
+/* the side photo square at every corner (user, 2026-12-16: "I noticed a rounded corner at the top right corner of the
+   hero image. Remove it."; the general .mlt-img 14px radius showed there, the fades hide the other three) */
+@container (min-width:1101px){{.mlt-page .mlt-hero__img{{bottom:auto;height:min(100%,33.333cqi);border-radius:0}}}}
 @container (min-width:768px) and (max-width:1100px){{.mlt-page .mlt-hero__grid{{grid-template-columns:minmax(0,1fr)}}.mlt-page .mlt-hero__copy{{padding-right:0;max-width:680px}}.mlt-page .mlt-hero__img{{position:relative;inset:auto;width:auto;margin:32px 32px 0!important;aspect-ratio:5/2;border-radius:var(--r);overflow:hidden;-webkit-mask-image:none;mask-image:none}}}}
 /* the mock-ups' short orange rule under the library and Get in Touch headings (decoration) */
 .mlt-page .mlt-arule{{display:block;width:64px;height:4px;border-radius:2px;background:var(--amber);margin:4px 0 16px}}

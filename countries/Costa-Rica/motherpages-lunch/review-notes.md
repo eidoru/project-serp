@@ -109,4 +109,10 @@ LUNCH-MOTHER-PAGE.md). Check (signed in): `check-page.py` OK; `kti.layoutAt` cle
 1160 / 1280 / 1366 / 1440 / 1920; by eye at 820, 1024, 1160, 1280, 1440, 1920: all five people whole. Live 340
 untouched. One-off (this page's hero; say "rule" to make the 3:2 cap and the mid-width banner the default for layout A
 heroes).
+**Follow-up (user, 2026-12-16: *"I noticed a rounded corner at the top right corner of the hero image. Remove it."*;
+6a595372bd6400db → 54e0a09ada11dcc0):** the starter's `.mlt-page .mlt-img{border-radius:14px}` rounded every corner of
+the hero photo; the left and foot fades hid three, the top-right showed. Over 1100px the side photo is now square
+(`border-radius:0`); the 768–1100px banner keeps its rounded corners (a card inside the page column). Check: radius 0
+at 1440 and 1920, 16px on the banner at 1024. Live 340 untouched. One-off. Columbia's hero (same builder, no override)
+very likely has the same corner.
 **Still open:** 1 stand-ins 8269 (hero) / 8202 / 8271 · 2 no topic list download · 3 the 3px foot line.
