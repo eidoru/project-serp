@@ -314,3 +314,33 @@ List (user): 1. Remove the "Tailored for your team" eyebrow pill in Need a custo
 - Done: the pill (it read "Tailored to your team") is gone from the middle help card, with its two CSS rules; the
   heading now starts the card's text. Saved on live 49 (`kti.edit` + `kti.elFlush`), live HTML has no pill, looked at 1440.
   `build-page.py` matches. One-off (this page's look → `DESIGN.md`).
+
+## Tweaks 6 · 2026-12-16 (live 49, sha 19e4be6e3e76af20 → 3c66a4a63159e7d7)
+List (user): *"Follow Qatar's categories and adjust accordingly. And in the At a Glance, follow how Columbia implements it"*
+1. **Qatar's 17 categories** (`countries/Qatar/motherpages-lunch/DESIGN.md` → Areas), in its order and words, on the whole
+   page (was 8 merged groups since Tweaks 1). `talk-catalogue.md`: **AI & Digital** made from 3 Technology talks (Digital
+   Citizenship, Social Media in the Workplace, Social Media Marketing) and 3 Sales talks (Internet Marketing Fundamentals,
+   Managing Your Online Reputation, Prospecting and Lead Generation SEO Strategies), as Qatar and Columbia; "Project Mgmt"
+   → "Project Management". Adjusted to fit:
+   - **Area strip:** the 8 area cards → 17 tiles (icon on a tint square, the short name, no count: as Qatar, Columbia
+     and this page's own mock-up strip, 9 + 8) on one white panel, still pulled up over the photo's foot; rows of 9 ·
+     6 (≤1100px of page) · 4 (≤767) · 3 (≤480). A tile still sets the library's area.
+   - **Library:** the sidebar keeps its look with All + 17 (short names, counts, 18 even rows of ~42px); the list grows to
+     **12 rows** (36 talks a page at 3 columns, 24 at 2) so it stays level with the sidebar (both 808px at 1440); the
+     script reads the rows from `--rows`. Phones: the areas in **one row that scrolls sideways** (a fade at the right
+     edge), 8 talks a page. Rows re-tagged and re-ordered by the new areas (A–Z inside).
+2. **At a Glance** as Columbia (Tweaks 1 there, option A): the "Topic areas" glass rows → **"How a lunch talk works"**,
+   four numbered glass steps under the profile grid (Pick a topic · Tell us about your team · We tailor the talk · Your
+   team meets: "30 to 120 minutes, onsite, virtual or blended, anywhere in Mauritius", this page's own figures); the
+   step numbers in gold on navy.
+- **How saved:** the saved page (bridge) rewritten by a script (strip, sidebar, rows, facts list, 21 dead CSS rules of the
+  cards and glass rows dropped, new rules, `per()` in the script), `check-page.py` OK, `kti.elPut` on live 49 with
+  `expectSha`, `kti.elFlush` (template and Astra meta put back). `build-page.py` takes the 17 areas too, but it is
+  **behind the live page since the Tweaks 3 follow-ups** (its facts and hero are older): never rebuild over the page.
+- **Check** (live): `kti.report` 5 widths: 1440 / 1920 clean; 320 / 375 flag the sidebar buttons as "cut off" (the
+  sideways row, on purpose); 768 the footer as before. The link check hit Cloudflare 520 / 522 on 119 talks (the burst;
+  the links did not change); 4 re-checked one at a time: 200. By hand at 1440: sidebar = list = 808px, 36 a page, AI &
+  Digital → 6, the Finance tile → 3 and its sidebar button on, search "negotiat" → 2, the four steps shown.
+- Written down: `talk-catalogue.md` (17 areas) · `DESIGN.md` → Areas, Changed in review · `build-page.py` (17 areas) ·
+  `DOMAIN.md` → Talks and areas. All **one-off** (this page's look; say "rule" to make 17 areas the default for the
+  lunch mother pages, as Qatar, Columbia and now Mauritius).

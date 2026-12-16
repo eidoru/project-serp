@@ -26,7 +26,7 @@ The same keys as Portugal's `VARS` (so one builder serves both), plus `teal` and
 | Name | Value (JSON) | What it is |
 |---|---|---|
 | `VARS` | `{"deep": "#07082C", "navy": "#022754", "navy2": "#0A3A73", "blue": "#1554C9", "orange": "#E0560A", "orange2": "#F85F07", "gold": "#FCB441", "cream": "#FFF4DE", "sky": "#4DE3DF", "teal": "#00BFC6", "aqua": "#EEFBFD", "bg": "#F9FBFD", "band": "#F3F7FB", "band2": "#E3F5FA", "line": "#D9DBE4", "ink": "#1A1C2E", "muted": "#4F5363", "white": "#FFFFFF"}` | the page wrapper's colour variables |
-| `AREA` | `{"leadership": "#1D5FD0", "communication": "#924FFB", "feedback": "#FCB441", "networking": "#7533F0", "productivity": "#2FA84F", "learning": "#2B83F5", "mindset": "#7533F0", "wellbeing": "#FD337D", "hr": "#047EF9", "project": "#FE820F", "sales": "#2FA84F", "compliance": "#10B39A", "creativity": "#FCBA07", "technology": "#2B83F5", "customer": "#7533F0", "finance": "#F2A900"}` | each area's icon colour (from the area strip; icon fills only, never text) |
+| `AREA` | `{"leadership": "#1D5FD0", "communication": "#924FFB", "feedback": "#FCB441", "networking": "#7533F0", "productivity": "#2FA84F", "learning": "#2B83F5", "mindset": "#7533F0", "wellbeing": "#FD337D", "hr": "#047EF9", "project": "#FE820F", "sales": "#2FA84F", "compliance": "#10B39A", "creativity": "#FCBA07", "technology": "#2B83F5", "customer": "#7533F0", "finance": "#F2A900", "ai": "#00A3B4"}` | each area's icon colour (from the area strip; icon fills only, never text) |
 | `PILL` | `["#0379A8", "#6D28D9", "#2F7D12", "#C2570A", "#1D5FD0", "#C8174A"]` | the count pills' fills, in the mock-up's rotation (cyan, purple, green, orange, blue, pink), darkened for white 12px bold text (≥ 4.5:1) |
 
 Contrast (`shared/rules/design-rules.md`): the tagline orange `#F85F07` is ≈3:1 on the page, so it is used as `orange`
@@ -57,7 +57,13 @@ deep navy band** (teal and blue glows) · **Get in Touch on a sand band** (Mauri
 edge to edge, square corners, no drop shadow (aqua and sand: a hairline top and bottom), 48px inside (32px on phones).
 Cards inside keep their 16px corners.
 
-## Areas (Tweaks 1, 2026-12-08, user: "You don't have to follow all 18 categories … Please reduce")
+## Areas (since Tweaks 6, 2026-12-16: Qatar's 17; below, the 8 of Tweaks 1 to Tweaks 5, history)
+User: *"Follow Qatar's categories and adjust accordingly"*: the 17 catalogue areas (`talk-catalogue.md`, AI & Digital from
+Technology + Sales), the short names as Qatar (Leadership · Communication · Feedback · Networking · Productivity ·
+Learning · Mindset · Well-being · HR & Workplace · Project Management · Sales · Compliance · Creativity · Technology ·
+AI & Digital · Customer Service · Finance); icon colours `AREA` (AI & Digital `#00A3B4`), icons as `build-page.py` → ICON.
+
+### Before (Tweaks 1, 2026-12-08, user: "You don't have to follow all 18 categories … Please reduce")
 The catalogue's 16 areas are shown as **8** (`build-page.py` → `GROUPS`; `talk-catalogue.md` keeps the 16 as the source):
 Leadership & Management (16) · Communication & Relationships (communication, feedback, networking: 46) · Productivity &
 Time (18) · Business, Projects & Technology (project, technology, finance: 28) · Learning, Thinking & Creativity (33) ·
@@ -106,3 +112,11 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 
 ## Changed in review (Tweaks 5, 2026-12-16)
 - **Help cards:** no "Tailored to your team" pill in the middle card ("Need a customised topic?" heads it).
+
+## Changed in review (Tweaks 6, 2026-12-16)
+- **Area strip:** 17 tiles (icon on a tint square, short name, no count) on one white panel over the photo's foot, rows of
+  9 · 6 · 4 · 3 (`ul.mlt-cats`); the 8 area cards are gone.
+- **Library:** the sidebar with All + 17 in 18 even rows; the list 12 rows of 60px (`--rows`, 8 on phones), level with
+  the sidebar; on phones the areas scroll sideways in one row. Report filter `{buttons: '.mlt-dir__fb', items: '.mlt-dir__list>li'}`.
+- **At a Glance:** as Columbia: "How a lunch talk works", four numbered glass steps (gold numbers) under the profile grid,
+  in place of the area list.

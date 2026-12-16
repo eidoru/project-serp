@@ -53,7 +53,7 @@ NB = "&nbsp;"
 ICON = {"leadership": "people", "communication": "chat", "feedback": "thumbs-up", "networking": "network",
         "productivity": "calendar", "learning": "book", "mindset": "mindset", "wellbeing": "heart", "hr": "org-chart",
         "project": "clipboard", "sales": "chart", "compliance": "shield-check", "creativity": "bulb",
-        "technology": "monitor", "customer": "headset", "finance": "coins"}
+        "technology": "monitor", "ai": "robot", "customer": "headset", "finance": "coins"}
 # card titles shortened where the full name takes a third line beside its row's two-line titles (design rule U14)
 CARD_NAME = {"feedback": "Feedback & Hard Conversations", "project": "Projects & Business Skills"}
 AREAS = []
@@ -72,24 +72,13 @@ for blk in re.split(r"^## ", open(os.path.join(HERE, "talk-catalogue.md"), encod
                       chip=km.group(2), tone=AREA_TONE[k], pill=PILL[len(AREAS) % len(PILL)], icon=ICON[k], talks=talks))
 N, K = sum(len(a["talks"]) for a in AREAS), len(AREAS)
 NPLUS = f"{N // 10 * 10}+"
-assert (N, K) == (232, 16), (N, K)
+assert (N, K) == (232, 17), (N, K)
 assert len({t["url"] for a in AREAS for t in a["talks"]}) == N, "a talk twice"
-# Tweaks 1 (user, 2026-12-08: "You don't have to follow all 18 categories. They're just a guide. Please reduce. It's too
-# many"): the catalogue's 16 areas shown as 8 groups (talk-catalogue.md keeps its 16 as the source; DESIGN.md → Areas)
-GROUPS = [("Leadership & Management", "Leadership", "people", "#1D5FD0", ["leadership"]),
-          ("Communication & Relationships", "Communication", "chat", "#924FFB", ["communication", "feedback", "networking"]),
-          ("Productivity & Time", "Productivity", "calendar", "#2FA84F", ["productivity"]),
-          ("Business, Projects & Technology", "Business & Tech", "clipboard", "#FE820F", ["project", "technology", "finance"]),
-          ("Learning, Thinking & Creativity", "Learning", "bulb", "#2B83F5", ["learning", "creativity"]),
-          ("Mindset & Well-being", "Well-being", "heart", "#FD337D", ["mindset", "wellbeing"]),
-          ("Workplace, HR & Compliance", "Workplace & HR", "shield-check", "#10B39A", ["hr", "compliance"]),
-          ("Sales & Customer Service", "Sales & Service", "headset", "#F2A900", ["sales", "customer"])]
-SUB = {a["k"]: a for a in AREAS}
-assert sorted(k for g in GROUPS for k in g[4]) == sorted(SUB)
-AREAS = [dict(key=f"a{i + 1}", name=n, card=n, chip=c, tone=tn, icon=icn,
-              talks=sorted((tk for k in keys for tk in SUB[k]["talks"]), key=lambda tk: tk["name"].lower()))
-         for i, (n, c, icn, tn, keys) in enumerate(GROUPS)]
-assert sum(len(a["talks"]) for a in AREAS) == N
+# Tweaks 6 (user, 2026-12-16: "Follow Qatar's categories and adjust accordingly"): Qatar's 17 areas, one per catalogue
+# area, in talk-catalogue.md's order and the strip's short names (`chip`); was 8 merged groups (Tweaks 1, 2026-12-08).
+# NB: this builder is behind the live page since the Tweaks 3 follow-ups (facts E, the hero + strip as one section);
+# the saved page is the copy (PIPELINE.md → Saving), so Tweaks 6 was made on the saved HTML, not by a rebuild
+assert K == 17, K
 K = len(AREAS)
 
 e = lambda s: _h.escape(s, quote=False)
@@ -183,7 +172,7 @@ ds = lambda t, a: f'{ea(t["name"].lower().replace(chr(8217), chr(39)))} {ea(a["c
 EMPTY = f'<p class="{x}-empty" hidden>No topic matches your search. <button type="button" class="{x}-reset">Show all {N}{NB}topics</button></p>'
 side = (f'<li><button type="button" class="{x}-dir__fb is-on" data-area="all" aria-pressed="true">{art("layers", "#0A3A73", 22)}<span>All topics</span><b>{N}</b></button></li>'
         + "".join(f'<li><button type="button" class="{x}-dir__fb" data-area="{a["key"]}" aria-pressed="false" style="--tone:{a["tone"]}">{art(a["icon"], a["tone"], 22)}'
-                  f'<span>{e(a["name"])}</span><b>{len(a["talks"])}</b></button></li>' for a in AREAS))
+                  f'<span>{e(a["chip"])}</span><b>{len(a["talks"])}</b></button></li>' for a in AREAS))
 rows = "".join(f'<li data-area="{a["key"]}" data-s="{ds(tk, a)}" style="--tone:{a["tone"]}">'
                + kb.ext(tk["url"], f'<span class="{x}-dn">00</span><span class="{x}-dt">{e(tk["name"])}</span>{ic("arrow", 16)}') + '</li>'
                for a in AREAS for tk in a["talks"])
