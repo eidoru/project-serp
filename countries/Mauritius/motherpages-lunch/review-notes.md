@@ -308,3 +308,9 @@ leadership page's); backdrop = the stand-in's Port Louis waterfront scene. Next:
 with the code `-8bttjt`), alt text in the page and the Media Library, featured 31548. `kti.finalPhotos` had left the
 stand-ins' `srcset` in place (it set only `src`): fixed in the helper (2026-12-14a). Crops looked at: all four people at
 1440, the middle two at 1024 and below. Report clean logged out at 5 widths (the 768 footer grid on purpose).
+
+## Tweaks 5 · 2026-12-16 (live 49, sha 731fe20b7fd8877a → 19e4be6e3e76af20)
+List (user): 1. Remove the "Tailored for your team" eyebrow pill in Need a customised topic?
+- Done: the pill (it read "Tailored to your team") is gone from the middle help card, with its two CSS rules; the
+  heading now starts the card's text. Saved on live 49 (`kti.edit` + `kti.elFlush`), live HTML has no pill, looked at 1440.
+  `build-page.py` matches. One-off (this page's look → `DESIGN.md`).

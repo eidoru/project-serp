@@ -103,3 +103,6 @@ green, orange, sky, pink, teal, gold (icons only, never text).
 - **Hero + area strip: one section** (`#mlt-hero` holds `.mlt-hero__top` and `#mlt-areas`), one white → page gradient
   behind both; the photo 678px tall at 1440 (foot 132px), fading out over its last 160px; the area cards pulled up 84px
   over it (≥768px).
+
+## Changed in review (Tweaks 5, 2026-12-16)
+- **Help cards:** no "Tailored to your team" pill in the middle card ("Need a customised topic?" heads it).

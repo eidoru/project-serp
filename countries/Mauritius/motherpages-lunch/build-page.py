@@ -213,7 +213,7 @@ def hside(i, tn, h, p):
 def hmain(btn):
     i, tn, h, p, _ = HELP[1]
     return (f'<li style="--tone:{tn}"><div class="{x}-hx__main"><span class="{x}-hx__mtop"><span class="{x}-hx__mic">{art(i, tn, 56)}</span></span>'
-            f'<div class="{x}-hx__mt"><span class="{x}-hx__tag">Tailored to your team</span><b>{h}</b><p>{p}</p>'
+            f'<div class="{x}-hx__mt"><b>{h}</b><p>{p}</p>'
             f'{kb.ext(CUSTOM, "Explore Customised Training " + ic("arrow", 20), f"{x}-btn {btn}")}</div></div></li>')
 side1, side3 = hside(*HELP[0][:4]), hside(*HELP[2][:4])
 HELP_B1 = f'<ul class="{x}-hx {x}-hB1">{side1}{hmain(x + "-btn--white")}{side3}</ul>'
@@ -449,7 +449,6 @@ OWN = r"""
 .mlt-page .mlt-hx__mtop{height:168px;display:flex;align-items:center;justify-content:center}
 .mlt-page .mlt-hx__mic{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
 .mlt-page .mlt-hx__mt{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 32px 32px}
-.mlt-page .mlt-hx__tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
 .mlt-page .mlt-hx__main b{font-family:var(--hf);font-weight:800;font-size:26px;line-height:1.2}
 .mlt-page .mlt-hx__main p{margin:0 0 16px;font-size:16px;line-height:1.55;max-width:34ch}
 .mlt-page .mlt-hx__main .mlt-btn{margin-top:auto}
@@ -457,14 +456,12 @@ OWN = r"""
 .mlt-page .mlt-hB1 .mlt-hx__main{background:var(--deep);color:#DCE6F5;box-shadow:0 30px 60px -28px rgba(7,8,44,.7)}
 .mlt-page .mlt-hB1 .mlt-hx__mtop{background:radial-gradient(circle at 15% 0,rgba(255,255,255,.18) 0 64px,transparent 65px),linear-gradient(135deg,#0A3A73 0%,#0B5E8E 55%,#00A3AE 100%)}
 .mlt-page .mlt-hB1 .mlt-hx__mic{box-shadow:0 0 0 10px rgba(255,255,255,.18)}
-.mlt-page .mlt-hB1 .mlt-hx__tag{background:rgba(77,227,223,.16);color:var(--sky)}
 .mlt-page .mlt-hB1 .mlt-hx__main b{color:#fff}
 /* B2 · the middle card wider, light, with a gradient edge */
 .mlt-page .mlt-hB2{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
 .mlt-page .mlt-hB2 .mlt-hx__main{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#00BFC6,#1554C9 60%,#7533F0) border-box;color:var(--ink);box-shadow:0 30px 50px -28px rgba(21,84,201,.55);transform:translateY(-12px)}
 .mlt-page .mlt-hB2 .mlt-hx__mtop{background:radial-gradient(circle at 50% 135%,color-mix(in srgb,var(--tone) 24%,#fff) 0 46%,transparent 47%),color-mix(in srgb,var(--tone) 10%,#fff)}
 .mlt-page .mlt-hB2 .mlt-hx__mic{box-shadow:0 0 0 10px color-mix(in srgb,var(--tone) 8%,#fff)}
-.mlt-page .mlt-hB2 .mlt-hx__tag{background:color-mix(in srgb,var(--tone) 12%,#fff);color:#5B21B6}
 .mlt-page .mlt-hB2 .mlt-hx__main b{color:var(--deep)}
 /* the card beside the form (Tweaks 1: "Redesign the card beside the enquiry form"): A beside it, B and C under it */
 .mlt-page .mlt-hp{min-width:0;display:flex;flex-direction:column}
