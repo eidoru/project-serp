@@ -247,7 +247,7 @@ htiles = [("book", "purple", f"{N} Courses", "across 6 capability areas"), ("peo
 sec("hero", f'''<div class="cr-hero__ph" data-img="IMG-01">{pic("IMG-01", "50% 40%", hero=True)}</div>{hills("cr-hills cr-hills--hero")}
 <div class="klw-wrap cr-hero__in"><div class="cr-hero__copy"><p class="cr-eye cr-eye--hero">Leadership training in {COUNTRY}</p>
 <h1 id="ml-h1"><span class="ml-l">Leadership Training</span> <span class="ml-l">Courses in {COUNTRY}</span></h1>
-<p class="cr-hero__sub"><span>Build better leaders.</span> <span>Drive real business results.</span></p>
+<p class="cr-hero__sub">Build better leaders. Drive real business results.</p>
 <p class="cr-hero__p">Practical, workplace-focused leadership training for organisations in {COUNTRY}, from first-time supervisors to senior leaders: communication, coaching, team leadership, strategy and change. Onsite across {COUNTRY} or live online.</p>
 <div class="cr-btns"><a class="cr-btn cr-btn--fill" href="#ml-catalogue">Browse All Courses</a>{ext(CONTACT, "Help Me Choose a Course", "cr-btn cr-btn--line")}</div></div>
 <ul class="cr-htiles">{"".join(f'<li{cv(t)}>{SD(i, t, 40)}<span><b>{a}</b><small>{b}</small></span></li>' for i, t, a, b in htiles)}</ul></div>''',
@@ -310,11 +310,60 @@ sec("featured", head("Start here", "Featured Leadership Courses", f"Six of our m
 # ================================================================ §5 CATALOGUE (2-s02): the accordion (the open bar deep green, course cards 4 across; one open at a time)
 AREA_IC = [("layers", "leaf"), ("people", "sky"), ("target", "magenta"), ("lifebuoy", "orange"), ("handshake", "purple"), ("org-chart", "purple")]
 assert len(AREA_IC) == len(AREAS)
-def ccourse(c, t):
-    return ("<li>" + ext(c["url"], f'<b>{c["name"]}</b><small>{c["line"]}</small><em>View Course {I("arrow", 16)}</em>', "klw-card cr-cc")
+# Tweaks 6 (user, 2026-12-16: "Add an SVG banner since the card itself looks too empty"): each course card gets the related
+# cards' light pastel banner (kti_cardart, waves) in its area's colour, an icon drawn for each course (CC_ICON)
+CC_ICON = {'Foundations of Leadership': 'book',
+           'Transitioning to Leadership': 'ladder',
+           'Leadership Skills for New Managers': 'id-badge',
+           'Building Your Leadership Identity': 'fingerprint',
+           'Team Building for New Leaders': 'puzzle',
+           'Time Management for Leaders': 'hourglass',
+           'Mindful Leadership': 'mindset',
+           'Short Half Day Leadership': 'clock',
+           'Leading High-Performance Teams': 'rocket',
+           'Delegation and Empowerment': 'handshake',
+           'Leadership Communication': 'chat',
+           'Leadership and Influence': 'megaphone',
+           'Coaching and Mentoring Skills': 'plant',
+           'Conflict Resolution for Leaders': 'scales',
+           'Leading Remote Teams': 'monitor',
+           'Strategic Leadership': 'chess',
+           'Transformational Leadership': 'magic-wand',
+           'Innovation and Leadership': 'bulb',
+           'Leadership in Digital Transformation': 'cloud',
+           'Leadership in Sustainable Business': 'wind-turbine',
+           'Intensive 5 Full Days Leadership Mastery': 'trophy',
+           'Change Management and Leadership': 'cycle',
+           'Adaptive Leadership': 'compass',
+           'Crisis Leadership': 'lifebuoy',
+           'Leadership in Crisis Management': 'shield-alert',
+           'Inclusive Leadership': 'people',
+           'Leadership in Diversity and Inclusion': 'network',
+           'Cross-Cultural Leadership': 'globe',
+           'Women Leadership': 'star',
+           'Ethical Leadership': 'shield-check',
+           'Leadership Training for Sales Managers': 'price-tag',
+           'Leadership in Marketing': 'target',
+           'Leadership in Human Resources': 'org-chart',
+           'Leadership in IT': 'database',
+           'Leadership in Finance': 'calculator',
+           'Leadership in Operations Management': 'gears',
+           'Leadership in Healthcare Administration': 'stethoscope',
+           'Leadership in Education Administration': 'cap',
+           'Leadership in Nonprofit Management': 'heart',
+           'Leadership in Retail Management': 'storefront',
+           'Leadership in Sports Management': 'medal',
+           'Leadership in Creative Industries': 'palette'}   # each course its own library icon (the suggestion gave every "leadership" title a crown)
+assert set(CC_ICON) == set(COURSES) and all(v in ca.ICONS for v in CC_ICON.values())
+CC_N = [0]
+def ccourse(c, t, ai):
+    CC_N[0] += 1
+    pal = ca.palette(_mix(TONE[t], "#FFFFFF", .16), _mix(TONE[t], "#FFFFFF", .42), glyph=TONE[t], glyph2=_mix(TONE[t], "#FFFFFF", .55))
+    art = f'<div class="kca">{ca.svg(CC_ICON[c["name"]], pal, "waves", uid=f"kcc{CC_N[0]}")}</div>'
+    return ("<li>" + ext(c["url"], f'{art}<span class="cr-cc__b"><b>{c["name"]}</b><small>{c["line"]}</small><em>View Course {I("arrow", 16)}</em></span>', "klw-card cr-cc")
             .replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}"{cv(t)} ', 1) + "</li>")
 acc = "".join(f'''<div class="cr-acc__it{" is-open" if k == 0 else ""}"{cv(t)}><h3 class="cr-acc__hh"><button type="button" class="cr-acc__h" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="ml-area{k + 1}"><span class="cr-acc__ic"><span class="cr-acc__off">{SD(i, t, 30)}</span><span class="cr-acc__on">{LI(i, 30, "#FFFFFF", "#9FD8B4", "#00543E")}</span></span><span class="cr-acc__t">{a["name"]}</span><span class="cr-acc__n">{len(a["courses"])} Courses</span><span class="cr-acc__chev">{I("chev", 22)}</span></button></h3>
-<div class="cr-acc__p" id="ml-area{k + 1}" role="region"{"" if k == 0 else " hidden"}><p class="cr-acc__line">{a["line"]}</p><ul class="cr-acc__g">{"".join(ccourse(c, t) for c in a["courses"])}</ul></div></div>'''
+<div class="cr-acc__p" id="ml-area{k + 1}" role="region"{"" if k == 0 else " hidden"}><p class="cr-acc__line">{a["line"]}</p><ul class="cr-acc__g">{"".join(ccourse(c, t, i) for c in a["courses"])}</ul></div></div>'''
               for k, (a, (i, t)) in enumerate(zip(AREAS, AREA_IC)))
 sec("catalogue", head("Full catalogue", "Browse the Full Leadership Catalogue", f"All {N} leadership courses we run in {COUNTRY}, in {len(AREAS)} capability areas. Open an area to see its courses.")
     + f'<div class="cr-acc">{acc}</div>')
@@ -1527,6 +1576,24 @@ body:has(.ml-page){overflow-x:clip}
 .ml-page .cr-serv li+li{border-left:1px solid rgba(255,255,255,.16)}
 @container klw (max-width:1150px){.ml-page .cr-serv{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-page .cr-serv li:nth-child(3){border-left:0}.ml-page .cr-serv li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
 @container klw (max-width:560px){.ml-page .cr-serv{grid-template-columns:minmax(0,1fr)}.ml-page .cr-serv li{justify-content:flex-start;padding:14px 4px;border-left:0!important}.ml-page .cr-serv li+li{border-top:1px solid rgba(255,255,255,.16)}}
+/* ---------------------------------------------------------------- Tweaks 6 (user, 2026-12-16: a 5-point list on marked elements; review-notes.md) */
+/* 1 · the hero subtitle on one line (it wraps only where the column is too narrow) */
+.ml-page .cr-hero__sub{font-size:clamp(19px,1.55cqw,22px)}
+/* 2 · the hero ends close under the fact strip (the hills may lie under the tiles) */
+.ml-page .cr-hero{padding-bottom:28px}
+.ml-page .cr-hills--hero{height:72px}
+/* 3 · the course cards: the banner on top (92px), the name, line and link under it; one fixed size */
+.ml-page .cr-cc{padding:0;overflow:hidden;height:304px}
+.ml-page .cr-cc .kca{flex:none;height:92px;aspect-ratio:auto}
+.ml-page .cr-cc__b{flex:1;display:flex;flex-direction:column;min-height:0;padding:14px 16px}
+.ml-page .cr-cc__b small{margin-top:6px}
+.ml-page .cr-cc__b em{align-self:flex-start;margin-top:auto;padding-top:10px}
+@container klw (max-width:1300px){.ml-page .cr-cc{height:318px}}
+/* 4 · the comparison table's "Aspect" head centred */
+.ml-page .cr-cmp thead th:first-child{text-align:center}
+/* 5 · the CTA's service bar: lower, and closer to the buttons */
+.ml-page .cr-servbar{margin-top:32px}
+.ml-page .cr-serv li{padding-top:14px;padding-bottom:14px}
 """
 
 JS = r"""<script>

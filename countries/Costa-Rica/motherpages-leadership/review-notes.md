@@ -1,5 +1,18 @@
 # Costa Rica · Leadership mother page · review notes
 
+## Tweaks 6 · five points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
+Draft 11209 d75238f53bafa194 → cd307d1c9f6c08ec → **106dac62c4a1928a** (the builder re-pasted); live 7330 untouched.
+`kti.layoutAt` (preview, signed in) at 5 widths: clean but for Tweaks 4's intended `textStarts .cr-lpts 21px`.
+1. **Hero subtitle** "Both should be one line": "Build better leaders. Drive real business results." on one line (22px at most).
+2. **Hero** "Shorten the height such that it's close to the fact strip": the section ends 28px under the fact tiles (the hills
+   may lie under them, as the user allowed): 573 → 517px at 1440.
+3. **§5 course cards** "Add an SVG banner": each of the 42 cards has the related cards' light pastel Style D banner (waves, its
+   area's colour, 92px high) with an icon drawn for its own course (`CC_ICON` in the builder: the library's suggestion gave
+   every "leadership" title a crown); the cards one fixed size, 304px (318px below 1300px), nothing cut; unique ids per banner.
+   The page grew to 473 KB.
+4. **§7 compare** "Center": the "Aspect" head centred.
+5. **CTA service bar** "shorten the height and move closer to the hero buttons": 75 → 59px high, 32px under the buttons (was 56px).
+
 ## Tweaks 5 · six points on marked elements (2026-12-16, session *MP Leadership Training · 2 Build + review*)
 Draft 11209 96b86b7e64a395d1 → 9edbd35642d25132 → **d75238f53bafa194** (the builder re-pasted); live 7330 untouched.
 `kti.layoutAt` (preview, signed in) at 320 / 375 / 768 / 1100 / 1440 / 1920: clean but for Tweaks 4's intended §11 finding
