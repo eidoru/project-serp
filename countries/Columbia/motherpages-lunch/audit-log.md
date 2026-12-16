@@ -16,3 +16,4 @@ One row per action. `P` = `countries/Columbia/motherpages-lunch/`.
 | 10 | 2026-12-16 | 3 | Tweaks 2 pick (user: option C): photo side card kept (stand-in 9908, new slot IMG-03), A, B and the switch removed; **71951f892b18ca14**; 5 widths clean; live 595 untouched | draft saved |
 | 11 | 2026-12-16 | 3 | Signed off (user), defaults settled (`review-notes.md`); draft 12875 sha 71951f892b18ca14 unchanged; not pushed; live 595 untouched | nothing |
 | 12 | 2026-12-16 | 3 | After sign-off (user): category icon tiles polished (gradient squircles, glow, solid chosen state with white icons); **4791173690b001ae**; 5 widths clean; live 595 untouched | draft saved |
+| 13 | 2026-12-16 | 3 | Push 1 (user): draft 12875 4791173690b001ae → live 595 (rawSha 3dbcec4d91596b6b → **4791173690b001ae**); title, slug, Yoast title kept; description + keyphrase by `kti.seoMeta`; logged out 5 widths clean, 233 links fine | live |

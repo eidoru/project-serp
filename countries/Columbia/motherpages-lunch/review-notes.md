@@ -141,3 +141,13 @@ soft gradient of the area colour, a thin ring, a light top edge and a coloured g
 and tints the label; the chosen area turns the tile solid with the icon in white (a second drawing, swapped by opacity).
 Phones: 54px tiles, 34px icons. Check (signed in): 5 widths clean with the pill filter; live 595 untouched. One-off
 (this page's look).
+
+## Push 1 · 2026-12-16 (user: "Push to live")
+Draft 12875 sha 4791173690b001ae → live **595** (rawSha before 3dbcec4d91596b6b = the backup; after **4791173690b001ae**,
+the next `expectLive`). The live page keeps its title "Lunch Talks", slug `lunch-talks-in-columbia` and its own Yoast title
+(the site default "Lunch Talks - Knowles Training Institute Columbia", as the section map says); Yoast description (133)
+and keyphrase "lunch talks in Columbia" set by `kti.seoMeta`. Template `elementor_header_footer`, Astra layout intact, no
+featured image yet (Stage 4). Logged out at 320 / 375 / 768 / 1440 / 1905: HTTP 200, one H1 "Lunch & Learn Talks in
+Columbia", form 12858 with reCAPTCHA, no WPForms, contact@knowlesti.sg only, og:image = the hero stand-in, 233 links all
+fine, layout clean with the pill filter; 3 stand-ins until Stage 4. The draft stays the working copy (photos go on it,
+then push again).
