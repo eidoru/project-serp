@@ -481,6 +481,13 @@ OWN = r"""
 .mc-page .kaf-list a>i{width:16px;height:16px;background:@amber2@;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
 .mc-page .mc-pgtxt{min-width:110px;font-size:14px;font-weight:700;text-align:center;color:@navy@}
 .mc-page .kaf-fb[data-cat]{scroll-margin-left:12px}
+/* the list column ends with the category card and "Showing … + pager" sits on its bottom edge: the list keeps its own
+   height (the leadership flex:1 + 1fr rows stretched every course card when the category card was taller) and the spare
+   height goes above the pager (user, 2026-12-16, MP Corporate Training · Tweaks 1) */
+#mc-catalogue .kaf-all{align-items:stretch}
+#mc-catalogue .kaf-listwrap{display:flex;flex-direction:column}
+#mc-catalogue .kaf-listwrap>.kaf-list{flex:none}
+#mc-catalogue .kaf-listwrap>.mc-pager{margin-top:auto;order:2}
 @container klw (max-width:767px){
  .mc-page .kaf-side{display:flex!important;flex-wrap:nowrap;gap:8px!important;overflow-x:auto;padding:8px!important;scroll-snap-type:x proximity;scrollbar-width:thin}
  .mc-page .kaf-side>li{flex:none;scroll-snap-align:start}

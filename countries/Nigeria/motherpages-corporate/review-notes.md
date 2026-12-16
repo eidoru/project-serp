@@ -107,3 +107,16 @@ User (`/all-motherpages Nigeria tweaks`): *"Remove all enquiry sections. Change 
 - **Report** (`kti.layoutAt`, logged out, 320 / 375 / 768 / 1440 / 1920): clean at 768 / 1440 / 1920; 320 / 375 = the known sideways category chip row.
 - **Check** (`kti.check`, logged out): one H1, 10 FAQs closed, no form, no reCAPTCHA, no WPForms, no duplicate ids, 284 links, 0 bad.
 - **Where the lesson went:** this site's three mother pages → the builders (the enquiry CSS left the leadership `NG` layer once) and `DESIGN.md`; `DOMAIN.md` → *Enquiry form ID* = none; `shared/tools/job.py` reads a “none” form row as no form. Not a rule: new domains still get the enquiry section (say "rule" to drop it from the checklists and starters).
+
+## Tweaks 1 (2026-12-16) · live 120, sha 31c1793b2b326a2c
+
+User (`/motherpages-corporate Nigeria tweaks`), in the "All 280 … Courses" catalogue (the user wrote "Leadership Courses"; this page's heading is "All 280 Corporate Training Courses"):
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | catalogue | the course list stretches to the full height of the category card; both columns end at one bottom edge | `#mc-catalogue .kaf-all{align-items:stretch}`, `.kaf-listwrap` a flex column: the list column always takes the category card's height |
+| 2 | catalogue | "Showing N of N courses" + pager at the bottom of that column, the spare space between the last card row and that row | the list keeps its own height (`flex:none`) and the pager takes `margin-top:auto` (`order:2`, so the "no match" line stays above it) |
+
+- **Cause:** the leadership layer gives the list `flex:1` with `1fr` rows, so when the category card was taller the spare height went into every course card. The two columns only lined up by chance (both 822 px at 1440). Tested by making the category card 200 px taller: before, the cards grew 60 → 77 px; now they stay 57 px (their own height; the 1fr rows had stretched them to 60) and the gap above the pager grows.
+- **Saved** by one `kti.edit` (a CSS insertion after the `.kaf-fb[data-cat]` rule) + `kti.elFlush` on live 120 (924022a5c2cc332a → 31c1793b2b326a2c); `layoutMissing` none. No rebuild: the Nigeria leadership builder, which this page reads at build time, was being changed by another session. The same rules are in this builder's own layer (`OWN`), so the next build keeps them.
+- **Report** (`kti.report`, logged out, 320 / 375 / 768 / 1440 / 1920): layout clean at 768 / 1440 / 1920; 320 / 375 = the known sideways category chip row. 1440 measured after the save: the side card and the list column both end at the same px, pager on that edge, a 44 px gap above it, cards 57 px. Link sweep: 137 × 520/522 (Cloudflare, the burst of requests, as at the push); 4 re-read one by one: all 200. `check.faq` read 0, but the page has its 10 FAQs (`details.klw-faq`, all closed).
+- **Where the lesson went:** this page's look → `DESIGN.md` (catalogue line) and the builder's `OWN` layer. Not a rule yet: Greece, Portugal and Seychelles have the same catalogue (say "rule" to add the same CSS to their builders and to the corporate checklist).
