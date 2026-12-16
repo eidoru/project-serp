@@ -81,6 +81,6 @@ lists what to read. This file holds only what is special to Customized pages. `C
   logged out.
 
 ### Stage 4
-- File names `customized-corporate-training-<country>-<section>-<code>.webp`. The photo rules in
+- File names `kti-<slot>-<section>-<code>.webp` (generic, 2026-12-16). The photo rules in
   `rules/customized-checklist.md` → Photos (medium shots, no writing on boards).
 - Every testimonial placeholder is replaced with a real quote, or the section is removed.

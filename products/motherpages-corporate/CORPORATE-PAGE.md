@@ -138,5 +138,5 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   it; search finds a course in a closed category.
 
 ### Stage 4
-- File names `corporate-training-<country>-<section>-<code>.webp`. Photo rules as Customized
+- File names `kti-<slot>-<section>-<code>.webp` (generic, 2026-12-16). Photo rules as Customized
   (`products/customized-corporate/rules/customized-checklist.md` → Photos).

@@ -7,6 +7,7 @@ Reads the expected file names and pixel sizes from `image-prompts.md` (**File na
 and checks every file in `images/`:
   errors   (exit 1): a prompted file is missing · wrong pixel size · not .webp · name not lowercase-hyphen ·
                      a prompted name without its image code (`-<code>.webp`) or with a code another page uses ·
+                     a prompted name not yet on disk that is not generic (`kti-<slot>-<section>-<code>.webp`, 2026-12-16) ·
                      a stray image folder or file anywhere in the project (AGENTS.md rule 11: ChatGPT once left 34 PNGs
                      in generated_images/, 2026-11-26)
   warnings:          heavier than about 400 KB · a file no prompt asks for
@@ -24,6 +25,7 @@ _ic = _iu.module_from_spec(_spec); _spec.loader.exec_module(_ic)
 is_code = _ic.is_code
 
 MAX_KB = 400
+GENERIC = re.compile(r"kti-(img|bg)-\d{2}-[a-z]+-[a-z0-9]{6}\.webp")
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 IMG = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 ALLOWED = ("templates", "images", "reference", "map-src")   # folders where image files belong
@@ -117,6 +119,13 @@ def main():
             errors.append(f"{name}: no image code at the end (`-<code>.webp`; a fresh one: python3 -I shared/tools/image-code.py)")
         else:
             codes[m.group(1)] = name
+    # Generic names (user, 2026-12-16): kti-<slot>-<section>-<code>.webp, no country/topic words. Names already
+    # on disk (uploaded before the rule) only warn.
+    for name in want:
+        country = os.path.basename(os.path.dirname(os.path.abspath(pdir))).lower()
+        if not GENERIC.fullmatch(name) or country in name:
+            msg = f"{name}: not the generic pattern kti-<slot>-<section>-<code>.webp (e.g. kti-img-01-hero-k7m2q9.webp)"
+            (warnings if name in have else errors).append(msg + (" (uploaded before 2026-12-16: keep)" if name in have else ""))
     if codes:
         mine = os.path.realpath(os.path.join(pdir, "image-prompts.md"))
         for other in pathlib.Path(ROOT, "countries").glob("*/*/image-prompts.md"):

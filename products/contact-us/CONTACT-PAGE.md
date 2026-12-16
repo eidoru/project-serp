@@ -92,5 +92,5 @@ lists what to read. This file holds only what is special to the Contact Us page.
   plugin, untouched (`shared/rules/forms.md` → Replaced forms are left alone).
 
 ### Stage 4
-- File names `contact-knowles-training-institute-<country>-<section>-<code>.webp`. Photos: a consultant on a call or at a desk,
+- File names `kti-<slot>-<section>-<code>.webp` (generic, 2026-12-16). Photos: a consultant on a call or at a desk,
   a team meeting, a [Country] city view for the CTA; no writing on screens or boards.

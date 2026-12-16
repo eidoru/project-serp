@@ -52,7 +52,7 @@ go. Make the three photos different from each other.
   - Keep the important part inside each block's **safe area**: the rest is cropped, faded or covered on some screens.
 
 ### IMG-01 — Hero
-- **File name:** leadership-training-costa-rica-hero-7ha410.webp
+- **File name:** kti-img-01-hero-7ha410.webp
 - **Dimensions:** 2400×1350 px · **Ratio:** 16:9 · **Format:** .webp
 - **Replaces:** stand-in 8222
 - **Alt text:** (written from the finished photo at the next session)
@@ -73,7 +73,7 @@ go. Make the three photos different from each other.
   important in the left 40% or the bottom 25%.
 
 ### IMG-02 — Leadership training in the Costa Rica context
-- **File name:** leadership-training-costa-rica-local-7ha410.webp
+- **File name:** kti-img-02-local-7ha410.webp
 - **Dimensions:** 1800×1200 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** stand-in 8227
 - **Alt text:** (written from the finished photo at the next session)
@@ -90,7 +90,7 @@ go. Make the three photos different from each other.
   important near the edges.
 
 ### BG-01 — Closing call to action, backdrop
-- **File name:** leadership-training-costa-rica-cta-7ha410.webp
+- **File name:** kti-bg-01-cta-7ha410.webp
 - **Dimensions:** 2400×1200 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces:** stand-in 8228
 - **Alt text:** (empty: a backdrop; the page gives it no alt text)

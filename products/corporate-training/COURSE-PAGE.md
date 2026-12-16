@@ -99,5 +99,5 @@ pages where possible · §28 shows the domain's Contact Us details beside the fo
 ### Stage 4
 - Every image is a *country* image: one library per domain (`course-checklist.md` → Images), written once and reused by
   every course page of the domain; the IDs go in `C/DOMAIN.md` → *Image library*. The images show training and work in
-  general, never one course's subject. File names `course-<country>-<slot>-<code>.webp` (e.g. `course-pakistan-img-01-hero-k7m2q9.webp`; the code: `shared/rules/image-prompt-rules.md` → File names).
+  general, never one course's subject. File names `kti-<slot>-<section>-<code>.webp` (generic, 2026-12-16; e.g. `kti-img-01-hero-k7m2q9.webp`; `shared/rules/image-prompt-rules.md` → File names).
 - Before the final check: every review real (no `data-placeholder`), every price from `C/DOMAIN.md`.

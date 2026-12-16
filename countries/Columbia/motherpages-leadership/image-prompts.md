@@ -34,7 +34,7 @@ yourself**: choose the people, the setting, the moment, the camera and the light
 ---
 
 ### IMG-01 — Hero (§1)
-- **File name:** leadership-training-columbia-hero-c4kj7e.webp
+- **File name:** kti-img-01-hero-c4kj7e.webp
 - **Dimensions:** 2400×1600 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** stand-in 9913
 - **Alt text:** (written from the finished photo by the agent before the upload check)
@@ -53,7 +53,7 @@ yourself**: choose the people, the setting, the moment, the camera and the light
   at the left edge or the bottom.
 
 ### IMG-02 — Leadership training in Colombia (§11)
-- **File name:** leadership-training-columbia-local-c4kj7e.webp
+- **File name:** kti-img-02-local-c4kj7e.webp
 - **Dimensions:** 1800×1200 px · **Ratio:** 3:2 · **Format:** .webp
 - **Replaces:** stand-in 9909
 - **Alt text:** (written from the finished photo by the agent before the upload check)
@@ -69,7 +69,7 @@ yourself**: choose the people, the setting, the moment, the camera and the light
 - **Avoid:** text, signs with legible words, logos, billboards, watermarks, a key landmark in the bottom third.
 
 ### IMG-06 — Call to action (§21)
-- **File name:** leadership-training-columbia-cta-c4kj7e.webp
+- **File name:** kti-img-06-cta-c4kj7e.webp
 - **Dimensions:** 2400×1200 px · **Ratio:** 2:1 · **Format:** .webp
 - **Replaces:** stand-in 9906
 - **Alt text:** (written from the finished photo by the agent before the upload check)

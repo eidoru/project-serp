@@ -257,6 +257,6 @@ Everything else is the leadership mother page's: saving on an Elementor site (th
   colour (deep, primary or accent) between them.
 
 ### Stage 4
-- File names `lunch-talks-<country>-<section>-<code>.webp`. Photo rules as Customized
+- File names `kti-<slot>-<section>-<code>.webp` (generic, 2026-12-16). Photo rules as Customized
   (`products/customized-corporate/rules/customized-checklist.md` → Photos: medium shots, no writing on boards); the hero
   is a team at a lunchtime talk in an office (food on the table, no brand names).

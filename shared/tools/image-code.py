@@ -5,7 +5,7 @@
 
 Prints a 6-character code (lowercase letters and digits, at least one of each, e.g. `k7m2q9`) that no image file and
 no `image-prompts.md` in the project uses yet. Every **File name** written in that round of `image-prompts.md` ends
-with it: `<product pattern>-<code>.webp` (e.g. `fear-of-networking-lunch-talk-qatar-hero-k7m2q9.webp`). So a new
+with it: `kti-<slot>-<section>-<code>.webp` (e.g. `kti-img-01-hero-k7m2q9.webp`; generic since 2026-12-16). So a new
 upload never shares a name with an older one in the Media Library (WordPress would add `-1`, `kti.finalPhotos` would
 find two uploads, and Cloudflare would go on serving a deleted file under the same URL), and searching the code in the
 Media Library shows that round's photos. Rule: `shared/rules/image-prompt-rules.md` → File names (user, 2026-12-14).

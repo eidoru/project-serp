@@ -113,7 +113,8 @@ prompts, but not save: say so and stop rather than improvise another way of savi
 9. **One map per country, the same on every product** (user, 2026-11-26): `C/map/`, drawn by the shared module.
 10. **One browser, signed in by the user. Never enter secrets:** passwords, reCAPTCHA keys and 2FA codes are always
     entered by the user. Deleting anything on the site (forms, media, revisions) needs the user's OK each time.
-11. **Images (ChatGPT / any image tool):** save only the final `.webp` files, with the names in `image-prompts.md`,
+11. **Images (ChatGPT / any image tool):** save only the final `.webp` files, with the names in `image-prompts.md`
+    (generic and unique: `kti-<slot>-<section>-<code>.webp`, no country or topic words, user 2026-12-16),
     into `countries/<Country>/<product>/images/`. **Never create another folder** (no `generated_images/`) or leave any
     other file in the project; convert to `.webp` first (user, 2026-11-26).
 12. **Ask up front, not midway** (user, 2026-11-26): use the job guide's defaults and the job command's answers; open

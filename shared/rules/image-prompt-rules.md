@@ -37,7 +37,7 @@ The same rule is in `AGENTS.md` (rule 11), which ChatGPT/Codex reads by itself w
 
 ```markdown
 ### IMG-01 — Hero
-- **File name:** fear-of-networking-lunch-talk-qatar-hero-k7m2q9.webp
+- **File name:** kti-img-01-hero-k7m2q9.webp
 - **Dimensions:** 1600×1000 px · **Ratio:** 16:10 · **Format:** .webp
 - **Replaces:** stand-in 81946
 - **Alt text:** Colleagues in a Doha office listening to each other during a team meeting
@@ -88,15 +88,19 @@ those labels exactly.
 - **No text, logos, UI, writing on boards** in generated images (no exceptions for new countries, user 2026-11-21 and
   2026-11-25; Pakistan Customized's PNG hero is the only kept exception). Real text stays in the HTML.
 - One consistent look across the page (same lighting, grade, style).
-- **File names** (user, 2026-12-14: unique, so a new upload never clashes with an older one): lowercase words joined by
-  hyphens, as the product's pattern (`shared/PIPELINE.md` → Products at a glance), **ending in an image code**:
-  `<pattern>-<code>.webp`, e.g. `fear-of-networking-lunch-talk-qatar-hero-k7m2q9.webp`. The code is 6 lowercase
-  letters and digits from `python3 -I shared/tools/image-code.py` (never made up: it checks that no file or prompt in the
-  project uses it). **One code per round:** every block written together shares it, so searching the code in the Media
-  Library shows that round. A later round (a replacement photo, a new slot) takes a fresh code. The descriptive words
-  stay first (they help SEO). `check-photos.py` fails a prompted name without a code, or with a code another page
-  uses. Pages with photos before 2026-12-14 were renamed on disk that day; their uploads keep the old names on the site
-  (the note under each `image-prompts.md` title).
+- **File names: generic and unique** (user, 2026-12-16; replaces the 2026-12-14 descriptive pattern): every product,
+  every country, one pattern: **`kti-<slot>-<section>-<code>.webp`**, e.g. `kti-img-01-hero-k7m2q9.webp`,
+  `kti-bg-01-cta-k7m2q9.webp`. **No country, topic, course, product or page words** in the name: a new page built
+  from an existing page's design (its `build-page.py`, its HTML) must not carry another country's or product's words
+  in its image URLs, where the automation reads them as this page's facts. The words a page needs go in the **alt
+  text** (SEO lives there). `<slot>` = the block's `IMG-xx` / `BG-xx` in lowercase, `<section>` = one generic section
+  word (`hero`, `local`, `cta`, `apply`, `delivery`). **Unique, never a duplicate** (user, 2026-12-14 and
+  2026-12-16): the 6-letter-and-digit code comes from `python3 -I shared/tools/image-code.py` (never made up: it checks
+  that no file or prompt in the project uses it), and the slot keeps names apart inside a round, so no two files ever
+  share a name. **One code per round:** every block written together shares it, so searching the code in the Media
+  Library shows that round. A later round (a replacement photo, a new slot) takes a fresh code. `check-photos.py` fails
+  a prompted name that is not yet on disk and does not follow the pattern, has no code, or has a code another page
+  uses. Uploads made before 2026-12-16 keep their descriptive names on the site and on disk (the checker only warns).
 - **Never keep a mock-up crop as a final photo** (user, 2026-11-24): a final photo is at least twice as wide as its slot
   on a 1440 px screen; say its size first.
 - Replacement photos get a **fresh image code**, so a new file name and a new URL (2026-12-14; replaces the 2026-11-24

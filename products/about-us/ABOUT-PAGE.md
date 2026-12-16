@@ -97,6 +97,6 @@ what to read. This file holds only what is special to the About Us page. `C` = `
   description and keyphrase (Avada: the editor once; Elementor: `kti.seoMeta(live, {…})`).
 
 ### Stage 4
-- File names `about-knowles-training-institute-<country>-<section>-<code>.webp`. People photos in [Country] workplaces (medium
+- File names `kti-<slot>-<section>-<code>.webp` (generic, 2026-12-16). People photos in [Country] workplaces (medium
   shots, no writing on boards: `products/customized-corporate/rules/customized-checklist.md` → Photos); the founder's
   photo is never generated (a real one from the Media Library or the user, or the section has none).
