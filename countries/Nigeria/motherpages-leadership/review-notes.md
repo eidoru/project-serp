@@ -353,3 +353,15 @@ User, after the save above looked the same in their browser (it did in Chrome to
 - **Saved** by `kti.edit` on live 5739 (43db8e45150e59f6 → d3130ed47143fcef: the markup moved by one regex and the Tweaks 8 pager rule swapped; the call timed out in the pane after the save, read back fine) and a second `kti.edit` for the stacked rule left out of the first (→ 5ac3bc564679f0e5), then `kti.elFlush` (content, template, `site-post-title` put back); publish, `elementor_header_footer`.
 - **Report** (`kti.report`, logged out, 5 widths): clean but 768 = the known insights flag (`.klw-g3` 23px). One H1, no duplicate ids, 47 links, 0 bad, no WPForms.
 - **Where the lesson went:** the builder (markup and the `CSS +=` line). One-off; the corporate and lunch hubs keep their pager inside the list (say "rule" to change them too).
+
+## Tweaks 9 (2026-12-16) · live 5739, sha a1af3800b0c133f0
+
+From the pager page-count fix of Qatar's and Nigeria's corporate hubs (2026-12-16; the user: "Fix both", for this page and Mauritius's corporate hub).
+| # | Section | The task | Done |
+|---|---|---|---|
+| 1 | catalogue | course list pager: fix the page count | `pages()` counts pages by `Math.ceil((scrollWidth-6)/(w+10))` instead of `Math.round((scrollWidth+6)/(w+10))`, and the scroll end is always the last page (`cur=tot` when `scrollLeft ≥ max-2`): as Nigeria's corporate hub (Tweaks 2) |
+
+- **Cause:** `Math.round` dropped a last page under half a page wide. Measured on live 5739 before the save (logged out): no area or All was wrong at 320–1920 (the areas fit one page; All 2 pages at 1440, 6 at 375), but a **search** for "in" at 1440 needed 2 pages and showed 1 dot with "next" off.
+- **Saved** by one `kti.edit` on live 5739 (5ac3bc564679f0e5 → a1af3800b0c133f0, 1 match) + `kti.elFlush`; the served page (logged out, no cache) has the new script, not the old. The same in the builder.
+- **Checked** on the served page: 1440 search "in" 2 dots, at the scroll end dot 2 on, "next" off, "previous" on; All 2 dots, the same; "management" 1 page, both arrows off. 375: "in" 4 dots → dot 4 at the end; All 6 dots → dot 6; Leadership Foundations 1 page. No layout change, so no `kti.report`.
+- **Where the lesson went:** the starters and both job guides (commit e7d9ecd: the pager counts pages by ceiling); this page and its builder.
