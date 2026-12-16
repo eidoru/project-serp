@@ -550,7 +550,9 @@ var ROWS=+list.getAttribute('data-rows')||8,GAP=10;
 var items=[].slice.call(list.children),btns=[].slice.call(sec.querySelectorAll('.mc-fb')),q=sec.querySelector('.sl-q'),
  cnt=sec.querySelector('.sl-count'),empty=sec.querySelector('.sl-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
  lp=sec.querySelector('.sl-prev'),ln=sec.querySelector('.sl-next'),cat='all',shown=0;
-function pages(){var w=list.clientWidth;if(!w)return;var tot=Math.max(1,Math.round((list.scrollWidth+6)/(w+GAP))),cur=Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
+/* pages by ceiling and the last page at the scroll end: Math.round lost a last page under half a page wide
+   (Organisational Skills, 39: 1 page shown of 2 at 1440/1920; Tweaks 7, 2026-12-16; fix from Qatar's hub) */
+function pages(){var w=list.clientWidth;if(!w)return;var max=list.scrollWidth-w,tot=Math.max(1,Math.ceil((list.scrollWidth-6)/(w+GAP))),cur=max>2&&list.scrollLeft>=max-2?tot:Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
  if(tot>9){var s=dots.querySelector('.mc-pg');if(!s){dots.innerHTML='<span class="mc-pg"></span>';s=dots.firstChild;}s.textContent='Page '+cur+' of '+tot;}
  else{if(dots.children.length!==tot||dots.querySelector('.mc-pg')){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.className='sl-pdot';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
   b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+GAP),behavior:'smooth'});});dots.appendChild(b);}}

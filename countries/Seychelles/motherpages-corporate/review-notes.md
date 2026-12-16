@@ -235,3 +235,15 @@ List (user): *"1. Catalogue (category card on the left, numbered course cards on
 - Checked (signed in, iframes): **1440 / 1920** list box = category card (3514–4262, 748px), rows 53 → 58px, last card 4px above the card's foot, pager 12px under the list at the list's left edge; section 56px taller. **768 / 375 / 320** (stacked): pager full width, 12px under the list; rows 57px as before. **Small category** (Mentoring & Coaching, 6): rows keep the full height, one page, arrows hidden, pager in the same place. Paging (smooth scroll turned off in the tab, the pane being hidden): next → 034, last dot → page 9 (254–280), arrows and dots follow. Search "zzzz": the "no match" line inside the list box, pager 12px below. `kti.layoutAt` (5 widths, logged out): `headingOverPhoto` hero/CTA at 1440/1920 (by design) and `.mc-side ← .mc-fb (cut off)` at 320/375 (the sideways-scrolling chip row, untouched by this round). New sha **980a77aa31c19ac7**.
 - Builder: the same markup and CSS in `build-page.py` (5 COURSE DIRECTORY, `OWN`).
 **Still open:** nothing.
+
+## Tweaks 7 (2026-12-16, session *MP Corporate Training · Tweaks 7*), live 28
+List (from the Qatar corporate hub session, 2026-12-16): *"1. Course directory pager: fix the page count."* The directory script (Nigeria's, copied here in Tweaks 1) counted pages with `Math.round((scrollWidth+6)/(w+GAP))`, which drops a last page narrower than half a page.
+
+| # | Item | Change |
+|---|---|---|
+| 1 | directory pager | `pages()`: `tot` by `Math.ceil((list.scrollWidth-6)/(w+GAP))`, and `cur = tot` at the scroll end (`max=list.scrollWidth-w`, within 2px), else as before: Qatar draft 93301's fix ("pages by ceiling"). Nothing else changed. |
+
+- Before (live, signed in, iframes): **1440 / 1920** Organisational Skills (39) showed 1 page of 2 (list 890px, content 1189px: the last 289px unreachable by "next"); every other view right. **768**: All 17 of 18, Communication / Leadership / Organisational 2 of 3, Personal Development 3 of 4. **375**: all right.
+- After (served page, iframes at 1440 / 1920 / 768 / 375 / 320, every category: start "1 of N" with N = the pages the content needs, stepping a page at a time until "next" is disabled, ending at the scroll end on "N of N"): no failures. 1440/1920: All 9, Organisational 2, Personal Development 2. Logged-out page serves the new script. New sha **a1dd88654994180e**.
+- Builder: the same line in `build-page.py` (5 COURSE DIRECTORY, `JS`), with a comment.
+**Still open:** nothing.
