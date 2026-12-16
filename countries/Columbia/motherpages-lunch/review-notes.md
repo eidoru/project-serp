@@ -151,3 +151,8 @@ featured image yet (Stage 4). Logged out at 320 / 375 / 768 / 1440 / 1905: HTTP 
 Columbia", form 12858 with reCAPTCHA, no WPForms, contact@knowlesti.sg only, og:image = the hero stand-in, 233 links all
 fine, layout clean with the pill filter; 3 stand-ins until Stage 4. The draft stays the working copy (photos go on it,
 then push again).
+
+**Draft removed (user, 2026-12-16: *"We'll take care of the photos later. After pushing, please remove the draft."*):**
+draft 12875 (sha 4791173690b001ae = live 595) moved to the **trash** by REST (not deleted permanently: Pages → Trash
+restores it; slug now `lunch-talks-in-columbia-draft__trashed`). Live 595 still published, unchanged. Later tweaks and
+the photos go on live 595.
