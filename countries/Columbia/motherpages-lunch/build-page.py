@@ -124,10 +124,6 @@ def sec(sid, body, cls=""):
     SEC.append(f'<section id="{x}-{sid}" class="{x}-section {x}-{sid}{" " + cls if cls else ""}">{body}</section>')
 
 # ================================================================ 1 HERO + 2 AREA CARDS (one section, as Mauritius Tweaks 3)
-TRY = ["Leadership", "Time management", "Stress", "Presentation", "Teamwork", "Customer service"]
-for s_ in TRY:
-    assert any(s_.lower() in n.lower() for n in ALL), s_
-TRYB = "".join(f'<button type="button" data-q="{s_}">{s_}</button>' for s_ in TRY[:4])
 acards = "".join(f'<li><button type="button" class="{x}-atile" data-area="{a["key"]}" style="--tone:{a["tone"]}" aria-pressed="false" '
                  f'aria-label="{ea(a["name"])}: {len(a["talks"])} topics"><span class="{x}-aic">{art(a["icon"], a["tone"], 36)}</span>'
                  f'<span class="{x}-atl">{e(a["name"])}</span></button></li>' for a in AR)
@@ -137,9 +133,6 @@ sec("hero", f'''<div class="{x}-hero__top"><div class="{x}-wrap {x}-hero__grid">
 <h1 class="{x}-h1">Lunch &amp; Learn Talks <span>in {COUNTRY}</span></h1>
 <p class="{x}-tag">Short. Relevant. Impactful.</p>
 <p class="{x}-hero__intro">Teams across {PLACE} can choose from a library of {N}{NB}practical lunch &amp; learn topics: 60-minute talks (longer on request) that inform, engage and give your people ideas they can use straight away.</p>
-<div class="{x}-hs"><form class="{x}-hsearch" role="search"><label class="{x}-sr" for="{x}-hq">Search all {N} lunch talks</label>{ic("search", 20, x + "-hsearch__ic")}<input id="{x}-hq" type="search" placeholder="Search topics, keywords or categories…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{x}-hsug"><button type="submit" aria-label="Search the topics">{ic("search", 22)}</button></form>
-<div class="{x}-sug" id="{x}-hsug" role="listbox" aria-label="Search suggestions" hidden></div></div>
-<p class="{x}-try"><span>Try:</span>{TRYB}</p>
 <div class="{x}-btns"><a class="{x}-btn {x}-btn--fill" href="#{x}-topics">Explore All Topics</a><a class="{x}-btn {x}-btn--line" href="#{x}-enquire">Request a Proposal</a></div>
 </div></div>
 {hero_pic()}{hills(x + "-wave--hero", V["green2"], V["hill"])}</div>
@@ -190,11 +183,25 @@ FACTS = [("book", V["green"], "Topics", f"{N} practical, relevant talks"), ("clo
          ("monitor", AREA_TONE["productivity"], "Delivery", "Onsite or online"), ("cap", AREA_TONE["hr"], "Presented by", "Industry experts"),
          ("map-pin", AREA_TONE["learning"], "Locations", f"38 cities across {PLACE}"), ("chat", AREA_TONE["sales"], "Reply time", f"Within 1{NB}working day")]
 grid = "".join(f'<div style="--tone:{t}"><span class="{x}-gl__ic">{art(i, t, 26)}</span><dt>{dt}</dt><dd>{dd}</dd></div>' for i, t, dt, dd in FACTS)
-glass = "".join(f'<li><button type="button" class="{x}-atile" data-area="{a["key"]}" style="--tone:{a["tone"]}" aria-label="{ea(a["name"])}: {len(a["talks"])} topics">'
-                f'<span class="{x}-gfd__ic">{art(a["icon"], a["tone"], 24)}</span><b>{e(a["name"])}</b><small>{len(a["talks"])}</small></button></li>' for a in AR)
+# the topic list under the profile grid (user, 2026-12-16: "Can you replace Topic Areas with something else? It's too
+# much."): three options, one under the other, each labelled; the user picks by looking (PIPELINE.md → Stage 3)
+STEPS_A = [("Pick a topic", "Browse the library above or ask us for a shortlist."), ("Tell us about your team", "The group, the goals and the dates you have in mind."),
+           ("We tailor the talk", "Examples and activities fitted to your industry and audience."), ("Your team meets", f"A 60-minute session, onsite or online, anywhere in {PLACE}.")]
+PICK_B = ["Change Management", "Conflict Resolution", "Emotional Intelligence", "Stress Management", "Teamwork and Team Building", "Customer Service"]
+AK_ = {t["name"]: a for a in AR for t in a["talks"]}
+for t_ in PICK_B:
+    assert t_ in ALL, t_
+OPT_A = (f'<p class="{x}-opt">Option A · How it works</p><p class="{x}-gl__sub">How a lunch talk works</p><ol class="{x}-gsteps">'
+         + "".join(f'<li><b>{h}</b><span>{p}</span></li>' for h, p in STEPS_A) + '</ol>')
+OPT_B = (f'<p class="{x}-opt">Option B · Topics to start with</p><p class="{x}-gl__sub">Good places to start</p><ul class="{x}-gglass {x}-gpick">'
+         + "".join(f'<li>' + kb.ext(ALL[t_], f'<span class="{x}-gfd__ic">{art(AK_[t_]["icon"], AK_[t_]["tone"], 24)}</span><b>{e(t_)}</b>{ic("arrow", 16)}',
+                                   f'{x}-glink" style="--tone:{AK_[t_]["tone"]}') + '</li>' for t_ in PICK_B) + '</ul>')
+OPT_C = (f'<p class="{x}-opt">Option C · Next step</p><div class="{x}-gcta"><h3>Not sure which topic fits?</h3>'
+         f'<p>Tell us about your team and we’ll suggest talks that fit, within 1{NB}working day.</p><div class="{x}-btns">'
+         f'<a class="{x}-btn {x}-btn--white" href="#{x}-topics">Explore All Topics</a><a class="{x}-btn {x}-btn--ghost" href="#{x}-enquire">Request a Proposal</a></div></div>')
 sec("facts", f'''{bg_pic()}<div class="{x}-wrap"><div class="{x}-gfd__in"><p class="{x}-pill">At a Glance</p><h2 class="{x}-h2">{NPLUS}{NB}Topics. Countless Learning Possibilities.</h2>
 <p class="{x}-gfd__p">Short sessions. Practical ideas. Flexible delivery.</p><span class="{x}-gl__rule"></span><dl class="{x}-gl__grid">{grid}</dl>
-<p class="{x}-gl__sub">Topic areas</p><ul class="{x}-gglass">{glass}</ul></div></div>''', f"{x}-gfd")
+{OPT_A}{OPT_B}{OPT_C}</div></div>''', f"{x}-gfd")
 
 # ================================================================ GET IN TOUCH (the form: the shortcode widget)
 CONTACT = [("smartphone", "Call us", f'<a href="tel:{TEL}">{PHONE.replace(" ", NB)}</a>'),
@@ -259,10 +266,8 @@ def smoother(n=14, solid=34):
         st.append(f"rgba(0,0,0,{t ** 3 * (t * (6 * t - 15) + 10):.3f}) {t * solid:.1f}%")
     return ",".join(st)
 COL = f"""
-/* Columbia (build-page.py): the mock-ups' green pill with white text (7.0:1) and the square green search button */
+/* Columbia (build-page.py): the mock-ups' green pill with white text (7.0:1) */
 .mlt-page .mlt-pill{{background:var(--green);color:#fff}}
-.mlt-page .mlt-hsearch button{{background:var(--green)}}
-.mlt-page .mlt-hsearch button:hover{{background:var(--deep)}}
 /* hero photo: square, fading into the page on its left (the mock-up's soft curved edge, U27) and at its foot (the area
    cards); the green hill swoosh across its foot */
 .mlt-page .mlt-hero__img{{clip-path:none;-webkit-mask-image:linear-gradient(90deg,{smoother()}),linear-gradient(180deg,#000 calc(100% - 160px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,{smoother()}),linear-gradient(180deg,#000 calc(100% - 160px),transparent);mask-composite:intersect}}
@@ -282,9 +287,37 @@ COL = f"""
 .mlt-page .mlt-hpA{{padding-bottom:0}}
 .mlt-page .mlt-hpA .mlt-wave--card{{position:relative;flex:none;display:block;width:auto;height:64px;margin:-28px -64px 0;opacity:1}}
 @container (max-width:480px){{.mlt-page .mlt-wide{{display:none}}}}
-/* the hero's area strip: the mock-up's 17 tiles (an icon on a tint square, the label) on one white panel, centred rows of
-   9 (6 under 1100px of page, 4 under 768, 3 under 480), as Qatar's strip; the chosen area keeps a tint and a foot line */
-.mlt-page ul.mlt-cats{{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:0;padding:16px 12px;list-style:none;background:#fff;border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--sh)}}
+/* the hero's area strip: the mock-up's 17 tiles (an icon on a tint square, the label), centred rows of 9 (6 under 1100px
+   of page, 4 under 768, 3 under 480), as Qatar's strip; the chosen area keeps a tint and a foot line. A page-width white
+   band under the hero, a 3px green-and-amber rule on top (user, 2026-12-16: "Turn this into page width, not card"; was a
+   card over the photo's foot) */
+.mlt-page .mlt-hero{{padding-bottom:0}}
+.mlt-page .mlt-hero__top{{padding-bottom:48px}}
+.mlt-page .mlt-wave--hero{{bottom:0}}
+.mlt-page .mlt-areas{{position:relative;margin-top:0!important;background:#fff;border-bottom:1px solid var(--line)}}
+.mlt-page .mlt-areas::before{{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--green) 0 62%,var(--amber) 62% 100%)}}
+.mlt-page ul.mlt-cats{{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:0;padding:28px 0 24px;list-style:none}}
+/* the hero without its search (user, 2026-12-16): the buttons under the intro */
+.mlt-page .mlt-hero__copy .mlt-btns{{margin-top:28px}}
+/* facts: three options for the topic list (user, 2026-12-16): A the four steps, B six talks to start with, C a next-step
+   card; glass on the navy band, as the profile grid */
+.mlt-page .mlt-gfd .mlt-opt{{margin:32px 0 12px}}
+.mlt-page ol.mlt-gsteps{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:g}}
+.mlt-page .mlt-gsteps li{{counter-increment:g;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:2px;margin:0;padding:12px 14px 12px 10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.07)}}
+.mlt-page .mlt-gsteps li::before{{content:counter(g);grid-row:1 / 3;width:32px;height:32px;border-radius:50%;background:var(--amber);color:var(--deep);font:800 15px/32px var(--hf);text-align:center}}
+.mlt-page .mlt-gsteps b{{font:700 15px/1.3 var(--hf);color:#fff}}
+.mlt-page .mlt-gsteps span{{font-size:14px;line-height:1.45;color:#DCE6F5}}
+.mlt-page .mlt-glink{{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;column-gap:12px;min-height:56px;padding:8px 12px 8px 8px;border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--tone);border-radius:10px;background:rgba(255,255,255,.07);color:#fff!important;transition:background-color .2s var(--ease),border-color .2s var(--ease)}}
+.mlt-page .mlt-glink:hover{{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);border-left-color:var(--tone)}}
+.mlt-page .mlt-glink b{{font:600 14px/1.3 var(--bf)}}
+.mlt-page .mlt-glink .mlt-gfd__ic{{width:36px;height:36px;border-radius:8px}}
+.mlt-page .mlt-glink>svg:last-child{{color:var(--sky)}}
+.mlt-page .mlt-gcta{{padding:24px;border:1px solid rgba(255,255,255,.18);border-radius:var(--r);background:rgba(255,255,255,.07)}}
+.mlt-page .mlt-gcta h3{{margin:0 0 8px;color:#fff;font-size:22px!important;line-height:1.25}}
+.mlt-page .mlt-gcta p{{margin:0 0 20px;color:#DCE6F5}}
+.mlt-page .mlt-btn--ghost{{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}}
+.mlt-page .mlt-btn--ghost:hover{{background:rgba(255,255,255,.1)}}
+@container (max-width:560px){{.mlt-page ol.mlt-gsteps{{grid-template-columns:minmax(0,1fr)}}}}
 .mlt-page .mlt-cats>li{{flex:none;width:calc(100% / 9);margin:0}}
 .mlt-page .mlt-cats .mlt-atile{{min-height:112px;gap:10px;padding:10px 4px;font:600 14px/1.25 var(--bf);color:var(--deep);text-align:center}}
 .mlt-page .mlt-cats .mlt-aic{{width:60px;height:60px;border-radius:14px}}
@@ -362,7 +395,7 @@ COL = f"""
 FONTS = ref[:ref.index("<style>")]
 assert "Plus+Jakarta+Sans" in FONTS
 CSS = ks.base_css(x, V, [], fonts=("Inter", "Plus Jakarta Sans")) + OWN + COL
-# the script: the reference's same-page scroll and hero suggestions, Qatar's library (its cards, pills and Pager B), one
+# the script: the reference's same-page scroll, Qatar's library (its cards, pills and Pager B), one
 # area for the whole page (the hero strip, the facts rows, the pills); the reference's phone dial code kept as it is
 RJS = ref[ref.index("<script>"):]
 DIAL = RJS[RJS.index("(function(){\n/* the phone's dial code"):RJS.rindex("</script>")].strip()
@@ -420,7 +453,7 @@ function Lib(M){var mq=M.querySelector('.mlt-mq'),mChips=M.querySelector('.mlt-l
  M.addEventListener('click',function(e){var b=e.target.closest('.mlt-lvM__pager button');if(!b||b.disabled)return;mPage=+b.getAttribute('data-p');render(true);if(M.getBoundingClientRect().top<0)go(M);});
  mGrid.addEventListener('click',function(e){if(e.target.closest('.mlt-reset'))setArea('all',false);});
  var rw=M.clientWidth;window.addEventListener('resize',function(){if(M.clientWidth!==rw){rw=M.clientWidth;render(true);}else arrows();});
- return {M:M,render:render,clear:function(){mq.value='';},search:function(v){mq.value=v;mArea='all';strip.forEach(function(b){b.setAttribute('aria-pressed','false');});render();}};}
+ return {M:M,render:render,clear:function(){mq.value='';}};}
 /* one area for the whole page: the hero strip, the facts rows and the library's pills */
 var strip=[].slice.call(root.querySelectorAll('.mlt-cats .mlt-atile'));
 function setArea(k,scroll){mArea=k;LIBS.forEach(function(l){l.clear();});
@@ -428,44 +461,10 @@ function setArea(k,scroll){mArea=k;LIBS.forEach(function(l){l.clear();});
  LIBS.forEach(function(l){l.render();});if(scroll)go(lib);}
 root.addEventListener('click',function(e){var t=e.target.closest('.mlt-atile');if(!t)return;setArea(t.getAttribute('aria-pressed')==='true'?'all':t.getAttribute('data-area'),true);});
 [].forEach.call(root.querySelectorAll('.mlt-lvM'),function(M){LIBS.push(Lib(M));});
-function libSearch(v){LIBS.forEach(function(l){l.search(v);});go(lib);}
-/* hero search suggestions (the reference's): on focus the suggested searches; while typing up to 2 areas and 6 talks
-   (names starting with the words first) and "See all n results"; arrow keys move, Enter picks, Escape closes; a talk
-   opens in a new tab; a search or an area goes to the library */
-var hq=document.getElementById('mlt-hq'),sug=document.getElementById('mlt-hsug'),TRY=@@TRY@@,opts=[],act=-1,
- SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
-function hl(n,raw){var i=n.toLowerCase().indexOf(raw.toLowerCase());return i<0?esc(n):esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+raw.length))+'</mark>'+esc(n.slice(i+raw.length));}
-function row(i,inner){return '<div class="mlt-sug__o" role="option" id="mlt-hsug-'+i+'" data-i="'+i+'" aria-selected="false">'+inner+'</div>';}
-function close(){sug.hidden=true;hq.setAttribute('aria-expanded','false');hq.removeAttribute('aria-activedescendant');act=-1;}
-function suggest(){var raw=hq.value.trim(),t=norm(raw),h='',o=[];
- if(!t){h+='<p class="mlt-sug__h">Suggested searches</p>';TRY.forEach(function(s){o.push({k:'q',v:s});h+=row(o.length-1,SVG+'<span>'+esc(s)+'</span>');});}
- else{var as=AREAS.filter(function(a){return norm(a.n).indexOf(t)!==-1;}).slice(0,2),
-   ts=TALKS.filter(function(x){return x.s.indexOf(t)!==-1;}).sort(function(a,b){return (norm(a.n).indexOf(t)===0?0:1)-(norm(b.n).indexOf(t)===0?0:1);});
-  if(as.length){h+='<p class="mlt-sug__h">Areas</p>';as.forEach(function(a){o.push({k:'a',v:a.k});h+=row(o.length-1,'<i style="--tone:'+esc(a.t)+'"></i><span>'+hl(a.n,raw)+'</span><small>'+cnt(a.k)+' topics</small>');});}
-  if(ts.length){h+='<p class="mlt-sug__h">Talks</p>';ts.slice(0,6).forEach(function(x){o.push({k:'u',v:x.u});h+=row(o.length-1,'<span>'+hl(x.n,raw)+'</span><small>'+esc(AK[x.k].n)+'</small>');});
-   o.push({k:'all',v:raw});h+=row(o.length-1,SVG+'<span><b>See all '+ts.length+(ts.length===1?' result':' results')+' for “'+esc(raw)+'”</b></span>');}
-  else{o.push({k:'ask'});h+=row(o.length-1,'<span>No talk matches “'+esc(raw)+'”. <b>Ask us about this topic</b></span>');}}
- opts=o;act=-1;sug.innerHTML=h;sug.hidden=false;hq.setAttribute('aria-expanded','true');hq.removeAttribute('aria-activedescendant');}
-function pick(i){var o=opts[i];if(!o)return;close();
- if(o.k==='u'){window.open(o.v,'_blank','noopener');return;}
- if(o.k==='a'){setArea(o.v,true);return;}
- if(o.k==='ask'){go(document.getElementById('mlt-enquire'));return;}
- if(o.k==='q')hq.value=o.v;libSearch(o.v);}
-function move(d){if(!opts.length)return;act=(act+d+opts.length)%opts.length;
- [].forEach.call(sug.querySelectorAll('.mlt-sug__o'),function(el,i){el.setAttribute('aria-selected',i===act?'true':'false');if(i===act&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});});
- hq.setAttribute('aria-activedescendant','mlt-hsug-'+act);}
-hq.addEventListener('input',suggest);hq.addEventListener('focus',suggest);hq.addEventListener('click',function(){if(sug.hidden)suggest();});
-hq.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();if(sug.hidden)suggest();move(1);}else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}
- else if(e.key==='Escape'){close();}else if(e.key==='Enter'&&act>-1&&!sug.hidden){e.preventDefault();pick(act);}});
-sug.addEventListener('mousedown',function(e){e.preventDefault();});
-sug.addEventListener('click',function(e){var el=e.target.closest('.mlt-sug__o');if(el)pick(+el.getAttribute('data-i'));});
-hq.addEventListener('blur',function(){setTimeout(close,150);});
-hq.form.addEventListener('submit',function(e){e.preventDefault();close();libSearch(hq.value);});
-[].forEach.call(root.querySelectorAll('.mlt-try button'),function(b){b.addEventListener('click',function(){hq.value=b.getAttribute('data-q');libSearch(hq.value);});});
 LIBS.forEach(function(l){l.render();});
 })();
 @@DIAL@@
-</script>""".replace("@@AREAS@@", AREAS_JS).replace("@@SHAPES@@", SHAPES_JS).replace("@@TRY@@", json.dumps(TRY)).replace("@@NAVY@@", V["navy"]).replace("@@DIAL@@", DIAL)
+</script>""".replace("@@AREAS@@", AREAS_JS).replace("@@SHAPES@@", SHAPES_JS).replace("@@NAVY@@", V["navy"]).replace("@@DIAL@@", DIAL)
 assert "@@" not in JS
 
 # ---------------------------------------------------------------- the page: three Elementor widgets

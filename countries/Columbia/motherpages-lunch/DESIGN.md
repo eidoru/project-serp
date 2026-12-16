@@ -88,3 +88,6 @@ Creativity (33) · Mindset & Well-being (38) · Workplace, HR & Compliance (33) 
   disc), the H2 count "(232)" in green. The **hero's area cards** are the mock-up's strip: 17 tiles (icon on a tint
   square in the area colour, label, no count) on a white panel, rows of 9 · 6 · 4 · 3. The **facts** list the 17 areas
   as glass rows in 2 columns. Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
+- **Tweaks 1 (2026-12-16):** the strip is a **page-width white band** under the hero (3px green-and-amber rule on top, a
+  line under it; no card, no overlap with the photo); the **hero has no search** (the buttons under the intro); the
+  facts band's topic list is replaced (options A steps / B six talks / C next-step card on the draft, pick pending).

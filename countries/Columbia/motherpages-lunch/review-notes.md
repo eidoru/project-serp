@@ -61,3 +61,23 @@ open on its draft when asked; Qatar has since kept B): *"17 areas, whole page"* 
   untouched (rawSha 3dbcec4d91596b6b).
 - **Unsure, kept one-off** (say "rule" to make it one): that the next layout A domain starts its library from Qatar's
   catalogue with all 17 areas.
+
+## Tweaks 1 · 2026-12-16 (same session; draft 12875 926c83295797ad08 → 7788bd3140ff08ac)
+User (three marked elements): *"1. Turn this into page width, not card. 2. Remove the search bar since the adjacent
+section has it 3. Can you replace Topic Areas with something else? It's too much."*
+1. **Area strip** → a page-width white band under the hero (a 3px green-and-amber rule on top, a line under it), the 17
+   tiles in centred rows of 9 inside the page column; no longer a card over the photo's foot (the hero's 132px foot for
+   the overlap → 48px; the hill swoosh now at the photo's foot).
+2. **Hero search removed**, with its suggestions and the "Try:" chips (they fed the same search); the two buttons sit
+   28px under the intro. The library's own search is the only one; the script lost the suggestion code.
+3. **Topic Areas** (17 glass rows in the facts band) → **three options**, one under the other, each labelled; pick one
+   by looking: **A · How it works** (4 numbered glass steps: pick a topic · tell us about your team · we tailor the talk ·
+   your team meets, 60 minutes, onsite or online) · **B · Topics to start with** (6 real talks as linked glass rows:
+   Change Management, Conflict Resolution, Emotional Intelligence, Stress Management, Teamwork and Team Building,
+   Customer Service; new tab) · **C · Next step** (a glass card "Not sure which topic fits?", reply within 1 working
+   day, Explore All Topics + Request a Proposal). The next round keeps the pick and removes the others and their labels.
+Check (signed in): `check-page.py` OK; `kti.layoutAt` clean at 320 / 375 / 768 / 1440 / 1905 with the pill filter; a hero
+tile still sets the library (AI & Digital → 6); option B's links open in a new tab; no console errors; live 595
+untouched (rawSha 3dbcec4d91596b6b). Builder = the saved page.
+Written down: `DESIGN.md` → Changed in review · `build-page.py`. All three one-off (this page's look).
+**Still open:** the facts option, A, B or C.
