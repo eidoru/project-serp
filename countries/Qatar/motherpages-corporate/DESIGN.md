@@ -12,8 +12,12 @@ own parts and finish (`section-map.md` → Sections). The current look only.
   this page writes the same parts (`mc-hero`, `mc-card`, `mc-band`, `mc-row`, `mc-fc`, `mc-path`, `mc-cmp`, `mc-journey`,
   `mc-skill`, `mc-app`, `mc-place`, `mc-dsteps`, `mc-fmt`, `mc-std`, `mc-fac`, `mc-rev`, `mc-case`, `mc-ins__r`,
   `mc-rel`, `mc-faq`, `mc-cta`, the in-page footer) with the corporate words.
-- **Own layer** (`OWN` in the builder; only what the leadership page has no part for): the 276-course directory (§5:
-  category list left, numbered course cards in pages, search, pager; phones: the categories as one scrolling chip row),
+- **Own layer** (`OWN` in the builder; only what the leadership page has no part for): the 276-course directory (§5,
+  **Nigeria's design** since Tweaks 1, user 2026-12-16: the search field with a maroon Search button beside the heading; All +
+  14 categories as a list left (library icon in maroon, count pill, the chosen one solid maroon); every course once as
+  compact numbered cards (gold number | name | gold arrow), 11 rows × 3 columns (2 in a column under 1150px) paged
+  sideways, as tall as the category list; count + arrows + dots / "Page n of N" under the course column; phones: the
+  categories as one scrolling row),
   category chips where the leadership page shows level chips, the insights list without its photo, the pathways
   without the photo and legend.
 

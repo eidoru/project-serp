@@ -13,7 +13,8 @@ NO form (every enquiry button → the Contact page, new tab), as the Qatar leade
   markup reference;
 - the WORDS: section-map.md (the checklist's 21 sections, the leadership page's wording re-written for corporate
   training as a whole, the live hub's facts); the COURSES: course-catalogue.md (the build's only source, 276 in 14);
-- this page's own layer (OWN) holds only what the leadership page has no part for: the 276-course directory (§5),
+- this page's own layer (OWN) holds only what the leadership page has no part for: the 276-course directory (§5,
+  Nigeria's design since Tweaks 1),
   category chips where it shows level chips.
 """
 import json, os, re, sys
@@ -237,28 +238,29 @@ sec("popular", head("Course highlights", f"Popular corporate training courses in
     + '<ul class="mc-g3 mc-fcs">' + "".join(fcard(*f) for f in pop) + "</ul>")
 
 # ================================================================ §5 CATALOGUE: the product's directory (CORPORATE-PAGE.md → About the categories)
-# in the leadership page's parts (its head with the side fact, its search field, its tiles, chips and cards), own layer for the rest:
-# All + 14 categories left · numbered course cards in pages (A–Z, numbers per view) · count + pager under the list.
-# Old hub links keep working: #tab-<id> / #fusion-tab-<id> (the hub's Avada tabs) open their category.
-side = (f'<li><button type="button" class="mc-dcat is-on" data-cat="all" aria-pressed="true">{tile("layers", "maroon", 20)}<span>All courses</span><b>{N}</b></button></li>'
-        + "".join(f'<li><button type="button" class="mc-dcat t-{k["tone"]}" data-cat="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false">'
-                  f'{tile(k["icon"], k["tone"], 20)}<span>{k["name"].replace("&", "&amp;")}</span><b>{len(k["courses"])}</b></button></li>' for k in CATS))
+# Tweaks 1 (user, 2026-12-16: "In the course directory, use Nigeria's design."): Nigeria's corporate mother page's directory
+# (countries/Nigeria/motherpages-corporate, live 120), drawn in this page's colours and icons: the search field with its button
+# beside the heading; All + the 14 categories as a list on the left (icon, name, count pill, the chosen one solid maroon);
+# every course once, A–Z, as compact numbered cards (number | name | arrow), 3 columns × ROWS rows paged sideways, as tall as
+# the category list; the count + pager (arrows, dots up to 9 pages, "Page n of N" beyond) under the course column; phones:
+# the categories one scrolling row. Old hub links keep working: #tab-<id> / #fusion-tab-<id> open their category.
+ROWS = max(8, round((NC + 1) * 0.75))       # the category list sets the list's height (Nigeria: 15 buttons = 11 rows)
+side = (f'<li><button type="button" class="mc-fb is-on" data-cat="all" aria-pressed="true">{LI("layers", 20)}<span>All courses</span><b>{N}</b></button></li>'
+        + "".join(f'<li><button type="button" class="mc-fb" data-cat="{k["key"]}" data-tab="{k["tab"]}" aria-pressed="false">'
+                  f'{LI(k["icon"], 20)}<span>{k["name"].replace("&", "&amp;")}</span><b>{len(k["courses"])}</b></button></li>' for k in CATS))
 crows = []
 for c in sorted(BY_URL.values(), key=lambda c: c["name"].lower()):
-    k0 = CK[c["cats"][0]]
-    inner = (f'<span class="mc-dnum"></span><span class="mc-dtxt"><small>{k0["short"]}</small><b>{c["name"]}</b></span><i aria-hidden="true"></i>')
-    crows.append(f'<li class="t-{k0["tone"]}" data-cat="{" ".join(c["cats"])}" data-cn="{"|".join(CK[x]["short"] for x in c["cats"])}" data-ct="{"|".join(CK[x]["tone"] for x in c["cats"])}">'
-                 + ext(c["url"], inner, "mc-dcard").replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
-sec("catalogue", f'<div class="mc-head mc-head--side"><p class="mc-eye">Course directory</p><h2 class="mc-h2">Browse all {N} corporate training courses</h2>'
-        f'<p class="mc-sidefact">{LI("book", 20)}<span>{N} courses in {NC} categories</span></p>'
-        f'<p class="mc-lead">Every corporate training course we run in {COUNTRY}, A to Z. Choose a category or search, then open any course for its objectives, outline and delivery options.</p></div>'
-    + f'<div class="mc-search" role="search"><div class="mc-search__f">{LI("magnifier", 20, g2=VARS["maroon"])}<input type="search" id="mc-dq" placeholder="Search {N} courses by name or topic" aria-label="Search the corporate training courses" aria-controls="mc-dlist" autocomplete="off" spellcheck="false">'
-      f'<button type="button" class="mc-search__x" aria-label="Clear the search" hidden>{LI("close", 18)}</button></div></div>'
-    + f'''<div class="mc-dir"><ul class="mc-dside" aria-label="Course categories">{side}</ul>
-<div class="mc-dmain"><ol class="mc-dlist" id="mc-dlist" aria-label="Corporate training courses">{"".join(crows)}</ol>
-<p class="mc-nores mc-dempty" hidden>{LI("magnifier", 22, g2=VARS["maroon"])}<span>No course matches “<b class="mc-nores__q"></b>”. Try a shorter word, <button type="button" class="mc-dreset">show all {N} courses</button>, or {ext(CONTACT, "ask us to recommend one", "mc-link")}.</span></p>
-<div class="mc-dfoot"><p class="mc-dstat" aria-live="polite">Showing <b class="mc-dcnt">{N}</b> of {N} courses</p>
-<nav class="mc-dpg" aria-label="Pages of courses"><button type="button" class="mc-pgprev" aria-label="Previous page">{LI("left", 20)}</button><span class="mc-pgnums"></span><button type="button" class="mc-pgnext" aria-label="Next page">{LI("arrow", 20)}</button></nav></div></div></div>''',
+    a_ = ext(c["url"], f'<span class="mc-n"></span><span class="mc-t">{c["name"]}</span><i aria-hidden="true"></i>', "mc-c")   # arrow drawn in CSS (276 inline svgs ≈ 80 KB)
+    crows.append(f'<li data-cat="{" ".join(c["cats"])}">' + a_.replace("<a ", f'<a title="{c["name"]} Training Course in {COUNTRY}" ', 1) + "</li>")
+SFORM = (f'<form class="mc-sform" role="search"><label class="mc-sr" for="mc-dq">Search the {N} courses</label>{LI("magnifier", 20, g2=VARS["gold"])}'
+         f'<input id="mc-dq" class="mc-q" type="search" placeholder="Search courses…" autocomplete="off" spellcheck="false"><button type="submit">Search</button></form>')
+sec("catalogue", head("Our complete course list", f"All {N} corporate training courses",
+        f"Every corporate training course we run in {COUNTRY}, A to Z. Choose a category or search, then open any course to see its objectives, outline and delivery options.",
+        side=SFORM)
+    + f'''<div class="mc-dir"><ul class="mc-side" aria-label="Course categories">{side}</ul>
+<div class="mc-listwrap"><ol class="mc-list" tabindex="0" aria-label="Corporate training courses" data-rows="{ROWS}">{"".join(crows)}</ol>
+<p class="mc-empty" hidden>No course matches your search. <button type="button" class="mc-reset">Show all {N} courses</button></p></div>
+<div class="mc-pager"><p class="mc-status" aria-live="polite">Showing <b class="mc-count">{N}</b> of {N} courses</p><div class="mc-arr"><button type="button" class="mc-pgprev" aria-label="Previous courses" disabled>{LI("left", 22)}</button><span class="mc-dots" role="group" aria-label="Pages of courses"></span><button type="button" class="mc-pgnext" aria-label="Next courses">{LI("arrow", 22)}</button></div></div></div>''',
     "mc-section mc-band-grey")
 
 # ================================================================ §6 PATHWAYS (the audience cards with three numbered courses; no photo, no level legend) + the band
@@ -590,59 +592,83 @@ OWN = r"""
 .mc-page section[id]{scroll-margin-top:16px}
 .admin-bar .mc-page section[id]{scroll-margin-top:48px}
 .mc-page .mc-inl{display:inline;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
-/* §5 the course directory: All + 14 categories left (the list's height), numbered cards right in pages, the pager under them */
-.mc-page .mc-dir{display:grid;grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:24px;align-items:stretch}
-.mc-page .mc-dside{display:flex;flex-direction:column;justify-content:space-between;gap:6px;margin:0;padding:10px;list-style:none;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh)}
-.mc-page .mc-dside>li{margin:0}
-.mc-page .mc-dcat{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:6px 10px;border:0;border-radius:10px;background:transparent;font-family:var(--bf);font-size:14.5px;font-weight:600;line-height:1.3;text-align:left;color:var(--n);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.mc-page .mc-dcat .mc-ic{width:32px;height:32px;border-radius:9px}
-.mc-page .mc-dcat .mc-ic svg{width:20px;height:20px}
-.mc-page .mc-dcat b{min-width:30px;padding:2px 8px;border-radius:99px;background:var(--band);font-size:12.5px;font-weight:700;text-align:center;color:var(--mut)}
-.mc-page .mc-dcat:hover{background:var(--band)}
-.mc-page .mc-dcat:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
-.mc-page .mc-dcat.is-on{background:var(--maroon);color:#fff}
-.mc-page .mc-dcat.is-on b{background:rgba(255,255,255,.18);color:#fff}
-.mc-page .mc-dcat.is-on .mc-ic{background:#fff}
-.mc-page .mc-dmain{display:flex;flex-direction:column;min-width:0}
-.mc-page .mc-dlist{--rows:9;flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--rows),84px);align-content:space-between;gap:10px;margin:0;padding:0;list-style:none;counter-reset:none}
-.mc-page .mc-dlist>li{display:flex;min-width:0;margin:0}
-.mc-page .mc-dlist>li[hidden]{display:none}
-.mc-page .mc-dcard{flex:1;display:grid;grid-template-columns:34px minmax(0,1fr) 16px;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;background:#fff;color:inherit;transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
-.mc-page .mc-dcard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 35%,#fff);border-left-color:var(--c);box-shadow:0 14px 26px -14px color-mix(in srgb,var(--c) 40%,transparent)}
-.mc-page .mc-dcard:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
-.mc-page .mc-dnum{font-family:var(--hf);font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--c);font-variant-numeric:tabular-nums}
-.mc-page .mc-dtxt{display:block;min-width:0}
-.mc-page .mc-dtxt small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 85%,#000)}
-.mc-page .mc-dtxt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin-top:2px;font-family:var(--hf);font-size:15.5px;font-weight:700;line-height:1.3;color:var(--n)}
-.mc-page .mc-dcard>i{width:16px;height:16px;background:var(--maroon);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .22s var(--ease)}
-.mc-page .mc-dcard:hover>i{transform:translateX(3px)}
-.mc-page .mc-dempty{margin:0}
-.mc-page .mc-dreset{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--maroon);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.mc-page .mc-dfoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:16px}
-.mc-page .mc-dstat{margin:0;font-size:15px;font-weight:600;color:var(--mut)}
-.mc-page .mc-dstat b{color:var(--n)}
-.mc-page .mc-dpg{display:flex;align-items:center;gap:8px}
-.mc-page .mc-dpg[hidden]{display:none}
-.mc-page .mc-pgnums{display:flex;gap:6px}
-.mc-page .mc-pgprev,.mc-page .mc-pgnext,.mc-page .mc-pgnums button{display:grid;place-items:center;min-width:42px;height:42px;margin:0;padding:0 10px;border:1px solid #DCDDE5;border-radius:10px;background:#fff;font-family:var(--bf);font-size:15px;font-weight:700;color:var(--n);cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
-.mc-page .mc-pgprev,.mc-page .mc-pgnext{color:var(--maroon)}
-.mc-page .mc-pgprev:hover:not(:disabled),.mc-page .mc-pgnext:hover:not(:disabled),.mc-page .mc-pgnums button:hover{border-color:var(--maroon)}
+/* §5 the course directory: Nigeria's (Tweaks 1, user 2026-12-16) in this page's colours: the search beside the heading, the
+   category list left (it sets the height), compact numbered cards paged sideways, the count + pager under the course column */
+.mc-page #mc-catalogue .mc-headrow{align-items:flex-end}
+.mc-page #mc-catalogue .mc-headside{flex:0 1 440px;min-width:0;padding-bottom:0}
+.mc-page .mc-sform{display:flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;margin:0;padding:0 6px 0 16px;border:1px solid #DCDDE5;border-radius:12px;background:#fff;box-shadow:0 10px 24px -18px rgba(20,27,63,.45);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.mc-page .mc-sform>svg{flex:none;color:var(--maroon)}
+.mc-page .mc-sform input[type=search]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:auto!important;height:44px!important;margin:0!important;padding:0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-family:var(--bf)!important;font-size:16px!important;line-height:normal!important;color:var(--n)!important;outline:0}
+.mc-page .mc-sform input[type=search]::placeholder{color:#7A7F90;opacity:1}
+.mc-page .mc-sform input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.mc-page .mc-sform:focus-within{border-color:var(--maroon);box-shadow:0 0 0 4px rgba(122,23,55,.14)}
+.mc-page .mc-sform button{flex:none;height:44px;margin:0;padding:0 24px;border:0;border-radius:9px;background:var(--maroon);color:#fff;font:700 15px/1 var(--bf);cursor:pointer;transition:background-color .2s var(--ease)}
+.mc-page .mc-sform button:hover{background:var(--maroon2)}
+.mc-page .mc-sform button:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.mc-page .mc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc-page .mc-dir{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:stretch;margin-top:28px}
+.mc-page .mc-side{align-self:start;display:grid;gap:8px;margin:0;padding:12px;list-style:none;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 26px -20px rgba(20,27,63,.45)}
+.mc-page .mc-side>li{margin:0;padding:0}
+.mc-page .mc-fb{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--n);font:600 14px/1.3 var(--bf);text-align:left;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.mc-page .mc-fb svg{color:var(--maroon)}
+.mc-page .mc-fb b{min-width:30px;padding:2px 8px;border-radius:999px;background:var(--band);font-size:12.5px;font-weight:700;text-align:center;color:var(--mut)}
+.mc-page .mc-fb:hover{background:var(--band)}
+.mc-page .mc-fb.is-on{background:var(--maroon);color:#fff}
+.mc-page .mc-fb.is-on svg{color:#fff}
+.mc-page .mc-fb.is-on svg [fill="#fff"]{fill:var(--maroon)}
+.mc-page .mc-fb.is-on svg [stroke="#fff"]{stroke:var(--maroon)}
+.mc-page .mc-fb.is-on b{background:rgba(255,255,255,.16);color:#fff}
+.mc-page .mc-fb:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.mc-page .mc-fb[data-cat]{scroll-margin-left:12px}
+.mc-page .mc-listwrap{display:flex;flex-direction:column;min-width:0;min-height:0;contain:size}
+.mc-page .mc-list{flex:1 1 0%;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px) / 3);grid-template-rows:repeat(11,minmax(0,1fr));gap:10px;align-content:stretch;margin:0;padding:4px 2px;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:2px;scrollbar-width:none}
+.mc-page .mc-list::-webkit-scrollbar{display:none}
+.mc-page .mc-list:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.mc-page .mc-list>li{min-height:0;margin:0;padding:0;scroll-snap-align:start}
+.mc-page .mc-list>li[hidden]{display:none}
+.mc-page .mc-c{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;gap:10px;height:100%;box-sizing:border-box;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--n)!important;font:600 14.5px/1.35 var(--bf);text-decoration:none!important;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+.mc-page .mc-c:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--maroon) 30%,#fff);box-shadow:0 12px 22px -14px rgba(122,23,55,.45)}
+.mc-page .mc-c:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.mc-page .mc-n{padding-right:10px;border-right:1px solid var(--line);font-size:15px;font-weight:800;color:#9C7316;font-variant-numeric:tabular-nums}
+/* a long name never takes a third line: the full name stays in the link text and its title */
+.mc-page .mc-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.mc-page .mc-c>i{width:16px;height:16px;background:#9C7316;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s var(--ease)}
+.mc-page .mc-c:hover>i{transform:translateX(3px)}
+.mc-page .mc-empty{margin:12px 0 0;font-size:15px;color:var(--ink)}
+.mc-page .mc-empty[hidden]{display:none}
+.mc-page .mc-reset{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--maroon);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mc-page .mc-dir>.mc-pager{grid-column:2;margin-top:-10px}
+.mc-page .mc-pager{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mc-page .mc-status{margin:0;font-size:14px;color:var(--mut)}
+.mc-page .mc-status b{color:var(--n)}
+.mc-page .mc-arr{display:flex;align-items:center;gap:14px}
+.mc-page .mc-pager.is-one .mc-arr{visibility:hidden}
+.mc-page .mc-pgprev,.mc-page .mc-pgnext{display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;border:1px solid #DCDDE5;border-radius:10px;background:#fff;color:var(--maroon);cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.mc-page .mc-pgprev:hover:not(:disabled),.mc-page .mc-pgnext:hover:not(:disabled){border-color:var(--maroon);background:var(--tMaroon)}
 .mc-page .mc-pgprev:disabled,.mc-page .mc-pgnext:disabled{opacity:.4;cursor:default}
-.mc-page .mc-pgnums button.is-on{background:var(--maroon);border-color:var(--maroon);color:#fff}
-.mc-page .mc-pgtxt{display:grid;place-items:center;min-width:128px;height:42px;padding:0 12px;border:1px solid #DCDDE5;border-radius:10px;background:#fff;font-size:15px;font-weight:700;color:var(--n);white-space:nowrap}
-@container (max-width:1180px){.mc-page .mc-dlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc-page .mc-pgprev:focus-visible,.mc-page .mc-pgnext:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.mc-page .mc-dots{display:flex;align-items:center;gap:8px}
+.mc-page .mc-dots button{width:9px;height:9px;margin:0;padding:0;border:0;border-radius:99px;background:#D5D6DE;cursor:pointer;transition:background-color .2s var(--ease)}
+.mc-page .mc-dots button.is-on{width:30px;background:var(--maroon)}
+.mc-page .mc-dots button:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.mc-page .mc-pg{min-width:110px;font:700 14px/1.2 var(--bf);text-align:center;color:var(--n)}
+@container (max-width:1150px){.mc-page .mc-list{grid-auto-columns:calc((100% - 10px) / 2)}}
 @container (max-width:900px){
- .mc-page .mc-dir{grid-template-columns:minmax(0,1fr);gap:16px}
- .mc-page .mc-dside{flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;gap:8px;padding:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
- .mc-page .mc-dside>li{flex:none;scroll-snap-align:start}
- .mc-page .mc-dcat{width:auto;grid-template-columns:28px auto auto;white-space:nowrap;border:1px solid var(--line)}
- .mc-page .mc-dcat.is-on{border-color:transparent}
- .mc-page .mc-dcat .mc-ic{width:28px;height:28px}
- .mc-page .mc-dlist{--rows:6;grid-template-rows:none;grid-auto-rows:76px}}
-@container (max-width:600px){.mc-page .mc-dlist{--rows:8;grid-template-columns:minmax(0,1fr)}.mc-page .mc-dfoot{justify-content:center}}
-@container (max-width:420px){.mc-page .mc-dcard{grid-template-columns:28px minmax(0,1fr) 14px;gap:10px;padding:10px 12px}.mc-page .mc-dnum{font-size:15px}.mc-page .mc-dtxt b{font-size:15px}}
-/* the pager row keeps its height when a category fits on one page, so the cards keep one size (kti.report filterSizes, Stage 2) */
-.mc-page .mc-dfoot{min-height:42px}
+ .mc-page #mc-catalogue .mc-headside{flex:1 1 100%}
+ .mc-page .mc-dir{grid-template-columns:minmax(0,1fr)}
+ .mc-page .mc-dir>.mc-pager{grid-column:auto;margin-top:0}
+ .mc-page .mc-listwrap{contain:none}
+ .mc-page .mc-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phones and small tablets: the categories are one row that scrolls sideways */
+@container (max-width:767px){
+ .mc-page .mc-side{display:flex;flex-wrap:nowrap;gap:8px;padding:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+ .mc-page .mc-side>li{flex:none;scroll-snap-align:start}
+ .mc-page .mc-fb{width:auto;white-space:nowrap;grid-template-columns:20px auto auto;border:1px solid var(--line)}
+ .mc-page .mc-fb.is-on{border-color:transparent}}
+@container (max-width:640px){
+ .mc-page .mc-list{grid-auto-columns:100%}
+ .mc-page .mc-pager{flex-direction:column;gap:6px}
+ .mc-page .mc-status{text-align:center}}
 /* a category chip in the compare table wraps inside its cell (1280: "Personal Development" ran out of its column) */
 .mc-page .mc-cmp td .mc-lv{white-space:normal;max-width:100%}
 """
@@ -650,43 +676,43 @@ OWN = r"""
 JS = r"""<script>
 (function(){
 if(window.mcDirInit)return;window.mcDirInit=1;
-/* the course directory (categories · search · pages), 276 courses: a course in two categories shows in both, search over every course
-   (typing goes back to All), numbers per view, numbered pages up to 9 and "Page n of N" beyond, the old hub's tab links open their category */
-var sec=document.getElementById('mc-catalogue'),dir=sec&&sec.querySelector('.mc-dir');if(!dir)return;
-var list=dir.querySelector('.mc-dlist'),items=[].slice.call(list.children),as=[].slice.call(dir.querySelectorAll('.mc-dcat')),
- q=sec.querySelector('#mc-dq'),qx=sec.querySelector('.mc-search__x'),cnt=dir.querySelector('.mc-dcnt'),empty=dir.querySelector('.mc-dempty'),nums=dir.querySelector('.mc-pgnums'),
- pg=dir.querySelector('.mc-dpg'),pv=dir.querySelector('.mc-pgprev'),nx=dir.querySelector('.mc-pgnext'),cat='all',page=0,hits=items;
-var norm=function(t){return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();};
-items.forEach(function(li){li._t=' '+norm(li.querySelector('b').textContent+' '+li.getAttribute('data-cn').replace(/\|/g,' '));});
-function per(){var cs=getComputedStyle(list);return cs.gridTemplateColumns.split(' ').length*(parseInt(cs.getPropertyValue('--rows'),10)||8);}
-function to(t){var bar=document.getElementById('wpadminbar'),off=(bar?bar.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});}
-function show(){var n=per(),tot=Math.max(1,Math.ceil(hits.length/n));page=Math.max(0,Math.min(page,tot-1));
- items.forEach(function(li){li.hidden=true;});hits.slice(page*n,page*n+n).forEach(function(li){li.hidden=false;});
- nums.innerHTML='';
- if(tot>9){var s=document.createElement('span');s.className='mc-pgtxt';s.textContent='Page '+(page+1)+' of '+tot;nums.appendChild(s);}
- else for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Page '+(i+1));
-  if(i===page){b.className='is-on';b.setAttribute('aria-current','page');}b.setAttribute('data-p',i);b.addEventListener('click',function(){go(+this.getAttribute('data-p'));});nums.appendChild(b);}
- pv.disabled=page===0;nx.disabled=page>=tot-1;pg.hidden=tot<2;}
-function go(i){page=i;show();if(dir.getBoundingClientRect().top<0)to(dir);}
-function apply(){var v=norm(q.value),terms=v?v.split(' '):[];qx.hidden=!q.value;
- hits=items.filter(function(li){return (cat==='all'||(' '+li.getAttribute('data-cat')+' ').indexOf(' '+cat+' ')!==-1)&&terms.every(function(t){return li._t.indexOf(t)>-1;});});
- var w=hits.length>99?3:2;hits.forEach(function(li,i){var s=String(i+1);while(s.length<w)s='0'+s;li.querySelector('.mc-dnum').textContent=s;
-  var ks=li.getAttribute('data-cat').split(' '),cn=li.getAttribute('data-cn').split('|'),ct=li.getAttribute('data-ct').split('|'),j=cat==='all'?0:Math.max(0,ks.indexOf(cat));
-  li.querySelector('small').textContent=cn[j];li.className='t-'+ct[j];});
- page=0;cnt.textContent=hits.length;empty.hidden=hits.length!==0;if(!hits.length)empty.querySelector('.mc-nores__q').textContent=q.value.trim();
- as.forEach(function(b){var on=b.getAttribute('data-cat')===cat,side=b.closest('.mc-dside');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');
-  if(on&&side.scrollWidth>side.clientWidth+4)side.scrollTo({left:b.parentNode.offsetLeft-side.offsetLeft-8,behavior:'smooth'});});show();}
-function pick(c){if(!as.some(function(b){return b.getAttribute('data-cat')===c;}))return;cat=c;q.value='';apply();}
-as.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');apply();});});
+/* the course directory: Nigeria's script (countries/Nigeria/motherpages-corporate/build-page.py) on this page's classes:
+   categories that overlap (a course in two), search over every course (typing goes back to All), numbers per view, ROWS rows
+   on wide screens, dots up to 9 pages and "Page n of N" beyond, the old hub's Avada tab links */
+var sec=document.getElementById('mc-catalogue'),list=sec&&sec.querySelector('.mc-list');if(!list)return;
+var ROWS=+list.getAttribute('data-rows')||8,GAP=10;
+var items=[].slice.call(list.children),btns=[].slice.call(sec.querySelectorAll('.mc-fb')),q=sec.querySelector('.mc-q'),
+ cnt=sec.querySelector('.mc-count'),empty=sec.querySelector('.mc-empty'),dots=sec.querySelector('.mc-dots'),pager=sec.querySelector('.mc-pager'),
+ lp=sec.querySelector('.mc-pgprev'),ln=sec.querySelector('.mc-pgnext'),cat='all',shown=0;
+/* pages by ceiling and the last page at the scroll end: a last page of one column (Communication, 33 = 22 + 11) was
+   rounded away by Nigeria's Math.round (Tweaks 1 check) */
+function pages(){var w=list.clientWidth;if(!w)return;var max=list.scrollWidth-w,tot=Math.max(1,Math.ceil((list.scrollWidth-6)/(w+GAP))),cur=max>2&&list.scrollLeft>=max-2?tot:Math.min(tot,Math.round(list.scrollLeft/(w+GAP))+1);
+ if(tot>9){var s=dots.querySelector('.mc-pg');if(!s){dots.innerHTML='<span class="mc-pg"></span>';s=dots.firstChild;}s.textContent='Page '+cur+' of '+tot;}
+ else{if(dots.children.length!==tot||dots.querySelector('.mc-pg')){dots.innerHTML='';for(var i=0;i<tot;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('data-p',i);
+  b.addEventListener('click',function(){list.scrollTo({left:+this.getAttribute('data-p')*(list.clientWidth+GAP),behavior:'smooth'});});dots.appendChild(b);}}
+  [].forEach.call(dots.children,function(b,i){var on=i===cur-1;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'true':'false');});}
+ lp.disabled=cur===1;ln.disabled=cur===tot;pager.classList.toggle('is-one',tot===1);}
+function step(d){list.scrollBy({left:d*(list.clientWidth+GAP),behavior:'smooth'});}
+/* narrow screens: rows from the courses shown (at most 8), every view keeping the full list's row height */
+var hAll=0,hW=0;
+function rows(){if(sec.clientWidth>900){list.style.gridTemplateRows='repeat('+ROWS+',minmax(0,1fr))';return;}
+ var li=items.filter(function(x){return !x.hidden;})[0],cols=li?Math.max(1,Math.round((list.clientWidth+GAP)/(li.offsetWidth+GAP))):1,r=Math.min(8,Math.max(1,Math.ceil(shown/cols)));
+ if(cat==='all'&&!(q.value||'').trim()){list.style.gridTemplateRows='repeat('+r+',minmax(57px,1fr))';if(items[0]){hAll=items[0].offsetHeight;hW=list.clientWidth;}}
+ list.style.gridTemplateRows='repeat('+r+',minmax('+(hW===list.clientWidth?Math.max(57,hAll):57)+'px,1fr))';}
+function apply(){var t=(q.value||'').toLowerCase().trim(),vis=[];items.forEach(function(li){var ok=(cat==='all'||(' '+li.getAttribute('data-cat')+' ').indexOf(' '+cat+' ')!==-1)&&(!t||li.textContent.toLowerCase().indexOf(t)!==-1);li.hidden=!ok;if(ok)vis.push(li);});
+ var w=vis.length>99?3:2;vis.forEach(function(li,i){var s=String(i+1);while(s.length<w)s='0'+s;li.querySelector('.mc-n').textContent=s;});
+ shown=vis.length;rows();list.scrollLeft=0;cnt.textContent=shown;empty.hidden=shown!==0;
+ btns.forEach(function(b){var on=b.getAttribute('data-cat')===cat,side=b.closest('.mc-side');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  if(on&&side.scrollWidth>side.clientWidth+4)side.scrollTo({left:b.parentNode.offsetLeft-side.offsetLeft-8,behavior:'smooth'});});pages();}
+function pick(c){if(!btns.some(function(b){return b.getAttribute('data-cat')===c;}))return;cat=c;q.value='';apply();}
+lp.addEventListener('click',function(){step(-1);});ln.addEventListener('click',function(){step(1);});list.addEventListener('scroll',pages);window.addEventListener('resize',function(){rows();pages();});
+btns.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');apply();});});
 function srch(){if((q.value||'').trim()&&cat!=='all')cat='all';apply();}
-q.addEventListener('input',srch);q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';srch();}if(e.key==='Enter')e.preventDefault();});
-qx.addEventListener('click',function(){q.value='';srch();q.focus();});
-dir.querySelector('.mc-dreset').addEventListener('click',function(){q.value='';cat='all';apply();});
-pv.addEventListener('click',function(){go(page-1);});nx.addEventListener('click',function(){go(page+1);});
-var lastPer=per();window.addEventListener('resize',function(){var p=per();if(p!==lastPer){lastPer=p;page=0;show();}});
+q.addEventListener('input',srch);q.form.addEventListener('submit',function(e){e.preventDefault();srch();});
+sec.querySelector('.mc-reset').addEventListener('click',function(){q.value='';cat='all';apply();});
 /* the old hub's Avada tab links (#tab-<id> / #fusion-tab-<id>, on the leadership page and elsewhere) open their category */
-function fromHash(){var m=/^#(?:fusion-)?tab-([0-9a-f]+)$/.exec(location.hash);if(!m)return;var b=as.filter(function(x){return x.getAttribute('data-tab')===m[1];})[0];if(!b)return;
- pick(b.getAttribute('data-cat'));setTimeout(function(){to(sec);},60);}
+function fromHash(){var m=/^#(?:fusion-)?tab-([0-9a-f]+)$/.exec(location.hash);if(!m)return;var b=btns.filter(function(x){return x.getAttribute('data-tab')===m[1];})[0];if(!b)return;
+ pick(b.getAttribute('data-cat'));setTimeout(function(){var bar=document.getElementById('wpadminbar');window.scrollTo({top:sec.getBoundingClientRect().top+window.pageYOffset-(bar?bar.offsetHeight:0)-10,behavior:'smooth'});},60);}
 window.addEventListener('hashchange',fromHash);
 apply();fromHash();
 })();
@@ -703,7 +729,7 @@ ids = re.findall(r'\sid="([^"]+)"', "".join(H))
 assert len(ids) == len(set(ids)), "duplicate ids"
 for h in re.findall(r'href="(#[^"]+)"', "".join(H)):
     assert h[1:] in ids, h
-assert len(re.findall(r'class="mc-dcard"', body)) == N
+assert len(re.findall(r'class="mc-c"', body)) == N
 assert not re.search(r"[\w.]+@(?!knowlesti\.sg)[\w-]+\.\w+", body), "only contact@knowlesti.sg"
 ks.write_page(OUT, X, CSS, H, REFJS + "\n" + JS, FONTS)
 print(f"{OUT}: {os.path.getsize(OUT)} bytes · {N} courses in {NC} categories · look from {os.path.relpath(REF, ROOT)} · {len(H)} blocks ({', '.join(ORDER)} + footer)")

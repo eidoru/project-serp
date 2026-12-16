@@ -36,3 +36,16 @@ found 276/276 course links 200 today.
 2. Lunch & Learn kept (§13 format row, §19 card) → default: keep (Q5).
 3. At the push the live hub keeps its title, slug and Yoast title, and takes the description, keyphrase and breadcrumb → default as written (Q7).
 4. Nurturing Your Self-Esteem kept beside Self-Esteem (both open the same page) → default: keep, 276 courses (Q9).
+
+## Tweaks 1 · 2026-12-16 (in *MP Corporate Training · 2 Build + review*) · sha fe84fcaaeb178669
+User: *"In the course directory, use Nigeria's design."*
+1. §5 → Nigeria's corporate hub directory (live 120, measured at 1440: 280px category card, 40px buttons, 65px cards,
+   56px search with a button, dots + arrows under the course column), in this page's colours: maroon for the chosen
+   category, the Search button, the dots and arrows; a darker gold (#9C7316) for the numbers and card arrows (Nigeria's
+   amber); the category icons from the page's library set in maroon. Qatar's column is narrower (side header): 3 columns
+   from a 1150px column (1920), 2 below (1440: 13 pages, "Page n of 13"). **Done.**
+2. Found while checking: Nigeria's page count (`Math.round`) dropped a last page of one column (Communication, 33
+   courses = 22 + 11, showed one page with "next" off). Ceiling + the last page at the scroll end. **Done** (Nigeria's and
+   Seychelles's live pages use the same script: not changed here).
+`kti.layoutAt` signed in at 320/375/768/1180/1280/1440/1920: the known flags only (footer columns, §14 at 768, `.mc-g3` 4px)
+and the phones' scrolling category row; hand check: `#fusion-tab-<id>` opens Communication, search, pager to page 13 of 13.
