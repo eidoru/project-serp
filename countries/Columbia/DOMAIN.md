@@ -97,3 +97,33 @@ Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` 
 otherwise; note any other answer here with its date.
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | intake 2026-12-16 (section map written, waiting for the user) |
+| Page title (= H1) | Lunch & Learn Talks in Columbia |
+| Live page URL | https://columbia.knowlesti.com/lunch-talks-in-columbia/ |
+| Live post ID | **595** (publish, title "Lunch Talks", slug `lunch-talks-in-columbia`, template default, no featured image, modified 2026-12-01, 35 revisions, rawSha `3dbcec4d91596b6b`; read 2026-12-16); never edited until the user says "push to live" |
+| Live page builder | **Elementor** (edit mode builder; `_elementor_data` 88,552 chars) (2026-12-16): 8 text-editor, 8 heading, 3 image (281 lunch photo, 24, 276 logo), 6 spacer widgets + **2 WPForms** (607 download, 609 contact). Text: one A–Z list of 232 talks with prices (USD 661.00 – 1,019.96 against a struck price), "a 60-90 minutes training or presentation session", "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", "For Booking: Call +65 6714 6663". Astra: page-builder layout, full-width container, no sidebar, title and featured image disabled; Elementor `hide_title`; Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (id, slug, status, title, template, content, meta with `_elementor_data`; file sha `e432f6815fb2dc82`) |
+| Draft slug | lunch-talks-in-columbia-draft (free: no page of any status has it, trash included, 2026-12-16) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://columbia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://columbia.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **12858** "Lunch Talks Hub Enquiry (Colombia)" (2026-12-16, Stage 0 N6): Colombia has no leadership form (leadership Enquiry form ID none), so the newest lunch hub form of another domain, Qatar 92480 as re-exported (`shared/tools/.bridge/form-qa-lunch-reexport.json`), localised → `form-co-lunch.json`: name, slug `lunch-talks-hub-enquiry-colombia`, subject *Lunch Talk Enquiry (Colombia)*, Contact Number `co`, from Knowles Training Institute Colombia · clyde@ssgc.group, to contact@knowlesti.sg, the email's wine `#8F0E35` → navy `#0B2A48`; "Colombia" as the site's other Forminator forms (9802, 9853, 9854, 9905); fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup; the re-export is byte-identical (sha 1542d4ffdf354f1d, `form-co-lunch-reexport.json`). "Hub" because form 9854 "Lunch Talks Enquiry in Colombia" serves the talk pages. On no page yet |
+| Talks and areas | **232 talks in 16 areas** (the mock-ups' 17 less AI & Digital), shown on the page as **8** by default (`DESIGN.md` → Areas) → `motherpages-lunch/talk-catalogue.md` (2026-12-16): the same talk set as Greece, Czech Republic, Mauritius and Portugal, so Greece's hand-checked areas are used row by row (2 names tidied as Greece: Health, Preventing Sexual Harassment in the Workplace); the same 232 links as the backup, all 200 with content, no redirects (2026-12-16); URLs stored with the trailing slash (the hub links them without, a 301) |
+| Theme | **the mock-ups' own look** (product default 2): Plus Jakarta Sans 800 + Inter, deep navy `#061E3C` / `#0B2A48`, forest-green pill `#0C6642`, amber tagline and rules `#C07818` / `#E49000`, green / orange / red / purple / blue / teal / pink area accents, cream page `#FCFAF9`, warm band `#F2EFE5` → `motherpages-lunch/DESIGN.md`. Differs from the leadership draft 12713 (green-led `#0A4535` with yellow `#FCD253`) by its navy lead and amber accents |
+| Map | none (the lunch mock-ups show no map, 2026-12-16) |
+| Published figures | the hub (2026-12-16): 232 talks, "60-90 minutes", "60 minutes long", longer 2, 3 or 4 hours, +65 6714 6663; the home page: "Training delivered across Colombia, onsite or online", "We reply in less than 1 working day", a "2,000+ real users reviews" rating badge (a widget, not used); the leadership page: 38 cities. The mock-ups' "30–120 mins", "500+ Organisations Trained" and "50,000+ Professionals Trained" are published nowhere for Colombia |
+| Stand-ins (this page) | hero **9865** (`2026/11/fear-of-networking-lunch-talk-colombia-santa-marta-lunch-talk.webp`, 1913×822, a lunch talk) · facts backdrop **9915** (`2026/12/cocora-valley-wax-palms.webp`, 1344×896); neither is on the leadership draft 12713 (9906, 9909, 9910, 9913, 9920) |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-16: job started with `/motherpages-lunch Columbia` (user: *"Templates are in /home/eidoru/Downloads/Columbia"*). The 2 mock-ups (`Template 1.png`, `Template 2.png`) → `motherpages-lunch/templates/template-1.png, template-2.png` (`new-country.py add-product lunch-mother --templates`), sliced (6 slices, `--cuts 1:485`).
+
+---
