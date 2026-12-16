@@ -37,8 +37,13 @@ lists what to read. This file holds only what is special to the lunch mother pag
   731fe20b7fd8877a; its builder lacks Tweaks 2–3, which were saved on the site only). Greece's `build-page.py` (Greece
   Build, 2026-12-14) writes the markup itself and reads that file's CSS and script, mapping every Mauritius colour to the
   domain's (`RECOLOUR`, asserted) and adding the domain's own layer: the pattern for the next layout A domain.
-- **Pages built before 2026-12-08** (Nigeria, Seychelles) keep their leadership-based structure and theme; their tweaks
-  follow the sections below marked *(pages before 2026-12-08)* and `rules/lunch-mother-checklist-v1.md`.
+- **Pages built before 2026-12-08** (Seychelles; Nigeria until 2026-12-16) keep their leadership-based structure and
+  theme; their tweaks follow the sections below marked *(pages before 2026-12-08)* and `rules/lunch-mother-checklist-v1.md`.
+  **Moving one to the new sectioning** (Nigeria Tweaks 5, 2026-12-16, user: *"The webpage still follows the outdated
+  sectionings. Apply the new one."*): with no mock-ups of its own, convert the newest signed-off layout A page with the same
+  talk set (Czech Republic live 86) as Greece did (`P/from-czech.py`): links by talk name, the domain's own theme (its
+  `DESIGN.md` palette, not the source's), its published figures, its own site decisions (Nigeria: no enquiry section, so one
+  HTML widget and `/contact/` links), saved on a **new draft** (`kti.elCreate`), pushed only on the user's word.
 
 ## About the lunch mother page
 - **What it is:** the domain's **lunch talks hub**, *Lunch Talks in <Country>* (usual slug `lunch-talks-in-<country>`):

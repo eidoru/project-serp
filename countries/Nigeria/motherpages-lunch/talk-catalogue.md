@@ -6,6 +6,8 @@ Written 2026-12-03 at setup from the public hub page (https://nigeria.knowlesti.
 
 **231 talks in 10 areas** (checked 2026-12-03; areas await the user's yes with the section map).
 
+**Since Tweaks 5 (2026-12-16) the page shows the layout A's 8 areas** (Czech Republic's hand-checked grouping of the same talks, by name: `from-czech.py`); the 10 below stay this domain's catalogue.
+
 ## 1 · Communication & Presentation (40)
 Listen, speak, write, present and negotiate with clarity and confidence.
 
