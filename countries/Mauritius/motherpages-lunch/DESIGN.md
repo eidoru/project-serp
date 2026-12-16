@@ -120,3 +120,9 @@ green, orange, sky, pink, teal, gold (icons only, never text).
   the sidebar; on phones the areas scroll sideways in one row. Report filter `{buttons: '.mlt-dir__fb', items: '.mlt-dir__list>li'}`.
 - **At a Glance:** as Columbia: "How a lunch talk works", four numbered glass steps (gold numbers) under the profile grid,
   in place of the area list.
+- **Library (follow-up, user: "Use Qatar's library"):** Qatar's family catalogue (Columbia's port) in this page's
+  colours: search field (blue magnifier, focus ring), "Showing n–m of N", All + 17 pills in a sideways-scrolling row
+  with arrows (aqua count badges, navy when chosen), fixed 216px cards (4 / 3 / 2 / 1 columns, 12 a page) with banners
+  cyan `#0379A8` / navy / orange on aqua `#E3F5FA` or pale navy `#E8EEF6`, Pager B (7 fixed slots, navy current page),
+  the hidden `ol.mlt-src`; the promo tile under it. The sidebar directory and the 12-row list above are gone. Report
+  filter `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.

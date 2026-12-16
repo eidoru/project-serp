@@ -344,3 +344,22 @@ List (user): *"Follow Qatar's categories and adjust accordingly. And in the At a
 - Written down: `talk-catalogue.md` (17 areas) · `DESIGN.md` → Areas, Changed in review · `build-page.py` (17 areas) ·
   `DOMAIN.md` → Talks and areas. All **one-off** (this page's look; say "rule" to make 17 areas the default for the
   lunch mother pages, as Qatar, Columbia and now Mauritius).
+
+**Follow-up (user, 2026-12-16: *"Use Qatar's library"*; 3c66a4a63159e7d7 → 2bec99e008623970 → e79590ca8ee04500):** the
+sidebar directory (Tweaks 1–6) → **Qatar's family catalogue**, taken from Columbia's port of it (same stylesheet, script
+of Columbia commit a741b4f, which kept the hero search) in this page's colours: one white search field (blue magnifier
+and focus ring) with "Showing n–m of N" under it; All + 17 area pills in one row that scrolls sideways with arrows and
+edge fades (dot in the area colour, aqua count badge, the chosen pill navy); fixed 216px talk cards (4 / 3 / 2 / 1
+columns, 12 a page, 6 under 700px) with banners in the site palette (cyan `#0379A8`, navy, orange icons on aqua
+`#E3F5FA` or pale navy `#E8EEF6`, labels cyan or navy), not the area colours; Pager B (arrows, 7 fixed number slots,
+the current page a navy disc); every talk also a plain hidden list (`ol.mlt-src`) for search engines and no-script.
+The library head's own search went (the catalogue has one); the H2 keeps no count (Tweaks 3); the promo tile stays under
+the library. One area for the page: a strip tile, a pill or a hero-search area pick sets the library (a pressed tile
+clicked again → All); the hero search and Try chips fill the library's search. 63 directory CSS rules dropped.
+- The first save (2bec99e0) lost the promo tile's look: a dropped rule's comment held a comma, so a broken selector
+  opened a comment over the next rules. Fixed in the script (comments split off before the selector test), re-saved,
+  and checked that no other rule was lost against the Tweaks 6 save.
+- **Check** (live): `kti.layoutAt` 320 / 375 / 768 / 1440 / 1920 clean with the pill filter (`filterSizes` none; 768 the
+  footer as before). By hand at 1440: 18 pills, 12 cards a page, all 216px; AI & Digital → 6; the Finance tile → 3 and
+  its pill on; "negotiat" → 2; no-match line and reset; hero "stress" → the library; last page 229–232; promo navy.
+- Written down: `DESIGN.md` → Changed in review. One-off (this page's look).
