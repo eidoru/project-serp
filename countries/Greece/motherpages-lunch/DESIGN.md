@@ -131,3 +131,5 @@ Mindset & Well-being (38) · Workplace, HR & Compliance (33) · Sales & Customer
   **At a Glance:** Columbia's head ("230+ Topics. Countless Learning Possibilities." + "Short sessions. Practical ideas.
   Flexible delivery.") and "How a lunch talk works", four numbered glass steps (gold discs) in place of the area rows;
   the six facts unchanged. Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
+- **Tweaks 3 follow-up (user, 2026-12-16):** the form's **Name and Email share one row** (≥ 420px of form); the enquiry
+  side card's navy panel says "232 lunch & learn topics in 17 categories" and has no empty band (the shorter form).

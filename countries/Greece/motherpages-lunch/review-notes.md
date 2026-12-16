@@ -166,4 +166,11 @@ Checks: lint OK (form 9435, 2 stand-ins) · DOM trial on the live tab first · `
 tab; no `.mlt-hmC`, no hero search; 4 steps; the band `justify-content:center`. 276 KB → 214 KB.
 Written down: `DESIGN.md` (Areas, Changed in review) · `talk-catalogue.md` (17 areas) · `DOMAIN.md` → Talks and areas.
 All one-off (this page's look); the rule (§3c) already covered the band and the hero search.
+**Follow-up (user, 2026-12-16; 8a5576d3da68bc51 → 13072d895f03e593):** the navy panel at the foot of the enquiry side card
+*"1. Fix the whitespace."* and the form *"1. Name and Email must be in one row"* → Name and Email side by side wherever
+the form is ≥ 420px (`shared/rules/forms.md`, the `mltf` container query; phones stack them): 279px each at 1440, the
+form 919 → 820px, so the side card, stretched to the form's height, gives its navy panel 20px of slack instead of 119px
+(fresh loads at 1440 and 1920). The panel's line now reads "in 17 categories" (was "8 areas"). One `kti.edit` +
+`kti.elFlush`. Check: `layoutAt` logged out clean at 5 widths, `formSide` and `deadSpace` empty. One-off (the form rule
+already says so).
 
