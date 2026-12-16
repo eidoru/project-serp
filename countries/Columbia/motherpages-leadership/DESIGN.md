@@ -33,8 +33,8 @@ current look only. Palette from `pick-colours.py templates/*.png` (below), never
 ## Section looks (from the mock-ups)
 | § | Slice | Look |
 |---|---|---|
-| 1 hero | 1-s01 | green panel left, its edge as the user drew it (Tweaks 4 (user, 2026-12-16): a tight rounded top corner, a long straight edge at ~59 %, the flare low at the foot) with a lighter green layer along it; photo right; Qatar's white fact strip inside the hero, at its foot |
-| 2 what | 1-s02 → Qatar | copy left (2 short paragraphs: never taller than the cards, Tweaks 3 (user, 2026-12-16)), 2 × 2 white capability cards right, the facts panel (3 × 2 one-line mini-cards), centred link |
+| 1 hero | 1-s01 | green panel left with a **straight edge at 58 % and rounded top and bottom corners (140 px)**, the photo showing in the corners, a lighter green band 18 px wider behind it (Tweaks 5, user 2026-12-16; replaces the drawn curves of T1/T4); photo right; Qatar's white fact strip inside the hero, at its foot |
+| 2 what | 1-s02 → Qatar | copy left (3 short paragraphs whose last line ends level with the foot of the cards, Tweaks 5), 2 × 2 white capability cards right, the facts panel (3 × 2 one-line mini-cards), centred link |
 | 3 problems | 1-s03/04 → T2 | 6 white cards 3-up: icon square + tag pill on top, question, a 2-line description, a slim footer (RECOMMENDED COURSE + the course name on one line + a round arrow); rows aligned (subgrid); pale-yellow band (Tweaks 2 (user, 2026-12-16)) |
 | 4 featured | 2-s01 → T2 | Qatar's card: a tinted header with a large Style D icon and the area pill, the title (2-line slot), a 2-line description, a hairline, level · audience, "View Course →" (Tweaks 2 (user, 2026-12-16): "Redesign the look of the card") |
 | 5 catalogue | 2-s02 | accordion: open area on mint; course cards 4-up: level chip on top, title, 3-line clamp, "View course →" as a footer row (Tweaks 3 (user, 2026-12-16)) |

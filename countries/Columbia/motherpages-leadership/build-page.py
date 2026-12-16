@@ -212,10 +212,11 @@ def sec(sid, body, bg="w", cls=""):
 # the hero's foot, each fact an icon in a tinted square + a bold value + a line)
 hfacts = [("book", "green", f"{N} Courses", f"{len(AREAS)} capability areas"), ("column-chart", "blue", "All Levels", "New to senior leaders"),
           ("monitor", "orange", "3 Formats", "Onsite, virtual or blended"), ("gears", "purple", "Customised", f"For {COUNTRY}n organisations")]
-EDGE = "M0,0 C.2,0 .315,.06 .315,.2 L.315,.86 C.315,.96 .34,1 .45,1"     # the panel's edge as the user drew it (Tweaks 4), in the photo box (0–1 units)
-H.append(f'''<section id="ml-hero" class="ml-hero"><div class="ml-hero__ph" data-img="IMG-01">
-<svg class="ml-hero__defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="ml-heroclip" clipPathUnits="objectBoundingBox"><path d="{EDGE} L1,1 L1,0 Z"/></clipPath></svg>
-<div class="ml-hero__layer"></div><div class="ml-hero__clip">{pic("IMG-01", "ml-hero__img", hero=True)}</div></div>
+# Tweaks 5 (user, 2026-12-16: "the divider must be like a straight line. BUT add a rounded corner at the top and bottom"): the green panel is a
+# rectangle over the photo's left edge with its top-right and bottom-right corners rounded (the photo shows in the corners); a lighter green
+# layer 18px wider behind it keeps the layered edge
+H.append(f'''<section id="ml-hero" class="ml-hero"><div class="ml-hero__ph" data-img="IMG-01"><div class="ml-hero__clip">{pic("IMG-01", "ml-hero__img", hero=True)}</div></div>
+<div class="ml-hero__band" aria-hidden="true"></div><div class="ml-hero__panel" aria-hidden="true"></div>
 <div class="ml-wrap ml-hero__in"><div class="ml-hero__copy">
 <p class="ml-hero__eye">Leadership development for {COUNTRY}n organisations</p>
 <h1 class="ml-h1">Leadership Training Courses in {FOLDER}</h1>
@@ -237,7 +238,8 @@ facts = [("trophy", "green", "Best For", "Organisations of every size"), ("targe
          ("calendar", "purple", "Delivery Options", "Onsite, online or blended"), ("gears", "teal", "Customisation", "Your industry and goals")]
 sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("Leadership training explained", "What Is Leadership Training for Organisations?")}
 <p>Leadership training builds the judgement, communication and people skills your leaders need to drive results and build high-trust teams.</p>
-<p>Our courses use practical frameworks and real workplace situations from {COUNTRY}, for first-time supervisors through to senior executives, and each can be customised to your organisation.</p></div>
+<p>Our courses use practical frameworks and real workplace situations from {COUNTRY}, for first-time supervisors through to senior executives, and each can be customised to your organisation.</p>
+<p>Programmes run at your offices across {COUNTRY}, live online or as a blend of both, from a half-day workshop to a five-day intensive or a pathway over several weeks, so each group of leaders learns at the depth it needs.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap t-{t}"><span class="ml-sq">{I(i, t, 30, tint(t))}</span><h3>{h}</h3><p>{q}</p></li>' for i, t, h, q in caps)}</ul></div>
 <ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 24, tint(t))}</span><span><b>{h}</b>{q}</span></li>' for i, t, h, q in facts)}</ul>
 <p class="ml-more"><a class="ml-link" href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability areas{L("arrow", 18)}</a></p>''', "w")
@@ -1184,6 +1186,16 @@ NG = r"""
  .ml-page .ml-fmt td:nth-child(3){grid-column:1/-1;grid-row:3}
  .ml-page .ml-fmt td:nth-child(5){grid-column:2;grid-row:1;justify-self:end}
 }
+/* Tweaks 5 (user, 2026-12-16): the hero edge a straight line with rounded top and bottom corners */
+.ml-page .ml-hero{--edge:58%;--rad:140px}
+.ml-page .ml-hero__ph{left:calc(var(--edge) - var(--rad))}
+.ml-page .ml-hero__clip{clip-path:none}
+.ml-page .ml-hero__panel,.ml-page .ml-hero__band{position:absolute;top:0;bottom:0;left:0;border-radius:0 var(--rad) var(--rad) 0;pointer-events:none}
+.ml-page .ml-hero__panel{z-index:1;width:var(--edge);background:var(--gr);background-image:radial-gradient(ellipse at 0 0,#0E5A45,transparent 60%)}
+.ml-page .ml-hero__band{z-index:1;width:calc(var(--edge) + 18px);background:#14694F}
+.ml-page .ml-hero__in{z-index:2}
+@container (max-width:1180px){.ml-page .ml-hero{--edge:60%;--rad:110px}}
+@container (max-width:900px){.ml-page .ml-hero__panel,.ml-page .ml-hero__band{display:none}.ml-page .ml-hero__ph{left:auto}}
 @media (prefers-reduced-motion:reduce){.ml-page *{transition:none!important}.ml-page .ml-card:hover,.ml-page .ml-tile:hover,.ml-page .ml-skill:hover,.ml-page .ml-case:hover{transform:none}}
 """
 
