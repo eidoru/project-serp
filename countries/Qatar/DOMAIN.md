@@ -177,7 +177,7 @@ otherwise; note any other answer here with its date.
 # Corporate Mother Page
 | Field | Value |
 |---|---|
-| Status | built 2026-12-16 (draft) |
+| Status | signed off 2026-12-16 |
 | Page title (= H1) | Corporate Training Courses in Qatar |
 | Live page URL | https://qatar.knowlesti.com/corporate-training-courses-in-qatar/ |
 | Live post ID | **70103** (publish, title "Corporate Training Courses In Doha, Qatar", slug `corporate-training-courses-in-qatar`, template default, parent 0, no featured image, modified 2026-12-07, **36 revisions**, rawSha `803ce813d4c3a696`; Yoast title "Corporate Training Courses in Qatar", a Yoast description; read 2026-12-16); never edited until the user says "push to live" |
@@ -198,5 +198,7 @@ Decisions: the defaults in `products/motherpages-corporate/CORPORATE-PAGE.md` ho
 otherwise; note any other answer here with its date.
 - 2026-12-16 (user, after the Intake report): *"What do you mean Greece's. Just refer to Qatar."*: the page's files refer to
   Qatar only: category names from Qatar's hub tabs, course picks from Qatar's catalogue, no other country named.
+- 2026-12-16 (user): **signed off** after Tweaks 1–11 (draft sha 37053810d2cd9e3d); defaults settled: stand-ins until Stage 4,
+  Lunch & Learn kept, the push keeps the live title / slug / Yoast title, Nurturing Your Self-Esteem kept (`review-notes.md`).
 
 ---

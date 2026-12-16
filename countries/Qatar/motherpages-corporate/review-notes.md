@@ -1,5 +1,14 @@
 # Qatar · Corporate mother page · review notes
 
+Signed off: 2026-12-16 (user: "signed off"; draft 93301, sha 37053810d2cd9e3d, after Tweaks 1–11)
+Settled at sign-off: stand-in photos 93278 (hero) and 93282 (CTA) → final photos at Stage 4 on the user's word ·
+Lunch & Learn → kept (§13 format row, §19 card, a FAQ answer) · at the push the live hub 70103 keeps its title, slug and
+Yoast title and takes the draft's meta description, keyphrase and breadcrumb title · Nurturing Your Self-Esteem → kept
+beside Self-Esteem (276 courses) · the leadership page's known flags (footer columns, §14 at 768 before Tweaks 10, `.g3`
+4px) → as the leadership page. Recorded in `DOMAIN.md` (Status, Decisions) and `section-map.md` (approved with defaults).
+Note (own mistake, Tweaks 7): the first §14 options were sent as screenshots instead of saved on the draft with Option
+labels (`shared/PIPELINE.md` → Stage 3: "No screenshots"); put right in Tweaks 8.
+
 ## Stage 2 · 2026-12-16 (session *MP Corporate Training · 2 Build*) · draft 93301, sha 616d9dd7fe00e6f1
 No mock-ups: each section is compared with the **Qatar leadership page 81405** (the look, section map Q8), read at build
 time from `motherpages-leadership/reference-81405.html`.
