@@ -55,7 +55,9 @@ that paste, never re-run over tweaks); `build-page.py` is the old leadership-bas
   the line "Short sessions. Practical ideas. Flexible delivery.", 6 facts, then **How a lunch talk works**: 4 numbered glass
   steps with sunflower circles, 2 columns, 1 at ≤ 560px; no area list) · **Get in Touch** (Tweaks 5 follow-up: Qatar's section
   in theme A: warm sand panel, form card with 3 badges and form 11887; side card `aside.mlt-es` with a midnight head,
-  email + website tiles, 3 tangerine steps on a dashed line, trust line, motto on a tangerine tint) · the site footer.
+  email + website tiles, "What happens next" down the card as 3 cream step cards (the tangerine number centred on
+  each, the step's name and one line; Tweaks 6 follow-up, user: "Option A but center align the numbers"), trust line, motto
+  on a tangerine tint; the blocks spread evenly to the form's height, `aside.mlt-es.mlt-esA`) · the site footer.
 - **Fonts:** Plus Jakarta Sans 700/800 heads (`--hf`), Inter text.
 - **Colours** (wrapper variables keep the Czech slot names): `--deep #111833` · `--navy #1B2440` · `--navy2 #26315A` ·
   `--red`/`--orange` tangerine `#C8461B` (primary; dark `#A63A15`) · `--gold`/`--sky` sunflower `#FFC043` (on midnight) ·

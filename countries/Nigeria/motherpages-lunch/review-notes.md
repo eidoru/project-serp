@@ -546,3 +546,11 @@ User: *"Follow Qatar's categories and adjust accordingly. And in the At a Glance
   as the form) · **C · Compact** (today's content at its own height, 647px, even 20px gaps, sticking beside the form as
   it scrolls; the space left goes under it). Step lines use only published facts (reply within 1 working day, examples
   from your workplace). Waiting for the pick; nothing saved (live 60 still 4c9277685c7d533f).
+- **Picked: "Option A but center align the numbers"** (2026-12-16): the side card keeps its light look; "What happens next"
+  runs down the card as three cream step cards (1px line, 12px corners), the tangerine number **centred on each card's
+  height**, the step's name (Plus Jakarta 700) and one line in muted text; the card's blocks spread evenly to the form's
+  height (22 / 33 / 33px at 1440, were 20 / 124 / 124). One `kti.edit` (`t6-es-a.py`: the aside's class, the steps, the
+  CSS), 4c9277685c7d533f → **4e907ebad3048168**, flushed. `kti.layoutAt` (signed in, 5 widths): clean. Hand checks: card
+  888 = form 888 at 1440; each number 0px off its card's centre at 1440 and 375. Options B and C were never saved.
+- **Where the lessons went:** this page's look → `DESIGN.md`. One-off otherwise; say "rule" to make the vertical step
+  cards the side-card default for the lunch hubs.
