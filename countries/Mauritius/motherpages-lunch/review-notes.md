@@ -363,3 +363,18 @@ clicked again → All); the hero search and Try chips fill the library's search.
   footer as before). By hand at 1440: 18 pills, 12 cards a page, all 216px; AI & Digital → 6; the Finance tile → 3 and
   its pill on; "negotiat" → 2; no-match line and reset; hero "stress" → the library; last page 229–232; promo navy.
 - Written down: `DESIGN.md` → Changed in review. One-off (this page's look).
+
+**Follow-up 2 (user, 2026-12-16, two marked elements; e79590ca8ee04500 → 26ce2a7ce84ddd34 → 335f5ce8571d8d9a):**
+1. *"Fix size for each card. Reduce to 2 line description only."* (the four steps) → one height for all four (`grid-auto-rows:1fr`;
+   88px at every width), title and text from the top (card 3's text no longer drops), the text clamped at 2 lines; step 4
+   shortened to "30 to 120 minutes, onsite or virtual, anywhere in Mauritius." (was 3 lines). No text is cut at 375 /
+   768 / 1440.
+2. *"Span to page width. Beautify."* (the area strip) → a **page-width white band** under the hero (no longer a card over
+   the photo's foot: the hero's foot 132px → 56px, 32px on phones): a 3px rule on top (turquoise, lagoon, orange), a line
+   and a soft shadow under it, a small eyebrow "Browse by topic area", the 17 tiles in centred rows of 9 (6 · 4 · 3) with
+   the icons on one line (labels from the top, two lines kept), 60px gradient icon squares in the area colour that lift
+   with a soft coloured shadow on hover.
+- Fix: on phones "Communication" broke mid-word (the 480px rule's `overflow-wrap:anywhere` in a flex label) → the label a
+  block with `overflow-wrap:normal` (`kti.edit`, flushed).
+- **Check** (live): `kti.layoutAt` 5 widths clean with the pill filter (768 the footer as before); looked at 1440 and 375.
+  Written down: `DESIGN.md` → Changed in review. One-off.

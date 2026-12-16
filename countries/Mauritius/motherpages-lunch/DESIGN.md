@@ -126,3 +126,7 @@ green, orange, sky, pink, teal, gold (icons only, never text).
   cyan `#0379A8` / navy / orange on aqua `#E3F5FA` or pale navy `#E8EEF6`, Pager B (7 fixed slots, navy current page),
   the hidden `ol.mlt-src`; the promo tile under it. The sidebar directory and the 12-row list above are gone. Report
   filter `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
+- **Follow-up 2:** the **area strip a page-width white band** under the hero (3px turquoise / lagoon / orange rule on top,
+  a line and soft shadow under it, eyebrow "Browse by topic area", tiles in rows of 9 · 6 · 4 · 3 with the icons on one
+  line, 60px gradient icon squares that lift on hover); the hero's foot 56px (32px on phones), no overlap with the
+  photo. **At a Glance steps:** one height for all four, text at most 2 lines.
