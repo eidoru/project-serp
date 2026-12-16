@@ -493,3 +493,11 @@ section. You may steal from Qatar for inspiration."*
   1440 and 375 with the list open, no sideways scroll.
 - **Where the lessons went:** this page's look → `DESIGN.md`. One-off: say "rule" to make the one-bar area control the
   library default for the lunch hubs (checklist §3 and the layout A pages).
+- **Fourth follow-up (user, screenshot of the library: "Fix the search bar and the cards padding. Also, find me a
+  different pager. It must have a fixed width when moving."):** (1) the bar sat on the cards: the hidden pill row had
+  carried the gap → `.mlt-lvM__bar{margin:0 0 28px}` (20px ≤ 700px), one `kti.edit` 0ab0d58539182d98 →
+  **ba9c20886fcb718c**, flushed; gap measured 28px at 1440. (2) The pager ("‹ Prev 1 2 … 20 Next ›" + "Page 1 of 20")
+  changes width as the numbers change: three fixed-width pagers mocked up in the pane, each driving the real pager (not
+  saved): **1** arrows + always 7 equal number slots · **2** arrows + 9 dot slots, the dots sliding under a fixed window ·
+  **3** arrows + a fixed track with a tangerine position bar, "Talks 109–120 of 231" under it. Widths measured on pages
+  1, 2, 5, 10, 16, 19, 20: 420 / 266 / 364px every time. Waiting for the pick.
