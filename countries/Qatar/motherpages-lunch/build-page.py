@@ -319,7 +319,7 @@ body:has(.mlt-page) #main{{padding:0!important}}
 .mlt-page .mlt-cats>li{{flex:none;width:calc(100% / 9);margin:0}}
 .mlt-page .mlt-cat{{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:6px 4px;border:0;border-radius:14px;background:none;color:var(--navy);font:600 14px/1.25 var(--bf);text-align:center;transition:color .2s var(--ease)}}
 .mlt-page .mlt-cat{{cursor:pointer}}
-.mlt-page .mlt-cat small{{margin-top:-6px;font:500 12px/1.2 var(--bf);color:var(--muted)}}
+.mlt-page .mlt-cat small{{display:none}}   /* the strip without the talk counts (user, 2026-12-16); the count stays in the aria-label */
 .mlt-page .mlt-disc{{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#FBEAF0;box-shadow:0 0 0 0 rgba(143,14,53,0);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease)}}
 .mlt-page .mlt-disc svg{{grid-area:1 / 1}}
 .mlt-page .mlt-disc__on{{opacity:0;transition:opacity .2s var(--ease)}}
