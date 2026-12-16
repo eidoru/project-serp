@@ -508,3 +508,21 @@ section. You may steal from Qatar for inspiration."*
   (`t5-pager.py`: the script block + CSS), ba9c20886fcb718c → **25683dcea907a814**, flushed. `kti.layoutAt` (signed in,
   320 / 375 / 768 / 1440 / 1920): clean. Hand checks: All = 20 pages, width 270px on pages 1, 7 and 20 (Prev disabled on
   1, Next on 20, page 20 = 3 cards); Leadership = 2 pages, 144px; no page line.
+
+## Tweaks 6 (2026-12-16) · live 60, 25683dcea907a814 → 3e809bce319f46c7
+
+User: *"Follow Qatar's categories and adjust accordingly. And in the At a Glance, follow how Columbia implements it"*.
+| # | Section | The user | Done |
+|---|---|---|---|
+| 1 | areas (hero, library, talks) | Qatar's categories | The 8 merged areas → **Qatar's 17** in its order and words (Leadership · Communication · Feedback · Networking · Productivity · Learning · Mindset · Well-being · HR & Workplace · Project Management · Sales · Compliance · Creativity · Technology · AI & Digital · Customer Service · Finance), each talk placed by name from Qatar's catalogue (the same talk set: 5 UK spellings and "Building Rapport (Part II)" mapped; Well-being 18, Qatar's Managing Workplace Anxiety is not on Nigeria's hub). Hero: 17 compact glass tiles (line icon on a solid tone tile, label, the count in the aria-label only), rows of 9 + 8 (6 · 4 · 3 on smaller pages). Library: the area menu lists All + 17 with counts; card heads, search words and the talk order (grouped by area, A–Z) follow. Tones: theme A's 8 area colours spread over the 17, no two neighbours alike (`DESIGN.md` → Areas); 11 new line glyphs |
+| 2 | At a Glance | as Columbia's | H2 "230+ Topics. Countless Learning Possibilities." and the line "Short sessions. Practical ideas. Flexible delivery." (Columbia's), the 6 facts kept (Nigeria's published ones), the area list replaced by **How a lunch talk works**: 4 numbered glass steps (Pick a topic · Tell us about your team · We tailor the talk · Your team meets: "A 60-minute session, onsite or live online, anywhere in Nigeria."), sunflower circles |
+| – | counts | (follows) | Get in Touch trust line "8 topic areas" → 17; the library's stale "Show all 232 topics" → 231; live Yoast description "… 17 areas …" (`kti.seoMeta`) |
+
+- **Saved** by one `kti.elPut` (formId 11887; `t6-areas.py`, a record of this paste) on live 60, flushed, layout meta in step.
+- **Check** (`kti.layoutAt`, signed in, 320 / 375 / 768 / 1440 / 1920): no side scroll, spill or dead space, one H1 (the
+  library filter check finds no chip buttons: they are hidden behind the area menu since Tweaks 5). Hand checks at 1920:
+  17 tiles in rows of 9 + 8, one height; tile AI & Digital → the menu shows "AI & Digital 6" and its 6 talks; seen at
+  1440 (hero tiles, At a Glance with the steps).
+- **Where the lessons went:** this page's look → `DESIGN.md`; site facts → `DOMAIN.md`; the catalogue note →
+  `talk-catalogue.md`. Qatar, Columbia and now Nigeria show the kit's 17 areas, and Columbia and Nigeria the 4 steps in
+  At a Glance: say "rule" to make both the lunch hub default (`LUNCH-MOTHER-PAGE.md` 3a and the checklist).

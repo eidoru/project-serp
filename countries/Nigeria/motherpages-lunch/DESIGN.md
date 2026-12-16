@@ -42,13 +42,15 @@ signed-off lunch page (live 86, b9fb3f31: the Mauritius layout after review) con
 that paste, never re-run over tweaks); `build-page.py` is the old leadership-based builder, kept for the record only.
 - **Sections:** hero (midnight, photo right edge, sunflower pill, H1 with "in Nigeria" in sunflower, tagline, intro,
   **Browse All Talks** · **Help Me Choose a Talk** → `#mlt-enquire`; no search and no facts row under the buttons:
-  both removed in the Tweaks 5 follow-ups, user 2026-12-16) with the 8
-  area cards as glass tiles under it · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
+  both removed in the Tweaks 5 follow-ups, user 2026-12-16) with the **17 area tiles** under it (Tweaks 6: compact glass
+  tiles, the area's line icon on a solid tone tile and the label, no count, rows of 9 · 6 · 4 · 3) · **the library** (`#mlt-topics`, tangerine tint panel: a light search card with one
   area control in one rounded white bar (Tweaks 5 follow-up: the search left, a cream capsule
   with a grid icon, the area and its count that opens a white list with a colour bar per area, the chosen one midnight;
   the 9 pills hidden as the script's state; 28px under it), four-column talk cards of one fixed size with a tinted head; the pager
   = arrows around a fixed window of 9 sliding dots, no "Page n of N": Pager 2, 2026-12-16) · **help cards** (3; the middle one → the Customized page; the others → `#mlt-enquire`) · **facts band** (midnight
-  over the skyline stand-in, "At a Glance", 6 facts, the 8 areas) · **Get in Touch** (Tweaks 5 follow-up: Qatar's section
+  over the skyline stand-in; Tweaks 6, as Columbia's: "At a Glance", H2 "230+ Topics. Countless Learning Possibilities.",
+  the line "Short sessions. Practical ideas. Flexible delivery.", 6 facts, then **How a lunch talk works**: 4 numbered glass
+  steps with sunflower circles, 2 columns, 1 at ≤ 560px; no area list) · **Get in Touch** (Tweaks 5 follow-up: Qatar's section
   in theme A: warm sand panel, form card with 3 badges and form 11887; side card `aside.mlt-es` with a midnight head,
   email + website tiles, 3 tangerine steps on a dashed line, trust line, motto on a tangerine tint) · the site footer.
 - **Fonts:** Plus Jakarta Sans 700/800 heads (`--hf`), Inter text.
@@ -56,9 +58,14 @@ that paste, never re-run over tweaks); `build-page.py` is the old leadership-bas
   `--red`/`--orange` tangerine `#C8461B` (primary; dark `#A63A15`) · `--gold`/`--sky` sunflower `#FFC043` (on midnight) ·
   `--gold2` gold `#9A6A00` · `--blue`/`--czblue` indigo `#4A4FC7` · `--cream #FFF8F2` · `--aqua`/`--band2 #FFF3EA` ·
   `--line #F1DFD2` · `--ink #1B2440` · `--muted #6B6470`; eyebrows accent `#B93E14`.
-- **Areas** (a1–a8, the layout's grouping): Leadership & Management indigo `#4A4FC7` · Communication & Relationships
-  tangerine `#B93E14` · Productivity & Time gold `#8F6400` · Business, Projects & Technology ocean `#1F6FA8` · Learning,
-  Thinking & Creativity plum `#7A3E8E` · Mindset & Well-being teal `#0B7A70` · Workplace, HR & Compliance cocoa
-  `#7A4E2D` · Sales & Customer Service berry `#B4316B` (white text ≥ 4.7:1).
+- **Areas** (Tweaks 6, 2026-12-16, user: *"Follow Qatar's categories"*): **Qatar's 17** (a1–a17, Qatar's order and
+  words; each talk by name from Qatar's `talk-catalogue.md`; `t6-areas.py`): Leadership 16 · Communication 17 · Feedback 8 ·
+  Networking 21 · Productivity 18 · Learning 25 · Mindset 19 · Well-being 18 · HR & Workplace 24 · Project Management 18 ·
+  Sales 11 · Compliance 9 · Creativity 8 · Technology 4 · AI & Digital 6 · Customer Service 6 · Finance 3 (231). Tones:
+  theme A's 8 area colours spread so no neighbours match: indigo `#4A4FC7` Leadership, Technology · tangerine `#B93E14`
+  Communication, Customer Service · berry `#B4316B` Feedback, Sales · teal `#0B7A70` Networking, Well-being, AI & Digital ·
+  gold `#8F6400` Productivity, Finance · plum `#7A3E8E` Learning, Creativity · ocean `#1F6FA8` Mindset, Project Management ·
+  cocoa `#7A4E2D` HR & Workplace, Compliance (white text ≥ 4.7:1). Icons: the page's 24px line glyphs (`mlt-gl`), one per
+  area. Before (Tweaks 5): the layout's 8 merged areas.
 - **Photos:** IMG-01 hero = 11912 (`object-position:50% 35%`) · BG-02 facts band = stand-in 8500 (skyline).
 - **Report filters:** `{buttons: '.mlt-lvM__chips button', items: '.mlt-mc'}`.
