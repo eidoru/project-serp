@@ -26,7 +26,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Header position | top header (2026-12-17) |
 | Theme fonts loaded | Inter (home page); the leadership page also loads Google Sans Text (2026-12-17) |
 | Forms plugin | Forminator 1.59.0 (active) · WPForms Lite 2.0.5.3 also active (the old leadership page 10378 → WPForms 10375): never used by our pages (2026-12-17) |
-| reCAPTCHA | not checked (2026-12-17): the leadership page has no form |
+| reCAPTCHA | **no keys** in Forminator → Settings → CAPTCHA (v2, v2 invisible, v3, hCaptcha all empty, 2026-12-17, lunch draft 32884): the forms' reCAPTCHA field does not render until the user enters keys (rule 10) |
 | Other plugins | Yoast SEO 29.1 · WP Mail SMTP 4.11.0 · WPS Hide Login 1.9.22 · Site Kit 1.194.0 · Joinchat 6.4.6 · Tawk.to 0.9.3 · WP Armour 2.5.1 · Wordfence 9.2.1 · Redirection 5.10.1 · Mirage Helper 1.5.0 (2026-12-17) |
 | Contact email | contact@knowlesti.sg |
 | Form "From" | Knowles Training Institute Malaysia · **it@ssgc.group** (= the WP Mail SMTP sender; its From name "Knowles Training Institute in Malaysia", 2026-12-17) |
@@ -67,6 +67,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Stand-in images | 2026-12-17 (Media Library, used on the About / Contact pages): 32859 two colleagues at a high table, Petronas Towers behind · 32850 colleagues in a discussion around a meeting table · 32854 four colleagues around a laptop, KL skyline · 32855 advisor talking a client through options · 32851 team lead coaching two new managers · 32853 executives in a manufacturing plant; places: 28760 Kuala Lumpur skyline (light) · 28756 (dusk) |
 
 ## Notes for this site
+- **Link checks: one at a time.** `kti.check`'s parallel link fetches got **522** (Cloudflare origin timeout) on 201 of the 237 links of the lunch draft; `curl` one at a time, signed out, got 200 for all 237 (2026-12-17). Read a burst of 522s as the server, not the links.
 - Elementor 4.4.3 prints its ajax nonce (`elementorCommonConfig`) only on its own admin pages, not on the Pages list: `kti.elFlush` reads it from `admin.php?page=elementor` since kti 2026-12-17a (2026-12-17).
 
 ---
@@ -103,15 +104,15 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-17 (section map written, waiting for approval) |
+| Status | built 2026-12-17 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Malaysia |
 | Live page URL | https://malaysia.knowlesti.com/lunch-talk-in-malaysia/ (singular slug; `/lunch-talks-in-malaysia/` is 404) |
 | Live post ID | **258** (publish, title "Lunch Talks", template default, parent 0, no featured image, modified 2025-09-02, 84 revisions, rawSha `b8a0b11507c362ce`; Yoast title, description, keyphrase empty; read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): a "Top 33" download block and a contact block on **WPForms 268 / 270**, the hub's text (60-90 minutes, "60 minutes long … 2 hours, 3 hours and even 4 hours", 34 cities, +65 6714 6663, contact@knowlesti.my, "less than 1 working day"), one A–Z list of 232 talks with prices; Astra meta set. Backup: `motherpages-lunch/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `d63480fe6613a32f`) |
 | Draft slug | lunch-talks-in-malaysia-draft (free: no page in any status, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://malaysia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://malaysia.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **32884** (2026-12-17, `kti.elCreate`, Astra meta from 258, template `elementor_header_footer`; Yoast title, description, keyphrase, breadcrumb set) |
+| Draft edit URL | https://malaysia.knowlesti.com/wp-admin/post.php?post=32884&action=edit |
+| Draft preview URL | https://malaysia.knowlesti.com/?page_id=32884&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **32883** "Lunch Talks Hub Enquiry (Malaysia)" (2026-12-17, Stage 0 N6): Malaysia has no leadership form (leadership Enquiry form ID none), so the newest lunch hub form of another domain, Columbia 12858 as re-exported (`shared/tools/.bridge/form-co-lunch-reexport.json`), localised → `form-my-lunch.json`: name, slug `lunch-talks-hub-enquiry-malaysia`, subject *Lunch Talk Enquiry (Malaysia)*, Contact Number `my`, from Knowles Training Institute Malaysia · it@ssgc.group, to contact@knowlesti.sg, the email's navy `#0B2A48` → `#10324E`; fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup (`kti.formImport` gave up before the slow popup opened; the same steps by hand); the re-export matches the import (data identical, file sha 0082a591bf28d89a, `form-my-lunch-reexport.json`). On no page yet. reCAPTCHA keys: not checked yet (Stage 2) |
 | Talks and areas | **232** on the live hub 258, every link 200 with content, no redirects (2026-12-17); the same talk set as Belgium and Columbia, Columbia's checked 17 areas (Qatar's 17: user rule, job command) used row by row → `motherpages-lunch/talk-catalogue.md`; one name tidied (Health, the hub's "(Updated 2019)"), one stray quote removed (Preventing Sexual Harassment in the Workplace); URLs with the trailing slash |
@@ -122,6 +123,7 @@ otherwise; note any other answer here with its date.
 
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
+- 2026-12-17: `/motherpages-lunch Malaysia — section map approved; every default` (user): side card = Columbia's photo card, H1 "Lunch & Learn Talks in Malaysia", the hub's facts, form 32883, no badges / website row, the mock-ups' look, Request a Proposal, no FAQ / map / prices, stand-ins 32850 / 28756 / 32854, the in-page global footer, Newsreader.
 - 2026-12-17: job started with `/motherpages-lunch Malaysia` (user): the mock-ups are in `~/Downloads/Malaysia Mother Pages Lunch` (2 images → `templates/template-1…2.png`); *"The category icons and its number of icons follow Qatar's Mother Pages (Lunch), where it must be in its own section. Beautify the icons."*; *"The 'All Lunch & Learn Topics' directory or library should follow Columbia's Mother Pages (Lunch)"*; *"The section facts strip below the Explore Customised Corporate Training button in the mock-ups will be replaced by Columbia's At a Glance section."*; *"The mock-up's enquiry form should look like Columbia's same as its side card, but you may choose the side card from different variations of these domains: Qatar, Columbia, Greece, or Portugal"* (picked: Columbia's photo card, `motherpages-lunch/DESIGN.md`); *"Any card grids that have an image banner should be replaced with an SVG icon banner."*
 
 ---

@@ -1,6 +1,6 @@
 # Malaysia · Lunch mother page · section map
 
-Approved: ← the user's answer (next session's command)
+Approved: 2026-12-17 (user: "section map approved; every default": questions 1–11 take their defaults; 11: Newsreader 800, the Malaysia leadership page's U31 face, not re-measured)
 
 Stage 1, 2026-12-17 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`,
 `template-2.png`, slices in `templates/sections/`): the checklist's six parts, as Portugal, Mauritius, Czech Republic,
