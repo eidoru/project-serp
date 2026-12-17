@@ -107,6 +107,9 @@ lines **one line** (shorten the words, clamp as a safety); the cards of one set 
 on one line + an arrow), never a wide pill holding the title; **"Who it's for" lists only courses of the card's level**,
 with no level chips; the **closing CTA is a full-width band, never a card**; a centred "Still have a question?" row is a
 **card band**; a mock-up's photo-headed cards take **Style D icon headers** instead. Card bands carry **no photo**, their button on the right, and a section's text column is never taller than the cards beside it (user, 2026-12-16, Columbia Tweaks 3).
+Austria kickoff (user, 2026-12-17): *"Any bottom headers that have a text and button in a section … should be a card
+band"* (a bottom row with only a button or only a line stays a plain row) and *"Any card grids that have an image banner
+should be replaced with an SVG icon banner"*.
 
 ## Saving on an Elementor site (Nigeria and the other new domains)
 User, 2026-12-02: this product starts on Nigeria, an **Elementor + Astra** domain, so it is the first job that saves to an

@@ -5,8 +5,8 @@ checked for content the same day (44/44: 200 with content, no redirects). Names 
 They are the **same 44 titles** as Columbia, Greece, Nigeria and Portugal, so the **areas, levels and lines** are
 Columbia's signed-off catalogue (`countries/Columbia/motherpages-leadership/course-catalogue.md`, lines ≤58 characters,
 two card lines); only the links are Austria's (every slug follows the pattern `/<course>-training-course-in-austria/`).
-The areas follow the mock-ups' areas once Stage 1 has read them (an open question in `section-map.md`); the build reads
-this file: change it here, never in the builder.
+**Areas: Columbia's 5** (user, 2026-12-17: §5 follows Columbia's directory; `section-map.md` Q5: the Austria mock-ups'
+6 areas are the alternative). The build reads this file: change it here, never in the builder.
 
 Levels: Foundation = new and aspiring leaders · Intermediate = managers and team leaders · Advanced = senior leaders.
 
@@ -85,20 +85,15 @@ Leadership for each function and sector of the organisation: sales, marketing, f
 | Leadership in Creative Industries | Intermediate | `/leadership-in-creative-industries-training-course-in-austria/` | Lead creative teams and foster innovation. |
 
 ## Mock-up names → real courses
-The mock-ups' course names are design examples (checklist): template-1/2/3 → the closest real course.
-- Problems (§3): *New Manager Course* → Leadership Skills for New Managers · *Delegation Course* → Delegation and
-  Empowerment · *People Development Course* → Coaching and Mentoring Skills · *Influence Course* → Leadership and
-  Influence · *Performance Management Course* → Performance Management · *Change Leadership Course* → Change Management
-  and Leadership.
+The Austria mock-ups' course names (`section-map.md` has the full list):
+- Problems (§3): *Transition to Management* → Transitioning to Leadership · *Delegation* → Delegation and Empowerment ·
+  *Coaching Skills* → Coaching and Mentoring Skills · *Influence and Persuasion* → Leadership and Influence ·
+  *Performance Conversation* → Performance Management · *Leading Change* → Change Management and Leadership.
 - Featured (§4): Foundations of Leadership · Leadership Communication · Strategic Leadership · Change Management and
   Leadership · Inclusive Leadership · Leadership in Digital Transformation (all six real).
-- Catalogue area 1 sample cards: *Leadership Mindset and Self-Leadership* → Building Your Leadership Identity ·
-  *Emotional Intelligence for Leaders* → Emotional Intelligence in Leadership · *Trust and High-Performing Teams* → (in
-  Core Leadership Skills: Leading High-Performance Teams) · *Leadership Essentials* → Foundations of Leadership.
-- Pathways (§6): Foundation: *Leadership Foundations* → Foundations of Leadership · Leadership Communication · Inclusive
-  Leadership (as drawn). Intermediate: *Strategic Leadership* (Advanced in this catalogue: moved to the senior card) ·
-  Change Management and Leadership · *People & Culture* (an area) → Coaching and Mentoring Skills, + Leading
-  High-Performance Teams. Advanced: *Enterprise Leadership* (an area) → Intensive 5 Full Days Leadership Mastery ·
-  Leadership in Digital Transformation · *Strategic Transformation* → Strategic Leadership.
-- Compare (§7): *Leadership Foundations* → Foundations of Leadership · Leadership Communication · *Change Management* →
-  Change Management and Leadership · Strategic Leadership.
+- Catalogue sample cards (*Your Role as a Leader*, *Leadership Mindset*, *Leading with Confidence*, *Values-Based
+  Leadership*): design examples, replaced by the area's real courses.
+- Compare (§7): Foundations of Leadership · Building Your Leadership Identity · Delegation and Empowerment · Strategic
+  Leadership (all four real).
+- Testimonial courses (*Transition to Management*, *Delegation*, *Performance Conversations*): go with the invented
+  reviewers.
