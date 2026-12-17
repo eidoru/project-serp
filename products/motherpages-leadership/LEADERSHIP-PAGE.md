@@ -1,7 +1,7 @@
 # Leadership mother page job (any country, any agent)
 
 **Start:** `Leadership page job: <Country> [stage 0–4 | tweaks | push | status | audit] [answers]` (Claude Code:
-`/motherpages-leadership <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-leadership/PROMPT.md`.
+`/mp-leadership <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-leadership/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py leadership <Country>` finds the stage and
 lists what to read. This file holds only what is special to the leadership mother page. `C` = `countries/<Country>/`,
 `P` = `C/motherpages-leadership/`. First written 2026-12-02 from the user's request (Nigeria):

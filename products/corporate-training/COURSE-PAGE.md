@@ -1,7 +1,7 @@
 # Course page job (any country, any agent)
 
 **Start:** `Course page job: <Country> [stage 0–4 | tweaks | status | audit] [answers]` (Claude Code:
-`/course-page <Country> …`). Kickoff prompts with every answer up front: `products/corporate-training/PROMPT.md`.
+`/serp-ct <Country> …`). Kickoff prompts with every answer up front: `products/corporate-training/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py courses <Country>` finds the stage and
 lists what to read. This file holds only what is special to course pages. `C` = `countries/<Country>/`,
 `P` = `C/corporate-training/`. Rewritten 2026-11-26 (it absorbed `WORKFLOW.md`, `rules/deviations.md` and

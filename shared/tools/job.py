@@ -10,10 +10,10 @@
               mock-ups: the leadership page's structure in a wholly different theme of its own)
             · about (au, about-us): the domain's About Us page (2026-12-08; no form)
             · contact (cu, contact-us): the domain's Contact Us page (2026-12-08)
-            · all (all-childpages): the three child pages of one country at once (the /all-childpages job, 2026-11-30;
-              /all-pages until 2026-12-08)
-            · all-mothers (all-motherpages): the three mother pages of one country at once (the /all-motherpages job,
-              2026-12-04)
+            · all (all-childpages): the three child pages of one country at once (the /serp-all job, 2026-11-30;
+              /all-pages until 2026-12-08, /all-childpages until 2026-12-17)
+            · all-mothers (all-motherpages): the three mother pages of one country at once (the /mp-all job,
+              2026-12-04; /all-motherpages until 2026-12-17)
 
 It works the stage out from the files (shared/PIPELINE.md → The stages), prints the site facts, the last audit rows, the
 next step, and the exact files and line ranges to read, all in one go, so a session needs no searching. Read-only.
@@ -28,27 +28,27 @@ PIPE = "shared/PIPELINE.md"
 
 PRODUCTS = {
     "lunch-talks": {"dir": "lunch-talks", "title": "Lunch Talks", "guide": "products/lunch-talks/LUNCH-TALK.md",
-                    "checklist": "products/lunch-talks/rules/lunch-talk-checklist.md", "cmd": "/lunch-talk",
+                    "checklist": "products/lunch-talks/rules/lunch-talk-checklist.md", "cmd": "/serp-lt",
                     "live": "staging post id", "form": "lunch talk form id", "nc": "lunch-talks"},
     "customized": {"dir": "customized-corporate", "title": "Customized Corporate Training",
                    "guide": "products/customized-corporate/CUSTOMIZED-PAGE.md",
-                   "checklist": "products/customized-corporate/rules/customized-checklist.md", "cmd": "/customized-page",
+                   "checklist": "products/customized-corporate/rules/customized-checklist.md", "cmd": "/serp-cc",
                    "live": "page post id", "form": "customized form id", "nc": "customized"},
     "courses": {"dir": "corporate-training", "title": "Corporate Training Courses",
                 "guide": "products/corporate-training/COURSE-PAGE.md",
-                "checklist": "products/corporate-training/rules/course-checklist.md", "cmd": "/course-page",
+                "checklist": "products/corporate-training/rules/course-checklist.md", "cmd": "/serp-ct",
                 "live": "course staging post id", "form": "course form id", "nc": "courses"},
     "leadership": {"dir": "motherpages-leadership", "title": "Leadership Mother Page",
                    "guide": "products/motherpages-leadership/LEADERSHIP-PAGE.md",
-                   "checklist": "products/motherpages-leadership/rules/leadership-checklist.md", "cmd": "/motherpages-leadership",
+                   "checklist": "products/motherpages-leadership/rules/leadership-checklist.md", "cmd": "/mp-leadership",
                    "live": "live post id", "form": "enquiry form id", "nc": "leadership"},
     "corporate": {"dir": "motherpages-corporate", "title": "Corporate Mother Page",
                   "guide": "products/motherpages-corporate/CORPORATE-PAGE.md",
-                  "checklist": "products/motherpages-corporate/rules/corporate-checklist.md", "cmd": "/motherpages-corporate",
+                  "checklist": "products/motherpages-corporate/rules/corporate-checklist.md", "cmd": "/mp-corporate",
                   "live": "live post id", "form": "enquiry form id", "nc": "corporate", "mockups": False},
     "lunch-mother": {"dir": "motherpages-lunch", "title": "Lunch Mother Page",
                      "guide": "products/motherpages-lunch/LUNCH-MOTHER-PAGE.md",
-                     "checklist": "products/motherpages-lunch/rules/lunch-mother-checklist.md", "cmd": "/motherpages-lunch",
+                     "checklist": "products/motherpages-lunch/rules/lunch-mother-checklist.md", "cmd": "/mp-lunch",
                      "live": "live post id", "form": "enquiry form id", "nc": "lunch-mother", "mockups": True,   # own mock-ups since 2026-12-08 (user)
                      "catalogue": "talk-catalogue.md"},
 }
@@ -60,21 +60,21 @@ PRODUCTS["contact"] = {"dir": "contact-us", "title": "Contact Us Page", "guide":
                        "checklist": "products/contact-us/rules/contact-checklist.md", "cmd": "/contact-page",
                        "live": "live post id", "form": "contact form id", "nc": "contact"}
 MOTHERS = ("leadership", "corporate", "lunch-mother")          # the mother pages: draft + push, Elementor saving
-ALL_PAGES = ("lunch-talks", "customized", "courses")          # /all-childpages: the three child pages of a country
+ALL_PAGES = ("lunch-talks", "customized", "courses")          # /serp-all: the three child pages of a country
 # the merged jobs: products, title, command, the PIPELINE.md section that says how (all-mothers: user, 2026-12-04)
-GROUPS = {"all": (ALL_PAGES, "all three child pages", "/all-childpages", "All three child pages at once"),
-          "all-mothers": (MOTHERS, "all three mother pages", "/all-motherpages", "All three mother pages at once")}
-ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
-           "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses",
-           "customized-page": "customized", "all-pages": "all", "every": "all", "all-childpages": "all",
-           "all-child-pages": "all", "children": "all", "childpages": "all",
-           "all-motherpages": "all-mothers", "all-mother-pages": "all-mothers", "mothers": "all-mothers",
+GROUPS = {"all": (ALL_PAGES, "all three child pages", "/serp-all", "All three child pages at once"),
+          "all-mothers": (MOTHERS, "all three mother pages", "/mp-all", "All three mother pages at once")}
+ALIASES = {"lt": "lunch-talks", "lunch-talk": "lunch-talks", "serp-lt": "lunch-talks", "ct": "customized", "customized-corporate": "customized",
+           "ctc": "courses", "corporate-training": "courses", "course": "courses", "course-page": "courses", "serp-ct": "courses",
+           "customized-page": "customized", "serp-cc": "customized", "all-pages": "all", "every": "all", "all-childpages": "all",
+           "all-child-pages": "all", "children": "all", "childpages": "all", "serp-all": "all",
+           "all-motherpages": "all-mothers", "mp-all": "all-mothers", "all-mother-pages": "all-mothers", "mothers": "all-mothers",
            "all-mother": "all-mothers", "am": "all-mothers",
-           "ml": "leadership", "motherpages-leadership": "leadership", "leadership-page": "leadership",
+           "ml": "leadership", "motherpages-leadership": "leadership", "mp-leadership": "leadership", "leadership-page": "leadership",
            "mother": "leadership", "motherpage": "leadership", "motherpages": "leadership",
-           "mc": "corporate", "motherpages-corporate": "corporate", "corporate-mother": "corporate",
+           "mc": "corporate", "motherpages-corporate": "corporate", "mp-corporate": "corporate", "corporate-mother": "corporate",
            "corporate-hub": "corporate", "hub": "corporate",
-           "mlt": "lunch-mother", "motherpages-lunch": "lunch-mother", "lunch-hub": "lunch-mother",
+           "mlt": "lunch-mother", "motherpages-lunch": "lunch-mother", "mp-lunch": "lunch-mother", "lunch-hub": "lunch-mother",
            "lunch-mother-page": "lunch-mother", "lunchmother": "lunch-mother",
            "au": "about", "about-us": "about", "about-page": "about",
            "cu": "contact", "contact-us": "contact", "contact-page": "contact"}
@@ -181,8 +181,8 @@ def main():
 
 
 def all_products(a, group="all"):
-    """`all`: the three child pages of one country in one go (the /all-childpages job, 2026-11-30); `all-mothers`: the three
-    mother pages (the /all-motherpages job, 2026-12-04). One merged read list (the shared PIPELINE.md part once), then
+    """`all`: the three child pages of one country in one go (the /serp-all job, 2026-11-30); `all-mothers`: the three
+    mother pages (the /mp-all job, 2026-12-04). One merged read list (the shared PIPELINE.md part once), then
     per product its stage, facts, last audit row and its own files."""
     keys, label, cmd, section = GROUPS[group]
     a.all_pages = section

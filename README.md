@@ -60,20 +60,21 @@ page on a draft, the user reviews it and says when it goes live, and ChatGPT mak
 ## Products and job commands
 
 Start a job in Claude Code, opened at this folder: the command, then
-`<Country> [stage | tweaks | push | status | audit] [answers]`.
+`<Country> [stage | tweaks | push | status | audit] [answers]`. The commands were renamed on 2026-12-17 (`/serp-*`
+for the child pages, `/mp-*` for the mother pages); older logs keep the old names (`/lunch-talk`, `/motherpages-lunch` …).
 
 | | Product | Command | Page it builds |
 |---|---|---|---|
-| 🍽️ | Lunch Talks | `/lunch-talk` | a lunch talk page |
-| 🛠️ | Customized Corporate Training | `/customized-page` | *Customized Corporate Training in &lt;Country&gt;* |
-| 🎓 | Corporate Training Courses | `/course-page` | a course page (*21st Century Skills in the Workplace*) |
-| 🧭 | Leadership mother page | `/motherpages-leadership` | *Leadership Training Courses in &lt;Country&gt;* |
-| 🏢 | Corporate mother page | `/motherpages-corporate` | *Corporate Training Courses in &lt;Country&gt;* (the courses hub) |
-| 🥪 | Lunch mother page | `/motherpages-lunch` | *Lunch Talks in &lt;Country&gt;* (the lunch talks hub) |
+| 🍽️ | Lunch Talks | `/serp-lt` | a lunch talk page |
+| 🛠️ | Customized Corporate Training | `/serp-cc` | *Customized Corporate Training in &lt;Country&gt;* |
+| 🎓 | Corporate Training Courses | `/serp-ct` | a course page (*21st Century Skills in the Workplace*) |
+| 🧭 | Leadership mother page | `/mp-leadership` | *Leadership Training Courses in &lt;Country&gt;* |
+| 🏢 | Corporate mother page | `/mp-corporate` | *Corporate Training Courses in &lt;Country&gt;* (the courses hub) |
+| 🥪 | Lunch mother page | `/mp-lunch` | *Lunch Talks in &lt;Country&gt;* (the lunch talks hub) |
 | ℹ️ | About Us page | `/about-page` | the domain's *About Us* page |
 | ✉️ | Contact Us page | `/contact-page` | the domain's *Contact Us* page |
-| 📦 | All three child pages at once | `/all-childpages` | one change list on the child pages: the Lunch Talk, Customized and course pages |
-| 📦 | All three mother pages at once | `/all-motherpages` | one change list on the three mother pages |
+| 📦 | All three child pages at once | `/serp-all` | one change list on the child pages: the Lunch Talk, Customized and course pages |
+| 📦 | All three mother pages at once | `/mp-all` | one change list on the three mother pages |
 
 Other agents use the trigger lines in [AGENTS.md](AGENTS.md) → Start a job.
 
@@ -82,7 +83,7 @@ Other agents use the trigger lines in [AGENTS.md](AGENTS.md) → Start a job.
 ## How to run a job
 
 Every product runs the same way ([shared/PIPELINE.md](shared/PIPELINE.md)). Below, `/<job>` stands for the product's
-command from the table above, e.g. `/lunch-talk Malaysia …`. Each product's `products/<product>/PROMPT.md` has its
+command from the table above, e.g. `/serp-lt Malaysia …`. Each product's `products/<product>/PROMPT.md` has its
 ready-to-fill kickoff prompts with every answer and its default: copy from there.
 
 ### The life of a page
@@ -108,7 +109,7 @@ don't answer is settled with its default when you sign off.
 > **New country:** start **one** session for it and wait. Its first line says *"New country: start no other
 > <Country> session until I say Stage 0 is done"*; start the other pages' sessions only when it says *"<Country> is
 > set up: other <Country> sessions can start now."* Two sessions setting up one country overwrite each other's files
-> (e.g. `/motherpages-leadership` and `/motherpages-corporate` started together). The corporate mother page waits
+> (e.g. `/mp-leadership` and `/mp-corporate` started together). The corporate mother page waits
 > longer: until the leadership page is built, since it copies its form and look.
 
 1. **Before the first session:** put the mock-ups in `countries/<Country>/<product>/templates/` as `template-1.png`,
@@ -139,12 +140,12 @@ don't answer is settled with its default when you sign off.
 
 | Job | Have ready | Notes |
 |---|---|---|
-| `/lunch-talk` | mock-ups | builds on the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
-| `/customized-page` | mock-ups | a site with no Customized page: the draft is published instead of pushed; `push when built` works in the build command |
-| `/course-page` | mock-ups | the *21st Century Skills in the Workplace* page; intake also checks the course facts; the photos are one library per domain |
-| `/motherpages-leadership` | mock-ups | intake backs up the live hub and reads its real course list |
-| `/motherpages-corporate` | nothing | the look is the domain's leadership page; intake writes `course-catalogue.md` |
-| `/motherpages-lunch` | mock-ups (any folder) | intake writes `talk-catalogue.md` and a theme of its own |
+| `/serp-lt` | mock-ups | builds on the staging post *10 Ways To Overcome A Fear Of Networking Lunch Talk* |
+| `/serp-cc` | mock-ups | a site with no Customized page: the draft is published instead of pushed; `push when built` works in the build command |
+| `/serp-ct` | mock-ups | the *21st Century Skills in the Workplace* page; intake also checks the course facts; the photos are one library per domain |
+| `/mp-leadership` | mock-ups | intake backs up the live hub and reads its real course list |
+| `/mp-corporate` | nothing | the look is the domain's leadership page; intake writes `course-catalogue.md` |
+| `/mp-lunch` | mock-ups (any folder) | intake writes `talk-catalogue.md` and a theme of its own |
 | `/about-page` | mock-ups | no form: its buttons go to the Contact page; only published company facts |
 | `/contact-page` | mock-ups | Stage 0 imports the contact form; the old Contact page keeps working until the push |
 
@@ -184,16 +185,16 @@ edit in WordPress yourself during a job: the agent saves, checks and logs each c
 
 | The change is for… | Command | Limit an item to some pages |
 |---|---|---|
-| one page | that product's job, e.g. `/motherpages-lunch Portugal tweaks — full check` | – |
-| the child pages (Lunch Talk, Customized, course page) | `/all-childpages <Country> tweaks` | start it with `LT:`, `CT:` or `CTC:` |
-| the three mother pages | `/all-motherpages <Country> tweaks` | start it with `ML:`, `MC:`, `MLT:` (or e.g. `MC+MLT:`); end the list with `push to live` to push them all |
+| one page | that product's job, e.g. `/mp-lunch Portugal tweaks — full check` | – |
+| the child pages (Lunch Talk, Customized, course page) | `/serp-all <Country> tweaks` | start it with `LT:`, `CT:` or `CTC:` |
+| the three mother pages | `/mp-all <Country> tweaks` | start it with `ML:`, `MC:`, `MLT:` (or e.g. `MC+MLT:`); end the list with `push to live` to push them all |
 
 ### Writing the list
 
 Numbered, one item per section:
 
 ```
-/lunch-talk Malaysia tweaks — full check
+/serp-lt Malaysia tweaks — full check
 1. Hero — put the two buttons side by side.
 2. FAQ — answer 4 in two sentences.
 3. Related topics — I don't like these cards; redesign them.
@@ -248,7 +249,7 @@ $61 over 318 tool calls, then $36, $33, $26 and $25) are all ones that ran past 
 | Unit | Estimate | How |
 |---|---|---|
 | **One page**, start to finish | **about $25 – $35** | Intake + Build + 2–4 tweak lists + Photos, at the medians above |
-| **One country**, all eight pages | **about $200 – $280** | eight pages, plus the shared `/all-childpages` and `/all-motherpages` lists ($2 – $12 each) |
+| **One country**, all eight pages | **about $200 – $280** | eight pages, plus the shared `/serp-all` and `/mp-all` lists ($2 – $12 each) |
 | **A busy working day** | **about $85 – $160** | the five full days logged (all 92 sessions together: 1.65 billion tokens, about $610) |
 
 These hold while sessions stay short. One tweak session left to grow past 200 tool calls costs as much as a whole page.
@@ -293,7 +294,7 @@ python3 -I shared/tools/token-costs.py
 | **Fresh sessions** for each stage and each tweak list | a long history is re-sent every turn |
 | **Answer up front:** fill the kickoff prompt's lines; add `go through to the build` when the defaults are fine | a question asked midway costs a full turn |
 | **Decide the look early:** a reference (*"make the hero like this URL"*) | it beats rounds of "not quite" |
-| **Batch** the changes into one numbered list; use `/all-childpages` or `/all-motherpages` for several pages | one list costs about the same as one item |
+| **Batch** the changes into one numbered list; use `/serp-all` or `/mp-all` for several pages | one list costs about the same as one item |
 | **Point, don't paste:** name the section (*"related cards: smooth hover"*) or select one element | selecting many pastes all their HTML into the message |
 | **Look at the draft yourself** instead of asking for screenshots | pictures cost far more than text |
 | **`quick check`** when only words or one width changed | one width instead of five |

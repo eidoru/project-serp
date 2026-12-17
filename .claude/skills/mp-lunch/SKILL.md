@@ -1,10 +1,10 @@
 ---
-name: motherpages-lunch
-description: Build, continue, tweak, push or audit a Knowles Training Institute lunch mother page ("Lunch Talks in <Country>", the lunch talks hub that lists every lunch talk of a domain; the motherpages-lunch product) on any country's WordPress site. Since 2026-12-08 every new domain has lunch mock-ups of its own (template images: structure and look; the user supplies them, e.g. from Downloads); pages built before (Nigeria, Seychelles) keep the leadership page's structure in a theme of their own. The work is saved on a new draft page the agent creates; the existing live hub is backed up first and only replaced when the user says "push to live". Covers setup (Stage 0) with the mock-ups and the talk catalogue from the live hub, intake with the section map, building and saving the draft (Elementor or Avada sites), review tweaks, the push, the final photos, and read-only audits. Use when the user types /motherpages-lunch, mentions motherpages-lunch, the lunch mother page, the lunch talks hub or "Lunch Talks in <Country>", or sends tweaks for it or says "push to live" for it. Not for one lunch talk page (that is /lunch-talk).
+name: mp-lunch
+description: Build, continue, tweak, push or audit a Knowles Training Institute lunch mother page ("Lunch Talks in <Country>", the lunch talks hub that lists every lunch talk of a domain; the motherpages-lunch product) on any country's WordPress site. Since 2026-12-08 every new domain has lunch mock-ups of its own (template images: structure and look; the user supplies them, e.g. from Downloads); pages built before (Nigeria, Seychelles) keep the leadership page's structure in a theme of their own. The work is saved on a new draft page the agent creates; the existing live hub is backed up first and only replaced when the user says "push to live". Covers setup (Stage 0) with the mock-ups and the talk catalogue from the live hub, intake with the section map, building and saving the draft (Elementor or Avada sites), review tweaks, the push, the final photos, and read-only audits. Use when the user types /mp-lunch (or the old name /motherpages-lunch), mentions motherpages-lunch, the lunch mother page, the lunch talks hub or "Lunch Talks in <Country>", or sends tweaks for it or says "push to live" for it. Not for one lunch talk page (that is /serp-lt).
 argument-hint: <Country> [stage 0–4 | tweaks | push | status | audit] [— answers, approvals, tweak list, "push to live"]
 ---
 
-# /motherpages-lunch
+# /mp-lunch (was /motherpages-lunch until 2026-12-17)
 
 Arguments: `$ARGUMENTS` — the country, an optional mode, and the user's answers (approvals, the theme, decisions, a
 numbered tweak list, "push to live"). Treat every answer in them as given up front: don't ask again later.
@@ -22,7 +22,7 @@ numbered tweak list, "push to live"). Treat every answer in them as given up fro
    `shared/tools/kti_mother.py` with `recolour=<the lunch theme>`; never copy the leadership CSS or let its colours through.
 
 Sample commands (fuller kickoffs in `products/motherpages-lunch/PROMPT.md`):
-- `/motherpages-lunch Nigeria — new job`
-- `/motherpages-lunch Nigeria — section map approved; theme A`
-- `/motherpages-lunch Nigeria tweaks — 1. Theme: … 2. Topics: … 3. …`
-- `/motherpages-lunch Nigeria push — push the draft to the live page`
+- `/mp-lunch Nigeria — new job`
+- `/mp-lunch Nigeria — section map approved; theme A`
+- `/mp-lunch Nigeria tweaks — 1. Theme: … 2. Topics: … 3. …`
+- `/mp-lunch Nigeria push — push the draft to the live page`

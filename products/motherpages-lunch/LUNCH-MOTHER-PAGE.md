@@ -1,7 +1,7 @@
 # Lunch mother page job (any country, any agent)
 
 **Start:** `Lunch mother page job: <Country> [stage 0–4 | tweaks | push | status | audit] [answers]` (Claude Code:
-`/motherpages-lunch <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-lunch/PROMPT.md`.
+`/mp-lunch <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-lunch/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py lunch-mother <Country>` finds the stage and
 lists what to read. This file holds only what is special to the lunch mother page. `C` = `countries/<Country>/`,
 `P` = `C/motherpages-lunch/`. First written 2026-12-03 from the user's request (Nigeria):
@@ -57,7 +57,7 @@ lists what to read. This file holds only what is special to the lunch mother pag
 - **What it is:** the domain's **lunch talks hub**, *Lunch Talks in <Country>* (usual slug `lunch-talks-in-<country>`):
   the mother page of **every** lunch talk page of the domain (Nigeria: post 60, 231 talks in one A–Z list). The site's
   menu ("Lunch Talks") and the corporate mother page's "More ways to train" link to it. One per domain.
-  **Not the `lunch-talks` product:** `/lunch-talk` builds one talk page (the staging post); this product is the hub
+  **Not the `lunch-talks` product:** `/serp-lt` builds one talk page (the staging post); this product is the hub
   that lists them all.
 - **Two pages**, as the leadership mother page (`products/motherpages-leadership/LEADERSHIP-PAGE.md` → About): a **draft
   page** the agent creates (`lunch-talks-in-<country>-draft`, title "Lunch & Learn Talks in <Country> (Draft)"), where every

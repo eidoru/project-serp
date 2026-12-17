@@ -6,12 +6,15 @@ Claude Code reads this file at the start of every session. The project's rules a
 @AGENTS.md
 
 ## Claude-specific notes
-- **Sessions start at the project root.** Start a job with `/lunch-talk`, `/customized-page`, `/course-page`, `/motherpages-leadership` (was
-  `/leadership-page` until 2026-12-03), `/motherpages-corporate`, `/motherpages-lunch`, `/about-page` or `/contact-page`
-  (2026-12-08) `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
-  a country (the child pages: Lunch Talk, Customized, course page): `/all-childpages <Country> [tweaks | status | audit]
-  [list]` (was `/all-pages` until 2026-12-08); for all three mother pages:
-  `/all-motherpages <Country> [tweaks | status | audit] [list]` (2026-12-04).
+- **Sessions start at the project root.** Start a job with `/serp-lt`, `/serp-cc`, `/serp-ct`, `/mp-leadership`,
+  `/mp-corporate`, `/mp-lunch`, `/about-page` or `/contact-page` (2026-12-08)
+  `<Country> [stage | tweaks | push | status | audit] [answers]` (the skills in `.claude/skills/`). A change for all three pages of
+  a country (the child pages: Lunch Talk, Customized, course page): `/serp-all <Country> [tweaks | status | audit]
+  [list]`; for all three mother pages: `/mp-all <Country> [tweaks | status | audit] [list]` (2026-12-04).
+  **Renamed 2026-12-17 (user):** `/lunch-talk` → `/serp-lt`, `/customized-page` → `/serp-cc`, `/course-page` →
+  `/serp-ct`, `/all-childpages` (before 2026-12-08 `/all-pages`) → `/serp-all`, `/motherpages-*` → `/mp-*`
+  (`/motherpages-leadership`, before 2026-12-03 `/leadership-page`), `/all-motherpages` → `/mp-all`. Older logs and
+  quotes keep the old names; the product folders (`products/motherpages-…`, `countries/*/motherpages-…`) are unchanged.
 - **Browser:** the **built-in browser** (tools `mcp__Claude_Browser__*`), not Claude in Chrome. If a login appears, the
   user signs in. Page JavaScript: `javascript_tool` (`javascript_exec`). A hidden pane: `innerWidth` reads 0 → set a
   viewport with `resize_window` before a screenshot (the `kti.layoutAt` checks don't need it). To screenshot a part
@@ -37,16 +40,16 @@ Claude Code reads this file at the start of every session. The project's rules a
 
     | Job | Prefix | Old prefix (before 2026-12-04) |
     |---|---|---|
-    | `/lunch-talk` | `Lunch Talks Page` | `Lunch Talk` |
-    | `/customized-page` | `Customized Page` | `Customized` |
-    | `/course-page` (Corporate Training Courses) | `Corporate Page` | `Course page`, `Course Page` |
-    | `/motherpages-leadership` | `MP Leadership Training` | `Leadership` |
-    | `/motherpages-corporate` | `MP Corporate Training` | `Corporate` |
-    | `/motherpages-lunch` | `MP Lunch Talks` | `Lunch Mother` |
+    | `/serp-lt` | `Lunch Talks Page` | `Lunch Talk` |
+    | `/serp-cc` | `Customized Page` | `Customized` |
+    | `/serp-ct` (Corporate Training Courses) | `Corporate Page` | `Course page`, `Course Page` |
+    | `/mp-leadership` | `MP Leadership Training` | `Leadership` |
+    | `/mp-corporate` | `MP Corporate Training` | `Corporate` |
+    | `/mp-lunch` | `MP Lunch Talks` | `Lunch Mother` |
     | `/about-page` (2026-12-08) | `About Us Page` | – |
     | `/contact-page` (2026-12-08) | `Contact Us Page` | – |
-    | `/all-childpages` (was `/all-pages` until 2026-12-08) | `All child pages` | `All pages` |
-    | `/all-motherpages` | `All mother pages` | – |
+    | `/serp-all` | `All child pages` | `All pages` |
+    | `/mp-all` | `All mother pages` | – |
 
     The part after the dot is one of `1 Intake` · `2 Build` · `3 Photos` · `Tweaks <n>` · `Audit` · `Status`. A session
     that also does the next step adds ` + review` or ` + live` (e.g. `2 Build + review`); a second session for the same

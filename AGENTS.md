@@ -7,16 +7,20 @@ root, and every path in every file is written from here.**
 ## Start a job
 | Product | Job guide | Trigger (any agent) | Claude Code |
 |---|---|---|---|
-| Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/lunch-talk <Country> …` |
-| Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> […]` | `/customized-page <Country> …` |
-| Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> […]` | `/course-page <Country> …` |
-| Leadership mother page (*motherpages-leadership*) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-leadership <Country> …` |
-| Corporate mother page (*motherpages-corporate*: the corporate training courses hub, no mock-ups) | `products/motherpages-corporate/CORPORATE-PAGE.md` | `Corporate page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-corporate <Country> …` |
-| Lunch mother page (*motherpages-lunch*: the lunch talks hub; mock-ups of its own since 2026-12-08, before: the leadership page's structure in a theme of its own) | `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` | `Lunch mother page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/motherpages-lunch <Country> …` |
+| Lunch Talks | `products/lunch-talks/LUNCH-TALK.md` | `Lunch Talk job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/serp-lt <Country> …` |
+| Customized Corporate Training | `products/customized-corporate/CUSTOMIZED-PAGE.md` | `Customized page job: <Country> […]` | `/serp-cc <Country> …` |
+| Corporate Training Courses | `products/corporate-training/COURSE-PAGE.md` | `Course page job: <Country> […]` | `/serp-ct <Country> …` |
+| Leadership mother page (*motherpages-leadership*) | `products/motherpages-leadership/LEADERSHIP-PAGE.md` | `Leadership page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/mp-leadership <Country> …` |
+| Corporate mother page (*motherpages-corporate*: the corporate training courses hub, no mock-ups) | `products/motherpages-corporate/CORPORATE-PAGE.md` | `Corporate page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/mp-corporate <Country> …` |
+| Lunch mother page (*motherpages-lunch*: the lunch talks hub; mock-ups of its own since 2026-12-08, before: the leadership page's structure in a theme of its own) | `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` | `Lunch mother page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/mp-lunch <Country> …` |
 | About Us page (*about-us*: the domain's company page, `/about-us/`; no form) | `products/about-us/ABOUT-PAGE.md` | `About page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/about-page <Country> …` |
 | Contact Us page (*contact-us*: the domain's contact page, `/contact/` or `/contact-us/`) | `products/contact-us/CONTACT-PAGE.md` | `Contact page job: <Country> [stage 0–4 \| tweaks \| push \| status \| audit] [answers]` | `/contact-page <Country> …` |
-| **All three child pages of a country** (the Lunch Talk, Customized and course pages; one change list) | `shared/PIPELINE.md` → All three child pages at once | `All child pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-childpages <Country> …` (was `/all-pages` until 2026-12-08) |
-| **All three mother pages of a country** (one change list) | `shared/PIPELINE.md` → All three mother pages at once | `All mother pages job: <Country> [tweaks \| status \| audit] [list]` | `/all-motherpages <Country> …` |
+| **All three child pages of a country** (the Lunch Talk, Customized and course pages; one change list) | `shared/PIPELINE.md` → All three child pages at once | `All child pages job: <Country> [tweaks \| status \| audit] [list]` | `/serp-all <Country> …` |
+| **All three mother pages of a country** (one change list) | `shared/PIPELINE.md` → All three mother pages at once | `All mother pages job: <Country> [tweaks \| status \| audit] [list]` | `/mp-all <Country> …` |
+
+The Claude Code commands were renamed on 2026-12-17 (user): `/serp-lt` `/serp-cc` `/serp-ct` `/serp-all` were `/lunch-talk`
+`/customized-page` `/course-page` `/all-childpages`; `/mp-leadership` `/mp-corporate` `/mp-lunch` `/mp-all` were
+`/motherpages-leadership` `/motherpages-corporate` `/motherpages-lunch` `/all-motherpages`. Older logs keep the old names.
 
 Every job runs as **`shared/PIPELINE.md`** says. First call: `python3 -I shared/tools/job.py <product> <Country>`: it
 finds the stage from the files and lists what to read. Kickoff prompts that give every answer up front (so the agent asks

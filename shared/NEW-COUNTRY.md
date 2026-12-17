@@ -25,7 +25,7 @@ mother page started together on one new country got in each other's way). `share
    that country is still running; if so it stops and says to come back when that one says Stage 0 is done. (A session
    the user started to carry on an interrupted setup just goes on.)
 4. **Mother pages, a stricter order:** the corporate page copies the leadership page's enquiry form and look, so start
-   `/motherpages-corporate` only once the leadership page is built (`job.py` stops it while the leadership part is
+   `/mp-corporate` only once the leadership page is built (`job.py` stops it while the leadership part is
    still at intake). The lunch mother page has mock-ups of its own and only waits for the country part.
 
 The product parts of different products (N5, N6) may then run in parallel sessions: they write different parts of

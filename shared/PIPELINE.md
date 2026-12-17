@@ -26,7 +26,7 @@ Old logs use stages 0–8 (old 2–3 = 2, 4 = 3, 5–8 = 4): history, leave them
   decisions; anything not given uses the defaults in the job guide. **Never stop mid-session to ask** what a default
   answers: write the question with its default under *Open questions* (in `section-map.md` or the checkpoint report) and
   go on with the default.
-- **A checkpoint answer comes with the next session's command**, e.g. `/lunch-talk Malaysia — section map approved; 3:
+- **A checkpoint answer comes with the next session's command**, e.g. `/serp-lt Malaysia — section map approved; 3:
   use the mock-up's order`. The new session records it (`Approved: <date> (user: …)`), applies it and goes on. So a
   session ends at its checkpoint; it does not wait for the answer.
 - **"Go through to the build"** in the kickoff (Customized: "…to the draft") pre-approves the section map with the
@@ -252,7 +252,7 @@ items in `shared/ideas.md` first. Ends when `new-country.py check "<Country>"` e
 
 ## All three child pages at once
 One list of changes for the three **child pages** of a country, the Lunch Talk, Customized and course pages
-(`/all-childpages <Country>`, was `/all-pages` until 2026-12-08; any agent: `All child pages job: <Country> …`;
+(`/serp-all <Country>`, was `/all-pages` until 2026-12-08; any agent: `All child pages job: <Country> …`;
 user, 2026-11-30: "There should be a skill that does changes to all three products"). Read-only modes: `status`, `audit`.
 - **Start:** `python3 -I shared/tools/job.py all <Country> --tweaks`: each product's stage, page ID, last sha and last
   audit row, and one merged read list. A product that is not built yet (below Stage 3) is **left out**: say so in one line
@@ -272,7 +272,7 @@ user, 2026-11-30: "There should be a skill that does changes to all three produc
 - **End:** commit; one line per page: live / draft saved / nothing, and its sha; the next command.
 
 ## All three mother pages at once
-One list of changes for the leadership, corporate and lunch mother pages of a country (`/all-motherpages <Country>`, any
+One list of changes for the leadership, corporate and lunch mother pages of a country (`/mp-all <Country>`, any
 agent: `All mother pages job: <Country> …`; user, 2026-12-04). Read-only modes: `status`, `audit`. Everything in *All
 three child pages at once* above holds, with these differences:
 - **Start:** `python3 -I shared/tools/job.py all-mothers <Country> --tweaks`. Session name `All mother pages · Tweaks <n>`

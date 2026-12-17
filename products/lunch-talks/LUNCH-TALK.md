@@ -1,7 +1,7 @@
 # Lunch Talk job (any country, any agent)
 
 **Start:** `Lunch Talk job: <Country> [stage 0–4 | tweaks | status | audit] [answers]` (Claude Code:
-`/lunch-talk <Country> …`). Kickoff prompts with every answer up front: `products/lunch-talks/PROMPT.md`.
+`/serp-lt <Country> …`). Kickoff prompts with every answer up front: `products/lunch-talks/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py lunch-talks <Country>` finds the stage and
 lists what to read. This file holds only what is special to Lunch Talks. `C` = `countries/<Country>/`,
 `P` = `C/lunch-talks/`. Rewritten 2026-11-26 (it absorbed `WORKFLOW.md` and `rules/content-notes.md`).

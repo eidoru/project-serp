@@ -1,7 +1,7 @@
 # Corporate mother page job (any country, any agent)
 
 **Start:** `Corporate page job: <Country> [stage 0–4 | tweaks | push | status | audit] [answers]` (Claude Code:
-`/motherpages-corporate <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-corporate/PROMPT.md`.
+`/mp-corporate <Country> …`). Kickoff prompts with every answer up front: `products/motherpages-corporate/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py corporate <Country>` finds the stage and
 lists what to read. This file holds only what is special to the corporate mother page. `C` = `countries/<Country>/`,
 `P` = `C/motherpages-corporate/`. First written 2026-12-03 from the user's request (Nigeria):

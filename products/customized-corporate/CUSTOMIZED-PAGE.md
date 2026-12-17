@@ -1,7 +1,7 @@
 # Customized Corporate Training page job (any country, any agent)
 
 **Start:** `Customized page job: <Country> [stage 0–4 | tweaks | status | audit] [answers]` (Claude Code:
-`/customized-page <Country> …`). Kickoff prompts with every answer up front: `products/customized-corporate/PROMPT.md`.
+`/serp-cc <Country> …`). Kickoff prompts with every answer up front: `products/customized-corporate/PROMPT.md`.
 Run every stage as `shared/PIPELINE.md` says; `python3 -I shared/tools/job.py customized <Country>` finds the stage and
 lists what to read. This file holds only what is special to Customized pages. `C` = `countries/<Country>/`,
 `P` = `C/customized-corporate/`. Rewritten 2026-11-26 (it absorbed `WORKFLOW.md`, `rules/deviations.md` and
