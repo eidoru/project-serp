@@ -1,5 +1,11 @@
 # Belgium · Leadership mother page · section map
 
+Approved: 2026-12-17 (user: "section map approved, but the look should be Columbia's finish and not Nigeria"): every
+default except open question 1 → **Columbia's finish** (`DESIGN.md`). Stage 2 notes: the stand-ins of the photo table
+(13731, 13735, 13745) are on the course and Lunch Talk pages, so the build uses pictures no public page shows (12224
+hero, 12123 §11, 13612 CTA; layout-rules.md → Not a picture another page shows); the reply promise stays in the FAQ only
+(§12 lists "Examples drawn from your workplace" instead: content-rules → One fact, one place).
+
 Stage 1, 2026-12-17. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), the user's
 `Template 1–7.png` (`~/Downloads/Belgium Mother Pages Leadership/`), in page order: they draw the checklist's 21 sections
 in its order, then a mock-up footer. The sections are the checklist's 01–21, then the site's footer. **No enquiry

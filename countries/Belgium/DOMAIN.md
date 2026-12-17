@@ -76,15 +76,15 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-17 (section map written, waiting for approval) |
+| Status | built 2026-12-17 (draft 14676 saved, in review; live 8439 untouched) |
 | Page title (= H1) | Leadership Training Courses in Belgium |
 | Live page URL | https://belgium.knowlesti.com/leadership-training-courses-in-belgium/ |
 | Live post ID | **8439** (publish, title "Leadership Training Courses in Belgium", template default, parent 0, no featured image, modified 2026-12-08, 25 revisions, rawSha `226861c32fbfc2c2`, `_elementor_data` sha `0db0b23ae5ef81d8` (23,766 chars); Yoast title, description, keyphrase and breadcrumb empty; read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): intro, a 25-city line, 44 linked courses with a paragraph each, a **WPForms 8620** form; Astra meta set (page-builder, full-width container, title and featured image disabled, no sidebar). Backup: `motherpages-leadership/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `b538d010bba4c399`) |
 | Draft slug | leadership-training-courses-in-belgium-draft (free: no page in any status, trash included, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://belgium.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://belgium.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **14676** (draft, slug leadership-training-courses-in-belgium-draft, title "Leadership Training Courses in Belgium (Draft)", template elementor_header_footer, Astra meta from 8439, one HTML widget; Yoast title, description, keyphrase, breadcrumb set; created 2026-12-17) |
+| Draft edit URL | https://belgium.knowlesti.com/wp-admin/post.php?post=14676&action=edit |
+| Draft preview URL | https://belgium.knowlesti.com/?page_id=14676&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (product rule, user 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://belgium.knowlesti.com/contact/). No form imported |
 | Map | none (the leadership page has none; LEADERSHIP-PAGE.md → Stage 0) |
@@ -95,5 +95,6 @@ Model: `countries/Pakistan/DOMAIN.md`.
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
 - 2026-12-17: job started with `/motherpages-leadership Belgium` (user): the mock-ups are in `~/Downloads/Belgium Mother Pages Leadership` (7 images → `templates/template-1…7.png`); *"The 'Browse all courses' directory or library should follow Columbia's Mother Pages (Leadership)"*; *"Any bottom headers that have a text and button in a section, as an example: Not sure which course is right? Get a recommendation, should be a card band"*; *"Any card grids that have an image banner should be replaced with an SVG icon banner"*.
+- 2026-12-17: `/motherpages-leadership Belgium — section map approved, but the look should be Columbia's finish and not Nigeria` (user): the builder is Columbia's signed-off one recoloured, every section map default kept. Stand-ins: 12224 hero, 12123 §11, 13612 CTA (the intake's 13731 / 13735 / 13745 are on the course and Lunch Talk pages; the Media Library's other Belgium photos are all on public pages, 2026-12-17).
 
 ---

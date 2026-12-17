@@ -3,13 +3,15 @@
 Written at Stage 1 (2026-12-17) from the 7 Belgium mock-ups (`templates/`, slices in `templates/sections/`). The current
 look only. Palette from `pick-colours.py templates/*.png` (below), never by eye.
 
-## Look (default, open question 1)
+## Look (user, 2026-12-17: *"the look should be Columbia's finish and not Nigeria"*)
 - **Base:** the **mock-ups decide every section's layout** (parts, card counts and arrangement, where the photos sit: the
-  table below); the **finish is Nigeria's** (the starter: card radius and shadow, buttons, spacing, table, accordion, FAQ
-  mechanics) in the Belgium palette. Each section's shapes are redrawn from its mock-up, not the starter's components
-  (`LEADERSHIP-PAGE.md` → Each domain its own sections). The **catalogue (§5) is Columbia's** (user, 2026-12-17).
-- **Type:** heavy, tightly tracked headings in **Plus Jakarta Sans 800**, deep navy `#071439`, title case (the mock-ups'
-  H2s); every text **Inter** (both already loaded by the site).
+  table below); the **finish is Columbia's** signed-off builder (`countries/Columbia/motherpages-leadership/build-page.py`
+  to its Tweaks 7: type, card radius and shadow, subgrid card rows, slim course footers, the catalogue, the FAQ, the
+  Elementor widget fix), copied as `build-page.py` and recoloured to the Belgium palette; each section's shapes are redrawn
+  from its Belgium mock-up where Columbia's component draws something else (the CSS block "Belgium" at the end of `NG`).
+  The **catalogue (§5) is Columbia's** (user, 2026-12-17). Not Nigeria's finish (the starter).
+- **Type** (Columbia's): section **H2s in Poppins 700, title case, 26–34px** (Columbia Tweaks 4, the user's choice);
+  the H1, card titles and buttons **Plus Jakarta Sans** 800/700, deep navy `#071439`; every text **Inter**.
 - **Section heads:** small letter-spaced navy uppercase eyebrow after a short amber bar (`#F5AD3A`; a coral bar on a few,
   as drawn), H2, intro. No section numbers.
 - **Signature motif:** the amber brush underline under one word of a heading (hero "Belgium", §4 "Most"), and the amber
@@ -64,7 +66,7 @@ look only. Palette from `pick-colours.py templates/*.png` (below), never by eye.
 | 21 CTA | T7 1040–1340 | full-width navy band over the Brussels backdrop, centred copy, benefit points, white + amber buttons, service points |
 
 ## Build values (read by `build-page.py`)
-From `python3 -I shared/tools/pick-colours.py templates/*.png --md` and `--top 60` (2026-12-17): background `#F9F8F9`
+Section tones in the build (2026-12-17): off-white `#F9F8F9` · pale blue `#EDF4FC` · cream `#FCF5EE` · white. From `python3 -I shared/tools/pick-colours.py templates/*.png --md` and `--top 60` (2026-12-17): background `#F9F8F9`
 (69 %), pale blue `#E2EEFB` (10 %), navy `#192A4A` (3.6 %), text `#06081F`, deep navy `#071439`, cream `#FAEEE3`,
 light blue `#C5DCF6`, amber `#FABE51` / `#F5AD3A`, orange `#F6A11F`, coral `#F55451`, blue `#095CD9`, tints green
 `#DBF4E1`, purple `#EAD9FD`, pink `#FCD0D3`. The green and purple icon colours are too rare to sample: picked at Stage 2
@@ -74,4 +76,4 @@ from a slice and noted here.
 |---|---|---|
 | `VARS` | `{"n": "#192A4A", "ink": "#071439", "a": "#F5AD3A", "b": "#E2EEFB"}` | the page wrapper's colour variables: navy, heading text, amber, pale blue |
 | `ROT` | `["blue", "red", "purple", "green", "orange"]` | icon / card colour rotation (the mock-ups' order) |
-| `TONES` | `{"blue": ["#095CD9", "#E2EEFB"], "red": ["#F55451", "#FCE4E6"], "purple": ["#7C4DDB", "#EAD9FD"], "green": ["#1E9E57", "#DBF4E1"], "orange": ["#F6A11F", "#FCE7C6"], "amber": ["#F5AD3A", "#FAEEE3"]}` | each tone: the icon colour, the card tint (green and purple icons to confirm at Stage 2) |
+| `TONES` | `{"blue": ["#095CD9", "#E2EEFB"], "red": ["#F55451", "#FCE4E6"], "purple": ["#7C4DDB", "#EAD9FD"], "green": ["#1E9E57", "#DBF4E1"], "orange": ["#F6A11F", "#FCE7C6"], "amber": ["#F5AD3A", "#FAEEE3"], "yellow": ["#D98A00", "#FCEBD0"], "teal": ["#14A3A1", "#DFF3F2"]}` | each tone: the icon colour, the card tint ("amber" = the amber icons on navy: bands, CTA; green and purple set at Stage 2, 2026-12-17) |
