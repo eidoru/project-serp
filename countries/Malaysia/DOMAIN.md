@@ -76,7 +76,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | Stage 0 done 2026-12-17; Stage 1 (intake) |
+| Status | intake: section map written 2026-12-17, waiting for the user's approval |
 | Page title (= H1) | Leadership Training Courses in Malaysia |
 | Live page URL | https://malaysia.knowlesti.com/leadership-training-courses-in-malaysia/ |
 | Live post ID | **10378** (publish, title "Leadership Training Courses in Malaysia", template default, parent 0, no featured image, modified 2026-11-03, 18 revisions, rawSha `694577755c0b9c55`, `_elementor_data` sha `09f06d338187ba2d` (25,764 chars); Yoast title, description, keyphrase empty; read 2026-12-17); never edited until the user says "push to live" |

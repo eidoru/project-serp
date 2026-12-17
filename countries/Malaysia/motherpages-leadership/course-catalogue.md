@@ -86,4 +86,16 @@ Leadership for each function and sector of the organisation: sales, marketing, f
 | Leadership in Creative Industries | Intermediate | `/leadership-in-creative-industries-training-course-in-malaysia/` | Lead creative teams and foster innovation. |
 
 ## Mock-up names → real courses
-(written at Stage 1 from the Malaysia mock-ups: `section-map.md`)
+The Malaysia mock-ups' course names (`section-map.md` has the full list):
+- Problems (§3): *New Manager Courses* → Leadership Skills for New Managers · *Delegation* → Delegation and Empowerment ·
+  *Communication* → Leadership Communication · *Accountability* → Performance Management · *Change Leadership* → Change
+  Management and Leadership · *Strategic Leadership* → Strategic Leadership.
+- Featured (§4): Foundations of Leadership · Leadership Communication · Delegation and Empowerment · Strategic Leadership
+  · *Change Management for Leaders* → Change Management and Leadership · Coaching and Mentoring Skills.
+- Catalogue sample cards (*Leadership Mindset and Self-Leadership*, *Leadership Values and Ethics*, *Building Trust and
+  Credibility*): design examples, replaced by the area's real courses.
+- Pathways (§6): *Leadership in a Changing World* is not a course → each card takes 3 real courses of its own level.
+- Compare (§7): Foundations of Leadership · Building Your Leadership Identity · Delegation and Empowerment · Strategic
+  Leadership (all four real).
+- Testimonial courses (*New Manager Leadership Course*, *Delegation for Leaders Course*, *Performance Conversations
+  Course*): go with the invented reviewers.
