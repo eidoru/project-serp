@@ -51,7 +51,7 @@ email placeholder and the course layout is `shared/tools/form-fix.js` (how to us
    --old "<source country>" --old-iso2 yy` (nothing of the old country may be left).
 4. **Import** on the target site (Forminator → Forms): send the file with the bridge (`--key form`), then
    `await kti.formImport('kti:form')` (it uses Forminator's own Import popup and leaves "Change all recipients…" unticked;
-   its button's `data-nonce` only opens the popup, a direct AJAX save is refused: New Zealand, 2026-11-24). Re-export the
+   its button's `data-nonce` only opens the popup, a direct AJAX save is refused: New Zealand, 2026-11-24). In a **hidden browser pane** the popup does not open from script (`kti.formImport`: "the Import popup did not open"): set a viewport first (`resize_window` 1440 × 900), then it opens (Austria, 2026-12-17). Re-export the
    new form and check it again. Record the form ID in the product's part of `DOMAIN.md`.
 5. **The user adds the reCAPTCHA keys** (Forminator → Settings → CAPTCHA, v2 Checkbox; from the team's "Knowles Domains"
    sheet). The agent never enters keys. Saving a form goes live at once: change a live form only with the user's OK.

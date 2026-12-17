@@ -97,3 +97,31 @@ otherwise; note any other answer here with its date.
 - 2026-12-17: job started with `/motherpages-leadership Austria` (user): mock-ups in `~/Downloads/Austria Mother Pages Leadership` (7 images → `motherpages-leadership/templates/template-1…7.png`); *"The 'Browse all courses' directory or library should follow Columbia's Mother Pages (Leadership)"*; *"Any bottom headers that have a text and button in a section … should be a card band"*; *"Any card grids that have an image banner should be replaced with an SVG icon banner."*
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | not started |
+| Page title (= H1) | Lunch & Learn Talks in Austria |
+| Live page URL | https://austria.knowlesti.com/lunch-talks-in-austria/ |
+| Live post ID | **70732** (publish, title "Lunch Talks", slug `lunch-talks-in-austria`, template default, parent 0, no featured image, modified 2026-12-16, 186 revisions, rawSha `ab054c9bf02868c5`; Yoast title empty (site default "Lunch Talks - Knowles Training Institute in Austria"); read 2026-12-17); never edited until the user says "push to live" |
+| Live page builder | Elementor (2026-12-17): one A–Z list of 232 talks with prices, the hub's "60-90 minutes" / "60 minutes long … 2 hours, 3 hours and even 4 hours" text, a 40-city line, "For Booking: Call +65 6714 6663", the lunch photo 1486. Backup: `motherpages-lunch/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data` (120,931 chars); file sha `88dd0004f1cad1fe`) |
+| Draft slug | lunch-talks-in-austria-draft (free: no page in any status, 2026-12-17) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://austria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://austria.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Map | none (the lunch mock-ups show none; product default, 2026-12-17) |
+| Enquiry form ID | **81658** "Lunch Talks Hub Enquiry (Austria)" (2026-12-17, Stage 0 N6): Austria has no leadership form (leadership Enquiry form ID none), so Columbia's lunch hub form 12858 as re-exported (`shared/tools/.bridge/form-co-lunch-reexport.json`) localised → `form-at-lunch.json`: name, slug `lunch-talks-hub-enquiry-austria`, subject *Lunch Talk Enquiry (Austria)*, Contact Number `at`, from Knowles Training Institute Austria · clyde@ssgc.group, to contact@knowlesti.sg, the email's navy `#0B2A48` → `#16345F`; fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup (it opened only with a viewport set: the hidden pane); the re-export matches field for field, notification and settings (`form-at-lunch-reexport.json`, sha 104c7f2db8d9cf02). "Hub" because the form "Lunch Talk Enquiry (Austria)" serves the talk pages. On no page yet |
+| Talks and areas | **232** talks (`motherpages-lunch/talk-catalogue.md`), the same set as Columbia: its 17 checked areas row by row (Qatar's 17 on the page, user 2026-12-17); all 232 links 200 with content, signed out (2026-12-17; the site answers plain curl with 406, a browser user agent with 200); 3 slugs carry "germany" (Lean Process, Learning from Failure, Proposal Writing): real Austria pages, keep them |
+| Theme | the mock-ups' own (product default 2): navy `#16345F`, ice blue `#E4F2FB`, pale gold pill `#FCEDC5`, amber `#DD8C1A`, Plus Jakarta Sans + Inter (`motherpages-lunch/DESIGN.md`, 2026-12-17); no wine (the leadership draft's colour) |
+| Final images | |
+| Featured image · Yoast | |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-17: job started with `/motherpages-lunch Austria` (user): mock-ups in `~/Downloads/Austria Mother Pages Lunch` (2 → `motherpages-lunch/templates/`); the category icons and their number follow Qatar's lunch page, in a section of their own, beautified; the library follows Columbia's; the mock-up's facts strip → Columbia's At a Glance; the form looks like Columbia's, the side card from Qatar, Columbia, Greece or Portugal (the agent's pick: Qatar's); card grids with an image banner → SVG icon banners.
+
+---
