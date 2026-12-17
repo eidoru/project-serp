@@ -1,0 +1,9 @@
+{
+  "iso3": "MYS",
+  "iso2": "my",
+  "out": "malaysia-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {},
+  "places": {}
+}
