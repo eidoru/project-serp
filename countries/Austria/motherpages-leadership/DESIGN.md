@@ -26,8 +26,8 @@ never by eye.
   with an arrow ("View Course →").
 - **Card bands (§3, §9, §13, §20; U39):** every bottom row with text and a button is a **card band** (user, 2026-12-17:
   *"Any bottom headers that have a text and button in a section … should be a card band"*): navy `#0C3754` band on the
-  content width, 16px corners, a thin gold diagonal, title (+ line) left, wine button right; **no photo or skyline art**
-  (Columbia rule, 2026-12-16).
+  content width, 16px corners, title (+ line) left at the band's normal padding, wine button right; **no gold diagonal**
+  (user, Tweaks 1, 2026-12-17), **no photo or skyline art** (Columbia rule, 2026-12-16).
 - **Icon banners, not photo banners** (user, 2026-12-17: *"Any card grids that have an image banner should be replaced
   with an SVG icon banner"*): §4's photo-topped cards get a tinted Style D icon banner (`shared/icons/`).
 - **CTA (§21):** full-width navy band (never a card) over the Vienna skyline photo (darkened), centred white H2, line,
@@ -38,25 +38,25 @@ never by eye.
 ## Section looks (from the mock-ups)
 | § | Slice | Look |
 |---|---|---|
-| 1 hero | 1-s01 | warm off-white, copy left (wine eyebrow, navy H1, bold subtitle, intro, wine + outline buttons); photo right in a white frame with a gold shape behind it; 4 white fact tiles in a row under both (icon + value + line) |
+| 1 hero | 1-s01 | warm off-white, copy left (wine eyebrow, navy H1, bold subtitle, intro, wine + outline buttons); photo right, **full-bleed to the screen's right edge and the row's full height** (min(80vh, 680px)), a white 12px card border with the gold frame peeking out left, top and bottom (Tweaks 1); 4 white fact tiles in a row under both (icon + value + line) |
 | 2 what | 1-s02 | pale teal; 3 paragraphs left, 2 × 2 tinted capability cards right (rose, teal, cream, rose); a row of 6 white fact cards (icon, title, 3 lines); the "Available courses" link |
 | 3 problems | 1-s03/04 | pale rose; 6 white cards 3-up: tag pill, icon left, question, 2-line line, the slim course footer; navy card band |
 | 4 featured | 2-s01 | warm off-white; 6 cards 3-up: tinted icon banner with the area pill (was a photo), title, 2 lines, audience · level row, "View Course →" |
-| 5 catalogue | 2-s02 | pale teal; **Columbia's directory** (accordion, first open on a tint, 4-up course cards, count pills) |
+| 5 catalogue | 2-s02 | pale teal; **Columbia's directory** (accordion, first open, 4-up course cards, count pills); the open area takes an 8 % tint of its own icon colour, border 20 % (Tweaks 1) |
 | 6 pathways | 2-s03 | pale rose; 3 white cards: icon + title + promise, 3 numbered steps (wine dots on a line), the level footer; the level legend strip |
 | 7 compare | 3-s01 | warm off-white; table with tinted column heads (icon + course), row labels with icons on teal, stacked cards on phones |
 | 8 journey | 3-s02 | pale teal; 5 tinted step cards under numbered coloured dots on a gold line; the Outcomes panel right (6 ticks) |
 | 9 skills | 3-s03 | pale rose; 6 white cards 3-up: tag pill, icon left, title, line; navy card band "From Knowledge to Capability" |
 | 10 applications | 4-s01 | warm off-white; 6 cards 3-up with a tinted head (icon + function), 4 one-line ticks; centred wine button between gold rules |
-| 11 local | 4-s02 | pale teal; 4 white cards in a row (icon, title, line); 2 fact tiles left, the country map right with its cities |
+| 11 local | 4-s02 | pale teal; one row 58 / 42: the 4 white cards 2 × 2 with the 2 fact tiles under them left, the country map right with the gold swoosh under it (Tweaks 1) |
 | 12 delivery | 4-s03 | pale rose; 5 step cards with tinted icon heads and chevrons; "What You Can Expect" ticked panel right |
-| 13 formats | 5-s01 | warm off-white; the table (format with tinted icon · duration · best for · delivery chips · key benefits), stacked on phones; navy card band |
+| 13 formats | 5-s01 | warm off-white; Columbia's structure (Tweaks 1): dash eyebrow; the table card (teal-wash head, row hairlines only, format with tinted icon · duration · best for · grey delivery pills · one benefit pill per row), stacked labelled cards on phones; the teal "Programme Formats at a Glance" card (4 points from the table); navy card band |
 | 14 custom | 5-s02 | pale teal; 2 list cards (teal head "What Stays Standard", rose head "What We Customise"); 5 white point tiles; centred wine button |
 | 15 facilitators | 5-s03 | pale rose; 6 white tiles 6-up (icon, two-line title); the line between gold rules |
 | 16 testimonials | 6-s01 | warm off-white; 3 quote cards with a tinted foot (logo + organisation) |
 | 17 practice | 6-s02 | pale teal; 3 cards with a tinted head (icon + title) and 4 rows (Challenge · Audience · Solution · Application) |
 | 18 insights | 6-s03 | pale rose; 5 white cards 5-up (icon, title, 3–4 lines) |
-| 19 related | 7-s01 | warm off-white; 6 white cards 3-up (icon left, title, line, teal link) |
+| 19 related | 7-s01 | warm off-white; 6 white cards 3-up (icon left, title, line, teal link at the foot), low-opacity rings in the card's tone top right (Tweaks 1) |
 | 20 FAQ | 7-s02 | pale rose; two columns of five numbered questions (no group heads); navy card band "Still have a question?" |
 | 21 CTA | 7-s03 | full-width navy band over the Vienna photo |
 

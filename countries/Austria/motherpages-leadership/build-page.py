@@ -72,14 +72,14 @@ assert MAP.cities == ["Vienna", "Linz", "Salzburg", "Innsbruck", "Graz"], MAP.ci
 # ---------------------------------------------------------------- photos (stand-ins, DOMAIN.md → Stand-in images). Every wide people
 # photo in the Media Library is already on a public page (2026-12-17): the hero takes a small case-study picture of the
 # About page (not another page's hero), the CTA the Vienna picture of the Contact page (section map). Stage 4 replaces both.
-PHOTOS = {"IMG-01": ("2026/12/case-study-financial-services-austria.webp", 80164, 1344, 896, "50% 40%"),   # §1 hero: leaders in a meeting
+PHOTOS = {"IMG-01": ("2026/12/case-study-financial-services-austria.webp", 80164, 1344, 896, "50% 50%"),   # §1 hero: leaders in a meeting
           "IMG-02": ("2026/12/vienna-stephansdom-old-town.webp", 80172, 1344, 896, "50% 45%")}           # §21 CTA: Vienna
 
 
 def pic(slot, cls="ml-img", hero=False):
     """A photo slot. D11: a 1×1 GIF on phones (≤767px), so it is not downloaded there. Stand-in: data-standin."""
     src, mid, w, h, pos = PHOTOS[slot]
-    load = 'fetchpriority="high"' if hero else 'loading="lazy"'
+    load = 'loading="eager" fetchpriority="high"' if hero else 'loading="lazy"'
     return (f'<picture><source media="(max-width:767px)" srcset="{kb.GIF}"><img class="{cls}" src="{UP}{src}" alt="" data-standin="{mid}" '
             f'width="{w}" height="{h}" {load} decoding="async" style="object-position:{pos}"></picture>')
 
@@ -217,9 +217,10 @@ probs = [("summit", "wine", "New Leaders", "teal", "Moving from Individual Contr
          ("cycle", "gold", "Leading Change", "gold", "Facing Resistance When Leading Change?", "Lead change with clarity, bring people with you and keep the momentum.", "Change Management and Leadership")]
 
 
-def pcard(i, t, tag, tt, q, line, foot):
+def pcard(i, t, tag, tt, q, line, foot, hcls=""):
+    hc = f' class="{hcls}"' if hcls else ""
     return (f'<li class="ml-card ml-pc t-{t}"><div class="ml-pc__top">{pill(tag, tt)}</div>'
-            f'<div class="ml-pc__b"><span class="ml-pc__ic">{I(i, t, 44)}</span><div><h3>{q}</h3><p>{line}</p></div></div>{foot}</li>')
+            f'<div class="ml-pc__b"><span class="ml-pc__ic">{I(i, t, 44)}</span><div><h3{hc}>{q}</h3><p>{line}</p></div></div>{foot}</li>')
 
 
 def cfoot(c):
@@ -289,7 +290,7 @@ paths = [("summit", "wine", "New &amp; Aspiring Leaders", "Build your leadership
           [("Coaching and Mentoring Skills", "Refine your leadership with new perspectives and tools."),
            ("Leading High-Performance Teams", "Foster collaboration and keep performance high."),
            ("Change Management and Leadership", "Lead through complexity and turn change into results.")]),
-         ("laurel", "gold", "Senior Leaders &amp; Executives", f"Lead with strategic focus, shape the future of your organisation and create long-term value in {COUNTRY} and beyond.", "Advanced",
+         ("laurel", "gold", "Senior Executives", f"Lead with strategic focus, shape the future of your organisation and create long-term value in {COUNTRY} and beyond.", "Advanced",
           [("Strategic Leadership", "Sharpen strategic focus and set the right priorities."),
            ("Transformational Leadership", "Lead transformation, innovation and sustainable growth."),
            ("Leadership in Digital Transformation", "Create lasting impact as technology changes the work.")])]
@@ -299,7 +300,7 @@ for *_, level, cs in paths:
 
 def path(i, t, h, p, level, cs):
     rows = "".join(f'<li><span class="ml-num">{n}</span>' + ext(C(c)["url"], f'<b>{c}</b><small>{d}</small>', "ml-path__c") + "</li>" for n, (c, d) in enumerate(cs, 1))
-    return (f'<li class="ml-card ml-path t-{t}"><div class="ml-path__top">{I(i, t, 56)}<div><h3>{h}</h3><p>{p}</p></div></div>'
+    return (f'<li class="ml-card ml-path t-{t}"><div class="ml-path__top">{I(i, t, 56)}<div><h3 class="ml-t1">{h}</h3><p class="ml-d3">{p}</p></div></div>'
             f'<ol>{rows}</ol><p class="ml-path__f"><span>Level</span>{lv(level)}</p></li>')
 
 
@@ -308,7 +309,7 @@ legend = [("Foundation", "Build core leadership knowledge and readiness."), ("In
 sec("pathways", head("Choose your route", "Three Leadership Paths. Different Starting Points.",
                      "Three starting points, matched to where your leaders are today. Each lists three courses of its level to begin with.")
     + f'<ul class="ml-g3 ml-paths">{"".join(path(*p) for p in paths)}</ul>'
-    + '<div class="ml-legend"><b>Level Legend:</b><ul>' + "".join(f'<li>{lv(n)}<span>{d}</span></li>' for n, d in legend) + "</ul></div>", "r")
+    + '<div class="ml-legend"><b>Level Legend:</b><ul>' + "".join(f'<li>{lv(n)}<span class="ml-d2">{d}</span></li>' for n, d in legend) + "</ul></div>", "r")
 
 # ================================================================ §7 COMPARE (3-s01: off-white; tinted column heads with an icon over the
 # course, row labels with icons on teal; phones: 4 stacked cards)
@@ -323,7 +324,7 @@ def cval(k, c, when, purpose, best):
     return [lv(C(c)["level"]), when, purpose, best][k]
 
 
-thead = '<tr><td class="ml-cmp__corner"></td>' + "".join(
+thead = '<tr><td class="ml-cmp__corner"><span>Compare</span></td>' + "".join(
     f'<th scope="col" class="t-{t}">' + ext(C(c)["url"], f'{I(i, t, 40, tint(t))}<span>{c}</span>') + "</th>" for c, i, t, *_ in cmp) + "</tr>"
 tbody = "".join(f'<tr><th scope="row"><span>{I(ri, "teal", 26, "#E8F1F1")}{rk}</span></th>' + "".join(f"<td>{cval(k, c, *v)}</td>" for c, i, t, *v in cmp) + "</tr>"
                 for k, (rk, ri) in enumerate(RQ))
@@ -341,9 +342,9 @@ steps = [("mindset", "wine", "Understand", "Build self-awareness, recognise your
          ("column-chart", "gold", "Transform", "Create lasting change, lift team and business performance and widen your impact.")]
 outs = ["Stronger, more effective managers", "Better delegation and clearer ownership", "Stronger performance conversations",
         "More confident and capable teams", "Teams more likely to stay and grow", "Stronger business impact across the organisation"]
-sec("journey", '<div class="ml-jgrid"><div>' + head("From self to organisation", "A Leadership Journey That Builds in Stages",
-                                                     "A practical development journey that starts with you, grows through your team and creates a bigger impact across the organisation.")
-    + '<ol class="ml-js">' + "".join(f'<li class="t-{t}"><span class="ml-js__n">{n}</span>{I(i, t, 44, tint(t))}<h3>{h}</h3><p>{p}</p></li>' for n, (i, t, h, p) in enumerate(steps, 1)) + "</ol></div>"
+sec("journey", head("From self to organisation", "A Leadership Journey That Builds in Stages",
+                    "A practical development journey that starts with you, grows through your team and creates a bigger impact across the organisation.")
+    + '<div class="ml-jgrid"><ol class="ml-js">' + "".join(f'<li class="t-{t}"><span class="ml-js__n">{n}</span>{I(i, t, 44, tint(t))}<h3>{h}</h3><p class="ml-d3">{p}</p></li>' for n, (i, t, h, p) in enumerate(steps, 1)) + "</ol>"
     + '<div class="ml-card ml-outs"><p class="ml-outs__h">The Outcomes</p><ul>' + "".join(f'<li><span class="ml-box">{L("check", 14, 3.2)}</span><span>{o}</span></li>' for o in outs) + "</ul>"
     + '<p class="ml-note">What the programmes aim for; results depend on each organisation.</p></div></div>', "t")
 
@@ -354,10 +355,10 @@ skills = [("people", "wine", "Self-Leadership", "teal", "Lead Yourself Effective
           ("layers", "teal", "Delegation &amp; Accountability", "teal", "Delegate and Build Ownership", "Give the right work to the right people and follow through.", "Intermediate"),
           ("plant", "wine", "Coaching &amp; Development", "wine", "Develop People and Potential", "Support growth, build on strengths and help others take the next step.", "Intermediate"),
           ("network", "teal", "Influence &amp; Collaboration", "teal", "Bring People Together", "Build trust, handle different views and achieve more together.", "Intermediate"),
-          ("cycle", "gold", "Strategic &amp; Change Leadership", "gold", "Lead Change and Create Impact", "Think ahead, steer change and turn plans into results.", "Advanced")]
+          ("cycle", "gold", "Strategic &amp; Change Leadership", "gold", "Drive Change and Impact", "Think ahead, steer change and turn plans into results.", "Advanced")]
 sec("skills", head("Skills and capabilities", "What Stronger Leadership Looks Like at Work",
                    "Six capabilities the courses build, each marked with the level where it is usually developed.")
-    + f'<ul class="ml-g3 ml-pcs">{"".join(pcard(i, t, tag, tt, q, line, f"<p class=ml-pc__lv>{lv(l)}</p>") for i, t, tag, tt, q, line, l in skills)}</ul>'
+    + f'<ul class="ml-g3 ml-pcs">{"".join(pcard(i, t, tag, tt, q, line, f"<p class=ml-pc__lv>{lv(l)}</p>", "ml-t1") for i, t, tag, tt, q, line, l in skills)}</ul>'
     + band("From Knowledge to Capability", "Our training is designed around what leaders need to do differently after the programme.", "Explore Leadership Courses", "#ml-catalogue"), "r")
 
 # ================================================================ §10 APPLICATIONS (4-s01: off-white; 6 cards 3-up with a tinted head (icon +
@@ -381,9 +382,9 @@ loc = [("factory", "wine", "Industry-Relevant Examples", f"Realistic, {COUNTRY}-
        ("map-pin", "teal", f"{COUNTRY}-Wide Delivery", f"Flexible formats, onsite, virtual or blended, for teams across {COUNTRY}.")]
 sec("local", head("Built for workplace reality", f"Leadership Development for Organisations in {COUNTRY}",
                   f"Courses shaped for the organisations, sectors and cities of {COUNTRY}, onsite or live online.")
-    + '<ul class="ml-g4 ml-locs">' + "".join(f'<li class="ml-card ml-loc t-{t}"><div class="ml-loc__h">{I(i, t, 44)}<h3>{h}</h3></div><p>{p}</p></li>' for i, t, h, p in loc) + "</ul>"
-    + f'<div class="ml-locrow"><div class="ml-locfacts"><p class="ml-fact t-wine">{I("people", "wine", 48, tint("wine"))}<span><b>{N}</b>Leadership Courses</span></p>'
-      f'<p class="ml-fact t-gold">{I("map-pin", "gold", 48, tint("gold"))}<span><b>{len(CITIES)}</b>Cities Across {COUNTRY}</span></p></div>'
+    + '<div class="ml-locgrid"><div class="ml-locl"><ul class="ml-locs">' + "".join(f'<li class="ml-card ml-loc t-{t}"><div class="ml-loc__h">{I(i, t, 44)}<h3>{h}</h3></div><p>{p}</p></li>' for i, t, h, p in loc) + "</ul>"
+    + f'<div class="ml-locfacts"><p class="ml-fact t-wine">{I("people", "wine", 48, tint("wine"))}<span><b>{N}</b>Leadership Courses</span></p>'
+      f'<p class="ml-fact t-gold">{I("map-pin", "gold", 48, tint("gold"))}<span><b>{len(CITIES)}</b>Cities Across {COUNTRY}</span></p></div></div>'
       f'<div class="ml-map">{MAP.svg("ml-kmap", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}</div></div>', "t")
 
 # ================================================================ §12 DELIVERY (4-s03: pale rose; 5 step cards with tinted icon heads and
@@ -396,9 +397,9 @@ dsteps = [("book", "wine", "Explain", "Build a clear understanding of key concep
 expect = ["Interactive discussion and peer learning", f"Realistic, {COUNTRY}-relevant scenarios", "Practical tools you can use right away",
           "Guided practice with expert feedback", "Action planning for lasting impact", "A reply within one working day", f"Onsite across {COUNTRY}, virtual or blended"]
 assert len(expect) == 7
-sec("delivery", '<div class="ml-dgrid"><div>' + head("The learning experience", "From Explanation to Workplace Application",
-                                                      "Each programme moves from explanation to practice and on to use at work.")
-    + '<ol class="ml-ds">' + "".join(f'<li class="ml-card t-{t}"><span class="ml-ds__h">{I(i, t, 44, tint(t))}</span><h3>{h}</h3><p>{p}</p></li>' for i, t, h, p in dsteps) + "</ol></div>"
+sec("delivery", head("The learning experience", "From Explanation to Workplace Application",
+                     "Each programme moves from explanation to practice and on to use at work.")
+    + '<div class="ml-dgrid"><ol class="ml-ds">' + "".join(f'<li class="ml-card t-{t}"><span class="ml-ds__h">{I(i, t, 44, tint(t))}</span><h3>{h}</h3><p class="ml-d3">{p}</p></li>' for i, t, h, p in dsteps) + "</ol>"
     + f'<div class="ml-card ml-exp"><p class="ml-exp__h">What You Can Expect</p>{ticks(expect)}</div></div>', "r")
 
 # ================================================================ §13 FORMATS (5-s01: off-white; the table: format with a tinted icon · duration ·
@@ -411,11 +412,16 @@ fmts = [("coffee", "wine", "Lunch &amp; Learn", "60–90 min", "Focused input, q
         ("tools", "gold", "Custom Pathway", "Flexible", "Specific leadership goals, contexts or needs", "ovb", "Tailored design, maximum relevance and impact")]
 DL = {"o": ("Onsite", "teal"), "v": ("Virtual", "teal"), "b": ("Blended", "wine")}
 FH = [("Format", None), ("Duration", "calendar"), ("Best For", "target"), ("Delivery Options", "layers"), ("Key Benefits", "column-chart")]
-trs = "".join(f'<tr><th scope="row"><span class="ml-fmt__f"><span class="ml-sq ml-sq--s t-{t}">{I(i, t, 26, tint(t))}</span>{f}</span></th><td>{du}</td><td>{bf}</td>'
-              f'<td><span class="ml-dl">{"".join(pill(*DL[k]) for k in d)}</span></td><td>{kb_}</td></tr>' for i, t, f, du, bf, d, kb_ in fmts)
+trs = "".join(f'<tr class="t-{t}"><th scope="row"><span class="ml-fmt__f"><span class="ml-sq ml-sq--s">{I(i, t, 26, tint(t))}</span>{f}</span></th><td data-label="Duration">{du}</td><td data-label="Best For">{bf}</td>'
+              f'<td data-label="Delivery Options"><span class="ml-dl">{"".join(f"<span>{DL[k][0]}</span>" for k in d)}</span></td><td data-label="Key Benefits"><span class="ml-kb">{kb_}</span></td></tr>' for i, t, f, du, bf, d, kb_ in fmts)
+# the "at a glance" card (Tweaks 1, Columbia's structure): 4 points drawn from the table's own cells, no new claims
+glance = [("hourglass", "gold", "From 60–90 minutes to several weeks"), ("monitor", "teal", "Onsite, virtual or blended delivery"),
+          ("target", "wine", "From quick team input to sustained development"), ("tools", "gold", "A custom pathway for specific goals")]
 ths = "".join(f'<th scope="col">' + (f'<span class="ml-fmt__th">{I(ic, "wine", 22, "#E8F1F1")}{h}</span>' if ic else h) + "</th>" for h, ic in FH)
-sec("formats", head("Programme formats", "Choose the Depth That Fits Your Team", "Six formats, from a lunchtime session to a custom pathway over several months.")
-    + f'<div class="ml-fmt"><table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>'
+sec("formats", head("Programme formats", "Choose the Depth That Fits Your Team", "Six formats, from a lunchtime session to a custom pathway over several months.").replace('class="ml-head"', 'class="ml-head ml-head--dash"', 1)
+    + f'<div class="ml-fmt"><table><colgroup><col style="width:19%"><col style="width:15%"><col style="width:25%"><col style="width:18%"><col style="width:23%"></colgroup><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>'
+    + f'<div class="ml-glance"><p class="ml-glance__h"><span class="ml-sq ml-sq--s t-teal">{I("calendar", "teal", 26, tint("teal"))}</span><b>Programme Formats at a Glance</b></p><ul>'
+    + "".join(f'<li><span class="ml-sq ml-sq--s t-{t}">{I(i, t, 24, tint(t))}</span><span class="ml-d2">{x}</span></li>' for i, t, x in glance) + "</ul></div>"
     + band("Not sure which format fits?", "Tell us your goals, group size and timeline, and we will suggest the right depth.", "Help Me Choose the Right Format", CONTACT), "w")
 
 # ================================================================ §14 STANDARD VS CUSTOMISED (5-s02: pale teal; 2 list cards with tinted heads,
@@ -430,7 +436,7 @@ five = [("target", "wine", "Contextualise", "Your sector and situations"), ("min
 sec("custom", head("A solid core. Your context.", "Standard Programme or Customised Leadership Pathway?", "Run a course as it stands, or let us shape it around your organisation.")
     + f'<div class="ml-std"><div class="ml-card ml-list t-teal"><p class="ml-list__h">{I("layers", "teal", 36, tint("teal"))}<b>What Stays Standard</b></p>{ticks(std)}</div>'
       f'<div class="ml-card ml-list t-wine"><p class="ml-list__h">{I("tools", "wine", 36, tint("wine"))}<b>What We Customise</b></p>{ticks(cus)}</div></div>'
-    + '<ul class="ml-five">' + "".join(f'<li class="ml-card">{I(i, t, 44)}<b>{h}</b><span>{p}</span></li>' for i, t, h, p in five) + "</ul>"
+    + '<ul class="ml-five">' + "".join(f'<li class="ml-card">{I(i, t, 44)}<b>{h}</b><span class="ml-d2">{p}</span></li>' for i, t, h, p in five) + "</ul>"
     + f'<div class="ml-centre">{ext(CUSTOM, "Discuss Customised Training" + L("arrow", 18), "ml-btn ml-btn--wide")}</div>', "t")
 
 # ================================================================ §15 FACILITATORS (5-s03: pale rose; 6 white tiles 6-up (icon, two-line title,
@@ -487,6 +493,10 @@ sec("insights", head("What we see in organisations", "Five Leadership Lessons Th
 
 # ================================================================ §19 RELATED (7-s01: off-white; 6 white cards 3-up: icon left, title, line, the
 # teal link; the hub 1569's real categories (Q7), every card → the hub (its headings have no anchors); brochure dropped (Q8))
+# Tweaks 1: a decorative inline SVG on every card: low-opacity rings in the top-right corner, in the card's own tone (currentColor)
+RINGS = ('<span class="ml-rel__art" aria-hidden="true"><svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">'
+         '<circle cx="160" cy="0" r="34" fill="currentColor" opacity=".55"/>'
+         + "".join(f'<circle cx="160" cy="0" r="{r}" fill="none" stroke="currentColor" stroke-width="2"/>' for r in (58, 84, 110, 136)) + "</svg></span>")
 rel = [("people", "wine", "Mentoring &amp; Coaching Skills", "Coach, mentor and develop the people you lead."),
        ("cycle", "gold", "Problem Solving Skills", "Analyse problems and make better decisions."),
        ("calendar", "teal", "Organisational Skills", "Plan, prioritise and organise work for your team."),
@@ -494,7 +504,7 @@ rel = [("people", "wine", "Mentoring &amp; Coaching Skills", "Coach, mentor and 
        ("handshake", "wine", "Teamwork &amp; Collaboration Skills", "Build cooperation and positive working relationships."),
        ("column-chart", "gold", "Strategy Tools Skills", "Think ahead, see the big picture and plan with structure.")]
 sec("related", head("Explore more", "Leadership Connects to More Than Leadership", f"Related skills from our corporate training courses in {COUNTRY}.")
-    + '<ul class="ml-g3 ml-rels">' + "".join("<li>" + ext(HUB, f'{I(i, t, 48)}<span class="ml-rel__b"><b>{h}</b><small>{p}</small><span class="ml-go">View Courses{L("arrow", 16)}</span></span>', f"ml-card ml-rel t-{t}") + "</li>"
+    + '<ul class="ml-g3 ml-rels">' + "".join("<li>" + ext(HUB, f'{RINGS}<span class="ml-rel__c">{I(i, t, 48)}<span class="ml-rel__b"><b>{h}</b><small>{p}</small></span></span><span class="ml-go">View Courses{L("arrow", 16)}</span>', f"ml-card ml-rel t-{t}") + "</li>"
                                              for i, t, h, p in rel) + "</ul>", "w")
 
 # ================================================================ §20 FAQ: exactly 10, two columns of five, no group heads (user, 2026-12-16), the
@@ -585,23 +595,24 @@ NG = r"""
 .ml-page .ml-card:hover{transform:translateY(-3px);box-shadow:0 18px 32px -16px color-mix(in srgb,var(--c,#0C3754) 40%,transparent)}
 .ml-page .ml-card p{margin:0;font-size:15px;line-height:1.55}
 /* card band (D8): navy, thin gold diagonal, button right */
-.ml-page .ml-band{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;margin-top:34px;padding:22px 26px 22px 34px;border-radius:16px;background:linear-gradient(112deg,transparent 0 13%,var(--gold2) 13% 13.5%,transparent 13.5%),radial-gradient(ellipse at 100% 0,#134A6E,transparent 60%),var(--navy);box-shadow:0 16px 30px -20px rgba(12,41,64,.7)}
-.ml-page .ml-band__t{flex:1;display:flex;flex-direction:column;gap:3px;padding-left:12%}
+.ml-page .ml-band{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;margin-top:34px;padding:22px 28px;border-radius:16px;background:radial-gradient(ellipse at 100% 0,#134A6E,transparent 60%),var(--navy);box-shadow:0 16px 30px -20px rgba(12,41,64,.7)}
+.ml-page .ml-band__t{flex:1;display:flex;flex-direction:column;gap:3px}
 .ml-page .ml-band__t b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(20px,1.9cqi,25px);color:#fff;line-height:1.2}
 .ml-page .ml-band__t span{color:rgba(255,255,255,.85);font-size:15.5px}
 .ml-page .ml-band .ml-btn{flex:none;border-color:rgba(255,255,255,.55)}
 /* §1 hero */
 .ml-page .ml-hero{position:relative;overflow:hidden;padding:56px 0 64px;background:var(--off);background-image:radial-gradient(ellipse at 80% 0,#FFFFFF,transparent 60%);scroll-margin-top:80px}
-.ml-page .ml-hero::before{content:"";position:absolute;top:0;left:0;width:230px;height:70px;background:linear-gradient(165deg,var(--wine) 0 34%,#fff 34% 44%,var(--wine) 44% 52%,transparent 52%);opacity:.95;pointer-events:none}
-.ml-page .ml-hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.ml-page .ml-hero::before{content:"";position:absolute;z-index:3;top:0;left:0;width:230px;height:70px;background:linear-gradient(165deg,var(--wine) 0 34%,#fff 34% 44%,var(--wine) 44% 52%,transparent 52%);opacity:.95;pointer-events:none}
+.ml-page .ml-hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.ml-page .ml-hero__copy{align-self:center}
 .ml-page h1.ml-h1{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:800!important;font-size:clamp(36px,4.3cqi,58px)!important;line-height:1.06!important;letter-spacing:-.015em;color:var(--navy2)!important;margin:0 0 16px!important}
 .ml-page .ml-hero__sub{margin:0 0 12px;color:var(--navy2);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(19px,1.75cqi,24px);line-height:1.3}
 .ml-page .ml-hero__p{margin:0;font-size:18px;line-height:1.6;color:#3A4250;max-width:58ch}
-.ml-page .ml-hero__ph{position:relative;padding:18px 18px 22px 22px}
-.ml-page .ml-hero__ph::before{content:"";position:absolute;left:0;bottom:0;width:62%;height:70%;border-radius:22px;background:linear-gradient(135deg,var(--gold2),#B98A3A);transform:skewX(-6deg)}
-.ml-page .ml-hero__ph::after{content:"";position:absolute;right:0;top:0;width:46%;height:36%;border-radius:22px;background:linear-gradient(135deg,#E2BC72,var(--gold2));transform:skewX(-6deg)}
-.ml-page .ml-hero__frame{position:relative;z-index:1;aspect-ratio:4/3;border:8px solid #fff;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -26px rgba(12,41,64,.55)}
-.ml-page .ml-hero__frame picture,.ml-page .ml-hero__img{display:block;width:100%;height:100%;object-fit:cover}
+/* Tweaks 1: the photo runs to the right edge of the screen and the full height of the row; the gold frame peeks out left, top and bottom */
+.ml-page .ml-hero__ph{position:relative;z-index:1;display:flex;align-self:stretch;min-height:min(80vh,680px);margin-right:calc(-1 * (max(0px,(100cqw - 1240px) / 2) + 32px));padding:24px 0 24px 24px}
+.ml-page .ml-hero__ph::before{content:"";position:absolute;inset:0;border-radius:20px 0 0 20px;background:linear-gradient(135deg,var(--gold2),#B98A3A)}
+.ml-page .ml-hero__frame{position:relative;z-index:1;flex:1;min-width:0;min-height:320px;border:12px solid #fff;border-right:0;border-radius:18px 0 0 18px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -26px rgba(12,41,64,.55)}
+.ml-page .ml-hero__frame picture,.ml-page .ml-hero__img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .ml-page .ml-hfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
 .ml-page .ml-hfacts li{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px rgba(12,41,64,.05),0 12px 26px -18px rgba(12,41,64,.22)}
 .ml-page .ml-hfacts b{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;font-weight:800;color:var(--navy2);line-height:1.25;white-space:nowrap}
@@ -627,7 +638,7 @@ NG = r"""
 .ml-page .ml-more .ml-nw{white-space:nowrap}
 .ml-page .ml-more .ml-link svg{display:inline-block;vertical-align:-3px;margin-left:8px}
 /* §3 problems + §9 skills: tag, icon + copy, footer on shared rows */
-.ml-page .ml-pcs>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+.ml-page .ml-pcs>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
 .ml-page .ml-pc{padding:0;overflow:hidden}
 .ml-page .ml-pc__top{padding:20px 22px 0}
 .ml-page .ml-pc__b{display:flex;gap:16px;align-items:flex-start;padding:14px 22px 18px}
@@ -661,7 +672,11 @@ NG = r"""
 /* §5 catalogue (Columbia's directory) */
 .ml-page .ml-acc{display:flex;flex-direction:column;gap:12px}
 .ml-page .ml-area{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px rgba(12,41,64,.05);overflow:hidden}
-.ml-page .ml-area.is-open{background:#FBF2F3;border-color:#EFD3D7}
+/* Tweaks 1: the open area takes a tint of its own icon colour (8 %, border 20 %); closed rows stay white */
+.ml-page .ml-area.t-wine{--area-accent:#8E192A;--area-tint:#F6EDEE;--area-line:#E8D1D4}
+.ml-page .ml-area.t-teal{--area-accent:#1F6F72;--area-tint:#EDF3F4;--area-line:#D2E2E3}
+.ml-page .ml-area.t-gold{--area-accent:#B8862E;--area-tint:#F9F5EE;--area-line:#F1E6D5}
+.ml-page .ml-area.is-open{background:var(--area-tint);background:color-mix(in srgb,var(--area-accent) 8%,#fff);border-color:var(--area-line);border-color:color-mix(in srgb,var(--area-accent) 20%,#fff)}
 .ml-page .ml-area__h{margin:0!important;font-size:inherit!important}
 .ml-page .ml-area__bar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;padding:20px 24px;cursor:pointer;min-height:68px}
 .ml-page .ml-area__bar:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px;border-radius:14px}
@@ -682,11 +697,13 @@ NG = r"""
 .ml-page .ml-cc__go{display:flex;align-items:center;justify-content:space-between;margin:6px -18px 0;padding:11px 18px;border-top:1px solid var(--line);color:var(--teal);font-weight:700;font-size:14px;transition:background-color .2s ease}
 .ml-page .ml-cc:hover .ml-cc__go{background:#F1F7F7}
 /* §6 pathways */
-.ml-page .ml-paths>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
-.ml-page .ml-path{padding:0;overflow:hidden}
+.ml-page .ml-paths>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+.ml-page .ml-paths{align-items:stretch}
+.ml-page .ml-path{padding:0;overflow:hidden;height:100%}
+.ml-page .ml-path__top>div,.ml-page .ml-pc__b>div{flex:1;min-width:0}
 .ml-page .ml-path__top{display:flex;gap:16px;align-items:flex-start;padding:22px 22px 16px;border-bottom:1px solid var(--line)}
 .ml-page .ml-path__top h3{font-size:20px!important;margin:0 0 6px!important}
-.ml-page .ml-path__top p{font-size:14.5px}
+.ml-page .ml-path__top p{font-size:14.5px;--lh:1.55}
 .ml-page .ml-path ol{position:relative;display:flex;flex-direction:column;padding:8px 22px}
 .ml-page .ml-path ol::before{content:"";position:absolute;left:35px;top:28px;bottom:28px;width:2px;background:#EBD5D8}
 .ml-page .ml-path ol li{position:relative;display:flex;align-items:flex-start;gap:14px;padding:10px 0}
@@ -700,7 +717,7 @@ NG = r"""
 .ml-page .ml-legend{display:flex;align-items:center;gap:22px;margin-top:24px;padding:18px 24px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(12,41,64,.05)}
 .ml-page .ml-legend>b{flex:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:17px;color:var(--navy2)}
 .ml-page .ml-legend ul{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.ml-page .ml-legend li{display:flex;align-items:center;gap:12px;padding:0 18px;font-size:14px;line-height:1.4;color:#3A4250}
+.ml-page .ml-legend li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 18px;font-size:14px;line-height:1.4;color:#3A4250;--lh:1.4}
 .ml-page .ml-legend li+li{border-left:1px solid var(--line)}
 /* §7 compare */
 .ml-page .ml-cmp{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px rgba(12,41,64,.05);overflow:hidden}
@@ -712,24 +729,25 @@ NG = r"""
 .ml-page .ml-cmp thead th{background:var(--t);border-left:4px solid #fff;text-align:center;vertical-align:top;padding:18px 14px}
 .ml-page .ml-cmp thead th a{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--navy2);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16.5px;line-height:1.25}
 .ml-page .ml-cmp thead th a:hover span{text-decoration:underline}
-.ml-page .ml-cmp .ml-cmp__corner{background:#fff;border-bottom:1px solid var(--line)}
+.ml-page .ml-cmp .ml-cmp__corner{background:#EEF5F5;border-left:0;border-bottom:1px solid var(--line)}
+.ml-page .ml-cmp .ml-cmp__corner>span{display:flex;align-items:center;color:var(--navy2);font-weight:800;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15.5px;white-space:nowrap}
 .ml-page .ml-cmp td{border-left:4px solid #fff}
 .ml-page .ml-cmpcs{display:none}
 /* §8 journey */
-.ml-page .ml-jgrid{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.ml-page .ml-jgrid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:26px;align-items:stretch}
 .ml-page .ml-js{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:62px}
 .ml-page .ml-js::before{content:"";position:absolute;top:20px;left:10%;right:10%;height:2px;background:var(--gold2)}
-.ml-page .ml-js li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 14px 22px;border-radius:12px;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 18%,#fff);transition:transform .25s ease,box-shadow .25s ease}
+.ml-page .ml-js li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px 14px 22px;border-radius:12px;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 18%,#fff);transition:transform .25s ease,box-shadow .25s ease}
 .ml-page .ml-js li:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px color-mix(in srgb,var(--c) 55%,transparent)}
 .ml-page .ml-js__n{position:absolute;top:-62px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;box-shadow:0 0 0 5px var(--pt)}
 .ml-page .ml-js h3{font-size:18.5px!important;margin:4px 0 0!important}
 .ml-page .ml-js p{margin:0;font-size:14px;line-height:1.5;color:#3A4250}
-.ml-page .ml-outs{padding:22px 22px 18px}
-.ml-page .ml-outs__h{margin:0 0 10px!important;font-size:15px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)!important}
-.ml-page .ml-outs li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--ink)}
+.ml-page .ml-outs{display:flex;flex-direction:column;align-self:stretch;margin-top:62px;padding:16px 18px 14px}
+.ml-page .ml-outs__h{margin:0 0 4px!important;font-size:15px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)!important}
+.ml-page .ml-outs li{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink)}
 .ml-page .ml-outs li:last-child{border-bottom:0}
 .ml-page .ml-box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--teal);color:#fff}
-.ml-page .ml-note{margin:10px 0 0!important;font-size:13px!important;color:#6B7280!important}
+.ml-page .ml-note{margin:auto 0 0!important;padding-top:6px;font-size:12.5px!important;line-height:1.4!important;color:#6B7280!important}
 /* §10 applications */
 .ml-page .ml-app{flex-direction:column;padding:0;overflow:hidden}
 .ml-page .ml-app__h{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--t);border-bottom:1px solid color-mix(in srgb,var(--c) 18%,#fff)}
@@ -743,39 +761,55 @@ NG = r"""
 .ml-page .ml-loc{display:flex;flex-direction:column;gap:12px}
 .ml-page .ml-loc__h{display:flex;align-items:center;gap:14px}
 .ml-page .ml-loc__h h3{margin:0!important;font-size:17.5px!important}
-.ml-page .ml-locrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:26px}
+.ml-page #ml-local{padding:52px 0}
+.ml-page .ml-locgrid{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:32px;align-items:stretch}
+.ml-page .ml-locl{display:flex;flex-direction:column;gap:20px}
+.ml-page .ml-locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ml-page .ml-locs>li{display:flex}
 .ml-page .ml-locfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .ml-page .ml-fact{display:flex;align-items:center;gap:16px;margin:0!important;padding:22px;border-radius:14px;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 18%,#fff)}
 .ml-page .ml-fact span{display:flex;flex-direction:column;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;line-height:1.15;color:var(--navy2)}
 .ml-page .ml-fact b{font-size:46px;line-height:1;color:var(--c)}
-.ml-page .ml-map{position:relative;padding:8px 0}
-.ml-page .ml-map::after{content:"";position:absolute;right:0;bottom:-6px;width:58%;height:60px;border-radius:0 0 100% 0;border-bottom:5px solid var(--gold2);pointer-events:none}
-.ml-page .kti-map{max-width:600px}
+.ml-page .ml-map{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
+.ml-page .ml-map svg{display:block;width:100%;max-width:100%;height:auto}
+.ml-page .ml-map::after{content:"";display:block;width:80%;height:30px;margin-top:-12px;border-radius:0 0 50% 50%/0 0 100% 100%;border-bottom:5px solid var(--gold2);pointer-events:none}
 /* §12 delivery */
-.ml-page .ml-dgrid{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:26px;align-items:end}
-.ml-page .ml-ds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.ml-page .ml-dgrid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.ml-page .ml-ds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
 .ml-page .ml-ds li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 14px 20px;overflow:visible}
-.ml-page .ml-ds li+li::before{content:"";position:absolute;left:-19px;top:46px;width:10px;height:10px;border-top:3px solid var(--gold2);border-right:3px solid var(--gold2);transform:rotate(45deg)}
+.ml-page .ml-ds li+li::before{content:"";position:absolute;left:-17px;top:46px;width:10px;height:10px;border-top:3px solid var(--gold2);border-right:3px solid var(--gold2);transform:rotate(45deg)}
 .ml-page .ml-ds__h{display:grid;place-items:center;align-self:stretch;margin:0 -14px 6px;padding:18px 0;border-radius:12px 12px 0 0;background:var(--t)}
 .ml-page .ml-ds h3{font-size:18.5px!important;margin:0!important}
-.ml-page .ml-ds p{font-size:14px!important;color:#3A4250}
-.ml-page .ml-exp{padding:22px}
-.ml-page .ml-exp__h{margin:0 0 14px!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px!important;color:var(--navy2)!important}
-.ml-page .ml-exp .ml-ticks li{font-size:14.5px}
+.ml-page .ml-ds p{font-size:14px!important;color:#3A4250;--lh:1.5}
+.ml-page .ml-exp{align-self:stretch;padding:12px 18px}
+.ml-page .ml-exp__h{margin:0 0 6px!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:19px!important;line-height:1.2!important;color:var(--navy2)!important}
+.ml-page .ml-exp .ml-ticks{gap:4px}
+.ml-page .ml-exp .ml-ticks li{font-size:14px;line-height:1.35}
+.ml-page .ml-exp .ml-ticks svg{margin-top:0}
 /* §13 formats */
+/* Tweaks 1, Columbia's structure: dash eyebrow, the table as a card (tinted head, row hairlines only, grey delivery pills, one benefit
+   pill per row in the row's colour), the "at a glance" card, the band (kept) */
+.ml-page .ml-head--dash .ml-eye{display:flex;align-items:center;gap:10px}
+.ml-page .ml-head--dash .ml-eye::before{content:"";flex:none;width:28px;height:3px;border-radius:2px;background:var(--gold2)}
+.ml-page .ml-head--dash .ml-eye::after{display:none}
 .ml-page .ml-fmt{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px rgba(12,41,64,.05);overflow:hidden}
-.ml-page .ml-fmt table{width:100%;border-collapse:collapse;margin:0}
-.ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:13px 16px;text-align:left;vertical-align:middle;border:0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4;color:#3A4250;background:transparent}
-.ml-page .ml-fmt td+td,.ml-page .ml-fmt th+td,.ml-page .ml-fmt thead th+th{border-left:1px solid var(--line)}
-.ml-page .ml-fmt thead th{background:var(--pt);color:var(--navy2);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:15px}
+.ml-page .ml-fmt table{width:100%;border-collapse:collapse;margin:0;table-layout:fixed}
+.ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:18px;text-align:left;vertical-align:middle;border:0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45;color:#3A4250;background:transparent}
+.ml-page .ml-fmt thead th{padding:15px 18px;background:#EDF3F4;background:color-mix(in srgb,var(--teal) 9%,#fff);color:var(--navy2);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:15px}
 .ml-page .ml-fmt__th{display:flex;align-items:center;gap:10px}
-.ml-page .ml-fmt tbody th{white-space:nowrap}
 .ml-page .ml-fmt__f{display:flex;align-items:center;gap:12px;color:var(--navy2);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16px}
 .ml-page .ml-fmt tbody tr:last-child th,.ml-page .ml-fmt tbody tr:last-child td{border-bottom:0}
 .ml-page .ml-fmt tbody tr:hover th,.ml-page .ml-fmt tbody tr:hover td{background:#FBF9F9}
-.ml-page .ml-fmt td:nth-child(2){white-space:nowrap;color:var(--navy2);font-weight:600}
 .ml-page .ml-dl{display:flex;flex-wrap:wrap;gap:5px}
-.ml-page .ml-dl .ml-pill{text-transform:none;letter-spacing:0;font-size:12.5px;border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.ml-page .ml-dl span{padding:3px 10px;border-radius:999px;background:#F1F1F3;border:1px solid #E4E4E8;color:#4B5563;font-weight:600;font-size:12.5px;line-height:1.5}
+.ml-page .ml-kb{display:inline-block;padding:5px 12px;border-radius:12px;background:var(--t);color:color-mix(in srgb,var(--c) 78%,#000);font-weight:700;font-size:13.5px;line-height:1.4}
+.ml-page .ml-glance{display:grid;gap:18px;margin-top:24px;padding:22px 26px;border-radius:16px;background:#EDF3F4;background:color-mix(in srgb,var(--teal) 8%,#fff);border:1px solid #D2E2E3}
+.ml-page .ml-glance__h{display:flex;align-items:center;gap:12px;margin:0!important}
+.ml-page .ml-glance__h b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.25;color:var(--navy2)}
+.ml-page .ml-glance ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ml-page .ml-glance li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:#2A303B;--lh:1.45}
+.ml-page .ml-glance li+li{padding-left:18px;border-left:1px solid #C9DCDD}
+.ml-page #ml-formats .ml-band{margin-top:24px}
 /* §14 custom */
 .ml-page .ml-std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .ml-page .ml-list{padding:0;overflow:hidden}
@@ -785,10 +819,10 @@ NG = r"""
 .ml-page .ml-list .ml-ticks li{font-size:15.5px}
 .ml-page .ml-list .ml-ticks svg{color:var(--c)}
 .ml-page .ml-list .ml-ticks span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ml-page .ml-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:22px}
+.ml-page .ml-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:22px;align-items:stretch}
 .ml-page .ml-five li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 14px}
 .ml-page .ml-five b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--navy2);margin-top:4px}
-.ml-page .ml-five span{font-size:14px;line-height:1.4;color:#3A4250}
+.ml-page .ml-five span{font-size:14px;line-height:1.4;color:#3A4250;--lh:1.4}
 /* §15 facilitators */
 .ml-page .ml-fac{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 14px}
 .ml-page .ml-fac h3{font-size:17px!important;margin:4px 0 0!important}
@@ -820,11 +854,15 @@ NG = r"""
 .ml-page .ml-ins p{font-size:14.5px}
 /* §19 related */
 .ml-page .ml-rels>li>a{display:flex;width:100%}
-.ml-page a.ml-rel{display:flex;gap:16px;align-items:flex-start;color:inherit}
+/* Tweaks 1: the card is a column (content, then the link at its foot), low-opacity rings in its own tone top right */
+.ml-page a.ml-rel{position:relative;overflow:hidden;display:flex;flex-direction:column;height:100%;color:inherit}
+.ml-page .ml-rel__art{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0;color:var(--c)}
+.ml-page .ml-rel__art svg{position:absolute;top:0;right:0;width:150px;height:150px;opacity:.13}
+.ml-page .ml-rel__c{position:relative;z-index:1;flex:1;display:flex;gap:16px;align-items:flex-start}
 .ml-page .ml-rel__b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .ml-page .ml-rel b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--navy2);line-height:1.3}
 .ml-page .ml-rel small{font-size:14.5px;line-height:1.5;color:var(--mut)}
-.ml-page .ml-rel .ml-go{margin-top:6px;font-size:14.5px}
+.ml-page .ml-rel .ml-go{position:relative;z-index:1;align-self:flex-start;margin:auto 0 0 64px;padding-top:12px;font-size:14.5px}
 .ml-page .ml-rel:hover .ml-go{color:var(--navy2)}
 /* §20 FAQ */
 .ml-page .ml-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;align-items:start}
@@ -861,24 +899,31 @@ NG = r"""
 .ml-page .ml-kmap .km-land{fill:#FFFFFF;stroke:var(--navy);stroke-width:1.6}
 .ml-page .ml-kmap .km-label{font-size:12px;font-weight:700}
 .ml-page .ml-kmap .km-r1{--km:var(--wine)}.ml-page .ml-kmap .km-r2,.ml-page .ml-kmap .km-r3,.ml-page .ml-kmap .km-r4,.ml-page .ml-kmap .km-r5{--km:var(--teal)}
+/* Tweaks 1: one-line titles (the script steps the size down 10 % before the ellipsis is used) and clamped lines with a fixed
+   height (the full text stays in the HTML) */
+.ml-page h3.ml-t1{--fs:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs)!important}
+.ml-page .ml-path__top h3.ml-t1{--fs:20px}
+.ml-page h3.ml-t1.is-fit{font-size:calc(var(--fs) * .9)!important}
+.ml-page h3.ml-t1.is-fit2{font-size:calc(var(--fs) * .8)!important}
+.ml-page .ml-d2,.ml-page .ml-d3{display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden;line-height:var(--lh,1.5)!important}
+.ml-page .ml-d2{-webkit-line-clamp:2;line-clamp:2;min-height:calc(2em * var(--lh,1.5))}
+.ml-page .ml-d3{-webkit-line-clamp:3;line-clamp:3;min-height:calc(3em * var(--lh,1.5))}
 /* widths */
 @container (max-width:1180px){
  .ml-page .ml-ccs,.ml-page .ml-g5{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ml-page .ml-g6,.ml-page .ml-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ml-page .ml-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-page .ml-what,.ml-page .ml-jgrid,.ml-page .ml-dgrid{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-outs{margin-top:0}
  .ml-page .ml-hfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ml-page .ml-band__t{padding-left:9%}
  .ml-page .ml-pc__l b,.ml-page .ml-app .ml-ticks span,.ml-page .ml-list .ml-ticks span,.ml-page .ml-rel b{white-space:normal;overflow:visible;text-overflow:clip}
  .ml-page .ml-pc__b p,.ml-page .ml-fc__d,.ml-page .ml-cc small{display:block;-webkit-line-clamp:unset;overflow:visible}
- .ml-page .ml-legend{flex-direction:column;align-items:flex-start;gap:12px}
- .ml-page .ml-legend ul{width:100%}
- .ml-page .ml-legend li:first-child{padding-left:0}
 }
 @container (max-width:1000px){
  .ml-page .ml-g3,.ml-page .ml-cmpcs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-page .ml-hero__grid{grid-template-columns:minmax(0,1fr);gap:30px}
- .ml-page .ml-hero__ph{max-width:620px}
+ .ml-page .ml-hero__ph{min-height:0}
+ .ml-page .ml-hero__frame{aspect-ratio:16/9;min-height:0}
  .ml-page .ml-cmp{display:none}
  .ml-page .ml-cmpcs{display:grid;gap:18px}
  .ml-page .ml-cmpc{padding:0;overflow:hidden}
@@ -892,11 +937,14 @@ NG = r"""
  .ml-page .ml-js::before{display:none}
  .ml-page .ml-ds{row-gap:24px}
  .ml-page .ml-ds li:nth-child(4)::before{display:none}
- .ml-page .ml-locrow{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-locgrid{grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-map{max-width:620px;width:100%;justify-self:center}
  .ml-page .ml-five{grid-template-columns:repeat(3,minmax(0,1fr))}
- .ml-page .ml-legend ul{grid-template-columns:minmax(0,1fr);gap:10px}
- .ml-page .ml-legend li{padding:0;border-left:0!important}
- .ml-page .ml-fmt th:nth-child(4),.ml-page .ml-fmt td:nth-child(4){display:none}
+ .ml-page .ml-fmt{overflow-x:auto}
+ .ml-page .ml-fmt table{min-width:720px}
+ .ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:12px;font-size:14px}
+ .ml-page .ml-glance ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+ .ml-page .ml-glance li:nth-child(3){padding-left:0;border-left:0}
  .ml-page .ml-svc{grid-template-columns:repeat(2,auto);row-gap:14px}
  .ml-page .ml-svc li:nth-child(3){border-left:0}
 }
@@ -915,8 +963,7 @@ NG = r"""
  .ml-page .ml-hfacts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
  .ml-page .ml-hfacts b,.ml-page .ml-hfacts small{white-space:normal}
  .ml-page .ml-btns .ml-btn{width:100%}
- .ml-page .ml-band{flex-direction:column;align-items:flex-start;padding:22px 20px;background:radial-gradient(ellipse at 100% 0,#134A6E,transparent 60%),var(--navy);border-top:4px solid var(--gold2)}
- .ml-page .ml-band__t{padding-left:0}
+ .ml-page .ml-band{flex-direction:column;align-items:flex-start;padding:22px 20px}
  .ml-page .ml-band .ml-btn{width:100%}
  .ml-page .ml-js{grid-template-columns:minmax(0,1fr);row-gap:14px;padding-top:0}
  .ml-page .ml-js li{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;column-gap:14px;padding:16px}
@@ -930,11 +977,17 @@ NG = r"""
  .ml-page .ml-ds__h{align-self:stretch;margin:0;padding:12px;border-radius:12px 0 12px 0}
  .ml-page .ml-ds li h3{align-self:center}
  .ml-page .ml-ds li p{flex-basis:100%;padding-left:16px}
- .ml-page .ml-fmt thead{display:none}
- .ml-page .ml-fmt tr{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px;border-bottom:1px solid var(--line)}
- .ml-page .ml-fmt tbody tr:last-child{border-bottom:0}
- .ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:0;border:0!important;white-space:normal!important}
- .ml-page .ml-fmt th:nth-child(4),.ml-page .ml-fmt td:nth-child(4){display:block}
+ .ml-page .ml-fmt{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+ .ml-page .ml-fmt table,.ml-page .ml-fmt tbody,.ml-page .ml-fmt tr,.ml-page .ml-fmt th,.ml-page .ml-fmt td{display:block;min-width:0}
+ .ml-page .ml-fmt colgroup,.ml-page .ml-fmt thead{display:none}
+ .ml-page .ml-fmt tbody{display:grid;gap:12px}
+ .ml-page .ml-fmt tr{padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px rgba(12,41,64,.05)}
+ .ml-page .ml-fmt th,.ml-page .ml-fmt td{padding:10px 0 0;border:0!important;background:transparent!important}
+ .ml-page .ml-fmt th{padding:0 0 2px}
+ .ml-page .ml-fmt td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+ .ml-page .ml-glance{padding:20px}
+ .ml-page .ml-glance ul{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ml-page .ml-glance li+li{padding-left:0;border-left:0}
  .ml-page .ml-faq__a{padding-left:20px}
  .ml-page .ml-rrow{gap:14px}
  .ml-page .ml-rrow::before,.ml-page .ml-rrow::after{flex-basis:30px}
@@ -947,10 +1000,17 @@ NG = r"""
  .ml-page .ml-svc{grid-template-columns:minmax(0,1fr);justify-content:start;text-align:left}
  .ml-page .ml-svc li{padding:0}
  .ml-page .ml-svc li+li{border-left:0}
- .ml-page .ml-legend{padding:16px}
+ .ml-page .ml-legend{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+ .ml-page .ml-legend ul{width:100%;grid-template-columns:minmax(0,1fr);gap:12px}
+ .ml-page .ml-legend li{padding:0;border-left:0!important}
  .ml-page .ml-area__n small{display:none}
  .ml-page .ml-area__p{padding:4px 12px 14px}
- .ml-page .ml-map::after{display:none}
+ .ml-page #ml-local{padding:40px 0}
+ .ml-page .ml-locgrid{gap:18px}
+ .ml-page .ml-locl{display:contents}
+ .ml-page .ml-locs{order:1;grid-template-columns:minmax(0,1fr)}
+ .ml-page .ml-map{order:2;max-width:none}
+ .ml-page .ml-locfacts{order:3}
 }
 @container (max-width:480px){
  .ml-page .ml-g6,.ml-page .ml-facts,.ml-page .ml-five,.ml-page .ml-locfacts{grid-template-columns:minmax(0,1fr)}
@@ -974,6 +1034,10 @@ root.addEventListener('click',function(e){var a=e.target.closest('a[href^="#ml-"
  e.preventDefault();var y=t.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});});
 /* FAQ: closed on load, one open at a time */
 var faqs=root.querySelectorAll('details.ml-faq');faqs.forEach(function(d){d.open=false;d.addEventListener('toggle',function(){if(d.open)faqs.forEach(function(o){if(o!==d&&o.open)o.open=false;});});});
+/* one-line titles: 10% smaller when the title does not fit (20% on narrow phones), the ellipsis only after that */
+function over(e){return e.scrollWidth>e.clientWidth;}
+function fit(){root.querySelectorAll('.ml-t1').forEach(function(e){e.classList.remove('is-fit','is-fit2');if(over(e)){e.classList.add('is-fit');if(over(e)&&root.offsetWidth<=480)e.classList.add('is-fit2');}});}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,1500);setTimeout(fit,3500);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit);}
 /* catalogue accordion: first open, one at a time */
 var areas=[].slice.call(root.querySelectorAll('.ml-area'));
 areas.forEach(function(li){var b=li.querySelector('.ml-area__bar'),p=li.querySelector('.ml-area__p');
