@@ -1,0 +1,8 @@
+# Malaysia · Lunch mother page · audit log
+
+One row per action. `P` = `countries/Malaysia/motherpages-lunch/`.
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-12-17 | 0 | Product part (session *MP Lunch Talks · 1 Intake*, sidebar section Malaysia): mock-ups from `~/Downloads/Malaysia Mother Pages Lunch/` (2) → `templates/`, sliced (7 slices); kti-browser 2026-12-17a already on the site; live hub 258 read (`/lunch-talk-in-malaysia/`, Elementor, 232 talks, 2 WPForms 268 / 270, 84 revisions); draft slug free; `talk-catalogue.md` 232 talks in 17 areas (Columbia's checked areas as Belgium used them, row by row; Health tidied, one stray quote removed); lunch form **32883** "Lunch Talks Hub Enquiry (Malaysia)" (Columbia's 12858 localised, `check-form.py` OK; `kti.formImport` timed out before the popup, imported by hand in the same popup; re-export data identical, sha 0082a591bf28d89a); `new-country.py check` exit 0 | form 32883 added (on no page) |
+| 2 | 2026-12-17 | 1 | Live hub 258 backed up → `live-page.json` (REST, context edit; file sha d63480fe6613a32f; rawSha b8a0b11507c362ce); catalogue = the backup's 232 talk links; all 232 answer 200 with content, no redirects (fetched signed out from the site's own page, no cache, 4 at a time; curl from here answers 406); palette sampled (`pick-colours.py` + crops) → `DESIGN.md` (the mock-ups' deep green-black serif, navy buttons, deep green panels, pale mint pill, gold, warm off-white; the user's 5 rules; side card = Columbia's photo card); `section-map.md` with SEO and 11 open questions; stand-ins 32850 / 28756 / 32854 | nothing |

@@ -97,3 +97,31 @@ otherwise; note any other answer here with its date.
 - 2026-12-17: job started with `/motherpages-leadership Malaysia` (user): mock-ups in `~/Downloads/Malaysia Mother Pages Leadership` (7 images → `motherpages-leadership/templates/template-1…7.png`); *"The 'Browse all courses' directory or library should follow Columbia's Mother Pages (Leadership)"*; *"Any bottom headers that have a text and button in a section, as an example: Not sure which course is right? Get a recommendation, should be a card band."*; *"Any card grids that have an image banner should be replaced with an SVG icon banner."*
 
 ---
+
+---
+
+# Lunch Mother Page
+| Field | Value |
+|---|---|
+| Status | intake 2026-12-17 (section map written, waiting for approval) |
+| Page title (= H1) | Lunch & Learn Talks in Malaysia |
+| Live page URL | https://malaysia.knowlesti.com/lunch-talk-in-malaysia/ (singular slug; `/lunch-talks-in-malaysia/` is 404) |
+| Live post ID | **258** (publish, title "Lunch Talks", template default, parent 0, no featured image, modified 2025-09-02, 84 revisions, rawSha `b8a0b11507c362ce`; Yoast title, description, keyphrase empty; read 2026-12-17); never edited until the user says "push to live" |
+| Live page builder | Elementor (2026-12-17): a "Top 33" download block and a contact block on **WPForms 268 / 270**, the hub's text (60-90 minutes, "60 minutes long … 2 hours, 3 hours and even 4 hours", 34 cities, +65 6714 6663, contact@knowlesti.my, "less than 1 working day"), one A–Z list of 232 talks with prices; Astra meta set. Backup: `motherpages-lunch/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `d63480fe6613a32f`) |
+| Draft slug | lunch-talks-in-malaysia-draft (free: no page in any status, 2026-12-17) |
+| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
+| Draft edit URL | https://malaysia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
+| Draft preview URL | https://malaysia.knowlesti.com/?page_id=<ID>&preview=true |
+| Pushed to live | ← date and sha, when the user says "push to live" |
+| Enquiry form ID | **32883** "Lunch Talks Hub Enquiry (Malaysia)" (2026-12-17, Stage 0 N6): Malaysia has no leadership form (leadership Enquiry form ID none), so the newest lunch hub form of another domain, Columbia 12858 as re-exported (`shared/tools/.bridge/form-co-lunch-reexport.json`), localised → `form-my-lunch.json`: name, slug `lunch-talks-hub-enquiry-malaysia`, subject *Lunch Talk Enquiry (Malaysia)*, Contact Number `my`, from Knowles Training Institute Malaysia · it@ssgc.group, to contact@knowlesti.sg, the email's navy `#0B2A48` → `#10324E`; fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup (`kti.formImport` gave up before the slow popup opened; the same steps by hand); the re-export matches the import (data identical, file sha 0082a591bf28d89a, `form-my-lunch-reexport.json`). On no page yet. reCAPTCHA keys: not checked yet (Stage 2) |
+| Talks and areas | **232** on the live hub 258, every link 200 with content, no redirects (2026-12-17); the same talk set as Belgium and Columbia, Columbia's checked 17 areas (Qatar's 17: user rule, job command) used row by row → `motherpages-lunch/talk-catalogue.md`; one name tidied (Health, the hub's "(Updated 2019)"), one stray quote removed (Preventing Sexual Harassment in the Workplace); URLs with the trailing slash |
+| Theme | **the mock-ups' own look** (product default 2): a heavy serif (U31 at Stage 2) + Inter, ink `#0A2B25`, navy buttons `#10324E`, deep green `#07443B` panels, pale mint pill `#C0E4D2`, gold tagline `#C07E24` and rules `#E2AE4A`, warm off-white page `#FBFAF8`, sand bands, five-colour area icons → `motherpages-lunch/DESIGN.md`. Shares the deep green, gold and a serif with the leadership draft 32867 (gold buttons, deep green hero): section map question 6 |
+| Final images | |
+| Featured image · Yoast | |
+| Map | none (the lunch mock-ups show no map, 2026-12-17) |
+
+Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
+otherwise; note any other answer here with its date.
+- 2026-12-17: job started with `/motherpages-lunch Malaysia` (user): the mock-ups are in `~/Downloads/Malaysia Mother Pages Lunch` (2 images → `templates/template-1…2.png`); *"The category icons and its number of icons follow Qatar's Mother Pages (Lunch), where it must be in its own section. Beautify the icons."*; *"The 'All Lunch & Learn Topics' directory or library should follow Columbia's Mother Pages (Lunch)"*; *"The section facts strip below the Explore Customised Corporate Training button in the mock-ups will be replaced by Columbia's At a Glance section."*; *"The mock-up's enquiry form should look like Columbia's same as its side card, but you may choose the side card from different variations of these domains: Qatar, Columbia, Greece, or Portugal"* (picked: Columbia's photo card, `motherpages-lunch/DESIGN.md`); *"Any card grids that have an image banner should be replaced with an SVG icon banner."*
+
+---
