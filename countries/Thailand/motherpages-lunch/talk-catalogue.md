@@ -277,7 +277,7 @@ Key compliance · Chip "Compliance"
 | Business Ethics | `/business-ethics-lunch-talk-in-thailand/` | USD 679.97 (was 1299.97) |  |
 | Civility in the Workplace | `/civility-in-the-workplace-lunch-talk-in-thailand/` | USD 679.97 (was 1299.97) | Civility In The Workplace Lunch Talk in Thailand |
 | Cyber Security | `/cyber-security-lunch-talk-in-thailand/` | USD 1019.96 (was 1899.97) |  |
-| Preventing Sexual Harassment in the Workplace” | `/preventing-sexual-harassment-in-the-workplace-corporate-lunch-talk-in-thailand/` | USD 679.97 (was 2499.97) | “Preventing Sexual Harassment In The Workplace” Corporate Lunch Talk in Thailand |
+| Preventing Sexual Harassment in the Workplace | `/preventing-sexual-harassment-in-the-workplace-corporate-lunch-talk-in-thailand/` | USD 679.97 (was 2499.97) | “Preventing Sexual Harassment In The Workplace” Corporate Lunch Talk in Thailand |
 | Safety in the Workplace | `/safety-in-the-workplace-lunch-talk-in-thailand/` | USD 679.97 (was 1299.97) | Safety In The Workplace Lunch Talk in Thailand |
 | Universal Safety Practices | `/universal-safety-practices-lunch-talk-in-thailand/` | USD 679.97 (was 1899.97) |  |
 | Workplace Harassment | `/workplace-harassment-lunch-talk-in-thailand/` | USD 679.97 (was 1299.97) |  |
