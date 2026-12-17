@@ -276,7 +276,7 @@ Key compliance · Chip "Compliance"
 | Business Ethics | `/business-ethics-lunch-talk-in-belgium/` | USD 679.97 (was 1299.97) |  |
 | Civility in the Workplace | `/civility-in-the-workplace-lunch-talk-in-belgium/` | USD 679.97 (was 1299.97) | Civility In The Workplace Lunch Talk in Belgium |
 | Cyber Security | `/cyber-security-lunch-talk-in-belgium/` | USD 1,019.96 (was 1899.97) |  |
-| Preventing Sexual Harassment in the Workplace” | `/preventing-sexual-harassment-in-the-workplace-corporate-lunch-talk-in-belgium/` | USD 1,019.96 (was 2499.97) | “Preventing Sexual Harassment In The Workplace” Corporate Lunch Talk in Belgium |
+| Preventing Sexual Harassment in the Workplace | `/preventing-sexual-harassment-in-the-workplace-corporate-lunch-talk-in-belgium/` | USD 1,019.96 (was 2499.97) | “Preventing Sexual Harassment In The Workplace” Corporate Lunch Talk in Belgium |
 | Safety in the Workplace | `/safety-in-the-workplace-lunch-talk-in-belgium/` | USD 679.97 (was 1299.97) | Safety In The Workplace Lunch Talk in Belgium |
 | Universal Safety Practices | `/universal-safety-practices-lunch-talk-in-belgium/` | USD 679.97 (was 1899.97) |  |
 | Workplace Harassment | `/workplace-harassment-lunch-talk-in-belgium/` | USD 679.97 (was 1299.97) |  |

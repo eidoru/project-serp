@@ -89,3 +89,21 @@ Touch pale sky. Cards inside keep 14–16px corners.
 Qatar's 17 (rule 1), one per catalogue area, Columbia's checked rows: Leadership 16 · Communication 17 · Feedback 8 ·
 Networking 21 · Productivity 18 · Learning 25 · Mindset 19 · Well-being 19 · HR & Workplace 24 · Project Management 18 ·
 Sales 11 · Compliance 9 · Creativity 8 · Technology 4 · AI & Digital 6 · Customer Service 6 · Finance 3. 232 in all.
+
+## As built (Stage 2, 2026-12-17, draft 14697)
+- **Columbia's signed-off page converted** (`from-columbia.py`: live 595 as saved, sha a000f424067e5b82): Columbia's
+  stylesheet and script with a colour map to the palette above (Columbia green → blue `#1F6FB2`, amber → gold `#D1952B`,
+  sand bands → pale sky, tints recomputed) and **Belgium's layer** at the end of the style block (`/* ===== Belgium`).
+- **Hero:** Columbia's (photo to the right edge, fading left and at the foot); the gold pill with deep navy text; a thin
+  gold curve (`svg.mlt-hcurve`) on the photo's faded left edge, right of the intro (hidden on phones).
+- **Category icons:** `section#mlt-areas` of its own, pale sky gradient, a 3px navy-and-gold rule on top; Qatar's 17
+  glyphs (kti_cardart) in the AREAS colours as Columbia's squircle tiles; each sets the library's area.
+- **Library:** Columbia's (Qatar's family catalogue) on the page colour; banners blue / navy / gold on pale sky `#E2F1FB`
+  or warm `#F8F5F0`; the H2 count in `#8A5A0E`. Report filters: `{buttons: '.mlt-lvM__chips button', items: '.mlt-lvM__grid > li'}`.
+- **Help cards:** warm `#F8F5F0` band, three white cards (`ul.mlt-h3c`: a 84px Style D icon in a tint disc on top,
+  blue magnifier · coral calendar · green people, gold sparks; centred H3, two lines, a navy "go" line; all three open
+  Get in Touch), the centred navy button to the Customized page under them.
+- **At a Glance:** Columbia's (navy band, BG-02 the Gravensteen, six facts, four glass steps), recoloured.
+- **Get in Touch:** Columbia's form card (form 14696) + Qatar's side card (`aside.mlt-sd`: navy head with the gold-edged
+  reply pill, three contact tiles, gold numbered steps, the motto on a pale gold strip; the body's gaps shared evenly).
+

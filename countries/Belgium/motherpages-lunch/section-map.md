@@ -1,6 +1,6 @@
 # Belgium · Lunch mother page · section map
 
-Approved: ← the user's answer (next session's command)
+Approved: 2026-12-17 (user: "section map approved; defaults for the 9 open questions")
 
 Stage 1, 2026-12-17 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`,
 `template-2.png`, slices in `templates/sections/`): the checklist's six parts, as Portugal, Mauritius, Czech Republic,

@@ -104,15 +104,15 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-17 (Stage 0 done, section map written; waiting for the approval) |
+| Status | built 2026-12-17 (draft) |
 | Page title (= H1) | Lunch & Learn Talks in Belgium |
 | Live page URL | https://belgium.knowlesti.com/lunch-talks-in-belgium/ |
 | Live post ID | **410** (publish, title "Lunch Talks", slug lunch-talks-in-belgium, template default, modified 2024-05-28, **147 revisions**, rawSha `e8dcfc681d802ff5`; Yoast title, description, keyphrase and breadcrumb empty; read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): heading, text, image, spacer and 2 WPForms widgets (forms **431**, **438**); one A–Z list of 232 talks with prices, the hub's facts (60-90 minutes, "60 minutes long … 2 hours, 3 hours and even 4 hours", 25 cities, +65 6714 6663). Backup: `motherpages-lunch/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `3f5a550410223116`) |
 | Draft slug | lunch-talks-in-belgium-draft (free: no page in any status, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://belgium.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://belgium.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **14697** (draft, created 2026-12-17 by `kti.elCreate`, Astra meta from 410, template `elementor_header_footer`; Yoast title, description, keyphrase, breadcrumb set by `kti.seoMeta`) |
+| Draft edit URL | https://belgium.knowlesti.com/wp-admin/post.php?post=14697&action=edit |
+| Draft preview URL | https://belgium.knowlesti.com/?page_id=14697&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **14696** "Lunch Talks Hub Enquiry (Belgium)" (2026-12-17, Stage 0 N6): Belgium has no leadership form (leadership Enquiry form ID none), so the newest lunch hub form of another domain, Columbia 12858 as re-exported (`shared/tools/.bridge/form-co-lunch-reexport.json`), localised → `form-be-lunch.json`: name, slug `lunch-talks-hub-enquiry-belgium`, subject *Lunch Talk Enquiry (Belgium)*, Contact Number `be`, from Knowles Training Institute Belgium · it@ssgc.group, to contact@knowlesti.sg, the email's navy `#0B2A48` → `#0D375D`; fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup (`kti.formImport` gave up before the slow popup opened; the same steps by hand); the re-export is byte-identical (sha 99e685d515d0299e, `form-be-lunch-reexport.json`). "Hub" because form 13671 "Lunch Talks Enquiry in Belgium" serves the talk pages. On no page yet |
 | Talks and areas | **232 talks in 17 areas** (2026-12-17, Stage 0): the same talk set as Columbia, Greece, Czech Republic, Mauritius and Portugal, so Columbia's checked 17 areas (Qatar's 17: user rule, job command) are used row by row → `motherpages-lunch/talk-catalogue.md`; 6 names tidied (5 with "Japan" in the hub's link text, "Health (Updated 2019)"); the backup's 232 links, one hub link fixed (Empathy Skills → an Excel file on the hub; the real page `/empathy-skills-lunch-talk-in-belgium/`); URLs with the trailing slash |
@@ -124,5 +124,6 @@ otherwise; note any other answer here with its date.
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
 - 2026-12-17: job started with `/motherpages-lunch Belgium` (user): the mock-ups are in `~/Downloads/Belgium Mother Pages Lunch` (2 images → `templates/template-1…2.png`); *"The category icons and its number of icons follow Qatar's Mother Pages (Lunch), where it must be in its own section. Beautify the icons."*; *"The 'All Lunch & Learn Topics' directory or library should follow Columbia's Mother Pages (Lunch)"*; *"The section facts strip below the Explore Customised Corporate Training button in the mock-ups will be replaced by Columbia's At a Glance section."*; *"The mock-up's enquiry form should look like Columbia's same as its side card, but you may choose the side card from different variations of these domains: Qatar, Columbia, Greece, or Portugal"* (picked: Qatar's, `motherpages-lunch/DESIGN.md`); *"Any card grids that have an image banner should be replaced with an SVG icon banner."*
+- 2026-12-17: `/motherpages-lunch Belgium — section map approved; defaults for the 9 open questions` (user): Qatar's side card, H1 "Lunch & Learn Talks in Belgium", the published facts, form 14696, no badges, the mock-ups' navy and gold, Request a Proposal, no FAQ / map / prices, stand-ins 13742 / 13743. Built as Columbia's signed-off page (live 595) converted (`motherpages-lunch/from-columbia.py`).
 
 ---
