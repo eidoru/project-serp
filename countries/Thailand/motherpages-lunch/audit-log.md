@@ -1,0 +1,8 @@
+# Thailand · Lunch mother page · audit log
+
+One row per action. `P` = `countries/Thailand/motherpages-lunch/`.
+
+| # | Date | Stage | What | Website |
+|---|---|---|---|---|
+| 1 | 2026-12-17 | 0 | Product part (session *MP Lunch Talks · 1 Intake*, sidebar section Thailand): mock-ups from `~/Downloads/Thailand Mother Pages Lunch/` (2) → `templates/`, sliced (8 slices; template 1 cut at 436 / 640 / 1133); kti-browser updated 2026-12-14a → 2026-12-17a through the bridge (the shared bridge on 8765); live hub 161 read (Elementor, 232 talks, WPForms 170 / 172, 163 revisions); draft slug free; `talk-catalogue.md` 232 talks in 17 areas (the same set as Belgium: Columbia's checked areas row by row; one name tidied; 112 trailing slashes added); Forminator now installed (by the user), reCAPTCHA v2 key set; lunch form **19405** "Lunch Talks Hub Enquiry (Thailand)" (Belgium's 14696 localised, `check-form.py` OK, re-export byte-identical, sha fdd996b8b73f661a); `new-country.py check` exit 0 | form 19405 added (on no page) |
+| 2 | 2026-12-17 | 1 | Live hub 161 backed up → `live-page.json` (file sha 03eac9f65f1f2805; rawSha f917f9ae125a1bd1); catalogue = the hub's 232 links; all 232 answer 200 with content (each page over 100 KB, its title the talk's), no redirects (curl signed out, one at a time, 2026-12-17); palette sampled (`pick-colours.py` + crops) → `DESIGN.md` (the mock-ups' teal-navy / mint pill / amber / gold / pale aqua, Plus Jakarta Sans + Inter; the user's 5 rules; side card = Columbia's); `section-map.md` with SEO and 10 open questions; stand-ins 16470 / 16309 / 16284 | nothing |
