@@ -21,3 +21,13 @@ Asked: "Sweep the page in mobile and check for any issues or misaligned elements
 full width; three eyebrows shortened and every wrapped eyebrow's bar on its first line; §18 empty line under one-line
 titles; §17 facts icons matched to their labels. Left as is: the hero eyebrow and a few others wrap at 320px (bar on the
 first line now); the category chip row scrolls sideways by design.
+
+## All mother pages · Tweaks 1 (2026-12-17, live 58 25bf350ffc989360 → 65b351095b5517a7)
+User: Columbia → Colombia on every mother page, the slugs too, redirects from the old URLs, the footer's
+columbia.knowlesti.com link kept (the leadership page's review-notes quote it in full).
+- Text: every "Columbia" → "Colombia" (7: the H1, the related-row titles and the leadership link text, 3 CSS comments);
+  the 3 links to the other two hubs → their new slugs. Host (327) and course slugs (309 links) unchanged.
+- Slug `corporate-training-courses-in-colombia`; title "Corporate Courses" kept; Yoast title, breadcrumb, description and
+  keyphrase with Colombia.
+- Redirect: 301 `/corporate-training-courses-in-columbia/` → `/…-in-colombia/` (Redirection id 5, query passed on).
+- Checked logged out as the leadership page (301 → 200, title, canonical, footer link).

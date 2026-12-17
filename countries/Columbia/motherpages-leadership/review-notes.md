@@ -62,3 +62,18 @@ Details per round: `audit-log.md` rows 5–10.
 - Every Elementor page (Tweaks 7): the HTML widget's `width:100%` → `LEADERSHIP-PAGE.md` → Saving on an Elementor site, and `shared/tools/kti_starter.py`.
 - Not done: refreshing the product starter from this builder (`LEADERSHIP-PAGE.md` → Stage 2: "after a later country's
   sign-off, refresh the starter from its builder if its tweaks should reach every country"); waits for the user's word.
+
+## All mother pages · Tweaks 1 (2026-12-17, live 8495 1ec8d696f3db5b53 → c63ab757819e7cd2)
+User: *"The entire project refers to Colombia as "Columbia" when it should be "Colombia" … replace any instances of
+Columbia to Colombia … Replace the URL slug as well … redirect to our new URL slug the web pages that still use the old
+URL slug … the website link under Contact Us is still "columbia.knowlesti.com"."*
+- Text: every "Columbia" → "Colombia" (2: the H1, a CSS comment); the 7 links to the other two hubs → their new slugs.
+  The `columbia.knowlesti.com` host (93) and the course pages' own `…-in-columbia/` slugs (78 links; those pages keep
+  their slugs) are unchanged. `kti.edit` + `kti.elFlush`.
+- Title "Leadership Training Courses in Colombia"; slug `leadership-training-courses-in-colombia` (REST; content sha
+  unchanged); Yoast title "Leadership Training Courses in Colombia - Knowles Training Institute Colombia" (was the site
+  default, which prints the site name "…Columbia"), description and keyphrase with Colombia (`kti.seoMeta`).
+- Redirect: Redirection 301 `/leadership-training-courses-in-columbia/` → `/…-in-colombia/` (id 4, query passed on).
+- Checked logged out: old URL (with and without slash or a query) → 301 → 200; `<title>` and canonical new; the site
+  footer's Contact Us link still reads columbia.knowlesti.com. Left: the site name "Knowles Training Institute Columbia"
+  (Settings → General) in the feed links and Yoast schema: the user's call.

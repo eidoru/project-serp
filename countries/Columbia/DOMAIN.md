@@ -37,9 +37,9 @@ Model: `countries/Pakistan/DOMAIN.md`.
 ## URLs
 | Page | URL (post ID, status) |
 |---|---|
-| Corporate training courses hub | https://columbia.knowlesti.com/corporate-training-courses-in-columbia/ (**58**, publish, title "Corporate Courses"; the menu's Corporate Courses) (2026-12-16) |
+| Corporate training courses hub | https://columbia.knowlesti.com/corporate-training-courses-in-colombia/ (**58**, slug *colombia* since 2026-12-17, the old `/…-in-columbia/` 301s here; publish, title "Corporate Courses"; the menu's Corporate Courses) (2026-12-16) |
 | Customized page | https://columbia.knowlesti.com/customized-corporate-training-in-colombia/ (**9758**, publish, title "Customized Corporate Training in Colombia", slug spelled *colombia*; Forminator **9802**; modified 2026-12-01: already rebuilt, outside this project's files) (2026-12-16) |
-| Lunch talks hub | https://columbia.knowlesti.com/lunch-talks-in-columbia/ (**595**, publish, title "Lunch Talks") (2026-12-16) |
+| Lunch talks hub | https://columbia.knowlesti.com/lunch-talks-in-colombia/ (**595**, slug *colombia* since 2026-12-17, the old `/…-in-columbia/` 301s here; publish, title "Lunch Talks") (2026-12-16) |
 | Contact · About | https://columbia.knowlesti.com/contact/ (**220**, the menu's Contact Us; already rebuilt: Forminator **9905**) · https://columbia.knowlesti.com/about/ (**222**, the menu's About Us). `/contact-us/` and `/about-us/` don't exist (2026-12-16) |
 | Privacy · Terms | none: `/privacy-policy/` and `/terms-and-conditions/` are 404 (2026-12-16) → privacy line without a link |
 | Reviews (real testimonials) | no reviews page (`/reviews/` 404, 2026-12-16); the Customized page 9758 shows Nanyang Polytechnic, Ministry of Education Singapore and School of the Arts Singapore logos (knowlesti.sg clients) |
@@ -47,7 +47,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Social | LinkedIn · Facebook · (others only if real) |
 | Footer domain link text | columbia.knowlesti.com |
 | Site footer | the theme footer (`#colophon`, `.kco-foot`) already is the global KTI footer: Follow Us · Quick Links · Popular Courses · Contact Us, "© 2026 Knowles Training Institute Colombia" (2026-12-16) → Elementor pages use it (`data-site-footer`) |
-| Spelling of the country | the slugs and the old pages say **Columbia** (the leadership page 8495, the hubs' URLs and titles); the newer pages, the footer, the Customized page and the leadership **course pages' titles** ("… Training Course in Colombia") say **Colombia** (2026-12-16) |
+| Spelling of the country | **Colombia** in every text and every new slug (user, 2026-12-17: *"The entire project refers to Colombia as "Columbia" when it should be "Colombia""*); the three mother pages were renamed that day (text, slugs, Yoast; 301s from the old URLs). The **domain stays columbia.knowlesti.com** (there is no colombia.knowlesti.com yet): never change the host in links or the footer's Contact Us link text. The WordPress site name is still "Knowles Training Institute Columbia" (feeds, Yoast schema). Before 2026-12-17: the slugs and the old pages say **Columbia** (the leadership page 8495, the hubs' URLs and titles); the newer pages, the footer, the Customized page and the leadership **course pages' titles** ("… Training Course in Colombia") say **Colombia** (2026-12-16) |
 
 ### Category pages and hub tabs
 (real category pages; hub `#tab-…` hashes where there is none)
@@ -68,7 +68,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Stand-in images | 2026-12-16 (public media list): 9906 four colleagues, Bogotá office · 9913 team lead coaching two new managers, Medellín · 9912 team leader with production staff, factory · 9911 financial services manager with colleagues · 9908 workshop round table, Medellín · 9877 facilitator with three colleagues, Popayán courtyard; places: 9909 Bogotá skyline and the Andes · 9920 Medellín skyline · 9910 Cartagena colonial street · 9915 Cocora Valley wax palms |
 
 ## Notes for this site
--
+- **Redirects** (Redirection 5.10.1, group "Redirections"; REST `/wp-json/redirection/v1/redirect`, 2026-12-17): the plugin's slug monitor adds a 301 by itself when a page's slug changes (ids 4–6 appeared with the mother pages' slug change); the three made by hand the same minute (ids 7–9) are duplicates, **disabled**, not deleted (deleting needs the user's OK). The active ones pass the query string on (`flag_query: pass`), so an old link with `?utm_…` lands too; the older ids 1–3 match the query exactly. A published page's slug changes only on the user's word (2026-12-17: the Colombia rename).
 
 ---
 
@@ -78,8 +78,8 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Field | Value |
 |---|---|
 | Status | done 2026-12-16 (live, pushed; Stage 4 skipped, user: stand-ins 9913 hero, 9909 §11, 9906 CTA kept) |
-| Page title (= H1) | Leadership Training Courses in Columbia |
-| Live page URL | https://columbia.knowlesti.com/leadership-training-courses-in-columbia/ |
+| Page title (= H1) | Leadership Training Courses in Colombia (since 2026-12-17; the page's title too) |
+| Live page URL | https://columbia.knowlesti.com/leadership-training-courses-in-colombia/ (slug changed 2026-12-17, user; `/leadership-training-courses-in-columbia/` → 301, Redirection id 4) |
 | Live post ID | **8495** (publish, title "Leadership Training Courses in Columbia", template default, parent 0, no featured image, modified 2025-09-01, 142 revisions, rawSha `e19f7bcd22074c56`, `_elementor_data` sha `fb1cb6c6c856eb9d` (29,859 chars); read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-16): intro, a 38-city line, 44 linked courses with a paragraph each, a **WPForms 8496** form; Astra meta set. Backup: `motherpages-leadership/live-page.json` (content, meta with `_elementor_data`, template, slug, status; file sha `384171f18407af28`) |
 | Draft slug | leadership-training-courses-in-columbia-draft (free: no page in any status, 2026-12-16) |
@@ -104,8 +104,8 @@ otherwise; note any other answer here with its date.
 | Field | Value |
 |---|---|
 | Status | signed off 2026-12-16 (live, pushed) |
-| Page title (= H1) | Lunch & Learn Talks in Columbia |
-| Live page URL | https://columbia.knowlesti.com/lunch-talks-in-columbia/ |
+| Page title (= H1) | Lunch & Learn Talks in Colombia (since 2026-12-17) |
+| Live page URL | https://columbia.knowlesti.com/lunch-talks-in-colombia/ (slug changed 2026-12-17, user; `/lunch-talks-in-columbia/` → 301, Redirection id 6) |
 | Live post ID | **595** (publish, title "Lunch Talks", slug `lunch-talks-in-columbia`, template default, no featured image, modified 2026-12-01, 35 revisions, rawSha `3dbcec4d91596b6b`; read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | **Elementor** (edit mode builder; `_elementor_data` 88,552 chars) (2026-12-16): 8 text-editor, 8 heading, 3 image (281 lunch photo, 24, 276 logo), 6 spacer widgets + **2 WPForms** (607 download, 609 contact). Text: one A–Z list of 232 talks with prices (USD 661.00 – 1,019.96 against a struck price), "a 60-90 minutes training or presentation session", "Our corporate talks are 60 minutes long", longer "2 hours, 3 hours and even 4 hours", "For Booking: Call +65 6714 6663". Astra: page-builder layout, full-width container, no sidebar, title and featured image disabled; Elementor `hide_title`; Yoast title / description / keyphrase empty. Backup: `motherpages-lunch/live-page.json` (id, slug, status, title, template, content, meta with `_elementor_data`; file sha `e432f6815fb2dc82`) |
 | Draft slug | lunch-talks-in-columbia-draft (free: no page of any status has it, trash included, 2026-12-16) |
@@ -138,8 +138,8 @@ otherwise; note any other answer here with its date.
 | Field | Value |
 |---|---|
 | Status | done 2026-12-16 (live, pushed; Stage 4 skipped, user: stand-ins 9870 hero, 9868 §11, 9869 CTA kept) |
-| Page title (= H1) | Corporate Training Courses in Columbia |
-| Live page URL | https://columbia.knowlesti.com/corporate-training-courses-in-columbia/ |
+| Page title (= H1) | Corporate Training Courses in Colombia (since 2026-12-17) |
+| Live page URL | https://columbia.knowlesti.com/corporate-training-courses-in-colombia/ (slug changed 2026-12-17, user; `/corporate-training-courses-in-columbia/` → 301, Redirection id 5) |
 | Live post ID | **58** (publish, title "Corporate Courses", slug `corporate-training-courses-in-columbia`, template default, parent 0, no featured image, modified 2026-12-01, **238 revisions**, rawSha `52bbfeeffe020834`; Yoast title "Corporate Training Courses in Columbia", description *"Unlock your team's potential with our Corporate Training Courses in Columbia—focused, impactful, and tailored for success."*, no keyphrase, no breadcrumb title; read 2026-12-16); never edited until the user says "push to live" |
 | Live page builder | **classic content, not Elementor** (2026-12-16), as Costa Rica's: `_elementor_edit_mode` is empty, so WordPress shows `post_content` (206,672 chars): the H1, then 14 `<h4>` category headings with 281 course listings (a bold name, a description, a "Click here" link; no tabs), the Singapore office; no form shortcode in it. Its `_elementor_data` (222,789 chars) still holds an unused Elementor build: 2 containers, 3 text-editor widgets, 1 toggle (`5608754`, the same 14 categories, old ids `#elementor-tab-title-9021` … `90214`) and 1 WPForms widget. Astra meta set; `_elementor_page_settings`. Backup: `motherpages-corporate/live-page.json` (id, slug, status, title, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `c01c3cf642bc769b`) |
 | Draft slug | corporate-training-courses-in-columbia-draft (free: no page of any status has it, trash included, 2026-12-16) |

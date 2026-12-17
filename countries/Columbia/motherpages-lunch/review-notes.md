@@ -177,3 +177,13 @@ the photos go on live 595.
    `kti.layoutAt` 320 / 375 / 768 / 1440 / 1905 logged out clean. **Rule** (user): `shared/rules/wordpress-rules.md` →
    *Elementor widget width* (the fix and the widget-height check, since `deadSpace` misses it) and the lunch starter's
    `OWN` (`products/motherpages-lunch/tools/starter-build.py`).
+
+## All mother pages · Tweaks 1 · 2026-12-17 (live 595 a000f424067e5b82 → 987d8032439a81ab)
+User: Columbia → Colombia on every mother page, the slugs too, redirects from the old URLs, the footer's
+columbia.knowlesti.com link kept (the leadership page's review-notes quote it in full).
+- Text: every "Columbia" → "Colombia" (2: the H1's "in Colombia", a CSS comment); the 3 links to the other two hubs →
+  their new slugs. Host (246: the contact card's website tile and the photo URLs) and talk slugs (231 links) unchanged.
+- Slug `lunch-talks-in-colombia`; title "Lunch Talks" kept; Yoast title "Lunch Talks - Knowles Training Institute
+  Colombia" (was the site default with "Columbia"), description and keyphrase with Colombia.
+- Redirect: 301 `/lunch-talks-in-columbia/` → `/…-in-colombia/` (Redirection id 6, query passed on).
+- Checked logged out as the leadership page (301 → 200, title, canonical, footer link).
