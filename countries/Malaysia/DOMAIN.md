@@ -67,7 +67,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Stand-in images | 2026-12-17 (Media Library, used on the About / Contact pages): 32859 two colleagues at a high table, Petronas Towers behind · 32850 colleagues in a discussion around a meeting table · 32854 four colleagues around a laptop, KL skyline · 32855 advisor talking a client through options · 32851 team lead coaching two new managers · 32853 executives in a manufacturing plant; places: 28760 Kuala Lumpur skyline (light) · 28756 (dusk) |
 
 ## Notes for this site
--
+- Elementor 4.4.3 prints its ajax nonce (`elementorCommonConfig`) only on its own admin pages, not on the Pages list: `kti.elFlush` reads it from `admin.php?page=elementor` since kti 2026-12-17a (2026-12-17).
 
 ---
 
@@ -76,21 +76,21 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake: section map written 2026-12-17, waiting for the user's approval |
+| Status | built 2026-12-17 (draft 32867, in review) |
 | Page title (= H1) | Leadership Training Courses in Malaysia |
 | Live page URL | https://malaysia.knowlesti.com/leadership-training-courses-in-malaysia/ |
 | Live post ID | **10378** (publish, title "Leadership Training Courses in Malaysia", template default, parent 0, no featured image, modified 2026-11-03, 18 revisions, rawSha `694577755c0b9c55`, `_elementor_data` sha `09f06d338187ba2d` (25,764 chars); Yoast title, description, keyphrase empty; read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): an H3 title, an H4 strapline, a 34-city line, 44 linked courses with a paragraph each, a **WPForms 10375** form; Astra meta set (page-builder, full-width container, no sidebar, title and featured image disabled). Backup: `motherpages-leadership/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `3abf254e7c05cc6a`) |
 | Draft slug | leadership-training-courses-in-malaysia-draft (free: no page in any status, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://malaysia.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://malaysia.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **32867** (draft, `elementor_header_footer`, Astra meta from 10378; created 2026-12-17) |
+| Draft edit URL | https://malaysia.knowlesti.com/wp-admin/post.php?post=32867&action=edit |
+| Draft preview URL | https://malaysia.knowlesti.com/?page_id=32867&preview=true |
 | Map | none (the leadership page has none; LEADERSHIP-PAGE.md → Stage 0) |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (product rule, user 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://malaysia.knowlesti.com/contact/). No form imported |
 | Leadership courses | **44** on the live page 10378, every link 200 with content, no redirects (2026-12-17); the same 44 titles as Columbia and Austria → `motherpages-leadership/course-catalogue.md` |
 | Final images | |
-| Featured image · Yoast | |
+| Featured image · Yoast | featured: none yet (Stage 4) · Yoast on the draft (`kti.seoMeta`, 2026-12-17): title = H1, description 125, keyphrase "leadership training courses in Malaysia", breadcrumb = H1 |
 
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.

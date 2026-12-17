@@ -15,10 +15,12 @@ current look only. Palette from `pick-colours.py templates/*.png` and point / re
   follow Columbia's Mother Pages (Leadership)"*): its accordion, bars, course cards (simple icon banner, title, 2-line
   line, "View course →" footer), phone grid and its 5 areas, in Malaysia's colours (the open bar deep green, gold count
   pills, as the mock-up's bar).
-- **Type:** H1 and section H2s a **heavy bookish serif**, title case, near-black (`#0B1210`) on light, white on green (the
-  mock-ups); matched by U31 at Stage 2 (crop the H1 and an H2, rank 8–12 Google serifs: Merriweather, DM Serif Display,
-  Source Serif 4, Libre Baskerville, Domine, Playfair Display, Lora, Noto Serif…). Card titles, buttons and labels a
-  bold sans (**Inter** 700/800: the site loads Inter); text **Inter**.
+- **Type:** H1, section H2s and the serif titles (featured cards, area bars, pathway and application heads, §17 heads,
+  card bands, panels) **Newsreader** 800 / 700, title case, near-black `#0B1210` on light, white on green: measured by U31
+  at Stage 2 (2026-12-17): ink width/height of the mock-up's H1 line "Leadership Training" 9.75 and H2 "What are you trying
+  to fix in your team?" 18.9 against 23 Google serif cuts; Newsreader 800 9.60 / 18.79, low contrast and a two-storey g
+  like the mock-ups (Playfair 800 matched the ratios too but its high contrast does not). Everything else **Inter**
+  400–800 (the site loads Inter).
 - **Section heads:** gold-brown uppercase eyebrow (`#A3600A`), a **vertical gold bar** left of the eyebrow and H2 (the
   mock-ups' `#DDB561` bar), H2, intro (as drawn).
 - **Sections (U37, U38):** full width, square corners, alternating light tones: warm off-white `#FBF9F8` · pale mint

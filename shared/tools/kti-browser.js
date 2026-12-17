@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-14a';
+kti.version = '2026-12-17a';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -212,9 +212,15 @@ kti.elFlush = async (id, { layout } = {}) => {
   const html = kti.elDecode(p.meta?._elementor_data);
   if (html == null) throw new Error(`page ${id} is not an Elementor page of ours`);
   const want = elWant(p, layout || EL_HOUSE);
-  const adm = await (await fetch('/wp-admin/edit.php?post_type=page', { credentials: 'same-origin', cache: 'no-store' })).text();
-  const cfg = adm.match(/elementorCommonConfig\s*=\s*(\{[\s\S]*?\});/);
-  const nonce = cfg && JSON.parse(cfg[1]).ajax?.nonce;
+  // Elementor's ajax nonce: on the Pages list up to Elementor 3.x; Elementor 4.x prints it only on its own admin pages
+  // (Malaysia, Elementor 4.4.3, 2026-12-17), so fall back to Elementor's settings page.
+  let nonce = null;
+  for (const u of ['/wp-admin/edit.php?post_type=page', '/wp-admin/admin.php?page=elementor']) {
+    const adm = await (await fetch(u, { credentials: 'same-origin', cache: 'no-store' })).text();
+    const cfg = adm.match(/elementorCommonConfig\s*=\s*(\{[\s\S]*?\});/);
+    try { nonce = cfg && JSON.parse(cfg[1]).ajax?.nonce; } catch (e) { nonce = null; }
+    if (nonce) break;
+  }
   if (!nonce) throw new Error('no Elementor nonce on wp-admin (signed in?)');
   const fd = new FormData();
   fd.set('action', 'elementor_ajax'); fd.set('_nonce', nonce); fd.set('editor_post_id', String(id)); fd.set('initial_document_id', String(id));

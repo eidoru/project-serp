@@ -1,3 +1,5 @@
+Approved: 2026-12-17 (user: "section map approved", every default of the 14 open questions)
+
 # Malaysia · Leadership mother page · section map
 
 Stage 1, 2026-12-17. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), the user's `1–7.png`
