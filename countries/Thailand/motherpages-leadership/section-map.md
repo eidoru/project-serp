@@ -1,5 +1,9 @@
 # Thailand · Leadership mother page · section map
 
+Approved: 2026-12-17 (user: "section map approved"; every open question at its default). Stage 2 notes: no stand-in free of
+other pages exists (every large photo in the Media Library shows on a public page), so the photo table's picks stay; §11's
+fourth tile reads "Onsite or Online"; §12's five steps run down the left (five do not fit across beside the panel).
+
 Stage 1, 2026-12-17. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), the user's `1–7.png`
 (`~/Downloads/Thailand Mother Pages Leadership/`), in page order: they draw sections 01–20, a closing CTA and a mock-up
 footer. The page is the checklist's 01–21 in its order (each takes its look from the mock-up's section of the same

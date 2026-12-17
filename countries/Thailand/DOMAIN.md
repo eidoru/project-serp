@@ -48,7 +48,7 @@ Model: `countries/Pakistan/DOMAIN.md`.
 | Footer domain link text | thailand.knowlesti.com |
 
 ### Category pages and hub tabs
-Hub 72's Elementor tabs (2026-12-17), `/corporate-training-courses-in-thailand/#elementor-tab-title-<n>`: 2621 Career Skill · 2622 Communication Skills · 2623 Conflict Resolution and Meditation Skills · 2624 Customer Service Skills · 2625 Facilitation, Teaching, Training & Learning Skills · 2626 Leadership Skills · 2627 Mentoring & Coaching Skills · 2628 Marketing Skills · 2629 Organisation Level · 26210 Personal Development Skill · 26211 Problem Solving & Decision Making · 26212 Sales Skills · 26213 Strategy Tools · 26214 Teamwork and Collaboration (each "… Training Courses in Thailand"; whether a hash opens its tab: checked at Stage 2)
+Hub 72's Elementor tabs (2026-12-17), `/corporate-training-courses-in-thailand/#elementor-tab-title-<n>`: 2621 Career Skill · 2622 Communication Skills · 2623 Conflict Resolution and Meditation Skills · 2624 Customer Service Skills · 2625 Facilitation, Teaching, Training & Learning Skills · 2626 Leadership Skills · 2627 Mentoring & Coaching Skills · 2628 Marketing Skills · 2629 Organisation Level · 26210 Personal Development Skill · 26211 Problem Solving & Decision Making · 26212 Sales Skills · 26213 Strategy Tools · 26214 Teamwork and Collaboration (each "… Training Courses in Thailand"). A hash link scrolls the hub to that category's title but does not open its tab (checked 2026-12-17, Stage 2)
 
 ### Footer course links
 (look up on the site; `shared/rules/footer.md`)
@@ -77,15 +77,15 @@ Hub 72's Elementor tabs (2026-12-17), `/corporate-training-courses-in-thailand/#
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | intake 2026-12-17 (section map written, waiting for approval) |
+| Status | built 2026-12-17 (draft 19397 saved, in review; live 9769 untouched) |
 | Page title (= H1) | Leadership Training Courses in Thailand |
 | Live page URL | https://thailand.knowlesti.com/leadership-training-courses-in-thailand/ |
 | Live post ID | **9769** (publish, title "Leadership Training Courses in Thailand", template default, parent 0, no featured image, modified 2026-11-04, 18 revisions, rawSha `33a545b62604755d`, `_elementor_data` sha `5591c93e828e4ab2` (25,146 chars); Yoast title, description, keyphrase and breadcrumb empty; read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): intro, a 40-city line, 44 linked courses with a paragraph each, a **WPForms 9766** form; Astra meta set (page-builder, full-width container, title and featured image disabled, no sidebar). Backup: `motherpages-leadership/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `c6b0f7558891d634`) |
 | Draft slug | leadership-training-courses-in-thailand-draft (free: no page in any status, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://thailand.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://thailand.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **19397** (draft, slug leadership-training-courses-in-thailand-draft, title "Leadership Training Courses in Thailand (Draft)", template elementor_header_footer, Astra meta from 9769, one HTML widget; Yoast title, description, keyphrase, breadcrumb set; created 2026-12-17) |
+| Draft edit URL | https://thailand.knowlesti.com/wp-admin/post.php?post=19397&action=edit |
+| Draft preview URL | https://thailand.knowlesti.com/?page_id=19397&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (product rule, user 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://thailand.knowlesti.com/contact/). No form imported |
 | Map | none (the leadership page has none; LEADERSHIP-PAGE.md → Stage 0) |
@@ -96,5 +96,6 @@ Hub 72's Elementor tabs (2026-12-17), `/corporate-training-courses-in-thailand/#
 Decisions: the defaults in `products/motherpages-leadership/LEADERSHIP-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
 - 2026-12-17: job started with `/motherpages-leadership Thailand` (user): the mock-ups are in `~/Downloads/Thailand Mother Pages Leadership` (7 images → `templates/template-1…7.png`); *"The 'Browse all courses' directory or library should follow Columbia's Mother Pages (Leadership)"*; *"Any bottom headers that have a text and button in a section, as an example: Not sure which course is right? Get a recommendation, should be a card band"*; *"Any card grids that have an image banner should be replaced with an SVG icon banner"*.
+- 2026-12-17: `/motherpages-leadership Thailand — section map approved` (user): every open question at its default. The builder takes Columbia's signed-off mechanics via Belgium's (Nigeria's finish with the 2026-12-16 card rules) with a stylesheet written for the Thailand mock-ups. Stand-ins: the section map's 16478 / 16318 / 16284 / 16327, though each shows on a public page (course pages, Customized page): every other large photo in the Media Library does too (Still open until Stage 4).
 
 ---

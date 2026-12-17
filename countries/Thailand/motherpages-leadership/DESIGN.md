@@ -4,7 +4,10 @@ Written at Stage 1 (2026-12-17) from the 7 Thailand mock-ups (`templates/`, slic
 look only. Palette from `pick-colours.py templates/*.png` (below), never by eye.
 
 ## Look (default, open question 1)
-- **Base:** the **mock-ups decide every section's layout** (parts, card counts and arrangement, where the photos sit: the
+- **Base (Stage 2, 2026-12-17):** built from **Columbia's signed-off builder via Belgium's** (Nigeria's finish with the
+  card rules of 2026-12-16 built in: subgrid rows, slim course footers, the accordion, the FAQ's two columns), its
+  stylesheet rewritten for the Thailand mock-ups. Earlier text:
+- the **mock-ups decide every section's layout** (parts, card counts and arrangement, where the photos sit: the
   table below); the **finish is Nigeria's** (the starter: card radius and shadow, buttons, spacing, table, accordion, FAQ
   mechanics) in the Thailand palette. Each section's shapes are redrawn from its mock-up, not the starter's components
   (`LEADERSHIP-PAGE.md` → Each domain its own sections). The **catalogue (§5) is Columbia's** (user, 2026-12-17).
@@ -76,5 +79,5 @@ T5-s01) for the icons (2026-12-17): background `#F9FAF8` (66 %), deep teal `#044
 |---|---|---|
 | `VARS` | `{"n": "#044448", "ink": "#0D1C36", "a": "#B47C0D", "b": "#E1ECEA"}` | the page wrapper's colour variables: deep teal, heading text, gold, pale teal |
 | `ROT` | `["teal", "cream"]` | card / icon rotation (the mock-ups alternate pale teal and cream) |
-| `TONES` | `{"teal": ["#087035", "#E1ECEA"], "cream": ["#B47C0D", "#FAF2E4"], "deep": ["#044448", "#1A5C5D"]}` | each tone: the icon colour, the card tint |
+| `TONES` | `{"teal": ["#087035", "#E1ECEA"], "cream": ["#B47C0D", "#FAF2E4"], "deep": ["#044448", "#DCE9E8"]}` | each tone: the icon colour, the card tint (deep: a cool teal tint, Stage 2) |
 | `FONTS` | `{"head": "Source Serif 4", "body": "Inter"}` | Google Fonts (the site loads Inter) |
