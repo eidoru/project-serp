@@ -9,6 +9,7 @@ Status: **open** · **planned** (with where) · **done** (with where) · **dropp
 | # | Idea | From | Status |
 |---|---|---|---|
 | 15 | Re-check Pakistan's Gujranwala pin with Nominatim (placed by hand) | map merge, 2026-11-21 | **open** |
+| — | `job.py` takes the FIRST 16-hex sha of the last audit row as "last saved sha": a row that also names the live page's rawSha (or a `before` sha) gives the wrong one; until fixed, write only the saved sha in the row | Austria leadership Stage 2, 2026-12-17 | **open** (take the sha after the last `|`, or the `draft saved`/`live` cell) |
 | 22 | After `/send/<key>` the tab may land on `robots.txt`: there `kti.receive` works but `kti.nonce` says "not signed in" (and a long call timed out with the pane hidden). Save from a page tab of the site; maybe make `receive` go back to the page it came from | India Customized Tweaks 4, 2026-11-26 | **open** |
 | 17 | A skill that starts a new country (instead of `new-country.py` + `job.py` by hand) | stage review | **open** (low value now: `job.py` names every step) |
 | 18 | Customized Pakistan hero: a 2 MB PNG with a readable whiteboard (media 84423), against the `.webp` / no-text rules | Stage 5 review | **open**: the user decides (a live change) |
