@@ -103,15 +103,15 @@ otherwise; note any other answer here with its date.
 # Lunch Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | built 2026-12-17 (draft 81812, in review) |
 | Page title (= H1) | Lunch & Learn Talks in Austria |
 | Live page URL | https://austria.knowlesti.com/lunch-talks-in-austria/ |
 | Live post ID | **70732** (publish, title "Lunch Talks", slug `lunch-talks-in-austria`, template default, parent 0, no featured image, modified 2026-12-16, 186 revisions, rawSha `ab054c9bf02868c5`; Yoast title empty (site default "Lunch Talks - Knowles Training Institute in Austria"); read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): one A–Z list of 232 talks with prices, the hub's "60-90 minutes" / "60 minutes long … 2 hours, 3 hours and even 4 hours" text, a 40-city line, "For Booking: Call +65 6714 6663", the lunch photo 1486. Backup: `motherpages-lunch/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data` (120,931 chars); file sha `88dd0004f1cad1fe`) |
 | Draft slug | lunch-talks-in-austria-draft (free: no page in any status, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://austria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://austria.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **81812** (draft, slug `lunch-talks-in-austria-draft`, template `elementor_header_footer`, Astra meta from 70732; created 2026-12-17, Stage 2) |
+| Draft edit URL | https://austria.knowlesti.com/wp-admin/post.php?post=81812&action=edit |
+| Draft preview URL | https://austria.knowlesti.com/?page_id=81812&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Map | none (the lunch mock-ups show none; product default, 2026-12-17) |
 | Enquiry form ID | **81658** "Lunch Talks Hub Enquiry (Austria)" (2026-12-17, Stage 0 N6): Austria has no leadership form (leadership Enquiry form ID none), so Columbia's lunch hub form 12858 as re-exported (`shared/tools/.bridge/form-co-lunch-reexport.json`) localised → `form-at-lunch.json`: name, slug `lunch-talks-hub-enquiry-austria`, subject *Lunch Talk Enquiry (Austria)*, Contact Number `at`, from Knowles Training Institute Austria · clyde@ssgc.group, to contact@knowlesti.sg, the email's navy `#0B2A48` → `#16345F`; fields Name · Email · Contact Number · Message · Consent · reCAPTCHA; `check-form.py` OK; imported through Forminator's Import popup (it opened only with a viewport set: the hidden pane); the re-export matches field for field, notification and settings (`form-at-lunch-reexport.json`, sha 104c7f2db8d9cf02). "Hub" because the form "Lunch Talk Enquiry (Austria)" serves the talk pages. On no page yet |
@@ -123,5 +123,6 @@ otherwise; note any other answer here with its date.
 Decisions: the defaults in `products/motherpages-lunch/LUNCH-MOTHER-PAGE.md` hold unless a job command says
 otherwise; note any other answer here with its date.
 - 2026-12-17: job started with `/motherpages-lunch Austria` (user): mock-ups in `~/Downloads/Austria Mother Pages Lunch` (2 → `motherpages-lunch/templates/`); the category icons and their number follow Qatar's lunch page, in a section of their own, beautified; the library follows Columbia's; the mock-up's facts strip → Columbia's At a Glance; the form looks like Columbia's, the side card from Qatar, Columbia, Greece or Portugal (the agent's pick: Qatar's); card grids with an image banner → SVG icon banners.
+- 2026-12-17: `/motherpages-lunch Austria — section map approved · Side card: Columbia's photo card` (user): every other question at its default; stand-ins hero 1486, BG-02 80172, IMG-03 80163.
 
 ---

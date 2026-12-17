@@ -1,5 +1,7 @@
 # Austria · Lunch mother page · section map
 
+Approved: 2026-12-17 (user: *"section map approved · Side card: Columbia's photo card"*; every other question at its default)
+
 Stage 1, 2026-12-17 (Intake). **Structure:** this page's own lunch mock-ups (`templates/template-1.png`, `template-2.png`,
 slices in `templates/sections/`; s03 + s04 of template 1 are both the library): the checklist's six parts, the same kit as
 Columbia and Qatar. **Layout and parts:** the job command (user, 2026-12-17), quoted under *The user's choices*.
@@ -20,7 +22,7 @@ forms are not reused.
    Columbia's At a Glance section."* → §5.
 4. *"The mock-up's enquiry form should look like Columbia's same as its side card, but you may choose the side card from
    different variations of these domains: Qatar, Columbia, Greece, or Portugal."* → Get in Touch: Columbia's form card,
-   **Qatar's side card** (the agent's pick: the closest to these mock-ups' panel, see the row).
+   **Columbia's photo card** (user, 2026-12-17, Stage 2 command; the Intake default was Qatar's).
 5. *"Any card grids that have an image banner should be replaced with an SVG icon banner."* → the library's talk cards
    carry SVG icon banners (Columbia's already do); no card grid on the page uses a photo banner.
 
@@ -28,8 +30,8 @@ forms are not reused.
 a000f424067e5b82 at its last audit row) is converted by `P/from-columbia.py` (as Greece's `from-czech.py`): talk links
 matched by name (`talk-catalogue.md`), site links, stand-ins, form 81658, Austria's words and figures, the colour map
 (`DESIGN.md` → `VARS`, asserted: no Columbia colour left), the hero curve, the pale gold pill, Qatar's 17 icons in the
-strip, and Qatar's side card (its markup and CSS from `countries/Qatar/motherpages-lunch/build-page.py`, wine → deep
-navy). A record of the first paste, never re-run over tweaks.
+strip, and Columbia's own photo side card (IMG-03). A record of the first paste, never re-run over tweaks. **Done
+2026-12-17:** draft **81812**.
 
 ## SEO
 - H1: Lunch & Learn Talks in Austria
@@ -45,6 +47,7 @@ At the push the live page keeps its title ("Lunch Talks"), slug and Yoast title 
 | Slot | Where | Ratio | Stand-in | One line |
 |---|---|---|---|---|
 | IMG-01 | hero, right, to the page edge, a curved left edge with a thin amber line and three navy dots | ~4:3 | **1486** `2024/02/Corporate-Lunch-and-Learn-Lunch-Time-Talks-Austria-scaled.jpg` (the live hub's own lunch photo; not on the leadership draft 81528, which uses 80164 and 80172) | a team at a lunchtime talk in a Vienna office, salads and sandwiches on the table, St. Stephen's spire and the old-town roofs through the window (the mock-up's own scene) |
+| IMG-03 | Get in Touch side card, the photo above its navy foot (Columbia's photo card, user 2026-12-17) | ~0.8:1 at 1440 (512 × 625), ~2.9:1 on phones | **80163** `2026/12/about-us-who-we-are-austria.webp` (five colleagues in a workshop discussion; the About page's, as Columbia's 9908) | a small team around a meeting table in a bright Vienna office, relaxed, lunch on the table, no writing on boards |
 | BG-02 | At a Glance backdrop, under a navy fade from the left | ~16:9 | **80172** `2026/12/vienna-stephansdom-old-town.webp` (St. Stephen's above Vienna; the only landscape in the Media Library, also the leadership draft's CTA, so it repeats until Stage 4) | the Alps above Hallstatt or Salzburg's old town at dusk, no people; the subject in the right half |
 
 ## Sections (the mock-ups' order)
@@ -59,7 +62,7 @@ At the push the live page keeps its title ("Lunch Talks"), slug and Yoast title 
 | — | Footer | (none drawn) | the site's own footer (`#colophon`, the global KTI footer), as the leadership page | — | — |
 
 ## Open questions (each with the default the build uses)
-1. **Side card:** **Qatar's** (default, the agent's pick: it has the mock-up's contact tiles and motto; head in deep
+1. **Side card:** → **Columbia's photo card** (user, 2026-12-17). Was: **Qatar's** (default, the agent's pick: it has the mock-up's contact tiles and motto; head in deep
    navy, not Qatar's wine, which is the leadership page's colour) · or Columbia's photo card (IMG-03 over a navy foot) ·
    Greece's light card with a navy foot · Portugal's navy card (contact tiles, next steps, four talks as chips).
 2. **H1:** "Lunch & Learn Talks in Austria" (default: the product's H1) · or the mock-up's "230+ Lunch & Learn Topics for
