@@ -5,5 +5,86 @@
   "tolerance_deg": 0.0012,
   "min_area": 2e-05,
   "groups": {},
-  "places": {}
+  "places": {
+    "Vienna": [
+      16.3725,
+      48.2083
+    ],
+    "Linz": [
+      14.2864,
+      48.3058
+    ],
+    "Salzburg": [
+      13.0477,
+      47.7981
+    ],
+    "Innsbruck": [
+      11.3928,
+      47.2654
+    ],
+    "Graz": [
+      15.4382,
+      47.0709
+    ]
+  },
+  "page": {
+    "reference": "Austria leadership mother page §11 (mock-up 4-s02: an Austria outline with Vienna marked and Linz, Salzburg, Innsbruck, Graz; section map Q4, 2026-12-17); cities = the mock-up's 5",
+    "projection": {
+      "lon0": 9.35,
+      "lat0": 49.15,
+      "k": 52.0,
+      "lat_c": 47.6
+    },
+    "borders": false,
+    "simplify": {
+      "outline": 0.5,
+      "borders": 0.9,
+      "min_ring": 6
+    },
+    "regions": [
+      [
+        "Vienna",
+        [
+          "Vienna"
+        ]
+      ],
+      [
+        "Upper Austria",
+        [
+          "Linz"
+        ]
+      ],
+      [
+        "Salzburg",
+        [
+          "Salzburg"
+        ]
+      ],
+      [
+        "Tyrol",
+        [
+          "Innsbruck"
+        ]
+      ],
+      [
+        "Styria",
+        [
+          "Graz"
+        ]
+      ]
+    ],
+    "labels": {
+      "Vienna": "b",
+      "Innsbruck": "r",
+      "Graz": "r",
+      "Linz": "r",
+      "Salzburg": "r"
+    },
+    "pin_r": 6,
+    "label_off": [
+      11,
+      -7
+    ],
+    "approved": ""
+  }
 }

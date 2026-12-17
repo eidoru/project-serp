@@ -59,12 +59,12 @@ Model: `countries/Pakistan/DOMAIN.md`.
 |---|---|
 | Cities | from the live leadership page 79330 (2026-12-17; 40): Vienna, Graz, Linz, Salzburg, Innsbruck, Klagenfurt, Villach, Wels, Sankt Pölten, Dornbirn, Steyr, Wiener Neustadt, Feldkirch, Bregenz, Wolfsberg, Baden bei Wien, Klosterneuburg, Leoben, Krems an der Donau, Traun, Amstetten, Lustenau, Kapfenberg, Mödling, Hallein, Kufstein, Traiskirchen, Schwechat, Braunau am Inn, Stockerau, Hallstatt, Zell am See, Sölden, Mayrhofen, St. Anton am Arlberg, Ischgl, Kitzbühel, Gmunden, Bad Gastein, St. Wolfgang |
 | Map | `map/austria-map.json` from `map/map-config.json` (`shared/tools/make-map-data.py`); the drawn map (cities, labels) in its `page` block, the same on every product |
-| Map borders approved | (the user's yes to the borders, once per country: date) |
+| Map borders approved | (pending: first drawn 2026-12-17 on the leadership draft 81528, §11) |
 | Contact details | from the Contact page 76798 (2026-12-17): phone (Singapore) **+65 6714 6663** · email contact@knowlesti.sg (reply within 1 business day) · business address 60 Paya Lebar Road, #07-54, Singapore 409051 (virtual office) · Monday to Friday, 8:30am to 5:30pm Singapore time (7 hours ahead of Austria, 6 in summer) |
 | National goal or vision | (official name + year, e.g. "UAE Vision 2031"; source URL) |
 | Key sectors | (3–5) |
 | Photo style (people, dress, places) | (written once at the first Stage 4; each scene comes from the mock-up's own photo) |
-| Stand-in images | 2026-12-17 (Media Library, used on the About / Contact pages): 80161 four colleagues in a meeting · 80163 five colleagues in a workshop discussion · 80169 colleagues around a laptop, Vienna meeting room · 80165 team leader with production staff · 80164 financial services manager with two colleagues · 80166 team member presenting charts; places: 80172 St. Stephen's Cathedral above Vienna |
+| Stand-in images | 2026-12-17: every wide people photo in the Media Library is already on a public page (About, Contact, Customized, the 21st Century Skills course and lunch talk pages), so stand-ins repeat one of them until Stage 4; leadership draft: hero 80164 (an About case-study picture), CTA 80172 (the Contact page's Vienna). Media Library (used on the About / Contact pages): 80161 four colleagues in a meeting · 80163 five colleagues in a workshop discussion · 80169 colleagues around a laptop, Vienna meeting room · 80165 team leader with production staff · 80164 financial services manager with two colleagues · 80166 team member presenting charts; places: 80172 St. Stephen's Cathedral above Vienna |
 
 ## Notes for this site
 -
@@ -76,18 +76,18 @@ Model: `countries/Pakistan/DOMAIN.md`.
 # Leadership Mother Page
 | Field | Value |
 |---|---|
-| Status | not started |
+| Status | built 2026-12-17 (draft 81528, in review) |
 | Page title (= H1) | Leadership Training Courses in Austria |
 | Live page URL | https://austria.knowlesti.com/leadership-training-courses-in-austria/ |
 | Live post ID | **79330** (publish, title "Leadership Training Courses in Austria", template default, parent 0, no featured image, modified 2026-12-03, 27 revisions, rawSha `ff085763b40ab1fd`, `_elementor_data` sha `3111c5d21ae76922` (26,435 chars); Yoast title, description, keyphrase empty; read 2026-12-17); never edited until the user says "push to live" |
 | Live page builder | Elementor (2026-12-17): an H3 title, an H4 strapline, a 40-city line, 44 linked courses with a paragraph each, a **WPForms 79338** form; Astra meta set (page-builder, full-width container, no sidebar, title and featured image disabled). Backup: `motherpages-leadership/live-page.json` (id, title, slug, status, template, parent, featured_media, modified, content, meta with `_elementor_data`; file sha `d79258390243d9b9`) |
 | Draft slug | leadership-training-courses-in-austria-draft (free: no page in any status, 2026-12-17) |
-| Draft post ID | ← filled in when the agent creates the draft (Stage 2) |
-| Draft edit URL | https://austria.knowlesti.com/wp-admin/post.php?post=<ID>&action=edit |
-| Draft preview URL | https://austria.knowlesti.com/?page_id=<ID>&preview=true |
+| Draft post ID | **81528** (draft, slug `leadership-training-courses-in-austria-draft`, template `elementor_header_footer`, Astra meta from 79330; created 2026-12-17, Stage 2) |
+| Draft edit URL | https://austria.knowlesti.com/wp-admin/post.php?post=81528&action=edit |
+| Draft preview URL | https://austria.knowlesti.com/?page_id=81528&preview=true |
 | Pushed to live | ← date and sha, when the user says "push to live" |
 | Enquiry form ID | **none** (product rule, user 2026-12-14: no enquiry section on leadership pages; every enquiry button → the Contact page https://austria.knowlesti.com/contact-us/). No form imported |
-| Map | none (the leadership page has none; LEADERSHIP-PAGE.md → Stage 0) |
+| Map | the country map `map/` (made 2026-12-17 at Stage 2 for §11: geoBoundaries 2017, the mock-up's 5 cities Vienna · Linz · Salzburg · Innsbruck · Graz, borders off; the borders' yes still to come) |
 | Leadership courses | **44** on the live page 79330, every link 200 with content, no redirects (2026-12-17); the same 44 titles as Columbia → `motherpages-leadership/course-catalogue.md` |
 | Final images | |
 | Featured image · Yoast | |

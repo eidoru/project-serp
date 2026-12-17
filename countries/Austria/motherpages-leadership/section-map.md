@@ -1,5 +1,7 @@
 # Austria · Leadership mother page · section map
 
+Approved: 2026-12-17 (user: "section map approved"; every open question → its default)
+
 Stage 1, 2026-12-17. Mock-ups `templates/template-1…7.png` (slices in `templates/sections/`), the user's
 `Template 1–7.png` (`~/Downloads/Austria Mother Pages Leadership/`), in page order: they draw the checklist's 21 sections
 in its order, then a mock footer. **No enquiry section** (product rule, user 2026-12-14): every enquiry button → the
@@ -36,7 +38,7 @@ keyphrase (open question 10).
 ## Photos (stand-ins at Stage 2; hidden on phones ≤767px except the hero)
 | Slot | Where | Ratio (first guess; measured at Stage 4) | Scene (from the mock-up) | Stand-in |
 |---|---|---|---|---|
-| IMG-01 | §1 hero, right, white frame + gold shape | ~4:3 | four colleagues talking round a meeting table, laptop and water glasses, a baroque domed church through the window (no writing) | 80169 |
+| IMG-01 | §1 hero, right, white frame + gold shape | ~4:3 | four colleagues talking round a meeting table, laptop and water glasses, a baroque domed church through the window (no writing) | 80164 (Stage 2: 80169 is the Contact page's hero) |
 | IMG-02 | §21 CTA backdrop, full width, darkened | ~3:1 | Vienna skyline at dusk: St. Stephen's Cathedral left, Karlskirche dome right, rooftops | 80172 |
 
 The §4 card photos become icon banners (answer c); §11 draws the country map, not a photo (open question 4).
