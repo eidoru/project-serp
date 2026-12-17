@@ -1,0 +1,9 @@
+{
+  "iso3": "THA",
+  "iso2": "th",
+  "out": "thailand-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {},
+  "places": {}
+}
