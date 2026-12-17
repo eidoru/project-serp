@@ -15,7 +15,7 @@ look only. Palette from `pick-colours.py templates/*.png` (below), never by eye.
 - **Section heads:** small letter-spaced navy uppercase eyebrow after a short amber bar (`#F5AD3A`; a coral bar on a few,
   as drawn), H2, intro. No section numbers.
 - **Signature motif:** the amber brush underline under one word of a heading (hero "Belgium", §4 "Most"), and the amber
-  curved edge where the hero and §11 photos meet the page. Used lightly, never on every section.
+  curved edge where the hero photo meets the page. Used lightly, never on every section.
 - **Sections (U37, U38):** full width, square corners, alternating light tones from the mock-ups' panels: off-white
   `#F9F8F9` · pale blue `#E2EEFB` · warm cream `#FAEEE3` (a soft wash) · white; the navy CTA. Card bands keep 16px corners
   on the content width.
@@ -50,17 +50,17 @@ look only. Palette from `pick-colours.py templates/*.png` (below), never by eye.
 | 5 catalogue | T2 480–970 | **Columbia's**: accordion bars (icon, name, count pill, chevron), first open on a tint; course cards 4-up with a simple banner (area tint, two soft circles, the area icon, the level chip), title, ≤2-line line, "View course →" footer row; phones: icon · name with the count pill under it · chevron |
 | 6 pathways | T2 990–1310 | 3 tinted-head cards (blue / green / pink): icon, title, level pill, 1-line promise; 3 numbered real courses of the card's own level, no chips; the level guide strip under them |
 | 7 compare | T3 0–430 | table: tinted column heads with icons, row labels with icons left; stacked cards on phones |
-| 8 journey | T3 460–820 | 5 tinted step cards joined by a line of numbered dots (blue, red, green, purple, orange) left; the Outcomes panel right (6 ticks) |
-| 9 skills | T3 850–1220 | 6 white cards 3-up, icon left, level pill, title, line; the navy card band |
+| 8 journey | T3 460–820 | 5 tinted step cards, the numbered dot inside each (short connectors between cards), lines ≤3; the Outcomes panel right (6 ticks), cards and panel share top and bottom edges (Tweaks 1) |
+| 9 skills | T3 850–1220 | 6 white cards 3-up, an SVG banner on top in the level's colour (Foundation blue, Intermediate amber, Advanced purple; gradient, circles, dot grid, wave, the icon on a white disc), level pill, title, 2-line line; the navy card band (Tweaks 1) |
 | 10 applications | T4 0–530 | 6 white cards 3-up with a tinted icon square + function title, 4 ticks each; centred navy button |
-| 11 local | T4 560–1040 | copy and 2 × 2 white cards left, 2 fact tiles under them; photo right with the amber curved edge |
-| 12 delivery | T4 1060–1400 | 5 step cards with arrows (tinted icon heads) left; "What You Can Expect" panel right (7 ticks) |
+| 11 local | T4 560–1040 | copy and 2 × 2 white cards left, 2 fact tiles under them; the Belgium map right (`C/map/`, 6 pins, Brussels amber) on a white dotted panel as tall as the cards column, a small key (Tweaks 1: no photo) |
+| 12 delivery | Columbia §12 | **Columbia's section** (user, Tweaks 1): 5 steps on a dashed timeline with numbered dots, then the full-width mint "What You Can Expect" panel, 8 one-line ticks 4 + 4 |
 | 13 formats | T5 0–590 | table across the width (Format · Duration · Best For · Delivery · Key Benefits), tinted icon squares on the format names; the navy card band |
 | 14 custom | T5 610–1060 | 2 lists (blue ticks / red ticks) in white cards, the 5-point strip of tinted pills with icons, centred outline button |
-| 15 facilitators | T5 1080–1400 | 6 white tiles 6-up, large coloured icon over a 2-line title; the centred line under them |
+| 15 facilitators | T5 1080–1400 | 6 white tiles 6-up, large coloured icon over a 2-line title; the closing line as a navy banner card (amber accent bar, icon in an amber ring; Tweaks 1) |
 | 16 testimonials | T6 0–540 | 3 white quote cards: logo, quote, organisation; no stars, no stat tiles |
-| 17 practice | T6 560–1020 | 3 cards with a tinted Style D icon header (sector + subline), 4 icon rows (challenge · audience · solution · application) |
-| 18 insights | T6 1050–1400 | 5 small white cards 5-up, tinted icon square, title, line (no links) |
+| 17 practice | T6 560–1020 | 3 cards with a tinted Style D icon header (sector + a 1-line subline), 4 icon rows of 2 lines each (challenge · audience · solution · application) |
+| 18 insights | T6 1050–1400 | 5 small white cards 5-up, a 64 px SVG banner in the card's colour with the icon in it, a whole title ≤2 lines, a line ≤3 lines (no links; Tweaks 1) |
 | 19 related | T7 0–290 | 6 tinted cards 3-up, icon left, title, line, arrow right; one fixed size |
 | 20 FAQ | T7 380–1010 | two columns of five numbered questions, no group heads; the cream "Still have a question?" card band |
 | 21 CTA | T7 1040–1340 | full-width navy band over the Brussels backdrop, centred copy, benefit points, white + amber buttons, service points |

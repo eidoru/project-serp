@@ -5,5 +5,79 @@
   "tolerance_deg": 0.0012,
   "min_area": 2e-05,
   "groups": {},
-  "places": {}
+  "places": {
+    "Brussels": [
+      4.3517,
+      50.8467
+    ],
+    "Antwerp": [
+      4.4025,
+      51.2194
+    ],
+    "Ghent": [
+      3.725,
+      51.0543
+    ],
+    "Bruges": [
+      3.2247,
+      51.2093
+    ],
+    "Leuven": [
+      4.7005,
+      50.8798
+    ],
+    "Liège": [
+      5.5797,
+      50.6326
+    ]
+  },
+  "page": {
+    "reference": "Belgium leadership mother page §11 (Tweaks 1, user 2026-12-17: the photo replaced by a Belgium map with pins on Brussels, Antwerp, Ghent, Liège, Bruges, Leuven)",
+    "projection": {
+      "lon0": 2.42,
+      "lat0": 51.62,
+      "k": 110.0,
+      "lat_c": 50.5
+    },
+    "borders": true,
+    "simplify": {
+      "outline": 0.5,
+      "borders": 0.9,
+      "min_ring": 6
+    },
+    "regions": [
+      [
+        "Brussels-Capital",
+        [
+          "Brussels"
+        ]
+      ],
+      [
+        "Flanders",
+        [
+          "Antwerp",
+          "Ghent",
+          "Bruges",
+          "Leuven"
+        ]
+      ],
+      [
+        "Wallonia",
+        [
+          "Liège"
+        ]
+      ]
+    ],
+    "labels": {
+      "Brussels": "b",
+      "Ghent": "u",
+      "Bruges": "u"
+    },
+    "pin_r": 6,
+    "label_off": [
+      11,
+      -7
+    ],
+    "approved": ""
+  }
 }

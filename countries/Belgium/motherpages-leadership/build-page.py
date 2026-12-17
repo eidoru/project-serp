@@ -68,6 +68,8 @@ N = len(COURSES)
 assert N == 44 and len(AREAS) == 6, (N, len(AREAS))
 C = COURSES.__getitem__
 CITIES = [c.strip() for c in re.sub(r"\s*\([^)]*\)", "", S.field("cities").split(":", 1)[1]).split(",")]
+MAP = kb.country_map(os.path.dirname(HERE))   # C/map/ (Tweaks 1: §11)
+assert MAP.cities == ["Brussels", "Antwerp", "Ghent", "Bruges", "Leuven", "Liège"], MAP.cities
 assert len(CITIES) == 25, len(CITIES)
 
 # ---------------------------------------------------------------- photos (stand-ins: Media Library pictures no public page of the site shows, checked
@@ -240,9 +242,8 @@ facts = [("target", "red", "Best For", "Managers and emerging leaders"), ("troph
          ("layers", "purple", "Learning Levels", "Foundation to Advanced"), ("hourglass", "blue", "Typical Duration", "Half a day to 5 days"),
          ("monitor", "green", "Delivery Options", "Onsite, virtual or blended"), ("gears", "orange", "Customisation", "Your context and goals")]
 sec("what", f'''<div class="ml-what"><div class="ml-what__copy">{head("The foundation", "What Is Leadership Training for Organisations?")}
-<p>Leadership training helps organisations in {COUNTRY} build confident, capable leaders who can lead people, manage complexity and deliver results.</p>
-<p>It equips leaders at all levels with practical tools to strengthen self-leadership, lead and develop teams, and drive change in a fast-moving business environment.</p>
-<p>The aim: a stronger leadership bench, better team performance and an organisation that adapts with confidence.</p></div>
+<p>Leadership training helps organisations in {COUNTRY} build confident, capable leaders who lead people, manage complexity and deliver results.</p>
+<p>Practical tools for every level, from self-leadership to leading teams and change, for a stronger leadership bench.</p></div>
 <ul class="ml-caps">{"".join(f'<li class="ml-card ml-cap t-{t}"><span class="ml-sq">{I(i, t, 30, "#fff")}</span><div><h3>{h}</h3><p>{q}</p></div></li>' for i, t, h, q in caps)}</ul></div>
 <ul class="ml-facts">{"".join(f'<li class="t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 24, tint(t))}</span><span><b>{h}</b>{q}</span></li>' for i, t, h, q in facts)}</ul>
 <p class="ml-more"><a class="ml-link" href="#ml-catalogue">Available courses: {N} courses across {len(AREAS)} capability <span class="ml-nw">areas{L("arrow", 18)}</span></a></p>''', "c")
@@ -344,29 +345,43 @@ sec("compare", head("Compare &amp; choose", "Compare Popular Courses", "Four of 
 
 # ================================================================ §8 JOURNEY (T3 460–820: 5 tinted step cards under numbered dots on a line, left; the
 # Outcomes panel right, 6 ticks written as aims)
-steps = [("mindset", "blue", "Understand", "Build self-awareness and recognise your leadership impact."),
-         ("tools", "red", "Use", "Apply practical tools and behaviours in your daily work."),
-         ("people", "green", "Manage", "Lead your team well, set clear direction and drive results."),
-         ("layers", "purple", "Govern", "Strengthen accountability, make sound decisions and manage risk."),
-         ("rocket", "orange", "Transform", "Lead change, create broader impact and help the organisation grow.")]
+# Tweaks 1 (user, 2026-12-17): every step line ≤3 lines, no empty space at the card foot; the numbered dots sit inside the
+# cards so the cards and the Outcomes panel share their top and bottom edges
+steps = [("mindset", "blue", "Understand", "Build self-awareness and see your impact."),
+         ("tools", "red", "Use", "Apply practical tools in your daily work."),
+         ("people", "green", "Manage", "Lead your team and set clear direction."),
+         ("layers", "purple", "Govern", "Decide well and build accountability."),
+         ("rocket", "orange", "Transform", "Lead change and help the business grow.")]
 outs = ["Stronger managers across the organisation", "More confident and capable leaders", "Problems addressed earlier and better",
         "Higher team engagement and retention", "A clearer link to business goals", "Clearer decisions and shared priorities"]
 rows_ok(outs, 44)
 sec("journey", head("Your development journey", "From Leading Yourself to Leading the Organisation",
                     "Five steps that build leadership capability, from self-awareness to leading change across the organisation.")
-    + '<div class="ml-jgrid"><ol class="ml-jsteps2">' + "".join(f'<li class="t-{t}"><span class="ml-js__dot">{n}</span>{I(i, t, 40, tint(t))}<h3>{h}</h3><p>{p}</p></li>'
+    + '<div class="ml-jgrid"><ol class="ml-jsteps2">' + "".join(f'<li class="t-{t}"><span class="ml-js__dot">{n}</span>{I(i, t, 48, tint(t))}<h3>{h}</h3><p>{p}</p></li>'
                                                           for n, (i, t, h, p) in enumerate(steps, 1)) + "</ol>"
     + f'<div class="ml-panel"><p class="ml-panel__h">{I("target", "blue", 34, "#E2EEFB")}<span><b>Outcomes</b><small>What the programmes aim for</small></span></p>{ticks(outs, "ml-ticks ml-ticks--box")}</div></div>', "m")
 
 # ================================================================ §9 SKILLS (T3 850–1220: 6 white cards 3-up, icon left, a level chip over the title; the navy band)
-skills = [("mindset", "blue", "Self-Leadership", "Manage your mindset, build resilience and lead by example.", "Foundation"),
-          ("gears", "orange", "Practical Application", "Turn leadership ideas into clear, practical actions in your daily work.", "Foundation"),
-          ("bulb", "purple", "Critical Thinking", "Analyse situations, challenge assumptions and make better, evidence-based decisions.", "Intermediate"),
-          ("people", "red", "Collaboration", "Bring people together, build trust and achieve more as a team.", "Intermediate"),
-          ("plant", "green", "Responsible Leadership", "Lead with integrity, create a positive impact and make sustainable choices.", "Intermediate"),
-          ("cycle", "orange", "Innovation Mindset", "Stay curious, explore new approaches and turn ideas into real improvements.", "Advanced")]
+# Tweaks 1 (user, 2026-12-17): an SVG banner across the top of every card in its level's colour (Foundation light blue,
+# Intermediate amber, Advanced purple) with the icon in it; every line ≤2 lines (≤80 characters)
+skills = [("mindset", "Self-Leadership", "Manage your mindset, build resilience and lead by example.", "Foundation"),
+          ("gears", "Practical Application", "Turn leadership ideas into practical actions in your daily work.", "Foundation"),
+          ("bulb", "Critical Thinking", "Analyse situations, challenge assumptions and decide on evidence.", "Intermediate"),
+          ("people", "Collaboration", "Bring people together, build trust and achieve more as a team.", "Intermediate"),
+          ("plant", "Responsible Leadership", "Lead with integrity, make a positive impact and act sustainably.", "Intermediate"),
+          ("cycle", "Innovation Mindset", "Stay curious, try new approaches and turn ideas into improvements.", "Advanced")]
+assert max(len(p) for _, _, p, _ in skills) <= 80
+def sbanner(icon, t, size=44, cls="ml-sb"):
+    """A card's top banner (Tweaks 1): the tone's soft gradient (CSS), an abstract pattern in inline SVG (two soft circles,
+    a dot grid, a wave line, all currentColor), the Style D icon on a white disc at the left."""
+    dots = "".join(f'<circle cx="{196 + 12 * x}" cy="{16 + 12 * y}" r="1.8"/>' for x in range(4) for y in range(3))
+    return (f'<div class="{cls} t-{t}" aria-hidden="true"><svg class="ml-sb__bg" viewBox="0 0 320 80" preserveAspectRatio="xMaxYMid slice" focusable="false">'
+            f'<circle cx="292" cy="8" r="50" fill="currentColor" opacity=".13"/><circle cx="246" cy="82" r="30" fill="currentColor" opacity=".09"/>'
+            f'<g fill="currentColor" opacity=".28">{dots}</g>'
+            f'<path d="M0 64C60 50 110 78 170 62S280 44 320 56" fill="none" stroke="currentColor" stroke-width="2" opacity=".2"/></svg>'
+            f'<span class="ml-sb__ic">{I(icon, t, size, "#fff")}</span></div>')
 sec("skills", head("Key skills &amp; capabilities", "What Stronger Leadership Looks Like in Practice", "Six capabilities our courses build, from leading yourself to leading new ideas.")
-    + '<ul class="ml-g3">' + "".join(f'<li class="ml-skill t-{t}">{I(i, t, 48, tint(t))}<div>{lv(l)}<h3>{h}</h3><p>{p}</p></div></li>' for i, t, h, p, l in skills) + "</ul>"
+    + '<ul class="ml-g3">' + "".join(f'<li class="ml-skill ml-skill--b t-{LVT[l]}">{sbanner(i, LVT[l])}<div class="ml-skill__b">{lv(l)}<h3>{h}</h3><p>{p}</p></div></li>' for i, h, p, l in skills) + "</ul>"
     + band("compass", "From Knowledge to Capability.", "Build the skills, behaviours and confidence to lead real change in your organisation.", "Explore Leadership Courses", "#ml-catalogue"), "w")
 
 # ================================================================ §10 APPLICATIONS (T4 0–530: 6 white cards, a tinted icon square + the function, 4 one-line
@@ -394,22 +409,29 @@ sec("local", head(f"Built for {ADJ} workplaces", f"Leadership Development in {CO
     + '<div class="ml-loc3"><div class="ml-loc3__l"><ul class="ml-loc2__l">' + "".join(f'<li class="t-{t}"><span class="ml-sq">{I(i, t, 30, tint(t))}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, t, h, p in loc) + "</ul>"
     + f'<div class="ml-loc3__facts"><p class="ml-fact ml-fact--t t-orange">{I("cap", "orange", 48, tint("orange"))}<span><b>{N}</b>Leadership Courses</span></p>'
       f'<p class="ml-fact ml-fact--t t-purple">{I("map-pin", "purple", 48, tint("purple"))}<span><b>{len(CITIES)}</b>Cities across {COUNTRY}</span></p></div></div>'
-    + f'<div class="ml-loc3__r"><span class="ml-loc3__amb" aria-hidden="true"></span><div class="ml-loc3__ph" data-img="IMG-02">{pic("IMG-02", "ml-loc3__img")}</div></div></div>', "m")
+    # Tweaks 1 (user, 2026-12-17): the photo and its amber curved frame replaced by the country map (C/map/, one map for every
+    # product) on a white panel as tall as the cards and fact tiles; pins on the 6 key cities, Brussels in amber
+    + f'<div class="ml-loc3__r ml-mapp"><div class="ml-mapp__m">{MAP.svg("ml-kmap", label=f"Map of {COUNTRY} showing {MAP.sentence()}")}</div>'
+      f'<p class="ml-mapp__k"><span class="ml-mapp__a">Brussels</span><span class="ml-mapp__b">Key cities</span><span>{len(CITIES)} cities, onsite or live online</span></p></div></div>', "m")
 
 # ================================================================ §12 DELIVERY (T4 1060–1400: 5 step cards with tinted icon heads and arrows, left; "What You
 # Can Expect" panel right (7 ticks); the reply promise lives in the FAQ (content-rules: one fact, one place))
-dsteps = [("bulb", "blue", "Explain", "Clear, practical insights and the key concepts."),
-          ("eye", "red", "Demonstrate", "See how it works in real leadership situations."),
-          ("people", "green", "Practise", "Build your skills through exercises and realistic scenarios."),
-          ("rocket", "purple", "Apply", "Use what you learn with your own team, in your daily work."),
-          ("cycle", "orange", "Reflect &amp; Improve", "Look back, get feedback and plan your next steps.")]
-expect = ["Real-world learning, relevant to your context", "Discussion and interaction with peers", "Practical frameworks to use immediately",
-          "Guided practice to build confidence", "Clear takeaways for lasting change", f"Onsite across {COUNTRY} or live online", "Examples drawn from your workplace"]
-rows_ok(expect, 46)
-sec("delivery", head("How training is delivered", "Learn It. Practise It. Use It.",
-                     "A practical, engaging learning journey that helps leaders build skills, try them out and apply them in their real work.")
-    + '<div class="ml-jgrid"><ol class="ml-dsteps">' + "".join(f'<li class="t-{t}"><span class="ml-ds__h">{I(i, t, 38, tint(t))}</span><h3>{h}</h3><p>{p}</p></li>' for i, t, h, p in dsteps) + "</ol>"
-    + f'<div class="ml-panel ml-panel--w"><p class="ml-panel__h">{I("clipboard", "orange", 34, "#FCE7C6")}<span><b>What You Can Expect</b><small>In every programme</small></span></p>{ticks(expect)}</div></div>', "w")
+# Tweaks 1 (user, 2026-12-17: "must use the same 'How Training Is Delivered' section as the … Colombia page"): Columbia's §12
+# as signed off (its Tweaks 2 and 4): the 5 steps as a timeline across the content width (numbered dots on a dashed line,
+# icon, title, line), then "What You Can Expect" as a full-width panel (title left, 8 one-line ticks, 4 + 4); localised:
+# step 3 names Belgium, and Columbia's reply promise (here in the FAQ: one fact, one place) is the 25 cities
+dsteps = [("people", "green", "Understand Your Needs", "A focused conversation about your goals, context and leadership priorities."),
+          ("target", "orange", "Design the Solution", "We shape the programme, format and approach for your teams."),
+          ("calendar", "blue", "Deliver the Training", f"Engaging, practical, business-relevant learning, onsite in {COUNTRY} or live online."),
+          ("column-chart", "purple", "Apply &amp; Embed", "Tools, team activities and on-the-job application turn learning into action."),
+          ("cycle", "teal", "Evaluate &amp; Grow", "Review progress and agree the next steps for lasting results.")]
+expect = ["A clear, tailored training plan", "Practical learning for real business needs", "Onsite, live online or blended delivery", "Tools for on-the-job application",
+          "Clear goals and ways to track progress", f"Onsite in {len(CITIES)} cities across {COUNTRY}", "Examples drawn from your workplace", "Facilitators matched to your sector"]
+assert len(expect) == 8 and max(map(len, expect)) <= 44
+sec("delivery", head("From first call to follow-up", "How Training Is Delivered", "Five steps from understanding your needs to measuring progress.")
+    + '<ol class="ml-tl">' + "".join(f'<li class="t-{t}"><span class="ml-tl__n">{n}</span><span class="ml-sq">{I(i, t, 30, tint(t))}</span><h3>{h}</h3><p>{p}</p></li>'
+                                     for n, (i, t, h, p) in enumerate(dsteps, 1)) + "</ol>"
+    + f'<div class="ml-exp"><p class="ml-exp__h"><span class="ml-sq t-blue">{I("clipboard", "blue", 30, tint("blue"))}</span><span><b>What You Can Expect</b>In every programme, from the first call</span></p>{ticks(expect)}</div>', "w")
 
 # ================================================================ §13 FORMATS (T5 0–590: the table across the width, a tinted icon square on each format,
 # delivery chips, 2 benefit ticks; stacked on phones; no prices; the navy band)
@@ -448,7 +470,8 @@ facs = [("cap", "blue", "Subject<br>Expertise"), ("trophy", "orange", "Leadershi
         ("people", "green", "Audience<br>Fit"), ("monitor", "blue", "Delivery<br>Style"), ("target", "red", "Programme<br>Alignment")]
 sec("facilitators", head("Facilitator matching", "The Right Expertise for the Programme", "Every programme is led by a facilitator chosen for your leaders, your sector and your goals.")
     + '<ul class="ml-g6">' + "".join(f'<li class="ml-card ml-ftile t-{t}">{I(i, t, 56, "#fff")}<h3>{h}</h3></li>' for i, t, h in facs) + "</ul>"
-    + '<p class="ml-fline">Facilitators are matched to the programme’s objectives, the participants and your organisation’s context.</p>', "w")
+    # Tweaks 1 (user, 2026-12-17): the closing line as a banner card in the navy of the card bands, an amber icon left
+    + f'<div class="ml-fband"><span class="ml-fband__ic">{I("people", "amber", 30, NAVY)}</span><p>Facilitators are matched to the programme’s objectives, the participants and your organisation’s context.</p></div>', "w")
 
 # ================================================================ §16 TESTIMONIALS (T6 0–540: 3 quote cards; the mock-up's reviewers, stars, course chips and
 # statistics are invented: the 3 knowlesti.sg reviews the Customized page 13623 quotes, word for word (read 2026-12-17; Q4); logos 200×200)
@@ -462,15 +485,18 @@ sec("testimonials", head("Testimonials", "What Participants Say", "Written feedb
 
 # ================================================================ §17 PRACTICE (T6 560–1020: 3 example programmes, a tinted head (Style D icon, sector, subline),
 # 4 icon rows; no head counts, no claimed results (Q5))
+# Tweaks 1 (user, 2026-12-17): every head line 1 line, every row ≤2 lines (2-line clamp, each row 2 lines tall), so the
+# three cards match in structure and height
 cases = [("monitor", "blue", "Technology Organisation", "Building leadership for rapid growth",
-          "New managers struggling to lead well during fast team growth.", "First-time and recently appointed managers.",
-          "A blended programme on core leadership, people skills and delegation.", "Help managers gain confidence, set clearer direction and lift team performance."),
-         ("database", "red", "Financial Services", "Strengthening collaboration and accountability",
-          "Siloed teamwork and unclear accountability slowing decisions.", "Team leaders and department heads.",
-          "A targeted programme on collaboration, influence and leading change.", "Improve cross-team collaboration, speed up decisions and build ownership."),
+          "New managers struggling to lead during fast team growth.", "First-time and recently appointed managers.",
+          "A blended programme on core leadership, people skills and delegation.", "Build manager confidence, clearer direction and team performance."),
+         ("database", "red", "Financial Services", "Better collaboration and accountability",
+          "Siloed teams and unclear accountability slowing decisions.", "Team leaders and department heads.",
+          "A targeted programme on collaboration, influence and change.", "Better cross-team work, faster decisions, more ownership."),
          ("factory", "green", "Manufacturing", "Developing a strong leadership pipeline",
-          "Too few ready leaders for key operational roles and future succession.", "High-potential employees and emerging leaders.",
-          "A structured track building leadership capability, business acumen and change skills.", "Build a stronger internal pipeline and resilience across operations.")]
+          "Too few ready leaders for key roles and succession.", "High-potential employees and emerging leaders.",
+          "A structured track in leadership, business acumen and change.", "A stronger internal pipeline and resilience in operations.")]
+assert max(len(c[3]) for c in cases) <= 40 and max(len(v) for c in cases for v in c[4:]) <= 70
 CR = [("target", "red", "Challenge"), ("people", "orange", "Audience"), ("plant", "green", "Solution"), ("rocket", "purple", "Designed to")]
 def case(i, t, h, sub, *vals):
     return (f'<li class="ml-case2 t-{t}"><div class="ml-case2__h">{I(i, t, 48, tint(t))}<span><h3>{h}</h3><small>{sub}</small></span></div><dl>'
@@ -482,11 +508,13 @@ sec("practice", head("Training in practice", "How Leadership Development Solves 
 # ================================================================ §18 INSIGHTS (T6 1050–1400: 5 small white cards 5-up, a tinted icon square, title, line; no links)
 ins = [("summit", "orange", "What New Managers Usually Get Wrong", "Common pitfalls for new managers and how to avoid them from the start."),
        ("people", "green", "Leadership vs Management", "The key differences, why both matter and how to find the right balance."),
-       ("cycle", "purple", "Why Delegation Fails", "The real reasons delegation often doesn’t work, and how to make it stick."),
-       ("column-chart", "red", "How to Measure Leadership Development", "Practical ways to track progress, impact and business results."),
-       ("layers", "blue", "Building Leadership Capability at Scale", "How to develop leaders across teams and locations in a consistent, lasting way.")]
+       ("cycle", "purple", "Why Delegation Fails", "Why delegation often doesn’t work, and how to make it stick."),
+       ("column-chart", "red", "Measuring Leadership Development", "Practical ways to track progress, impact and business results."),
+       ("layers", "blue", "Building Leadership Capability at Scale", "How to develop leaders across teams and locations, consistently.")]
 sec("insights", head("Insights", "Leadership Insights for HR and Business Leaders", f"Ideas we use when planning leadership programmes with organisations in {COUNTRY}.")
-    + '<ul class="ml-g5">' + "".join(f'<li class="ml-card ml-ins t-{t}"><span class="ml-sq ml-sq--s">{I(i, t, 28, tint(t))}</span><h3>{h}</h3><p>{p}</p></li>' for i, t, h, p in ins) + "</ul>", "m")
+    # Tweaks 1 (user, 2026-12-17): the icon square → a small SVG banner across the card top in the card's colour, the icon in
+    # it; titles whole, ≤2 lines ("How to Measure Leadership Development" ran to 3: "Measuring …"); lines clamped to 3
+    + '<ul class="ml-g5">' + "".join(f'<li class="ml-card ml-ins t-{t}">{sbanner(i, t, 34, "ml-sb ml-sb--s")}<h3>{h}</h3><p>{p}</p></li>' for i, t, h, p in ins) + "</ul>", "m")
 
 # ================================================================ §19 RELATED (T7 0–290: 6 tinted cards 3-up, icon left, title, line, arrow right; one fixed size)
 # → the corporate hub 4314's category tabs (#elementor-tab-title-…, read 2026-12-17; Q7); the brochure band dropped (Q8)
@@ -1441,6 +1469,71 @@ NG = r"""
 @container (max-width:420px){
  .ml-page .ml-five2,.ml-page .ml-loc3__facts{grid-template-columns:minmax(0,1fr)}
  .ml-page .ml-fc2__top{flex-direction:column}
+}
+/* ---------------- Tweaks 1 (user, 2026-12-17) */
+/* §8 journey: the numbered dots inside the cards, short connectors between them; the cards and the Outcomes panel share
+   their top and bottom edges (the panel's content unchanged, its spacing tighter) */
+@container (min-width:1181px){.ml-page .ml-jgrid{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr)}}
+.ml-page .ml-jsteps2{padding-top:0;gap:14px}
+.ml-page .ml-jsteps2::before,.ml-page .ml-jsteps2 li::after{display:none}
+.ml-page .ml-jsteps2 li{justify-content:flex-start;gap:10px;padding:18px 10px}
+.ml-page .ml-jsteps2 li>.ml-ico{margin-top:auto}
+.ml-page .ml-jsteps2 p{margin-bottom:auto}
+.ml-page .ml-jsteps2 li+li::before{content:"";position:absolute;top:37px;left:-15px;width:16px;height:2px;background:#B9CFEA}
+.ml-page .ml-js__dot{position:static;transform:none;margin-bottom:2px;box-shadow:0 0 0 4px #fff,0 0 0 5px color-mix(in srgb,var(--c) 35%,#fff)}
+.ml-page #ml-journey .ml-panel__h{padding:12px 22px;margin-bottom:14px}
+.ml-page #ml-journey .ml-panel .ml-ticks{gap:10px}
+/* §9 skills: a banner in the level's colour across the card top, the icon on a white disc in it */
+.ml-page .ml-skill--b{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.ml-page .ml-sb{position:relative;flex:none;height:84px;color:var(--c);background:linear-gradient(120deg,var(--t) 0%,color-mix(in srgb,var(--t) 40%,#fff) 100%);border-bottom:1px solid color-mix(in srgb,var(--c) 16%,#fff);overflow:hidden}
+.ml-page .ml-sb__bg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.ml-page .ml-sb__ic{position:absolute;left:20px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--c) 60%,transparent)}
+.ml-page .ml-skill__b{padding:18px 22px 22px}
+/* §11 the map panel (the photo and its amber frame gone) */
+.ml-page .ml-loc3__r.ml-mapp{display:flex;flex-direction:column;min-height:0;padding:22px 24px 16px;border-radius:16px;border:1px solid #C5DCF6;background-color:#fff;background-image:radial-gradient(circle at 1px 1px,#DCE7F5 1px,transparent 0);background-size:18px 18px;box-shadow:0 2px 6px rgba(16,24,40,.05),0 10px 24px -16px rgba(16,24,40,.18)}
+.ml-page .ml-mapp__m{position:relative;flex:1;min-height:240px}
+.ml-page .ml-mapp__m svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.ml-page .ml-kmap .km-land{fill:#D6E6F8;stroke:#192A4A;stroke-width:1.4;stroke-linejoin:round}
+.ml-page .ml-kmap .km-borders{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.ml-page .ml-kmap .km-pin{fill:#095CD9;stroke:#fff;stroke-width:1.2}
+.ml-page .ml-kmap .km-r1 .km-pin{fill:#F5AD3A}
+.ml-page .ml-kmap .km-eye{fill:#fff}
+.ml-page .ml-kmap .km-label{font:700 11.5px 'Inter',system-ui,sans-serif;fill:#071439;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.ml-page .ml-mapp__k{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:10px 0 0;font-size:13.5px;color:#374151}
+.ml-page .ml-mapp__k span{display:inline-flex;align-items:center;gap:7px}
+.ml-page .ml-mapp__a::before,.ml-page .ml-mapp__b::before{content:"";width:10px;height:10px;border-radius:50%;background:#F5AD3A}
+.ml-page .ml-mapp__b::before{background:#095CD9}
+/* §15 the closing line as a navy banner card */
+.ml-page .ml-fband{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;margin:32px 0 0;padding:20px 32px;border-radius:16px;overflow:hidden;background:linear-gradient(100deg,#071439 0,#192A4A 70%,#22375E 100%);box-shadow:0 18px 36px -24px rgba(7,20,57,.6)}
+.ml-page .ml-fband::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--amb)}
+.ml-page .ml-fband__ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--amb)}
+.ml-page .ml-fband p{margin:0;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:clamp(16px,1.5cqi,19px);line-height:1.4}
+/* §17 practice: rows on a 2-line grid */
+.ml-page .ml-case2__h>span{min-width:0}
+.ml-page .ml-case2 dl>div>span{font-size:14.5px;line-height:1.5}
+/* §18 insights: a small banner with the icon in it */
+.ml-page .ml-ins{padding:0;gap:8px;overflow:hidden}
+.ml-page .ml-sb--s{height:64px;margin-bottom:4px}
+.ml-page .ml-sb--s .ml-sb__ic{left:16px;width:46px;height:46px}
+.ml-page .ml-ins h3,.ml-page .ml-ins p{margin-left:18px!important;margin-right:18px!important}
+.ml-page .ml-ins h3{display:block;-webkit-line-clamp:unset;overflow:visible;min-height:2.5em}
+.ml-page .ml-ins p{margin-bottom:20px!important}
+/* the line limits hold from 1300 px, the full content width (below it they give way: at 1200 they cut rows) */
+@container (min-width:1300px){
+ .ml-page .ml-jsteps2 p,.ml-page .ml-ins p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .ml-page .ml-skill--b p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2lh}
+ .ml-page .ml-case2__h small{white-space:nowrap}
+ .ml-page .ml-case2 dl>div>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+}
+@container (max-width:767px){
+ .ml-page .ml-jsteps2 li+li::before{display:none}
+ .ml-page .ml-jsteps2 li{padding:14px;gap:4px 12px}
+ .ml-page .ml-jsteps2 li>.ml-ico,.ml-page .ml-jsteps2 p{margin:0}
+ .ml-page .ml-fband{justify-content:flex-start;padding:18px 20px 18px 24px}
+}
+@container (max-width:480px){
+ .ml-page .ml-kmap .km-label{font-size:12px}
+ .ml-page .ml-fband__ic{display:none}
 }
 """
 
