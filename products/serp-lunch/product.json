@@ -1,0 +1,27 @@
+{
+  "order": 1,
+  "title": "Lunch Talks",
+  "session": "Lunch Talks Page",
+  "group": "serp-all",
+  "builders": [
+    "avada"
+  ],
+  "live": "staging post id",
+  "form": "lunch talk form id",
+  "enquiry": {
+    "master": "lunch-talk",
+    "name": "Lunch Talks Enquiry in <Country>",
+    "subject": "New Lunch Talks Enquiry in <Country>",
+    "title": "Lunch Talks Enquiry"
+  },
+  "later": [
+    "draft post id",
+    "draft preview url",
+    "final images",
+    "pushed to live",
+    "status"
+  ],
+  "needs": [
+    "map"
+  ]
+}

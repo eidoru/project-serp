@@ -1,0 +1,32 @@
+{
+  "order": 2,
+  "title": "Customized Corporate Training",
+  "session": "Customized Page",
+  "group": "serp-all",
+  "builders": [
+    "avada"
+  ],
+  "live": "page post id",
+  "form": "customized form id",
+  "enquiry": {
+    "master": "customized",
+    "name": "Customized Training Enquiry (<Country>)",
+    "subject": "Customized Corporate Training Enquiry (<Country>)",
+    "title": "Customized Training Enquiry"
+  },
+  "later": [
+    "draft post id",
+    "draft preview url",
+    "featured image · yoast",
+    "final images",
+    "live url",
+    "page edit url",
+    "page post id",
+    "preview url",
+    "pushed to live",
+    "status"
+  ],
+  "needs": [
+    "map"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "order": 3,
+  "title": "Corporate Training Courses",
+  "session": "Corporate Page",
+  "group": "serp-all",
+  "builders": [
+    "avada"
+  ],
+  "live": "course staging post id",
+  "form": "course form id",
+  "enquiry": {
+    "master": "course",
+    "name": "Course Enquiry (<Country>)",
+    "subject": "Corporate Training Course Enquiry (<Country>): {embed_title}",
+    "title": "Corporate Training Course Enquiry"
+  },
+  "later": [
+    "draft post id",
+    "draft preview url",
+    "image library",
+    "pushed to live",
+    "status"
+  ],
+  "needs": [
+    "contact details",
+    "national goal or vision",
+    "key sectors",
+    "map"
+  ],
+  "read": {
+    "1": [
+      "fixed-content.json"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Engine files staged → the engine must be clean (country files alone don't need it). Switch on once per clone:
+#   git config core.hooksPath .githooks
+git diff --cached --name-only | grep -qv '^countries/' || exit 0
+exec python3 -I -B shared/tools/check-engine.py

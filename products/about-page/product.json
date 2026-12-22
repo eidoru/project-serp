@@ -1,0 +1,22 @@
+{
+  "order": 7,
+  "title": "About Us Page",
+  "session": "About Us Page",
+  "group": null,
+  "builders": [
+    "avada",
+    "elementor"
+  ],
+  "live": "live post id",
+  "form": "enquiry form id",
+  "later": [
+    "draft edit url",
+    "draft post id",
+    "draft preview url",
+    "featured image · yoast",
+    "final images",
+    "pushed to live",
+    "status"
+  ],
+  "needs": []
+}

@@ -1,0 +1,37 @@
+{
+  "order": 6,
+  "title": "Lunch Mother Page",
+  "session": "MP Lunch Talks",
+  "group": "mp-all",
+  "builders": [
+    "avada",
+    "elementor"
+  ],
+  "live": "live post id",
+  "form": "enquiry form id",
+  "enquiry": {
+    "master": "mother",
+    "name": "Lunch Talks Hub Enquiry (<Country>)",
+    "subject": "Lunch Talk Enquiry (<Country>)",
+    "title": "Lunch Talk Enquiry"
+  },
+  "later": [
+    "draft edit url",
+    "draft post id",
+    "draft preview url",
+    "featured image · yoast",
+    "final images",
+    "pushed to live",
+    "status"
+  ],
+  "needs": [
+    "map"
+  ],
+  "catalogue": "talk-catalogue.md",
+  "vars": {
+    "deep": "#1F2933",
+    "brand": "#3E4C59",
+    "accent": "#52606D",
+    "gold": "#E0A030"
+  }
+}

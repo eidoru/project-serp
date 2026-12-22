@@ -1,0 +1,31 @@
+{
+  "order": 8,
+  "title": "Contact Us Page",
+  "session": "Contact Us Page",
+  "group": null,
+  "builders": [
+    "avada",
+    "elementor"
+  ],
+  "live": "live post id",
+  "form": "contact form id",
+  "enquiry": {
+    "master": "customized",
+    "name": "Contact Us (<Country>)",
+    "subject": "Contact Enquiry (<Country>)",
+    "title": "Contact Enquiry"
+  },
+  "later": [
+    "draft edit url",
+    "draft post id",
+    "draft preview url",
+    "featured image · yoast",
+    "final images",
+    "pushed to live",
+    "status"
+  ],
+  "needs": [
+    "contact details",
+    "map"
+  ]
+}

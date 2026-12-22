@@ -1,0 +1,12 @@
+{
+  "serp-all": {
+    "label": "all three child pages",
+    "session": "All child pages",
+    "rules": "shared/rules/child-pages/rules.md"
+  },
+  "mp-all": {
+    "label": "all three mother pages",
+    "session": "All mother pages",
+    "rules": "shared/rules/mother-pages/rules.md"
+  }
+}

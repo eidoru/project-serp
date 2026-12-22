@@ -1,0 +1,249 @@
+{
+ "type": "form",
+ "data": {
+  "fields": [
+   {
+    "id": "name-1",
+    "element_id": "name-1",
+    "form_id": "wrapper-1001-2001",
+    "parent_group": "",
+    "type": "name",
+    "options": [],
+    "cols": "6",
+    "conditions": [],
+    "wrapper_id": "wrapper-1001-2001",
+    "field_label": "Name",
+    "prefix_label": "Prefix",
+    "fname_label": "First Name",
+    "mname_label": "Middle Name",
+    "lname_label": "Last Name",
+    "prefix": "true",
+    "fname": "true",
+    "mname": "true",
+    "lname": "true",
+    "default_layout": "default",
+    "layout_columns": "2",
+    "placeholder": "Your full name",
+    "required": "1"
+   },
+   {
+    "id": "email-1",
+    "element_id": "email-1",
+    "form_id": "wrapper-1001-2001",
+    "parent_group": "",
+    "type": "email",
+    "options": [],
+    "cols": "6",
+    "conditions": [],
+    "wrapper_id": "wrapper-1001-2001",
+    "validation": "1",
+    "field_label": "Email",
+    "placeholder": "name@company.com",
+    "required": "1"
+   },
+   {
+    "id": "phone-1",
+    "element_id": "phone-1",
+    "form_id": "wrapper-1002-2002",
+    "parent_group": "",
+    "type": "phone",
+    "options": [],
+    "cols": "6",
+    "conditions": [],
+    "wrapper_id": "wrapper-1002-2002",
+    "required": "1",
+    "limit": "",
+    "limit_type": "characters",
+    "validation": "international",
+    "field_label": "Phone",
+    "phone_international_country": "{{iso2}}"
+   },
+   {
+    "id": "select-1",
+    "element_id": "select-1",
+    "form_id": "wrapper-1002-2002",
+    "parent_group": "",
+    "type": "select",
+    "options": [
+     {
+      "key": "ts-0",
+      "label": "1-9",
+      "limit": "",
+      "value": "1-9"
+     },
+     {
+      "key": "ts-1",
+      "label": "10-25",
+      "limit": "",
+      "value": "10-25"
+     },
+     {
+      "key": "ts-2",
+      "label": "26-50",
+      "limit": "",
+      "value": "26-50"
+     },
+     {
+      "key": "ts-3",
+      "label": "Others",
+      "limit": "",
+      "value": "Others"
+     }
+    ],
+    "cols": "6",
+    "conditions": [],
+    "field_label": "Team Size",
+    "multiselect_style": "classic",
+    "placeholder": "Select team size",
+    "required": "1",
+    "value_type": "single",
+    "wrapper_id": "wrapper-1002-2002"
+   },
+   {
+    "id": "text-1",
+    "element_id": "text-1",
+    "form_id": "wrapper-1003-2003",
+    "parent_group": "",
+    "type": "text",
+    "options": [],
+    "cols": "12",
+    "conditions": [
+     {
+      "element_id": "select-1",
+      "rule": "is",
+      "value": "Others"
+     }
+    ],
+    "condition_action": "show",
+    "condition_rule": "all",
+    "field_label": "Team size (please specify)",
+    "input_type": "line",
+    "limit_type": "characters",
+    "placeholder": "e.g. 80 participants",
+    "required": "1",
+    "wrapper_id": "wrapper-1003-2003"
+   },
+   {
+    "id": "textarea-1",
+    "element_id": "textarea-1",
+    "form_id": "wrapper-1004-2004",
+    "parent_group": "",
+    "type": "textarea",
+    "options": [],
+    "cols": "12",
+    "conditions": [],
+    "wrapper_id": "wrapper-1004-2004",
+    "input_type": "paragraph",
+    "limit_type": "characters",
+    "field_label": "Message",
+    "placeholder": "Tell us about your goals, topics of interest, or any specific requests...",
+    "required": "1",
+    "limit": ""
+   },
+   {
+    "id": "consent-1",
+    "element_id": "consent-1",
+    "form_id": "wrapper-1005-2005",
+    "parent_group": "",
+    "type": "consent",
+    "options": [],
+    "cols": "12",
+    "conditions": [],
+    "wrapper_id": "wrapper-1005-2005",
+    "required": "true",
+    "field_label": "Consent",
+    "consent_description": "I agree that Knowles Training Institute may contact me about this enquiry, in line with the {{privacy_policy}}."
+   },
+   {
+    "id": "captcha-1",
+    "element_id": "captcha-1",
+    "form_id": "wrapper-1006-2006",
+    "parent_group": "",
+    "captcha_provider": "recaptcha",
+    "captcha_alignment": "left",
+    "captcha_type": "v2_checkbox",
+    "score_threshold": "0.5",
+    "captcha_badge": "bottomright",
+    "recaptcha_error_message": "reCAPTCHA verification failed. Please try again.",
+    "type": "captcha",
+    "options": [],
+    "cols": "12",
+    "conditions": [],
+    "wrapper_id": "wrapper-1006-2006"
+   }
+  ],
+  "settings": {
+   "pagination-header": "nav",
+   "formName": "{{name}}",
+   "form_name": "{{slug}}",
+   "version": "1.58.6",
+   "form-border-style": "none",
+   "fields-style": "open",
+   "validation": "on_submit",
+   "akismet-protection": "1",
+   "form-style": "default",
+   "form-substyle": "default",
+   "enable-ajax": "true",
+   "autoclose": "true",
+   "submission-indicator": "show",
+   "indicator-label": "Submitting...",
+   "cform-color-option": "theme",
+   "basic-fields-style": "open",
+   "store_submissions": "1",
+   "description-position": "above",
+   "form-type": "default",
+   "submission-behaviour": "behaviour-thankyou",
+   "thankyou-message": "Thank you. Your enquiry has been sent and we will reply in less than one working day.",
+   "submitData": {
+    "custom-submit-text": "Send Enquiry",
+    "custom-invalid-form-message": "Please check the highlighted fields and try again."
+   },
+   "validation-inline": "1",
+   "form-expire": "no_expire",
+   "form-padding-top": "0",
+   "form-padding-right": "0",
+   "form-padding-bottom": "0",
+   "form-padding-left": "0",
+   "form-border-width": "0",
+   "form-border-radius": "0",
+   "submission-file": "delete",
+   "form_status": "publish",
+   "use-custom-submit": "true",
+   "custom-submit-text": "Send Enquiry",
+   "honeypot": "true",
+   "notification_count": "1",
+   "previous_status": "draft"
+  },
+  "client_id": "",
+  "integration_conditions": [],
+  "behaviors": [
+   {
+    "slug": "behavior-1001-2001",
+    "label": "",
+    "submission-behaviour": "behaviour-thankyou",
+    "thankyou-message": "<p>Thank you. Your enquiry has been sent and we will reply in less than one working day.</p>",
+    "autoclose": "false",
+    "autoclose-time": "5",
+    "newtab": "sametab",
+    "redirect-url": ""
+   }
+  ],
+  "notifications": [
+   {
+    "slug": "notification-1001-2001",
+    "label": "Admin Email",
+    "email-recipients": "default",
+    "recipients": "contact@knowlesti.sg",
+    "email-subject": "{{subject}}",
+    "email-editor": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#F1F5F9;padding:24px 0\"><tr><td align=\"center\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:480px;background:#ffffff;border-top:5px solid {{brand}};padding:0 24px 16px\"><tr><td style=\"padding:18px 0 14px;border-bottom:2px solid {{accent}};font-family:Arial,Helvetica,sans-serif\"><div style=\"font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:{{brand}}\">Knowles Training Institute {{country}}</div><div style=\"margin-top:4px;font-size:18px;font-weight:bold;color:#0F2235\">{{title}}</div></td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Lunch Talk Page:</strong> {embed_title}</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Name</strong><br>{name-1}</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Email</strong><br><a href=\"mailto:{email-1}\" style=\"color:{{brand}}\">{email-1}</a></td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Phone</strong><br>{phone-1}</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Team Size</strong><br>{select-1}</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Team size (please specify)</strong><br>{text-1}</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Message</strong><br>{textarea-1}</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F\"><strong style=\"color:#0F2235\">Consent</strong><br>I agree that Knowles Training Institute may contact me about this enquiry, in line with the privacy policy.</td></tr><tr><td style=\"padding:14px 0;border-bottom:1px solid #E2E8F0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#33424F;border-bottom:0\"><strong style=\"color:#0F2235\">Page Link:</strong> <a href=\"{embed_url}\" style=\"color:{{brand}}\">{embed_url}</a></td></tr></table></td></tr></table>",
+    "from-name": "Knowles Training Institute {{country}}",
+    "form-email": "{{sender}}",
+    "replyto-email": "{email-1}",
+    "email-attachment": "true",
+    "type": "default"
+   }
+  ]
+ },
+ "status": "publish",
+ "version": "1.58.6"
+}

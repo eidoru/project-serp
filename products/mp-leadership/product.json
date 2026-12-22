@@ -1,0 +1,39 @@
+{
+  "order": 4,
+  "title": "Leadership Mother Page",
+  "session": "MP Leadership Training",
+  "group": "mp-all",
+  "builders": [
+    "avada",
+    "elementor"
+  ],
+  "live": "live post id",
+  "form": "enquiry form id",
+  "later": [
+    "draft edit url",
+    "draft post id",
+    "draft preview url",
+    "featured image · yoast",
+    "final images",
+    "pushed to live",
+    "status"
+  ],
+  "needs": [],
+  "catalogue": "course-catalogue.md",
+  "vars": {
+    "deep": "#1F2933",
+    "green": "#3E4C59",
+    "green2": "#323F4B",
+    "navy": "#1F2933",
+    "ink": "#3E4C59",
+    "mut": "#616E7C",
+    "bg": "#FAFBFC",
+    "tint": "#EEF1F4",
+    "blue": "#E4E7EB",
+    "line": "#CBD2D9",
+    "amber": "#E0A030",
+    "indigo": "#52606D",
+    "coral": "#7B8794",
+    "teal": "#616E7C"
+  }
+}

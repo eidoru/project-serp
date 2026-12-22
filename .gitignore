@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+
+# WordPress Application Password (Stage 3 fallback, Phase D7) — never commit
+shared/secrets/
+*.secret
+.env
+
+# Editor and system junk
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# The countries: a repository of their own inside this folder (README.md → Two repositories)
+/countries/
+
+# Bridge payloads (shared/tools/bridge.py) and first-build output: transient, never the record
+shared/tools/.bridge/
+
+# Image tools' own output folders: final images go only to countries/<Country>/<product>/images/ (user, 2026-11-26)
+generated_images/
+
+# Images are never tracked (photos, mock-ups, renders: kept on disk and on the live sites; user, 2026-11-29 and 2026-12-22),
+# except the few reference images the rules use. The icon library is SVG and stays.
+*.png
+*.webp
+*.jpg
+*.jpeg
+*.gif
+*.avif
+*.bmp
+*.tif
+*.tiff
+!/shared/rules/reference/*.png
+
+# Made from kti_cardart.py any time: python3 -I shared/tools/kti_cardart.py export
+/shared/icons/gallery.html

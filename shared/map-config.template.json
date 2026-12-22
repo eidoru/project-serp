@@ -1,0 +1,15 @@
+{
+  "iso3": "<XXX>",
+  "iso2": "<xx>",
+  "out": "<country>-map.json",
+  "tolerance_deg": 0.0012,
+  "min_area": 2e-05,
+  "groups": {
+    "<ADM1 name as geoBoundaries spells it>": "<Region shown on the page>",
+    "<Another ADM1 name>": "<Region shown on the page>"
+  },
+  "places": {
+    "<City to look up>": null,
+    "<City with known coordinates>": [0.0, 0.0]
+  }
+}

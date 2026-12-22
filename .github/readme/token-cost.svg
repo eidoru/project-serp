@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Why one long session costs more tokens: every message re-sends the whole conversation so far. Eight messages cost 36 units in one session and 20 in four fresh sessions.">
+<style>text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif} @keyframes k1 { 0% {opacity:0} 2.548% {opacity:0} 4.140% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b1{opacity:0;animation:k1 15.7s linear infinite} @keyframes c1 { 0% {opacity:0} 2.548% {opacity:0} 4.140% {opacity:1} 9.873% {opacity:1} 11.465% {opacity:0} 100% {opacity:0} } .c1{opacity:0;animation:c1 15.7s linear infinite} @keyframes k2 { 0% {opacity:0} 11.465% {opacity:0} 13.057% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b2{opacity:0;animation:k2 15.7s linear infinite} @keyframes c2 { 0% {opacity:0} 11.465% {opacity:0} 13.057% {opacity:1} 18.790% {opacity:1} 20.382% {opacity:0} 100% {opacity:0} } .c2{opacity:0;animation:c2 15.7s linear infinite} @keyframes k3 { 0% {opacity:0} 20.382% {opacity:0} 21.975% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b3{opacity:0;animation:k3 15.7s linear infinite} @keyframes c3 { 0% {opacity:0} 20.382% {opacity:0} 21.975% {opacity:1} 27.707% {opacity:1} 29.299% {opacity:0} 100% {opacity:0} } .c3{opacity:0;animation:c3 15.7s linear infinite} @keyframes k4 { 0% {opacity:0} 29.299% {opacity:0} 30.892% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b4{opacity:0;animation:k4 15.7s linear infinite} @keyframes c4 { 0% {opacity:0} 29.299% {opacity:0} 30.892% {opacity:1} 36.624% {opacity:1} 38.217% {opacity:0} 100% {opacity:0} } .c4{opacity:0;animation:c4 15.7s linear infinite} @keyframes k5 { 0% {opacity:0} 38.217% {opacity:0} 39.809% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b5{opacity:0;animation:k5 15.7s linear infinite} @keyframes c5 { 0% {opacity:0} 38.217% {opacity:0} 39.809% {opacity:1} 45.541% {opacity:1} 47.134% {opacity:0} 100% {opacity:0} } .c5{opacity:0;animation:c5 15.7s linear infinite} @keyframes k6 { 0% {opacity:0} 47.134% {opacity:0} 48.726% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b6{opacity:0;animation:k6 15.7s linear infinite} @keyframes c6 { 0% {opacity:0} 47.134% {opacity:0} 48.726% {opacity:1} 54.459% {opacity:1} 56.051% {opacity:0} 100% {opacity:0} } .c6{opacity:0;animation:c6 15.7s linear infinite} @keyframes k7 { 0% {opacity:0} 56.051% {opacity:0} 57.643% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b7{opacity:0;animation:k7 15.7s linear infinite} @keyframes c7 { 0% {opacity:0} 56.051% {opacity:0} 57.643% {opacity:1} 63.376% {opacity:1} 64.968% {opacity:0} 100% {opacity:0} } .c7{opacity:0;animation:c7 15.7s linear infinite} @keyframes k8 { 0% {opacity:0} 64.968% {opacity:0} 66.561% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .b8{opacity:0;animation:k8 15.7s linear infinite} @keyframes c8 { 0% {opacity:0} 64.968% {opacity:0} 66.561% {opacity:1} 94.586% {opacity:1} 96.178% {opacity:0} 100% {opacity:0} } .c8{opacity:0;animation:c8 15.7s linear infinite} @keyframes fin { 0% {opacity:0} 75.159% {opacity:0} 76.752% {opacity:1} 96.178% {opacity:1} 97.771% {opacity:0} 100% {opacity:0} } .fin{opacity:0;animation:fin 15.7s linear infinite}</style>
+<rect width="960" height="560" rx="16" fill="#f6f8fa"/>
+<text x="32" y="40" font-size="20" font-weight="700" fill="#1f2328">Why one long session costs more</text>
+<text x="32" y="64" font-size="14" fill="#59636e">Claude re-reads the whole conversation so far with every message and every tool call.</text>
+<rect x="32" y="84" width="14" height="14" rx="3" fill="#d97757"/><text x="52" y="96" font-size="13" fill="#59636e">the new message</text><rect x="177" y="84" width="14" height="14" rx="3" fill="#c4ccd6"/><text x="197" y="96" font-size="13" fill="#59636e">earlier messages, re-sent</text><rect x="392" y="84" width="14" height="14" rx="3" fill="#1f6feb"/><text x="412" y="96" font-size="13" fill="#59636e">a fresh session's start-up reading</text>
+<text x="70" y="150" font-size="16" font-weight="700" fill="#1f2328">Everything in one session</text>
+<text x="70" y="170" font-size="13" fill="#59636e">each bar carries all the earlier ones</text>
+<text x="520" y="150" font-size="16" font-weight="700" fill="#1f2328">A fresh session per stage</text>
+<text x="520" y="170" font-size="13" fill="#59636e">each one starts light: the job command + the files job.py lists</text>
+<line x1="60" y1="401" x2="454" y2="401" stroke="#d1d9e0" stroke-width="2"/>
+<line x1="510" y1="401" x2="920" y2="401" stroke="#d1d9e0" stroke-width="2"/>
+<line x1="470.0" y1="140" x2="470.0" y2="410" stroke="#d1d9e0" stroke-width="1"/>
+<rect class="b1" x="70" y="385" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b2" x="118" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b2" x="118" y="369" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b3" x="166" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b3" x="166" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b3" x="166" y="353" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b4" x="214" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b4" x="214" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b4" x="214" y="353" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b4" x="214" y="337" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b5" x="262" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b5" x="262" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b5" x="262" y="353" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b5" x="262" y="337" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b5" x="262" y="321" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b6" x="310" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b6" x="310" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b6" x="310" y="353" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b6" x="310" y="337" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b6" x="310" y="321" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b6" x="310" y="305" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b7" x="358" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b7" x="358" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b7" x="358" y="353" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b7" x="358" y="337" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b7" x="358" y="321" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b7" x="358" y="305" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b7" x="358" y="289" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b8" x="406" y="385" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="353" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="337" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="321" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="305" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="289" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="406" y="273" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b1" x="520" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b1" x="520" y="369" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b2" x="562" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b2" x="562" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b2" x="562" y="353" width="34" height="14" rx="3" fill="#d97757"/>
+<line class="b3" x1="596" y1="250" x2="596" y2="406" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b3" x="596" y="242" text-anchor="middle" font-size="11" fill="#1f6feb">new session</text>
+<rect class="b3" x="610" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b3" x="610" y="369" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b4" x="652" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b4" x="652" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b4" x="652" y="353" width="34" height="14" rx="3" fill="#d97757"/>
+<line class="b5" x1="686" y1="250" x2="686" y2="406" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b5" x="686" y="242" text-anchor="middle" font-size="11" fill="#1f6feb">new session</text>
+<rect class="b5" x="700" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b5" x="700" y="369" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b6" x="742" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b6" x="742" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b6" x="742" y="353" width="34" height="14" rx="3" fill="#d97757"/>
+<line class="b7" x1="776" y1="250" x2="776" y2="406" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b7" x="776" y="242" text-anchor="middle" font-size="11" fill="#1f6feb">new session</text>
+<rect class="b7" x="790" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b7" x="790" y="369" width="34" height="14" rx="3" fill="#d97757"/>
+<rect class="b8" x="832" y="385" width="34" height="14" rx="3" fill="#1f6feb"/>
+<rect class="b8" x="832" y="369" width="34" height="14" rx="3" fill="#c4ccd6"/>
+<rect class="b8" x="832" y="353" width="34" height="14" rx="3" fill="#d97757"/>
+<text class="c1" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">1 units sent</text>
+<text class="c1" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">2 units sent</text>
+<text class="c1" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 1 of 8</text>
+<text class="c2" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">3 units sent</text>
+<text class="c2" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">5 units sent</text>
+<text class="c2" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 2 of 8</text>
+<text class="c3" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">6 units sent</text>
+<text class="c3" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">7 units sent</text>
+<text class="c3" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 3 of 8</text>
+<text class="c4" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">10 units sent</text>
+<text class="c4" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">10 units sent</text>
+<text class="c4" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 4 of 8</text>
+<text class="c5" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">15 units sent</text>
+<text class="c5" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">12 units sent</text>
+<text class="c5" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 5 of 8</text>
+<text class="c6" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">21 units sent</text>
+<text class="c6" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">15 units sent</text>
+<text class="c6" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 6 of 8</text>
+<text class="c7" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">28 units sent</text>
+<text class="c7" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">17 units sent</text>
+<text class="c7" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 7 of 8</text>
+<text class="c8" x="70" y="446" font-size="22" font-weight="700" fill="#d97757">36 units sent</text>
+<text class="c8" x="520" y="446" font-size="22" font-weight="700" fill="#1f6feb">20 units sent</text>
+<text class="c8" x="928" y="40" text-anchor="end" font-size="15" font-weight="700" fill="#59636e">message 8 of 8</text>
+<g class="fin"><rect x="180.0" y="466" width="600" height="58" rx="10" fill="#fff4ef" stroke="#d97757"/><text x="480.0" y="490" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Same 8 messages: 36 units in one session, 20 in four fresh ones.</text><text x="480.0" y="511" text-anchor="middle" font-size="13" fill="#59636e">At 40 messages the gap is 820 vs 140: the long session grows with the square of its length.</text></g>
+<text x="928" y="542" text-anchor="end" font-size="11" fill="#59636e">Illustrative units, not real token counts.</text>
+</svg>
