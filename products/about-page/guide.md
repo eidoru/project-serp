@@ -9,7 +9,8 @@ Run every stage as `shared/pipeline.md` says; this file holds only what is speci
   new copy only for gaps.
 - **Facts KTI publishes:** headquarters Singapore · 1,500+ corporate training courses · training since 2010 (began as Pinnacle Minds with one
   course) · founder and CEO Sancy Suraj (World Memory Championship for Singapore, Guinness World Record for a 160-colour sequence, author
-  of *My First Million Digits of Pi*; full profile on knowlesti.sg) · onsite, at a venue or virtual · standard and customised programmes.
+  of *My First Million Digits of Pi*; full profile on knowlesti.sg) · onsite, at a venue or virtual · standard and customised programmes ·
+  company number **UEN 201804985E**, as knowlesti.sg shows it, always, whatever a mock-up says.
   Use only these, the domain's own pages, or what the user gives (recorded in `DOMAIN.md` → *Company facts*). Everything else a mock-up
   claims is a design example.
 - **H1** "About Knowles Training Institute [Country]" · keyphrase "Knowles Training Institute [Country]".
