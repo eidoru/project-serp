@@ -18,7 +18,7 @@
 
 (() => {
 const kti = window.kti = {};
-kti.version = '2026-12-22b';
+kti.version = '2026-12-22c';
 
 // ---------------------------------------------------------------- basics
 kti.sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
@@ -677,7 +677,7 @@ kti.seoMeta = async (id, { title, description, keyphrase, breadcrumbs }) => {
 // Loads the page (logged out, cache-busted) into same-origin iframes of each width and measures inside them.
 const measure = (win, doc) => {
   const vw = doc.documentElement.clientWidth, x = kti.prefix(doc), page = x && doc.querySelector(`.${x}-page`);
-  if (!page) return { width: vw, error: 'no .lt-page / .ct-page / .ctc-page / .ml-page / .mc-page / .mlt-page here' };
+  if (!page) return { width: vw, error: 'no .lt-page / .ct-page / .ctc-page / .ml-page / .mc-page / .mlt-page / .cu-page / .au-page here' };
   const pages = [...doc.querySelectorAll(`.${x}-page`)], qa = s => pages.flatMap(p => [...p.querySelectorAll(s)]);   // Elementor: one wrapper per widget
   const name = e => e.id ? '#' + e.id : (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName.toLowerCase());
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && win.getComputedStyle(e).visibility !== 'hidden'; };
@@ -776,7 +776,8 @@ const measure = (win, doc) => {
 };
 kti.prefix = (root = document) => root.querySelector('.ctc-page') ? 'ctc' : root.querySelector('.ct-page') ? 'ct'
   : root.querySelector('.lt-page') ? 'lt' : root.querySelector('.ml-page') ? 'ml' : root.querySelector('.mc-page') ? 'mc'
-  : root.querySelector('.mlt-page') ? 'mlt' : null;      // the lunch mother page
+  : root.querySelector('.mlt-page') ? 'mlt' : root.querySelector('.cu-page') ? 'cu'      // the lunch mother page · Contact
+  : root.querySelector('.au-page') ? 'au' : null;        // About
 kti.layout = () => measure(window, document);          // this tab, at its own width
 kti.go = sel => { document.querySelector(sel)?.scrollIntoView({ behavior: 'instant', block: 'start' }); return scrollY; };   // before a screenshot (smooth scrolling would show the wrong place)
 // 6 · one item size and one start position in every state of a filtered list (idea 49: a course list changed
